@@ -410,7 +410,7 @@
       <location filename="../../DlgInspectMaterial.cpp" line="273"/>
       <location filename="../../DlgInspectMaterial.cpp" line="346"/>
       <source>Library directory: </source>
-      <translation type="unfinished">Library directory: </translation>
+      <translation>Директория на библиотеката: </translation>
     </message>
     <message>
       <location filename="../../DlgInspectMaterial.cpp" line="276"/>
@@ -430,7 +430,7 @@
     <message>
       <location filename="../../DlgInspectMaterial.cpp" line="371"/>
       <source>Physical models:</source>
-      <translation type="unfinished">Physical models:</translation>
+      <translation>Физически модели:</translation>
     </message>
     <message>
       <location filename="../../DlgInspectMaterial.cpp" line="377"/>
@@ -590,13 +590,13 @@ If unchecked, they will be sorted by their name.</translation>
       <location filename="../../DlgSettingsMaterial.ui" line="224"/>
       <location filename="../../DlgSettingsMaterial.ui" line="307"/>
       <source>Show recent</source>
-      <translation type="unfinished">Show recent</translation>
+      <translation>Показване на скорошните</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="240"/>
       <location filename="../../DlgSettingsMaterial.ui" line="323"/>
       <source>Show empty libraries</source>
-      <translation type="unfinished">Show empty libraries</translation>
+      <translation>Показване на празни библиотеки</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="256"/>
@@ -697,7 +697,7 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../MaterialSave.ui" line="22"/>
       <source>Library</source>
-      <translation type="unfinished">Library</translation>
+      <translation>Библиотека</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.ui" line="70"/>
@@ -707,12 +707,12 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../MaterialSave.ui" line="104"/>
       <source>Save as inherited</source>
-      <translation type="unfinished">Save as inherited</translation>
+      <translation>Запазване като наследен</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.ui" line="59"/>
       <source>New Folder</source>
-      <translation type="unfinished">New Folder</translation>
+      <translation>Нова папка</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="97"/>
@@ -742,7 +742,7 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../MaterialSave.cpp" line="226"/>
       <source>This material already exists in this library. Save as a new material?</source>
-      <translation type="unfinished">This material already exists in this library. Save as a new material?</translation>
+      <translation>Материалът вече съществува в тази библиотека. Запазване като нов материал?</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="248"/>
@@ -757,7 +757,7 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../MaterialSave.cpp" line="253"/>
       <source>Saving a copy is not recommended as it can break other documents. It is recommended to save as a new material.</source>
-      <translation type="unfinished">Saving a copy is not recommended as it can break other documents. It is recommended to save as a new material.</translation>
+      <translation>Запазването на копие не се препоръчва, тъй като може да повреди други документи. Препоръчва се да се запази като нов материал.</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="256"/>
@@ -773,7 +773,7 @@ If unchecked, they will be sorted by their name.</translation>
       <location filename="../../MaterialSave.cpp" line="489"/>
       <location filename="../../MaterialSave.cpp" line="499"/>
       <source>New folder</source>
-      <translation type="unfinished">New folder</translation>
+      <translation>Нова папка</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="539"/>
@@ -798,7 +798,7 @@ If unchecked, they will be sorted by their name.</translation>
       <location filename="../../MaterialTreeWidget.cpp" line="312"/>
       <location filename="../../MaterialTreeWidget.cpp" line="540"/>
       <source>Recent</source>
-      <translation type="unfinished">Recent</translation>
+      <translation>Скорошни</translation>
     </message>
   </context>
   <context>
@@ -881,12 +881,12 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../MaterialsEditor.ui" line="236"/>
       <source>Add physical model</source>
-      <translation type="unfinished">Add physical model</translation>
+      <translation>Добавяне на физически модел</translation>
     </message>
     <message>
       <location filename="../../MaterialsEditor.ui" line="246"/>
       <source>Delete physical model</source>
-      <translation type="unfinished">Delete physical model</translation>
+      <translation>Изтриване на физически модел</translation>
     </message>
     <message>
       <location filename="../../MaterialsEditor.ui" line="262"/>
@@ -896,17 +896,17 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../MaterialsEditor.ui" line="286"/>
       <source>Add appearance model</source>
-      <translation type="unfinished">Add appearance model</translation>
+      <translation>Добавяне на модел за външен вид</translation>
     </message>
     <message>
       <location filename="../../MaterialsEditor.ui" line="296"/>
       <source>Delete appearance model</source>
-      <translation type="unfinished">Delete appearance model</translation>
+      <translation>Изтреване на модел за външен вид</translation>
     </message>
     <message>
       <location filename="../../MaterialsEditor.cpp" line="484"/>
       <source>Unnamed</source>
-      <translation>Безименно</translation>
+      <translation>БезИме</translation>
     </message>
     <message>
       <location filename="../../MaterialsEditor.cpp" line="606"/>
@@ -955,7 +955,7 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../MaterialsEditor.cpp" line="886"/>
       <source>Recent</source>
-      <translation type="unfinished">Recent</translation>
+      <translation>Скорошни</translation>
     </message>
     <message>
       <location filename="../../MaterialsEditor.cpp" line="1151"/>
@@ -1037,7 +1037,7 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../ModelSelect.cpp" line="342"/>
       <source>Recent</source>
-      <translation type="unfinished">Recent</translation>
+      <translation>Скорошни</translation>
     </message>
     <message>
       <location filename="../../ModelSelect.cpp" line="361"/>
@@ -1162,7 +1162,7 @@ If unchecked, they will be sorted by their name.</translation>
       <location filename="../../MaterialSave.cpp" line="383"/>
       <location filename="../../MaterialSave.cpp" line="384"/>
       <source>No writeable library</source>
-      <translation type="unfinished">No writeable library</translation>
+      <translation>Няма достъпна за запис библиотека</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="571"/>
@@ -1195,15 +1195,15 @@ If unchecked, they will be sorted by their name.</translation>
       <translation>В противен случай всички промени ще бъдат загубени.</translation>
     </message>
     <message>
-      <location filename="../../Array2D.cpp" line="170"/>
       <location filename="../../ListEdit.cpp" line="142"/>
+      <location filename="../../Array2D.cpp" line="170"/>
       <location filename="../../MaterialSave.cpp" line="568"/>
       <source>Confirm Delete</source>
       <translation type="unfinished">Confirm Delete</translation>
     </message>
     <message>
-      <location filename="../../Array2D.cpp" line="172"/>
       <location filename="../../ListEdit.cpp" line="144"/>
+      <location filename="../../Array2D.cpp" line="172"/>
       <source>Delete the row?</source>
       <translation type="unfinished">Delete the row?</translation>
     </message>
@@ -1259,17 +1259,17 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../TaskMigrateExternal.ui" line="27"/>
       <source>Select material libraries to migrate. Existing materials will not be overwritten.</source>
-      <translation type="unfinished">Select material libraries to migrate. Existing materials will not be overwritten.</translation>
+      <translation>Изберете материални библиотеки, за мигриране. Съществуващите материали няма да бъдат презаписани.</translation>
     </message>
     <message>
       <location filename="../../TaskMigrateExternal.ui" line="20"/>
       <source>Select material libraries</source>
-      <translation type="unfinished">Select material libraries</translation>
+      <translation>Изберане на библиотеки с материали</translation>
     </message>
     <message>
       <location filename="../../TaskMigrateExternal.ui" line="34"/>
       <source>Select model libraries</source>
-      <translation type="unfinished">Select model libraries</translation>
+      <translation>Изберане на библиотеки с модели</translation>
     </message>
     <message>
       <location filename="../../TaskMigrateExternal.ui" line="41"/>
@@ -1344,7 +1344,7 @@ If unchecked, they will be sorted by their name.</translation>
       <location filename="../../TaskMigrateExternal.cpp" line="105"/>
       <location filename="../../TaskMigrateExternal.cpp" line="117"/>
       <source>  Library: </source>
-      <translation type="unfinished">  Library: </translation>
+      <translation>  Библиотека: </translation>
     </message>
     <message>
       <location filename="../../TaskMigrateExternal.cpp" line="85"/>
@@ -1400,7 +1400,7 @@ If unchecked, they will be sorted by their name.</translation>
     <message>
       <location filename="../../Command.cpp" line="55"/>
       <source>Edits material properties</source>
-      <translation type="unfinished">Edits material properties</translation>
+      <translation>Редактира свойствата на материали</translation>
     </message>
   </context>
   <context>

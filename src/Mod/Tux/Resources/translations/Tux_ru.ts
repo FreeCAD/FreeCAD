@@ -96,12 +96,12 @@
     <message>
       <location filename="../../NavigationIndicatorGui.py" line="661"/>
       <source>Trackball Classic</source>
-      <translation>Классический трекбол </translation>
+      <translation>Классический трекбол</translation>
     </message>
     <message>
       <location filename="../../NavigationIndicatorGui.py" line="662"/>
       <source>Rounded Arcball</source>
-      <translation>Круглый сектор шара</translation>
+      <translation>Скруглённый Arcball</translation>
     </message>
     <message>
       <location filename="../../NavigationIndicatorGui.py" line="663"/>

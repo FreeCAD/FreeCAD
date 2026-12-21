@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation>Vzdialenosť</translation>
     </message>
@@ -170,37 +170,37 @@
       <translation>Remeňový</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>Nefunkčný odkaz v: </translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>Upraviť spoj</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>Aktualizovať uložené polohy</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>Vyberte 2 prvky z 2 rôznych súčiastok</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>Polomer 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
       <translation>Stúpanie závitu</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
       <translation>Rozstupový polomer</translation>
     </message>
@@ -482,6 +482,11 @@ SLOPE určuje strmosť prechodu z 0 na H1 v okolí času time = T1 a z H2 na 0 v
       <translation>Skryť pomocníka</translation>
     </message>
     <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation type="unfinished">Frame {0}</translation>
+    </message>
+    <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
       <source>Animation</source>
       <translation>Animácia</translation>
@@ -606,6 +611,7 @@ SLOPE určuje strmosť prechodu z 0 na H1 v okolí času time = T1 a z H2 na 0 v
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
       <translation>Prvá referencia spoja</translation>
     </message>
@@ -621,7 +627,7 @@ SLOPE určuje strmosť prechodu z 0 na H1 v okolí času time = T1 a z H2 na 0 v
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
       <translation>Odsadenie pripojenia prvého konektora spoja</translation>
     </message>
@@ -637,7 +643,7 @@ SLOPE určuje strmosť prechodu z 0 na H1 v okolí času time = T1 a z H2 na 0 v
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
       <translation>Odsadenie pripojenia druhého konektora spoja</translation>
     </message>
@@ -687,7 +693,13 @@ SLOPE určuje strmosť prechodu z 0 na H1 v okolí času time = T1 a z H2 na 0 v
       <translation>Horný limit uhla medzi oboma súradnicovými sústavami (medzi ich osami x)</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>Zoznam referencií na komponenty, ktoré sa majú zoskupiť</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
       <translation>Druhá referencia spoja</translation>
     </message>
@@ -712,17 +724,7 @@ SLOPE určuje strmosť prechodu z 0 na H1 v okolí času time = T1 a z H2 na 0 v
       <translation>Toto je druhá vzdialenosť spoja. Používa sa iba pri spoji typu ozubený prevod pre zadefinovanie druhého polomeru.</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>Referencia spoja s poradím {order}</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>Zoznam referencií na komponenty, ktoré sa majú zoskupiť</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>Objekt na uzemnenie</translation>
     </message>

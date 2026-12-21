@@ -26,8 +26,8 @@
       <translation>위치</translation>
     </message>
     <message>
-      <location filename="../propertyeditor/PropertyItem.cpp" line="3014"/>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="376"/>
+      <location filename="../propertyeditor/PropertyItem.cpp" line="3014"/>
       <source>Enum</source>
       <translation>열거형(Enum)</translation>
     </message>
@@ -98,12 +98,12 @@
       <translation>모든 링크 가져오기</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="839"/>
+      <location filename="../CommandStd.cpp" line="838"/>
       <source>Insert text document</source>
       <translation>텍스트 문서 삽입</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1071"/>
+      <location filename="../CommandStd.cpp" line="1070"/>
       <source>Create Annotation Label</source>
       <translation>주석 레이블 만들기</translation>
     </message>
@@ -146,8 +146,8 @@
       <translation>배열 요소 전환하기</translation>
     </message>
     <message>
-      <location filename="../TaskView/TaskImage.cpp" line="342"/>
       <location filename="../TaskView/TaskOrientation.cpp" line="66"/>
+      <location filename="../TaskView/TaskImage.cpp" line="342"/>
       <source>Edit image</source>
       <translation>화상 편집</translation>
     </message>
@@ -5967,14 +5967,14 @@ Save all changes?</source>
       <translation>비트맵</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="411"/>
-      <location filename="../CommandDoc.cpp" line="765"/>
-      <source>Export Graph</source>
+      <location filename="../GraphvizView.cpp" line="474"/>
+      <source>Export graph</source>
       <translation>그래프 내보내기</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="474"/>
-      <source>Export graph</source>
+      <location filename="../CommandDoc.cpp" line="765"/>
+      <location filename="../GraphvizView.cpp" line="411"/>
+      <source>Export Graph</source>
       <translation>그래프 내보내기</translation>
     </message>
   </context>
@@ -7241,7 +7241,6 @@ Specify another directory?</source>
     </message>
     <message>
       <location filename="Translator.cpp" line="241"/>
-      <location filename="Translator.cpp" line="279"/>
       <source>English</source>
       <translation>영어</translation>
     </message>
@@ -7364,7 +7363,6 @@ Specify another directory?</source>
     </message>
     <message>
       <location filename="Translator.cpp" line="266"/>
-      <location filename="Translator.cpp" line="278"/>
       <source>Spanish</source>
       <translation>스페인어</translation>
     </message>
@@ -7425,9 +7423,14 @@ Specify another directory?</source>
       <translation>히브리어</translation>
     </message>
     <message>
-      <location filename="Translator.cpp" line="280"/>
+      <location filename="Translator.cpp" line="278"/>
       <source>Persian</source>
       <translation>페르시아어</translation>
+    </message>
+    <message>
+      <location filename="Translator.cpp" line="279"/>
+      <source>Azerbaijani</source>
+      <translation type="unfinished">Azerbaijani</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="239"/>
@@ -8164,6 +8167,13 @@ Check the report view for more details.</source>
       <translation>문서 병합하기</translation>
     </message>
     <message>
+      <location filename="../CommandDoc.cpp" line="676"/>
+      <location filename="../Document.cpp" line="1775"/>
+      <location filename="../Document.cpp" line="1911"/>
+      <source>%1 document</source>
+      <translation>%1 문서</translation>
+    </message>
+    <message>
       <location filename="../CommandDoc.cpp" line="687"/>
       <source>Cannot merge document with itself.</source>
       <translation>문서를 자기 자신과 병합할 수 없습니다.</translation>
@@ -8610,13 +8620,6 @@ Use 'Save As…' to preserve the original file.
       <translation>문서를 새 파일 이름으로 저장…</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1775"/>
-      <location filename="../Document.cpp" line="1911"/>
-      <location filename="../CommandDoc.cpp" line="676"/>
-      <source>%1 document</source>
-      <translation>%1 문서</translation>
-    </message>
-    <message>
       <location filename="../Document.cpp" line="1897"/>
       <source>Save a copy of the document under new filename…</source>
       <translation>문서 사본을 새 파일 이름으로 저장…</translation>
@@ -8773,8 +8776,8 @@ Choose 'Abort' to abort</source>
       <translation>선택 명확히 하기</translation>
     </message>
     <message>
-      <location filename="../MainWindow.cpp" line="996"/>
       <location filename="../CommandDoc.cpp" line="1466"/>
+      <location filename="../MainWindow.cpp" line="996"/>
       <source>Unsaved Document</source>
       <translation>저장되지 않은 문서</translation>
     </message>
@@ -8898,8 +8901,8 @@ Choose 'Abort' to abort</source>
       <translation>드래그 및 드롭 실패(&amp;D)</translation>
     </message>
     <message>
-      <location filename="../MainWindow.cpp" line="1010"/>
       <location filename="../ViewProviderLink.cpp" line="3055"/>
+      <location filename="../MainWindow.cpp" line="1010"/>
       <source>Apply to all</source>
       <translation>모두에 적용하기</translation>
     </message>
@@ -9010,8 +9013,8 @@ the current copy will be lost.
       <translation>오버레이 전환</translation>
     </message>
     <message>
-      <location filename="../OverlayManager.cpp" line="1131"/>
       <location filename="../OverlayWidgets.cpp" line="2588"/>
+      <location filename="../OverlayManager.cpp" line="1131"/>
       <source>Toggle floating window</source>
       <translation>플로팅 창 전환</translation>
     </message>
@@ -9197,11 +9200,6 @@ the current copy will be lost.
       <translation>선택한 모든 객체(%1)와 그 하위 항목에 적용</translation>
     </message>
     <message>
-      <location filename="../FileDialog.cpp" line="301"/>
-      <source>All Files</source>
-      <translation>모든 파일</translation>
-    </message>
-    <message>
       <location filename="../CommandStructure.cpp" line="78"/>
       <source>Part</source>
       <translation>부품</translation>
@@ -9215,6 +9213,11 @@ the current copy will be lost.
       <location filename="../ViewProviderImagePlane.cpp" line="252"/>
       <source>Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</source>
       <translation>이미지 파일 %1을(를) 불러올 수 없습니다. 디코딩된 이미지에 최소 %2 MiB가 필요하여 %3 MiB 제한을 초과합니다. 불러오기 전에 이미지 크기를 줄이십시오.</translation>
+    </message>
+    <message>
+      <location filename="../FileDialog.cpp" line="301"/>
+      <source>All Files</source>
+      <translation>모든 파일</translation>
     </message>
   </context>
   <context>
@@ -9461,12 +9464,12 @@ the current copy will be lost.
   <context>
     <name>StdCmdFreeCADForum</name>
     <message>
-      <location filename="../CommandStd.cpp" line="767"/>
+      <location filename="../CommandStd.cpp" line="766"/>
       <source>FreeCAD &amp;Forum</source>
       <translation>FreeCAD 포럼(&amp;F)</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="768"/>
+      <location filename="../CommandStd.cpp" line="767"/>
       <source>Opens the FreeCAD forum to find help from other users</source>
       <translation>다른 사용자의 도움을 받을 수 있는 FreeCAD 포럼을 엽니다</translation>
     </message>
@@ -9539,8 +9542,8 @@ the current copy will be lost.
   <context>
     <name>StdCmdNew</name>
     <message>
-      <location filename="../DocumentRecovery.cpp" line="410"/>
       <location filename="../MainWindow.cpp" line="2644"/>
+      <location filename="../DocumentRecovery.cpp" line="410"/>
       <source>Unnamed</source>
       <translation>이름 없음</translation>
     </message>
@@ -12060,12 +12063,12 @@ the region are non-opaque.</source>
   <context>
     <name>StdCmdReloadStyleSheet</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1002"/>
+      <location filename="../CommandStd.cpp" line="1001"/>
       <source>&amp;Reload Stylesheet</source>
       <translation>스타일시트 다시 불러오기(&amp;R)</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1003"/>
+      <location filename="../CommandStd.cpp" line="1002"/>
       <source>Reloads the current stylesheet</source>
       <translation>현재 스타일시트를 다시 불러옵니다</translation>
     </message>
@@ -12389,12 +12392,12 @@ the region are non-opaque.</source>
   <context>
     <name>StdCmdReportBug</name>
     <message>
-      <location filename="../CommandStd.cpp" line="798"/>
+      <location filename="../CommandStd.cpp" line="797"/>
       <source>Report an &amp;Issue</source>
       <translation>문제 보고(&amp;I)</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="799"/>
+      <location filename="../CommandStd.cpp" line="798"/>
       <source>Opens the bugtracker to report an issue</source>
       <translation>문제를 보고할 수 있도록 버그 추적기를 엽니다</translation>
     </message>
@@ -13528,12 +13531,12 @@ Proceed?</source>
   <context>
     <name>StdCmdTextDocument</name>
     <message>
-      <location filename="../CommandStd.cpp" line="827"/>
+      <location filename="../CommandStd.cpp" line="826"/>
       <source>Te&amp;xt Document</source>
       <translation>텍스트 문서(&amp;X)</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="828"/>
+      <location filename="../CommandStd.cpp" line="827"/>
       <source>Adds a text document to the active document</source>
       <translation>활성 문서에 텍스트 문서를 추가합니다</translation>
     </message>
@@ -13541,12 +13544,12 @@ Proceed?</source>
   <context>
     <name>StdCmdUnitsCalculator</name>
     <message>
-      <location filename="../CommandStd.cpp" line="865"/>
+      <location filename="../CommandStd.cpp" line="864"/>
       <source>&amp;Units Converter</source>
       <translation>단위 변환기(&amp;U)</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="867"/>
+      <location filename="../CommandStd.cpp" line="866"/>
       <source>Starts the units converter</source>
       <translation>단위 변환기를 시작합니다</translation>
     </message>
@@ -13554,12 +13557,12 @@ Proceed?</source>
   <context>
     <name>StdCmdUserEditMode</name>
     <message>
-      <location filename="../CommandStd.cpp" line="906"/>
+      <location filename="../CommandStd.cpp" line="905"/>
       <source>Edit &amp;Mode</source>
       <translation>편집 모드(&amp;M)</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="907"/>
+      <location filename="../CommandStd.cpp" line="906"/>
       <source>Defines behavior when editing an object from the tree view</source>
       <translation>트리 보기에서 객체를 편집할 때의 동작을 정의합니다</translation>
     </message>
@@ -14741,19 +14744,19 @@ This makes the docked panel stay transparent at all times.</source>
     </message>
   </context>
   <context>
-    <name>FileFormat</name>
-    <message>
-      <location filename="../FreeCADGuiInit.py" line="567"/>
-      <source>Portable Document Format</source>
-      <translation>이동식 문서 형식</translation>
-    </message>
-  </context>
-  <context>
     <name>Gui::TaskCommandLinkDialog</name>
     <message>
       <location filename="../TaskCommandLink.ui" line="14"/>
       <source>Insert</source>
       <translation>삽입</translation>
+    </message>
+  </context>
+  <context>
+    <name>FileFormat</name>
+    <message>
+      <location filename="../FreeCADGuiInit.py" line="567"/>
+      <source>Portable Document Format</source>
+      <translation>이동식 문서 형식</translation>
     </message>
   </context>
   <context>
@@ -14917,19 +14920,32 @@ treated as shortcut key sequence 'F, F'.</source>
   <context>
     <name>StdCmdAnnotationLabel</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1024"/>
+      <location filename="../CommandStd.cpp" line="1023"/>
       <source>Tools</source>
       <translation>도구</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1025"/>
+      <location filename="../CommandStd.cpp" line="1024"/>
       <source>Annotation Label</source>
       <translation>주석 레이블</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1026"/>
+      <location filename="../CommandStd.cpp" line="1025"/>
       <source>Creates a new annotation label at the picked location in the 3D view</source>
       <translation>3D 보기에서 지정한 위치에 새 주석 레이블을 만듭니다</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::PropertyMapEditor</name>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Key</source>
+      <translation>키</translation>
+    </message>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Value</source>
+      <translation>값</translation>
     </message>
   </context>
   <context>
@@ -14943,6 +14959,55 @@ treated as shortcut key sequence 'F, F'.</source>
       <location filename="../CommandFeat.cpp" line="242"/>
       <source>Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</source>
       <translation>선택한 객체의 억제 상태를 전환합니다. 억제된 객체는 삭제된 것처럼 동작합니다.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::Command</name>
+    <message>
+      <location filename="../Command.cpp" line="1071"/>
+      <source>Experimental</source>
+      <translation>실험적</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1073"/>
+      <source>EXPERIMENTAL: this command may change.</source>
+      <translation>실험적: 이 명령은 변경될 수 있습니다.</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1077"/>
+      <source>Development preview</source>
+      <translation>개발 미리보기</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1078"/>
+      <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
+      <translation>개발 미리보기: 이 명령은 변경되거나 제거될 수 있습니다.</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdOpenGroup</name>
+    <message>
+      <location filename="../CommandDoc.cpp" line="85"/>
+      <source>&amp;Open…</source>
+      <translation>열기(&amp;O)…</translation>
+    </message>
+    <message>
+      <location filename="../CommandDoc.cpp" line="86"/>
+      <source>Opens a document or imports files</source>
+      <translation>문서 또는 가져옵니다 파일 엽니다</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdSaveGroup</name>
+    <message>
+      <location filename="../CommandDoc.cpp" line="966"/>
+      <source>Save</source>
+      <translation>저장</translation>
+    </message>
+    <message>
+      <location filename="../CommandDoc.cpp" line="967"/>
+      <source>Saves the active document</source>
+      <translation>활성 문서 저장합니다</translation>
     </message>
   </context>
   <context>
@@ -14970,29 +15035,6 @@ treated as shortcut key sequence 'F, F'.</source>
       <location filename="../FileDialog.cpp" line="811"/>
       <source>Open</source>
       <translation>열기</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui::Command</name>
-    <message>
-      <location filename="../Command.cpp" line="1071"/>
-      <source>Experimental</source>
-      <translation>실험적</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1073"/>
-      <source>EXPERIMENTAL: this command may change.</source>
-      <translation>실험적: 이 명령은 변경될 수 있습니다.</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1077"/>
-      <source>Development preview</source>
-      <translation>개발 미리보기</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1078"/>
-      <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
-      <translation>개발 미리보기: 이 명령은 변경되거나 제거될 수 있습니다.</translation>
     </message>
   </context>
   <context>
@@ -15034,42 +15076,11 @@ treated as shortcut key sequence 'F, F'.</source>
     </message>
   </context>
   <context>
-    <name>Gui::PropertyMapEditor</name>
+    <name>Gui</name>
     <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Key</source>
-      <translation>키</translation>
-    </message>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Value</source>
-      <translation>값</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdOpenGroup</name>
-    <message>
-      <location filename="../CommandDoc.cpp" line="85"/>
-      <source>&amp;Open…</source>
-      <translation>열기(&amp;O)…</translation>
-    </message>
-    <message>
-      <location filename="../CommandDoc.cpp" line="86"/>
-      <source>Opens a document or imports files</source>
-      <translation>문서 또는 가져옵니다 파일 엽니다</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdSaveGroup</name>
-    <message>
-      <location filename="../CommandDoc.cpp" line="966"/>
-      <source>Save</source>
-      <translation>저장</translation>
-    </message>
-    <message>
-      <location filename="../CommandDoc.cpp" line="967"/>
-      <source>Saves the active document</source>
-      <translation>활성 문서 저장합니다</translation>
+      <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
+      <source>New parameter…</source>
+      <translation>새 매개변수…</translation>
     </message>
   </context>
   <context>
@@ -15144,14 +15155,6 @@ treated as shortcut key sequence 'F, F'.</source>
       <location filename="../propertyeditor/PropertyItem.cpp" line="4928"/>
       <source>Map</source>
       <translation>투사</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui</name>
-    <message>
-      <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
-      <source>New parameter…</source>
-      <translation>새 매개변수…</translation>
     </message>
   </context>
 </TS>

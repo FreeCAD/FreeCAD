@@ -709,10 +709,10 @@ Pri polotovare z ohraničujúceho kvádra objektu 'Base&apos; ide o prídavok ma
       <translation>Všetky objekty sa spracujú s rovnakými vlastnosťami operácie</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="72"/>
       <location filename="../panels/PropertyBag.ui" line="62"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="157"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="72"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="43"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="157"/>
       <source>Add</source>
       <translation>Pridať</translation>
     </message>
@@ -722,18 +722,30 @@ Pri polotovare z ohraničujúceho kvádra objektu 'Base&apos; ide o prídavok ma
       <translation>Zoznam operácií so základnou geometriou v aktuálnej úlohe</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="82"/>
       <location filename="../panels/PropertyBag.ui" line="48"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="167"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="82"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="53"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="167"/>
       <source>Remove</source>
       <translation>Odstrániť</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="92"/>
       <location filename="../panels/PageOpPocketExtEdit.ui" line="149"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="92"/>
       <source>Clear</source>
       <translation>Vymazať</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="39"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="52"/>
+      <source>Automatic</source>
+      <translation>Automaticky</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="44"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="57"/>
+      <source>Manual</source>
+      <translation>Ručne</translation>
     </message>
     <message>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="62"/>
@@ -815,16 +827,16 @@ Obnovením sa vymaže zoznam a pridajú sa všetky kruhové otvory modelu vhodn�
       <translation>Zoznam miest na spracovanie</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpProbeEdit.ui" line="26"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="134"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="24"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="134"/>
+      <location filename="../panels/PageOpProbeEdit.ui" line="26"/>
       <source>X</source>
       <translation>X</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpProbeEdit.ui" line="43"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="139"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="29"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="139"/>
+      <location filename="../panels/PageOpProbeEdit.ui" line="43"/>
       <source>Y</source>
       <translation>Y</translation>
     </message>
@@ -854,8 +866,8 @@ Obnovením sa vymaže zoznam a pridajú sa všetky kruhové otvory modelu vhodn�
       <translation>Upraviť</translation>
     </message>
     <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="39"/>
       <location filename="../panels/SetupGlobal.ui" line="36"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="39"/>
       <source>Start depth</source>
       <translation>Počiatočná hĺbka</translation>
     </message>
@@ -872,8 +884,8 @@ Obnovením sa vymaže zoznam a pridajú sa všetky kruhové otvory modelu vhodn�
       <translation>Použiť hodnotu Z vybraného prvku ako počiatočnú hĺbku operácie</translation>
     </message>
     <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="85"/>
       <location filename="../panels/SetupGlobal.ui" line="52"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="85"/>
       <source>Final depth</source>
       <translation>Konečná hĺbka</translation>
     </message>
@@ -915,8 +927,8 @@ Obnovením sa vymaže zoznam a pridajú sa všetky kruhové otvory modelu vhodn�
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="190"/>
-      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
       <location filename="../panels/SetupGlobal.ui" line="68"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
       <source>Step down</source>
       <translation>Hĺbkový krok</translation>
     </message>
@@ -1012,8 +1024,8 @@ Tvar nástroja: najbezpečnejšia - kontroluje odstup podľa prierezu nástroja
       <translation>Min. priemer</translation>
     </message>
     <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="318"/>
+      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
       <source>Max diameter</source>
       <translation>Maximálny priemer</translation>
     </message>
@@ -1085,6 +1097,11 @@ Väčšie hodnoty (viac vpravo) zrýchlia výpočet; menšie hodnoty (viac vľav
       <location filename="../panels/PageToolControllerEdit.ui" line="33"/>
       <source>Tool controller</source>
       <translation>Kontrola nástrojov</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageToolControllerEdit.ui" line="54"/>
+      <source>The coolant mode to be used for this operation</source>
+      <translation>Režim chladenia použitý pri tejto operácii</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="38"/>
@@ -1173,13 +1190,6 @@ Väčšie hodnoty (viac vpravo) zrýchlia výpočet; menšie hodnoty (viac vľav
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="354"/>
       <source>Minimum acceptable entry diameter, as a percentage of the tool diameter.</source>
       <translation>Najmenší povolený priemer vstupu v percentách priemeru nástroja.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="20"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="29"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="35"/>
-      <source>Strategy</source>
-      <translation>Stratégia</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="49"/>
@@ -1347,8 +1357,8 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="33"/>
-      <location filename="../panels/PageOpDeburrEdit.ui" line="49"/>
       <location filename="../panels/PageOpThreadMillingEdit.ui" line="140"/>
+      <location filename="../panels/PageOpDeburrEdit.ui" line="49"/>
       <source>Direction</source>
       <translation>Smer</translation>
     </message>
@@ -1526,10 +1536,11 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Popisok</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="440"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="56"/>
-      <source>Keep tool down</source>
-      <translation>Ponechať nástroj v zábere</translation>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="35"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="20"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="29"/>
+      <source>Strategy</source>
+      <translation>Stratégia</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="43"/>
@@ -1542,9 +1553,64 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Rezanie závitu</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="56"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="440"/>
+      <source>Keep tool down</source>
+      <translation>Ponechať nástroj v zábere</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="68"/>
       <source>Peck</source>
       <translation>Prerušované vŕtanie</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="85"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
+      <source>Extend depth</source>
+      <translation>Predĺžiť hĺbku</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="112"/>
+      <source>Retract</source>
+      <translation>Vytiahnutie</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
+      <source>Chip break</source>
+      <translation>Lámanie triesky</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="125"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="32"/>
+      <source>Dwell</source>
+      <translation>Prebývať</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="14"/>
+      <source>Form</source>
+      <translation>Forma</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="78"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="25"/>
+      <source>Time</source>
+      <translation>čas</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="45"/>
+      <source>Tap tip</source>
+      <translation>Hrot závitníka</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="50"/>
+      <source>2x tap tip</source>
+      <translation>2x hrot závitníka</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="100"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="40"/>
+      <source>None</source>
+      <translation>Žiadny</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="105"/>
@@ -1565,55 +1631,6 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <location filename="../panels/PageOpDrillingEdit.ui" line="145"/>
       <source>Peck retract</source>
       <translation>Vytiahnutie po kroku vŕtania</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="85"/>
-      <source>Extend depth</source>
-      <translation>Predĺžiť hĺbku</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="112"/>
-      <source>Retract</source>
-      <translation>Vytiahnutie</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
-      <source>Chip break</source>
-      <translation>Lámanie triesky</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="32"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="125"/>
-      <source>Dwell</source>
-      <translation>Prebývať</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="14"/>
-      <source>Form</source>
-      <translation>Forma</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="25"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="78"/>
-      <source>Time</source>
-      <translation>čas</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="45"/>
-      <source>Tap tip</source>
-      <translation>Hrot závitníka</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="50"/>
-      <source>2x tap tip</source>
-      <translation>2x hrot závitníka</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="40"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="100"/>
-      <source>None</source>
-      <translation>Žiadny</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="166"/>
@@ -1763,11 +1780,132 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Hraničný tvar</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="86"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="62"/>
+      <source>°</source>
+      <translation>°</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
+      <source>Ignore holes</source>
+      <translation>Ignorovať otvory</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="29"/>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="39"/>
       <location filename="../panels/PageOpMillFacingEdit.ui" line="45"/>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="29"/>
       <source>Cut Mode</source>
       <translation>Režim strihu</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
+      <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
+      <translation>Súbežné: rotačná os postupuje v kladnom smere. Nesúbežné: rotačná os postupuje v zápornom smere. Ovplyvňuje znamienko A pri pohyboch v zábere. Vyberte smer podľa toho, ako fréza na vašom stroji zaberá do materiálu.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
+      <source>Cut Pattern</source>
+      <translation>Vzor obrábania</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
+      <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
+      <translation>Špirála: spojitý pohyb po skrutkovici — najrýchlejší a s najplynulejším povrchom. Rovnobežné: axiálne cikcak zábery s uhlovým krokom. Prstence: celé otáčky s axiálnym krokom. Všetky tri vytvárajú plynulý 4-osový pohyb XYZA.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
+      <source>Feed Mode</source>
+      <translation>Režim posuvu</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
+      <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
+      <translation>Spôsob interpretácie hodnoty 'HorizFeed&apos; v nastavení nástroja. Len axiálny: pri každom reze zapíše F=HorizFeed; rotačná os sa riadi vlastným výpočtom v 'riadiacom systéme&apos; — hodnoty F v G-kóde sú konštantné. Povrchová rýchlosť: upraví F pre každý pohyb tak, aby bod dotyku frézy udržal posuv HorizFeed (mm/min) pozdĺž povrchu — F = HorizFeed × 360 / (2π·r). Hodnota F sa mení podľa polomeru a je obmedzená maximálnym posuvom.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
+      <source>Start X</source>
+      <translation>Začiatočné X</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
+      <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
+      <translation>Začiatočná poloha pozdĺž rotačnej osi (mm). Určuje dolnú hranicu obrábanej oblasti.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
+      <source>Stop X</source>
+      <translation>Koncové X</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
+      <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
+      <translation>Koncová poloha pozdĺž rotačnej osi (mm). Musí byť väčšia ako začiatočné X.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
+      <source>Start Angle</source>
+      <translation>Začiatočný uhol</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
+      <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
+      <translation>Začiatočná uhlová poloha (v stupňoch, bez prepočtu na jednu otáčku). Určuje začiatok otáčania a umožňuje obrábať aj menej ako jednu otáčku.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
+      <source>Stop Angle</source>
+      <translation>Koncový uhol</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
+      <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
+      <translation>Koncová uhlová poloha (v stupňoch, bez prepočtu na jednu otáčku). Hodnota 360 pokrýva celú otáčku. Ak prekročí 'limity rotačnej osi&apos; stroja, pri vykonaní sa zobrazí upozornenie.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
+      <source>Step Over</source>
+      <translation>Bočný krok</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
+      <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
+      <translation>Axiálny posun za celú otáčku (mm). Pri špirále ide o stúpanie. Pri prstencoch o ich rozstup. Pri rovnobežných záberoch určuje aj uhlový krok, vypočítaný ako StepOver / max_radius.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
+      <source>Angular Resolution</source>
+      <translation>Uhlové rozlíšenie</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
+      <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
+      <translation>Hustota uhlového vzorkovania v smere obrábania (v stupňoch). Menšia hodnota znamená hladší povrch, ale viac G-kódu; bežný rozsah je 5–15°.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
+      <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
+      <translation>Prídavok materiálu ponechaný na stenách. Pre dokončovací prídavok použite malú kladnú hodnotu; 0 obrába priamo na povrch.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
+      <source>Max Feed</source>
+      <translation>Maximálny posuv</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
+      <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
+      <translation>Horná hranica výslednej rýchlosti rotačného posuvu zapisovanej pri pohyboch v zábere (mm/min). Bráni neobmedzenému zrýchleniu rotačnej osi pri približovaní k osi otáčania. 0 = nenastavené; použije sa max(HorizRapid, VertRapid, 1000). Ak je režim posuvu nastavený na povrchovú rýchlosť, posuv po povrchu sa zníži, aby rotačná os neprekročila limit; prípady obmedzenia sa zhrnú v denníku na konci dráhy.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
+      <source>Restrict to Selected Faces</source>
+      <translation>Obmedziť na vybrané plochy</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
+      <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
+      <translation>Ak je voľba zapnutá, dráha sa obmedzí na premietnutú oblasť (axiálnu a uhlovú) vybraných plôch dielu. Inak pokryje celý rozsah od začiatočného po koncové X a od začiatočného po koncový uhol.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="73"/>
@@ -1790,15 +1928,10 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Nástroj a jeho nastavenia, ktoré sa majú použiť na túto operáciu</translation>
     </message>
     <message>
-      <location filename="../panels/PageToolControllerEdit.ui" line="47"/>
       <location filename="../panels/SetupGlobal.ui" line="261"/>
+      <location filename="../panels/PageToolControllerEdit.ui" line="47"/>
       <source>Coolant mode</source>
       <translation>Režim chladenia</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageToolControllerEdit.ui" line="54"/>
-      <source>The coolant mode to be used for this operation</source>
-      <translation>Režim chladenia použitý pri tejto operácii</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="79"/>
@@ -1807,94 +1940,17 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Uhol</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
-      <source>Start at</source>
-      <translation>Začať v</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
-      <source>Sorting</source>
-      <translation>Zoraďovanie</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="86"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="62"/>
-      <source>°</source>
-      <translation>°</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
-      <source>%</source>
-      <translation>%</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
-      <source>Finishing passes</source>
-      <translation>Dokončovacie zábery</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
-      <source>Finishing offset</source>
-      <translation>Dokončovacie odsadenie</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
-      <source>Radial stock to leave</source>
-      <translation>Radiálny prídavok materiálu</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
-      <source>Retract threshold</source>
-      <translation>Prahová hodnota vytiahnutia</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
-      <source>Finishing one step down</source>
-      <translation>Dokončiť v jednom hĺbkovom kroku</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
-      <source>Ignore holes</source>
-      <translation>Ignorovať otvory</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="228"/>
       <source>Specify if this operation uses a starting point</source>
       <translation>Zadajte, či táto operácia používa počiatočný bod</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="204"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="415"/>
       <source>Use start point</source>
       <translation>Použiť počiatočný bod</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="238"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="211"/>
-      <source>Set picked point as start point</source>
-      <translation>Nastaviť vybraný bod ako počiatočný</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="214"/>
@@ -1902,8 +1958,8 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Obrobiť hrany</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="221"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="241"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="221"/>
       <source>Use rest machining</source>
       <translation>Použiť obrábanie zvyškového materiálu</translation>
     </message>
@@ -1978,9 +2034,56 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Spracovať kružnice</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
+      <source>Start at</source>
+      <translation>Začať v</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
+      <source>Sorting</source>
+      <translation>Zoraďovanie</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
+      <source>Radial stock to leave</source>
+      <translation>Radiálny prídavok materiálu</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
+      <source>Retract threshold</source>
+      <translation>Prahová hodnota vytiahnutia</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="87"/>
       <source>Toggle retract threshold between 0 and tool diameter</source>
       <translation>Prepne prahovú hodnotu vytiahnutia medzi 0 a priemerom nástroja</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
+      <source>Finishing passes</source>
+      <translation>Dokončovacie zábery</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
+      <source>Finishing offset</source>
+      <translation>Dokončovacie odsadenie</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
+      <source>Finishing one step down</source>
+      <translation>Dokončiť v jednom hĺbkovom kroku</translation>
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="176"/>
@@ -1996,6 +2099,12 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <location filename="../panels/PageOpProfileFullEdit.ui" line="197"/>
       <source>Use longest edge</source>
       <translation>Použiť najdlhšiu hranu</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="211"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="238"/>
+      <source>Set picked point as start point</source>
+      <translation>Nastaviť vybraný bod ako počiatočný</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="88"/>
@@ -2088,9 +2197,9 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Nastavte vzor obrábania pre operáciu</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="51"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="59"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
       <location filename="../panels/PageOpSlotEdit.ui" line="306"/>
       <source>Layer mode</source>
       <translation>Režim vrstiev</translation>
@@ -2126,8 +2235,8 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Pozitívny predlžuje koniec cesty, negatívny skracuje</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="74"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="58"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="74"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth</source>
       <translation>Dokončite operáciu jedným prechodom v hĺbke alebo viacerými prechodmi do konečnej hĺbky</translation>
     </message>
@@ -2147,19 +2256,14 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Obrátený smer rezu</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
-      <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
-      <translation>Vyberte algoritmus: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; alebo &apos;Experimental&apos; (bez OCL).</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="43"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="23"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="43"/>
       <source>Bounding box</source>
       <translation>Ohraničujúci kváder</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="55"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="30"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="55"/>
       <source>Select the overall boundary for the operation</source>
       <translation>Vyberte celkové ohraničenie operácie</translation>
     </message>
@@ -2174,51 +2278,16 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Rovinné: 3D skenovanie povrchu po rovine. Rotačné: rotačné skenovanie so 4. osou.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="23"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="65"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="39"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="23"/>
       <source>Cut pattern</source>
       <translation>Vzor obrábania</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="31"/>
-      <location filename="../panels/PageOpSlotEdit.ui" line="322"/>
-      <source>Bidirectional</source>
-      <translation>Obojsmerná</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="36"/>
-      <location filename="../panels/PageOpSlotEdit.ui" line="317"/>
-      <source>Directional</source>
-      <translation>Jednosmerná</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="52"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="39"/>
-      <source>Automatic</source>
-      <translation>Automaticky</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="57"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="44"/>
-      <source>Manual</source>
-      <translation>Ručne</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="79"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="81"/>
-      <source>Reverse</source>
-      <translation>Naspäť</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="86"/>
-      <source>Approximation</source>
-      <translation>Aproximácia</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="72"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
       <source>Set the geometric clearing pattern to use for the operation</source>
       <translation>Nastavte geometrický vzor odoberania materiálu pre operáciu</translation>
     </message>
@@ -2270,13 +2339,8 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Linky rezacieho nástroja sú vytvorené rovnobežne s touto osou.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
-      <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
-      <translation>Bočná vzdialenosť*, o ktorú sa nástroj posunie medzi po sebe idúcimi zábermi (*percento hodnoty 'priemer nástroja&apos;).</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="165"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
       <source>Set the Z-axis depth offset from the target surface</source>
       <translation>Nastavte odsadenie hĺbky v osi Z od cieľového povrchu</translation>
     </message>
@@ -2286,9 +2350,9 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Zapnite, ak zadávate počiatočný bod</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="234"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="447"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <source>Optimize linear paths</source>
       <translation>Optimalizovať lineárne dráhy</translation>
     </message>
@@ -2308,24 +2372,32 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Optimalizovať prechody medzi zábermi</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="158"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="211"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="158"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>Nastavte rozlíšenie vzorkovania. Menšie hodnoty rýchlo predlžujú čas spracovania.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
-      <source>Min Sample interval</source>
-      <translation>Minimálny interval vzorkovania</translation>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
+      <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
+      <translation>Bočná vzdialenosť*, o ktorú sa nástroj posunie medzi po sebe idúcimi zábermi (*percento hodnoty 'priemer nástroja&apos;).</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="175"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>Nastavte najmenší interval vzorkovania. Menšie hodnoty výrazne predlžujú spracovanie.</translation>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
+      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
+      <source>%</source>
+      <translation>%</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="231"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>Povoliť optimalizáciu lineárnych dráh (kolineárne body). Odstraňuje nepotrebné kolineárne body z výstupu G-kódu.</translation>
     </message>
@@ -2340,20 +2412,25 @@ Neovplyvňuje rozstup bodov dráhy nástroja (interval vzorkovania).</translatio
       <translation>Odsadenie hĺbky</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="226"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
       <source>Boundary adjustment</source>
       <translation>Úprava hraníc</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="175"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="331"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
       <location filename="../panels/PageOpHelixEdit.ui" line="114"/>
       <source>Step over</source>
       <translation>Preskočiť</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
+      <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
+      <translation>Vyberte algoritmus: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; alebo &apos;Experimental&apos; (bez OCL).</translation>
     </message>
     <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="136"/>
@@ -2363,9 +2440,19 @@ A step over of 100% results in no overlap between two different cycles.</source>
       <translation>Miera, o ktorú je nástroj bočne posunutý v každom cykle vzoru, špecifikovaný v percentách priemeru nástroja. Prekročenie o 100 % nevedie k žiadnemu prekrývaniu dvoch rôznych cyklov.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
+      <source>Min Sample interval</source>
+      <translation>Minimálny interval vzorkovania</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="175"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>Nastavte najmenší interval vzorkovania. Menšie hodnoty výrazne predlžujú spracovanie.</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="204"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="154"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
       <source>Sample interval</source>
       <translation>Interval vzorky</translation>
     </message>
@@ -2504,8 +2591,8 @@ Predvolená hodnota: 3 mm</translation>
       <translation>Orientácia</translation>
     </message>
     <message>
-      <location filename="../panels/ToolEditor.ui" line="43"/>
       <location filename="../panels/PageOpThreadMillingEdit.ui" line="40"/>
+      <location filename="../panels/ToolEditor.ui" line="43"/>
       <source>Type</source>
       <translation>Typ</translation>
     </message>
@@ -2540,8 +2627,8 @@ Predvolená hodnota: 3 mm</translation>
       <translation>TPI</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpThreadMillingEdit.ui" line="120"/>
       <location filename="../panels/SetupGlobal.ui" line="24"/>
+      <location filename="../panels/PageOpThreadMillingEdit.ui" line="120"/>
       <source>Operation</source>
       <translation>Operácia</translation>
     </message>
@@ -2764,139 +2851,26 @@ Ak je väčší, ako umožňuje tvar mostíka, výsledkom bude oblý vrchlík.</
       <translation>Generovanie značiek</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="31"/>
+      <location filename="../panels/PageOpSlotEdit.ui" line="322"/>
+      <source>Bidirectional</source>
+      <translation>Obojsmerná</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="36"/>
+      <location filename="../panels/PageOpSlotEdit.ui" line="317"/>
+      <source>Directional</source>
+      <translation>Jednosmerná</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpEngraveEdit.ui" line="65"/>
       <source>Start at vertex</source>
       <translation>Začať vo vrchole</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
-      <source>Clearing Pattern</source>
-      <translation>Vzor odoberania materiálu</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
-      <source>Pass Extension</source>
-      <translation>Predĺženie záberu</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="134"/>
-      <source>Stock Extension</source>
-      <translation>Rozšírenie polotovaru</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
-      <source>Axial stock to leave</source>
-      <translation>Axiálny prídavok materiálu</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
-      <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
-      <translation>Súbežné: rotačná os postupuje v kladnom smere. Nesúbežné: rotačná os postupuje v zápornom smere. Ovplyvňuje znamienko A pri pohyboch v zábere. Vyberte smer podľa toho, ako fréza na vašom stroji zaberá do materiálu.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
-      <source>Cut Pattern</source>
-      <translation>Vzor obrábania</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
-      <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
-      <translation>Špirála: spojitý pohyb po skrutkovici — najrýchlejší a s najplynulejším povrchom. Rovnobežné: axiálne cikcak zábery s uhlovým krokom. Prstence: celé otáčky s axiálnym krokom. Všetky tri vytvárajú plynulý 4-osový pohyb XYZA.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
-      <source>Feed Mode</source>
-      <translation>Režim posuvu</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
-      <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
-      <translation>Spôsob interpretácie hodnoty 'HorizFeed&apos; v nastavení nástroja. Len axiálny: pri každom reze zapíše F=HorizFeed; rotačná os sa riadi vlastným výpočtom v 'riadiacom systéme&apos; — hodnoty F v G-kóde sú konštantné. Povrchová rýchlosť: upraví F pre každý pohyb tak, aby bod dotyku frézy udržal posuv HorizFeed (mm/min) pozdĺž povrchu — F = HorizFeed × 360 / (2π·r). Hodnota F sa mení podľa polomeru a je obmedzená maximálnym posuvom.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
-      <source>Start X</source>
-      <translation>Začiatočné X</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
-      <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
-      <translation>Začiatočná poloha pozdĺž rotačnej osi (mm). Určuje dolnú hranicu obrábanej oblasti.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
-      <source>Stop X</source>
-      <translation>Koncové X</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
-      <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
-      <translation>Koncová poloha pozdĺž rotačnej osi (mm). Musí byť väčšia ako začiatočné X.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
-      <source>Start Angle</source>
-      <translation>Začiatočný uhol</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
-      <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
-      <translation>Začiatočná uhlová poloha (v stupňoch, bez prepočtu na jednu otáčku). Určuje začiatok otáčania a umožňuje obrábať aj menej ako jednu otáčku.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
-      <source>Stop Angle</source>
-      <translation>Koncový uhol</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
-      <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
-      <translation>Koncová uhlová poloha (v stupňoch, bez prepočtu na jednu otáčku). Hodnota 360 pokrýva celú otáčku. Ak prekročí 'limity rotačnej osi&apos; stroja, pri vykonaní sa zobrazí upozornenie.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
-      <source>Step Over</source>
-      <translation>Bočný krok</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
-      <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
-      <translation>Axiálny posun za celú otáčku (mm). Pri špirále ide o stúpanie. Pri prstencoch o ich rozstup. Pri rovnobežných záberoch určuje aj uhlový krok, vypočítaný ako StepOver / max_radius.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
-      <source>Angular Resolution</source>
-      <translation>Uhlové rozlíšenie</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
-      <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
-      <translation>Hustota uhlového vzorkovania v smere obrábania (v stupňoch). Menšia hodnota znamená hladší povrch, ale viac G-kódu; bežný rozsah je 5–15°.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
-      <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
-      <translation>Prídavok materiálu ponechaný na stenách. Pre dokončovací prídavok použite malú kladnú hodnotu; 0 obrába priamo na povrch.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
-      <source>Max Feed</source>
-      <translation>Maximálny posuv</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
-      <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
-      <translation>Horná hranica výslednej rýchlosti rotačného posuvu zapisovanej pri pohyboch v zábere (mm/min). Bráni neobmedzenému zrýchleniu rotačnej osi pri približovaní k osi otáčania. 0 = nenastavené; použije sa max(HorizRapid, VertRapid, 1000). Ak je režim posuvu nastavený na povrchovú rýchlosť, posuv po povrchu sa zníži, aby rotačná os neprekročila limit; prípady obmedzenia sa zhrnú v denníku na konci dráhy.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
-      <source>Restrict to Selected Faces</source>
-      <translation>Obmedziť na vybrané plochy</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
-      <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
-      <translation>Ak je voľba zapnutá, dráha sa obmedzí na premietnutú oblasť (axiálnu a uhlovú) vybraných plôch dielu. Inak pokryje celý rozsah od začiatočného po koncové X a od začiatočného po koncový uhol.</translation>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="86"/>
+      <source>Approximation</source>
+      <translation>Aproximácia</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="20"/>
@@ -2946,6 +2920,32 @@ Znak ! na začiatku riadka vypne spracovanie daného riadka. Napr.
       <location filename="../panels/PageOpCustomEdit.ui" line="86"/>
       <source>Enter the filename containing the G-code</source>
       <translation>Zadajte názov súboru s G-kódom</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
+      <source>Clearing Pattern</source>
+      <translation>Vzor odoberania materiálu</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="81"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="79"/>
+      <source>Reverse</source>
+      <translation>Naspäť</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
+      <source>Pass Extension</source>
+      <translation>Predĺženie záberu</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="134"/>
+      <source>Stock Extension</source>
+      <translation>Rozšírenie polotovaru</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
+      <source>Axial stock to leave</source>
+      <translation>Axiálny prídavok materiálu</translation>
     </message>
   </context>
   <context>
@@ -3538,15 +3538,15 @@ Nulová hodnota vypne zvýrazňovanie syntaxe G-kódu.</translation>
       <translation>Osová mapa Dressup</translation>
     </message>
     <message>
-      <location filename="../panels/AxisMapEdit.ui" line="20"/>
-      <location filename="../panels/HoldingTagsEdit.ui" line="288"/>
-      <source>Radius</source>
-      <translation>Polomer</translation>
-    </message>
-    <message>
       <location filename="../panels/AxisMapEdit.ui" line="40"/>
       <source>Invert Direction</source>
       <translation>Obrátiť smer</translation>
+    </message>
+    <message>
+      <location filename="../panels/HoldingTagsEdit.ui" line="288"/>
+      <location filename="../panels/AxisMapEdit.ui" line="20"/>
+      <source>Radius</source>
+      <translation>Polomer</translation>
     </message>
     <message>
       <location filename="../panels/AxisMapEdit.ui" line="30"/>
@@ -3559,8 +3559,8 @@ Nulová hodnota vypne zvýrazňovanie syntaxe G-kódu.</translation>
       <translation>Odľahčenia rohov</translation>
     </message>
     <message>
-      <location filename="../panels/ZCorrectEdit.ui" line="35"/>
       <location filename="../panels/DogboneEdit.ui" line="35"/>
+      <location filename="../panels/ZCorrectEdit.ui" line="35"/>
       <source>Dressup</source>
       <translation>Obliecť sa</translation>
     </message>
@@ -3864,28 +3864,38 @@ Nulová hodnota vypne zvýrazňovanie syntaxe G-kódu.</translation>
     <name>TaskPathSimulator</name>
     <message>
       <location filename="../panels/TaskPathCamoticsSim.ui" line="14"/>
-      <location filename="../panels/TaskPathSimulator.ui" line="14"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="14"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="14"/>
       <source>Path Simulator</source>
       <translation>Simulátor cesty</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="229"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="31"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="229"/>
       <source>Accuracy</source>
       <translation>Presnosť</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="278"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="86"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="278"/>
       <source>Job</source>
       <translation>Úloha</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="55"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="103"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="55"/>
       <source>Activate/resume simulation</source>
       <translation>Spustiť alebo obnoviť simuláciu</translation>
+    </message>
+    <message>
+      <location filename="../panels/TaskCAMSimulator.ui" line="127"/>
+      <source>Set default state in accordance with operations visibility</source>
+      <translation>Nastaviť predvolený stav podľa viditeľnosti operácií</translation>
+    </message>
+    <message>
+      <location filename="../panels/TaskCAMSimulator.ui" line="130"/>
+      <source>Follow operations visibility</source>
+      <translation>Sledovať viditeľnosť operácií</translation>
     </message>
     <message>
       <location filename="../panels/TaskPathSimulator.ui" line="35"/>
@@ -3898,8 +3908,8 @@ Nulová hodnota vypne zvýrazňovanie syntaxe G-kódu.</translation>
       <translation>Zastaviť</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="58"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="106"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="58"/>
       <source>Play</source>
       <translation>Spustiť</translation>
     </message>
@@ -3963,16 +3973,6 @@ Nulová hodnota vypne zvýrazňovanie syntaxe G-kódu.</translation>
       <source>New CAMotics File</source>
       <translation>Nový súbor CAMotics</translation>
     </message>
-    <message>
-      <location filename="../panels/TaskCAMSimulator.ui" line="127"/>
-      <source>Set default state in accordance with operations visibility</source>
-      <translation>Nastaviť predvolený stav podľa viditeľnosti operácií</translation>
-    </message>
-    <message>
-      <location filename="../panels/TaskCAMSimulator.ui" line="130"/>
-      <source>Follow operations visibility</source>
-      <translation>Sledovať viditeľnosť operácií</translation>
-    </message>
   </context>
   <context>
     <name>pathEdit</name>
@@ -3982,45 +3982,45 @@ Nulová hodnota vypne zvýrazňovanie syntaxe G-kódu.</translation>
       <translation>Úprava úlohy</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1329"/>
+      <location filename="../panels/PathEdit.ui" line="1326"/>
       <source>General</source>
       <translation>Všeobecné</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1347"/>
+      <location filename="../panels/PathEdit.ui" line="1344"/>
       <source>Job</source>
       <translation>Úloha</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1353"/>
+      <location filename="../panels/PathEdit.ui" line="1350"/>
       <source>Label</source>
       <translation>Označenie</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="357"/>
-      <location filename="../panels/PathEdit.ui" line="1365"/>
+      <location filename="../panels/PathEdit.ui" line="354"/>
+      <location filename="../panels/PathEdit.ui" line="1362"/>
       <source>Model</source>
       <translation>Model</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1393"/>
-      <location filename="../panels/PathEdit.ui" line="1843"/>
-      <location filename="../panels/PathEdit.ui" line="2094"/>
+      <location filename="../panels/PathEdit.ui" line="1390"/>
+      <location filename="../panels/PathEdit.ui" line="1840"/>
+      <location filename="../panels/PathEdit.ui" line="2091"/>
       <source>Edit</source>
       <translation>Upraviť</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1405"/>
+      <location filename="../panels/PathEdit.ui" line="1402"/>
       <source>Description</source>
       <translation>Popis</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1422"/>
+      <location filename="../panels/PathEdit.ui" line="1419"/>
       <source>Output</source>
       <translation>Výstup</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1465"/>
+      <location filename="../panels/PathEdit.ui" line="1462"/>
       <source>Enter a path and optionally file name (see below) to be used as the default for the post processor export.
 The following substitutions are performed before the name is resolved at the time of the post processing:
 Substitution allows the following:
@@ -4073,27 +4073,27 @@ Tento príklad uloží všetky súbory s rovnakým názvom ako dokument do prie�
 Pravidlá riešenia konfliktov názvov nájdete nižšie v nastavení ukladania súborov.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1503"/>
+      <location filename="../panels/PathEdit.ui" line="1500"/>
       <source>Processor</source>
       <translation>Procesor</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1513"/>
+      <location filename="../panels/PathEdit.ui" line="1510"/>
       <source>Arguments</source>
       <translation>Parametre</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1533"/>
+      <location filename="../panels/PathEdit.ui" line="1530"/>
       <source>Work Coordinate Systems</source>
       <translation>Pracovné súradnicové systémysúradnicový</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1552"/>
+      <location filename="../panels/PathEdit.ui" line="1549"/>
       <source>Systems</source>
       <translation>Systém</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1539"/>
+      <location filename="../panels/PathEdit.ui" line="1536"/>
       <source>Ordering by Fixture, will cause all operations to be performed in the first coordinate system before switching to the second. Then all operations will be performed there in the same order.
 
 This is useful if the operator can safely load work into one coordinate system while the machine is doing work in another.
@@ -4110,14 +4110,14 @@ Zoradenie podľa nástroja minimalizuje počet výmen nástrojov. Po výmene sa 
 Pri zoradení podľa operácie sa každá operácia vykoná vo všetkých súradnicových systémoch pred prechodom na ďalšiu. Je to užitočné najmä s voľbou &apos;rozdeliť výstup&apos;, a to aj pri jedinom pracovnom súradnicovom systéme, pretože každú operáciu zapíše do samostatného súboru.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1578"/>
+      <location filename="../panels/PathEdit.ui" line="1575"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Work Coordinate Systems&lt;/span&gt; also called &lt;span style=&quot; font-style:italic;&quot;&gt;Work Offsets&lt;/span&gt;, &lt;span style=&quot; font-style:italic;&quot;&gt;Fixture Offsets&lt;/span&gt;, or &lt;span style=&quot; font-style:italic;&quot;&gt;Fixtures &lt;/span&gt;are useful for building efficient production jobs where the same part is done many times on the machine.
 FreeCAD has no knowledge of where a particular coordinate system exists within the machine coordinate system so adding additional coordinate systems to your job will have no visual change within your job. It will, however, change your G-code output. The exact way in which the output is affected is controlled by the &apos;order by&apos; setting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Pracovné súradnicové systémy&lt;/span&gt; nazývané aj &lt;span style=&quot; font-style:italic;&quot;&gt;posuny pracovných súradníc&lt;/span&gt;, &lt;span style=&quot; font-style:italic;&quot;&gt;posuny upnutia&lt;/span&gt;, alebo &lt;span style=&quot; font-style:italic;&quot;&gt;upnutia &lt;/span&gt;pomáhajú pripraviť výrobné úlohy, pri ktorých stroj opakovane obrába rovnaký diel.
 FreeCAD nepozná polohu pracovného súradnicového systému v súradniciach stroja. Pridanie ďalších súradnicových systémov preto nezmení zobrazenie úlohy, ale zmení výstupný G-kód. Spôsob zmeny určuje nastavenie &apos;zoradiť podľa&apos;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1733"/>
+      <location filename="../panels/PathEdit.ui" line="1730"/>
       <source>Split Output</source>
       <translation>Delený výstup</translation>
     </message>
@@ -4133,7 +4133,7 @@ FreeCAD nepozná polohu pracovného súradnicového systému v súradniciach str
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="45"/>
-      <location filename="../panels/PathEdit.ui" line="378"/>
+      <location filename="../panels/PathEdit.ui" line="375"/>
       <source>Stock</source>
       <translation>Zásoba</translation>
     </message>
@@ -4143,22 +4143,22 @@ FreeCAD nepozná polohu pracovného súradnicového systému v súradniciach str
       <translation>Obnoviť</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1458"/>
+      <location filename="../panels/PathEdit.ui" line="1455"/>
       <source>Output file</source>
       <translation>Výstupný súbor</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1520"/>
+      <location filename="../panels/PathEdit.ui" line="1517"/>
       <source>Optional arguments passed to the post processor. The arguments are specific for each post processor, please see its documentation for details.</source>
       <translation>Voliteľné argumenty odovzdané postprocesoru. Pre každý postprocesor sa líšia. Podrobnosti nájdete v jeho dokumentácii.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1559"/>
+      <location filename="../panels/PathEdit.ui" line="1556"/>
       <source>Order by</source>
       <translation>Zoradiť podľa</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1721"/>
+      <location filename="../panels/PathEdit.ui" line="1718"/>
       <source>If multiple coordinate systems are in use, setting this to TRUE will cause the G-code to be written to multiple output files as controlled by the &apos;order by&apos; property. For example, if ordering by fixture, the first output file will be for the first fixture and separate file for the second.</source>
       <translation>Pri viacerých súradnicových systémoch nastavenie TRUE zapíše G-kód do viacerých výstupných súborov podľa vlastnosti &apos;zoradiť podľa&apos;. Pri zoradení podľa upnutia bude napríklad prvý súbor pre prvé upnutie a druhý v samostatnom súbore.</translation>
     </message>
@@ -4183,128 +4183,128 @@ FreeCAD nepozná polohu pracovného súradnicového systému v súradniciach str
       <translation>Použiť existujúce teleso</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="299"/>
+      <location filename="../panels/PathEdit.ui" line="296"/>
       <source>Assign stock material</source>
       <translation>Priradiť materiál polotovaru</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="135"/>
+      <location filename="../panels/PathEdit.ui" line="132"/>
       <source>Ext. X</source>
       <translation>Ext. X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="162"/>
+      <location filename="../panels/PathEdit.ui" line="159"/>
       <source>Ext. Y</source>
       <translation>Ext. Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="189"/>
+      <location filename="../panels/PathEdit.ui" line="186"/>
       <source>Ext. Z</source>
       <translation>Ext. Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="232"/>
+      <location filename="../panels/PathEdit.ui" line="229"/>
       <source>Radius</source>
       <translation>Polomer</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="242"/>
-      <location filename="../panels/PathEdit.ui" line="278"/>
+      <location filename="../panels/PathEdit.ui" line="239"/>
+      <location filename="../panels/PathEdit.ui" line="275"/>
       <source>Height</source>
       <translation>Výška</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="258"/>
+      <location filename="../panels/PathEdit.ui" line="255"/>
       <source>Length</source>
       <translation>Dĺžka</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="268"/>
+      <location filename="../panels/PathEdit.ui" line="265"/>
       <source>Width</source>
       <translation>Šírka</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="418"/>
+      <location filename="../panels/PathEdit.ui" line="415"/>
       <source>Move to Origin</source>
       <translation>Presunúť na Pôvod</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="439"/>
+      <location filename="../panels/PathEdit.ui" line="436"/>
       <source>Set Origin</source>
       <translation>Nastavte pôvod</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="505"/>
+      <location filename="../panels/PathEdit.ui" line="502"/>
       <source>X-Axis</source>
       <translation>Os X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="526"/>
+      <location filename="../panels/PathEdit.ui" line="523"/>
       <source>Y-Axis</source>
       <translation>Os Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="547"/>
+      <location filename="../panels/PathEdit.ui" line="544"/>
       <source>Z-Axis</source>
       <translation>Os Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="568"/>
+      <location filename="../panels/PathEdit.ui" line="565"/>
       <source>X=0</source>
       <translation>X=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="578"/>
+      <location filename="../panels/PathEdit.ui" line="575"/>
       <source>Y=0</source>
       <translation>Y=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="588"/>
+      <location filename="../panels/PathEdit.ui" line="585"/>
       <source>Z=0</source>
       <translation>Z=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1090"/>
+      <location filename="../panels/PathEdit.ui" line="1087"/>
       <source>Compound</source>
       <translation>Zloženie</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1150"/>
+      <location filename="../panels/PathEdit.ui" line="1147"/>
       <source>Default values</source>
       <translation>Predvolené hodnoty</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1162"/>
+      <location filename="../panels/PathEdit.ui" line="1159"/>
       <source>Start depth</source>
       <translation>Počiatočná hĺbka</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1178"/>
+      <location filename="../panels/PathEdit.ui" line="1175"/>
       <source>Final depth</source>
       <translation>Konečná hĺbka</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1194"/>
+      <location filename="../panels/PathEdit.ui" line="1191"/>
       <source>Step down</source>
       <translation>Hĺbkový krok</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1298"/>
+      <location filename="../panels/PathEdit.ui" line="1295"/>
       <source>Coolant mode</source>
       <translation>Režim chladenia</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1881"/>
+      <location filename="../panels/PathEdit.ui" line="1878"/>
       <source>Default Values</source>
       <translation>Predvolené hodnoty</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1156"/>
+      <location filename="../panels/PathEdit.ui" line="1153"/>
       <source>Depths</source>
       <translation>Hĺbka</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1246"/>
+      <location filename="../panels/PathEdit.ui" line="1243"/>
       <source>Expression set as ClearanceHeight for new operations.
 
 Default: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</source>
@@ -4313,7 +4313,7 @@ Default: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</source>
 Predvolené: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1271"/>
+      <location filename="../panels/PathEdit.ui" line="1268"/>
       <source>Expression set as SafeHeight for new operations.
 
 Default: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</source>
@@ -4322,7 +4322,7 @@ Default: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</source>
 Predvolené: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1280"/>
+      <location filename="../panels/PathEdit.ui" line="1277"/>
       <source>SafeHeightOffset can be for expressions to set the SafeHeight for new operations.
 
 Default: &quot;5mm&quot;</source>
@@ -4331,12 +4331,12 @@ Default: &quot;5mm&quot;</source>
 Predvolené: &quot;5mm&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1969"/>
+      <location filename="../panels/PathEdit.ui" line="1966"/>
       <source>Active Tool</source>
       <translation>Aktívny nástroj</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1724"/>
+      <location filename="../panels/PathEdit.ui" line="1721"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If True, post processing will create multiple output files based on the &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; setting.
 
 
@@ -4363,47 +4363,47 @@ Ak je &lt;span style=&quot; font-style:italic;&quot;&gt;zoradiť podľa&lt;/span
       <translation>Znova vytvorí polotovar podľa aktuálnych nastavení. Vhodné po zmene ohraničujúceho kvádra modelu alebo parametrov polotovaru.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="222"/>
+      <location filename="../panels/PathEdit.ui" line="219"/>
       <source>Axis</source>
       <translation>Os</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="302"/>
+      <location filename="../panels/PathEdit.ui" line="299"/>
       <source>Assign Material</source>
       <translation>Priradiť materiál</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="333"/>
+      <location filename="../panels/PathEdit.ui" line="330"/>
       <source>Stock material currently assigned. Click the material button to change.</source>
       <translation>Aktuálne priradený materiál polotovaru. Zmeníte ho tlačidlom materiálu.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="351"/>
+      <location filename="../panels/PathEdit.ui" line="348"/>
       <source>Selection Target</source>
       <translation>Cieľ výberu</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="360"/>
+      <location filename="../panels/PathEdit.ui" line="357"/>
       <source>Set selection target to Model; stock becomes unselectable</source>
       <translation>Nastaví ako cieľ výberu model; polotovar sa nebude dať vybrať</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="381"/>
+      <location filename="../panels/PathEdit.ui" line="378"/>
       <source>Set selection target to Stock; model becomes unselectable</source>
       <translation>Nastaví ako cieľ výberu polotovar; model sa nebude dať vybrať</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="412"/>
+      <location filename="../panels/PathEdit.ui" line="409"/>
       <source>Origin &amp;&amp; Alignment</source>
       <translation>Počiatok &amp;&amp; zarovnanie</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="421"/>
+      <location filename="../panels/PathEdit.ui" line="418"/>
       <source>Moves the selection to the origin point</source>
       <translation>Presunie výber do počiatku</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="442"/>
+      <location filename="../panels/PathEdit.ui" line="439"/>
       <source>Sets the origin point to a selected point: a vertex, the center
 of an edge (or arc center), or the center of the selected face.
 The Selection Target buttons control whether the selection comes
@@ -4414,62 +4414,62 @@ Tlačidlá Cieľ výberu určujú, či sa vyberá
 z modelu alebo z polotovaru.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="463"/>
+      <location filename="../panels/PathEdit.ui" line="460"/>
       <source>Center XYZ in Stock</source>
       <translation>Vycentrovať XYZ v polotovare</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="466"/>
+      <location filename="../panels/PathEdit.ui" line="463"/>
       <source>Centers the model in the stock in X, Y and Z</source>
       <translation>Vycentruje model v polotovare v osiach X, Y a Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="484"/>
+      <location filename="../panels/PathEdit.ui" line="481"/>
       <source>Center XY in Stock</source>
       <translation>Vycentrovať XY v polotovare</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="487"/>
+      <location filename="../panels/PathEdit.ui" line="484"/>
       <source>Centers the model in the stock in X and Y; Z is unchanged</source>
       <translation>Vycentruje model v polotovare v osiach X a Y; Z zostane nezmenené</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="508"/>
+      <location filename="../panels/PathEdit.ui" line="505"/>
       <source>Rotates the model so a picked edge becomes the X-axis</source>
       <translation>Otočí model tak, aby vybraná hrana určovala os X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="529"/>
+      <location filename="../panels/PathEdit.ui" line="526"/>
       <source>Rotates the model so a picked edge becomes the Y-axis</source>
       <translation>Otočí model tak, aby vybraná hrana určovala os Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="550"/>
+      <location filename="../panels/PathEdit.ui" line="547"/>
       <source>Rotates the model so a picked edge becomes the Z-axis</source>
       <translation>Otočí model tak, aby vybraná hrana určovala os Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="571"/>
+      <location filename="../panels/PathEdit.ui" line="568"/>
       <source>Translates the model so the picked vertex has X = 0</source>
       <translation>Posunie model tak, aby vybraný vrchol mal X = 0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="581"/>
+      <location filename="../panels/PathEdit.ui" line="578"/>
       <source>Translates the model so the picked vertex has Y = 0</source>
       <translation>Posunie model tak, aby vybraný vrchol mal Y = 0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="591"/>
+      <location filename="../panels/PathEdit.ui" line="588"/>
       <source>Translates the model so the picked vertex has Z = 0</source>
       <translation>Posunie model tak, aby vybraný vrchol mal Z = 0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="598"/>
+      <location filename="../panels/PathEdit.ui" line="595"/>
       <source>Link stock and model</source>
       <translation>Prepojiť polotovar a model</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="601"/>
+      <location filename="../panels/PathEdit.ui" line="598"/>
       <source>When checked, stock follows model translations and rotations
 performed in this dialog. When unchecked, stock can be
 positioned independently of the model.</source>
@@ -4478,102 +4478,102 @@ pri zmenách v tomto dialógovom okne. Ak je voľba vypnutá,
 polotovar možno umiestniť nezávisle od modelu.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="613"/>
+      <location filename="../panels/PathEdit.ui" line="610"/>
       <source>Transform</source>
       <translation>Transformácia</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="668"/>
+      <location filename="../panels/PathEdit.ui" line="665"/>
       <source>X/Y</source>
       <translation>X/Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="675"/>
+      <location filename="../panels/PathEdit.ui" line="672"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="712"/>
+      <location filename="../panels/PathEdit.ui" line="709"/>
       <source>Moves the selection along the +Z axis by the step distance</source>
       <translation>Posunie výber v smere osi +Z o dĺžku kroku</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="745"/>
+      <location filename="../panels/PathEdit.ui" line="742"/>
       <source>Moves the selection along the -Z axis by the step distance</source>
       <translation>Posunie výber v smere osi -Z o dĺžku kroku</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="793"/>
+      <location filename="../panels/PathEdit.ui" line="790"/>
       <source>Moves the selection along the +Y axis by the step distance</source>
       <translation>Posunie výber v smere osi +Y o dĺžku kroku</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="826"/>
+      <location filename="../panels/PathEdit.ui" line="823"/>
       <source>Moves the selection along the -X axis by the step distance</source>
       <translation>Posunie výber v smere osi -X o dĺžku kroku</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="853"/>
+      <location filename="../panels/PathEdit.ui" line="850"/>
       <source>Step distance for model move buttons (in document units)</source>
       <translation>Dĺžka kroku pre tlačidlá posunu modelu (v jednotkách dokumentu)</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="872"/>
+      <location filename="../panels/PathEdit.ui" line="869"/>
       <source>Moves the selection along the +X axis by the step distance</source>
       <translation>Posunie výber v smere osi +X o dĺžku kroku</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="905"/>
+      <location filename="../panels/PathEdit.ui" line="902"/>
       <source>Moves the selection along the -Y axis by the step distance</source>
       <translation>Posunie výber v smere osi -Y o dĺžku kroku</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="944"/>
+      <location filename="../panels/PathEdit.ui" line="941"/>
       <source>Rotate</source>
       <translation>Otočiť</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="974"/>
+      <location filename="../panels/PathEdit.ui" line="971"/>
       <source>Rotates the selection counter-clockwise around the selected axis</source>
       <translation>Otočí výber okolo vybranej osi proti smeru hodinových ručičiek</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1007"/>
+      <location filename="../panels/PathEdit.ui" line="1004"/>
       <source>Axis the model is rotated around</source>
       <translation>Os, okolo ktorej sa model otáča</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1011"/>
+      <location filename="../panels/PathEdit.ui" line="1008"/>
       <source>X Axis</source>
       <translation>Os X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1016"/>
+      <location filename="../panels/PathEdit.ui" line="1013"/>
       <source>Y Axis</source>
       <translation>Os Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1021"/>
+      <location filename="../panels/PathEdit.ui" line="1018"/>
       <source>Z Axis</source>
       <translation>Os Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1038"/>
+      <location filename="../panels/PathEdit.ui" line="1035"/>
       <source>Rotation angle applied by each press of the rotate buttons</source>
       <translation>Uhol otočenia pri každom stlačení tlačidla otáčania</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1041"/>
+      <location filename="../panels/PathEdit.ui" line="1038"/>
       <source>°</source>
       <translation>°</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1069"/>
+      <location filename="../panels/PathEdit.ui" line="1066"/>
       <source>Rotates the selection clockwise around the selected axis</source>
       <translation>Otočí výber okolo vybranej osi v smere hodinových ručičiek</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1093"/>
+      <location filename="../panels/PathEdit.ui" line="1090"/>
       <source>Only has an effect when more than one object is selected.
 When checked, all selected objects rotate together around
 the center of their combined bounding box. When unchecked,
@@ -4584,7 +4584,7 @@ okolo stredu spoločného ohraničujúceho kvádra. Inak sa
 každý objekt otáča okolo vlastného stredu.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1169"/>
+      <location filename="../panels/PathEdit.ui" line="1166"/>
       <source>Expression set as the StartDepth of a newly created operation.
 
 Default: OpStartDepth</source>
@@ -4593,7 +4593,7 @@ Default: OpStartDepth</source>
 Predvolená: hĺbka štartu operácie</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1185"/>
+      <location filename="../panels/PathEdit.ui" line="1182"/>
       <source>Expression set as the FinalDepth for a newly created operation.
 
 Default: OpFinalDepth</source>
@@ -4602,7 +4602,7 @@ Default: OpFinalDepth</source>
 Predvolená hodnota: konečná hĺbka</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1201"/>
+      <location filename="../panels/PathEdit.ui" line="1198"/>
       <source>Expression set as the StepDown of a newly created operation.
 
 Default: OpToolDiameter</source>
@@ -4611,27 +4611,27 @@ Default: OpToolDiameter</source>
 Predvolené: Priemer optického nástroja</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1213"/>
+      <location filename="../panels/PathEdit.ui" line="1210"/>
       <source>Heights</source>
       <translation>Výška</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1219"/>
+      <location filename="../panels/PathEdit.ui" line="1216"/>
       <source>Expression</source>
       <translation>Výraz</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1229"/>
+      <location filename="../panels/PathEdit.ui" line="1226"/>
       <source>Offset</source>
       <translation>Odsadenie</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1239"/>
+      <location filename="../panels/PathEdit.ui" line="1236"/>
       <source>Clearance</source>
       <translation>Výška voľného prejazdu</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1255"/>
+      <location filename="../panels/PathEdit.ui" line="1252"/>
       <source>ClearanceHeightOffset - can be used by expressions to set the default ClearanceHeight for new operations.
 
 Default: 3 mm</source>
@@ -4640,150 +4640,150 @@ Default: 3 mm</source>
 Predvolená hodnota: 3 mm</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1264"/>
+      <location filename="../panels/PathEdit.ui" line="1261"/>
       <source>Safe</source>
       <translation>Bezpečný</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1292"/>
-      <location filename="../panels/PathEdit.ui" line="2008"/>
+      <location filename="../panels/PathEdit.ui" line="1289"/>
+      <location filename="../panels/PathEdit.ui" line="2005"/>
       <source>Coolant</source>
       <translation>Chladiaca kvapalina</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1428"/>
+      <location filename="../panels/PathEdit.ui" line="1425"/>
       <source>Machine</source>
       <translation>Stroj</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1441"/>
+      <location filename="../panels/PathEdit.ui" line="1438"/>
       <source>Machine configuration for this job, drawn from machines available in the asset path. New machines can be added with the New Machine button.</source>
       <translation>Konfigurácia stroja pre túto úlohu. Vyberá sa zo strojov v priečinku prostriedkov. Ďalšie stroje pridáte tlačidlom Nový stroj.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1448"/>
+      <location filename="../panels/PathEdit.ui" line="1445"/>
       <source>New Machine</source>
       <translation>Nový stroj</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1451"/>
+      <location filename="../panels/PathEdit.ui" line="1448"/>
       <source>Opens the Machine Editor to create a new machine. The new machine will be available for selection once saved.</source>
       <translation>Otvorí editor na vytvorenie stroja. Po uložení bude nový stroj dostupný na výber.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1757"/>
-      <location filename="../panels/PathEdit.ui" line="1775"/>
+      <location filename="../panels/PathEdit.ui" line="1754"/>
+      <location filename="../panels/PathEdit.ui" line="1772"/>
       <source>Tools</source>
       <translation>Nástroje</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1794"/>
+      <location filename="../panels/PathEdit.ui" line="1791"/>
       <source>Name</source>
       <translation>Názov</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1799"/>
+      <location filename="../panels/PathEdit.ui" line="1796"/>
       <source>Nr.</source>
       <translation>Č.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1804"/>
-      <location filename="../panels/PathEdit.ui" line="1817"/>
+      <location filename="../panels/PathEdit.ui" line="1801"/>
+      <location filename="../panels/PathEdit.ui" line="1814"/>
       <source>Feed</source>
       <translation>Posuv</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1807"/>
+      <location filename="../panels/PathEdit.ui" line="1804"/>
       <source>Horizontal feed</source>
       <translation>Vodorovný posuv</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1820"/>
+      <location filename="../panels/PathEdit.ui" line="1817"/>
       <source>Vertical feed</source>
       <translation>Zvislý posuv</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1830"/>
+      <location filename="../panels/PathEdit.ui" line="1827"/>
       <source>Spindle</source>
       <translation>Vreteno</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1850"/>
+      <location filename="../panels/PathEdit.ui" line="1847"/>
       <source>Add</source>
       <translation>Pridať</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1860"/>
+      <location filename="../panels/PathEdit.ui" line="1857"/>
       <source>Remove</source>
       <translation>Odstrániť</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1887"/>
+      <location filename="../panels/PathEdit.ui" line="1884"/>
       <source>Rapid Speeds</source>
       <translation>Rýchle rýchlosti</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1896"/>
+      <location filename="../panels/PathEdit.ui" line="1893"/>
       <source>Horizontal</source>
       <translation>Horizontálne</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1909"/>
+      <location filename="../panels/PathEdit.ui" line="1906"/>
       <source>Rapid horizontal speed assigned as HorizRapid to new ToolController</source>
       <translation>Vodorovný rýchloposuv priradený ako HorizRapid novým nastaveniam ToolController</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1916"/>
+      <location filename="../panels/PathEdit.ui" line="1913"/>
       <source>Vertical</source>
       <translation>Zvislý</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1929"/>
+      <location filename="../panels/PathEdit.ui" line="1926"/>
       <source>Rapid vertical speed assigned to VertRapid of new ToolController</source>
       <translation>Zvislý rýchloposuv priradený ako VertRapid novým nastaveniam ToolController</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1957"/>
+      <location filename="../panels/PathEdit.ui" line="1954"/>
       <source>Workplan</source>
       <translation>Pracovný plán</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1985"/>
+      <location filename="../panels/PathEdit.ui" line="1982"/>
       <source>#</source>
       <translation>#</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1990"/>
+      <location filename="../panels/PathEdit.ui" line="1987"/>
       <source>Operation</source>
       <translation>Operácia</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1995"/>
+      <location filename="../panels/PathEdit.ui" line="1992"/>
       <source>Tool</source>
       <translation>Nástroj</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2003"/>
+      <location filename="../panels/PathEdit.ui" line="2000"/>
       <source>Tool Controller</source>
       <translation>Nastavenie nástroja</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2013"/>
+      <location filename="../panels/PathEdit.ui" line="2010"/>
       <source>Time</source>
       <translation>čas</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2114"/>
+      <location filename="../panels/PathEdit.ui" line="2111"/>
       <source>Delete</source>
       <translation>Odstrániť</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2125"/>
+      <location filename="../panels/PathEdit.ui" line="2122"/>
       <source>Advanced</source>
       <translation>Rozšírené</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2135"/>
+      <location filename="../panels/PathEdit.ui" line="2132"/>
       <source>Operation Defaults</source>
       <translation>Predvolené hodnoty operácií</translation>
     </message>
@@ -4924,19 +4924,24 @@ Predvolená hodnota: 3 mm</translation>
       <translation>Uložiť výkaz kontroly</translation>
     </message>
     <message>
-      <location filename="../../../PathScripts/PathUtilsGui.py" line="90"/>
+      <location filename="../../../PathScripts/PathUtilsGui.py" line="89"/>
       <source>Choose a CAM Job</source>
       <translation>Vyberte úlohu CAM</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="183"/>
+      <location filename="../../../Path/Op/Deburr.py" line="181"/>
       <source>CW</source>
       <translation>V smere hodinových ručičiek</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="184"/>
+      <location filename="../../../Path/Op/Deburr.py" line="182"/>
       <source>CCW</source>
       <translation>Proti smeru hodinových ručičiek</translation>
+    </message>
+    <message>
+      <location filename="../../../PathScripts/PathUtils.py" line="586"/>
+      <source>Didn&apos;t find job {0}</source>
+      <translation type="unfinished">Didn&apos;t find job {0}</translation>
     </message>
   </context>
   <context>
@@ -5051,7 +5056,7 @@ Predvolená hodnota: 3 mm</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Boundary.py" line="63"/>
-      <location filename="../../../Path/Dressup/Tags.py" line="895"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="912"/>
       <location filename="../../../Path/Dressup/Gui/AxisMap.py" line="56"/>
       <source>The base path to modify</source>
       <translation>Základná cesta na úpravu</translation>
@@ -5065,6 +5070,14 @@ Predvolená hodnota: 3 mm</translation>
       <location filename="../../../Path/Dressup/Boundary.py" line="84"/>
       <source>Determines if Boundary describes an inclusion or exclusion mask.</source>
       <translation>Určuje, či hranica opisuje masku zahrnutia alebo vylúčenia.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Boundary.py" line="94"/>
+      <location filename="../../../Path/Dressup/Boundary.py" line="145"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="192"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="347"/>
+      <source>Set distance which will attempts to avoid unnecessary retractions.</source>
+      <translation>Nastavte vzdialenosť na obmedzenie zbytočného vyťahovania nástroja.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Boundary.py" line="103"/>
@@ -5126,38 +5139,38 @@ Can be useful for multi profile operations, e.g. Pocket with ZigZagOffset patter
 Užitočné pri operáciách s viacerými obrysmi, napr. kapsa so vzorom ZigZagOffset</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="901"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="918"/>
       <source>Width of tags.</source>
       <translation>Šírka značiek.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="907"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="924"/>
       <source>Height of tags.</source>
       <translation>Výška štítkov.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="913"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="930"/>
       <source>Angle of tag plunge and ascent.</source>
       <translation>Uhol ponoru a vzostupu značky.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="919"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="936"/>
       <source>Radius of the fillet for the tag.</source>
       <translation>Polomer zaoblenia značky.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="925"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="942"/>
       <source>Locations of inserted holding tags</source>
       <translation>Umiestnenia vložených pridržiavacích štítkov</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="931"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="948"/>
       <source>IDs of disabled holding tags</source>
       <translation>ID deaktivovaných holdingových značiek</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="940"/>
-      <location filename="../../../Path/Dressup/Tags.py" line="989"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="957"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1006"/>
       <source>Split B-Spline by arcs and ignore not vertical arcs axis (experimental).</source>
       <translation>Rozdeliť B-splajn na oblúky a ignorovať oblúky s nezvislou osou (experimentálne).</translation>
     </message>
@@ -5187,9 +5200,9 @@ Ovplyvňuje iba zobrazenie dráhy v 3D pohľade.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="43"/>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/ZCorrect.py" line="62"/>
       <location filename="../../../Path/Dressup/Gui/Dragknife.py" line="60"/>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="74"/>
       <source>The base toolpath to modify</source>
@@ -5221,12 +5234,34 @@ Ovplyvňuje iba zobrazenie dráhy v 3D pohľade.</translation>
       <translation>Upraviť výjazd z dráhy nástroja</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Profile.py" line="202"/>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
+      <source>Shape to limit toolpath</source>
+      <translation>Tvar na obmedzenie dráhy nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
+      <source>Keep path inside or outside the shape</source>
+      <translation>Ponechať dráhu vnútri alebo mimo tvaru</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="70"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="94"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="358"/>
+      <location filename="../../../Path/Op/Profile.py" line="202"/>
       <source>Set distance which will attempts to avoid unnecessary retractions</source>
       <translation>Nastavte vzdialenosť na obmedzenie zbytočného vyťahovania nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
+      <source>Apply boundary to Rest Machining
+Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
+      <translation>Použiť hranicu pri obrábaní zvyškového materiálu
+Neovplyvní aktuálnu dráhu, ale môžu ju použiť ďalšie operácie s funkciou obrábania zvyškového materiálu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
+      <source>Apply offset to boundary shape</source>
+      <translation>Odsadiť tvar hranice</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="100"/>
@@ -5585,43 +5620,16 @@ Nad touto hĺbkou sa rampy nevytvárajú a pohybové príkazy prejdú bez zmeny.
       <translation>Typ adaptívnej prevádzky</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1660"/>
-      <source>Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.</source>
-      <translation>Nastavte prídavok materiálu na dne pre túto operáciu. Použije sa iba pri zapnutom ModelAwareExperiment.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1763"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1959"/>
-      <source>Minimum acceptable helix entry diameter, as a percentage of the tool diameter</source>
-      <translation>Najmenší povolený priemer vstupu po skrutkovici v percentách priemeru nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1790"/>
-      <source>Orders cuts by region instead of depth. This property is only used if the ModelAwareExperiment is enabled.</source>
-      <translation>Zoradí zábery podľa oblastí namiesto hĺbky. Použije sa iba pri zapnutom ModelAwareExperiment.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1805"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1931"/>
-      <source>Enable the experimental model awareness feature to respect 3D geometry and prevent cutting under overhangs</source>
-      <translation>Zapne experimentálne zohľadnenie modelu, aby sa dodržala 3D geometria a zabránilo sa obrábaniu pod prevismi</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
-      <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
-      <translation>Najväčší povolený pokles za jednu otáčku skrutkovice. Hodnota 0 vypne obmedzenie stúpania.</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/PocketBase.py" line="171"/>
-      <location filename="../../../Path/Op/Helix.py" line="162"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1624"/>
       <location filename="../../../Path/Op/Adaptive.py" line="2011"/>
+      <location filename="../../../Path/Op/Helix.py" line="162"/>
       <source>Percent of cutter diameter to step over on each pass</source>
       <translation>Bočný krok každého záberu v percentách priemeru frézy</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="564"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1633"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="564"/>
       <source>Lift distance for rapid moves</source>
       <translation>Vzdialenosť zdvihu pri rýchloposuve</translation>
     </message>
@@ -5640,14 +5648,19 @@ Larger values (further to the right) will calculate faster; smaller values (furt
 Väčšie hodnoty (viac vpravo) zrýchlia výpočet; menšie hodnoty (viac vľavo) dajú presnejšie dráhy.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="584"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1660"/>
+      <source>Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.</source>
+      <translation>Nastavte prídavok materiálu na dne pre túto operáciu. Použije sa iba pri zapnutom ModelAwareExperiment.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1669"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="584"/>
       <source>Force plunging into material inside and clearing towards the edges</source>
       <translation>Vynútiť zanorenie do materiálu vo vnútri a odoberanie smerom k okrajom</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="593"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1678"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="593"/>
       <source>To take a finishing profile path at the end</source>
       <translation>Na konci obrobiť dokončovací obrys</translation>
     </message>
@@ -5656,6 +5669,41 @@ Väčšie hodnoty (viac vpravo) zrýchlia výpočet; menšie hodnoty (viac vľav
       <location filename="../../../Path/Op/Adaptive.py" line="1695"/>
       <source>Stop processing</source>
       <translation>Zastaviť spracovanie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
+      <source>The maximum allowable helix ramp entry angle (degrees)
+Set to zero to disable limitation by ramp angle</source>
+      <translation>Najväčší povolený vstupný uhol skrutkovicovej rampy (v stupňoch)
+Hodnota nula vypne obmedzenie podľa uhla rampy</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1736"/>
+      <location filename="../../../Path/Op/Helix.py" line="286"/>
+      <location filename="../../../Path/Op/Helix.py" line="544"/>
+      <source>The maximum allowable descent in a single revolution of the helix
+Set to zero to disable limitation by pitch</source>
+      <translation>Najväčší povolený pokles za jednu otáčku skrutkovice
+Hodnota nula vypne obmedzenie podľa stúpania</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
+      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
+      <translation>Maximálny (a menovitý) priemer vstupu po skrutkovici v percentách priemeru nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1763"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1959"/>
+      <source>Minimum acceptable helix entry diameter, as a percentage of the tool diameter</source>
+      <translation>Najmenší povolený priemer vstupu po skrutkovici v percentách priemeru nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
+      <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
+      <translation>Najväčší povolený pokles za jednu otáčku skrutkovice. Hodnota 0 vypne obmedzenie stúpania.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1705"/>
@@ -5673,15 +5721,21 @@ Väčšie hodnoty (viac vpravo) zrýchlia výpočet; menšie hodnoty (viac vľav
       <translation>Uhol kužeľa skrutkovice (v stupňoch)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="78"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1772"/>
+      <location filename="../../../Path/Op/PocketShape.py" line="78"/>
       <source>Uses the outline of the base geometry.</source>
       <translation>Používa obrys základnej geometrie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="90"/>
-      <source>Close open area formed by edges or vertical faces by straight line.</source>
-      <translation>Uzavrie otvorenú oblasť tvorenú hranami alebo zvislými plochami rovnou úsečkou.</translation>
+      <location filename="../../../Path/Op/Adaptive.py" line="1790"/>
+      <source>Orders cuts by region instead of depth. This property is only used if the ModelAwareExperiment is enabled.</source>
+      <translation>Zoradí zábery podľa oblastí namiesto hĺbky. Použije sa iba pri zapnutom ModelAwareExperiment.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1805"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1931"/>
+      <source>Enable the experimental model awareness feature to respect 3D geometry and prevent cutting under overhangs</source>
+      <translation>Zapne experimentálne zohľadnenie modelu, aby sa dodržala 3D geometria a zabránilo sa obrábaniu pod prevismi</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1909"/>
@@ -5827,11 +5881,11 @@ Tvar nástroja: najbezpečnejšia - kontroluje odstup podľa prierezu nástroja<
       <translation>Pomenovaná pracovná rovina tejto operácie, ktorú môžu používať aj ďalšie operácie úlohy. Jej miestna os +Z je os nástroja. Prázdne pole použije 'rovinu XY&apos; úlohy na bežné frézovanie s osou Z nahor.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
       <location filename="../../../Path/Op/Slot.py" line="223"/>
-      <location filename="../../../Path/Op/Base.py" line="433"/>
-      <location filename="../../../Path/Op/Waterline.py" line="463"/>
       <location filename="../../../Path/Op/Surface.py" line="418"/>
+      <location filename="../../../Path/Op/Waterline.py" line="463"/>
+      <location filename="../../../Path/Op/Base.py" line="433"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
       <source>Make True, if specifying a Start Point</source>
       <translation>Ak zadávate Počiatočný bod, nastavte hodnotu true</translation>
     </message>
@@ -5892,32 +5946,32 @@ Tvar nástroja: najbezpečnejšia - kontroluje odstup podľa prierezu nástroja<
       <translation>Spracovať vlastný G-kód postprocesorom</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="127"/>
+      <location filename="../../../Path/Op/Deburr.py" line="125"/>
       <source>The desired width of the chamfer</source>
       <translation>Požadovaná šírka skosenia</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="133"/>
+      <location filename="../../../Path/Op/Deburr.py" line="131"/>
       <source>The additional depth of the toolpath</source>
       <translation>Dodatočná hĺbka dráhy nástroja</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="147"/>
+      <location filename="../../../Path/Op/Deburr.py" line="145"/>
       <source>Direction of toolpath</source>
       <translation>Smer dráhy nástroja</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="154"/>
+      <location filename="../../../Path/Op/Deburr.py" line="152"/>
       <source>Side of base object</source>
       <translation>Strana základného objektu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="162"/>
+      <location filename="../../../Path/Op/Deburr.py" line="160"/>
       <source>The segment where the toolpath starts</source>
       <translation>Úsek, na ktorom sa začína dráha nástroja</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="139"/>
+      <location filename="../../../Path/Op/Deburr.py" line="137"/>
       <source>How to join chamfer segments</source>
       <translation>Spôsob spojenia úsekov skosenia</translation>
     </message>
@@ -6084,7 +6138,7 @@ Automaticky - zoradí obrysy metódou najbližšieho suseda a výsledok spresní
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="153"/>
-      <location filename="../../../Path/Op/Helix.py" line="573"/>
+      <location filename="../../../Path/Op/Helix.py" line="571"/>
       <source>The direction of the circular cuts</source>
       <translation>Smer kruhových rezov</translation>
     </message>
@@ -6099,61 +6153,61 @@ Pri vonkajšom obryse - polomer obrysu</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="183"/>
-      <location filename="../../../Path/Op/Helix.py" line="422"/>
+      <location filename="../../../Path/Op/Helix.py" line="420"/>
       <source>Set how much stock to leave on the outer wall for the operation.</source>
       <translation>Nastavte prídavok materiálu na vonkajšej stene pre operáciu.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="192"/>
-      <location filename="../../../Path/Op/Helix.py" line="477"/>
+      <location filename="../../../Path/Op/Helix.py" line="475"/>
       <source>Cone angle of the Helix</source>
       <translation>Uhol kužeľa skrutkovice</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="201"/>
-      <location filename="../../../Path/Op/Helix.py" line="435"/>
+      <location filename="../../../Path/Op/Helix.py" line="433"/>
       <source>Create only one Helix</source>
       <translation>Vytvoriť iba jednu skrutkovicu</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="210"/>
-      <location filename="../../../Path/Op/Helix.py" line="445"/>
+      <location filename="../../../Path/Op/Helix.py" line="443"/>
       <source>Create spiral mill</source>
       <translation>Vytvoriť frézovanie po špirále</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="219"/>
-      <location filename="../../../Path/Op/Helix.py" line="455"/>
+      <location filename="../../../Path/Op/Helix.py" line="453"/>
       <source>Create finish full circle for helix</source>
       <translation>Vytvoriť dokončovací celý kruh pre skrutkovicu</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="228"/>
-      <location filename="../../../Path/Op/Helix.py" line="466"/>
+      <location filename="../../../Path/Op/Helix.py" line="464"/>
       <source>Create finish full circle for spiral</source>
       <translation>Vytvoriť dokončovací celý kruh pre špirálu</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="237"/>
-      <location filename="../../../Path/Op/Helix.py" line="487"/>
+      <location filename="../../../Path/Op/Helix.py" line="485"/>
       <source>Side of profile on which create Path</source>
       <translation>Strana obrysu, na ktorej sa vytvorí dráha</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="246"/>
-      <location filename="../../../Path/Op/Helix.py" line="498"/>
+      <location filename="../../../Path/Op/Helix.py" line="496"/>
       <source>Move from wall while retract if there is free space</source>
       <translation>Pri vyťahovaní sa vzdialiť od steny, ak je na to priestor</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="255"/>
-      <location filename="../../../Path/Op/Helix.py" line="509"/>
+      <location filename="../../../Path/Op/Helix.py" line="507"/>
       <source>Override arcs feed rate to get constant tool cutting speed</source>
       <translation>Prepísať rýchlosť posuvu v oblúkoch na dosiahnutie konštantnej reznej rýchlosti nástroja</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="265"/>
-      <location filename="../../../Path/Op/Helix.py" line="520"/>
+      <location filename="../../../Path/Op/Helix.py" line="518"/>
       <source>Replace profiles diameter to get identical size of the holes
 This value can not be less than tool diameter</source>
       <translation>Nahradiť priemery obrysov, aby všetky otvory mali rovnaký rozmer
@@ -6161,7 +6215,7 @@ Hodnota nesmie byť menšia ako priemer nástroja</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="276"/>
-      <location filename="../../../Path/Op/Helix.py" line="532"/>
+      <location filename="../../../Path/Op/Helix.py" line="530"/>
       <source>Determine position of the start and end point
 Angle 0 means start and end points located along axis X
 Set -1 to calculate optimal angle automatically</source>
@@ -6170,17 +6224,8 @@ Pri uhle 0 ležia počiatočný a koncový bod v smere osi X
 Hodnota -1 automaticky vypočíta optimálny uhol</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="286"/>
-      <location filename="../../../Path/Op/Helix.py" line="546"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1736"/>
-      <source>The maximum allowable descent in a single revolution of the helix
-Set to zero to disable limitation by pitch</source>
-      <translation>Najväčší povolený pokles za jednu otáčku skrutkovice
-Hodnota nula vypne obmedzenie podľa stúpania</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/Helix.py" line="296"/>
-      <location filename="../../../Path/Op/Helix.py" line="563"/>
+      <location filename="../../../Path/Op/Helix.py" line="561"/>
       <source>The maximum allowable ramp entry angle
 Set to zero to disable limitation by ramp angle</source>
       <translation>Najväčší povolený vstupný uhol rampy
@@ -6188,12 +6233,12 @@ Hodnota nula vypne obmedzenie podľa uhla rampy</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="305"/>
-      <location filename="../../../Path/Op/Helix.py" line="591"/>
+      <location filename="../../../Path/Op/Helix.py" line="589"/>
       <source>Allows to process cone helix from bottom to top</source>
       <translation>Umožňuje obrábanie po kužeľovej skrutkovici zdola nahor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="409"/>
+      <location filename="../../../Path/Op/Helix.py" line="407"/>
       <source>Set how much stock to leave on the inner wall for the operation.
 Default inner radius is Tool radius and can not be less than (-ToolRadius)
 For External profile - profile radius</source>
@@ -6217,11 +6262,11 @@ Pri vonkajšom obryse - polomer obrysu</translation>
       <translation>Vynechať frézovanie vyvýšených oblastí vnútri plochy.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
-      <location filename="../../../Path/Op/Waterline.py" line="267"/>
+      <location filename="../../../Path/Op/Profile.py" line="114"/>
       <location filename="../../../Path/Op/Pocket.py" line="67"/>
       <location filename="../../../Path/Op/Surface.py" line="240"/>
-      <location filename="../../../Path/Op/Profile.py" line="114"/>
+      <location filename="../../../Path/Op/Waterline.py" line="267"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
       <source>Choose how to process multiple Base Geometry features.</source>
       <translation>Vyberte spôsob spracovania viacerých prvkov základnej geometrie.</translation>
     </message>
@@ -6254,14 +6299,6 @@ Pri vonkajšom obryse - polomer obrysu</translation>
       <location filename="../../../Path/Op/PocketBase.py" line="177"/>
       <source>Angle of the grid, line and zigzag patterns</source>
       <translation>Uhol mriežky, čiar a cikcak vzoru</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="192"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="347"/>
-      <location filename="../../../Path/Dressup/Boundary.py" line="94"/>
-      <location filename="../../../Path/Dressup/Boundary.py" line="145"/>
-      <source>Set distance which will attempts to avoid unnecessary retractions.</source>
-      <translation>Nastavte vzdialenosť na obmedzenie zbytočného vyťahovania nástroja.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="212"/>
@@ -6352,8 +6389,8 @@ Ručne: použije poradie výberu tvarov</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="123"/>
-      <location filename="../../../Path/Op/RotarySurface.py" line="172"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1651"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="173"/>
       <source>Set how much stock to leave on the walls for the operation.</source>
       <translation>Nastavte prídavok materiálu na stenách pre túto operáciu.</translation>
     </message>
@@ -6416,23 +6453,23 @@ Použite iba pri samostatnom spracovaní viacerých prvkov cez HandleMultipleFea
       <translation>Začať viacnásobné obrábanie obrysu na hrane alebo mimo nej</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="205"/>
       <location filename="../../../Path/Op/Surface.py" line="128"/>
+      <location filename="../../../Path/Op/Waterline.py" line="205"/>
       <source>Show the temporary path construction objects when module is in DEBUG mode.</source>
       <translation>Zobrazí dočasné objekty tvorby dráhy, keď je modul v režime DEBUG.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="284"/>
+      <location filename="../../../Path/Op/Waterline.py" line="329"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="335"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="344"/>
-      <location filename="../../../Path/Op/Waterline.py" line="329"/>
-      <location filename="../../../Path/Op/Surface.py" line="284"/>
       <source>Set the geometric clearing pattern to use for the operation.</source>
       <translation>Nastavte geometrický vzor čistenia, ktorý sa má použiť pri operácii.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
-      <location filename="../../../Path/Op/Waterline.py" line="370"/>
       <location filename="../../../Path/Op/Surface.py" line="319"/>
+      <location filename="../../../Path/Op/Waterline.py" line="370"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth.</source>
       <translation>Dokončite operáciu jedným prechodom v hĺbke alebo viacerými prechodmi do konečnej hĺbky.</translation>
     </message>
@@ -6497,21 +6534,21 @@ Použite iba pri samostatnom spracovaní viacerých prvkov cez HandleMultipleFea
       <translation>Vlastný počiatočný bod dráhy nástroja tejto operácie</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
-      <location filename="../../../Path/Op/Waterline.py" line="457"/>
       <location filename="../../../Path/Op/Surface.py" line="412"/>
+      <location filename="../../../Path/Op/Waterline.py" line="457"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
       <source>The custom start point for the path of this operation</source>
       <translation>Vlastný počiatočný bod dráhy tejto operácie</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="212"/>
       <location filename="../../../Path/Op/Surface.py" line="137"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="212"/>
       <source>Smaller values yield a finer, more accurate mesh. Smaller values increase processing time a lot.</source>
       <translation>Menšie hodnoty vytvárajú jemnejšiu a presnejšiu sieť. Výrazne však predlžujú spracovanie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="221"/>
       <location filename="../../../Path/Op/Surface.py" line="146"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="221"/>
       <source>Smaller values yield a finer, more accurate mesh. Smaller values do not increase processing time much.</source>
       <translation>Menšie hodnoty vytvárajú jemnejšiu a presnejšiu sieť. Spracovanie sa výrazne nepredĺži.</translation>
     </message>
@@ -6547,257 +6584,120 @@ Použite iba pri samostatnom spracovaní viacerých prvkov cez HandleMultipleFea
       <translation>Rovinný: Plochý, 3D plošný sken. Rotačné: Rotačné skenovanie 4. osi.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
-      <location filename="../../../Path/Op/Waterline.py" line="232"/>
       <location filename="../../../Path/Op/Surface.py" line="205"/>
+      <location filename="../../../Path/Op/Waterline.py" line="232"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
       <source>Avoid cutting the last &apos;N&apos; faces in the Base Geometry list of selected faces.</source>
       <translation>Vynechá posledných &apos;N&apos; plôch v zozname vybraných plôch základnej geometrie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="240"/>
       <location filename="../../../Path/Op/Surface.py" line="213"/>
+      <location filename="../../../Path/Op/Waterline.py" line="240"/>
       <source>Do not cut internal features on avoided faces.</source>
       <translation>Neobrábať vnútorné prvky na vynechaných plochách.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
-      <location filename="../../../Path/Op/Waterline.py" line="249"/>
       <location filename="../../../Path/Op/Surface.py" line="222"/>
+      <location filename="../../../Path/Op/Waterline.py" line="249"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
       <source>Positive values push the cutter toward, or beyond, the boundary. Negative values retract the cutter away from the boundary.</source>
       <translation>Kladné hodnoty posúvajú frézu k hranici alebo za ňu. Záporné hodnoty ju od hranice vzďaľujú.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="258"/>
       <location filename="../../../Path/Op/Surface.py" line="231"/>
+      <location filename="../../../Path/Op/Waterline.py" line="258"/>
       <source>If true, the cutter will remain inside the boundaries of the model or selected face(s).</source>
       <translation>Ak je voľba zapnutá, fréza zostane v hraniciach modelu alebo vybranej plochy (či plôch).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="276"/>
       <location filename="../../../Path/Op/Surface.py" line="249"/>
+      <location filename="../../../Path/Op/Waterline.py" line="276"/>
       <source>Positive values push the cutter toward, or into, the feature. Negative values retract the cutter away from the feature.</source>
       <translation>Kladné hodnoty posúvajú frézu smerom k prvku alebo doň. Záporné hodnoty ju od prvku vzďaľujú.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="285"/>
       <location filename="../../../Path/Op/Surface.py" line="258"/>
+      <location filename="../../../Path/Op/Waterline.py" line="285"/>
       <source>Cut internal feature areas within a larger selected face.</source>
       <translation>Obrobí vnútorné oblasti prvkov v rámci väčšej vybranej plochy.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="294"/>
-      <source>Select the algorithm to use: OCL Dropcutter*, OCL Adaptive or Experimental (Not OCL based).</source>
-      <translation>Vyberte algoritmus: OCL Dropcutter*, OCL Adaptive alebo Experimental (bez OCL).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="403"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>Nastavte najmenší interval vzorkovania. Menšie hodnoty výrazne predlžujú spracovanie.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
-      <location filename="../../../Path/Op/Waterline.py" line="302"/>
       <location filename="../../../Path/Op/Surface.py" line="266"/>
+      <location filename="../../../Path/Op/Waterline.py" line="302"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
       <source>Select the overall boundary for the operation.</source>
       <translation>Vyberte celkovú hranicu pre operáciu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
-      <location filename="../../../Path/Op/Waterline.py" line="320"/>
       <location filename="../../../Path/Op/Surface.py" line="275"/>
+      <location filename="../../../Path/Op/Waterline.py" line="320"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
       <source>Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise)</source>
       <translation>Nastavte smer záberu nástroja do materiálu: súbežné frézovanie (v smere hodinových ručičiek) alebo nesúbežné (proti smeru hodinových ručičiek)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
-      <location filename="../../../Path/Op/Waterline.py" line="337"/>
       <location filename="../../../Path/Op/Surface.py" line="292"/>
+      <location filename="../../../Path/Op/Waterline.py" line="337"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
       <source>The yaw angle used for certain clearing patterns</source>
       <translation>Uhol natočenia používaný pri niektorých vzoroch odoberania materiálu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
-      <location filename="../../../Path/Op/Waterline.py" line="346"/>
       <location filename="../../../Path/Op/Surface.py" line="301"/>
+      <location filename="../../../Path/Op/Waterline.py" line="346"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
       <source>Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center.</source>
       <translation>Obráti poradie dráh záberov. Pri kruhových vzoroch začne zvonka a postupuje do stredu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
-      <location filename="../../../Path/Op/Waterline.py" line="355"/>
       <location filename="../../../Path/Op/Surface.py" line="310"/>
+      <location filename="../../../Path/Op/Waterline.py" line="355"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
       <source>Set the Z-axis depth offset from the target surface.</source>
       <translation>Nastavte odsadenie hĺbky osi Z od cieľového povrchu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="376"/>
       <location filename="../../../Path/Op/Surface.py" line="325"/>
+      <location filename="../../../Path/Op/Waterline.py" line="376"/>
       <source>Set the start point for the cut pattern.</source>
       <translation>Nastavte počiatočný bod vzoru obrábania.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="385"/>
       <location filename="../../../Path/Op/Surface.py" line="334"/>
+      <location filename="../../../Path/Op/Waterline.py" line="385"/>
       <source>Choose location of the center point for starting the cut pattern.</source>
       <translation>Vyberte polohu stredu, v ktorom sa začne vzor obrábania.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="298"/>
       <location filename="../../../Path/Op/Surface.py" line="340"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="298"/>
       <source>Profile the edges of the selection.</source>
       <translation>Profilujte okraje výberu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
-      <location filename="../../../Path/Op/Waterline.py" line="394"/>
       <location filename="../../../Path/Op/Surface.py" line="349"/>
+      <location filename="../../../Path/Op/Waterline.py" line="394"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>Nastavte rozlíšenie vzorkovania. Menšie hodnoty rýchlo predlžujú čas spracovania.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
-      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
-      <translation>Vyberte stratégiu 3D obrábania povrchu: Surface Scan na dokončovanie priemetom, Waterline na obrysy v konštantnej výške Z alebo Z-Level Hybrid ako náhradu bez OCL.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
-      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
-      <translation>Úroveň zjednodušenia siete (1-7): 1 = bez zjednodušenia, 7 = najrýchlejšie spracovanie. Výrazne znižuje počet trojuholníkov na rovných plochách, aby sa výpočet zrýchlil. Zachováva steny, zaoblenia a ostré hrany. (Poznámka: Vyžaduje nainštalovanú knižnicu &apos;pyvista&apos; pre Python).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
-      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
-      <translation>Nastavte najmenší interval adaptívneho vzorkovania.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
-      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
-      <translation>Dynamicky upravuje hustotu vzorkovania v oblastiach s veľkým zakrivením.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
-      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
-      <translation>Umožní nástroju presiahnuť do vynechanej oblasti (iba pri kladných hodnotách).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
-      <location filename="../../../Path/Op/Waterline.py" line="412"/>
       <location filename="../../../Path/Op/Surface.py" line="358"/>
+      <location filename="../../../Path/Op/Waterline.py" line="412"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
       <source>Set the stepover percentage, based on the tool&apos;s diameter.</source>
       <translation>Nastavte bočný krok v percentách hodnoty 'priemer nástroja&apos;.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
-      <source>Choose the center point for radial patterns.</source>
-      <translation>Vyberte stred radiálnych vzorov.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
-      <source>A custom center point for radial patterns.</source>
-      <translation>Vlastný stred radiálnych vzorov.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
-      <source>Number of sub-slices for 3D tool compensation.</source>
-      <translation>Počet čiastkových rezov na 3D korekciu nástroja.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
-      <source>Material to leave on the part in the XY plane.</source>
-      <translation>Prídavok materiálu ponechaný na diele v rovine XY.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
-      <source>Clears only detected horizontal floors.</source>
-      <translation>Obrobí iba rozpoznané vodorovné dná.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
-      <source>Ignore outer waterlines.</source>
-      <translation>Ignorovať vonkajšie obrysy v konštantnej výške.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
-      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
-      <translation>Vybraná zvislá plocha (alebo viaceré plochy) v &apos;základnej geometrii&apos; sa vyplní alebo zakryje.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
-      <location filename="../../../Path/Op/Waterline.py" line="421"/>
       <location filename="../../../Path/Op/Surface.py" line="367"/>
+      <location filename="../../../Path/Op/Waterline.py" line="421"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>Povoliť optimalizáciu lineárnych dráh (kolineárne body). Odstraňuje nepotrebné kolineárne body z výstupu G-kódu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
-      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
-      <translation>Podľa podmienok môže výrazne skrátiť čas spracovania o 5% až 150%. Funkcia je vo fáze beta. V prípade problémov ju vypnite.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
-      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
-      <translation>Pri krátkych presunoch ponechá nástroj v zábere bez vytiahnutia na bezpečnú výšku.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
-      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
-      <translation>Najväčšia dĺžka presunu bez vytiahnutia nástroja ako násobok jeho priemeru (napr. 2.0 = dvojnásobok priemeru nástroja).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
-      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
-      <translation>Zapne inteligentný nájazd a výjazd pre stratégiu skenovania povrchu. Pri aktivácii automaticky vypne ponechanie nástroja v zábere.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
-      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
-      <translation>Rýchlosť nájazdu a výjazdu v percentách vodorovného posuvu. Hodnota 100% znamená plný posuv.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
-      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
-      <translation>Vzdialenosť zvislého zdvihu pri nájazde alebo výjazde.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
-      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
-      <translation>Percentuálne zvýšenie vodorovného posuvu v hornej časti rezu (0% zvýšenie vypne).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
-      <source>Influences calculation performance vs stability and accuracy.
-Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
-      <translation>Ovplyvňuje pomer rýchlosti výpočtu k stabilite a presnosti.
-Väčšie hodnoty zrýchlia výpočet; menšie hodnoty dajú presnejšie dráhy.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
-      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
-      <translation>Najväčšia dĺžka spojovacej dráhy bez vytiahnutia nástroja ako násobok priamej vzdialenosti medzi koncovými bodmi (napr. 3.0). Nezávisí od priemeru nástroja. Pri dlhších presunoch sa nástroj zdvihne na výšku voľného prejazdu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
-      <source>The maximum allowable helix ramp entry angle (degrees)
-Set to zero to disable limitation by ramp angle</source>
-      <translation>Najväčší povolený vstupný uhol skrutkovicovej rampy (v stupňoch)
-Hodnota nula vypne obmedzenie podľa uhla rampy</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
-      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
-      <translation>Maximálny (a menovitý) priemer vstupu po skrutkovici v percentách priemeru nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
-      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
-      <translation>UPOZORNENIE: Vypnutím voľby umožníte algoritmu Adaptive2d prekročiť hranicu polotovaru pri otvorených kapsách. Môže to spôsobiť nepravidelné zanorenia, nepredvídateľné dráhy nástroja a kolízie stroja! Postupujte s mimoriadnou opatrnosťou.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="430"/>
       <location filename="../../../Path/Op/Surface.py" line="376"/>
+      <location filename="../../../Path/Op/Waterline.py" line="430"/>
       <source>Enable separate optimization of transitions between, and breaks within, each step over path.</source>
       <translation>Povoliť samostatnú optimalizáciu prechodov a prestávok v rámci každého kroku cez cestu.</translation>
     </message>
@@ -6807,14 +6707,14 @@ Hodnota nula vypne obmedzenie podľa uhla rampy</translation>
       <translation>Prevedie oblúky v jednej rovine na príkazy G2/G3 v G-kóde pri vzoroch obrábania `Circular` a `CircularZigZag`.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="439"/>
       <location filename="../../../Path/Op/Surface.py" line="394"/>
+      <location filename="../../../Path/Op/Waterline.py" line="439"/>
       <source>Collinear and co-radial artifact gaps that are smaller than this threshold are closed in the path.</source>
       <translation>V dráhe sa uzavrú medzery medzi kolineárnymi alebo sústrednými úsekmi, ktoré sú menšie ako tento prah.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="448"/>
       <location filename="../../../Path/Op/Surface.py" line="403"/>
+      <location filename="../../../Path/Op/Waterline.py" line="448"/>
       <source>Feedback: three smallest gaps identified in the path geometry.</source>
       <translation>Spätná väzba: tri najmenšie medzery zistené v geometrii dráhy.</translation>
     </message>
@@ -6921,6 +6821,16 @@ Hodnota nula vypne obmedzenie podľa uhla rampy</translation>
       <translation>Menšie hodnoty vytvárajú jemnejšiu a presnejšiu sieť. Spracovanie sa výrazne nepredĺži.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Waterline.py" line="294"/>
+      <source>Select the algorithm to use: OCL Dropcutter*, OCL Adaptive or Experimental (Not OCL based).</source>
+      <translation>Vyberte algoritmus: OCL Dropcutter*, OCL Adaptive alebo Experimental (bez OCL).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="403"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>Nastavte najmenší interval vzorkovania. Menšie hodnoty výrazne predlžujú spracovanie.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Waterline.py" line="311"/>
       <source>Set to clear last layer in a `Multi-pass` operation.</source>
       <translation>Nastavte, ak sa má pri operácii `Multi-pass` obrobiť posledná vrstva.</translation>
@@ -6931,60 +6841,10 @@ Hodnota nula vypne obmedzenie podľa uhla rampy</translation>
       <translation>Ignorovať vonkajšie obrysy v konštantnej výške nad touto úrovňou.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="78"/>
       <location filename="../../../Path/Dressup/Array.py" line="49"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="78"/>
       <source>Pattern method</source>
       <translation>Spôsob vytvorenia vzoru</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="132"/>
-      <source>Make copies in X direction before Y in Linear 2D pattern</source>
-      <translation>Pri lineárnom 2D vzore vytvorí kópie najprv v smere X, potom Y</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="103"/>
-      <location filename="../../../Path/Dressup/Array.py" line="66"/>
-      <source>The number of copies in X-direction in linear pattern</source>
-      <translation>Počet kópií v smere X v lineárnom vzore</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="111"/>
-      <location filename="../../../Path/Dressup/Array.py" line="74"/>
-      <source>The number of copies in Y-direction in linear pattern</source>
-      <translation>Počet kópií v smere Y v lineárnom vzore</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Array.py" line="103"/>
-      <source>Make copies in X-direction before Y in linear 2D pattern</source>
-      <translation>Pri lineárnom 2D vzore vytvorí kópie najprv v smere osi X, potom Y</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Array.py" line="109"/>
-      <source>Percent of copies to randomly offset</source>
-      <translation>Percento kópií s náhodným odsadením</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
-      <location filename="../../../Path/Dressup/Array.py" line="115"/>
-      <source>Maximum random offset of copies</source>
-      <translation>Maximálne náhodné odsadenie kópií</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
-      <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
-      <source>Use randomly offset</source>
-      <translation>Použiť náhodné odsadenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
-      <location filename="../../../Path/Dressup/Array.py" line="121"/>
-      <source>Seed value for jitter randomness</source>
-      <translation>Počiatočná hodnota generátora náhodného rozptylu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="55"/>
-      <source>The toolpaths to array</source>
-      <translation>Dráhy nástroja, z ktorých sa vytvorí pole</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="70"/>
@@ -6999,16 +6859,9 @@ Musí byť rovnaké pre všetky základné operácie</translation>
       <translation>Počet kópií vo vzore Linear1D a v polárnom vzore</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="95"/>
-      <location filename="../../../Path/Dressup/Array.py" line="58"/>
-      <source>The spacing between the array copies in linear pattern</source>
-      <translation>Rozstup medzi kópiami poľa v lineárnom vzore</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="117"/>
-      <location filename="../../../Path/Dressup/Array.py" line="80"/>
-      <source>Total angle in polar pattern</source>
-      <translation>Celkový uhol v polárnom vzore</translation>
+      <location filename="../../../Path/Op/Gui/Array.py" line="132"/>
+      <source>Make copies in X direction before Y in Linear 2D pattern</source>
+      <translation>Pri lineárnom 2D vzore vytvorí kópie najprv v smere X, potom Y</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="141"/>
@@ -7043,10 +6896,67 @@ Pri výbere bez podprvkov:
       <translation>Režim zoraďovania</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
+      <source>Use randomly offset</source>
+      <translation>Použiť náhodné odsadenie</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="194"/>
       <location filename="../../../Path/Op/Gui/Array.py" line="265"/>
       <source>Max angle of rotation for jitter randomness</source>
       <translation>Najväčší uhol náhodného otočenia</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="66"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="103"/>
+      <source>The number of copies in X-direction in linear pattern</source>
+      <translation>Počet kópií v smere X v lineárnom vzore</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="74"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="111"/>
+      <source>The number of copies in Y-direction in linear pattern</source>
+      <translation>Počet kópií v smere Y v lineárnom vzore</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="103"/>
+      <source>Make copies in X-direction before Y in linear 2D pattern</source>
+      <translation>Pri lineárnom 2D vzore vytvorí kópie najprv v smere osi X, potom Y</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="109"/>
+      <source>Percent of copies to randomly offset</source>
+      <translation>Percento kópií s náhodným odsadením</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="115"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
+      <source>Maximum random offset of copies</source>
+      <translation>Maximálne náhodné odsadenie kópií</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="121"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
+      <source>Seed value for jitter randomness</source>
+      <translation>Počiatočná hodnota generátora náhodného rozptylu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Array.py" line="55"/>
+      <source>The toolpaths to array</source>
+      <translation>Dráhy nástroja, z ktorých sa vytvorí pole</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="58"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="95"/>
+      <source>The spacing between the array copies in linear pattern</source>
+      <translation>Rozstup medzi kópiami poľa v lineárnom vzore</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="80"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="117"/>
+      <source>Total angle in polar pattern</source>
+      <translation>Celkový uhol v polárnom vzore</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="88"/>
@@ -7054,8 +6964,8 @@ Pri výbere bez podprvkov:
       <translation>Počet kópií v lineárnom 1D a polárnom vzore</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="123"/>
       <location filename="../../../Path/Dressup/Array.py" line="94"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="123"/>
       <source>The centre of rotation in polar pattern</source>
       <translation>Stred otáčania v polárnom vzore</translation>
     </message>
@@ -7324,18 +7234,18 @@ určuje miesto, kde sa pozastaví nasledujúci pohyb</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="353"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="859"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="862"/>
       <source>Measurement units for the tool bit</source>
       <translation>Jednotky rozmerov obrábacieho nástroja</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="371"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="895"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="898"/>
       <source>Tool material</source>
       <translation>Materiál nástroja</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="835"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="838"/>
       <source>Custom property from shape: {name}</source>
       <translation>Vlastná vlastnosť z tvaru: {name}</translation>
     </message>
@@ -7352,7 +7262,7 @@ určuje miesto, kde sa pozastaví nasledujúci pohyb</translation>
     <message>
       <location filename="../../../Path/Tool/Controller.py" line="158"/>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="362"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="876"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="879"/>
       <source>Direction of spindle rotation</source>
       <translation>Smer otáčania vretena</translation>
     </message>
@@ -7451,6 +7361,125 @@ určuje miesto, kde sa pozastaví nasledujúci pohyb</translation>
       <translation>Pracovný súradnicový systém (G54-G59.9, G54.1 Pn) vybraný pri vykonávaní operácií v tejto rovine. Prázdne pole: nastavenie 'upnutie&apos; úlohy.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
+      <source>The base path</source>
+      <translation>Základná dráha</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
+      <source>Distance between passes</source>
+      <translation>Vzdialenosť medzi zábermi</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
+      <source>Use drilling cycles instead of G1 moves</source>
+      <translation>Použiť vŕtacie cykly namiesto pohybov G1</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
+      <source>Use chipbreaking
+Can be used only if Peck Depth not a zero</source>
+      <translation>Použiť lámanie triesky
+Dostupné iba pri nenulovej hĺbke kroku vŕtania</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
+      <source>Incremental Drill depth before retracting to clear chips
+Set 0 to disable pecking</source>
+      <translation>Prírastok hĺbky vŕtania pred vytiahnutím na odstránenie triesok
+Hodnota 0 vypne prerušované vŕtanie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
+      <source>R value: height the tool retracts between pecks</source>
+      <translation>Hodnota R: výška vytiahnutia nástroja medzi krokmi vŕtania</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
+      <source>The time to dwell between peck cycles
+Set 0 to disable dwell
+Can be used only if Peck Depth is zero</source>
+      <translation>Čas zotrvania medzi krokmi vŕtania
+Hodnota 0 vypne zotrvanie
+Dostupné iba pri nulovej hĺbke kroku vŕtania</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
+      <source>The base path for mirroring</source>
+      <translation>Základná dráha na zrkadlenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
+      <source>The mirroring axis</source>
+      <translation>Os zrkadlenia</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
+      <source>Offset for the mirroring axis </source>
+      <translation>Odsadenie osi zrkadlenia </translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
+      <source>Mirroring at the center of base model</source>
+      <translation>Zrkadlenie v strede základného modelu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
+      <source>Add path from base operation</source>
+      <translation>Pridať dráhu zo základnej operácie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
+      <source>Center point of selected shape defines offset</source>
+      <translation>Stredový bod vybraného tvaru určuje odsadenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="134"/>
+      <source>Set the cut mode for the operation.</source>
+      <translation>Nastavte režim obrábania pre operáciu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="143"/>
+      <source>Set the clearing pattern for the operation.</source>
+      <translation>Nastavte vzor odoberania materiálu pre operáciu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="152"/>
+      <source>Set the angle for the operation.</source>
+      <translation>Nastavte uhol operácie.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="161"/>
+      <source>Set the stepover percentage of tool diameter.</source>
+      <translation>Nastavte bočný krok v percentách priemeru nástroja.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
+      <source>Set how much stock to leave on the floor for the operation.</source>
+      <translation>Nastavte prídavok materiálu na dne pre operáciu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="179"/>
+      <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
+      <translation>O koľko predĺžiť rezy za hranicu mnohouholníka, aby nástroj vyšiel zo záberu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="188"/>
+      <source>Extends the boundary in both direction.</source>
+      <translation>Predĺži hranicu v oboch smeroch.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="197"/>
+      <source>Reverse the cutting direction for the selected pattern.</source>
+      <translation>Obráti smer obrábania pri vybranom vzore.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="90"/>
+      <source>Close open area formed by edges or vertical faces by straight line.</source>
+      <translation>Uzavrie otvorenú oblasť tvorenú hranami alebo zvislými plochami rovnou úsečkou.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Flute.py" line="1438"/>
       <source>Reverse the cut direction (enters at the deep end).</source>
       <translation>Obráti smer obrábania (vstupuje na hlbšom konci).</translation>
@@ -7511,120 +7540,186 @@ určuje miesto, kde sa pozastaví nasledujúci pohyb</translation>
       <translation>Rozloženie hrubovacích záberov medzi hĺbky krokov. Konštantný uhol: každý záber má rovnaký sklon rampy — bod vstupu sa posúva a dráha sa skracuje (nižší maximálny posuv na zub). Premenlivý uhol: každý záber prejde celou dráhou — uhol s hĺbkou rastie (rovnomerný záber v XY, dlhší čas cyklu).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="134"/>
-      <source>Set the cut mode for the operation.</source>
-      <translation>Nastavte režim obrábania pre operáciu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="143"/>
-      <source>Set the clearing pattern for the operation.</source>
-      <translation>Nastavte vzor odoberania materiálu pre operáciu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="152"/>
-      <source>Set the angle for the operation.</source>
-      <translation>Nastavte uhol operácie.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="161"/>
-      <source>Set the stepover percentage of tool diameter.</source>
-      <translation>Nastavte bočný krok v percentách priemeru nástroja.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
-      <source>Set how much stock to leave on the floor for the operation.</source>
-      <translation>Nastavte prídavok materiálu na dne pre operáciu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="179"/>
-      <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
-      <translation>O koľko predĺžiť rezy za hranicu mnohouholníka, aby nástroj vyšiel zo záberu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="188"/>
-      <source>Extends the boundary in both direction.</source>
-      <translation>Predĺži hranicu v oboch smeroch.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="197"/>
-      <source>Reverse the cutting direction for the selected pattern.</source>
-      <translation>Obráti smer obrábania pri vybranom vzore.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="126"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="127"/>
       <source>Axial start position along the rotary axis.</source>
       <translation>Začiatočná poloha pozdĺž rotačnej osi.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="134"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="135"/>
       <source>Axial stop position along the rotary axis.</source>
       <translation>Koncová poloha pozdĺž rotačnej osi.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="140"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="141"/>
       <source>Angular start position (degrees).</source>
       <translation>Začiatočná uhlová poloha (v stupňoch).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="146"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="147"/>
       <source>Angular stop position (degrees).</source>
       <translation>Koncová uhlová poloha (v stupňoch).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="155"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="156"/>
       <source>Axial advance per full revolution of the rotary axis (spiral pitch).</source>
       <translation>Axiálny posun za celú otáčku rotačnej osi (stúpanie skrutkovice).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="164"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="165"/>
       <source>Angular spacing between sampled toolpath points (degrees).</source>
       <translation>Uhlový rozstup vzoriek bodov dráhy nástroja (v stupňoch).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="180"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="181"/>
       <source>Climb or Conventional cutting direction.</source>
       <translation>Súbežné alebo nesúbežné obrábanie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="189"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="190"/>
       <source>Toolpath pattern. Supports Spiral, Parallel, Rings.</source>
       <translation>Vzor dráhy nástroja. Podporuje špirálu, rovnobežné zábery a prstence.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="195"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="196"/>
       <source>Feed-rate strategy.</source>
       <translation>Stratégia rýchlosti posuvu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="206"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="207"/>
       <source>Effective feed clamp (mm/min); used to handle the centerline singularity as r approaches zero. 0 means fall back to the tool controller rapid rate.</source>
       <translation>Limit výsledného posuvu (mm/min); používa sa pri približovaní k osi otáčania, keď sa r blíži k nule. Hodnota 0 použije rýchloposuv z nastavenia nástroja.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="216"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="217"/>
       <source>If true and Base is populated, restrict the toolpath to the projected (axial, angular) extents of selected faces.</source>
       <translation>Ak je voľba zapnutá a pole Base vyplnené, obmedzí dráhu na premietnutý rozsah (axiálny a uhlový) vybraných plôch.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="225"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="226"/>
       <source>Tessellation linear deflection. Smaller = finer mesh.</source>
       <translation>Lineárna odchýlka teselácie. Menšia hodnota znamená jemnejšiu sieť.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="234"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="235"/>
       <source>Tessellation angular deflection. Smaller = finer mesh.</source>
       <translation>Uhlová odchýlka teselácie. Menšia hodnota znamená jemnejšiu sieť.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
+      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
+      <translation>Vyberte stratégiu 3D obrábania povrchu: Surface Scan na dokončovanie priemetom, Waterline na obrysy v konštantnej výške Z alebo Z-Level Hybrid ako náhradu bez OCL.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
+      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
+      <translation>Úroveň zjednodušenia siete (1-7): 1 = bez zjednodušenia, 7 = najrýchlejšie spracovanie. Výrazne znižuje počet trojuholníkov na rovných plochách, aby sa výpočet zrýchlil. Zachováva steny, zaoblenia a ostré hrany. (Poznámka: Vyžaduje nainštalovanú knižnicu &apos;pyvista&apos; pre Python).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
+      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
+      <translation>Nastavte najmenší interval adaptívneho vzorkovania.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
+      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
+      <translation>Dynamicky upravuje hustotu vzorkovania v oblastiach s veľkým zakrivením.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
+      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
+      <translation>Umožní nástroju presiahnuť do vynechanej oblasti (iba pri kladných hodnotách).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
+      <source>Choose the center point for radial patterns.</source>
+      <translation>Vyberte stred radiálnych vzorov.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
+      <source>A custom center point for radial patterns.</source>
+      <translation>Vlastný stred radiálnych vzorov.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
+      <source>Number of sub-slices for 3D tool compensation.</source>
+      <translation>Počet čiastkových rezov na 3D korekciu nástroja.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
+      <source>Material to leave on the part in the XY plane.</source>
+      <translation>Prídavok materiálu ponechaný na diele v rovine XY.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
+      <source>Clears only detected horizontal floors.</source>
+      <translation>Obrobí iba rozpoznané vodorovné dná.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
+      <source>Ignore outer waterlines.</source>
+      <translation>Ignorovať vonkajšie obrysy v konštantnej výške.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
+      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
+      <translation>Vybraná zvislá plocha (alebo viaceré plochy) v &apos;základnej geometrii&apos; sa vyplní alebo zakryje.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
+      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
+      <translation>Podľa podmienok môže výrazne skrátiť čas spracovania o 5% až 150%. Funkcia je vo fáze beta. V prípade problémov ju vypnite.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
+      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
+      <translation>Pri krátkych presunoch ponechá nástroj v zábere bez vytiahnutia na bezpečnú výšku.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
+      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
+      <translation>Najväčšia dĺžka presunu bez vytiahnutia nástroja ako násobok jeho priemeru (napr. 2.0 = dvojnásobok priemeru nástroja).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
+      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
+      <translation>Zapne inteligentný nájazd a výjazd pre stratégiu skenovania povrchu. Pri aktivácii automaticky vypne ponechanie nástroja v zábere.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
+      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
+      <translation>Rýchlosť nájazdu a výjazdu v percentách vodorovného posuvu. Hodnota 100% znamená plný posuv.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
+      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
+      <translation>Vzdialenosť zvislého zdvihu pri nájazde alebo výjazde.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
+      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
+      <translation>Percentuálne zvýšenie vodorovného posuvu v hornej časti rezu (0% zvýšenie vypne).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
+      <source>Influences calculation performance vs stability and accuracy.
+Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
+      <translation>Ovplyvňuje pomer rýchlosti výpočtu k stabilite a presnosti.
+Väčšie hodnoty zrýchlia výpočet; menšie hodnoty dajú presnejšie dráhy.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
+      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
+      <translation>Najväčšia dĺžka spojovacej dráhy bez vytiahnutia nástroja ako násobok priamej vzdialenosti medzi koncovými bodmi (napr. 3.0). Nezávisí od priemeru nástroja. Pri dlhších presunoch sa nástroj zdvihne na výšku voľného prejazdu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
+      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
+      <translation>UPOZORNENIE: Vypnutím voľby umožníte algoritmu Adaptive2d prekročiť hranicu polotovaru pri otvorených kapsách. Môže to spôsobiť nepravidelné zanorenia, nepredvídateľné dráhy nástroja a kolízie stroja! Postupujte s mimoriadnou opatrnosťou.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Drilling.py" line="244"/>
       <source>Apply G99 retraction: only retract to StartDepth between holes in this operation</source>
       <translation>Použiť vytiahnutie G99: medzi otvormi tejto operácie vytiahnuť iba na StartDepth</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/FeedsSpeeds/presets.py" line="104"/>
-      <source>JSON-encoded list of feeds &amp; speeds presets</source>
-      <translation>Zoznam prednastavených posuvov a otáčok vo formáte JSON</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="74"/>
@@ -7637,99 +7732,9 @@ určuje miesto, kde sa pozastaví nasledujúci pohyb</translation>
       <translation>Zdroj jednotlivých hodnôt HorizFeed/VertFeed/SpindleSpeed</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
-      <source>The base path for mirroring</source>
-      <translation>Základná dráha na zrkadlenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
-      <source>The mirroring axis</source>
-      <translation>Os zrkadlenia</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
-      <source>Offset for the mirroring axis </source>
-      <translation>Odsadenie osi zrkadlenia </translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
-      <source>Mirroring at the center of base model</source>
-      <translation>Zrkadlenie v strede základného modelu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
-      <source>Add path from base operation</source>
-      <translation>Pridať dráhu zo základnej operácie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
-      <source>Center point of selected shape defines offset</source>
-      <translation>Stredový bod vybraného tvaru určuje odsadenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
-      <source>Shape to limit toolpath</source>
-      <translation>Tvar na obmedzenie dráhy nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
-      <source>Keep path inside or outside the shape</source>
-      <translation>Ponechať dráhu vnútri alebo mimo tvaru</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
-      <source>Apply boundary to Rest Machining
-Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
-      <translation>Použiť hranicu pri obrábaní zvyškového materiálu
-Neovplyvní aktuálnu dráhu, ale môžu ju použiť ďalšie operácie s funkciou obrábania zvyškového materiálu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
-      <source>Apply offset to boundary shape</source>
-      <translation>Odsadiť tvar hranice</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
-      <source>The base path</source>
-      <translation>Základná dráha</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
-      <source>Distance between passes</source>
-      <translation>Vzdialenosť medzi zábermi</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
-      <source>Use drilling cycles instead of G1 moves</source>
-      <translation>Použiť vŕtacie cykly namiesto pohybov G1</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
-      <source>Use chipbreaking
-Can be used only if Peck Depth not a zero</source>
-      <translation>Použiť lámanie triesky
-Dostupné iba pri nenulovej hĺbke kroku vŕtania</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
-      <source>Incremental Drill depth before retracting to clear chips
-Set 0 to disable pecking</source>
-      <translation>Prírastok hĺbky vŕtania pred vytiahnutím na odstránenie triesok
-Hodnota 0 vypne prerušované vŕtanie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
-      <source>R value: height the tool retracts between pecks</source>
-      <translation>Hodnota R: výška vytiahnutia nástroja medzi krokmi vŕtania</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
-      <source>The time to dwell between peck cycles
-Set 0 to disable dwell
-Can be used only if Peck Depth is zero</source>
-      <translation>Čas zotrvania medzi krokmi vŕtania
-Hodnota 0 vypne zotrvanie
-Dostupné iba pri nulovej hĺbke kroku vŕtania</translation>
+      <location filename="../../../Path/Tool/FeedsSpeeds/presets.py" line="104"/>
+      <source>JSON-encoded list of feeds &amp; speeds presets</source>
+      <translation>Zoznam prednastavených posuvov a otáčok vo formáte JSON</translation>
     </message>
   </context>
   <context>
@@ -7799,19 +7804,26 @@ Dostupné iba pri nulovej hĺbke kroku vŕtania</translation>
   <context>
     <name>PathDeburr</name>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="93"/>
+      <location filename="../../../Path/Op/Deburr.py" line="79"/>
+      <source>The selected tool has no FlatRadius and no TipDiameter property. Assuming {0}
+</source>
+      <translation type="unfinished">The selected tool has no FlatRadius and no TipDiameter property. Assuming {0}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Deburr.py" line="91"/>
       <source>The selected tool has no CuttingEdgeAngle property. Assuming Endmill
 </source>
       <translation>Vybraný nástroj nemá vlastnosť CuttingEdgeAngle. Použije sa typ Endmill
 </translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="187"/>
+      <location filename="../../../Path/Op/Deburr.py" line="185"/>
       <source>Round</source>
       <translation>Kruhový</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="188"/>
+      <location filename="../../../Path/Op/Deburr.py" line="186"/>
       <source>Miter</source>
       <translation>Pokos</translation>
     </message>
@@ -7897,67 +7909,67 @@ Dostupné iba pri nulovej hĺbke kroku vŕtania</translation>
       <translation>Nastavuje sa počiatočná hodnota LinearDeflection na 0,001 mm.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="788"/>
+      <location filename="../../../Path/Op/Surface.py" line="784"/>
       <source>No job</source>
       <translation>Žiadna úloha</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="813"/>
+      <location filename="../../../Path/Op/Surface.py" line="809"/>
       <source>Canceling 3D Surface operation. Error creating OCL cutter.</source>
       <translation>Operácia 3D obrábania povrchu sa ruší. Chyba pri vytváraní frézy OCL.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1024"/>
+      <location filename="../../../Path/Op/Surface.py" line="1018"/>
       <source>operation time is</source>
       <translation>čas operácie je</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1029"/>
+      <location filename="../../../Path/Op/Surface.py" line="1023"/>
       <source>Canceled 3D Surface operation.</source>
       <translation>Operácia 3D obrábania povrchu bola zrušená.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1129"/>
+      <location filename="../../../Path/Op/Surface.py" line="1123"/>
       <source>No profile geometry shape returned.</source>
       <translation>Nevrátil sa žiadny tvar geometrie obrysu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1136"/>
+      <location filename="../../../Path/Op/Surface.py" line="1130"/>
       <source>No profile path geometry returned.</source>
       <translation>Nevrátila sa žiadna geometria dráhy obrysu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1151"/>
+      <location filename="../../../Path/Op/Surface.py" line="1145"/>
       <source>No clearing shape returned.</source>
       <translation>Nevrátil sa žiadny tvar oblasti na odobratie materiálu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1157"/>
+      <location filename="../../../Path/Op/Surface.py" line="1151"/>
       <source>No clearing path geometry returned.</source>
       <translation>Nevrátila sa žiadna geometria dráhy na odobratie materiálu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1177"/>
+      <location filename="../../../Path/Op/Surface.py" line="1171"/>
       <source>No scan data to convert to G-code.</source>
       <translation>Žiadne údaje skenovania na prevod do G-kódu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2692"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2693"/>
       <source>Failed to identify tool for operation.</source>
       <translation>Nepodarilo sa určiť nástroj operácie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2702"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2703"/>
       <source>Failed to map selected tool to an OCL tool type.</source>
       <translation>Vybraný nástroj sa nepodarilo priradiť k typu nástroja OCL.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2714"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2715"/>
       <source>Failed to translate active tool to OCL tool type.</source>
       <translation>Aktívny nástroj sa nepodarilo previesť na typ nástroja OCL.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2726"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2727"/>
       <source>OCL tool not available. Cannot determine is cutter has tilt available.</source>
       <translation>Nástroj OCL nie je dostupný. Nedá sa zistiť, či možno frézu nakloniť.</translation>
     </message>
@@ -7980,27 +7992,27 @@ Dostupné iba pri nulovej hĺbke kroku vŕtania</translation>
       <translation>Namiesto toho sa použije stred ohraničujúceho kvádra.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="483"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="484"/>
       <source>Face selection is unavailable for Rotational scans.</source>
       <translation>Pri rotačnom skenovaní nemožno vyberať plochy.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="485"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="486"/>
       <source>Ignoring selected faces.</source>
       <translation>Vybrané plochy sa ignorujú.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="582"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="583"/>
       <source>Failed to pre-process base as a whole.</source>
       <translation>Nepodarilo sa predbežne spracovať celý základ.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2372"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2373"/>
       <source>Failed to identify a horizontal cross-section for Face</source>
       <translation>Pre plochu sa nepodarilo nájsť vodorovný prierez</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2604"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2605"/>
       <source>Diameter dimension missing from ToolBit shape.</source>
       <translation>V tvare obrábacieho nástroja chýba rozmer priemeru.</translation>
     </message>
@@ -8008,7 +8020,7 @@ Dostupné iba pri nulovej hĺbke kroku vŕtania</translation>
   <context>
     <name>PathVcarve</name>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="726"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="734"/>
       <source>The Job Base Object has no engraveable element. Engraving operation will produce no output.</source>
       <translation>Základný objekt úlohy neobsahuje prvok vhodný na gravírovanie. Operácia gravírovania nevytvorí výstup.</translation>
     </message>
@@ -8197,27 +8209,27 @@ Dostupné iba pri nulovej hĺbke kroku vŕtania</translation>
       <translation>AvoidLastX_Faces: počet vynechaných koncových plôch je obmedzený na 100.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="808"/>
+      <location filename="../../../Path/Op/Waterline.py" line="804"/>
       <source>No JOB</source>
       <translation>Žiadna úloha</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="833"/>
+      <location filename="../../../Path/Op/Waterline.py" line="829"/>
       <source>Canceling Waterline operation. Error creating OCL cutter.</source>
       <translation>Operácia obrysov v konštantnej výške sa ruší. Chyba pri vytváraní frézy OCL.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1052"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1046"/>
       <source>operation time is</source>
       <translation>čas operácie je</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1295"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1289"/>
       <source>The toolpath has exceeded the stock bounding box limits. Consider using a Boundary Dressup.</source>
       <translation>Dráha nástroja prekročila hranice ohraničujúceho kvádra polotovaru. Zvážte použitie hraničnej úpravy.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1422"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1416"/>
       <source>Step Down above model. Skipping height : </source>
       <translation>Hĺbkový krok je nad modelom. Preskakuje sa výška : </translation>
     </message>
@@ -8492,6 +8504,13 @@ Výber hrán:
 Bez výberu podprvku:
     Vyberie všetky hrany, plochy (ALT) alebo vrcholy (CTRL) modelu.</translation>
     </message>
+    <message>
+      <location filename="../../../PathCommands.py" line="162"/>
+      <source>Closed loop detection failed in model {0}.
+This type of selection did not give result or not supported yet.</source>
+      <translation type="unfinished">Closed loop detection failed in model {0}.
+This type of selection did not give result or not supported yet.</translation>
+    </message>
   </context>
   <context>
     <name>CAM_DressupLeadInOut</name>
@@ -8672,17 +8691,17 @@ Bez výberu podprvku:
   <context>
     <name>CAM_DressupTag</name>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1275"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1295"/>
       <source>Cannot insert holding tags for this path - select a profile path</source>
       <translation>Do tejto dráhy sa nedajú vložiť prídržné mostíky - vyberte dráhu obrysu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1324"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1344"/>
       <source>The selected object is not a path</source>
       <translation>Vybraný objekt nie je dráha</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1328"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1348"/>
       <source>Select a profile object</source>
       <translation>Vyberte objekt obrysu</translation>
     </message>
@@ -9174,6 +9193,11 @@ Odstrániť model z úlohy?</translation>
   <context>
     <name>CAM_Inspect</name>
     <message>
+      <location filename="../../../Path/Main/Gui/Inspect.py" line="78"/>
+      <source>CAM Inspect - {0}</source>
+      <translation type="unfinished">CAM Inspect - {0}</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="120"/>
       <source>Raw</source>
       <translation>Nespracované</translation>
@@ -9507,74 +9531,79 @@ G-kód pod kurzorom určuje umiestnenie tvaru nástroja</translation>
       <translation>Dátum</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="277"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="280"/>
       <source>The Job&apos;s last post-processed file is missing</source>
       <translation>Chýba posledný výstup postprocesora pre túto 'úlohu&apos;</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="310"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="313"/>
       <source>Operation &apos;{}&apos; is missing from the output: {}</source>
       <translation>Vo výstupe chýba operácia &apos;{}&apos;: {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="318"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="321"/>
       <source>Operation &apos;{}&apos; is deprecated: {}</source>
       <translation>Operácia &apos;{}&apos; je zastaraná: {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="456"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="459"/>
       <source>Tool number {} is a legacy tool. Legacy tools not 
                     supported by Path-Sanity</source>
       <translation>Nástroj číslo {} je staršieho typu. Takéto nástroje nástroj
                     Path-Sanity nepodporuje</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="468"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="471"/>
       <source>Tool number {} used by multiple tools</source>
       <translation>Číslo nástroja {} používa viac nástrojov</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="502"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="505"/>
       <source>Toolbit Shape for TC: {} not found</source>
       <translation>Tvar obrábacieho nástroja pre nastavenie {} sa nenašiel</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="527"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="530"/>
       <source>Tool Controller &apos;{}&apos; has no feedrate</source>
       <translation>Nastavenie nástroja &apos;{}&apos; nemá rýchlosť posuvu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="539"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="542"/>
       <source>Tool Controller &apos;{}&apos; has no spindlespeed</source>
       <translation>Nastavenie nástroja &apos;{}&apos; nemá otáčky vretena</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="565"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="568"/>
       <source>Tool Controller &apos;{}&apos; is not used</source>
       <translation>Nastavenie nástroja &apos;{}&apos; sa nepoužíva</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="730"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="733"/>
       <source>No operations found in job</source>
       <translation>V úlohe sa nenašli žiadne operácie</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="740"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="743"/>
       <source>No model/base geometry found in job</source>
       <translation>V úlohe sa nenašiel model ani základná geometria</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="427"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="430"/>
       <source>Consider Specifying the Stock Material</source>
       <translation>Zvážte zadanie materiálu polotovaru</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="204"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="72"/>
+      <source>output location {0} doesn&apos;t exist</source>
+      <translation type="unfinished">output location {0} doesn&apos;t exist</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="207"/>
       <source>Document unit schema &apos;{}&apos; expresses velocity per second. Feed rates will not match what the G-code emits. Use a schema with velocity per minute.</source>
       <translation>Sústava jednotiek dokumentu &apos;{}&apos; vyjadruje rýchlosť za sekundu. Rýchlosti posuvu sa nebudú zhodovať s výstupom G-kódu. Použite sústavu s rýchlosťou za minútu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="260"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="263"/>
       <source>The Job has not been post-processed</source>
       <translation>Úloha ešte nebola spracovaná postprocesorom</translation>
     </message>
@@ -9603,10 +9632,10 @@ G-kód pod kurzorom určuje umiestnenie tvaru nástroja</translation>
 </translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="170"/>
-      <source>=== {len(all_squawks)} issue(s) found, {len(critical_squawks)} critical ===
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="166"/>
+      <source>=== {0} issue(s) found, {1} critical ===
 </source>
-      <translation>=== Zistené problémy (počet: {len(all_squawks)}), z toho kritické: {len(critical_squawks)} ===
+      <translation type="unfinished">=== {0} issue(s) found, {1} critical ===
 </translation>
     </message>
   </context>
@@ -9807,25 +9836,25 @@ G-kód pod kurzorom určuje umiestnenie tvaru nástroja</translation>
       <translation>Prvok %s.%s sa nedá spracovať ako kruhový otvor - odstráňte ho zo zoznamu základnej geometrie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="190"/>
+      <location filename="../../../Path/Op/Pocket.py" line="188"/>
       <source>Final depth set below ZMin of face(s) selected.</source>
       <translation>Konečná hĺbka je pod hodnotou ZMin vybranej plochy (alebo plôch).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="322"/>
+      <location filename="../../../Path/Op/Pocket.py" line="318"/>
       <source>A planar adaptive start is unavailable. The non-planar will be attempted.</source>
       <translation>Rovinný adaptívny nájazd nie je dostupný. Vyskúša sa nerovinný nájazd.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="336"/>
-      <location filename="../../../Path/Op/Pocket.py" line="361"/>
+      <location filename="../../../Path/Op/Pocket.py" line="332"/>
+      <location filename="../../../Path/Op/Pocket.py" line="357"/>
       <source>The non-planar adaptive start is also unavailable.</source>
       <translation>Nerovinný adaptívny nájazd tiež nie je dostupný.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Probe.py" line="59"/>
-      <location filename="../../../Path/Op/Gui/ThreadMilling.py" line="78"/>
       <location filename="../../../Path/Op/Gui/Vcarve.py" line="124"/>
+      <location filename="../../../Path/Op/Gui/ThreadMilling.py" line="78"/>
       <source>No valid toolcontroller</source>
       <translation>Žiadne platné nastavenie nástroja</translation>
     </message>
@@ -9891,59 +9920,14 @@ G-kód pod kurzorom určuje umiestnenie tvaru nástroja</translation>
       <translation>Vrták</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/ballend.py" line="50"/>
-      <source>{diameter} {flutes}-flute ballend, {cutting_edge_height} cutting edge</source>
-      <translation>Guľová fréza {diameter}, počet britov: {flutes}, dĺžka reznej hrany: {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/chamfer.py" line="50"/>
-      <source>{diameter} {cutting_edge_angle} chamfer bit, {flutes}-flute</source>
-      <translation>Fréza na zrážanie hrán {diameter}, uhol {cutting_edge_angle}, počet britov: {flutes}</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Tool/toolbit/models/custom.py" line="44"/>
       <source>Unknown custom toolbit type</source>
       <translation>Neznámy typ vlastného obrábacieho nástroja</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/dovetail.py" line="50"/>
-      <source>{diameter} {cutting_edge_angle} dovetail bit, {flutes}-flute</source>
-      <translation>Rybinová fréza {diameter}, uhol {cutting_edge_angle}, počet britov: {flutes}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/drill.py" line="48"/>
-      <source>{diameter} drill, {tip_angle} tip, {flutes}-flute</source>
-      <translation>Vrták {diameter}, vrcholový uhol {tip_angle}, počet britov: {flutes}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/endmill.py" line="50"/>
-      <source>{diameter} {flutes}-flute endmill, {cutting_edge_height} cutting edge</source>
-      <translation>Stopková fréza {diameter}, počet britov: {flutes}, dĺžka reznej hrany: {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/probe.py" line="51"/>
-      <source>{diameter} probe, {length} length, {shaft_diameter} shaft</source>
-      <translation>Sonda {diameter}, dĺžka {length}, stopka {shaft_diameter}</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Tool/toolbit/models/reamer.py" line="47"/>
       <source>{diameter} reamer, {cutting_edge_height} cutting edge</source>
       <translation>Výstružník {diameter}, dĺžka reznej hrany: {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/slittingsaw.py" line="50"/>
-      <source>{diameter} slitting saw, {blade_thickness} blade, {flutes}-flute</source>
-      <translation>Kotúčová fréza {diameter}, hrúbka kotúča {blade_thickness}, počet britov: {flutes}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/threadmill.py" line="50"/>
-      <source>{diameter} thread mill, {flutes}-flute, {cutting_angle} cutting angle</source>
-      <translation>Závitová fréza {diameter}, počet britov: {flutes}, rezný uhol {cutting_angle}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/vbit.py" line="48"/>
-      <source>{diameter} {cutting_edge_angle} v-bit, {flutes}-flute</source>
-      <translation>Fréza s hrotom v tvare V {diameter}, uhol {cutting_edge_angle}, počet britov: {flutes}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/serializers/camotics.py" line="69"/>
@@ -10028,9 +10012,34 @@ This will not delete the toolbits contained within it.</source>
 Obrábacie nástroje v nej sa nevymažú.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="471"/>
+      <source>Failed to import library: {0} {1}</source>
+      <translation type="unfinished">Failed to import library: {0} {1}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="579"/>
+      <source>Select a library first.</source>
+      <translation>Najprv vyberte knižnicu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="641"/>
+      <source>Failed to import toolbit from &apos;{0}&apos; to library &apos;{1}&apos;.</source>
+      <translation type="unfinished">Failed to import toolbit from &apos;{0}&apos; to library &apos;{1}&apos;.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="653"/>
+      <source>Select a toolbit to export.</source>
+      <translation>Vyberte obrábací nástroj na export.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="662"/>
+      <source>Select only one toolbit to export.</source>
+      <translation>Vyberte iba jeden obrábací nástroj na export.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="289"/>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="430"/>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="470"/>
-      <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="289"/>
       <source>Error</source>
       <translation>Chyba</translation>
     </message>
@@ -10040,57 +10049,22 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
       <translation>Knižnicu &apos;{0}&apos; sa nepodarilo odstrániť: {1}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="471"/>
-      <source>Failed to import library: {file_path} {e}</source>
-      <translation>Knižnicu sa nepodarilo importovať: {file_path} {e}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="508"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="510"/>
       <source>New Toolbit</source>
       <translation>Nový obrábací nástroj</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="541"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="543"/>
       <source>Error Creating Toolbit</source>
       <translation>Chyba pri vytváraní obrábacieho nástroja</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="576"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="636"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="651"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="660"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="578"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="638"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="652"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="661"/>
       <source>Warning</source>
       <translation>Upozornenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="577"/>
-      <source>Select a library first.</source>
-      <translation>Najprv vyberte knižnicu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="652"/>
-      <source>Select a toolbit to export.</source>
-      <translation>Vyberte obrábací nástroj na export.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="661"/>
-      <source>Select only one toolbit to export.</source>
-      <translation>Vyberte iba jeden obrábací nástroj na export.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="640"/>
-      <source>Failed to import toolbit from &apos;{file_path}&apos; to library &apos;{current_library.label}&apos;.</source>
-      <translation>Nástroj z &apos;{file_path}&apos; sa nepodarilo importovať do knižnice &apos;{current_library.label}&apos;.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/bullnose.py" line="56"/>
-      <source>{diameter} {flutes}-flute bullnose, {cutting_edge_height} cutting edge, {corner_radius} corner radius</source>
-      <translation>Torická fréza {diameter}, počet britov: {flutes}, dĺžka reznej hrany: {cutting_edge_height}, polomer rohu {corner_radius}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/radius.py" line="50"/>
-      <source>R{radius} radius mill, {diameter} shank, {flutes}-flute</source>
-      <translation>Zaobľovacia fréza R{radius}, stopka {diameter}, počet britov: {flutes}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="279"/>
@@ -10104,8 +10078,8 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="290"/>
-      <source>Failed to load toolbit: {e}</source>
-      <translation>Nepodarilo sa načítať obrábací nástroj: {e}</translation>
+      <source>Failed to load toolbit: {0}</source>
+      <translation type="unfinished">Failed to load toolbit: {0}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="427"/>
@@ -10123,11 +10097,6 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
       <translation>Vybrané plochy majú byť zvislé</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/tap.py" line="78"/>
-      <source>{diameter} {pitch} {rotation} tap, {flutes}-flute, {cutting_edge_length} cutting edge</source>
-      <translation>Závitník {diameter} {pitch} {rotation}, počet britov: {flutes}, dĺžka reznej hrany: {cutting_edge_length}</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="106"/>
       <source>No Job found to add a work plane to.</source>
       <translation>Nenašla sa úloha, do ktorej možno pridať pracovnú rovinu.</translation>
@@ -10136,407 +10105,6 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="137"/>
       <source>Created %s at the Job origin. Select a planar face before the command to derive one from the model.</source>
       <translation>Pracovná rovina %s sa vytvorila v počiatku úlohy. Ak má vychádzať z modelu, pred spustením príkazu vyberte rovinnú plochu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="419"/>
-      <source>Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</source>
-      <translation>Adaptívnej operácii sa nepodarilo určiť 'hraničný obrys&apos;. Vybrali ste základnú geometriu?</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="53"/>
-      <source>{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge</source>
-      <translation>Kužeľová guľová fréza, hrot {diameter}, uhol kužeľa {taper_angle}, počet britov: {flutes}, dĺžka reznej hrany: {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="438"/>
-      <source>File Extension</source>
-      <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
-      <translation>Prípona súboru</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="444"/>
-      <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
-      <translation>Predvolená prípona výstupných súborov (bez bodky). Bežné prípony: nc, gcode, tap, ngc, sbp atď.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="450"/>
-      <source>Tool Radius Compensation (G41/G42)</source>
-      <translation>Korekcia polomeru nástroja (G41/G42)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="456"/>
-      <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
-      <translation>Zapnite, ak tento postprocesor podporuje príkazy korekcie polomeru nástroja G41/G42. Po zapnutí môže postprocesor zapisovať príkazy korekcie.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="462"/>
-      <source>Supported G-code Commands</source>
-      <translation>Podporované príkazy G-kódu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="468"/>
-      <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
-      <translation>Zoznam príkazov G-kódu podporovaných týmto postprocesorom (jeden na riadok). Ostatné príkazy sa odfiltrujú alebo vyvolajú upozornenie.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="474"/>
-      <source>Ignore G-code Commands</source>
-      <translation>Ignorované príkazy G-kódu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="481"/>
-      <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
-      <translation>Zoznam príkazov G-kódu, ktoré postprocesor akceptuje, ale ignoruje (jeden na riadok). Príkazy v zozname sa odfiltrujú.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="487"/>
-      <source>Drill Cycles to Translate</source>
-      <translation>Vŕtacie cykly na prevod</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="494"/>
-      <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
-      <translation>Zoznam príkazov vŕtacích cyklov, ktoré sa prevedú na pohyby G0/G1 (jeden na riadok). Štandardné vŕtacie cykly: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Ak postprocesor priamo podporuje vŕtacie cykly, nechajte pole prázdne.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="500"/>
-      <source>Preamble</source>
-      <translation>Úvodný blok</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="504"/>
-      <source>G-code commands inserted at the start of the program after the header.</source>
-      <translation>Príkazy G-kódu vložené na začiatok programu za hlavičku.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="510"/>
-      <source>Postamble</source>
-      <translation>Záverečný blok</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="512"/>
-      <source>G-code commands inserted at the end of the program.</source>
-      <translation>Príkazy G-kódu vložené na koniec programu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="518"/>
-      <source>Safety Block</source>
-      <translation>Bezpečnostný blok</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="523"/>
-      <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
-      <translation>Bezpečnostné príkazy na uvedenie stroja do známeho bezpečného stavu (napr. G40, G49, G80).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="529"/>
-      <source>Pre-Job</source>
-      <translation>Pred úlohou</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="531"/>
-      <source>G-code commands inserted before each Job.</source>
-      <translation>Príkazy G-kódu vložené pred každú úlohu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="537"/>
-      <source>Post-Job</source>
-      <translation>Po úlohe</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="539"/>
-      <source>G-code commands inserted after each Job.</source>
-      <translation>Príkazy G-kódu vložené po každej úlohe.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="545"/>
-      <source>Pre-Fixture</source>
-      <translation>Pred zmenou upnutia</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="547"/>
-      <source>G-code commands inserted before fixture change.</source>
-      <translation>Príkazy G-kódu vložené pred zmenu upnutia.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="553"/>
-      <source>Post-Fixture</source>
-      <translation>Po zmene upnutia</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="555"/>
-      <source>G-code commands inserted after fixture change.</source>
-      <translation>Príkazy G-kódu vložené po zmene upnutia.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="561"/>
-      <source>Pre-Operation</source>
-      <translation>Pred operáciou</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="563"/>
-      <source>G-code commands inserted before each operation.</source>
-      <translation>Príkazy G-kódu vložené pred každú operáciu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="569"/>
-      <source>Post-Operation</source>
-      <translation>Po operácii</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="571"/>
-      <source>G-code commands inserted after each operation.</source>
-      <translation>Príkazy G-kódu vložené po každej operácii.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="577"/>
-      <source>Pre-Tool Change</source>
-      <translation>Pred výmenou nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="579"/>
-      <source>G-code commands inserted before tool changes.</source>
-      <translation>Príkazy G-kódu vložené pred výmenu nástroja.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="585"/>
-      <source>Post-Tool Change</source>
-      <translation>Po výmene nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="590"/>
-      <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
-      <translation>G-kód vykonaný ihneď po výmene nástroja (M6), pred zapnutím vretena. Použite na vlastnú korekciu dĺžky nástroja, korekciu frézy alebo návratový pohyb pred spustením vretena.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="596"/>
-      <source>Tool Return after tool changes</source>
-      <translation>Návrat nástroja po výmene</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="601"/>
-      <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
-      <translation>G-kód vykonaný ihneď po zapnutí vretena po výmene nástroja.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="607"/>
-      <source>Pre-Rotary Move</source>
-      <translation>Pred rotačným pohybom</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="617"/>
-      <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
-      <translation>Príkazy G-kódu vložené pred pohybom rotačných osí: pred rotačným polohovaním a pred deklarovaním naklonenej pracovnej roviny, keď riadiaci systém polohuje osi sám. Sem vložte pohyby, ktoré vzdialia nástroj od dielu, v strojových súradniciach (napríklad G53 G0 Z0); 'výška voľného prejazdu&apos; operácie sa meria v jej pracovnej rovine a neurčuje polohu nástroja pri otáčaní stola.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="623"/>
-      <source>Post-Rotary Move</source>
-      <translation>Po rotačnom pohybe</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="629"/>
-      <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
-      <translation>Príkazy G-kódu vložené po pohybe rotačných osí a po deklarovaní a zarovnaní naklonenej pracovnej roviny.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="635"/>
-      <source>Tilted work plane: control positions the rotaries</source>
-      <translation>Naklonená pracovná rovina: riadiaci systém polohuje rotačné osi</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="641"/>
-      <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
-      <translation>Príkaz pracovnej roviny sám polohuje rotačné osi (G53.1, TURN). Pri vypnutí program vykoná rotačný pohyb pred deklarovaním roviny.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="647"/>
-      <source>Tilted work plane: declare</source>
-      <translation>Naklonená pracovná rovina: deklarovať</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="654"/>
-      <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
-      <translation>Riadok deklarujúci naklonenú pracovnú rovinu. {x} {y} {z} určujú 'počiatok roviny&apos; a {a1} {a2} {a3} určujú 'uhly&apos; príkazu roviny. Prázdne pole použije predvolený 'formát príkazu&apos; roviny.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="660"/>
-      <source>Tilted work plane: align</source>
-      <translation>Naklonená pracovná rovina: zarovnať</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="666"/>
-      <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
-      <translation>Riadok nasmerujúci nástroj podľa deklarovanej roviny, keď riadiaci systém polohuje rotačné osi sám. Prázdne pole použije predvolený 'formát príkazu&apos; roviny.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="672"/>
-      <source>Tilted work plane: cancel</source>
-      <translation>Naklonená pracovná rovina: zrušiť</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="678"/>
-      <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
-      <translation>Riadok rušiaci deklarovanú rovinu. Prázdne pole použije predvolený 'formát príkazu&apos; roviny.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="684"/>
-      <source>Show Pre-processing Dialogs</source>
-      <translation>Zobraziť dialógové okná pred spracovaním</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="690"/>
-      <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
-      <translation>Pri spracovaní postprocesorom zobrazí interaktívne dialógové okná. Pri automatizácii alebo testovaní túto voľbu vypnite.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="696"/>
-      <source>Generated Parameter Order for GCode</source>
-      <translation>Poradie generovaných parametrov G-kódu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="698"/>
-      <source>Generated Parameter Order for GCode for output</source>
-      <translation>Poradie generovaných parametrov vo výstupe G-kódu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="704"/>
-      <source>TLO after tool-change</source>
-      <translation>Korekcia dĺžky po výmene nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="709"/>
-      <source>Output a G43 TLO after tool-change</source>
-      <translation>Po výmene nástroja zapíše korekciu dĺžky G43</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="715"/>
-      <source>Axis precision in output</source>
-      <translation>Presnosť súradníc vo výstupe</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="720"/>
-      <source>Decimals of precision for axis motion</source>
-      <translation>Počet desatinných miest pri pohybe osí</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="726"/>
-      <source>Feedrate precision in output</source>
-      <translation>Presnosť posuvu vo výstupe</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="731"/>
-      <source>Decimals of precision for feedrate (F)</source>
-      <translation>Počet desatinných miest posuvu (F)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="737"/>
-      <source>Spindle-speed precision in output</source>
-      <translation>Presnosť otáčok vretena vo výstupe</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="742"/>
-      <source>Decimals of precision for spindle-speed</source>
-      <translation>Počet desatinných miest otáčok vretena</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="748"/>
-      <source>Output F parameter for G0 (rapid)</source>
-      <translation>Zapisovať parameter F pri G0 (rýchloposuv)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="753"/>
-      <source>Whether to output the F parameter for G0 (rapid moves)</source>
-      <translation>Určuje, či sa parameter F zapíše pri G0 (rýchloposuv)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="761"/>
-      <source>Output non-engaging moves at the no-engagement feed rate</source>
-      <translation>Zapisovať pohyby mimo záberu s posuvom mimo záberu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="766"/>
-      <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
-      <translation>Niektoré 'príkazy G0&apos; sa pri operáciách s hodnotou &quot;posuv mimo záberu&quot; zmenia na G1</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2125"/>
-      <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
-      <translation>Operácia {op} je v naklonenej pracovnej rovine a stroj {machine} nemá rotačné osi na nasmerovanie nástroja podľa nej. Bez rotačných osí musí byť pracovná rovina rovnobežná so stolom.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2127"/>
-      <source>the Job</source>
-      <translation>úloha</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2146"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
-      <translation>Operácia {op} je v naklonenej pracovnej rovine a stroj &apos;{machine}&apos; neurčuje spôsob otáčania. V editore strojov nastavte stratégiu otáčania: DWO pre riadiaci systém s dynamickými posunmi upnutia alebo TWP pre systém s príkazom naklonenej pracovnej roviny.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2156"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation>Operácia {op} je v naklonenej pracovnej rovine a stroj &apos;{machine}&apos; deklaruje stratégiu transformácie v postprocesore, ktorá zatiaľ nie je dostupná.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2166"/>
-      <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
-      <translation>Operácia {op} je v naklonenej pracovnej rovine a postprocesor nepodporuje stratégiu {strategy}, ktorú deklaruje stroj &apos;{machine}&apos;.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2329"/>
-      <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
-      <translation>Operácia {op} je v pracovnej rovine &apos;{plane}&apos;, do ktorej sa stroj &apos;{machine}&apos; nedokáže natočiť: {reason}. Limity rotačných osí: {limits}.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2372"/>
-      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
-      <translation>Pracovná rovina &apos;{plane}&apos; uvádza upnutie &apos;{fixture}&apos;, ktoré nie je pracovným súradnicovým systémom (G54-G59.9 alebo G54.1 Pn).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3509"/>
-      <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
-      <translation>Rotačné osi sa medzi operáciami pohybujú a vlastnosť pohybu pred rotáciou stroja &apos;{machine}&apos; je prázdna. Zadajte do nej pohyby na vzdialenie nástroja od dielu v strojových súradniciach (napríklad G53 G0 Z0).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3538"/>
-      <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
-      <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3551"/>
-      <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
-      <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3578"/>
-      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
-      <translation>Pracovná rovina &apos;{plane}&apos; uvádza upnutie &apos;{fixture}&apos;, ktoré nie je pracovným súradnicovým systémom (G54-G59.9 alebo G54.1 Pn). Postprocesor ho odmietne.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3590"/>
-      <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
-      <translation>Pracovná rovina &apos;{plane}&apos; používa {fixture}, ktoré je zároveň jedným z upnutí, pre ktoré úloha opakuje program. V každom opakovaní má 'výber roviny&apos; prednosť.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3735"/>
-      <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
-      <translation> (vo vlastnej operácii vypnite výstup postprocesora alebo vložte &apos;!&apos; pred konkrétny príkaz)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4083"/>
-      <source>S parameter is required for a tapping operation</source>
-      <translation>Operácia rezania závitu vyžaduje parameter S</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4091"/>
-      <source>S parameter must be &gt; 0 for a tapping operation</source>
-      <translation>Pri rezaní závitu musí byť parameter S &gt; 0</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4322"/>
-      <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
-      <translation>Operácia {op} je v naklonenej pracovnej rovine. Starší postprocesor &apos;{post}&apos; nedokáže polohovať rotačný stroj; vyberte postprocesor aktuálneho typu.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="221"/>
@@ -10560,138 +10128,400 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
       <translation>Prerušiť</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="105"/>
-      <source>Pierce Delay</source>
-      <translation>Oneskorenie prepichnutia</translation>
+      <location filename="../../../Path/Post/Processor.py" line="528"/>
+      <source>File Extension</source>
+      <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
+      <translation>Prípona súboru</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="112"/>
-      <source>Pierce delay in milliseconds to wait after torch ignites (M3) before starting movement</source>
-      <translation>Čas čakania v milisekundách od zapálenia horáka (M3) po začiatok pohybu</translation>
+      <location filename="../../../Path/Post/Processor.py" line="534"/>
+      <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
+      <translation>Predvolená prípona výstupných súborov (bez bodky). Bežné prípony: nc, gcode, tap, ngc, sbp atď.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="118"/>
-      <source>Cooling Delay</source>
-      <translation>Oneskorenie chladenia</translation>
+      <location filename="../../../Path/Post/Processor.py" line="540"/>
+      <source>Tool Radius Compensation (G41/G42)</source>
+      <translation>Korekcia polomeru nástroja (G41/G42)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="125"/>
-      <source>Cooling delay in milliseconds to wait after torch extinguishes (M5) before movement</source>
-      <translation>Čas čakania v milisekundách od zhasnutia horáka (M5) po začiatok pohybu</translation>
+      <location filename="../../../Path/Post/Processor.py" line="546"/>
+      <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
+      <translation>Zapnite, ak tento postprocesor podporuje príkazy korekcie polomeru nástroja G41/G42. Po zapnutí môže postprocesor zapisovať príkazy korekcie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="131"/>
-      <source>Marking Delay</source>
-      <translation>Oneskorenie značenia</translation>
+      <location filename="../../../Path/Post/Processor.py" line="552"/>
+      <source>Supported G-code Commands</source>
+      <translation>Podporované príkazy G-kódu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="138"/>
-      <source>Marking delay in milliseconds to wait after torch ignites (M3) when making a mark</source>
-      <translation>Čas čakania v milisekundách po zapálení horáka (M3) pri vytváraní značky</translation>
+      <location filename="../../../Path/Post/Processor.py" line="558"/>
+      <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
+      <translation>Zoznam príkazov G-kódu podporovaných týmto postprocesorom (jeden na riadok). Ostatné príkazy sa odfiltrujú alebo vyvolajú upozornenie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="143"/>
-      <source>Control Method For Cutter</source>
-      <translation>Spôsob ovládania rezacieho nástroja</translation>
+      <location filename="../../../Path/Post/Processor.py" line="564"/>
+      <source>Ignore G-code Commands</source>
+      <translation>Ignorované príkazy G-kódu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="151"/>
-      <source>Z_Control: Torch ignites (M3) on Z- movement and extinguishes (M5) on Z+ movement.
-G0_Control: Torch ignites (M3) on change from G0 to G1 and extinguishes (M5) on G1 to G0.
-Spindle_Control: Any M3/M5 commands are output as-is.</source>
-      <translation>Z_Control: horák sa zapáli (M3) pri pohybe Z- a zhasne (M5) pri pohybe Z+.
-G0_Control: horák sa zapáli (M3) pri prechode z G0 na G1 a zhasne (M5) pri prechode z G1 na G0.
-Spindle_Control: všetky príkazy M3/M5 sa zapíšu bez zmeny.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="571"/>
+      <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
+      <translation>Zoznam príkazov G-kódu, ktoré postprocesor akceptuje, ale ignoruje (jeden na riadok). Príkazy v zozname sa odfiltrujú.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="157"/>
-      <source>Force Rapid Feeds</source>
-      <translation>Vynútiť rýchloposuvy</translation>
+      <location filename="../../../Path/Post/Processor.py" line="577"/>
+      <source>Drill Cycles to Translate</source>
+      <translation>Vŕtacie cykly na prevod</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="163"/>
-      <source>Force rapid-feed speeds for all feed specified commands. Useful for dry runs to verify paths without cutting.</source>
-      <translation>Vynúti rýchloposuv pre všetky príkazy so zadaným posuvom. Užitočné pri skúšobnom chode na overenie dráh bez rezania.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="584"/>
+      <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
+      <translation>Zoznam príkazov vŕtacích cyklov, ktoré sa prevedú na pohyby G0/G1 (jeden na riadok). Štandardné vŕtacie cykly: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Ak postprocesor priamo podporuje vŕtacie cykly, nechajte pole prázdne.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="169"/>
-      <source>Mark Entry Points Only</source>
-      <translation>Označiť iba vstupné body</translation>
+      <location filename="../../../Path/Post/Processor.py" line="590"/>
+      <source>Preamble</source>
+      <translation>Úvodný blok</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="175"/>
-      <source>Mark first entry points only (for drilling prep). Skips cutting moves and only marks where the torch would pierce.</source>
-      <translation>Označí iba prvé vstupné body (príprava vŕtania). Preskočí rezné pohyby a označí len miesta, kde by horák prepichol materiál.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="594"/>
+      <source>G-code commands inserted at the start of the program after the header.</source>
+      <translation>Príkazy G-kódu vložené na začiatok programu za hlavičku.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="180"/>
-      <source>Strip Z Parameters</source>
-      <translation>Odstrániť parametre Z</translation>
+      <location filename="../../../Path/Post/Processor.py" line="600"/>
+      <source>Postamble</source>
+      <translation>Záverečný blok</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="184"/>
-      <source>Skips Z parameters from output should the machine not support them</source>
-      <translation>Vynechá parametre Z vo výstupe, ak ich stroj nepodporuje</translation>
+      <location filename="../../../Path/Post/Processor.py" line="602"/>
+      <source>G-code commands inserted at the end of the program.</source>
+      <translation>Príkazy G-kódu vložené na koniec programu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="189"/>
-      <source>Strip F Parameters</source>
-      <translation>Odstrániť parametre F</translation>
+      <location filename="../../../Path/Post/Processor.py" line="608"/>
+      <source>Safety Block</source>
+      <translation>Bezpečnostný blok</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="193"/>
-      <source>Skips F parameters from output should the machine not support them</source>
-      <translation>Vynechá parametre F vo výstupe, ak ich stroj nepodporuje</translation>
+      <location filename="../../../Path/Post/Processor.py" line="613"/>
+      <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
+      <translation>Bezpečnostné príkazy na uvedenie stroja do známeho bezpečného stavu (napr. G40, G49, G80).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
-      <source>Generic Sheet Cutting post processor</source>
-      <translation>Všeobecný postprocesor rezania plechu</translation>
+      <location filename="../../../Path/Post/Processor.py" line="619"/>
+      <source>Pre-Job</source>
+      <translation>Pred úlohou</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
-      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
-      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="621"/>
+      <source>G-code commands inserted before each Job.</source>
+      <translation>Príkazy G-kódu vložené pred každú úlohu.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
-      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="627"/>
+      <source>Post-Job</source>
+      <translation>Po úlohe</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
-      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
-      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="629"/>
+      <source>G-code commands inserted after each Job.</source>
+      <translation>Príkazy G-kódu vložené po každej úlohe.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
-      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
-      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="635"/>
+      <source>Pre-Fixture</source>
+      <translation>Pred zmenou upnutia</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
-      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="637"/>
+      <source>G-code commands inserted before fixture change.</source>
+      <translation>Príkazy G-kódu vložené pred zmenu upnutia.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
-      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
-      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="643"/>
+      <source>Post-Fixture</source>
+      <translation>Po zmene upnutia</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
-      <source>Haas post processor</source>
-      <translation type="unfinished">Haas post processor</translation>
+      <location filename="../../../Path/Post/Processor.py" line="645"/>
+      <source>G-code commands inserted after fixture change.</source>
+      <translation>Príkazy G-kódu vložené po zmene upnutia.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
-      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
-      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
+      <location filename="../../../Path/Post/Processor.py" line="651"/>
+      <source>Pre-Operation</source>
+      <translation>Pred operáciou</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
-      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
-      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="653"/>
+      <source>G-code commands inserted before each operation.</source>
+      <translation>Príkazy G-kódu vložené pred každú operáciu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="659"/>
+      <source>Post-Operation</source>
+      <translation>Po operácii</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="661"/>
+      <source>G-code commands inserted after each operation.</source>
+      <translation>Príkazy G-kódu vložené po každej operácii.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="667"/>
+      <source>Pre-Tool Change</source>
+      <translation>Pred výmenou nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="669"/>
+      <source>G-code commands inserted before tool changes.</source>
+      <translation>Príkazy G-kódu vložené pred výmenu nástroja.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="675"/>
+      <source>Post-Tool Change</source>
+      <translation>Po výmene nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="680"/>
+      <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
+      <translation>G-kód vykonaný ihneď po výmene nástroja (M6), pred zapnutím vretena. Použite na vlastnú korekciu dĺžky nástroja, korekciu frézy alebo návratový pohyb pred spustením vretena.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="686"/>
+      <source>Tool Return after tool changes</source>
+      <translation>Návrat nástroja po výmene</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="691"/>
+      <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
+      <translation>G-kód vykonaný ihneď po zapnutí vretena po výmene nástroja.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="697"/>
+      <source>Pre-Rotary Move</source>
+      <translation>Pred rotačným pohybom</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="707"/>
+      <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
+      <translation>Príkazy G-kódu vložené pred pohybom rotačných osí: pred rotačným polohovaním a pred deklarovaním naklonenej pracovnej roviny, keď riadiaci systém polohuje osi sám. Sem vložte pohyby, ktoré vzdialia nástroj od dielu, v strojových súradniciach (napríklad G53 G0 Z0); 'výška voľného prejazdu&apos; operácie sa meria v jej pracovnej rovine a neurčuje polohu nástroja pri otáčaní stola.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="713"/>
+      <source>Post-Rotary Move</source>
+      <translation>Po rotačnom pohybe</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="719"/>
+      <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
+      <translation>Príkazy G-kódu vložené po pohybe rotačných osí a po deklarovaní a zarovnaní naklonenej pracovnej roviny.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="725"/>
+      <source>Tilted work plane: control positions the rotaries</source>
+      <translation>Naklonená pracovná rovina: riadiaci systém polohuje rotačné osi</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="731"/>
+      <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
+      <translation>Príkaz pracovnej roviny sám polohuje rotačné osi (G53.1, TURN). Pri vypnutí program vykoná rotačný pohyb pred deklarovaním roviny.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="737"/>
+      <source>Tilted work plane: declare</source>
+      <translation>Naklonená pracovná rovina: deklarovať</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="744"/>
+      <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
+      <translation>Riadok deklarujúci naklonenú pracovnú rovinu. {x} {y} {z} určujú 'počiatok roviny&apos; a {a1} {a2} {a3} určujú 'uhly&apos; príkazu roviny. Prázdne pole použije predvolený 'formát príkazu&apos; roviny.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="750"/>
+      <source>Tilted work plane: align</source>
+      <translation>Naklonená pracovná rovina: zarovnať</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="756"/>
+      <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
+      <translation>Riadok nasmerujúci nástroj podľa deklarovanej roviny, keď riadiaci systém polohuje rotačné osi sám. Prázdne pole použije predvolený 'formát príkazu&apos; roviny.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="762"/>
+      <source>Tilted work plane: cancel</source>
+      <translation>Naklonená pracovná rovina: zrušiť</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="768"/>
+      <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
+      <translation>Riadok rušiaci deklarovanú rovinu. Prázdne pole použije predvolený 'formát príkazu&apos; roviny.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="774"/>
+      <source>Show Pre-processing Dialogs</source>
+      <translation>Zobraziť dialógové okná pred spracovaním</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="780"/>
+      <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
+      <translation>Pri spracovaní postprocesorom zobrazí interaktívne dialógové okná. Pri automatizácii alebo testovaní túto voľbu vypnite.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="786"/>
+      <source>Generated Parameter Order for GCode</source>
+      <translation>Poradie generovaných parametrov G-kódu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="788"/>
+      <source>Generated Parameter Order for GCode for output</source>
+      <translation>Poradie generovaných parametrov vo výstupe G-kódu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="794"/>
+      <source>TLO after tool-change</source>
+      <translation>Korekcia dĺžky po výmene nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="799"/>
+      <source>Output a G43 TLO after tool-change</source>
+      <translation>Po výmene nástroja zapíše korekciu dĺžky G43</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="805"/>
+      <source>Axis precision in output</source>
+      <translation>Presnosť súradníc vo výstupe</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="810"/>
+      <source>Decimals of precision for axis motion</source>
+      <translation>Počet desatinných miest pri pohybe osí</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="816"/>
+      <source>Feedrate precision in output</source>
+      <translation>Presnosť posuvu vo výstupe</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="821"/>
+      <source>Decimals of precision for feedrate (F)</source>
+      <translation>Počet desatinných miest posuvu (F)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="827"/>
+      <source>Spindle-speed precision in output</source>
+      <translation>Presnosť otáčok vretena vo výstupe</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="832"/>
+      <source>Decimals of precision for spindle-speed</source>
+      <translation>Počet desatinných miest otáčok vretena</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="838"/>
+      <source>Output F parameter for G0 (rapid)</source>
+      <translation>Zapisovať parameter F pri G0 (rýchloposuv)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="843"/>
+      <source>Whether to output the F parameter for G0 (rapid moves)</source>
+      <translation>Určuje, či sa parameter F zapíše pri G0 (rýchloposuv)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="851"/>
+      <source>Output non-engaging moves at the no-engagement feed rate</source>
+      <translation>Zapisovať pohyby mimo záberu s posuvom mimo záberu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="856"/>
+      <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
+      <translation>Niektoré 'príkazy G0&apos; sa pri operáciách s hodnotou &quot;posuv mimo záberu&quot; zmenia na G1</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2332"/>
+      <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
+      <translation>Operácia {op} je v naklonenej pracovnej rovine a stroj {machine} nemá rotačné osi na nasmerovanie nástroja podľa nej. Bez rotačných osí musí byť pracovná rovina rovnobežná so stolom.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2334"/>
+      <source>the Job</source>
+      <translation>úloha</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2353"/>
+      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
+      <translation>Operácia {op} je v naklonenej pracovnej rovine a stroj &apos;{machine}&apos; neurčuje spôsob otáčania. V editore strojov nastavte stratégiu otáčania: DWO pre riadiaci systém s dynamickými posunmi upnutia alebo TWP pre systém s príkazom naklonenej pracovnej roviny.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2363"/>
+      <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
+      <translation>Operácia {op} je v naklonenej pracovnej rovine a postprocesor nepodporuje stratégiu {strategy}, ktorú deklaruje stroj &apos;{machine}&apos;.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2526"/>
+      <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
+      <translation>Operácia {op} je v pracovnej rovine &apos;{plane}&apos;, do ktorej sa stroj &apos;{machine}&apos; nedokáže natočiť: {reason}. Limity rotačných osí: {limits}.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2569"/>
+      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
+      <translation>Pracovná rovina &apos;{plane}&apos; uvádza upnutie &apos;{fixture}&apos;, ktoré nie je pracovným súradnicovým systémom (G54-G59.9 alebo G54.1 Pn).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3711"/>
+      <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
+      <translation>Rotačné osi sa medzi operáciami pohybujú a vlastnosť pohybu pred rotáciou stroja &apos;{machine}&apos; je prázdna. Zadajte do nej pohyby na vzdialenie nástroja od dielu v strojových súradniciach (napríklad G53 G0 Z0).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3731"/>
+      <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3747"/>
+      <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3795"/>
+      <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
+      <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3808"/>
+      <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3835"/>
+      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
+      <translation>Pracovná rovina &apos;{plane}&apos; uvádza upnutie &apos;{fixture}&apos;, ktoré nie je pracovným súradnicovým systémom (G54-G59.9 alebo G54.1 Pn). Postprocesor ho odmietne.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3847"/>
+      <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
+      <translation>Pracovná rovina &apos;{plane}&apos; používa {fixture}, ktoré je zároveň jedným z upnutí, pre ktoré úloha opakuje program. V každom opakovaní má 'výber roviny&apos; prednosť.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3992"/>
+      <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
+      <translation> (vo vlastnej operácii vypnite výstup postprocesora alebo vložte &apos;!&apos; pred konkrétny príkaz)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4342"/>
+      <source>S parameter is required for a tapping operation</source>
+      <translation>Operácia rezania závitu vyžaduje parameter S</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4350"/>
+      <source>S parameter must be &gt; 0 for a tapping operation</source>
+      <translation>Pri rezaní závitu musí byť parameter S &gt; 0</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4581"/>
+      <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
+      <translation>Operácia {op} je v naklonenej pracovnej rovine. Starší postprocesor &apos;{post}&apos; nedokáže polohovať rotačný stroj; vyberte postprocesor aktuálneho typu.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="126"/>
@@ -10828,79 +10658,59 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>„“ vykonáva závitovanie pomocou príkazu, ale príkaz neobsahuje otáčky vretena. Pevné závitovanie v režime vyžaduje nastavenie otáčok vretena</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
-      <source>Masso G3 post processor</source>
-      <translation>Postprocesor Masso G3</translation>
+      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
+      <source>Refactored SmoothieBoard post processor</source>
+      <translation>Prepracovaný postprocesor SmoothieBoard</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
+      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
+      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
+      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
+      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
+      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
+      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
+      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
+      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
+      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
+      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
+      <source>Haas post processor</source>
+      <translation type="unfinished">Haas post processor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
+      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
+      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
+      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
+      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
       <source>Mach3_Mach4 post processor</source>
       <translation>Postprocesor Mach3_Mach4</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
-      <source>Marlin post processor</source>
-      <translation>Postprocesor Marlin</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
-      <source>Test post processor</source>
-      <translation>Testovací postprocesor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
-      <source>Centroid post processor</source>
-      <translation>Postprocesor Centroid</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
-      <source>Use Alternative Tool Change</source>
-      <translation>Použiť alternatívnu výmenu nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="83"/>
-      <source>Use M0 instead of M6 for tool changes</source>
-      <translation>Pri výmene nástroja použiť M0 namiesto M6</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
-      <source>Estlcam post processor</source>
-      <translation>Postprocesor Estlcam</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
-      <source>Grbl post processor</source>
-      <translation>Postprocesor Grbl</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
-      <source>Automatic Tool Changer</source>
-      <translation>Automatická výmena nástrojov</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
-      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
-      <translation>Zapnite, ak má stroj automatickú výmenu nástrojov. Pri vypnutí sa stroj pri výmene zastaví a čaká na ručný zásah.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
-      <source>Automatic Spindle Control</source>
-      <translation>Automatické ovládanie vretena</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
-      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
-      <translation>Zapnite, ak stroj automaticky riadi otáčky vretena. Pri vypnutí príkazy vretena vyzvú na ručné nastavenie.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
-      <source>OpenSBP post processor for ShopBot controllers</source>
-      <translation>Postprocesor OpenSBP pre riadiace systémy ShopBot</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
-      <source>Refactored SmoothieBoard post processor</source>
-      <translation>Prepracovaný postprocesor SmoothieBoard</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="180"/>
@@ -10999,6 +10809,66 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Postprocesor Heidenhain Klartext</translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
+      <source>Masso G3 post processor</source>
+      <translation>Postprocesor Masso G3</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
+      <source>Test post processor</source>
+      <translation>Testovací postprocesor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
+      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
+      <translation>G-kód vložený pred pohybom rotačných osí a pred zarovnaním na naklonenú pracovnú rovinu pomocou G53.1. Sem vložte pohyby na vzdialenie nástroja od dielu v strojových súradniciach: G53 G0 Z0 zdvihne hrot nástroja na strojovú nulu Z; pri kinematike z návrhu zmien LinuxCNC #4374 zaparkuje G53.5 G0 Z0 posuv osi Z bez ohľadu na polohu hlavy. Ak blok zostane prázdny, nástroj sa pred otočením stola nevzdiali od dielu a kontrola na to upozorní.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
+      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
+      <translation>Riadok, ktorý nasmeruje nástroj podľa 'normály&apos; deklarovanej roviny. Prázdne pole použije G53.1, ktorý pohybuje iba rotačnými osami a umožní vychýlenie hrotu nástroja: G53.1 P1 alebo P2 vyberá jednu z dvoch polôh, Q1 zapojí aj stôl. G53.6 namiesto toho zachová polohu stredového bodu nástroja.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
+      <source>Path Blending Mode</source>
+      <translation>Režim vyhladzovania dráhy</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
+      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
+      <translation>Režim vyhladzovania dráhy: EXACT_PATH (G61) zastaví v každom bode, EXACT_STOP (G61.1) zastaví na koncoch dráh, BLEND (G64) umožní plynulý pohyb</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
+      <source>Blend Tolerance</source>
+      <translation>Tolerancia vyhladzovania</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
+      <translation>Tolerancia režimu BLEND (hodnota P): 0 = bez tolerancie (G64), &gt;0 = tolerancia (G64 P-), v aktuálnych jednotkách</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
+      <source>Tilted work plane: kinematics select</source>
+      <translation>Naklonená pracovná rovina: výber kinematiky</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
+      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
+      <translation>Riadok zapísaný za úvodným blokom, ak úloha obsahuje operáciu v naklonenej pracovnej rovine. G53.1 vyžaduje typ kinematiky, ktorého rámce opisujú stroj; pri prepínateľnom module, ktorý začína s identickou kinematikou, sem patrí G12.1 P1.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
+      <source>LinuxCNC post processor</source>
+      <translation>Postprocesor LinuxCNC</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="139"/>
       <source>Write G43 H&lt;tool&gt; after every tool change. A Delta applies the tool table&apos;s length with the T word; enable this only on a control set up for separate T and H codes.</source>
       <translation>Zapíše G43 H&lt;tool&gt; po každej výmene nástroja. Delta používa 'dĺžku z tabuľky nástrojov&apos; pomocou slova T; túto možnosť zapnite iba na riadiacom systéme nastavenom na samostatné kódy T a H.</translation>
@@ -11069,49 +10939,153 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Čísla blokov by dosiahli N{last}; Dynapath končí pri N{max}. Vypnite číslovanie riadkov, zmenšite prírastok alebo rozdeľte výstup.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
-      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
-      <translation>G-kód vložený pred pohybom rotačných osí a pred zarovnaním na naklonenú pracovnú rovinu pomocou G53.1. Sem vložte pohyby na vzdialenie nástroja od dielu v strojových súradniciach: G53 G0 Z0 zdvihne hrot nástroja na strojovú nulu Z; pri kinematike z návrhu zmien LinuxCNC #4374 zaparkuje G53.5 G0 Z0 posuv osi Z bez ohľadu na polohu hlavy. Ak blok zostane prázdny, nástroj sa pred otočením stola nevzdiali od dielu a kontrola na to upozorní.</translation>
+      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
+      <source>Marlin post processor</source>
+      <translation>Postprocesor Marlin</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
-      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
-      <translation>Riadok, ktorý nasmeruje nástroj podľa 'normály&apos; deklarovanej roviny. Prázdne pole použije G53.1, ktorý pohybuje iba rotačnými osami a umožní vychýlenie hrotu nástroja: G53.1 P1 alebo P2 vyberá jednu z dvoch polôh, Q1 zapojí aj stôl. G53.6 namiesto toho zachová polohu stredového bodu nástroja.</translation>
+      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
+      <source>Grbl post processor</source>
+      <translation>Postprocesor Grbl</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
-      <source>Path Blending Mode</source>
-      <translation>Režim vyhladzovania dráhy</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
+      <source>Automatic Tool Changer</source>
+      <translation>Automatická výmena nástrojov</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="134"/>
-      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
-      <translation>Režim vyhladzovania dráhy: EXACT_PATH (G61) zastaví v každom bode, EXACT_STOP (G61.1) zastaví na koncoch dráh, BLEND (G64) umožní plynulý pohyb</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
+      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
+      <translation>Zapnite, ak má stroj automatickú výmenu nástrojov. Pri vypnutí sa stroj pri výmene zastaví a čaká na ručný zásah.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="140"/>
-      <source>Blend Tolerance</source>
-      <translation>Tolerancia vyhladzovania</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
+      <source>Automatic Spindle Control</source>
+      <translation>Automatické ovládanie vretena</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="149"/>
-      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
-      <translation>Tolerancia režimu BLEND (hodnota P): 0 = bez tolerancie (G64), &gt;0 = tolerancia (G64 P-), v aktuálnych jednotkách</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
+      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
+      <translation>Zapnite, ak stroj automaticky riadi otáčky vretena. Pri vypnutí príkazy vretena vyzvú na ručné nastavenie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
-      <source>Tilted work plane: kinematics select</source>
-      <translation>Naklonená pracovná rovina: výber kinematiky</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
+      <source>OpenSBP post processor for ShopBot controllers</source>
+      <translation>Postprocesor OpenSBP pre riadiace systémy ShopBot</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
-      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
-      <translation>Riadok zapísaný za úvodným blokom, ak úloha obsahuje operáciu v naklonenej pracovnej rovine. G53.1 vyžaduje typ kinematiky, ktorého rámce opisujú stroj; pri prepínateľnom module, ktorý začína s identickou kinematikou, sem patrí G12.1 P1.</translation>
+      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
+      <source>Centroid post processor</source>
+      <translation>Postprocesor Centroid</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
-      <source>LinuxCNC post processor</source>
-      <translation>Postprocesor LinuxCNC</translation>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
+      <source>Use Alternative Tool Change</source>
+      <translation>Použiť alternatívnu výmenu nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="83"/>
+      <source>Use M0 instead of M6 for tool changes</source>
+      <translation>Pri výmene nástroja použiť M0 namiesto M6</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
+      <source>Estlcam post processor</source>
+      <translation>Postprocesor Estlcam</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="105"/>
+      <source>Pierce Delay</source>
+      <translation>Oneskorenie prepichnutia</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="112"/>
+      <source>Pierce delay in milliseconds to wait after torch ignites (M3) before starting movement</source>
+      <translation>Čas čakania v milisekundách od zapálenia horáka (M3) po začiatok pohybu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="118"/>
+      <source>Cooling Delay</source>
+      <translation>Oneskorenie chladenia</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="125"/>
+      <source>Cooling delay in milliseconds to wait after torch extinguishes (M5) before movement</source>
+      <translation>Čas čakania v milisekundách od zhasnutia horáka (M5) po začiatok pohybu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="131"/>
+      <source>Marking Delay</source>
+      <translation>Oneskorenie značenia</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="138"/>
+      <source>Marking delay in milliseconds to wait after torch ignites (M3) when making a mark</source>
+      <translation>Čas čakania v milisekundách po zapálení horáka (M3) pri vytváraní značky</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="143"/>
+      <source>Control Method For Cutter</source>
+      <translation>Spôsob ovládania rezacieho nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="151"/>
+      <source>Z_Control: Torch ignites (M3) on Z- movement and extinguishes (M5) on Z+ movement.
+G0_Control: Torch ignites (M3) on change from G0 to G1 and extinguishes (M5) on G1 to G0.
+Spindle_Control: Any M3/M5 commands are output as-is.</source>
+      <translation>Z_Control: horák sa zapáli (M3) pri pohybe Z- a zhasne (M5) pri pohybe Z+.
+G0_Control: horák sa zapáli (M3) pri prechode z G0 na G1 a zhasne (M5) pri prechode z G1 na G0.
+Spindle_Control: všetky príkazy M3/M5 sa zapíšu bez zmeny.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="157"/>
+      <source>Force Rapid Feeds</source>
+      <translation>Vynútiť rýchloposuvy</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="163"/>
+      <source>Force rapid-feed speeds for all feed specified commands. Useful for dry runs to verify paths without cutting.</source>
+      <translation>Vynúti rýchloposuv pre všetky príkazy so zadaným posuvom. Užitočné pri skúšobnom chode na overenie dráh bez rezania.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="169"/>
+      <source>Mark Entry Points Only</source>
+      <translation>Označiť iba vstupné body</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="175"/>
+      <source>Mark first entry points only (for drilling prep). Skips cutting moves and only marks where the torch would pierce.</source>
+      <translation>Označí iba prvé vstupné body (príprava vŕtania). Preskočí rezné pohyby a označí len miesta, kde by horák prepichol materiál.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="180"/>
+      <source>Strip Z Parameters</source>
+      <translation>Odstrániť parametre Z</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="184"/>
+      <source>Skips Z parameters from output should the machine not support them</source>
+      <translation>Vynechá parametre Z vo výstupe, ak ich stroj nepodporuje</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="189"/>
+      <source>Strip F Parameters</source>
+      <translation>Odstrániť parametre F</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="193"/>
+      <source>Skips F parameters from output should the machine not support them</source>
+      <translation>Vynechá parametre F vo výstupe, ak ich stroj nepodporuje</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
+      <source>Generic Sheet Cutting post processor</source>
+      <translation>Všeobecný postprocesor rezania plechu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="419"/>
+      <source>Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</source>
+      <translation>Adaptívnej operácii sa nepodarilo určiť 'hraničný obrys&apos;. Vybrali ste základnú geometriu?</translation>
     </message>
     <message>
       <location filename="../../../Path/Base/Generator/leadinout.py" line="950"/>
@@ -11122,6 +11096,71 @@ The feed is pitch times spindle speed in either case</translation>
       <location filename="../../../Path/Base/Generator/leadinout.py" line="971"/>
       <source>Exceeded length in cutTravelBegin</source>
       <translation>Prekročená dĺžka v cutTravelBegin</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/ballend.py" line="47"/>
+      <source>{0} {1}-flute ballend, {2} cutting edge</source>
+      <translation type="unfinished">{0} {1}-flute ballend, {2} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/radius.py" line="47"/>
+      <source>R{0} radius mill, {1} shank, {2}-flute</source>
+      <translation type="unfinished">R{0} radius mill, {1} shank, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/endmill.py" line="47"/>
+      <source>{0} {1}-flute endmill, {2} cutting edge</source>
+      <translation type="unfinished">{0} {1}-flute endmill, {2} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/drill.py" line="47"/>
+      <source>{0} drill, {1} tip, {2}-flute</source>
+      <translation type="unfinished">{0} drill, {1} tip, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/chamfer.py" line="47"/>
+      <source>{0} {1} chamfer bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} chamfer bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/vbit.py" line="47"/>
+      <source>{0} {1} v-bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} v-bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/probe.py" line="47"/>
+      <source>{0} probe, {1} length, {2} shaft</source>
+      <translation type="unfinished">{0} probe, {1} length, {2} shaft</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/bullnose.py" line="54"/>
+      <source>{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius</source>
+      <translation type="unfinished">{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/dovetail.py" line="47"/>
+      <source>{0} {1} dovetail bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} dovetail bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/tap.py" line="74"/>
+      <source>{0} {1} {2} tap, {3}-flute, {4} cutting edge</source>
+      <translation type="unfinished">{0} {1} {2} tap, {3}-flute, {4} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/threadmill.py" line="47"/>
+      <source>{0} thread mill, {1}-flute, {2} cutting angle</source>
+      <translation type="unfinished">{0} thread mill, {1}-flute, {2} cutting angle</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/slittingsaw.py" line="47"/>
+      <source>{0} slitting saw, {1} blade, {2}-flute</source>
+      <translation type="unfinished">{0} slitting saw, {1} blade, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="51"/>
+      <source>{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge</source>
+      <translation type="unfinished">{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge</translation>
     </message>
   </context>
   <context>
@@ -11228,9 +11267,19 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Automatické určenie uhla kužeľa je možné iba pri kužeľových plochách</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="787"/>
+      <location filename="../../../Path/Op/Helix.py" line="382"/>
+      <source>OverrideProfileDiameter can not be less than tool diameter {0}</source>
+      <translation type="unfinished">OverrideProfileDiameter can not be less than tool diameter {0}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Helix.py" line="785"/>
       <source>Skipped hole at position %s</source>
       <translation>Otvor na pozícii %s sa vynechal</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Helix.py" line="877"/>
+      <source>Spiral outer radius {0} is equal or less than inner {1}</source>
+      <translation type="unfinished">Spiral outer radius {0} is equal or less than inner {1}</translation>
     </message>
   </context>
   <context>
@@ -11804,12 +11853,12 @@ Výber je možný iba z jedného modelu:
   <context>
     <name>CAM_Vcarve</name>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="685"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="693"/>
       <source>VCarve requires an engraving cutter with a cutting edge angle</source>
       <translation>Gravírovanie V-frézou vyžaduje gravírovací nástroj s uhlom reznej hrany</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="691"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="699"/>
       <source>Engraver cutting edge angle must be &lt; 180 degrees.</source>
       <translation>Uhol reznej hrany gravírovacieho nástroja musí byť &lt; 180 stupňov.</translation>
     </message>
@@ -12047,25 +12096,15 @@ Možno použiť viac operácií s rovnakým nastavením nástroja a režimom chl
       <translation>Spracuje vybranú úlohu postprocesorom</translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/Command.py" line="212"/>
+      <source>Post process not executed. Job not defined</source>
+      <translation type="unfinished">Post process not executed. Job not defined</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1542"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="176"/>
       <source>(Legacy post-processor)</source>
       <translation>(Starší postprocesor)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3415"/>
-      <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
-      <translation>&apos;{}&apos; prikazuje otáčky vretena {} ot/min, čo je pod minimom stroja {} ot/min</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3427"/>
-      <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
-      <translation>&apos;{}&apos; prikazuje otáčky vretena {} ot/min, čo je nad maximom stroja {} ot/min</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3451"/>
-      <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
-      <translation>Stroj definuje {} nástrojových hláv; otáčky vretena sa neporovnali s ich limitmi</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="197"/>
@@ -12075,13 +12114,28 @@ Možno použiť viac operácií s rovnakým nastavením nástroja a režimom chl
 </translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/Processor.py" line="3612"/>
+      <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
+      <translation>&apos;{}&apos; prikazuje otáčky vretena {} ot/min, čo je pod minimom stroja {} ot/min</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3624"/>
+      <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
+      <translation>&apos;{}&apos; prikazuje otáčky vretena {} ot/min, čo je nad maximom stroja {} ot/min</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3648"/>
+      <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
+      <translation>Stroj definuje {} nástrojových hláv; otáčky vretena sa neporovnali s ich limitmi</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="127"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1076"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1089"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1103"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1113"/>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1153"/>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1191"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1152"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1190"/>
       <source>Generate Output</source>
       <translation>Vygenerovať výstup</translation>
     </message>
@@ -12152,29 +12206,34 @@ Možno použiť viac operácií s rovnakým nastavením nástroja a režimom chl
       <translation>Úloha nemá nastavený postprocesor.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1154"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1114"/>
+      <source>Could not load post-processor &apos;{0}&apos;.</source>
+      <translation type="unfinished">Could not load post-processor &apos;{0}&apos;.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1153"/>
       <source>Post-processor returned no output.</source>
       <translation>Postprocesor nevrátil žiadny výstup.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1192"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1191"/>
       <source>Error during generation:
 {}</source>
       <translation>Chyba pri generovaní:
 {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1252"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1251"/>
       <source>Rename</source>
       <translation>Premenovať</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1340"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1339"/>
       <source>Select Output Folder</source>
       <translation>Vybrať výstupný priečinok</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1375"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1374"/>
       <source>{} error(s) while saving:
 {}</source>
       <translation>Chyby pri ukladaní (počet: {}):
@@ -12447,12 +12506,12 @@ Tool number for {}:</source>
   <context>
     <name>CAM_OpActiveToggle</name>
     <message>
-      <location filename="../../../PathCommands.py" line="182"/>
+      <location filename="../../../PathCommands.py" line="181"/>
       <source>Toggle Operation</source>
       <translation>Prepnúť operáciu</translation>
     </message>
     <message>
-      <location filename="../../../PathCommands.py" line="186"/>
+      <location filename="../../../PathCommands.py" line="185"/>
       <source>Toggles the active state of the operation</source>
       <translation>Prepína, či je operácia aktívna</translation>
     </message>
@@ -12460,12 +12519,12 @@ Tool number for {}:</source>
   <context>
     <name>CAM_OperationCopy</name>
     <message>
-      <location filename="../../../PathCommands.py" line="252"/>
+      <location filename="../../../PathCommands.py" line="251"/>
       <source>Copy Operation</source>
       <translation>Kopírovať operáciu</translation>
     </message>
     <message>
-      <location filename="../../../PathCommands.py" line="253"/>
+      <location filename="../../../PathCommands.py" line="252"/>
       <source>Copies the operation in the job</source>
       <translation>Skopíruje operáciu v rámci úlohy</translation>
     </message>
@@ -12603,79 +12662,79 @@ Tool number for {}:</source>
   <context>
     <name>ToolBitShape</name>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="42"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="34"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="34"/>
       <source>Cutting edge height</source>
       <translation>Výška reznej hrany</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/drill.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="38"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
       <source>Diameter</source>
       <translation>Priemer</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="54"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="42"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="54"/>
       <source>Flutes</source>
       <translation>Počet britov</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="58"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="46"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="58"/>
       <source>Overall tool length</source>
       <translation>Celková dĺžka nástroja</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
       <location filename="../../../Path/Tool/shape/models/vbit.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="68"/>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="60"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
       <source>Shank diameter</source>
       <translation>Priemer stopky</translation>
     </message>
@@ -12685,15 +12744,15 @@ Tool number for {}:</source>
       <translation>Guľová fréza</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="36"/>
       <source>Cutting edge angle</source>
       <translation>Uhol reznej hrany</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="60"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="66"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="60"/>
       <source>Tip diameter</source>
       <translation>Priemer hrotu</translation>
     </message>
@@ -12708,19 +12767,14 @@ Tool number for {}:</source>
       <translation>Neznámy vlastný tvar</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="36"/>
       <source>Crest height</source>
       <translation>Výška vrcholu závitu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="40"/>
-      <source>Cutting diameter</source>
-      <translation>Rezný priemer</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="64"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="64"/>
       <source>Cutting angle</source>
       <translation>Rezný uhol</translation>
     </message>
@@ -12735,14 +12789,14 @@ Tool number for {}:</source>
       <translation>Väčší priemer</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="52"/>
       <source>Neck diameter</source>
       <translation>Priemer krčka</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="64"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="56"/>
       <source>Neck length</source>
       <translation>Dĺžka krčka</translation>
     </message>
@@ -12833,6 +12887,11 @@ Tool number for {}:</source>
       <translation>Závitník</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="40"/>
+      <source>Cutting diameter</source>
+      <translation>Rezný priemer</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="72"/>
       <source>Thread Mill</source>
       <translation>Závitová fréza</translation>
@@ -12881,8 +12940,8 @@ Tool number for {}:</source>
   <context>
     <name>ToolBitToolBitShapeShapeEndMill</name>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="58"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="58"/>
       <source>Shank diameter</source>
       <translation>Priemer stopky</translation>
     </message>
@@ -13011,14 +13070,6 @@ Tool number for {}:</source>
     </message>
   </context>
   <context>
-    <name>LibraryPropertyDialog</name>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/properties.py" line="80"/>
-      <source>Library Properties - {current_name or self.library.label}</source>
-      <translation>Vlastnosti knižnice - {current_name or self.library.label}</translation>
-    </message>
-  </context>
-  <context>
     <name>Path_Tapping</name>
     <message>
       <location filename="../../../Path/Op/Tapping.py" line="157"/>
@@ -13050,1816 +13101,6 @@ Tool number for {}:</source>
       <location filename="../../../InitGui.py" line="189"/>
       <source>Simulators</source>
       <translation>Simulátory</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAMSimulator::GuiDisplay</name>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="39"/>
-      <source>Play simulation</source>
-      <translation>Prehrať simuláciu</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="53"/>
-      <source>Single step simulation</source>
-      <translation>Jednokroková simulácia</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="67"/>
-      <source>Decrease simulation speed</source>
-      <translation>Znížiť rýchlosť simulácie</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="81"/>
-      <source>Increase simulation speed</source>
-      <translation>Zvýšiť rýchlosť simulácie</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="98"/>
-      <source>x1</source>
-      <translation>x1</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="105"/>
-      <source>Reset camera</source>
-      <translation>Obnoviť kameru</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="119"/>
-      <source>Toggle view simulation/model</source>
-      <translation>Prepnúť zobrazenie simulácie/modelu</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="136"/>
-      <source>Toggle turn table animation</source>
-      <translation>Prepnúť animáciu otočného stola</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="153"/>
-      <source>Show/hide tool path</source>
-      <translation>Zobraziť/skryť dráhu nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="170"/>
-      <source>Toggle ambient occlusion</source>
-      <translation>Prepnúť ambientné tienenie</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.cpp" line="99"/>
-      <source>x%1</source>
-      <translation>x%1</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SimulatorGL</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
-      <source>CAM Simulator</source>
-      <translation>Simulátor CAM</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
-      <source>Simulates G-code on stock</source>
-      <translation>Simuluje G-kód na polotovare</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_QuickValidate</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
-      <source>Quick Validate</source>
-      <translation>Rýchla kontrola</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
-      <source>Validates the CAM job for common issues without generating a full report</source>
-      <translation>Skontroluje bežné problémy úlohy CAM bez vytvorenia úplného výkazu</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Workplane</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
-      <source>Work Plane</source>
-      <translation>Pracovná rovina</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
-      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
-      <translation>Vytvorí v úlohe pomenovanú pracovnú rovinu z vybranej rovinnej plochy alebo v počiatku úlohy. Viaceré operácie môžu používať tú istú rovinu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
-      <source>Name</source>
-      <translation>Názov</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PlanarSurface</name>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
-      <source>This operation requires OpenCamLib to be installed.</source>
-      <translation>Operácia vyžaduje nainštalovanú knižnicu OpenCamLib.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
-      <source>Surface Scan</source>
-      <translation>Skenovanie povrchu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
-      <source>Waterline</source>
-      <translation>Obrysy v konštantnej výške</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
-      <source>Z-Level Hybrid</source>
-      <translation>Hybridné obrábanie po úrovniach Z</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
-      <source>BaseBoundBox</source>
-      <translation>Ohraničujúci kváder základu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
-      <source>Stock</source>
-      <translation>Zásoba</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
-      <source>Center of Boundary</source>
-      <translation>Stred hranice</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
-      <source>Custom</source>
-      <translation>Vlastné</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
-      <source>Conventional</source>
-      <translation>Nesúbežné</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
-      <source>Climb</source>
-      <translation>Súbežné</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
-      <source>Line</source>
-      <translation>čiara</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
-      <source>ZigZag</source>
-      <translation>Cikcak</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
-      <source>Circular</source>
-      <translation>Kruhový</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
-      <source>CircularZigZag</source>
-      <translation>Kruhový cikcak</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
-      <source>Spiral</source>
-      <translation>Špirála</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
-      <source>Offset</source>
-      <translation>Odsadenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
-      <source>None</source>
-      <translation>Žiadny</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
-      <source>Adaptive</source>
-      <translation>Adaptívny</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
-      <source>Grid</source>
-      <translation>Mriežka</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
-      <source>Single-pass</source>
-      <translation>Jednopriechodový</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
-      <source>Multi-pass</source>
-      <translation>Viac záberov</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
-      <source>Standard</source>
-      <translation>Štandard</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
-      <source>High</source>
-      <translation>Vysoká</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
-      <source>Very High</source>
-      <translation>Veľmi vysoká</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
-      <source>Ultra</source>
-      <translation>Najvyššia</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
-      <source>Collectively</source>
-      <translation>Kolektív</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
-      <source>Individually</source>
-      <translation>Individuálne</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
-      <source>First</source>
-      <translation>Prvá</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
-      <source>Last</source>
-      <translation>Posledná</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
-      <source>Only</source>
-      <translation>Iba</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
-      <source>Very Low</source>
-      <translation>Veľmi nízka</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
-      <source>Low</source>
-      <translation>Nízka</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
-      <source>Mesh base objects are not supported with a rotated Workplane.</source>
-      <translation>Sieťové základné objekty s otočenou pracovnou rovinou nie sú podporované.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
-      <source>No JOB</source>
-      <translation>Žiadna úloha</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
-      <source>Error creating OCL cutter from tool parameters.</source>
-      <translation>Chyba pri vytváraní frézy OCL z parametrov nástroja.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
-      <source>Planar Surface</source>
-      <translation>Rovinné obrábanie povrchu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
-      <source>Creates a Planar Surface operation from a model</source>
-      <translation>Vytvorí operáciu rovinného obrábania povrchu z modelu</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Flute</name>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="293"/>
-      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
-</source>
-      <translation>Plocha zrejme tvorí jedinú stenu drážky V (jej strednica splýva s hranou plochy). Vyberte obe steny drážky alebo priamo hranu dna.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="601"/>
-      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
-</source>
-      <translation>CAM_Flute: priemer nástroja ({}) presahuje šírku drážky ({}) - nástroj môže rezať mimo drážky.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="630"/>
-      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
-</source>
-      <translation>CAM_Flute: polovičný uhol frézy V ({:.1f}°) presahuje polovičný uhol drážky ({:.1f}°) - boky frézy sa môžu dotknúť stien pred dosiahnutím hĺbky.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="950"/>
-      <source>Selected edges do not form a single connected wire.
-</source>
-      <translation>Vybrané hrany netvoria jeden súvislý obrys.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1760"/>
-      <location filename="../../../Path/Op/Flute.py" line="1853"/>
-      <source>No depth to cut for: {}
-</source>
-      <translation>Žiadna hĺbka obrábania pre: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1790"/>
-      <source>No passes computed for: {}
-</source>
-      <translation>Nevypočítali sa žiadne zábery pre: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1998"/>
-      <source>No base geometry selected for Flute operation.
-</source>
-      <translation>Pre operáciu drážkovania nie je vybraná základná geometria.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2005"/>
-      <source>StepDown must be greater than zero.
-</source>
-      <translation>StepDown musí byť väčší ako nula.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2038"/>
-      <source>No valid faces or edges found in base geometry.
-</source>
-      <translation>V základnej geometrii sa nenašli žiadne platné plochy ani hrany.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2127"/>
-      <source>Could not determine centerline for: {}
-</source>
-      <translation>Nepodarilo sa určiť strednicu pre: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
-      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
-      <translation>Vynúti obrátenie 'smeru úseku&apos; (iba 2D obrysy).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
-      <source>Flute</source>
-      <translation>Drážkovanie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
-      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
-
-For a 3D face (or pair of faces forming a V-bottom), the path follows
-the face centerline.  For a flat (2D) wire, the path follows the wire
-itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
-Both cases step down in multiple passes to final depth.
-
-Supported tool types: flat, bull-nose, V-bit.</source>
-      <translation>Vytvorí dráhu drážkovania s rampou z vybranej plochy dna alebo rovinného obrysu.
-
-Pri 3D ploche (alebo dvojici plôch tvoriacich dno V) dráha sleduje
-strednicu plochy. Pri rovinnom (2D) obryse sleduje samotný obrys
-a tvar rampy v osi Z určujú nastavenia Drážkovanie/Typ rampy.
-V oboch prípadoch nástroj klesá vo viacerých záberoch až do konečnej hĺbky.
-
-Podporované typy nástrojov: čelná, torická a V-fréza.</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MillFacing</name>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
-      <source>New property added to</source>
-      <translation>Nová vlastnosť pridaná do</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
-      <source>Check default value(s).</source>
-      <translation>Skontrolujte predvolenú hodnotu (alebo hodnoty).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
-      <source>Climb</source>
-      <translation>Súbežné</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
-      <source>Conventional</source>
-      <translation>Nesúbežné</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
-      <source>ZigZag</source>
-      <translation>Cikcak</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
-      <source>Bidirectional</source>
-      <translation>Obojsmerná</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
-      <source>Directional</source>
-      <translation>Jednosmerná</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
-      <source>Spiral Circular</source>
-      <translation>Kruhová špirála</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
-      <source>Spiral Rectangular</source>
-      <translation>Obdĺžniková špirála</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
-      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
-      <translation>%s: Vytvára sa prázdna dráha nástroja. Skontrolujte predĺženia a priemer nástroja.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
-      <source>Mill Facing</source>
-      <translation>Čelné frézovanie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
-      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
-      <translation>Vytvorí operáciu čelného frézovania hornej plochy polotovaru</translation>
-    </message>
-  </context>
-  <context>
-    <name>Waterline</name>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1399"/>
-      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
-      <translation>: Spracujú sa iba kroky pod 'hornou plochou&apos; modelu.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Pocket_Shape</name>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
-      <source>Pocket_Shape can not process open wire.
-You can enable feature Close Open Path</source>
-      <translation>Pocket_Shape nedokáže spracovať otvorený obrys.
-Môžete zapnúť možnosť uzavretia otvorenej dráhy</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
-      <source>Processing vertical faces was failed</source>
-      <translation>Spracovanie zvislých plôch zlyhalo</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
-      <source>Processing vertical faces was failed.
-You can enable feature Close Open Path</source>
-      <translation>Spracovanie zvislých plôch zlyhalo.
-Môžete zapnúť možnosť uzavretia otvorenej dráhy</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_RotarySurface</name>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="112"/>
-      <source>New property added to</source>
-      <translation>Nová vlastnosť pridaná do</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="114"/>
-      <source>Check default value(s).</source>
-      <translation>Skontrolujte predvolenú hodnotu (alebo hodnoty).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="243"/>
-      <source>Climb</source>
-      <translation>Súbežné</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
-      <source>Conventional</source>
-      <translation>Nesúbežné</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="247"/>
-      <source>Spiral</source>
-      <translation>Špirála</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
-      <source>Parallel</source>
-      <translation>Súbežne</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
-      <source>Rings</source>
-      <translation>Prstence</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="252"/>
-      <source>Surface Speed</source>
-      <translation>Povrchová rýchlosť</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
-      <source>Axial Only</source>
-      <translation>Iba axiálny</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
-      <source>Rotary Surface</source>
-      <translation>Rotačné obrábanie povrchu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
-      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
-      <translation>Plynulé 4-osové rotačné obrábanie povrchu dielu upnutého na jednej rotačnej osi.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
-      <source>Tool controller not selected for operation %s</source>
-      <translation>Pre operáciu %s nebolo vybrané nastavenie nástroja</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
-      <source>Path from Shape</source>
-      <translation>Dráha z tvaru</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
-      <source>Creates path from selected shapes with tool controller</source>
-      <translation>Vytvorí dráhu z vybraných tvarov s nastavením nástroja</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SetStartPoint</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
-      <source>Start Point Selection</source>
-      <translation>Výber počiatočného bodu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
-      <source>Selects the start point</source>
-      <translation>Vyberie počiatočný bod</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_ToolBitDock</name>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
-      <source>Add Toolbit…</source>
-      <translation>Pridať obrábací nástroj…</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
-      <source>Opens the toolbit selection dialog</source>
-      <translation>Otvorí dialógové okno výberu obrábacieho nástroja</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_FeedsSpeeds</name>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
-      <source>Suggest Feeds &amp; Speeds</source>
-      <translation>Navrhnúť posuvy a otáčky</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
-      <source>(no tool)</source>
-      <translation>(bez nástroja)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
-      <source>Tool:</source>
-      <translation>Nástroj:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>(none — generic resolution)</source>
-      <translation>(žiadne — všeobecné rozlíšenie)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>Material:</source>
-      <translation>Materiál:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
-      <source>(any)</source>
-      <translation>(ľubovoľné)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
-      <source>Op type:</source>
-      <translation>Typ operácie:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
-      <source>Apply preset:</source>
-      <translation>Použiť prednastavenie:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
-      <source>Suggestion</source>
-      <translation>Návrh</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
-      <source>Source:</source>
-      <translation>Zdroj:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
-      <source>Confidence:</source>
-      <translation>Miera istoty:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
-      <source>Current</source>
-      <translation>Aktuálny</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
-      <source>Suggested</source>
-      <translation>Navrhované</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
-      <source>Δ</source>
-      <translation>Δ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
-      <source>Auto (use resolver)</source>
-      <translation>Automaticky (použiť výber podľa parametrov)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
-      <source>No suggestion available</source>
-      <translation>Žiadny návrh nie je k dispozícii</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
-      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
-      <translation>Tento nástroj nemá zodpovedajúce prednastavenie. Prednastavenia pridáte otvorením nástroja z knižnice.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
-      <source>Choose material</source>
-      <translation>Vyberte materiál</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
-      <source>e.g. &apos;Aluminum aggressive&apos;</source>
-      <translation>napr. &apos;Hliník, agresívne obrábanie&apos;</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
-      <source>(none)</source>
-      <translation>(žiadne)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
-      <source>Name required</source>
-      <translation>Názov je povinný</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
-      <source>Give the preset a name.</source>
-      <translation>Zadajte názov prednastavenia.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
-      <source>Duplicate preset</source>
-      <translation>Duplicitné prednastavenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
-      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
-      <translation>Nástroj už má prednastavenie &apos;%s&apos; pre tento materiál a typ operácie.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
-      <source>Name</source>
-      <translation>Názov</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
-      <source>Material</source>
-      <translation>Materiál</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
-      <source>Op type</source>
-      <translation>Typ operácie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
-      <source>Surface speed</source>
-      <translation>Rezná rýchlosť</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
-      <source>Chipload</source>
-      <translation>Posuv na zub</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
-      <source>Notes</source>
-      <translation>Poznámky</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
-      <source>Add preset</source>
-      <translation>Pridať prednastavenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
-      <source>Edit</source>
-      <translation>Upraviť</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
-      <source>Copy</source>
-      <translation>Kopírovať</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
-      <source>Delete</source>
-      <translation>Odstrániť</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
-      <source>(any material)</source>
-      <translation>(ľubovoľný materiál)</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PostSelected</name>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="356"/>
-      <source>Post Process Selected</source>
-      <translation>Spracovať vybrané postprocesorom</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="360"/>
-      <source>Post Processes the selected operations</source>
-      <translation>Spracuje vybrané operácie postprocesorom</translation>
-    </message>
-  </context>
-  <context>
-    <name>MirrorDressup</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
-      <source>No base operation</source>
-      <translation>Žiadna základná operácia</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>Základný objekt &apos;%s&apos; nie je odvodený od Path::Feature</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>Základná operácia &apos;%s&apos; má prázdnu dráhu</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupMirror</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
-      <source>Mirror</source>
-      <translation>Zrkadliť</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
-      <source>Creates mirror of a selected path</source>
-      <translation>Vytvorí zrkadlovú dráhu z vybranej dráhy</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
-      <source>The selected object is not a path</source>
-      <translation>Vybraný objekt nie je dráha</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
-      <source>Select a profile object</source>
-      <translation>Vyberte objekt obrysu</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPathBoundary2</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
-      <source>Boundary model missing</source>
-      <translation>Chýba model hranice</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
-      <source>Boundary has no shape</source>
-      <translation>Hranica nemá tvar</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
-      <source>Boundary shape is not a solid</source>
-      <translation>Tvar hranice netvorí teleso</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
-      <source>No path with such boundary</source>
-      <translation>Žiadna dráha s touto hranicou</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
-      <source>The selected object is not a path</source>
-      <translation>Vybraný objekt nie je dráha</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
-      <source>Select a profile object</source>
-      <translation>Vyberte objekt obrysu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
-      <source>Boundary2</source>
-      <translation>Hranica2</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
-      <source>Creates a boundary dress-up from a selected toolpath</source>
-      <translation>Vytvorí hraničnú úpravu vybranej dráhy nástroja</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPlungeMilling</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
-      <source>No base operation</source>
-      <translation>Žiadna základná operácia</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>Základný objekt &apos;%s&apos; nie je odvodený od Path::Feature</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>Základná operácia &apos;%s&apos; má prázdnu dráhu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
-      <source>Negative or zero stepover</source>
-      <translation>Záporný alebo nulový bočný krok</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
-      <source>Plunge Milling</source>
-      <translation>Zanorovacie frézovanie</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
-      <source>Creates plunge milling for a selected path</source>
-      <translation>Vytvorí zanorovacie frézovanie pre vybranú dráhu</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
-      <source>The selected object is not a path</source>
-      <translation>Vybraný objekt nie je dráha</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
-      <source>Select a profile object</source>
-      <translation>Vyberte objekt obrysu</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MachineImport</name>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
-      <source>Imported:</source>
-      <translation>Importované:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
-      <source>Assumed (please review):</source>
-      <translation>Predpokladané hodnoty (skontrolujte):</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
-      <source>Not imported:</source>
-      <translation>Neimportované:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
-      <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
-      <translation>Rotačné osi boli zapojené v konfigurácii {label}; sonda neopisuje ich montáž. Skontrolujte roly a poradie v reťazci.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
-      <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
-      <translation>Rotačná os {letter} sa považuje za rotačnú os stola. Skontrolujte jej rolu.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
-      <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
-      <translation>Rotačné osi {letters} nemajú predvolené zapojenie v reťazci; priraďte im roly a nadradené osi v editore.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
-      <source>Imported from MTConnect probe</source>
-      <translation>Importované zo sondy MTConnect</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
-      <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
-      <translation>Lineárny komponent &apos;{name}&apos; nie je rozpoznaná os.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
-      <source>Linear axis {letter}{detail}</source>
-      <translation>Lineárna os {letter}{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
-      <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
-      <translation>Rotačný komponent &apos;{name}&apos; nie je os A/B/C ani vreteno.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
-      <source>Rotary axis {letter}{detail}</source>
-      <translation>Rotačná os {letter}{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
-      <source>Spindle{detail}</source>
-      <translation>Vreteno{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
-      <source>Additional spindles found; only the first was imported.</source>
-      <translation>Našli sa ďalšie vretená; importovalo sa iba prvé.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
-      <source>No spindle described by the probe; a default rotary toolhead was added.</source>
-      <translation>Sonda neuviedla žiadne vreteno; pridala sa predvolená rotačná nástrojová hlava.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
-      <source>Axis velocities are not published by this machine; defaults were used.</source>
-      <translation>Stroj nezverejňuje rýchlosti osí; použili sa predvolené hodnoty.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
-      <source>Import assumptions:</source>
-      <translation>Predpoklady importu:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
-      <source>Only http and https URLs are supported.</source>
-      <translation>Podporované sú iba adresy URL s http alebo https.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
-      <source>Import Machine from MTConnect</source>
-      <translation>Importovať stroj z MTConnect</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
-      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
-      <translation>Zadajte adresu URL 'agenta MTConnect&apos; stroja (napríklad http://machine:5000/probe) alebo vyberte uložený súbor XML sondy.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
-      <source>Select a probe XML file</source>
-      <translation>Vyberte súbor XML sondy</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
-      <source>Import</source>
-      <translation>Importovať</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
-      <source>Select Probe XML File</source>
-      <translation>Vybrať súbor XML sondy</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
-      <source>XML files (*.xml);;All files (*)</source>
-      <translation>Súbory XML (*.xml);;Všetky súbory (*)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
-      <source>Select Device</source>
-      <translation>Vybrať zariadenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
-      <source>This agent describes several machines:</source>
-      <translation>Tento agent opisuje viacero strojov:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
-      <source>Import Failed</source>
-      <translation>Import zlyhal</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
-      <source>Machine Imported</source>
-      <translation>Stroj sa importoval</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
-      <source>The machine was imported. Review it in the editor.
-
-{summary}</source>
-      <translation>Stroj sa importoval. Skontrolujte ho v editore.
-
-{summary}</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MachineEditor</name>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
-      <source>Main Options</source>
-      <translation>Hlavné možnosti</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1151"/>
-      <source>Metric</source>
-      <translation>Metrické</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1152"/>
-      <source>Imperial</source>
-      <translation>Imperiálne</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1154"/>
-      <source>Units</source>
-      <translation>Jednotky</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
-      <source>Output Header</source>
-      <translation>Výstupná hlavička</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
-      <source>Output Tool Length Offset (G43)</source>
-      <translation>Zapísať korekciu dĺžky nástroja (G43)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
-      <source>Enable Remote Posting</source>
-      <translation>Povoliť vzdialené spracovanie postprocesorom</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
-      <source>Header Options</source>
-      <translation>Možnosti hlavičky</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
-      <source>Comment Options</source>
-      <translation>Možnosti komentárov</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
-      <source>Formatting Options</source>
-      <translation>Možnosti formátovania</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
-      <source>Precision Options</source>
-      <translation>Možnosti presnosti</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
-      <source>Duplicate Output Options</source>
-      <translation>Možnosti opakovaného výstupu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
-      <source>Processing Options</source>
-      <translation>Možnosti spracovania</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
-      <source>Include Blank Lines</source>
-      <translation>Zahrnúť prázdne riadky</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="119"/>
-      <source>Path Labels</source>
-      <translation>Označenia dráh</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="120"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="168"/>
-      <source>Include Machine Name</source>
-      <translation>Zahrnúť názov stroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="121"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="122"/>
-      <source>Output Duplicate Axis Values</source>
-      <translation>Zapisovať opakované hodnoty osí</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="123"/>
-      <source>Adaptive Output</source>
-      <translation>Adaptívny výstup</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="124"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="187"/>
-      <source>Axis Precision</source>
-      <translation>Presnosť súradníc osí</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="125"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="188"/>
-      <source>Feed Precision</source>
-      <translation>Presnosť posuvu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="126"/>
-      <source>Toolhead Decimals</source>
-      <translation>Desatinné miesta nástrojovej hlavy</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="127"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="175"/>
-      <source>Comment Symbol</source>
-      <translation>Znak komentára</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="128"/>
-      <source>Modal Output (Suppress Repeats)</source>
-      <translation>Modálny výstup (vynechať opakovania)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="129"/>
-      <source>Translate Drill Cycles</source>
-      <translation>Prevádzať vŕtacie cykly</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="130"/>
-      <source>Translate Rapid Moves</source>
-      <translation>Prevádzať rýchloposuvy</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="131"/>
-      <source>Split Arcs</source>
-      <translation>Rozdeliť oblúky</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="134"/>
-      <source>XY Before Z After Tool Change</source>
-      <translation>XY pred Z po výmene nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="135"/>
-      <source>Show Editor After Generation</source>
-      <translation>Zobraziť editor po vygenerovaní</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="136"/>
-      <source>List Tools in Preamble</source>
-      <translation>Uviesť nástroje v úvodnom bloku</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="137"/>
-      <source>Show Machine Units</source>
-      <translation>Zobraziť jednotky stroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="138"/>
-      <source>Show Operation Labels</source>
-      <translation>Zobraziť označenia operácií</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="139"/>
-      <source>Output T Before M6</source>
-      <translation>Zapísať T pred M6</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="140"/>
-      <source>Chipbreaking Amount (mm)</source>
-      <translation>Veľkosť kroku pri lámaní triesky (mm)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="141"/>
-      <source>Toolhead Wait Time (seconds)</source>
-      <translation>Čas čakania nástrojovej hlavy (sekundy)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="142"/>
-      <source>Post Processor</source>
-      <translation>Post Processor</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="143"/>
-      <source>Post Processor Arguments</source>
-      <translation>Argumenty postprocesora</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
-      <source>Use Tool Length Offset</source>
-      <translation>Použiť korekciu dĺžky nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
-      <source>Stop Toolhead for Tool Change</source>
-      <translation>Zastaviť nástrojovú hlavu pri výmene nástroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="152"/>
-      <source>Enable Coolant</source>
-      <translation>Povoliť chladenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="155"/>
-      <source>Enable Machine-Specific Commands</source>
-      <translation>Povoliť príkazy špecifické pre stroj</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
-      <source>Output Units</source>
-      <translation>Výstupné jednotky</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
-      <source>Include Date</source>
-      <translation>Zahrnúť dátum</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="166"/>
-      <source>Include Description</source>
-      <translation>Zahrnúť opis</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="167"/>
-      <source>Include Document Name</source>
-      <translation>Zahrnúť názov dokumentu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="169"/>
-      <source>Include Project File</source>
-      <translation>Zahrnúť súbor projektu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="170"/>
-      <source>Include Units</source>
-      <translation>Zahrnúť jednotky</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="171"/>
-      <source>Include Tool List</source>
-      <translation>Zahrnúť zoznam nástrojov</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="172"/>
-      <source>Include Fixture List</source>
-      <translation>Zahrnúť zoznam upnutí</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="174"/>
-      <source>Enable Comments</source>
-      <translation>Povoliť komentáre</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="176"/>
-      <source>Include Operation Labels</source>
-      <translation>Zahrnúť označenia operácií</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="178"/>
-      <source>Output bCNC Comments</source>
-      <translation>Zapísať komentáre bCNC</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="180"/>
-      <source>Line Numbers</source>
-      <translation>Čísla riadkov</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="181"/>
-      <source>Line Number Start</source>
-      <translation>Počiatočné číslo riadka</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="182"/>
-      <source>Line Number Prefix</source>
-      <translation>Predpona čísla riadka</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="183"/>
-      <source>Line Increment</source>
-      <translation>Prírastok čísla riadka</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="184"/>
-      <source>Command Space</source>
-      <translation>Medzera medzi príkazmi</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="185"/>
-      <source>End of Line Chars</source>
-      <translation>Znaky konca riadka</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="189"/>
-      <source>Toolhead Precision</source>
-      <translation>Presnosť nástrojovej hlavy</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="191"/>
-      <source>Duplicate Commands</source>
-      <translation>Opakované príkazy</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="192"/>
-      <source>Duplicate Parameters</source>
-      <translation>Opakované parametre</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="194"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1163"/>
-      <source>Kinematics</source>
-      <translation>Kinematika</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="195"/>
-      <source>Base Frame</source>
-      <translation>Základný súradnicový rámec</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="196"/>
-      <source>Origin</source>
-      <translation>Pôvodné</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="197"/>
-      <source>Orientation Quaternion</source>
-      <translation>Kvaternión orientácie</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="198"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
-      <source>TCP Supported</source>
-      <translation>Podpora TCP</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
-      <source>Rotation Strategy</source>
-      <translation>Stratégia otáčania</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
-      <source>Kinematics Notes</source>
-      <translation>Poznámky ku kinematike</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1357"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1506"/>
-      <source>Role</source>
-      <translation>Rola</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="203"/>
-      <source>Parent Axis</source>
-      <translation>Nadradená os</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1381"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1530"/>
-      <source>Sequence</source>
-      <translation>Poradie</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1468"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1610"/>
-      <source>Joint Origin</source>
-      <translation>Počiatok kĺbu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="206"/>
-      <source>Joint Axis</source>
-      <translation>Os kĺbu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1623"/>
-      <source>Solution Preference</source>
-      <translation>Uprednostňované riešenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1631"/>
-      <source>Allow Flip</source>
-      <translation>Povoliť preklopenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
-      <source>Wrap Strategy</source>
-      <translation>Stratégia prechodu medzi otáčkami</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="395"/>
-      <source>Custom Machine</source>
-      <translation>Vlastný stroj</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="400"/>
-      <source>2-Axis Lathe (X, Z)</source>
-      <translation>2-osový sústruh (X, Z)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="405"/>
-      <source>3-Axis Mill (XYZ)</source>
-      <translation>3-osová frézka (XYZ)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="410"/>
-      <source>4-Axis Mill (XYZ + A)</source>
-      <translation>4-osová frézka (XYZ + A)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="415"/>
-      <source>4-Axis Mill (XYZ + B)</source>
-      <translation>4-osová frézka (XYZ + B)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="420"/>
-      <source>5-Axis Mill (XYZ + A, C)</source>
-      <translation>5-osová frézka (XYZ + A, C)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="425"/>
-      <source>5-Axis Mill (XYZ + B, C)</source>
-      <translation>5-osová frézka (XYZ + B, C)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="466"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="681"/>
-      <source>Machine Editor</source>
-      <translation>Editor stroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="482"/>
-      <source>Machine</source>
-      <translation>Stroj</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="487"/>
-      <source>Toolheads</source>
-      <translation>Nástrojové hlavy</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="492"/>
-      <source>Postprocessor</source>
-      <translation>Postprocesor</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="497"/>
-      <source>Options</source>
-      <translation>Voľby</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="524"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2450"/>
-      <source>Edit as Text</source>
-      <translation>Upraviť ako text</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="528"/>
-      <source>Validate</source>
-      <translation>Overiť</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="535"/>
-      <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
-      <translation>Skontroluje chyby konfigurácie stroja, ktoré by zabránili načítaniu alebo spôsobili tiché vynechanie nastavení</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="545"/>
-      <source>Save</source>
-      <translation>Uložiť</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="548"/>
-      <source>Close</source>
-      <translation>Zavrieť</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="850"/>
-      <source>Remove Toolhead</source>
-      <translation>Odstrániť nástrojovú hlavu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="851"/>
-      <source>Remove toolhead? This action cannot be undone.</source>
-      <translation>Odstrániť nástrojovú hlavu? Tento krok nemožno vrátiť späť.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="910"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1044"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1127"/>
-      <source>Custom</source>
-      <translation>Vlastné</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="958"/>
-      <source>Community-maintained machine definitions are available in the Machines addon.</source>
-      <translation>Definície strojov spravované komunitou nájdete v doplnku Machines.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="959"/>
-      <source>Open Addon Manager</source>
-      <translation>Otvoriť správcu doplnkov</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="960"/>
-      <source>Do not show again</source>
-      <translation>Nezobrazovať znovu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1052"/>
-      <source>Template Load Error</source>
-      <translation>Chyba načítania šablóny</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1053"/>
-      <source>Could not load template</source>
-      <translation>Šablónu sa nepodarilo načítať</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1110"/>
-      <source>Name</source>
-      <translation>Názov</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1133"/>
-      <source>Load settings from an existing machine template</source>
-      <translation>Načítať nastavenia z existujúcej šablóny stroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1134"/>
-      <source>Template</source>
-      <translation>Šablóna</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1144"/>
-      <source>Manufacturer</source>
-      <translation>Výrobca</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1148"/>
-      <source>Description</source>
-      <translation>Popis</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1160"/>
-      <source>Type</source>
-      <translation>Typ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
-      <source>Not declared</source>
-      <translation>Nedeklarovaná</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1179"/>
-      <source>Dynamic work offset (DWO)</source>
-      <translation>Dynamický posun upnutia (DWO)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1180"/>
-      <source>Tilted work plane (TWP)</source>
-      <translation>Naklonená pracovná rovina (TWP)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
-      <source>Post transform (not available yet)</source>
-      <translation>Transformácia postprocesorom (zatiaľ nedostupná)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
-      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation>Určuje, ako riadiaci systém vykonáva operáciu v naklonenej pracovnej rovine. DWO: postprocesor prikazuje pohyb rotačných osí a riadiaci systém použije posuny stredov otáčania. TWP: postprocesor deklaruje rovinu a riadiaci systém polohuje rotačné osi. Stroj s rotačnými osami bez stratégie takú operáciu nespracuje. Príkaz na deklarovanie roviny poskytuje postprocesor.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
-      <source>Notes</source>
-      <translation>Poznámky</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1218"/>
-      <source>Axes</source>
-      <translation>Osi</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1246"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1247"/>
-      <source>Add Toolhead</source>
-      <translation>Pridať nástrojovú hlavu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1372"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1521"/>
-      <source>Parent</source>
-      <translation>Rodič</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1399"/>
-      <source>Direction</source>
-      <translation>Smer</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1410"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1538"/>
-      <source>Min Limit</source>
-      <translation>Dolný limit</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1420"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1545"/>
-      <source>Max Limit</source>
-      <translation>Horný limit</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1554"/>
-      <source>Max Velocity</source>
-      <translation>Maximálna rýchlosť</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1572"/>
-      <source>Rotation Axis</source>
-      <translation>Os otáčania</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1641"/>
-      <source>Prefer Positive</source>
-      <translation>Uprednostniť kladnú hodnotu</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2019"/>
-      <source>Postprocessor Selection</source>
-      <translation>Výber postprocesora</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2029"/>
-      <source>Select the postprocessor file for this machine</source>
-      <translation>Vyberte súbor postprocesora pre tento stroj</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2055"/>
-      <source>Post Processor:</source>
-      <translation>Postprocesor:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2061"/>
-      <source>Postprocessor Configuration</source>
-      <translation>Konfigurácia postprocesora</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2455"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2617"/>
-      <source>JSON Error</source>
-      <translation>Chyba JSON</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2456"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2513"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2618"/>
-      <source>Invalid JSON: {}</source>
-      <translation>Neplatný JSON: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2461"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2480"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2624"/>
-      <source>Error</source>
-      <translation>Chyba</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2462"/>
-      <source>Failed to parse data: {}</source>
-      <translation>Nepodarilo sa spracovať údaje: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
-      <source>Edit as Form</source>
-      <translation>Upraviť vo formulári</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
-      <source>Failed to generate JSON: {}</source>
-      <translation>Nepodarilo sa vygenerovať JSON: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2512"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2519"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
-      <source>Validation</source>
-      <translation>Overenie</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
-      <source>This machine does not load: {}</source>
-      <translation>Stroj sa nedá načítať: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
-      <source>No problems found.</source>
-      <translation>Nezistili sa žiadne problémy.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
-      <source>{} error(s) and {} warning(s) found.</source>
-      <translation>Zistené chyby (počet: {}) a upozornenia (počet: {}).</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
-      <source>{} warning(s) found.</source>
-      <translation>Zistené upozornenia (počet: {}).</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
-      <source>Duplicate Machine Name</source>
-      <translation>Duplicitný názov stroja</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2595"/>
-      <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
-      <translation>Stroj s názvom &apos;{}&apos; už existuje. Vyberte iný názov.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2625"/>
-      <source>Failed to save: {}</source>
-      <translation>Nepodarilo sa uložiť: {}</translation>
     </message>
   </context>
   <context>
@@ -15196,6 +13437,1833 @@ Môžete zapnúť možnosť uzavretia otvorenej dráhy</translation>
       <location filename="../panels/DlgPostProcess.ui" line="562"/>
       <source>Note</source>
       <translation>Poznámka</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MachineImport</name>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
+      <source>Only http and https URLs are supported.</source>
+      <translation>Podporované sú iba adresy URL s http alebo https.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
+      <source>Import Machine from MTConnect</source>
+      <translation>Importovať stroj z MTConnect</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
+      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
+      <translation>Zadajte adresu URL 'agenta MTConnect&apos; stroja (napríklad http://machine:5000/probe) alebo vyberte uložený súbor XML sondy.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
+      <source>Select a probe XML file</source>
+      <translation>Vyberte súbor XML sondy</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
+      <source>Import</source>
+      <translation>Importovať</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
+      <source>Select Probe XML File</source>
+      <translation>Vybrať súbor XML sondy</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
+      <source>XML files (*.xml);;All files (*)</source>
+      <translation>Súbory XML (*.xml);;Všetky súbory (*)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
+      <source>Select Device</source>
+      <translation>Vybrať zariadenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
+      <source>This agent describes several machines:</source>
+      <translation>Tento agent opisuje viacero strojov:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
+      <source>Import Failed</source>
+      <translation>Import zlyhal</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
+      <source>Machine Imported</source>
+      <translation>Stroj sa importoval</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
+      <source>The machine was imported. Review it in the editor.
+
+{summary}</source>
+      <translation>Stroj sa importoval. Skontrolujte ho v editore.
+
+{summary}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
+      <source>Imported:</source>
+      <translation>Importované:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
+      <source>Assumed (please review):</source>
+      <translation>Predpokladané hodnoty (skontrolujte):</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
+      <source>Not imported:</source>
+      <translation>Neimportované:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
+      <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
+      <translation>Rotačné osi boli zapojené v konfigurácii {label}; sonda neopisuje ich montáž. Skontrolujte roly a poradie v reťazci.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
+      <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
+      <translation>Rotačná os {letter} sa považuje za rotačnú os stola. Skontrolujte jej rolu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
+      <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
+      <translation>Rotačné osi {letters} nemajú predvolené zapojenie v reťazci; priraďte im roly a nadradené osi v editore.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
+      <source>Imported from MTConnect probe</source>
+      <translation>Importované zo sondy MTConnect</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
+      <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
+      <translation>Lineárny komponent &apos;{name}&apos; nie je rozpoznaná os.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
+      <source>Linear axis {letter}{detail}</source>
+      <translation>Lineárna os {letter}{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
+      <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
+      <translation>Rotačný komponent &apos;{name}&apos; nie je os A/B/C ani vreteno.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
+      <source>Rotary axis {letter}{detail}</source>
+      <translation>Rotačná os {letter}{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
+      <source>Spindle{detail}</source>
+      <translation>Vreteno{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
+      <source>Additional spindles found; only the first was imported.</source>
+      <translation>Našli sa ďalšie vretená; importovalo sa iba prvé.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
+      <source>No spindle described by the probe; a default rotary toolhead was added.</source>
+      <translation>Sonda neuviedla žiadne vreteno; pridala sa predvolená rotačná nástrojová hlava.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
+      <source>Axis velocities are not published by this machine; defaults were used.</source>
+      <translation>Stroj nezverejňuje rýchlosti osí; použili sa predvolené hodnoty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
+      <source>Import assumptions:</source>
+      <translation>Predpoklady importu:</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MachineEditor</name>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
+      <source>Main Options</source>
+      <translation>Hlavné možnosti</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1169"/>
+      <source>Metric</source>
+      <translation>Metrické</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1170"/>
+      <source>Imperial</source>
+      <translation>Imperiálne</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
+      <source>Units</source>
+      <translation>Jednotky</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
+      <source>Output Header</source>
+      <translation>Výstupná hlavička</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
+      <source>Output Tool Length Offset (G43)</source>
+      <translation>Zapísať korekciu dĺžky nástroja (G43)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
+      <source>Enable Remote Posting</source>
+      <translation>Povoliť vzdialené spracovanie postprocesorom</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
+      <source>Header Options</source>
+      <translation>Možnosti hlavičky</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
+      <source>Comment Options</source>
+      <translation>Možnosti komentárov</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
+      <source>Formatting Options</source>
+      <translation>Možnosti formátovania</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
+      <source>Precision Options</source>
+      <translation>Možnosti presnosti</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
+      <source>Duplicate Output Options</source>
+      <translation>Možnosti opakovaného výstupu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
+      <source>Processing Options</source>
+      <translation>Možnosti spracovania</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
+      <source>Include Blank Lines</source>
+      <translation>Zahrnúť prázdne riadky</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="119"/>
+      <source>Path Labels</source>
+      <translation>Označenia dráh</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="120"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="168"/>
+      <source>Include Machine Name</source>
+      <translation>Zahrnúť názov stroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="121"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="122"/>
+      <source>Output Duplicate Axis Values</source>
+      <translation>Zapisovať opakované hodnoty osí</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="123"/>
+      <source>Adaptive Output</source>
+      <translation>Adaptívny výstup</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="124"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="187"/>
+      <source>Axis Precision</source>
+      <translation>Presnosť súradníc osí</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="125"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="188"/>
+      <source>Feed Precision</source>
+      <translation>Presnosť posuvu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="126"/>
+      <source>Toolhead Decimals</source>
+      <translation>Desatinné miesta nástrojovej hlavy</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="127"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="175"/>
+      <source>Comment Symbol</source>
+      <translation>Znak komentára</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="128"/>
+      <source>Modal Output (Suppress Repeats)</source>
+      <translation>Modálny výstup (vynechať opakovania)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="129"/>
+      <source>Translate Drill Cycles</source>
+      <translation>Prevádzať vŕtacie cykly</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="130"/>
+      <source>Translate Rapid Moves</source>
+      <translation>Prevádzať rýchloposuvy</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="131"/>
+      <source>Split Arcs</source>
+      <translation>Rozdeliť oblúky</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="134"/>
+      <source>XY Before Z After Tool Change</source>
+      <translation>XY pred Z po výmene nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="135"/>
+      <source>Show Editor After Generation</source>
+      <translation>Zobraziť editor po vygenerovaní</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="136"/>
+      <source>List Tools in Preamble</source>
+      <translation>Uviesť nástroje v úvodnom bloku</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="137"/>
+      <source>Show Machine Units</source>
+      <translation>Zobraziť jednotky stroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="138"/>
+      <source>Show Operation Labels</source>
+      <translation>Zobraziť označenia operácií</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="139"/>
+      <source>Output T Before M6</source>
+      <translation>Zapísať T pred M6</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="140"/>
+      <source>Chipbreaking Amount (mm)</source>
+      <translation>Veľkosť kroku pri lámaní triesky (mm)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="141"/>
+      <source>Toolhead Wait Time (seconds)</source>
+      <translation>Čas čakania nástrojovej hlavy (sekundy)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="142"/>
+      <source>Post Processor</source>
+      <translation>Post Processor</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="143"/>
+      <source>Post Processor Arguments</source>
+      <translation>Argumenty postprocesora</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
+      <source>Use Tool Length Offset</source>
+      <translation>Použiť korekciu dĺžky nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
+      <source>Stop Toolhead for Tool Change</source>
+      <translation>Zastaviť nástrojovú hlavu pri výmene nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="152"/>
+      <source>Enable Coolant</source>
+      <translation>Povoliť chladenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="155"/>
+      <source>Enable Machine-Specific Commands</source>
+      <translation>Povoliť príkazy špecifické pre stroj</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
+      <source>Output Units</source>
+      <translation>Výstupné jednotky</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
+      <source>Include Date</source>
+      <translation>Zahrnúť dátum</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="166"/>
+      <source>Include Description</source>
+      <translation>Zahrnúť opis</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="167"/>
+      <source>Include Document Name</source>
+      <translation>Zahrnúť názov dokumentu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="169"/>
+      <source>Include Project File</source>
+      <translation>Zahrnúť súbor projektu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="170"/>
+      <source>Include Units</source>
+      <translation>Zahrnúť jednotky</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="171"/>
+      <source>Include Tool List</source>
+      <translation>Zahrnúť zoznam nástrojov</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="172"/>
+      <source>Include Fixture List</source>
+      <translation>Zahrnúť zoznam upnutí</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="174"/>
+      <source>Enable Comments</source>
+      <translation>Povoliť komentáre</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="176"/>
+      <source>Include Operation Labels</source>
+      <translation>Zahrnúť označenia operácií</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="178"/>
+      <source>Output bCNC Comments</source>
+      <translation>Zapísať komentáre bCNC</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="180"/>
+      <source>Line Numbers</source>
+      <translation>Čísla riadkov</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="181"/>
+      <source>Line Number Start</source>
+      <translation>Počiatočné číslo riadka</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="182"/>
+      <source>Line Number Prefix</source>
+      <translation>Predpona čísla riadka</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="183"/>
+      <source>Line Increment</source>
+      <translation>Prírastok čísla riadka</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="184"/>
+      <source>Command Space</source>
+      <translation>Medzera medzi príkazmi</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="185"/>
+      <source>End of Line Chars</source>
+      <translation>Znaky konca riadka</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="189"/>
+      <source>Toolhead Precision</source>
+      <translation>Presnosť nástrojovej hlavy</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="191"/>
+      <source>Duplicate Commands</source>
+      <translation>Opakované príkazy</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="192"/>
+      <source>Duplicate Parameters</source>
+      <translation>Opakované parametre</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="194"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1181"/>
+      <source>Kinematics</source>
+      <translation>Kinematika</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="195"/>
+      <source>Base Frame</source>
+      <translation>Základný súradnicový rámec</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="196"/>
+      <source>Origin</source>
+      <translation>Pôvodné</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="197"/>
+      <source>Orientation Quaternion</source>
+      <translation>Kvaternión orientácie</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="198"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1190"/>
+      <source>TCP Supported</source>
+      <translation>Podpora TCP</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1223"/>
+      <source>Rotation Strategy</source>
+      <translation>Stratégia otáčania</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
+      <source>Kinematics Notes</source>
+      <translation>Poznámky ku kinematike</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1377"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1526"/>
+      <source>Role</source>
+      <translation>Rola</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="203"/>
+      <source>Parent Axis</source>
+      <translation>Nadradená os</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1401"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1550"/>
+      <source>Sequence</source>
+      <translation>Poradie</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1488"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1630"/>
+      <source>Joint Origin</source>
+      <translation>Počiatok kĺbu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="206"/>
+      <source>Joint Axis</source>
+      <translation>Os kĺbu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1643"/>
+      <source>Solution Preference</source>
+      <translation>Uprednostňované riešenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1651"/>
+      <source>Allow Flip</source>
+      <translation>Povoliť preklopenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1673"/>
+      <source>Wrap Strategy</source>
+      <translation>Stratégia prechodu medzi otáčkami</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="221"/>
+      <source>After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+
+This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</source>
+      <translation type="unfinished">After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+
+This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="413"/>
+      <source>Custom Machine</source>
+      <translation>Vlastný stroj</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="418"/>
+      <source>2-Axis Lathe (X, Z)</source>
+      <translation>2-osový sústruh (X, Z)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="423"/>
+      <source>3-Axis Mill (XYZ)</source>
+      <translation>3-osová frézka (XYZ)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="428"/>
+      <source>4-Axis Mill (XYZ + A)</source>
+      <translation>4-osová frézka (XYZ + A)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="433"/>
+      <source>4-Axis Mill (XYZ + B)</source>
+      <translation>4-osová frézka (XYZ + B)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="438"/>
+      <source>5-Axis Mill (XYZ + A, C)</source>
+      <translation>5-osová frézka (XYZ + A, C)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="443"/>
+      <source>5-Axis Mill (XYZ + B, C)</source>
+      <translation>5-osová frézka (XYZ + B, C)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="484"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="699"/>
+      <source>Machine Editor</source>
+      <translation>Editor stroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="500"/>
+      <source>Machine</source>
+      <translation>Stroj</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="505"/>
+      <source>Toolheads</source>
+      <translation>Nástrojové hlavy</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="510"/>
+      <source>Postprocessor</source>
+      <translation>Postprocesor</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="515"/>
+      <source>Options</source>
+      <translation>Voľby</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="542"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2470"/>
+      <source>Edit as Text</source>
+      <translation>Upraviť ako text</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="546"/>
+      <source>Validate</source>
+      <translation>Overiť</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="553"/>
+      <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
+      <translation>Skontroluje chyby konfigurácie stroja, ktoré by zabránili načítaniu alebo spôsobili tiché vynechanie nastavení</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="563"/>
+      <source>Save</source>
+      <translation>Uložiť</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="566"/>
+      <source>Close</source>
+      <translation>Zavrieť</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="868"/>
+      <source>Remove Toolhead</source>
+      <translation>Odstrániť nástrojovú hlavu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="869"/>
+      <source>Remove toolhead? This action cannot be undone.</source>
+      <translation>Odstrániť nástrojovú hlavu? Tento krok nemožno vrátiť späť.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="928"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1062"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1145"/>
+      <source>Custom</source>
+      <translation>Vlastné</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="976"/>
+      <source>Community-maintained machine definitions are available in the Machines addon.</source>
+      <translation>Definície strojov spravované komunitou nájdete v doplnku Machines.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="977"/>
+      <source>Open Addon Manager</source>
+      <translation>Otvoriť správcu doplnkov</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="978"/>
+      <source>Do not show again</source>
+      <translation>Nezobrazovať znovu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1070"/>
+      <source>Template Load Error</source>
+      <translation>Chyba načítania šablóny</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1071"/>
+      <source>Could not load template</source>
+      <translation>Šablónu sa nepodarilo načítať</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1128"/>
+      <source>Name</source>
+      <translation>Názov</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1151"/>
+      <source>Load settings from an existing machine template</source>
+      <translation>Načítať nastavenia z existujúcej šablóny stroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1152"/>
+      <source>Template</source>
+      <translation>Šablóna</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1162"/>
+      <source>Manufacturer</source>
+      <translation>Výrobca</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1166"/>
+      <source>Description</source>
+      <translation>Popis</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
+      <source>Type</source>
+      <translation>Typ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
+      <source>Not declared</source>
+      <translation>Nedeklarovaná</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1197"/>
+      <source>Dynamic work offset (DWO)</source>
+      <translation>Dynamický posun upnutia (DWO)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1198"/>
+      <source>Tilted work plane (TWP)</source>
+      <translation>Naklonená pracovná rovina (TWP)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1201"/>
+      <source>Post transform</source>
+      <translation type="unfinished">Post transform</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1216"/>
+      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
+      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1232"/>
+      <source>Notes</source>
+      <translation>Poznámky</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1238"/>
+      <source>Axes</source>
+      <translation>Osi</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1266"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1267"/>
+      <source>Add Toolhead</source>
+      <translation>Pridať nástrojovú hlavu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1392"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1541"/>
+      <source>Parent</source>
+      <translation>Rodič</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1419"/>
+      <source>Direction</source>
+      <translation>Smer</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1558"/>
+      <source>Min Limit</source>
+      <translation>Dolný limit</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1440"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1565"/>
+      <source>Max Limit</source>
+      <translation>Horný limit</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1450"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1574"/>
+      <source>Max Velocity</source>
+      <translation>Maximálna rýchlosť</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1592"/>
+      <source>Rotation Axis</source>
+      <translation>Os otáčania</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1661"/>
+      <source>Prefer Positive</source>
+      <translation>Uprednostniť kladnú hodnotu</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2039"/>
+      <source>Postprocessor Selection</source>
+      <translation>Výber postprocesora</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2049"/>
+      <source>Select the postprocessor file for this machine</source>
+      <translation>Vyberte súbor postprocesora pre tento stroj</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2075"/>
+      <source>Post Processor:</source>
+      <translation>Postprocesor:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2081"/>
+      <source>Postprocessor Configuration</source>
+      <translation>Konfigurácia postprocesora</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2637"/>
+      <source>JSON Error</source>
+      <translation>Chyba JSON</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2476"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2533"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2638"/>
+      <source>Invalid JSON: {}</source>
+      <translation>Neplatný JSON: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2500"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2644"/>
+      <source>Error</source>
+      <translation>Chyba</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2482"/>
+      <source>Failed to parse data: {}</source>
+      <translation>Nepodarilo sa spracovať údaje: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2495"/>
+      <source>Edit as Form</source>
+      <translation>Upraviť vo formulári</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2501"/>
+      <source>Failed to generate JSON: {}</source>
+      <translation>Nepodarilo sa vygenerovať JSON: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2532"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2539"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2555"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2571"/>
+      <source>Validation</source>
+      <translation>Overenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2540"/>
+      <source>This machine does not load: {}</source>
+      <translation>Stroj sa nedá načítať: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2556"/>
+      <source>No problems found.</source>
+      <translation>Nezistili sa žiadne problémy.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2562"/>
+      <source>{} error(s) and {} warning(s) found.</source>
+      <translation>Zistené chyby (počet: {}) a upozornenia (počet: {}).</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2567"/>
+      <source>{} warning(s) found.</source>
+      <translation>Zistené upozornenia (počet: {}).</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2611"/>
+      <source>Duplicate Machine Name</source>
+      <translation>Duplicitný názov stroja</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2615"/>
+      <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
+      <translation>Stroj s názvom &apos;{}&apos; už existuje. Vyberte iný názov.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2645"/>
+      <source>Failed to save: {}</source>
+      <translation>Nepodarilo sa uložiť: {}</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAMSimulator::GuiDisplay</name>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="39"/>
+      <source>Play simulation</source>
+      <translation>Prehrať simuláciu</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="53"/>
+      <source>Single step simulation</source>
+      <translation>Jednokroková simulácia</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="67"/>
+      <source>Decrease simulation speed</source>
+      <translation>Znížiť rýchlosť simulácie</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="81"/>
+      <source>Increase simulation speed</source>
+      <translation>Zvýšiť rýchlosť simulácie</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="98"/>
+      <source>x1</source>
+      <translation>x1</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="105"/>
+      <source>Reset camera</source>
+      <translation>Obnoviť kameru</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="119"/>
+      <source>Toggle view simulation/model</source>
+      <translation>Prepnúť zobrazenie simulácie/modelu</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="136"/>
+      <source>Toggle turn table animation</source>
+      <translation>Prepnúť animáciu otočného stola</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="153"/>
+      <source>Show/hide tool path</source>
+      <translation>Zobraziť/skryť dráhu nástroja</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="170"/>
+      <source>Toggle ambient occlusion</source>
+      <translation>Prepnúť ambientné tienenie</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.cpp" line="99"/>
+      <source>x%1</source>
+      <translation>x%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Workplane</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
+      <source>Work Plane</source>
+      <translation>Pracovná rovina</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
+      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
+      <translation>Vytvorí v úlohe pomenovanú pracovnú rovinu z vybranej rovinnej plochy alebo v počiatku úlohy. Viaceré operácie môžu používať tú istú rovinu.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
+      <source>Name</source>
+      <translation>Názov</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SimulatorGL</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
+      <source>CAM Simulator</source>
+      <translation>Simulátor CAM</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
+      <source>Simulates G-code on stock</source>
+      <translation>Simuluje G-kód na polotovare</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_QuickValidate</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
+      <source>Quick Validate</source>
+      <translation>Rýchla kontrola</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
+      <source>Validates the CAM job for common issues without generating a full report</source>
+      <translation>Skontroluje bežné problémy úlohy CAM bez vytvorenia úplného výkazu</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPathBoundary2</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
+      <source>Boundary model missing</source>
+      <translation>Chýba model hranice</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
+      <source>Boundary has no shape</source>
+      <translation>Hranica nemá tvar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
+      <source>Boundary shape is not a solid</source>
+      <translation>Tvar hranice netvorí teleso</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
+      <source>No path with such boundary</source>
+      <translation>Žiadna dráha s touto hranicou</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
+      <source>The selected object is not a path</source>
+      <translation>Vybraný objekt nie je dráha</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
+      <source>Select a profile object</source>
+      <translation>Vyberte objekt obrysu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
+      <source>Boundary2</source>
+      <translation>Hranica2</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
+      <source>Creates a boundary dress-up from a selected toolpath</source>
+      <translation>Vytvorí hraničnú úpravu vybranej dráhy nástroja</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPlungeMilling</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
+      <source>No base operation</source>
+      <translation>Žiadna základná operácia</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>Základný objekt &apos;%s&apos; nie je odvodený od Path::Feature</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>Základná operácia &apos;%s&apos; má prázdnu dráhu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
+      <source>Negative or zero stepover</source>
+      <translation>Záporný alebo nulový bočný krok</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
+      <source>Plunge Milling</source>
+      <translation>Zanorovacie frézovanie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
+      <source>Creates plunge milling for a selected path</source>
+      <translation>Vytvorí zanorovacie frézovanie pre vybranú dráhu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
+      <source>The selected object is not a path</source>
+      <translation>Vybraný objekt nie je dráha</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
+      <source>Select a profile object</source>
+      <translation>Vyberte objekt obrysu</translation>
+    </message>
+  </context>
+  <context>
+    <name>MirrorDressup</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
+      <source>No base operation</source>
+      <translation>Žiadna základná operácia</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>Základný objekt &apos;%s&apos; nie je odvodený od Path::Feature</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>Základná operácia &apos;%s&apos; má prázdnu dráhu</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupMirror</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
+      <source>Mirror</source>
+      <translation>Zrkadliť</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
+      <source>Creates mirror of a selected path</source>
+      <translation>Vytvorí zrkadlovú dráhu z vybranej dráhy</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
+      <source>The selected object is not a path</source>
+      <translation>Vybraný objekt nie je dráha</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
+      <source>Select a profile object</source>
+      <translation>Vyberte objekt obrysu</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PostSelected</name>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="360"/>
+      <source>Post Process Selected</source>
+      <translation>Spracovať vybrané postprocesorom</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="364"/>
+      <source>Post Processes the selected operations</source>
+      <translation>Spracuje vybrané operácie postprocesorom</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MillFacing</name>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
+      <source>New property added to</source>
+      <translation>Nová vlastnosť pridaná do</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
+      <source>Check default value(s).</source>
+      <translation>Skontrolujte predvolenú hodnotu (alebo hodnoty).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
+      <source>Climb</source>
+      <translation>Súbežné</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
+      <source>Conventional</source>
+      <translation>Nesúbežné</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
+      <source>ZigZag</source>
+      <translation>Cikcak</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
+      <source>Bidirectional</source>
+      <translation>Obojsmerná</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
+      <source>Directional</source>
+      <translation>Jednosmerná</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
+      <source>Spiral Circular</source>
+      <translation>Kruhová špirála</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
+      <source>Spiral Rectangular</source>
+      <translation>Obdĺžniková špirála</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
+      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
+      <translation>%s: Vytvára sa prázdna dráha nástroja. Skontrolujte predĺženia a priemer nástroja.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
+      <source>Mill Facing</source>
+      <translation>Čelné frézovanie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
+      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
+      <translation>Vytvorí operáciu čelného frézovania hornej plochy polotovaru</translation>
+    </message>
+  </context>
+  <context>
+    <name>Waterline</name>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="1393"/>
+      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
+      <translation>: Spracujú sa iba kroky pod 'hornou plochou&apos; modelu.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Pocket_Shape</name>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
+      <source>Pocket_Shape can not process open wire.
+You can enable feature Close Open Path</source>
+      <translation>Pocket_Shape nedokáže spracovať otvorený obrys.
+Môžete zapnúť možnosť uzavretia otvorenej dráhy</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
+      <source>Processing vertical faces was failed</source>
+      <translation>Spracovanie zvislých plôch zlyhalo</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
+      <source>Processing vertical faces was failed.
+You can enable feature Close Open Path</source>
+      <translation>Spracovanie zvislých plôch zlyhalo.
+Môžete zapnúť možnosť uzavretia otvorenej dráhy</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Flute</name>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="293"/>
+      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
+</source>
+      <translation>Plocha zrejme tvorí jedinú stenu drážky V (jej strednica splýva s hranou plochy). Vyberte obe steny drážky alebo priamo hranu dna.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="601"/>
+      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
+</source>
+      <translation>CAM_Flute: priemer nástroja ({}) presahuje šírku drážky ({}) - nástroj môže rezať mimo drážky.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="630"/>
+      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
+</source>
+      <translation>CAM_Flute: polovičný uhol frézy V ({:.1f}°) presahuje polovičný uhol drážky ({:.1f}°) - boky frézy sa môžu dotknúť stien pred dosiahnutím hĺbky.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="950"/>
+      <source>Selected edges do not form a single connected wire.
+</source>
+      <translation>Vybrané hrany netvoria jeden súvislý obrys.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1760"/>
+      <location filename="../../../Path/Op/Flute.py" line="1853"/>
+      <source>No depth to cut for: {}
+</source>
+      <translation>Žiadna hĺbka obrábania pre: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1790"/>
+      <source>No passes computed for: {}
+</source>
+      <translation>Nevypočítali sa žiadne zábery pre: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1998"/>
+      <source>No base geometry selected for Flute operation.
+</source>
+      <translation>Pre operáciu drážkovania nie je vybraná základná geometria.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2005"/>
+      <source>StepDown must be greater than zero.
+</source>
+      <translation>StepDown musí byť väčší ako nula.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2038"/>
+      <source>No valid faces or edges found in base geometry.
+</source>
+      <translation>V základnej geometrii sa nenašli žiadne platné plochy ani hrany.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2127"/>
+      <source>Could not determine centerline for: {}
+</source>
+      <translation>Nepodarilo sa určiť strednicu pre: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
+      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
+      <translation>Vynúti obrátenie 'smeru úseku&apos; (iba 2D obrysy).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
+      <source>Flute</source>
+      <translation>Drážkovanie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
+      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
+
+For a 3D face (or pair of faces forming a V-bottom), the path follows
+the face centerline.  For a flat (2D) wire, the path follows the wire
+itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
+Both cases step down in multiple passes to final depth.
+
+Supported tool types: flat, bull-nose, V-bit.</source>
+      <translation>Vytvorí dráhu drážkovania s rampou z vybranej plochy dna alebo rovinného obrysu.
+
+Pri 3D ploche (alebo dvojici plôch tvoriacich dno V) dráha sleduje
+strednicu plochy. Pri rovinnom (2D) obryse sleduje samotný obrys
+a tvar rampy v osi Z určujú nastavenia Drážkovanie/Typ rampy.
+V oboch prípadoch nástroj klesá vo viacerých záberoch až do konečnej hĺbky.
+
+Podporované typy nástrojov: čelná, torická a V-fréza.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_RotarySurface</name>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="113"/>
+      <source>New property added to</source>
+      <translation>Nová vlastnosť pridaná do</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="115"/>
+      <source>Check default value(s).</source>
+      <translation>Skontrolujte predvolenú hodnotu (alebo hodnoty).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
+      <source>Climb</source>
+      <translation>Súbežné</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="245"/>
+      <source>Conventional</source>
+      <translation>Nesúbežné</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
+      <source>Spiral</source>
+      <translation>Špirála</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
+      <source>Parallel</source>
+      <translation>Súbežne</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="250"/>
+      <source>Rings</source>
+      <translation>Prstence</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
+      <source>Surface Speed</source>
+      <translation>Povrchová rýchlosť</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="254"/>
+      <source>Axial Only</source>
+      <translation>Iba axiálny</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
+      <source>Rotary Surface</source>
+      <translation>Rotačné obrábanie povrchu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
+      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
+      <translation>Plynulé 4-osové rotačné obrábanie povrchu dielu upnutého na jednej rotačnej osi.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PlanarSurface</name>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
+      <source>This operation requires OpenCamLib to be installed.</source>
+      <translation>Operácia vyžaduje nainštalovanú knižnicu OpenCamLib.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
+      <source>Surface Scan</source>
+      <translation>Skenovanie povrchu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
+      <source>Waterline</source>
+      <translation>Obrysy v konštantnej výške</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
+      <source>Z-Level Hybrid</source>
+      <translation>Hybridné obrábanie po úrovniach Z</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
+      <source>BaseBoundBox</source>
+      <translation>Ohraničujúci kváder základu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
+      <source>Stock</source>
+      <translation>Zásoba</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
+      <source>Center of Boundary</source>
+      <translation>Stred hranice</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
+      <source>Custom</source>
+      <translation>Vlastné</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
+      <source>Conventional</source>
+      <translation>Nesúbežné</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
+      <source>Climb</source>
+      <translation>Súbežné</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
+      <source>Line</source>
+      <translation>čiara</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
+      <source>ZigZag</source>
+      <translation>Cikcak</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
+      <source>Circular</source>
+      <translation>Kruhový</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
+      <source>CircularZigZag</source>
+      <translation>Kruhový cikcak</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
+      <source>Spiral</source>
+      <translation>Špirála</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
+      <source>Offset</source>
+      <translation>Odsadenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
+      <source>None</source>
+      <translation>Žiadny</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
+      <source>Adaptive</source>
+      <translation>Adaptívny</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
+      <source>Grid</source>
+      <translation>Mriežka</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
+      <source>Single-pass</source>
+      <translation>Jednopriechodový</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
+      <source>Multi-pass</source>
+      <translation>Viac záberov</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
+      <source>Standard</source>
+      <translation>Štandard</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
+      <source>High</source>
+      <translation>Vysoká</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
+      <source>Very High</source>
+      <translation>Veľmi vysoká</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
+      <source>Ultra</source>
+      <translation>Najvyššia</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
+      <source>Collectively</source>
+      <translation>Kolektív</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
+      <source>Individually</source>
+      <translation>Individuálne</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
+      <source>First</source>
+      <translation>Prvá</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
+      <source>Last</source>
+      <translation>Posledná</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
+      <source>Only</source>
+      <translation>Iba</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
+      <source>Very Low</source>
+      <translation>Veľmi nízka</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
+      <source>Low</source>
+      <translation>Nízka</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
+      <source>Mesh base objects are not supported with a rotated Workplane.</source>
+      <translation>Sieťové základné objekty s otočenou pracovnou rovinou nie sú podporované.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
+      <source>No JOB</source>
+      <translation>Žiadna úloha</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
+      <source>Error creating OCL cutter from tool parameters.</source>
+      <translation>Chyba pri vytváraní frézy OCL z parametrov nástroja.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
+      <source>Planar Surface</source>
+      <translation>Rovinné obrábanie povrchu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
+      <source>Creates a Planar Surface operation from a model</source>
+      <translation>Vytvorí operáciu rovinného obrábania povrchu z modelu</translation>
+    </message>
+  </context>
+  <context>
+    <name>PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
+      <source>Tool controller not selected for operation %s</source>
+      <translation>Pre operáciu %s nebolo vybrané nastavenie nástroja</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
+      <source>Path from Shape</source>
+      <translation>Dráha z tvaru</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
+      <source>Creates path from selected shapes with tool controller</source>
+      <translation>Vytvorí dráhu z vybraných tvarov s nastavením nástroja</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SetStartPoint</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
+      <source>Start Point Selection</source>
+      <translation>Výber počiatočného bodu</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
+      <source>Selects the start point</source>
+      <translation>Vyberie počiatočný bod</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_FeedsSpeeds</name>
+    <message>
+      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
+      <source>Choose material</source>
+      <translation>Vyberte materiál</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
+      <source>Suggest Feeds &amp; Speeds</source>
+      <translation>Navrhnúť posuvy a otáčky</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
+      <source>(no tool)</source>
+      <translation>(bez nástroja)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
+      <source>Tool:</source>
+      <translation>Nástroj:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>(none — generic resolution)</source>
+      <translation>(žiadne — všeobecné rozlíšenie)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>Material:</source>
+      <translation>Materiál:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
+      <source>(any)</source>
+      <translation>(ľubovoľné)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
+      <source>Op type:</source>
+      <translation>Typ operácie:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
+      <source>Apply preset:</source>
+      <translation>Použiť prednastavenie:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
+      <source>Suggestion</source>
+      <translation>Návrh</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
+      <source>Source:</source>
+      <translation>Zdroj:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
+      <source>Confidence:</source>
+      <translation>Miera istoty:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
+      <source>Current</source>
+      <translation>Aktuálny</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
+      <source>Suggested</source>
+      <translation>Navrhované</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
+      <source>Δ</source>
+      <translation>Δ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
+      <source>Auto (use resolver)</source>
+      <translation>Automaticky (použiť výber podľa parametrov)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
+      <source>No suggestion available</source>
+      <translation>Žiadny návrh nie je k dispozícii</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
+      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
+      <translation>Tento nástroj nemá zodpovedajúce prednastavenie. Prednastavenia pridáte otvorením nástroja z knižnice.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
+      <source>e.g. &apos;Aluminum aggressive&apos;</source>
+      <translation>napr. &apos;Hliník, agresívne obrábanie&apos;</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
+      <source>(none)</source>
+      <translation>(žiadne)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
+      <source>Name required</source>
+      <translation>Názov je povinný</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
+      <source>Give the preset a name.</source>
+      <translation>Zadajte názov prednastavenia.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
+      <source>Duplicate preset</source>
+      <translation>Duplicitné prednastavenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
+      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
+      <translation>Nástroj už má prednastavenie &apos;%s&apos; pre tento materiál a typ operácie.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
+      <source>Name</source>
+      <translation>Názov</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
+      <source>Material</source>
+      <translation>Materiál</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
+      <source>Op type</source>
+      <translation>Typ operácie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
+      <source>Surface speed</source>
+      <translation>Rezná rýchlosť</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
+      <source>Chipload</source>
+      <translation>Posuv na zub</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
+      <source>Notes</source>
+      <translation>Poznámky</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
+      <source>Add preset</source>
+      <translation>Pridať prednastavenie</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
+      <source>Edit</source>
+      <translation>Upraviť</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
+      <source>Copy</source>
+      <translation>Kopírovať</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
+      <source>Delete</source>
+      <translation>Odstrániť</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
+      <source>(any material)</source>
+      <translation>(ľubovoľný materiál)</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_ToolBitDock</name>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
+      <source>Add Toolbit…</source>
+      <translation>Pridať obrábací nástroj…</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
+      <source>Opens the toolbit selection dialog</source>
+      <translation>Otvorí dialógové okno výberu obrábacieho nástroja</translation>
+    </message>
+  </context>
+  <context>
+    <name>LibraryPropertyDialog</name>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/properties.py" line="77"/>
+      <source>Library Properties - {0}</source>
+      <translation type="unfinished">Library Properties - {0}</translation>
     </message>
   </context>
   <context>

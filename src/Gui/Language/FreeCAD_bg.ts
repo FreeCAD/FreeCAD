@@ -26,8 +26,8 @@
       <translation>Позиция</translation>
     </message>
     <message>
-      <location filename="../propertyeditor/PropertyItem.cpp" line="3014"/>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="376"/>
+      <location filename="../propertyeditor/PropertyItem.cpp" line="3014"/>
       <source>Enum</source>
       <translation>Изброяване</translation>
     </message>
@@ -98,12 +98,12 @@
       <translation>Импортиране на всички връзки</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="839"/>
+      <location filename="../CommandStd.cpp" line="838"/>
       <source>Insert text document</source>
       <translation>Вмъкни текстов документ</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1071"/>
+      <location filename="../CommandStd.cpp" line="1070"/>
       <source>Create Annotation Label</source>
       <translation>Създаване на етикет надпис</translation>
     </message>
@@ -146,8 +146,8 @@
       <translation type="unfinished">Toggle array elements</translation>
     </message>
     <message>
-      <location filename="../TaskView/TaskImage.cpp" line="342"/>
       <location filename="../TaskView/TaskOrientation.cpp" line="66"/>
+      <location filename="../TaskView/TaskImage.cpp" line="342"/>
       <source>Edit image</source>
       <translation>Редактиране на изображението</translation>
     </message>
@@ -439,7 +439,7 @@ The property of this object will refer to the property of the Variable Set.</tra
     <message>
       <location filename="../QuantitySpinBox_p.h" line="70"/>
       <source>Enter expression… (=)</source>
-      <translation type="unfinished">Enter expression… (=)</translation>
+      <translation>Въвеждане на израз... (=)</translation>
     </message>
     <message>
       <location filename="../QuantitySpinBox_p.h" line="71"/>
@@ -986,22 +986,22 @@ while doing a left or right click and move the mouse up or down</translation>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="675"/>
       <source>Invalid property name '%1'</source>
-      <translation type="unfinished">Invalid property name '%1'</translation>
+      <translation>Невалидно име на свойство '%1'</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="678"/>
       <source>Property '%1' already exists</source>
-      <translation type="unfinished">Property '%1' already exists</translation>
+      <translation>Свойство '%1' вече съществува</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="681"/>
       <source>'%1' is a constant</source>
-      <translation type="unfinished">'%1' is a constant</translation>
+      <translation>'%1' е константа</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="684"/>
       <source>'%1' is a unit</source>
-      <translation type="unfinished">'%1' is a unit</translation>
+      <translation>'%1' е единица</translation>
     </message>
   </context>
   <context>
@@ -1056,7 +1056,7 @@ while doing a left or right click and move the mouse up or down</translation>
     <message>
       <location filename="../Dialogs/DlgCheckableMessageBox.h" line="126"/>
       <source>Don't show me again</source>
-      <translation type="unfinished">Don't show me again</translation>
+      <translation>Не ми показвай повече</translation>
     </message>
   </context>
   <context>
@@ -1363,7 +1363,7 @@ while doing a left or right click and move the mouse up or down</translation>
     <message>
       <location filename="../Dialogs/DlgToolbars.ui" line="346"/>
       <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Note:&lt;/span&gt; The changes become active the next time you load the appropriate workbench&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Бележка:&lt;/span&gt;Промените стават активни следващият път когато заредите съответната работна среда&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Бележка:&lt;/span&gt;Промените стават активни следващият път когато заредите съответната работна маса&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgToolbarsImp.cpp" line="87"/>
@@ -2320,7 +2320,7 @@ Specify another directory.</translation>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="47"/>
       <source>&amp;Name</source>
-      <translation type="unfinished">&amp;Name</translation>
+      <translation>Име</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="73"/>
@@ -2345,7 +2345,7 @@ Specify another directory.</translation>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="159"/>
       <source>Created &amp;by</source>
-      <translation>Създадено от</translation>
+      <translation>Създаден от</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="182"/>
@@ -2355,22 +2355,22 @@ Specify another directory.</translation>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="208"/>
       <source>&amp;Last modified by</source>
-      <translation type="unfinished">&amp;Last modified by</translation>
+      <translation>Последно променен от</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="231"/>
       <source>Last &amp;modification date</source>
-      <translation type="unfinished">Last &amp;modification date</translation>
+      <translation>Дата на последна промяна</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="257"/>
       <source>Com&amp;pany</source>
-      <translation type="unfinished">Com&amp;pany</translation>
+      <translation>Фирма</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="280"/>
       <source>License information</source>
-      <translation type="unfinished">License information</translation>
+      <translation>Информация за лиценза</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="308"/>
@@ -2380,7 +2380,7 @@ Specify another directory.</translation>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="317"/>
       <source>&amp;Comment</source>
-      <translation type="unfinished">&amp;Comment</translation>
+      <translation>Коментар</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="152"/>
@@ -3428,12 +3428,12 @@ You can also use the form: John Doe &lt;john@doe.com&gt;</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="682"/>
       <source>Company</source>
-      <translation>Дружество</translation>
+      <translation>Фирма</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="689"/>
       <source>Default company name to use for new files</source>
-      <translation>Име на компания по подразбиране, което да се използва в нови файлове</translation>
+      <translation>Име на фирмата по подразбиране, което да се използва в нови файлове</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="702"/>
@@ -4479,12 +4479,12 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="20"/>
       <source>Background color for the model view</source>
-      <translation>Background color for the model view</translation>
+      <translation>Цвят на фона на изгледа на модела</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="64"/>
       <source>Simple color</source>
-      <translation>Прост цвят </translation>
+      <translation>Равен цвят</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="80"/>
@@ -4499,7 +4499,7 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="412"/>
       <source>Color Bar</source>
-      <translation>Цветница</translation>
+      <translation>Цветна лента</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="459"/>
@@ -4524,19 +4524,19 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="23"/>
       <source>Background Color</source>
-      <translation type="unfinished">Background Color</translation>
+      <translation>Цвят на фона</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="61"/>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="123"/>
       <source>Background will have the selected color</source>
-      <translation type="unfinished">Background will have the selected color</translation>
+      <translation>Фонът ще има избрания цвят</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="77"/>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="96"/>
       <source>Background will have the selected color gradient</source>
-      <translation type="unfinished">Background will have the selected color gradient</translation>
+      <translation>Фонът ще има избраното преливане на цветове</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="166"/>
@@ -4553,7 +4553,7 @@ A larger value makes it easier to select elements, but may prevent selection of 
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="204"/>
       <location filename="../PreferencePages/DlgSettingsViewColor.cpp" line="143"/>
       <source>Middle</source>
-      <translation type="unfinished">Middle</translation>
+      <translation>Среда</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="231"/>
@@ -4574,17 +4574,17 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="341"/>
       <source>Background color for objects in the tree view that are currently edited</source>
-      <translation type="unfinished">Background color for objects in the tree view that are currently edited</translation>
+      <translation>Цвят на фона за обекти в дървовидния изглед, които в момента се редактират</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="361"/>
       <source>Active container object</source>
-      <translation type="unfinished">Active container object</translation>
+      <translation>Обекта активен контейнер</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="374"/>
       <source>Background color for active containers (e.g. part or body) in the tree view</source>
-      <translation type="unfinished">Background color for active containers (e.g. part or body) in the tree view</translation>
+      <translation>Цвят на фона за активни контейнери (например част или тяло) в дървовидния изглед</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="475"/>
@@ -4604,22 +4604,22 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="328"/>
       <source>Object being edited</source>
-      <translation>Object being edited</translation>
+      <translation>Обектът, който се редактира</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.cpp" line="150"/>
       <source>Central</source>
-      <translation type="unfinished">Central</translation>
+      <translation>В средата</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.cpp" line="151"/>
       <source>Midway</source>
-      <translation type="unfinished">Midway</translation>
+      <translation>По средата</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.cpp" line="152"/>
       <source>End</source>
-      <translation>Край</translation>
+      <translation>В перифенията</translation>
     </message>
   </context>
   <context>
@@ -4825,17 +4825,17 @@ The 'Status' column shows whether the document could be recovered.</translation>
       <location filename="../DocumentRecovery.cpp" line="651"/>
       <location filename="../DocumentRecovery.cpp" line="684"/>
       <source>Recovery documents cannot be restored after deletion.</source>
-      <translation type="unfinished">Recovery documents cannot be restored after deletion.</translation>
+      <translation>Документите за възстановяване не могат да бъдат възстановени след изтриване.</translation>
     </message>
     <message>
       <location filename="../DocumentRecovery.cpp" line="683"/>
       <source>Delete all recovery documents?</source>
-      <translation type="unfinished">Delete all recovery documents?</translation>
+      <translation>Изтриване на всички документи за възстановяване?</translation>
     </message>
     <message>
       <location filename="../DocumentRecovery.cpp" line="701"/>
       <source>Recovery documents deleted.</source>
-      <translation type="unfinished">Recovery documents deleted.</translation>
+      <translation>Документите за възстановяване са изтрити.</translation>
     </message>
     <message>
       <location filename="../DocumentRecovery.ui" line="42"/>
@@ -5469,7 +5469,7 @@ The 'Status' column shows whether the document could be recovered.</translation>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.ui" line="32"/>
       <source>The selected objects contain other dependencies. Select which objects to export. All dependencies are auto-selected by default.</source>
-      <translation type="unfinished">The selected objects contain other dependencies. Select which objects to export. All dependencies are auto-selected by default.</translation>
+      <translation>Избраните обекти съдържат други зависимости. Изберете кои обекти да експортирате. Всички зависимости са избрани автоматично по подразбиране.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.ui" line="157"/>
@@ -5516,14 +5516,14 @@ The 'Status' column shows whether the document could be recovered.</translation>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.cpp" line="170"/>
       <source>&amp;Use Original Selection</source>
-      <translation type="unfinished">&amp;Use Original Selection</translation>
+      <translation>Използване на оригиналния избор</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.cpp" line="172"/>
       <source>Ignore dependencies and proceed with the objects
 originally selected prior to opening this dialog</source>
-      <translation type="unfinished">Ignore dependencies and proceed with the objects
-originally selected prior to opening this dialog</translation>
+      <translation>Игнориране на зависимостите и продължаване с обектите
+избрани преди да отворите този диалогов прозорец</translation>
     </message>
   </context>
   <context>
@@ -5968,15 +5968,15 @@ Save all changes?</source>
       <translation type="unfinished">Bitmap</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="411"/>
-      <location filename="../CommandDoc.cpp" line="765"/>
-      <source>Export Graph</source>
-      <translation type="unfinished">Export Graph</translation>
-    </message>
-    <message>
       <location filename="../GraphvizView.cpp" line="474"/>
       <source>Export graph</source>
       <translation type="unfinished">Export graph</translation>
+    </message>
+    <message>
+      <location filename="../CommandDoc.cpp" line="765"/>
+      <location filename="../GraphvizView.cpp" line="411"/>
+      <source>Export Graph</source>
+      <translation type="unfinished">Export Graph</translation>
     </message>
   </context>
   <context>
@@ -6570,21 +6570,21 @@ How do you want to proceed?</translation>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="977"/>
       <source>object %1 (%2):
 </source>
-      <translation type="unfinished">object %1 (%2):
+      <translation>обект %1 (%2):
 </translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="984"/>
       <source>property %1
 </source>
-      <translation type="unfinished">property %1
+      <translation>свойство %1
 </translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="996"/>
       <source>document %1:
 </source>
-      <translation type="unfinished">document %1:
+      <translation>документ %1:
 </translation>
     </message>
     <message>
@@ -6904,7 +6904,7 @@ Exit without saving all data?</translation>
     <message>
       <location filename="../EditorView.cpp" line="875"/>
       <source>Previous</source>
-      <translation>Предишно</translation>
+      <translation>Предишна</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="876"/>
@@ -7242,7 +7242,6 @@ Specify another directory?</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="241"/>
-      <location filename="Translator.cpp" line="279"/>
       <source>English</source>
       <translation>Английски</translation>
     </message>
@@ -7365,7 +7364,6 @@ Specify another directory?</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="266"/>
-      <location filename="Translator.cpp" line="278"/>
       <source>Spanish</source>
       <translation>Испански</translation>
     </message>
@@ -7426,9 +7424,14 @@ Specify another directory?</translation>
       <translation type="unfinished">Hebrew</translation>
     </message>
     <message>
-      <location filename="Translator.cpp" line="280"/>
+      <location filename="Translator.cpp" line="278"/>
       <source>Persian</source>
       <translation type="unfinished">Persian</translation>
+    </message>
+    <message>
+      <location filename="Translator.cpp" line="279"/>
+      <source>Azerbaijani</source>
+      <translation type="unfinished">Azerbaijani</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="239"/>
@@ -7909,7 +7912,7 @@ Specify another directory?</translation>
       <location filename="../Widgets.cpp" line="1433"/>
       <location filename="../Widgets.cpp" line="1448"/>
       <source>Input in line %1 is not a number</source>
-      <translation>Input in line %1 is not a number</translation>
+      <translation>Въведеното на ред %1 не е число</translation>
     </message>
   </context>
   <context>
@@ -8166,6 +8169,13 @@ Check the report view for more details.</translation>
       <translation type="unfinished">Merge Document</translation>
     </message>
     <message>
+      <location filename="../CommandDoc.cpp" line="676"/>
+      <location filename="../Document.cpp" line="1775"/>
+      <location filename="../Document.cpp" line="1911"/>
+      <source>%1 document</source>
+      <translation>Документ %1</translation>
+    </message>
+    <message>
       <location filename="../CommandDoc.cpp" line="687"/>
       <source>Cannot merge document with itself.</source>
       <translation type="unfinished">Cannot merge document with itself.</translation>
@@ -8215,8 +8225,8 @@ Check the report view for more details.</translation>
       <location filename="../CommandDoc.cpp" line="2408"/>
       <source>Failed to parse some of the expressions.
 Check the report view for more details.</source>
-      <translation type="unfinished">Failed to parse some of the expressions.
-Check the report view for more details.</translation>
+      <translation>Не успех при анализиза на някои от изразите.
+Проверете изгледа на отчета за повече подробности.</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="1831"/>
@@ -8231,7 +8241,7 @@ Check the report view for more details.</translation>
     <message>
       <location filename="../CommandDoc.cpp" line="2442"/>
       <source>Failed to paste expressions</source>
-      <translation>Failed to paste expressions</translation>
+      <translation>Неуспешно поставяне на изрази</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="107"/>
@@ -8599,7 +8609,7 @@ Use 'Save As…' to preserve the original file.
     <message>
       <location filename="../Document.cpp" line="1692"/>
       <source>The file contains external dependencies. Do you want to save the dependent files, too?</source>
-      <translation>The file contains external dependencies. Do you want to save the dependent files, too?</translation>
+      <translation>Файлът съдържа външни зависимости. Искате ли да запазите и зависимите файлове?</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="1743"/>
@@ -8611,13 +8621,6 @@ Use 'Save As…' to preserve the original file.
       <location filename="../Document.cpp" line="1758"/>
       <source>Save document under new filename…</source>
       <translation>Записване на документ под ново име на файл...</translation>
-    </message>
-    <message>
-      <location filename="../Document.cpp" line="1775"/>
-      <location filename="../Document.cpp" line="1911"/>
-      <location filename="../CommandDoc.cpp" line="676"/>
-      <source>%1 document</source>
-      <translation>Документ %1</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="1897"/>
@@ -8768,7 +8771,7 @@ Choose 'Abort' to abort</translation>
     <message>
       <location filename="../WidgetFactory.cpp" line="453"/>
       <source>Cannot find file %1 neither in %2 nor in %3</source>
-      <translation>Cannot find file %1 neither in %2 nor in %3</translation>
+      <translation>Не може да се намери файл %1 нито в %2 нито в %3</translation>
     </message>
     <message>
       <location filename="../Navigation/NavigationStyle.cpp" line="2790"/>
@@ -8776,8 +8779,8 @@ Choose 'Abort' to abort</translation>
       <translation type="unfinished">Clarify Selection</translation>
     </message>
     <message>
-      <location filename="../MainWindow.cpp" line="996"/>
       <location filename="../CommandDoc.cpp" line="1466"/>
+      <location filename="../MainWindow.cpp" line="996"/>
       <source>Unsaved Document</source>
       <translation>Незапазен документ</translation>
     </message>
@@ -8814,7 +8817,7 @@ Choose 'Abort' to abort</translation>
     <message>
       <location filename="../Dialogs/DlgMacroExecuteImp.cpp" line="567"/>
       <source>Not allowed to delete system-wide macros</source>
-      <translation>Not allowed to delete system-wide macros</translation>
+      <translation>Не е позволено да се изтриват макроси за цялата система</translation>
     </message>
     <message>
       <location filename="../Inventor/Draggers/SoLinearDragger.cpp" line="283"/>
@@ -8892,7 +8895,7 @@ Choose 'Abort' to abort</translation>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="985"/>
       <source>Failed to add property to '%1': %2</source>
-      <translation>Failed to add property to '%1': %2</translation>
+      <translation>Неуспешно добавяне на свойство към'%1': %2</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="2768"/>
@@ -8901,8 +8904,8 @@ Choose 'Abort' to abort</translation>
       <translation>Drag &amp; drop failed</translation>
     </message>
     <message>
-      <location filename="../MainWindow.cpp" line="1010"/>
       <location filename="../ViewProviderLink.cpp" line="3055"/>
+      <location filename="../MainWindow.cpp" line="1010"/>
       <source>Apply to all</source>
       <translation>Приложи към всички</translation>
     </message>
@@ -9013,8 +9016,8 @@ the current copy will be lost.
       <translation>Превключване на наслагането</translation>
     </message>
     <message>
-      <location filename="../OverlayManager.cpp" line="1131"/>
       <location filename="../OverlayWidgets.cpp" line="2588"/>
+      <location filename="../OverlayManager.cpp" line="1131"/>
       <source>Toggle floating window</source>
       <translation>Превключване на плаващ прозорец</translation>
     </message>
@@ -9152,7 +9155,7 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderPart.cpp" line="99"/>
       <source>Active Object</source>
-      <translation type="unfinished">Active Object</translation>
+      <translation>Активния обект</translation>
     </message>
     <message>
       <location filename="../ViewProviderPart.cpp" line="105"/>
@@ -9187,7 +9190,7 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="249"/>
       <source>The group '%1' contains %2 direct children and %3 total descendants (including nested groups). Do you want to delete all of them recursively?</source>
-      <translation type="unfinished">The group '%1' contains %2 direct children and %3 total descendants (including nested groups). Do you want to delete all of them recursively?</translation>
+      <translation>Група '%1' съдържа %2 преки деца и %3 общо наследници (включително вложени групи). Искате ли да изтриете всички тях рекурсивно?</translation>
     </message>
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="260"/>
@@ -9197,12 +9200,7 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="270"/>
       <source>Apply to all selected objects (%1) and their children</source>
-      <translation type="unfinished">Apply to all selected objects (%1) and their children</translation>
-    </message>
-    <message>
-      <location filename="../FileDialog.cpp" line="301"/>
-      <source>All Files</source>
-      <translation>Всички файлове</translation>
+      <translation>Прилагане за всички избрани обекти (%1) и техните наследници</translation>
     </message>
     <message>
       <location filename="../CommandStructure.cpp" line="78"/>
@@ -9218,6 +9216,11 @@ the current copy will be lost.
       <location filename="../ViewProviderImagePlane.cpp" line="252"/>
       <source>Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</source>
       <translation type="unfinished">Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</translation>
+    </message>
+    <message>
+      <location filename="../FileDialog.cpp" line="301"/>
+      <source>All Files</source>
+      <translation>Всички файлове</translation>
     </message>
   </context>
   <context>
@@ -9445,7 +9448,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandDoc.cpp" line="2238"/>
       <source>Actions that apply to expressions</source>
-      <translation type="unfinished">Actions that apply to expressions</translation>
+      <translation>Действия, които се прилагат за изрази</translation>
     </message>
   </context>
   <context>
@@ -9464,12 +9467,12 @@ the current copy will be lost.
   <context>
     <name>StdCmdFreeCADForum</name>
     <message>
-      <location filename="../CommandStd.cpp" line="767"/>
+      <location filename="../CommandStd.cpp" line="766"/>
       <source>FreeCAD &amp;Forum</source>
       <translation type="unfinished">FreeCAD &amp;Forum</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="768"/>
+      <location filename="../CommandStd.cpp" line="767"/>
       <source>Opens the FreeCAD forum to find help from other users</source>
       <translation type="unfinished">Opens the FreeCAD forum to find help from other users</translation>
     </message>
@@ -9542,8 +9545,8 @@ the current copy will be lost.
   <context>
     <name>StdCmdNew</name>
     <message>
-      <location filename="../DocumentRecovery.cpp" line="410"/>
       <location filename="../MainWindow.cpp" line="2644"/>
+      <location filename="../DocumentRecovery.cpp" line="410"/>
       <source>Unnamed</source>
       <translation>Безименно</translation>
     </message>
@@ -9591,7 +9594,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandDoc.cpp" line="238"/>
       <source>Loading the file %1 is not supported</source>
-      <translation>Loading the file %1 is not supported</translation>
+      <translation>Зареждането на файл %1 не се поддържа</translation>
     </message>
   </context>
   <context>
@@ -10822,7 +10825,7 @@ after FreeCAD launches</translation>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="226"/>
       <source>%1 pick second point</source>
-      <translation type="unfinished">%1 pick second point</translation>
+      <translation>%1 изберете втора точка</translation>
     </message>
   </context>
   <context>
@@ -12061,12 +12064,12 @@ the region are non-opaque.</translation>
   <context>
     <name>StdCmdReloadStyleSheet</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1002"/>
+      <location filename="../CommandStd.cpp" line="1001"/>
       <source>&amp;Reload Stylesheet</source>
       <translation type="unfinished">&amp;Reload Stylesheet</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1003"/>
+      <location filename="../CommandStd.cpp" line="1002"/>
       <source>Reloads the current stylesheet</source>
       <translation type="unfinished">Reloads the current stylesheet</translation>
     </message>
@@ -12168,7 +12171,7 @@ the region are non-opaque.</translation>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="232"/>
       <source>Font size override, set to 0 for the default value.</source>
-      <translation type="unfinished">Font size override, set to 0 for the default value.</translation>
+      <translation>Замяна на размера на шрифта, задава се 0 за размера по подразбиране.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="244"/>
@@ -12178,7 +12181,7 @@ the region are non-opaque.</translation>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="306"/>
       <source>Font size</source>
-      <translation type="unfinished">Font size</translation>
+      <translation>Размер на шрифт</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="316"/>
@@ -12390,12 +12393,12 @@ the region are non-opaque.</translation>
   <context>
     <name>StdCmdReportBug</name>
     <message>
-      <location filename="../CommandStd.cpp" line="798"/>
+      <location filename="../CommandStd.cpp" line="797"/>
       <source>Report an &amp;Issue</source>
       <translation type="unfinished">Report an &amp;Issue</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="799"/>
+      <location filename="../CommandStd.cpp" line="798"/>
       <source>Opens the bugtracker to report an issue</source>
       <translation type="unfinished">Opens the bugtracker to report an issue</translation>
     </message>
@@ -13529,12 +13532,12 @@ Proceed?</translation>
   <context>
     <name>StdCmdTextDocument</name>
     <message>
-      <location filename="../CommandStd.cpp" line="827"/>
+      <location filename="../CommandStd.cpp" line="826"/>
       <source>Te&amp;xt Document</source>
       <translation>Текстов документ</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="828"/>
+      <location filename="../CommandStd.cpp" line="827"/>
       <source>Adds a text document to the active document</source>
       <translation>Добавя текстов документ към активния документ</translation>
     </message>
@@ -13542,12 +13545,12 @@ Proceed?</translation>
   <context>
     <name>StdCmdUnitsCalculator</name>
     <message>
-      <location filename="../CommandStd.cpp" line="865"/>
+      <location filename="../CommandStd.cpp" line="864"/>
       <source>&amp;Units Converter</source>
       <translation>Преобразувател на &amp;единици</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="867"/>
+      <location filename="../CommandStd.cpp" line="866"/>
       <source>Starts the units converter</source>
       <translation>Отваряне на преобразувателя на единици</translation>
     </message>
@@ -13555,12 +13558,12 @@ Proceed?</translation>
   <context>
     <name>StdCmdUserEditMode</name>
     <message>
-      <location filename="../CommandStd.cpp" line="906"/>
+      <location filename="../CommandStd.cpp" line="905"/>
       <source>Edit &amp;Mode</source>
       <translation>&amp;Режим на редактиране</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="907"/>
+      <location filename="../CommandStd.cpp" line="906"/>
       <source>Defines behavior when editing an object from the tree view</source>
       <translation>Определя поведението при редактиране на обект от дървовидния изглед</translation>
     </message>
@@ -14465,7 +14468,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="523"/>
       <source>Invalid property name: %1</source>
-      <translation type="unfinished">Invalid property name: %1</translation>
+      <translation>Невалидно име на свойство '%1</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="527"/>
@@ -14742,19 +14745,19 @@ This makes the docked panel stay transparent at all times.</source>
     </message>
   </context>
   <context>
-    <name>FileFormat</name>
-    <message>
-      <location filename="../FreeCADGuiInit.py" line="567"/>
-      <source>Portable Document Format</source>
-      <translation type="unfinished">Portable Document Format</translation>
-    </message>
-  </context>
-  <context>
     <name>Gui::TaskCommandLinkDialog</name>
     <message>
       <location filename="../TaskCommandLink.ui" line="14"/>
       <source>Insert</source>
       <translation>Вмъкване</translation>
+    </message>
+  </context>
+  <context>
+    <name>FileFormat</name>
+    <message>
+      <location filename="../FreeCADGuiInit.py" line="567"/>
+      <source>Portable Document Format</source>
+      <translation type="unfinished">Portable Document Format</translation>
     </message>
   </context>
   <context>
@@ -14918,19 +14921,32 @@ treated as shortcut key sequence 'F, F'.</translation>
   <context>
     <name>StdCmdAnnotationLabel</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1024"/>
+      <location filename="../CommandStd.cpp" line="1023"/>
       <source>Tools</source>
       <translation>Инструменти</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1025"/>
+      <location filename="../CommandStd.cpp" line="1024"/>
       <source>Annotation Label</source>
       <translation>Етикет надпис</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1026"/>
+      <location filename="../CommandStd.cpp" line="1025"/>
       <source>Creates a new annotation label at the picked location in the 3D view</source>
       <translation>Създава нов етикет надпис на избраното място в 3D изгледа</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::PropertyMapEditor</name>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Key</source>
+      <translation type="unfinished">Key</translation>
+    </message>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Value</source>
+      <translation>Стойност</translation>
     </message>
   </context>
   <context>
@@ -14944,6 +14960,55 @@ treated as shortcut key sequence 'F, F'.</translation>
       <location filename="../CommandFeat.cpp" line="242"/>
       <source>Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</source>
       <translation type="unfinished">Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::Command</name>
+    <message>
+      <location filename="../Command.cpp" line="1071"/>
+      <source>Experimental</source>
+      <translation type="unfinished">Experimental</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1073"/>
+      <source>EXPERIMENTAL: this command may change.</source>
+      <translation type="unfinished">EXPERIMENTAL: this command may change.</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1077"/>
+      <source>Development preview</source>
+      <translation type="unfinished">Development preview</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1078"/>
+      <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
+      <translation type="unfinished">DEVELOPMENT PREVIEW: this command may change or be removed.</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdOpenGroup</name>
+    <message>
+      <location filename="../CommandDoc.cpp" line="85"/>
+      <source>&amp;Open…</source>
+      <translation>Отваряне...</translation>
+    </message>
+    <message>
+      <location filename="../CommandDoc.cpp" line="86"/>
+      <source>Opens a document or imports files</source>
+      <translation>Отваряне на документ или импортиране на файлове</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdSaveGroup</name>
+    <message>
+      <location filename="../CommandDoc.cpp" line="966"/>
+      <source>Save</source>
+      <translation>Съхраняване</translation>
+    </message>
+    <message>
+      <location filename="../CommandDoc.cpp" line="967"/>
+      <source>Saves the active document</source>
+      <translation>Записване на активния документ</translation>
     </message>
   </context>
   <context>
@@ -14971,29 +15036,6 @@ treated as shortcut key sequence 'F, F'.</translation>
       <location filename="../FileDialog.cpp" line="811"/>
       <source>Open</source>
       <translation>Отваряне</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui::Command</name>
-    <message>
-      <location filename="../Command.cpp" line="1071"/>
-      <source>Experimental</source>
-      <translation type="unfinished">Experimental</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1073"/>
-      <source>EXPERIMENTAL: this command may change.</source>
-      <translation type="unfinished">EXPERIMENTAL: this command may change.</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1077"/>
-      <source>Development preview</source>
-      <translation type="unfinished">Development preview</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1078"/>
-      <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
-      <translation type="unfinished">DEVELOPMENT PREVIEW: this command may change or be removed.</translation>
     </message>
   </context>
   <context>
@@ -15035,42 +15077,11 @@ treated as shortcut key sequence 'F, F'.</translation>
     </message>
   </context>
   <context>
-    <name>Gui::PropertyMapEditor</name>
+    <name>Gui</name>
     <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Key</source>
-      <translation type="unfinished">Key</translation>
-    </message>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Value</source>
-      <translation>Стойност</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdOpenGroup</name>
-    <message>
-      <location filename="../CommandDoc.cpp" line="85"/>
-      <source>&amp;Open…</source>
-      <translation>Отваряне...</translation>
-    </message>
-    <message>
-      <location filename="../CommandDoc.cpp" line="86"/>
-      <source>Opens a document or imports files</source>
-      <translation>Отваряне на документ или импортиране на файлове</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdSaveGroup</name>
-    <message>
-      <location filename="../CommandDoc.cpp" line="966"/>
-      <source>Save</source>
-      <translation>Съхраняване</translation>
-    </message>
-    <message>
-      <location filename="../CommandDoc.cpp" line="967"/>
-      <source>Saves the active document</source>
-      <translation>Записване на активния документ</translation>
+      <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
+      <source>New parameter…</source>
+      <translation type="unfinished">New parameter…</translation>
     </message>
   </context>
   <context>
@@ -15145,14 +15156,6 @@ treated as shortcut key sequence 'F, F'.</translation>
       <location filename="../propertyeditor/PropertyItem.cpp" line="4928"/>
       <source>Map</source>
       <translation>Карта</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui</name>
-    <message>
-      <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
-      <source>New parameter…</source>
-      <translation type="unfinished">New parameter…</translation>
     </message>
   </context>
 </TS>

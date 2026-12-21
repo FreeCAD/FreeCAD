@@ -709,10 +709,10 @@ För ämnen från basobjektets avgränsningsruta innebär det det extra material
       <translation>Alla objekt kommer att behandlas med samma operationsegenskaper</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="72"/>
       <location filename="../panels/PropertyBag.ui" line="62"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="157"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="72"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="43"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="157"/>
       <source>Add</source>
       <translation>Lägg till</translation>
     </message>
@@ -722,18 +722,30 @@ För ämnen från basobjektets avgränsningsruta innebär det det extra material
       <translation>Lista över operationer med basgeometri i det aktuella jobbet</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="82"/>
       <location filename="../panels/PropertyBag.ui" line="48"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="167"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="82"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="53"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="167"/>
       <source>Remove</source>
       <translation>Ta bort</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="92"/>
       <location filename="../panels/PageOpPocketExtEdit.ui" line="149"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="92"/>
       <source>Clear</source>
       <translation>Rensa</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="39"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="52"/>
+      <source>Automatic</source>
+      <translation>Automatisk</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="44"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="57"/>
+      <source>Manual</source>
+      <translation>Manuellt</translation>
     </message>
     <message>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="62"/>
@@ -815,16 +827,16 @@ Lägg till formelement för bearbetning genom att välja dem och sedan trycka p�
       <translation>Lista över positioner som ska bearbetas</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpProbeEdit.ui" line="26"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="134"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="24"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="134"/>
+      <location filename="../panels/PageOpProbeEdit.ui" line="26"/>
       <source>X</source>
       <translation>X</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpProbeEdit.ui" line="43"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="139"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="29"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="139"/>
+      <location filename="../panels/PageOpProbeEdit.ui" line="43"/>
       <source>Y</source>
       <translation>Y</translation>
     </message>
@@ -854,8 +866,8 @@ Lägg till formelement för bearbetning genom att välja dem och sedan trycka p�
       <translation>Redigera</translation>
     </message>
     <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="39"/>
       <location filename="../panels/SetupGlobal.ui" line="36"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="39"/>
       <source>Start depth</source>
       <translation>Startdjup</translation>
     </message>
@@ -872,8 +884,8 @@ Lägg till formelement för bearbetning genom att välja dem och sedan trycka p�
       <translation>Använd det markerade formelementets Z-värde som operationens startdjup</translation>
     </message>
     <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="85"/>
       <location filename="../panels/SetupGlobal.ui" line="52"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="85"/>
       <source>Final depth</source>
       <translation>Slutdjup</translation>
     </message>
@@ -915,8 +927,8 @@ Lägg till formelement för bearbetning genom att välja dem och sedan trycka p�
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="190"/>
-      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
       <location filename="../panels/SetupGlobal.ui" line="68"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
       <source>Step down</source>
       <translation>Djupsteg</translation>
     </message>
@@ -1012,8 +1024,8 @@ Verktygsform: säkrast – kontrollerar frigången med verktygsformens tvärsnit
       <translation>Min diameter</translation>
     </message>
     <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="318"/>
+      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
       <source>Max diameter</source>
       <translation>Max diameter</translation>
     </message>
@@ -1085,6 +1097,11 @@ Större värden (längre till höger) ger snabbare beräkningar; mindre värden 
       <location filename="../panels/PageToolControllerEdit.ui" line="33"/>
       <source>Tool controller</source>
       <translation>Verktygsstyrning</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageToolControllerEdit.ui" line="54"/>
+      <source>The coolant mode to be used for this operation</source>
+      <translation>Det kylvätskeläge som ska användas för operationen</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="38"/>
@@ -1173,13 +1190,6 @@ Större värden (längre till höger) ger snabbare beräkningar; mindre värden 
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="354"/>
       <source>Minimum acceptable entry diameter, as a percentage of the tool diameter.</source>
       <translation>Minsta godtagbara ingångsdiameter, i procent av verktygsdiametern.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="20"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="29"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="35"/>
-      <source>Strategy</source>
-      <translation>Strategi</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="49"/>
@@ -1347,8 +1357,8 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="33"/>
-      <location filename="../panels/PageOpDeburrEdit.ui" line="49"/>
       <location filename="../panels/PageOpThreadMillingEdit.ui" line="140"/>
+      <location filename="../panels/PageOpDeburrEdit.ui" line="49"/>
       <source>Direction</source>
       <translation>Riktning</translation>
     </message>
@@ -1526,10 +1536,11 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>TextLabel</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="440"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="56"/>
-      <source>Keep tool down</source>
-      <translation>Håll verktyget nere</translation>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="35"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="20"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="29"/>
+      <source>Strategy</source>
+      <translation>Strategi</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="43"/>
@@ -1542,9 +1553,64 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Gängning</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="56"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="440"/>
+      <source>Keep tool down</source>
+      <translation>Håll verktyget nere</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="68"/>
       <source>Peck</source>
       <translation>Picka</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="85"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
+      <source>Extend depth</source>
+      <translation>Utöka djup</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="112"/>
+      <source>Retract</source>
+      <translation>Dra tillbaka</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
+      <source>Chip break</source>
+      <translation>Spånbrytning</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="125"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="32"/>
+      <source>Dwell</source>
+      <translation>Vänta</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="14"/>
+      <source>Form</source>
+      <translation>Formulär</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="78"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="25"/>
+      <source>Time</source>
+      <translation>Tid</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="45"/>
+      <source>Tap tip</source>
+      <translation>Gängtappens spets</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="50"/>
+      <source>2x tap tip</source>
+      <translation>2 × gängtappens spets</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="100"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="40"/>
+      <source>None</source>
+      <translation>Ingen</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="105"/>
@@ -1565,55 +1631,6 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <location filename="../panels/PageOpDrillingEdit.ui" line="145"/>
       <source>Peck retract</source>
       <translation>Tillbakadragning vid stegborrning</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="85"/>
-      <source>Extend depth</source>
-      <translation>Utöka djup</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="112"/>
-      <source>Retract</source>
-      <translation>Dra tillbaka</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
-      <source>Chip break</source>
-      <translation>Spånbrytning</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="32"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="125"/>
-      <source>Dwell</source>
-      <translation>Vänta</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="14"/>
-      <source>Form</source>
-      <translation>Formulär</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="25"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="78"/>
-      <source>Time</source>
-      <translation>Tid</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="45"/>
-      <source>Tap tip</source>
-      <translation>Gängtappens spets</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="50"/>
-      <source>2x tap tip</source>
-      <translation>2 × gängtappens spets</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="40"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="100"/>
-      <source>None</source>
-      <translation>Ingen</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="166"/>
@@ -1763,11 +1780,132 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Avgränsande form</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="86"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="62"/>
+      <source>°</source>
+      <translation>°</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
+      <source>Ignore holes</source>
+      <translation>Ignorera hål</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="29"/>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="39"/>
       <location filename="../panels/PageOpMillFacingEdit.ui" line="45"/>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="29"/>
       <source>Cut Mode</source>
       <translation>Skärläge</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
+      <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
+      <translation>Medfräsning: rotationsaxeln rör sig i positiv riktning. Motfräsning: rotationsaxeln rör sig i negativ riktning. Detta påverkar tecknet för A i skärrörelserna; välj det som motsvarar hur skäret angriper materialet på maskinen.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
+      <source>Cut Pattern</source>
+      <translation>Bearbetningsmönster</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
+      <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
+      <translation>Spiral: kontinuerligt helixformat svep, snabbast och med bäst ytkontinuitet. Parallell: axiella sicksackpasseringar med vinkelvisa sidsteg. Ringar: hela varv med axiella steg mellan ringarna. Alla tre ger kontinuerlig fyraxlig XYZA-rörelse.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
+      <source>Feed Mode</source>
+      <translation>Matningsläge</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
+      <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
+      <translation>Hur verktygsstyrningens HorizFeed tolkas. Endast axiellt: ange F=HorizFeed för varje skärrörelse. Maskinstyrningens egen matningsberäkning avgör hur rotationen följer med, och F-värdena i G-koden är konstanta. Ythastighet: skala F för varje rörelse så att verktygets kontaktpunkt håller HorizFeed (mm/min) längs ytan: F = HorizFeed × 360 / (2π·r). F varierar med radien och begränsas av Högsta matning.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
+      <source>Start X</source>
+      <translation>Start X</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
+      <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
+      <translation>Axiell startposition längs rotationsaxeln (mm). Anger början av området som ska ytbearbetas.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
+      <source>Stop X</source>
+      <translation>Slut X</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
+      <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
+      <translation>Axiell stopposition längs rotationsaxeln (mm). Måste vara större än Start X.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
+      <source>Start Angle</source>
+      <translation>Startvinkel</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
+      <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
+      <translation>Startvinkel (grader, utan begränsning till ett varv). Anger var rotationen börjar och möjliggör ytbearbetning av en del av ett varv.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
+      <source>Stop Angle</source>
+      <translation>Slutvinkel</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
+      <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
+      <translation>Slutvinkel (grader, utan begränsning till ett varv). 360 motsvarar ett helt varv. En varning visas vid körning om vinkeln överskrider maskinens gränser för rotationsaxeln.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
+      <source>Step Over</source>
+      <translation>Sidsteg</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
+      <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
+      <translation>Axiell förflyttning per helt varv (mm). Spiral: stigning. Ringar: avstånd mellan ringarna. Parallell: styr även vinkelsteget, beräknat som StepOver/max_radius.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
+      <source>Angular Resolution</source>
+      <translation>Vinkelupplösning</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
+      <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
+      <translation>Vinkelsteg för samplingen längs bearbetningsriktningen (grader). Mindre värden ger jämnare ytor men mer G-kod. 5–15° är vanligt.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
+      <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
+      <translation>Hur stor bearbetningsmån som ska lämnas på väggarna för operationen. Använd ett litet positivt värde som finbearbetningsmån; 0 skär direkt till ytan.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
+      <source>Max Feed</source>
+      <translation>Högsta matning</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
+      <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
+      <translation>Övre gräns för den effektiva rotationsmatningen i skärrörelser (mm/min). Förhindrar att rotationsaxeln beordras att rotera godtyckligt snabbt när skäret närmar sig mittlinjen. 0 = ej angivet; använder max(HorizRapid, VertRapid, 1000). När matningsläget är Ythastighet skalas ytmatningen ned så att rotationen håller sig under gränsen; begränsningarna sammanfattas i loggen efter banan.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
+      <source>Restrict to Selected Faces</source>
+      <translation>Begränsa till valda ytor</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
+      <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
+      <translation>Om markerat begränsas verktygsbanan till de markerade ytornas projicerade område i axial- och vinkelled. Annars täcker banan hela området Start X … Slut X / Startvinkel … Slutvinkel.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="73"/>
@@ -1790,15 +1928,10 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Det verktyg och dess inställningar som ska användas för denna operation</translation>
     </message>
     <message>
-      <location filename="../panels/PageToolControllerEdit.ui" line="47"/>
       <location filename="../panels/SetupGlobal.ui" line="261"/>
+      <location filename="../panels/PageToolControllerEdit.ui" line="47"/>
       <source>Coolant mode</source>
       <translation>Kylvätskeläge</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageToolControllerEdit.ui" line="54"/>
-      <source>The coolant mode to be used for this operation</source>
-      <translation>Det kylvätskeläge som ska användas för operationen</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="79"/>
@@ -1807,94 +1940,17 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Vinkel</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
-      <source>Start at</source>
-      <translation>Börja vid</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
-      <source>Sorting</source>
-      <translation>Sortering</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="86"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="62"/>
-      <source>°</source>
-      <translation>°</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
-      <source>%</source>
-      <translation>%</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
-      <source>Finishing passes</source>
-      <translation>Finbearbetningspass</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
-      <source>Finishing offset</source>
-      <translation>Finbearbetningsförskjutning</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
-      <source>Radial stock to leave</source>
-      <translation>Radiell bearbetningsmån</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
-      <source>Retract threshold</source>
-      <translation>Gräns för tillbakadragning</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
-      <source>Finishing one step down</source>
-      <translation>Finbearbeta ett steg nedåt</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
-      <source>Ignore holes</source>
-      <translation>Ignorera hål</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="228"/>
       <source>Specify if this operation uses a starting point</source>
       <translation>Ange om denna operation använder en startpunkt</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="204"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="415"/>
       <source>Use start point</source>
       <translation>Använd startpunkt</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="238"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="211"/>
-      <source>Set picked point as start point</source>
-      <translation>Ange vald punkt som startpunkt</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="214"/>
@@ -1902,8 +1958,8 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Fräs rent kanter</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="221"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="241"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="221"/>
       <source>Use rest machining</source>
       <translation>Använd restbearbetning</translation>
     </message>
@@ -1978,9 +2034,56 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Bearbeta cirklar</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
+      <source>Start at</source>
+      <translation>Börja vid</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
+      <source>Sorting</source>
+      <translation>Sortering</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
+      <source>Radial stock to leave</source>
+      <translation>Radiell bearbetningsmån</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
+      <source>Retract threshold</source>
+      <translation>Gräns för tillbakadragning</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="87"/>
       <source>Toggle retract threshold between 0 and tool diameter</source>
       <translation>Växla gränsen för tillbakadragning mellan 0 och verktygsdiametern</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
+      <source>Finishing passes</source>
+      <translation>Finbearbetningspass</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
+      <source>Finishing offset</source>
+      <translation>Finbearbetningsförskjutning</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
+      <source>Finishing one step down</source>
+      <translation>Finbearbeta ett steg nedåt</translation>
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="176"/>
@@ -1996,6 +2099,12 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <location filename="../panels/PageOpProfileFullEdit.ui" line="197"/>
       <source>Use longest edge</source>
       <translation>Använd längsta kanten</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="211"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="238"/>
+      <source>Set picked point as start point</source>
+      <translation>Ange vald punkt som startpunkt</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="88"/>
@@ -2088,9 +2197,9 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Ange operationens bearbetningsmönster</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="51"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="59"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
       <location filename="../panels/PageOpSlotEdit.ui" line="306"/>
       <source>Layer mode</source>
       <translation>Lagerläge</translation>
@@ -2126,8 +2235,8 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Ett positivt värde förlänger banans slut, ett negativt förkortar den</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="74"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="58"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="74"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth</source>
       <translation>Utför operationen i en enda passering på slutdjupet eller i flera passeringar ned till slutdjupet</translation>
     </message>
@@ -2147,19 +2256,14 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Vänd bearbetningsriktning</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
-      <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
-      <translation>Välj algoritm: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; eller &apos;Experimentell&apos; (inte OCL-baserad).</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="43"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="23"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="43"/>
       <source>Bounding box</source>
       <translation>Avgränsningsruta</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="55"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="30"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="55"/>
       <source>Select the overall boundary for the operation</source>
       <translation>Välj den övergripande avgränsningen för operationen</translation>
     </message>
@@ -2174,51 +2278,16 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Plan: plan skanning av en 3D-yta. Roterande: skanning med rotation kring den fjärde axeln.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="23"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="65"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="39"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="23"/>
       <source>Cut pattern</source>
       <translation>Bearbetningsmönster</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="31"/>
-      <location filename="../panels/PageOpSlotEdit.ui" line="322"/>
-      <source>Bidirectional</source>
-      <translation>Dubbelriktad</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="36"/>
-      <location filename="../panels/PageOpSlotEdit.ui" line="317"/>
-      <source>Directional</source>
-      <translation>Riktat</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="52"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="39"/>
-      <source>Automatic</source>
-      <translation>Automatisk</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="57"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="44"/>
-      <source>Manual</source>
-      <translation>Manuellt</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="79"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="81"/>
-      <source>Reverse</source>
-      <translation>Omvänd</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="86"/>
-      <source>Approximation</source>
-      <translation>Approximation</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="72"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
       <source>Set the geometric clearing pattern to use for the operation</source>
       <translation>Ange det geometriska mönster som ska användas för urfräsningen</translation>
     </message>
@@ -2270,13 +2339,8 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Dropcutter-linjerna skapas parallellt med denna axel.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
-      <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
-      <translation>Det avstånd i sidled* som skärverktyget flyttas mellan på varandra följande passeringar (*i procent av verktygets diameter).</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="165"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
       <source>Set the Z-axis depth offset from the target surface</source>
       <translation>Ställ in Z-axelns djupförskjutning från målytan</translation>
     </message>
@@ -2286,9 +2350,9 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Ange True om en startpunkt används</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="234"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="447"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <source>Optimize linear paths</source>
       <translation>Optimera linjära banor</translation>
     </message>
@@ -2308,24 +2372,32 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Optimera övergångar mellan sidsteg</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="158"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="211"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="158"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>Ange samplingsupplösningen. Mindre värden ökar snabbt beräkningstiden.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
-      <source>Min Sample interval</source>
-      <translation>Minsta samplingsintervall</translation>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
+      <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
+      <translation>Det avstånd i sidled* som skärverktyget flyttas mellan på varandra följande passeringar (*i procent av verktygets diameter).</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="175"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>Ange den minsta samplingsupplösningen. Mindre värden ökar snabbt beräkningstiden.</translation>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
+      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
+      <source>%</source>
+      <translation>%</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="231"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>Aktivera optimering av linjära banor (kolinjära punkter). Tar bort onödiga kolinjära punkter från G-kodsutdata.</translation>
     </message>
@@ -2340,20 +2412,25 @@ Påverkar inte punktavståndet för verktygsbanan (samplingsintervall).</transla
       <translation>Förskjutning i djup</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="226"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
       <source>Boundary adjustment</source>
       <translation>Justering av gränser</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="175"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="331"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
       <location filename="../panels/PageOpHelixEdit.ui" line="114"/>
       <source>Step over</source>
       <translation>Stega över</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
+      <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
+      <translation>Välj algoritm: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; eller &apos;Experimentell&apos; (inte OCL-baserad).</translation>
     </message>
     <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="136"/>
@@ -2365,9 +2442,19 @@ A step over of 100% results in no overlap between two different cycles.</source>
 Ett sidsteg på 100 % innebär att två cykler inte överlappar varandra.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
+      <source>Min Sample interval</source>
+      <translation>Minsta samplingsintervall</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="175"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>Ange den minsta samplingsupplösningen. Mindre värden ökar snabbt beräkningstiden.</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="204"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="154"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
       <source>Sample interval</source>
       <translation>Samplingsintervall</translation>
     </message>
@@ -2506,8 +2593,8 @@ Standardvärde: 3 mm</translation>
       <translation>Orientering</translation>
     </message>
     <message>
-      <location filename="../panels/ToolEditor.ui" line="43"/>
       <location filename="../panels/PageOpThreadMillingEdit.ui" line="40"/>
+      <location filename="../panels/ToolEditor.ui" line="43"/>
       <source>Type</source>
       <translation>Typ</translation>
     </message>
@@ -2542,8 +2629,8 @@ Standardvärde: 3 mm</translation>
       <translation>TPI</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpThreadMillingEdit.ui" line="120"/>
       <location filename="../panels/SetupGlobal.ui" line="24"/>
+      <location filename="../panels/PageOpThreadMillingEdit.ui" line="120"/>
       <source>Operation</source>
       <translation>Operation</translation>
     </message>
@@ -2766,139 +2853,26 @@ Om radien är större än vad hållbryggans form medger blir den resulterande fo
       <translation>Taggenerering</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="31"/>
+      <location filename="../panels/PageOpSlotEdit.ui" line="322"/>
+      <source>Bidirectional</source>
+      <translation>Dubbelriktad</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="36"/>
+      <location filename="../panels/PageOpSlotEdit.ui" line="317"/>
+      <source>Directional</source>
+      <translation>Riktat</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpEngraveEdit.ui" line="65"/>
       <source>Start at vertex</source>
       <translation>Börja vid hörnpunkt</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
-      <source>Clearing Pattern</source>
-      <translation>Urfräsningsmönster</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
-      <source>Pass Extension</source>
-      <translation>Förlängning av passering</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="134"/>
-      <source>Stock Extension</source>
-      <translation>Ämnesutvidgning</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
-      <source>Axial stock to leave</source>
-      <translation>Axiell bearbetningsmån</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
-      <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
-      <translation>Medfräsning: rotationsaxeln rör sig i positiv riktning. Motfräsning: rotationsaxeln rör sig i negativ riktning. Detta påverkar tecknet för A i skärrörelserna; välj det som motsvarar hur skäret angriper materialet på maskinen.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
-      <source>Cut Pattern</source>
-      <translation>Bearbetningsmönster</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
-      <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
-      <translation>Spiral: kontinuerligt helixformat svep, snabbast och med bäst ytkontinuitet. Parallell: axiella sicksackpasseringar med vinkelvisa sidsteg. Ringar: hela varv med axiella steg mellan ringarna. Alla tre ger kontinuerlig fyraxlig XYZA-rörelse.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
-      <source>Feed Mode</source>
-      <translation>Matningsläge</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
-      <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
-      <translation>Hur verktygsstyrningens HorizFeed tolkas. Endast axiellt: ange F=HorizFeed för varje skärrörelse. Maskinstyrningens egen matningsberäkning avgör hur rotationen följer med, och F-värdena i G-koden är konstanta. Ythastighet: skala F för varje rörelse så att verktygets kontaktpunkt håller HorizFeed (mm/min) längs ytan: F = HorizFeed × 360 / (2π·r). F varierar med radien och begränsas av Högsta matning.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
-      <source>Start X</source>
-      <translation>Start X</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
-      <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
-      <translation>Axiell startposition längs rotationsaxeln (mm). Anger början av området som ska ytbearbetas.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
-      <source>Stop X</source>
-      <translation>Slut X</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
-      <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
-      <translation>Axiell stopposition längs rotationsaxeln (mm). Måste vara större än Start X.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
-      <source>Start Angle</source>
-      <translation>Startvinkel</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
-      <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
-      <translation>Startvinkel (grader, utan begränsning till ett varv). Anger var rotationen börjar och möjliggör ytbearbetning av en del av ett varv.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
-      <source>Stop Angle</source>
-      <translation>Slutvinkel</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
-      <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
-      <translation>Slutvinkel (grader, utan begränsning till ett varv). 360 motsvarar ett helt varv. En varning visas vid körning om vinkeln överskrider maskinens gränser för rotationsaxeln.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
-      <source>Step Over</source>
-      <translation>Sidsteg</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
-      <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
-      <translation>Axiell förflyttning per helt varv (mm). Spiral: stigning. Ringar: avstånd mellan ringarna. Parallell: styr även vinkelsteget, beräknat som StepOver/max_radius.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
-      <source>Angular Resolution</source>
-      <translation>Vinkelupplösning</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
-      <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
-      <translation>Vinkelsteg för samplingen längs bearbetningsriktningen (grader). Mindre värden ger jämnare ytor men mer G-kod. 5–15° är vanligt.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
-      <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
-      <translation>Hur stor bearbetningsmån som ska lämnas på väggarna för operationen. Använd ett litet positivt värde som finbearbetningsmån; 0 skär direkt till ytan.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
-      <source>Max Feed</source>
-      <translation>Högsta matning</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
-      <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
-      <translation>Övre gräns för den effektiva rotationsmatningen i skärrörelser (mm/min). Förhindrar att rotationsaxeln beordras att rotera godtyckligt snabbt när skäret närmar sig mittlinjen. 0 = ej angivet; använder max(HorizRapid, VertRapid, 1000). När matningsläget är Ythastighet skalas ytmatningen ned så att rotationen håller sig under gränsen; begränsningarna sammanfattas i loggen efter banan.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
-      <source>Restrict to Selected Faces</source>
-      <translation>Begränsa till valda ytor</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
-      <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
-      <translation>Om markerat begränsas verktygsbanan till de markerade ytornas projicerade område i axial- och vinkelled. Annars täcker banan hela området Start X … Slut X / Startvinkel … Slutvinkel.</translation>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="86"/>
+      <source>Approximation</source>
+      <translation>Approximation</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="20"/>
@@ -2948,6 +2922,32 @@ Använd ! i början av raden för att inaktivera postprocessning på just den ra
       <location filename="../panels/PageOpCustomEdit.ui" line="86"/>
       <source>Enter the filename containing the G-code</source>
       <translation>Ange namnet på filen som innehåller G-koden</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
+      <source>Clearing Pattern</source>
+      <translation>Urfräsningsmönster</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="81"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="79"/>
+      <source>Reverse</source>
+      <translation>Omvänd</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
+      <source>Pass Extension</source>
+      <translation>Förlängning av passering</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="134"/>
+      <source>Stock Extension</source>
+      <translation>Ämnesutvidgning</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
+      <source>Axial stock to leave</source>
+      <translation>Axiell bearbetningsmån</translation>
     </message>
   </context>
   <context>
@@ -3540,15 +3540,15 @@ Ange 0 för att inaktivera syntaxmarkering av G-kod.</translation>
       <translation>Banmodifiering för axelmappning</translation>
     </message>
     <message>
-      <location filename="../panels/AxisMapEdit.ui" line="20"/>
-      <location filename="../panels/HoldingTagsEdit.ui" line="288"/>
-      <source>Radius</source>
-      <translation>Radie</translation>
-    </message>
-    <message>
       <location filename="../panels/AxisMapEdit.ui" line="40"/>
       <source>Invert Direction</source>
       <translation>Invertera riktning</translation>
+    </message>
+    <message>
+      <location filename="../panels/HoldingTagsEdit.ui" line="288"/>
+      <location filename="../panels/AxisMapEdit.ui" line="20"/>
+      <source>Radius</source>
+      <translation>Radie</translation>
     </message>
     <message>
       <location filename="../panels/AxisMapEdit.ui" line="30"/>
@@ -3561,8 +3561,8 @@ Ange 0 för att inaktivera syntaxmarkering av G-kod.</translation>
       <translation>Hörnurtag</translation>
     </message>
     <message>
-      <location filename="../panels/ZCorrectEdit.ui" line="35"/>
       <location filename="../panels/DogboneEdit.ui" line="35"/>
+      <location filename="../panels/ZCorrectEdit.ui" line="35"/>
       <source>Dressup</source>
       <translation>Försköning</translation>
     </message>
@@ -3866,28 +3866,38 @@ Ange 0 för att inaktivera syntaxmarkering av G-kod.</translation>
     <name>TaskPathSimulator</name>
     <message>
       <location filename="../panels/TaskPathCamoticsSim.ui" line="14"/>
-      <location filename="../panels/TaskPathSimulator.ui" line="14"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="14"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="14"/>
       <source>Path Simulator</source>
       <translation>Bansimulator</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="229"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="31"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="229"/>
       <source>Accuracy</source>
       <translation>Noggrannhet</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="278"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="86"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="278"/>
       <source>Job</source>
       <translation>Jobb</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="55"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="103"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="55"/>
       <source>Activate/resume simulation</source>
       <translation>Aktivera/återuppta simulering</translation>
+    </message>
+    <message>
+      <location filename="../panels/TaskCAMSimulator.ui" line="127"/>
+      <source>Set default state in accordance with operations visibility</source>
+      <translation>Ange standardtillstånd enligt operationernas synlighet</translation>
+    </message>
+    <message>
+      <location filename="../panels/TaskCAMSimulator.ui" line="130"/>
+      <source>Follow operations visibility</source>
+      <translation>Följ operationernas synlighet</translation>
     </message>
     <message>
       <location filename="../panels/TaskPathSimulator.ui" line="35"/>
@@ -3900,8 +3910,8 @@ Ange 0 för att inaktivera syntaxmarkering av G-kod.</translation>
       <translation>Stoppa</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="58"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="106"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="58"/>
       <source>Play</source>
       <translation>Spela</translation>
     </message>
@@ -3965,16 +3975,6 @@ Ange 0 för att inaktivera syntaxmarkering av G-kod.</translation>
       <source>New CAMotics File</source>
       <translation>Ny CAMotics-fil</translation>
     </message>
-    <message>
-      <location filename="../panels/TaskCAMSimulator.ui" line="127"/>
-      <source>Set default state in accordance with operations visibility</source>
-      <translation>Ange standardtillstånd enligt operationernas synlighet</translation>
-    </message>
-    <message>
-      <location filename="../panels/TaskCAMSimulator.ui" line="130"/>
-      <source>Follow operations visibility</source>
-      <translation>Följ operationernas synlighet</translation>
-    </message>
   </context>
   <context>
     <name>pathEdit</name>
@@ -3984,45 +3984,45 @@ Ange 0 för att inaktivera syntaxmarkering av G-kod.</translation>
       <translation>Redigera jobb</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1329"/>
+      <location filename="../panels/PathEdit.ui" line="1326"/>
       <source>General</source>
       <translation>Allmänt</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1347"/>
+      <location filename="../panels/PathEdit.ui" line="1344"/>
       <source>Job</source>
       <translation>Jobb</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1353"/>
+      <location filename="../panels/PathEdit.ui" line="1350"/>
       <source>Label</source>
       <translation>Etikett</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="357"/>
-      <location filename="../panels/PathEdit.ui" line="1365"/>
+      <location filename="../panels/PathEdit.ui" line="354"/>
+      <location filename="../panels/PathEdit.ui" line="1362"/>
       <source>Model</source>
       <translation>Modell</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1393"/>
-      <location filename="../panels/PathEdit.ui" line="1843"/>
-      <location filename="../panels/PathEdit.ui" line="2094"/>
+      <location filename="../panels/PathEdit.ui" line="1390"/>
+      <location filename="../panels/PathEdit.ui" line="1840"/>
+      <location filename="../panels/PathEdit.ui" line="2091"/>
       <source>Edit</source>
       <translation>Redigera</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1405"/>
+      <location filename="../panels/PathEdit.ui" line="1402"/>
       <source>Description</source>
       <translation>Beskrivning</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1422"/>
+      <location filename="../panels/PathEdit.ui" line="1419"/>
       <source>Output</source>
       <translation>Utdata</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1465"/>
+      <location filename="../panels/PathEdit.ui" line="1462"/>
       <source>Enter a path and optionally file name (see below) to be used as the default for the post processor export.
 The following substitutions are performed before the name is resolved at the time of the post processing:
 Substitution allows the following:
@@ -4075,27 +4075,27 @@ Följande exempel sparar alla filer med samma namn som dokumentet i mappen /home
 Se policyn för filsparande nedan för hantering av namnkonflikter.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1503"/>
+      <location filename="../panels/PathEdit.ui" line="1500"/>
       <source>Processor</source>
       <translation>Processor</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1513"/>
+      <location filename="../panels/PathEdit.ui" line="1510"/>
       <source>Arguments</source>
       <translation>Argument</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1533"/>
+      <location filename="../panels/PathEdit.ui" line="1530"/>
       <source>Work Coordinate Systems</source>
       <translation>Arbetskoordinatsystem</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1552"/>
+      <location filename="../panels/PathEdit.ui" line="1549"/>
       <source>Systems</source>
       <translation>System</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1539"/>
+      <location filename="../panels/PathEdit.ui" line="1536"/>
       <source>Ordering by Fixture, will cause all operations to be performed in the first coordinate system before switching to the second. Then all operations will be performed there in the same order.
 
 This is useful if the operator can safely load work into one coordinate system while the machine is doing work in another.
@@ -4112,14 +4112,14 @@ Sortering efter verktyg minimerar antalet verktygsbyten. Efter ett verktygsbyte 
 Vid sortering efter operation utförs varje operation i alla koordinatsystem innan nästa operation påbörjas. Tillsammans med Dela upp utdata är detta användbart även med ett enda arbetskoordinatsystem, eftersom varje operation då får en egen fil.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1578"/>
+      <location filename="../panels/PathEdit.ui" line="1575"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Work Coordinate Systems&lt;/span&gt; also called &lt;span style=&quot; font-style:italic;&quot;&gt;Work Offsets&lt;/span&gt;, &lt;span style=&quot; font-style:italic;&quot;&gt;Fixture Offsets&lt;/span&gt;, or &lt;span style=&quot; font-style:italic;&quot;&gt;Fixtures &lt;/span&gt;are useful for building efficient production jobs where the same part is done many times on the machine.
 FreeCAD has no knowledge of where a particular coordinate system exists within the machine coordinate system so adding additional coordinate systems to your job will have no visual change within your job. It will, however, change your G-code output. The exact way in which the output is affected is controlled by the &apos;order by&apos; setting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-style:italic;"&gt;Arbetskoordinatsystem&lt;/span&gt;, även kallade &lt;span style=" font-style:italic;"&gt;arbetsförskjutningar&lt;/span&gt;, &lt;span style=" font-style:italic;"&gt;fixturförskjutningar&lt;/span&gt; eller &lt;span style=" font-style:italic;"&gt;fixturer&lt;/span&gt;, underlättar effektiva produktionsjobb där samma detalj tillverkas flera gånger i maskinen.
 FreeCAD känner inte till var ett arbetskoordinatsystem ligger i maskinens koordinatsystem. Därför ändras inte visningen av jobbet när fler koordinatsystem läggs till. Däremot ändras G-kodsutdata på det sätt som anges av inställningen Sortera efter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1733"/>
+      <location filename="../panels/PathEdit.ui" line="1730"/>
       <source>Split Output</source>
       <translation>Dela upp utdata</translation>
     </message>
@@ -4135,7 +4135,7 @@ FreeCAD känner inte till var ett arbetskoordinatsystem ligger i maskinens koord
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="45"/>
-      <location filename="../panels/PathEdit.ui" line="378"/>
+      <location filename="../panels/PathEdit.ui" line="375"/>
       <source>Stock</source>
       <translation>Ämne</translation>
     </message>
@@ -4145,22 +4145,22 @@ FreeCAD känner inte till var ett arbetskoordinatsystem ligger i maskinens koord
       <translation>Uppdatera</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1458"/>
+      <location filename="../panels/PathEdit.ui" line="1455"/>
       <source>Output file</source>
       <translation>Utdatafil</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1520"/>
+      <location filename="../panels/PathEdit.ui" line="1517"/>
       <source>Optional arguments passed to the post processor. The arguments are specific for each post processor, please see its documentation for details.</source>
       <translation>Valfria argument som skickas till postprocessorn. Argumenten är specifika för varje postprocessor, se dess dokumentation för mer information.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1559"/>
+      <location filename="../panels/PathEdit.ui" line="1556"/>
       <source>Order by</source>
       <translation>Sortera efter</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1721"/>
+      <location filename="../panels/PathEdit.ui" line="1718"/>
       <source>If multiple coordinate systems are in use, setting this to TRUE will cause the G-code to be written to multiple output files as controlled by the &apos;order by&apos; property. For example, if ordering by fixture, the first output file will be for the first fixture and separate file for the second.</source>
       <translation>Om flera koordinatsystem används och värdet är TRUE skrivs G-koden till flera utdatafiler enligt inställningen Sortera efter. Vid sortering efter fixtur får exempelvis den första fixturen en utdatafil och den andra en separat fil.</translation>
     </message>
@@ -4185,128 +4185,128 @@ FreeCAD känner inte till var ett arbetskoordinatsystem ligger i maskinens koord
       <translation>Använd befintlig solid</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="299"/>
+      <location filename="../panels/PathEdit.ui" line="296"/>
       <source>Assign stock material</source>
       <translation>Tilldela ämnesmaterial</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="135"/>
+      <location filename="../panels/PathEdit.ui" line="132"/>
       <source>Ext. X</source>
       <translation>Utökning X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="162"/>
+      <location filename="../panels/PathEdit.ui" line="159"/>
       <source>Ext. Y</source>
       <translation>Utökning Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="189"/>
+      <location filename="../panels/PathEdit.ui" line="186"/>
       <source>Ext. Z</source>
       <translation>Utökning Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="232"/>
+      <location filename="../panels/PathEdit.ui" line="229"/>
       <source>Radius</source>
       <translation>Radie</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="242"/>
-      <location filename="../panels/PathEdit.ui" line="278"/>
+      <location filename="../panels/PathEdit.ui" line="239"/>
+      <location filename="../panels/PathEdit.ui" line="275"/>
       <source>Height</source>
       <translation>Höjd</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="258"/>
+      <location filename="../panels/PathEdit.ui" line="255"/>
       <source>Length</source>
       <translation>Längd</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="268"/>
+      <location filename="../panels/PathEdit.ui" line="265"/>
       <source>Width</source>
       <translation>Bredd</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="418"/>
+      <location filename="../panels/PathEdit.ui" line="415"/>
       <source>Move to Origin</source>
       <translation>Flytta till origo</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="439"/>
+      <location filename="../panels/PathEdit.ui" line="436"/>
       <source>Set Origin</source>
       <translation>Ange origo</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="505"/>
+      <location filename="../panels/PathEdit.ui" line="502"/>
       <source>X-Axis</source>
       <translation>X-axel</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="526"/>
+      <location filename="../panels/PathEdit.ui" line="523"/>
       <source>Y-Axis</source>
       <translation>Y-axel</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="547"/>
+      <location filename="../panels/PathEdit.ui" line="544"/>
       <source>Z-Axis</source>
       <translation>Z-axel</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="568"/>
+      <location filename="../panels/PathEdit.ui" line="565"/>
       <source>X=0</source>
       <translation>X=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="578"/>
+      <location filename="../panels/PathEdit.ui" line="575"/>
       <source>Y=0</source>
       <translation>Y=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="588"/>
+      <location filename="../panels/PathEdit.ui" line="585"/>
       <source>Z=0</source>
       <translation>Z=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1090"/>
+      <location filename="../panels/PathEdit.ui" line="1087"/>
       <source>Compound</source>
       <translation>Sammansatt objekt</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1150"/>
+      <location filename="../panels/PathEdit.ui" line="1147"/>
       <source>Default values</source>
       <translation>Standardvärden</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1162"/>
+      <location filename="../panels/PathEdit.ui" line="1159"/>
       <source>Start depth</source>
       <translation>Startdjup</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1178"/>
+      <location filename="../panels/PathEdit.ui" line="1175"/>
       <source>Final depth</source>
       <translation>Slutdjup</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1194"/>
+      <location filename="../panels/PathEdit.ui" line="1191"/>
       <source>Step down</source>
       <translation>Djupsteg</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1298"/>
+      <location filename="../panels/PathEdit.ui" line="1295"/>
       <source>Coolant mode</source>
       <translation>Kylvätskeläge</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1881"/>
+      <location filename="../panels/PathEdit.ui" line="1878"/>
       <source>Default Values</source>
       <translation>Standardvärden</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1156"/>
+      <location filename="../panels/PathEdit.ui" line="1153"/>
       <source>Depths</source>
       <translation>Djup</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1246"/>
+      <location filename="../panels/PathEdit.ui" line="1243"/>
       <source>Expression set as ClearanceHeight for new operations.
 
 Default: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</source>
@@ -4315,7 +4315,7 @@ Default: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</source>
 Standard: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1271"/>
+      <location filename="../panels/PathEdit.ui" line="1268"/>
       <source>Expression set as SafeHeight for new operations.
 
 Default: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</source>
@@ -4324,7 +4324,7 @@ Default: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</source>
 Standard: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1280"/>
+      <location filename="../panels/PathEdit.ui" line="1277"/>
       <source>SafeHeightOffset can be for expressions to set the SafeHeight for new operations.
 
 Default: &quot;5mm&quot;</source>
@@ -4333,12 +4333,12 @@ Default: &quot;5mm&quot;</source>
 Standard: &quot;5mm&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1969"/>
+      <location filename="../panels/PathEdit.ui" line="1966"/>
       <source>Active Tool</source>
       <translation>Aktivt verktyg</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1724"/>
+      <location filename="../panels/PathEdit.ui" line="1721"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If True, post processing will create multiple output files based on the &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; setting.
 
 
@@ -4365,47 +4365,47 @@ Om &lt;span style=" font-style:italic;"&gt;Sortera efter&lt;/span&gt; är instä
       <translation>Återskapar ämnet från de aktuella inställningarna. Användbart när modellens avgränsningsruta eller ämnets parametrar har ändrats.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="222"/>
+      <location filename="../panels/PathEdit.ui" line="219"/>
       <source>Axis</source>
       <translation>Axel</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="302"/>
+      <location filename="../panels/PathEdit.ui" line="299"/>
       <source>Assign Material</source>
       <translation>Tilldela material</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="333"/>
+      <location filename="../panels/PathEdit.ui" line="330"/>
       <source>Stock material currently assigned. Click the material button to change.</source>
       <translation>Material som för närvarande har tilldelats ämnet. Klicka på materialknappen för att ändra det.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="351"/>
+      <location filename="../panels/PathEdit.ui" line="348"/>
       <source>Selection Target</source>
       <translation>Markeringsmål</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="360"/>
+      <location filename="../panels/PathEdit.ui" line="357"/>
       <source>Set selection target to Model; stock becomes unselectable</source>
       <translation>Anger Modell som markeringsmål. Ämnet kan då inte markeras</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="381"/>
+      <location filename="../panels/PathEdit.ui" line="378"/>
       <source>Set selection target to Stock; model becomes unselectable</source>
       <translation>Anger Ämne som markeringsmål. Modellen kan då inte markeras</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="412"/>
+      <location filename="../panels/PathEdit.ui" line="409"/>
       <source>Origin &amp;&amp; Alignment</source>
       <translation>Origo och justering</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="421"/>
+      <location filename="../panels/PathEdit.ui" line="418"/>
       <source>Moves the selection to the origin point</source>
       <translation>Flyttar markeringen till origo</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="442"/>
+      <location filename="../panels/PathEdit.ui" line="439"/>
       <source>Sets the origin point to a selected point: a vertex, the center
 of an edge (or arc center), or the center of the selected face.
 The Selection Target buttons control whether the selection comes
@@ -4416,62 +4416,62 @@ Knapparna för markeringsmål styr om markeringen kommer
 från modellen eller ämnet.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="463"/>
+      <location filename="../panels/PathEdit.ui" line="460"/>
       <source>Center XYZ in Stock</source>
       <translation>Centrera XYZ i ämnet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="466"/>
+      <location filename="../panels/PathEdit.ui" line="463"/>
       <source>Centers the model in the stock in X, Y and Z</source>
       <translation>Centrerar modellen i ämnet i X-, Y- och Z-led</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="484"/>
+      <location filename="../panels/PathEdit.ui" line="481"/>
       <source>Center XY in Stock</source>
       <translation>Centrera XY i ämnet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="487"/>
+      <location filename="../panels/PathEdit.ui" line="484"/>
       <source>Centers the model in the stock in X and Y; Z is unchanged</source>
       <translation>Centrerar modellen i ämnet i X- och Y-led; Z är oförändrad</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="508"/>
+      <location filename="../panels/PathEdit.ui" line="505"/>
       <source>Rotates the model so a picked edge becomes the X-axis</source>
       <translation>Roterar modellen så att en vald kant blir X-axeln</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="529"/>
+      <location filename="../panels/PathEdit.ui" line="526"/>
       <source>Rotates the model so a picked edge becomes the Y-axis</source>
       <translation>Roterar modellen så att en vald kant blir Y-axeln</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="550"/>
+      <location filename="../panels/PathEdit.ui" line="547"/>
       <source>Rotates the model so a picked edge becomes the Z-axis</source>
       <translation>Roterar modellen så att en vald kant blir Z-axeln</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="571"/>
+      <location filename="../panels/PathEdit.ui" line="568"/>
       <source>Translates the model so the picked vertex has X = 0</source>
       <translation>Förflyttar modellen så att den markerade hörnpunkten får X = 0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="581"/>
+      <location filename="../panels/PathEdit.ui" line="578"/>
       <source>Translates the model so the picked vertex has Y = 0</source>
       <translation>Förflyttar modellen så att den markerade hörnpunkten får Y = 0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="591"/>
+      <location filename="../panels/PathEdit.ui" line="588"/>
       <source>Translates the model so the picked vertex has Z = 0</source>
       <translation>Förflyttar modellen så att den markerade hörnpunkten får Z = 0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="598"/>
+      <location filename="../panels/PathEdit.ui" line="595"/>
       <source>Link stock and model</source>
       <translation>Länka ämne och modell</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="601"/>
+      <location filename="../panels/PathEdit.ui" line="598"/>
       <source>When checked, stock follows model translations and rotations
 performed in this dialog. When unchecked, stock can be
 positioned independently of the model.</source>
@@ -4480,102 +4480,102 @@ som görs i denna dialogruta. Om avmarkerat kan ämnet
 placeras oberoende av modellen.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="613"/>
+      <location filename="../panels/PathEdit.ui" line="610"/>
       <source>Transform</source>
       <translation>Omvandla</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="668"/>
+      <location filename="../panels/PathEdit.ui" line="665"/>
       <source>X/Y</source>
       <translation>X/Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="675"/>
+      <location filename="../panels/PathEdit.ui" line="672"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="712"/>
+      <location filename="../panels/PathEdit.ui" line="709"/>
       <source>Moves the selection along the +Z axis by the step distance</source>
       <translation>Flyttar markeringen längs +Z-axeln med stegavståndet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="745"/>
+      <location filename="../panels/PathEdit.ui" line="742"/>
       <source>Moves the selection along the -Z axis by the step distance</source>
       <translation>Flyttar markeringen längs -Z-axeln med stegavståndet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="793"/>
+      <location filename="../panels/PathEdit.ui" line="790"/>
       <source>Moves the selection along the +Y axis by the step distance</source>
       <translation>Flyttar markeringen längs +Y-axeln med stegavståndet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="826"/>
+      <location filename="../panels/PathEdit.ui" line="823"/>
       <source>Moves the selection along the -X axis by the step distance</source>
       <translation>Flyttar markeringen längs -X-axeln med stegavståndet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="853"/>
+      <location filename="../panels/PathEdit.ui" line="850"/>
       <source>Step distance for model move buttons (in document units)</source>
       <translation>Stegavstånd för modellens förflyttningsknappar (i dokumentenheter)</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="872"/>
+      <location filename="../panels/PathEdit.ui" line="869"/>
       <source>Moves the selection along the +X axis by the step distance</source>
       <translation>Flyttar markeringen längs +X-axeln med stegavståndet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="905"/>
+      <location filename="../panels/PathEdit.ui" line="902"/>
       <source>Moves the selection along the -Y axis by the step distance</source>
       <translation>Flyttar markeringen längs -Y-axeln med stegavståndet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="944"/>
+      <location filename="../panels/PathEdit.ui" line="941"/>
       <source>Rotate</source>
       <translation>Rotera</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="974"/>
+      <location filename="../panels/PathEdit.ui" line="971"/>
       <source>Rotates the selection counter-clockwise around the selected axis</source>
       <translation>Roterar markeringen moturs kring den valda axeln</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1007"/>
+      <location filename="../panels/PathEdit.ui" line="1004"/>
       <source>Axis the model is rotated around</source>
       <translation>Axel som modellen roteras kring</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1011"/>
+      <location filename="../panels/PathEdit.ui" line="1008"/>
       <source>X Axis</source>
       <translation>X-axel</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1016"/>
+      <location filename="../panels/PathEdit.ui" line="1013"/>
       <source>Y Axis</source>
       <translation>Y-axel</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1021"/>
+      <location filename="../panels/PathEdit.ui" line="1018"/>
       <source>Z Axis</source>
       <translation>Z-axel</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1038"/>
+      <location filename="../panels/PathEdit.ui" line="1035"/>
       <source>Rotation angle applied by each press of the rotate buttons</source>
       <translation>Rotationsvinkel som tillämpas vid varje tryck på rotationsknapparna</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1041"/>
+      <location filename="../panels/PathEdit.ui" line="1038"/>
       <source>°</source>
       <translation>°</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1069"/>
+      <location filename="../panels/PathEdit.ui" line="1066"/>
       <source>Rotates the selection clockwise around the selected axis</source>
       <translation>Roterar markeringen medurs kring den valda axeln</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1093"/>
+      <location filename="../panels/PathEdit.ui" line="1090"/>
       <source>Only has an effect when more than one object is selected.
 When checked, all selected objects rotate together around
 the center of their combined bounding box. When unchecked,
@@ -4586,7 +4586,7 @@ centrum för deras gemensamma avgränsningsruta. Om avmarkerat
 roteras varje objekt kring sitt eget centrum.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1169"/>
+      <location filename="../panels/PathEdit.ui" line="1166"/>
       <source>Expression set as the StartDepth of a newly created operation.
 
 Default: OpStartDepth</source>
@@ -4595,7 +4595,7 @@ Default: OpStartDepth</source>
 Standardvärde: OpStartDepth</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1185"/>
+      <location filename="../panels/PathEdit.ui" line="1182"/>
       <source>Expression set as the FinalDepth for a newly created operation.
 
 Default: OpFinalDepth</source>
@@ -4604,7 +4604,7 @@ Default: OpFinalDepth</source>
 Standardvärde: OpFinalDepth</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1201"/>
+      <location filename="../panels/PathEdit.ui" line="1198"/>
       <source>Expression set as the StepDown of a newly created operation.
 
 Default: OpToolDiameter</source>
@@ -4613,27 +4613,27 @@ Default: OpToolDiameter</source>
 Standardvärde: OpToolDiameter</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1213"/>
+      <location filename="../panels/PathEdit.ui" line="1210"/>
       <source>Heights</source>
       <translation>Höjder</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1219"/>
+      <location filename="../panels/PathEdit.ui" line="1216"/>
       <source>Expression</source>
       <translation>Uttryck</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1229"/>
+      <location filename="../panels/PathEdit.ui" line="1226"/>
       <source>Offset</source>
       <translation>Förskjutning</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1239"/>
+      <location filename="../panels/PathEdit.ui" line="1236"/>
       <source>Clearance</source>
       <translation>Frigång</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1255"/>
+      <location filename="../panels/PathEdit.ui" line="1252"/>
       <source>ClearanceHeightOffset - can be used by expressions to set the default ClearanceHeight for new operations.
 
 Default: 3 mm</source>
@@ -4642,150 +4642,150 @@ Default: 3 mm</source>
 Standardvärde: 3 mm</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1264"/>
+      <location filename="../panels/PathEdit.ui" line="1261"/>
       <source>Safe</source>
       <translation>Säkerhet</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1292"/>
-      <location filename="../panels/PathEdit.ui" line="2008"/>
+      <location filename="../panels/PathEdit.ui" line="1289"/>
+      <location filename="../panels/PathEdit.ui" line="2005"/>
       <source>Coolant</source>
       <translation>Kylvätska</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1428"/>
+      <location filename="../panels/PathEdit.ui" line="1425"/>
       <source>Machine</source>
       <translation>Maskin</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1441"/>
+      <location filename="../panels/PathEdit.ui" line="1438"/>
       <source>Machine configuration for this job, drawn from machines available in the asset path. New machines can be added with the New Machine button.</source>
       <translation>Maskinkonfiguration för jobbet, hämtad från de maskiner som finns på resurssökvägen. Nya maskiner kan läggas till med knappen Ny maskin.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1448"/>
+      <location filename="../panels/PathEdit.ui" line="1445"/>
       <source>New Machine</source>
       <translation>Ny maskin</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1451"/>
+      <location filename="../panels/PathEdit.ui" line="1448"/>
       <source>Opens the Machine Editor to create a new machine. The new machine will be available for selection once saved.</source>
       <translation>Öppnar maskinredigeraren för att skapa en ny maskin. Den nya maskinen kan väljas när den har sparats.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1757"/>
-      <location filename="../panels/PathEdit.ui" line="1775"/>
+      <location filename="../panels/PathEdit.ui" line="1754"/>
+      <location filename="../panels/PathEdit.ui" line="1772"/>
       <source>Tools</source>
       <translation>Verktyg</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1794"/>
+      <location filename="../panels/PathEdit.ui" line="1791"/>
       <source>Name</source>
       <translation>Namn</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1799"/>
+      <location filename="../panels/PathEdit.ui" line="1796"/>
       <source>Nr.</source>
       <translation>Nr.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1804"/>
-      <location filename="../panels/PathEdit.ui" line="1817"/>
+      <location filename="../panels/PathEdit.ui" line="1801"/>
+      <location filename="../panels/PathEdit.ui" line="1814"/>
       <source>Feed</source>
       <translation>Matning</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1807"/>
+      <location filename="../panels/PathEdit.ui" line="1804"/>
       <source>Horizontal feed</source>
       <translation>Horisontell matning</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1820"/>
+      <location filename="../panels/PathEdit.ui" line="1817"/>
       <source>Vertical feed</source>
       <translation>Vertikal matning</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1830"/>
+      <location filename="../panels/PathEdit.ui" line="1827"/>
       <source>Spindle</source>
       <translation>Spindel</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1850"/>
+      <location filename="../panels/PathEdit.ui" line="1847"/>
       <source>Add</source>
       <translation>Lägg till</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1860"/>
+      <location filename="../panels/PathEdit.ui" line="1857"/>
       <source>Remove</source>
       <translation>Ta bort</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1887"/>
+      <location filename="../panels/PathEdit.ui" line="1884"/>
       <source>Rapid Speeds</source>
       <translation>Snabbförflyttningshastigheter</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1896"/>
+      <location filename="../panels/PathEdit.ui" line="1893"/>
       <source>Horizontal</source>
       <translation>Horisontell</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1909"/>
+      <location filename="../panels/PathEdit.ui" line="1906"/>
       <source>Rapid horizontal speed assigned as HorizRapid to new ToolController</source>
       <translation>Horisontell snabbförflyttningshastighet som tilldelas HorizRapid i nya verktygsstyrningar</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1916"/>
+      <location filename="../panels/PathEdit.ui" line="1913"/>
       <source>Vertical</source>
       <translation>Vertikal</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1929"/>
+      <location filename="../panels/PathEdit.ui" line="1926"/>
       <source>Rapid vertical speed assigned to VertRapid of new ToolController</source>
       <translation>Vertikal snabbförflyttningshastighet som tilldelas VertRapid i nya verktygsstyrningar</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1957"/>
+      <location filename="../panels/PathEdit.ui" line="1954"/>
       <source>Workplan</source>
       <translation>Bearbetningsplan</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1985"/>
+      <location filename="../panels/PathEdit.ui" line="1982"/>
       <source>#</source>
       <translation>#</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1990"/>
+      <location filename="../panels/PathEdit.ui" line="1987"/>
       <source>Operation</source>
       <translation>Operation</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1995"/>
+      <location filename="../panels/PathEdit.ui" line="1992"/>
       <source>Tool</source>
       <translation>Verktyg</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2003"/>
+      <location filename="../panels/PathEdit.ui" line="2000"/>
       <source>Tool Controller</source>
       <translation>Verktygsstyrning</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2013"/>
+      <location filename="../panels/PathEdit.ui" line="2010"/>
       <source>Time</source>
       <translation>Tid</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2114"/>
+      <location filename="../panels/PathEdit.ui" line="2111"/>
       <source>Delete</source>
       <translation>Ta bort</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2125"/>
+      <location filename="../panels/PathEdit.ui" line="2122"/>
       <source>Advanced</source>
       <translation>Avancerat</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2135"/>
+      <location filename="../panels/PathEdit.ui" line="2132"/>
       <source>Operation Defaults</source>
       <translation>Standardvärden för operationer</translation>
     </message>
@@ -4926,19 +4926,24 @@ Standardvärde: 3 mm</translation>
       <translation>Spara rapport från rimlighetskontroll</translation>
     </message>
     <message>
-      <location filename="../../../PathScripts/PathUtilsGui.py" line="90"/>
+      <location filename="../../../PathScripts/PathUtilsGui.py" line="89"/>
       <source>Choose a CAM Job</source>
       <translation>Välj ett CAM-jobb</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="183"/>
+      <location filename="../../../Path/Op/Deburr.py" line="181"/>
       <source>CW</source>
       <translation>Medurs</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="184"/>
+      <location filename="../../../Path/Op/Deburr.py" line="182"/>
       <source>CCW</source>
       <translation>Moturs</translation>
+    </message>
+    <message>
+      <location filename="../../../PathScripts/PathUtils.py" line="586"/>
+      <source>Didn&apos;t find job {0}</source>
+      <translation type="unfinished">Didn&apos;t find job {0}</translation>
     </message>
   </context>
   <context>
@@ -5053,7 +5058,7 @@ Standardvärde: 3 mm</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Boundary.py" line="63"/>
-      <location filename="../../../Path/Dressup/Tags.py" line="895"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="912"/>
       <location filename="../../../Path/Dressup/Gui/AxisMap.py" line="56"/>
       <source>The base path to modify</source>
       <translation>Den basbana som ska modifieras</translation>
@@ -5067,6 +5072,14 @@ Standardvärde: 3 mm</translation>
       <location filename="../../../Path/Dressup/Boundary.py" line="84"/>
       <source>Determines if Boundary describes an inclusion or exclusion mask.</source>
       <translation>Avgör om Boundary beskriver en inkluderings- eller exkluderingsmask.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Boundary.py" line="94"/>
+      <location filename="../../../Path/Dressup/Boundary.py" line="145"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="192"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="347"/>
+      <source>Set distance which will attempts to avoid unnecessary retractions.</source>
+      <translation>Ange avståndet som används för att undvika onödiga tillbakadragningar.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Boundary.py" line="103"/>
@@ -5128,38 +5141,38 @@ Can be useful for multi profile operations, e.g. Pocket with ZigZagOffset patter
 Kan vara användbart för operationer med flera profiler, t.ex. ficka med ZigZagOffset-mönster</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="901"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="918"/>
       <source>Width of tags.</source>
       <translation>Hållbryggornas bredd.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="907"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="924"/>
       <source>Height of tags.</source>
       <translation>Hållbryggornas höjd.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="913"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="930"/>
       <source>Angle of tag plunge and ascent.</source>
       <translation>Vinkel för ned- och uppgång vid hållbryggorna.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="919"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="936"/>
       <source>Radius of the fillet for the tag.</source>
       <translation>Hållbryggans avrundningsradie.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="925"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="942"/>
       <source>Locations of inserted holding tags</source>
       <translation>Positioner för infogade hållbryggor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="931"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="948"/>
       <source>IDs of disabled holding tags</source>
       <translation>ID:n för inaktiverade hållbryggor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="940"/>
-      <location filename="../../../Path/Dressup/Tags.py" line="989"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="957"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1006"/>
       <source>Split B-Spline by arcs and ignore not vertical arcs axis (experimental).</source>
       <translation>Dela B-spline med bågar och ignorera bågar vars axel inte är vertikal (experimentellt).</translation>
     </message>
@@ -5189,9 +5202,9 @@ Påverkar endast Path-representationen i 3D-vyn.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="43"/>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/ZCorrect.py" line="62"/>
       <location filename="../../../Path/Dressup/Gui/Dragknife.py" line="60"/>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="74"/>
       <source>The base toolpath to modify</source>
@@ -5223,12 +5236,34 @@ Påverkar endast Path-representationen i 3D-vyn.</translation>
       <translation>Ändra utledning till verktygsbana</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Profile.py" line="202"/>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
+      <source>Shape to limit toolpath</source>
+      <translation>Form för att begränsa verktygsbanan</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
+      <source>Keep path inside or outside the shape</source>
+      <translation>Håll banan innanför eller utanför formen</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="70"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="94"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="358"/>
+      <location filename="../../../Path/Op/Profile.py" line="202"/>
       <source>Set distance which will attempts to avoid unnecessary retractions</source>
       <translation>Ställ in avstånd som försöker undvika onödiga tillbakadragningar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
+      <source>Apply boundary to Rest Machining
+Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
+      <translation>Tillämpa gränsen på restbearbetning
+Påverkar inte den aktuella banan men kan användas av andra operationer med restbearbetning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
+      <source>Apply offset to boundary shape</source>
+      <translation>Tillämpa förskjutning på gränsformen</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="100"/>
@@ -5587,43 +5622,16 @@ Ovanför detta djup skapas inga ramper, utan rörelsekommandona skickas vidare o
       <translation>Typ av adaptiv operation</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1660"/>
-      <source>Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.</source>
-      <translation>Ange hur stor bearbetningsmån som ska lämnas på botten för operationen. Egenskapen används endast om ModelAwareExperiment är aktiverat.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1763"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1959"/>
-      <source>Minimum acceptable helix entry diameter, as a percentage of the tool diameter</source>
-      <translation>Minsta godtagbara diameter för den helixformade ingången, i procent av verktygsdiametern</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1790"/>
-      <source>Orders cuts by region instead of depth. This property is only used if the ModelAwareExperiment is enabled.</source>
-      <translation>Ordnar skärpassen efter område istället för djup. Egenskapen används endast om ModelAwareExperiment är aktiverat.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1805"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1931"/>
-      <source>Enable the experimental model awareness feature to respect 3D geometry and prevent cutting under overhangs</source>
-      <translation>Aktivera den experimentella funktionen som tar hänsyn till modellens 3D-geometri och förhindrar bearbetning under överhäng</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
-      <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
-      <translation>Största tillåtna sänkning under ett enda helixvarv. Ställ in 0 för att inaktivera stigningsgränsen.</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/PocketBase.py" line="171"/>
-      <location filename="../../../Path/Op/Helix.py" line="162"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1624"/>
       <location filename="../../../Path/Op/Adaptive.py" line="2011"/>
+      <location filename="../../../Path/Op/Helix.py" line="162"/>
       <source>Percent of cutter diameter to step over on each pass</source>
       <translation>Sidsteg vid varje passering, i procent av fräsens diameter</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="564"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1633"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="564"/>
       <source>Lift distance for rapid moves</source>
       <translation>Lyftavstånd för snabbförflyttningar</translation>
     </message>
@@ -5642,14 +5650,19 @@ Larger values (further to the right) will calculate faster; smaller values (furt
 Större värden (längre till höger) ger snabbare beräkningar; mindre värden (längre till vänster) ger mer exakta verktygsbanor.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="584"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1660"/>
+      <source>Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.</source>
+      <translation>Ange hur stor bearbetningsmån som ska lämnas på botten för operationen. Egenskapen används endast om ModelAwareExperiment är aktiverat.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1669"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="584"/>
       <source>Force plunging into material inside and clearing towards the edges</source>
       <translation>Tvinga nedmatning inne i materialet och urfräsning ut mot kanterna</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="593"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1678"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="593"/>
       <source>To take a finishing profile path at the end</source>
       <translation>Lägg till en profilbana för finbearbetning i slutet</translation>
     </message>
@@ -5658,6 +5671,41 @@ Större värden (längre till höger) ger snabbare beräkningar; mindre värden 
       <location filename="../../../Path/Op/Adaptive.py" line="1695"/>
       <source>Stop processing</source>
       <translation>Stoppa bearbetningen</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
+      <source>The maximum allowable helix ramp entry angle (degrees)
+Set to zero to disable limitation by ramp angle</source>
+      <translation>Största tillåtna rampvinkel för den helixformade ingången (grader)
+Ange noll för att inaktivera begränsningen av rampvinkeln</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1736"/>
+      <location filename="../../../Path/Op/Helix.py" line="286"/>
+      <location filename="../../../Path/Op/Helix.py" line="544"/>
+      <source>The maximum allowable descent in a single revolution of the helix
+Set to zero to disable limitation by pitch</source>
+      <translation>Största tillåtna sänkning under ett enda helixvarv
+Ställ in noll för att inaktivera begränsning efter stigning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
+      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
+      <translation>Största och nominella diameter för den helixformade ingången, i procent av verktygsdiametern</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1763"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1959"/>
+      <source>Minimum acceptable helix entry diameter, as a percentage of the tool diameter</source>
+      <translation>Minsta godtagbara diameter för den helixformade ingången, i procent av verktygsdiametern</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
+      <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
+      <translation>Största tillåtna sänkning under ett enda helixvarv. Ställ in 0 för att inaktivera stigningsgränsen.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1705"/>
@@ -5675,15 +5723,21 @@ Större värden (längre till höger) ger snabbare beräkningar; mindre värden 
       <translation>Helixens konvinkel (grader)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="78"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1772"/>
+      <location filename="../../../Path/Op/PocketShape.py" line="78"/>
       <source>Uses the outline of the base geometry.</source>
       <translation>Använder konturen av basgeometrin.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="90"/>
-      <source>Close open area formed by edges or vertical faces by straight line.</source>
-      <translation>Slut en öppen yta som bildats av kanter eller vertikala ytor med en rak linje.</translation>
+      <location filename="../../../Path/Op/Adaptive.py" line="1790"/>
+      <source>Orders cuts by region instead of depth. This property is only used if the ModelAwareExperiment is enabled.</source>
+      <translation>Ordnar skärpassen efter område istället för djup. Egenskapen används endast om ModelAwareExperiment är aktiverat.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1805"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1931"/>
+      <source>Enable the experimental model awareness feature to respect 3D geometry and prevent cutting under overhangs</source>
+      <translation>Aktivera den experimentella funktionen som tar hänsyn till modellens 3D-geometri och förhindrar bearbetning under överhäng</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1909"/>
@@ -5829,11 +5883,11 @@ Verktygsform: säkrast – kontrollerar frigången med verktygsformens tvärsnit
       <translation>Det namngivna arbetsplan som operationen använder och delar med jobbets andra operationer. Dess lokala +Z är verktygsaxeln. Om fältet är tomt används jobbets eget XY-plan för vanlig fräsning med Z uppåt.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
       <location filename="../../../Path/Op/Slot.py" line="223"/>
-      <location filename="../../../Path/Op/Base.py" line="433"/>
-      <location filename="../../../Path/Op/Waterline.py" line="463"/>
       <location filename="../../../Path/Op/Surface.py" line="418"/>
+      <location filename="../../../Path/Op/Waterline.py" line="463"/>
+      <location filename="../../../Path/Op/Base.py" line="433"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
       <source>Make True, if specifying a Start Point</source>
       <translation>Ange True om en startpunkt används</translation>
     </message>
@@ -5894,32 +5948,32 @@ Verktygsform: säkrast – kontrollerar frigången med verktygsformens tvärsnit
       <translation>Skicka anpassad G-kod genom postprocessorn</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="127"/>
+      <location filename="../../../Path/Op/Deburr.py" line="125"/>
       <source>The desired width of the chamfer</source>
       <translation>Den önskade bredden på avfasningen</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="133"/>
+      <location filename="../../../Path/Op/Deburr.py" line="131"/>
       <source>The additional depth of the toolpath</source>
       <translation>Verktygsbanans extra djup</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="147"/>
+      <location filename="../../../Path/Op/Deburr.py" line="145"/>
       <source>Direction of toolpath</source>
       <translation>Verktygsbanans riktning</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="154"/>
+      <location filename="../../../Path/Op/Deburr.py" line="152"/>
       <source>Side of base object</source>
       <translation>Sidan av basobjektet</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="162"/>
+      <location filename="../../../Path/Op/Deburr.py" line="160"/>
       <source>The segment where the toolpath starts</source>
       <translation>Segmentet där verktygsbanan startar</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="139"/>
+      <location filename="../../../Path/Op/Deburr.py" line="137"/>
       <source>How to join chamfer segments</source>
       <translation>Hur man sammanfogar avfasningssegment</translation>
     </message>
@@ -6085,7 +6139,7 @@ Automatisk – sorterar trådarna med närmaste-granne-metoden, vidare förbätt
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="153"/>
-      <location filename="../../../Path/Op/Helix.py" line="573"/>
+      <location filename="../../../Path/Op/Helix.py" line="571"/>
       <source>The direction of the circular cuts</source>
       <translation>De cirkulära skärpassens riktning</translation>
     </message>
@@ -6100,61 +6154,61 @@ För en utvändig profil används profilradien</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="183"/>
-      <location filename="../../../Path/Op/Helix.py" line="422"/>
+      <location filename="../../../Path/Op/Helix.py" line="420"/>
       <source>Set how much stock to leave on the outer wall for the operation.</source>
       <translation>Ange hur stor bearbetningsmån som ska lämnas på ytterväggen för operationen.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="192"/>
-      <location filename="../../../Path/Op/Helix.py" line="477"/>
+      <location filename="../../../Path/Op/Helix.py" line="475"/>
       <source>Cone angle of the Helix</source>
       <translation>Helixens konvinkel</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="201"/>
-      <location filename="../../../Path/Op/Helix.py" line="435"/>
+      <location filename="../../../Path/Op/Helix.py" line="433"/>
       <source>Create only one Helix</source>
       <translation>Skapa endast en helix</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="210"/>
-      <location filename="../../../Path/Op/Helix.py" line="445"/>
+      <location filename="../../../Path/Op/Helix.py" line="443"/>
       <source>Create spiral mill</source>
       <translation>Skapa spiralfräsning</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="219"/>
-      <location filename="../../../Path/Op/Helix.py" line="455"/>
+      <location filename="../../../Path/Op/Helix.py" line="453"/>
       <source>Create finish full circle for helix</source>
       <translation>Skapa avslutande hel cirkel för helix</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="228"/>
-      <location filename="../../../Path/Op/Helix.py" line="466"/>
+      <location filename="../../../Path/Op/Helix.py" line="464"/>
       <source>Create finish full circle for spiral</source>
       <translation>Skapa avslutande hel cirkel för spiral</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="237"/>
-      <location filename="../../../Path/Op/Helix.py" line="487"/>
+      <location filename="../../../Path/Op/Helix.py" line="485"/>
       <source>Side of profile on which create Path</source>
       <translation>Den sida av profilen där banan ska skapas</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="246"/>
-      <location filename="../../../Path/Op/Helix.py" line="498"/>
+      <location filename="../../../Path/Op/Helix.py" line="496"/>
       <source>Move from wall while retract if there is free space</source>
       <translation>Flytta bort från väggen vid tillbakadragning om det finns fritt utrymme</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="255"/>
-      <location filename="../../../Path/Op/Helix.py" line="509"/>
+      <location filename="../../../Path/Op/Helix.py" line="507"/>
       <source>Override arcs feed rate to get constant tool cutting speed</source>
       <translation>Justera matningshastigheten längs bågar för att få konstant matningshastighet vid skärkontakten</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="265"/>
-      <location filename="../../../Path/Op/Helix.py" line="520"/>
+      <location filename="../../../Path/Op/Helix.py" line="518"/>
       <source>Replace profiles diameter to get identical size of the holes
 This value can not be less than tool diameter</source>
       <translation>Ersätt profilernas diameter för att få hål med identisk storlek
@@ -6162,7 +6216,7 @@ Värdet får inte vara mindre än verktygsdiametern</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="276"/>
-      <location filename="../../../Path/Op/Helix.py" line="532"/>
+      <location filename="../../../Path/Op/Helix.py" line="530"/>
       <source>Determine position of the start and end point
 Angle 0 means start and end points located along axis X
 Set -1 to calculate optimal angle automatically</source>
@@ -6171,17 +6225,8 @@ Vinkeln 0 placerar start- och slutpunkterna längs X-axeln
 Ange -1 för att beräkna den optimala vinkeln automatiskt</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="286"/>
-      <location filename="../../../Path/Op/Helix.py" line="546"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1736"/>
-      <source>The maximum allowable descent in a single revolution of the helix
-Set to zero to disable limitation by pitch</source>
-      <translation>Största tillåtna sänkning under ett enda helixvarv
-Ställ in noll för att inaktivera begränsning efter stigning</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/Helix.py" line="296"/>
-      <location filename="../../../Path/Op/Helix.py" line="563"/>
+      <location filename="../../../Path/Op/Helix.py" line="561"/>
       <source>The maximum allowable ramp entry angle
 Set to zero to disable limitation by ramp angle</source>
       <translation>Största tillåtna rampingångsvinkel
@@ -6189,12 +6234,12 @@ Ställ in noll för att inaktivera begränsning efter rampvinkel</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="305"/>
-      <location filename="../../../Path/Op/Helix.py" line="591"/>
+      <location filename="../../../Path/Op/Helix.py" line="589"/>
       <source>Allows to process cone helix from bottom to top</source>
       <translation>Möjliggör bearbetning av en konisk helix nedifrån och upp</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="409"/>
+      <location filename="../../../Path/Op/Helix.py" line="407"/>
       <source>Set how much stock to leave on the inner wall for the operation.
 Default inner radius is Tool radius and can not be less than (-ToolRadius)
 For External profile - profile radius</source>
@@ -6218,11 +6263,11 @@ För en utvändig profil används profilradien</translation>
       <translation>Uteslut fräsning av upphöjda områden inuti ytan.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
-      <location filename="../../../Path/Op/Waterline.py" line="267"/>
+      <location filename="../../../Path/Op/Profile.py" line="114"/>
       <location filename="../../../Path/Op/Pocket.py" line="67"/>
       <location filename="../../../Path/Op/Surface.py" line="240"/>
-      <location filename="../../../Path/Op/Profile.py" line="114"/>
+      <location filename="../../../Path/Op/Waterline.py" line="267"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
       <source>Choose how to process multiple Base Geometry features.</source>
       <translation>Välj hur flera formelement under Basgeometri ska bearbetas.</translation>
     </message>
@@ -6255,14 +6300,6 @@ För en utvändig profil används profilradien</translation>
       <location filename="../../../Path/Op/PocketBase.py" line="177"/>
       <source>Angle of the grid, line and zigzag patterns</source>
       <translation>Vinkeln för rutnäts-, linje- och sicksackmönster</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="192"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="347"/>
-      <location filename="../../../Path/Dressup/Boundary.py" line="94"/>
-      <location filename="../../../Path/Dressup/Boundary.py" line="145"/>
-      <source>Set distance which will attempts to avoid unnecessary retractions.</source>
-      <translation>Ange avståndet som används för att undvika onödiga tillbakadragningar.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="212"/>
@@ -6353,8 +6390,8 @@ Manuell: använder ordningen som formerna valdes i</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="123"/>
-      <location filename="../../../Path/Op/RotarySurface.py" line="172"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1651"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="173"/>
       <source>Set how much stock to leave on the walls for the operation.</source>
       <translation>Ange hur stor bearbetningsmån som ska lämnas på väggarna för operationen.</translation>
     </message>
@@ -6417,23 +6454,23 @@ Använd endast när HandleMultipleFeatures är Individually och UseStartPoint ä
       <translation>Starta flera profiler från kanten eller utanför kanten</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="205"/>
       <location filename="../../../Path/Op/Surface.py" line="128"/>
+      <location filename="../../../Path/Op/Waterline.py" line="205"/>
       <source>Show the temporary path construction objects when module is in DEBUG mode.</source>
       <translation>Visa tillfälliga objekt som används för att konstruera banan när modulen är i DEBUG-läge.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="284"/>
+      <location filename="../../../Path/Op/Waterline.py" line="329"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="335"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="344"/>
-      <location filename="../../../Path/Op/Waterline.py" line="329"/>
-      <location filename="../../../Path/Op/Surface.py" line="284"/>
       <source>Set the geometric clearing pattern to use for the operation.</source>
       <translation>Ange det geometriska mönster som ska användas för urfräsningen.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
-      <location filename="../../../Path/Op/Waterline.py" line="370"/>
       <location filename="../../../Path/Op/Surface.py" line="319"/>
+      <location filename="../../../Path/Op/Waterline.py" line="370"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth.</source>
       <translation>Utför operationen i en enda passering på slutdjupet eller i flera passeringar ned till slutdjupet.</translation>
     </message>
@@ -6498,21 +6535,21 @@ Använd endast när HandleMultipleFeatures är Individually och UseStartPoint ä
       <translation>Den anpassade startpunkten för verktygsbanan för denna operation</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
-      <location filename="../../../Path/Op/Waterline.py" line="457"/>
       <location filename="../../../Path/Op/Surface.py" line="412"/>
+      <location filename="../../../Path/Op/Waterline.py" line="457"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
       <source>The custom start point for the path of this operation</source>
       <translation>Den anpassade startpunkten för operationens bana</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="212"/>
       <location filename="../../../Path/Op/Surface.py" line="137"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="212"/>
       <source>Smaller values yield a finer, more accurate mesh. Smaller values increase processing time a lot.</source>
       <translation>Mindre värden ger ett finare och mer exakt nät, men ökar beräkningstiden kraftigt.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="221"/>
       <location filename="../../../Path/Op/Surface.py" line="146"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="221"/>
       <source>Smaller values yield a finer, more accurate mesh. Smaller values do not increase processing time much.</source>
       <translation>Mindre värden ger ett finare och mer exakt nät utan att öka beräkningstiden särskilt mycket.</translation>
     </message>
@@ -6548,257 +6585,120 @@ Använd endast när HandleMultipleFeatures är Individually och UseStartPoint ä
       <translation>Plan: plan skanning av en 3D-yta. Roterande: skanning med rotation kring den fjärde axeln.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
-      <location filename="../../../Path/Op/Waterline.py" line="232"/>
       <location filename="../../../Path/Op/Surface.py" line="205"/>
+      <location filename="../../../Path/Op/Waterline.py" line="232"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
       <source>Avoid cutting the last &apos;N&apos; faces in the Base Geometry list of selected faces.</source>
       <translation>Undvik att bearbeta de sista N ytorna i listan över markerade ytor under Basgeometri.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="240"/>
       <location filename="../../../Path/Op/Surface.py" line="213"/>
+      <location filename="../../../Path/Op/Waterline.py" line="240"/>
       <source>Do not cut internal features on avoided faces.</source>
       <translation>Skär inte invändiga detaljer på undvikna ytor.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
-      <location filename="../../../Path/Op/Waterline.py" line="249"/>
       <location filename="../../../Path/Op/Surface.py" line="222"/>
+      <location filename="../../../Path/Op/Waterline.py" line="249"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
       <source>Positive values push the cutter toward, or beyond, the boundary. Negative values retract the cutter away from the boundary.</source>
       <translation>Positiva värden flyttar fräsen mot eller förbi gränsen. Negativa värden drar fräsen bort från gränsen.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="258"/>
       <location filename="../../../Path/Op/Surface.py" line="231"/>
+      <location filename="../../../Path/Op/Waterline.py" line="258"/>
       <source>If true, the cutter will remain inside the boundaries of the model or selected face(s).</source>
       <translation>Om aktiverat hålls fräsen innanför modellens eller de markerade ytornas gränser.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="276"/>
       <location filename="../../../Path/Op/Surface.py" line="249"/>
+      <location filename="../../../Path/Op/Waterline.py" line="276"/>
       <source>Positive values push the cutter toward, or into, the feature. Negative values retract the cutter away from the feature.</source>
       <translation>Positiva värden flyttar fräsen mot eller in i formelementet. Negativa värden drar fräsen bort från formelementet.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="285"/>
       <location filename="../../../Path/Op/Surface.py" line="258"/>
+      <location filename="../../../Path/Op/Waterline.py" line="285"/>
       <source>Cut internal feature areas within a larger selected face.</source>
       <translation>Skär ut interna områden inom en större utvald yta.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="294"/>
-      <source>Select the algorithm to use: OCL Dropcutter*, OCL Adaptive or Experimental (Not OCL based).</source>
-      <translation>Välj algoritm: OCL Dropcutter*, OCL Adaptive eller Experimentell (inte OCL-baserad).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="403"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>Ange den minsta samplingsupplösningen. Mindre värden ökar snabbt beräkningstiden.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
-      <location filename="../../../Path/Op/Waterline.py" line="302"/>
       <location filename="../../../Path/Op/Surface.py" line="266"/>
+      <location filename="../../../Path/Op/Waterline.py" line="302"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
       <source>Select the overall boundary for the operation.</source>
       <translation>Välj den övergripande avgränsningen för operationen.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
-      <location filename="../../../Path/Op/Waterline.py" line="320"/>
       <location filename="../../../Path/Op/Surface.py" line="275"/>
+      <location filename="../../../Path/Op/Waterline.py" line="320"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
       <source>Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise)</source>
       <translation>Ange hur skärverktyget ska gå i ingrepp med materialet: medfräsning (medurs) eller motfräsning (moturs)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
-      <location filename="../../../Path/Op/Waterline.py" line="337"/>
       <location filename="../../../Path/Op/Surface.py" line="292"/>
+      <location filename="../../../Path/Op/Waterline.py" line="337"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
       <source>The yaw angle used for certain clearing patterns</source>
       <translation>Den girvinkel som används för vissa urfräsningsmönster</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
-      <location filename="../../../Path/Op/Waterline.py" line="346"/>
       <location filename="../../../Path/Op/Surface.py" line="301"/>
+      <location filename="../../../Path/Op/Waterline.py" line="346"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
       <source>Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center.</source>
       <translation>Vänd bearbetningsordningen för sidstegsbanorna. Vid cirkulära bearbetningsmönster börjar verktyget på utsidan och arbetar sig mot mitten.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
-      <location filename="../../../Path/Op/Waterline.py" line="355"/>
       <location filename="../../../Path/Op/Surface.py" line="310"/>
+      <location filename="../../../Path/Op/Waterline.py" line="355"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
       <source>Set the Z-axis depth offset from the target surface.</source>
       <translation>Ställ in Z-axelns djupförskjutning från målytan.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="376"/>
       <location filename="../../../Path/Op/Surface.py" line="325"/>
+      <location filename="../../../Path/Op/Waterline.py" line="376"/>
       <source>Set the start point for the cut pattern.</source>
       <translation>Ange bearbetningsmönstrets startpunkt.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="385"/>
       <location filename="../../../Path/Op/Surface.py" line="334"/>
+      <location filename="../../../Path/Op/Waterline.py" line="385"/>
       <source>Choose location of the center point for starting the cut pattern.</source>
       <translation>Välj centrumpunkt för bearbetningsmönstrets start.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="298"/>
       <location filename="../../../Path/Op/Surface.py" line="340"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="298"/>
       <source>Profile the edges of the selection.</source>
       <translation>Profilera kanterna på markering.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
-      <location filename="../../../Path/Op/Waterline.py" line="394"/>
       <location filename="../../../Path/Op/Surface.py" line="349"/>
+      <location filename="../../../Path/Op/Waterline.py" line="394"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>Ange samplingsupplösningen. Mindre värden ökar snabbt beräkningstiden.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
-      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
-      <translation>Välj strategi för 3D-ytbearbetning: Ytskanning för projektionsbaserad finbearbetning, Vattenlinje för konturer med konstant Z eller Z-nivåhybrid som reserv utan OCL.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
-      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
-      <translation>Förenklingsnivå för nät (1–7): 1 = ingen reducering, 7 = snabbast beräkning. Minskar kraftigt antalet trianglar på plana ytor för att snabba upp beräkningen, samtidigt som väggar, avrundningar och skarpa kanter bevaras. (Obs! Kräver att Python-biblioteket ”pyvista” är installerat).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
-      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
-      <translation>Ange minsta samplingsupplösning för adaptiv sampling.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
-      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
-      <translation>Anpassar dynamiskt samplingsdensiteten i områden med hög krökning.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
-      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
-      <translation>Gör det möjligt för verktyget att överlappa det undvikna området (endast positiva värden).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
-      <location filename="../../../Path/Op/Waterline.py" line="412"/>
       <location filename="../../../Path/Op/Surface.py" line="358"/>
+      <location filename="../../../Path/Op/Waterline.py" line="412"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
       <source>Set the stepover percentage, based on the tool&apos;s diameter.</source>
       <translation>Ange sidsteget i procent av verktygets diameter.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
-      <source>Choose the center point for radial patterns.</source>
-      <translation>Välj centrumpunkt för radiella mönster.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
-      <source>A custom center point for radial patterns.</source>
-      <translation>En anpassad centrumpunkt för radiella mönster.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
-      <source>Number of sub-slices for 3D tool compensation.</source>
-      <translation>Antal delskivor för 3D-verktygskompensering.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
-      <source>Material to leave on the part in the XY plane.</source>
-      <translation>Bearbetningsmån på detaljen i XY-planet.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
-      <source>Clears only detected horizontal floors.</source>
-      <translation>Fräser endast ur identifierade horisontella bottenytor.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
-      <source>Ignore outer waterlines.</source>
-      <translation>Ignorera yttre vattenlinjer.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
-      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
-      <translation>Valda vertikala ytor under ”Basgeometri” fylls eller täcks.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
-      <location filename="../../../Path/Op/Waterline.py" line="421"/>
       <location filename="../../../Path/Op/Surface.py" line="367"/>
+      <location filename="../../../Path/Op/Waterline.py" line="421"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>Aktivera optimering av linjära banor (kolinjära punkter). Tar bort onödiga kolinjära punkter från G-kodsutdata.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
-      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
-      <translation>Kan kraftigt minska beräkningstiden med 5–150 % beroende på vissa kriterier. Funktionen är fortfarande i beta. Inaktivera den om du får problem.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
-      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
-      <translation>Håll verktyget nere under korta övergångar i stället för att dra tillbaka det till säkerhetshöjden.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
-      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
-      <translation>Största övergångslängd för att hålla verktyget nere, som en multipel av verktygsdiametern (t.ex. 2,0 = två gånger verktygsdiametern).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
-      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
-      <translation>Aktivera intelligenta ingångs- och utgångsrörelser för strategin Ytskanning. Inaktiverar automatiskt Håll verktyget nere när funktionen är aktiv.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
-      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
-      <translation>Matningshastighet för in- och utgång som procent av den horisontella matningshastigheten. 100 % betyder full matningshastighet.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
-      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
-      <translation>Lodrätt lyftavstånd som tillämpas vid in- och utgång.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
-      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
-      <translation>Ökar den horisontella matningshastigheten vid skärpassets överkant med en procentandel (0 % inaktiverar ökningen).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
-      <source>Influences calculation performance vs stability and accuracy.
-Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
-      <translation>Påverkar beräkningsprestanda i förhållande till stabilitet och noggrannhet.
-Större värden ger snabbare beräkningar; mindre värden ger mer exakta verktygsbanor.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
-      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
-      <translation>Största längd för en länkväg som håller verktyget nere, som en multipel av det direkta avståndet mellan dess ändpunkter (t.ex. 3,0). Inte relaterat till verktygsdiametern. Längre länkar dras tillbaka till frigångshöjden.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
-      <source>The maximum allowable helix ramp entry angle (degrees)
-Set to zero to disable limitation by ramp angle</source>
-      <translation>Största tillåtna rampvinkel för den helixformade ingången (grader)
-Ange noll för att inaktivera begränsningen av rampvinkeln</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
-      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
-      <translation>Största och nominella diameter för den helixformade ingången, i procent av verktygsdiametern</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
-      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
-      <translation>VARNING: Om du inaktiverar detta kan Adaptive2d-algoritmen gå utanför ämnets gräns i öppna fickor. Det kan orsaka oregelbundna nedmatningar, oförutsägbara verktygsbanor och maskinhaverier! Fortsätt med yttersta försiktighet.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="430"/>
       <location filename="../../../Path/Op/Surface.py" line="376"/>
+      <location filename="../../../Path/Op/Waterline.py" line="430"/>
       <source>Enable separate optimization of transitions between, and breaks within, each step over path.</source>
       <translation>Aktivera separat optimering av övergångar mellan och avbrott inom varje bana med sidsteg.</translation>
     </message>
@@ -6808,14 +6708,14 @@ Ange noll för att inaktivera begränsningen av rampvinkeln</translation>
       <translation>Konvertera bågar i samma plan till G-kodskommandona G2/G3 för bearbetningsmönstren `Circular` och `CircularZigZag`.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="439"/>
       <location filename="../../../Path/Op/Surface.py" line="394"/>
+      <location filename="../../../Path/Op/Waterline.py" line="439"/>
       <source>Collinear and co-radial artifact gaps that are smaller than this threshold are closed in the path.</source>
       <translation>Luckor mellan kolinjära linjesegment eller bågar på samma cirkel sluts i banan om de är mindre än detta tröskelvärde.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="448"/>
       <location filename="../../../Path/Op/Surface.py" line="403"/>
+      <location filename="../../../Path/Op/Waterline.py" line="448"/>
       <source>Feedback: three smallest gaps identified in the path geometry.</source>
       <translation>Återkoppling: de tre minsta luckorna i bangeometrin.</translation>
     </message>
@@ -6922,6 +6822,16 @@ Ange noll för att inaktivera begränsningen av rampvinkeln</translation>
       <translation>Mindre värden ger ett finare och mer exakt nät utan att öka beräkningstiden särskilt mycket.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Waterline.py" line="294"/>
+      <source>Select the algorithm to use: OCL Dropcutter*, OCL Adaptive or Experimental (Not OCL based).</source>
+      <translation>Välj algoritm: OCL Dropcutter*, OCL Adaptive eller Experimentell (inte OCL-baserad).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="403"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>Ange den minsta samplingsupplösningen. Mindre värden ökar snabbt beräkningstiden.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Waterline.py" line="311"/>
       <source>Set to clear last layer in a `Multi-pass` operation.</source>
       <translation>Fräs ur sista lagret i en `Multi-pass`-operation.</translation>
@@ -6932,60 +6842,10 @@ Ange noll för att inaktivera begränsningen av rampvinkeln</translation>
       <translation>Ignorera yttre vattenlinjer över denna höjd.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="78"/>
       <location filename="../../../Path/Dressup/Array.py" line="49"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="78"/>
       <source>Pattern method</source>
       <translation>Mönstermetod</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="132"/>
-      <source>Make copies in X direction before Y in Linear 2D pattern</source>
-      <translation>Gör kopior i X-riktning före Y i linjärt 2D-mönster</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="103"/>
-      <location filename="../../../Path/Dressup/Array.py" line="66"/>
-      <source>The number of copies in X-direction in linear pattern</source>
-      <translation>Antalet kopior i X-riktning i linjärt mönster</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="111"/>
-      <location filename="../../../Path/Dressup/Array.py" line="74"/>
-      <source>The number of copies in Y-direction in linear pattern</source>
-      <translation>Antalet kopior i Y-riktning i linjärt mönster</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Array.py" line="103"/>
-      <source>Make copies in X-direction before Y in linear 2D pattern</source>
-      <translation>Gör kopior i X-riktning före Y i linjärt 2D-mönster</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Array.py" line="109"/>
-      <source>Percent of copies to randomly offset</source>
-      <translation>Procentandel av kopiorna som ska förskjutas slumpmässigt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
-      <location filename="../../../Path/Dressup/Array.py" line="115"/>
-      <source>Maximum random offset of copies</source>
-      <translation>Maximal slumpmässig förskjutning av kopior</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
-      <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
-      <source>Use randomly offset</source>
-      <translation>Använd slumpmässig förskjutning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
-      <location filename="../../../Path/Dressup/Array.py" line="121"/>
-      <source>Seed value for jitter randomness</source>
-      <translation>Slumpfrö för den slumpmässiga förskjutningen</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="55"/>
-      <source>The toolpaths to array</source>
-      <translation>Verktygsbanorna till array</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="70"/>
@@ -7000,16 +6860,9 @@ Bör vara identisk för alla basoperationer</translation>
       <translation>Antalet kopior i mönstren Linjär 1D och Polärt</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="95"/>
-      <location filename="../../../Path/Dressup/Array.py" line="58"/>
-      <source>The spacing between the array copies in linear pattern</source>
-      <translation>Avståndet mellan matrisens kopior i linjärt mönster</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="117"/>
-      <location filename="../../../Path/Dressup/Array.py" line="80"/>
-      <source>Total angle in polar pattern</source>
-      <translation>Total vinkel i polarmönstret</translation>
+      <location filename="../../../Path/Op/Gui/Array.py" line="132"/>
+      <source>Make copies in X direction before Y in Linear 2D pattern</source>
+      <translation>Gör kopior i X-riktning före Y i linjärt 2D-mönster</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="141"/>
@@ -7044,10 +6897,67 @@ Vid markering utan delelement:
       <translation>Sorteringsläge</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
+      <source>Use randomly offset</source>
+      <translation>Använd slumpmässig förskjutning</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="194"/>
       <location filename="../../../Path/Op/Gui/Array.py" line="265"/>
       <source>Max angle of rotation for jitter randomness</source>
       <translation>Största rotationsvinkel för slumpmässig variation</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="66"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="103"/>
+      <source>The number of copies in X-direction in linear pattern</source>
+      <translation>Antalet kopior i X-riktning i linjärt mönster</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="74"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="111"/>
+      <source>The number of copies in Y-direction in linear pattern</source>
+      <translation>Antalet kopior i Y-riktning i linjärt mönster</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="103"/>
+      <source>Make copies in X-direction before Y in linear 2D pattern</source>
+      <translation>Gör kopior i X-riktning före Y i linjärt 2D-mönster</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="109"/>
+      <source>Percent of copies to randomly offset</source>
+      <translation>Procentandel av kopiorna som ska förskjutas slumpmässigt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="115"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
+      <source>Maximum random offset of copies</source>
+      <translation>Maximal slumpmässig förskjutning av kopior</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="121"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
+      <source>Seed value for jitter randomness</source>
+      <translation>Slumpfrö för den slumpmässiga förskjutningen</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Array.py" line="55"/>
+      <source>The toolpaths to array</source>
+      <translation>Verktygsbanorna till array</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="58"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="95"/>
+      <source>The spacing between the array copies in linear pattern</source>
+      <translation>Avståndet mellan matrisens kopior i linjärt mönster</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="80"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="117"/>
+      <source>Total angle in polar pattern</source>
+      <translation>Total vinkel i polarmönstret</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="88"/>
@@ -7055,8 +6965,8 @@ Vid markering utan delelement:
       <translation>Antalet kopior i linjärt 1D- och polärt mönster</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="123"/>
       <location filename="../../../Path/Dressup/Array.py" line="94"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="123"/>
       <source>The centre of rotation in polar pattern</source>
       <translation>Rotationscentrum i polärt mönster</translation>
     </message>
@@ -7324,18 +7234,18 @@ Vid återgång efter den senaste tillbakadragningen anger detta pausen före nä
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="353"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="859"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="862"/>
       <source>Measurement units for the tool bit</source>
       <translation>Måttenheter för verktygsdefinitionen</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="371"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="895"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="898"/>
       <source>Tool material</source>
       <translation>Verktygsmaterial</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="835"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="838"/>
       <source>Custom property from shape: {name}</source>
       <translation>Anpassad egenskap från form: {name}</translation>
     </message>
@@ -7352,7 +7262,7 @@ Vid återgång efter den senaste tillbakadragningen anger detta pausen före nä
     <message>
       <location filename="../../../Path/Tool/Controller.py" line="158"/>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="362"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="876"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="879"/>
       <source>Direction of spindle rotation</source>
       <translation>Spindelns rotationsriktning</translation>
     </message>
@@ -7451,6 +7361,125 @@ Vid återgång efter den senaste tillbakadragningen anger detta pausen före nä
       <translation>Arbetskoordinatsystem (G54–G59.9, G54.1 Pn) som används medan operationer på detta plan körs. Tomt: jobbets egen fixtur.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
+      <source>The base path</source>
+      <translation>Basbanan</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
+      <source>Distance between passes</source>
+      <translation>Avstånd mellan passeringar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
+      <source>Use drilling cycles instead of G1 moves</source>
+      <translation>Använd borrningscykler i stället för G1-rörelser</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
+      <source>Use chipbreaking
+Can be used only if Peck Depth not a zero</source>
+      <translation>Använd spånbrytning
+Kan endast användas om borrdjupet per steg inte är noll</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
+      <source>Incremental Drill depth before retracting to clear chips
+Set 0 to disable pecking</source>
+      <translation>Borrdjup per steg innan verktyget dras tillbaka för att avlägsna spån
+Ange 0 för att inaktivera stegvis borrning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
+      <source>R value: height the tool retracts between pecks</source>
+      <translation>R-värde: höjd som verktyget dras tillbaka till mellan borrstegen</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
+      <source>The time to dwell between peck cycles
+Set 0 to disable dwell
+Can be used only if Peck Depth is zero</source>
+      <translation>Uppehållstid mellan borrstegen
+Ange 0 för att inaktivera uppehåll
+Kan endast användas om borrdjupet per steg är noll</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
+      <source>The base path for mirroring</source>
+      <translation>Basbanan för spegling</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
+      <source>The mirroring axis</source>
+      <translation>Speglingsaxeln</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
+      <source>Offset for the mirroring axis </source>
+      <translation>Förskjutning för speglingsaxeln </translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
+      <source>Mirroring at the center of base model</source>
+      <translation>Spegling vid basmodellens mitt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
+      <source>Add path from base operation</source>
+      <translation>Lägg till bana från basoperation</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
+      <source>Center point of selected shape defines offset</source>
+      <translation>Mittpunkten i den valda formen definierar förskjutningen</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="134"/>
+      <source>Set the cut mode for the operation.</source>
+      <translation>Ange skärläget för operationen.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="143"/>
+      <source>Set the clearing pattern for the operation.</source>
+      <translation>Ange urfräsningsmönstret för operationen.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="152"/>
+      <source>Set the angle for the operation.</source>
+      <translation>Ange vinkeln för operationen.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="161"/>
+      <source>Set the stepover percentage of tool diameter.</source>
+      <translation>Ange sidsteget i procent av verktygsdiametern.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
+      <source>Set how much stock to leave on the floor for the operation.</source>
+      <translation>Ange hur stor bearbetningsmån som ska lämnas på botten för operationen.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="179"/>
+      <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
+      <translation>Avstånd som skärpassen ska förlängas utanför polygongränsen så att verktyget kan lämna ingreppet.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="188"/>
+      <source>Extends the boundary in both direction.</source>
+      <translation>Utvidgar gränsen i båda riktningarna.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="197"/>
+      <source>Reverse the cutting direction for the selected pattern.</source>
+      <translation>Vänd skärriktningen för det valda mönstret.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="90"/>
+      <source>Close open area formed by edges or vertical faces by straight line.</source>
+      <translation>Slut en öppen yta som bildats av kanter eller vertikala ytor med en rak linje.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Flute.py" line="1438"/>
       <source>Reverse the cut direction (enters at the deep end).</source>
       <translation>Vänd skärriktningen (inträde vid den djupa änden).</translation>
@@ -7511,120 +7540,186 @@ Vid återgång efter den senaste tillbakadragningen anger detta pausen före nä
       <translation>Hur grovbearbetningspasseringar fördelas över djupstegen. Constant Angle: samma ramplutning i varje passering. Ingångspunkten förskjuts och banan blir kortare (lägre maximal spånbelastning). Variable Angle: hela banlängden i varje passering. Vinkeln blir brantare för varje djup (jämnt ingrepp i XY-led, längre cykeltid).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="134"/>
-      <source>Set the cut mode for the operation.</source>
-      <translation>Ange skärläget för operationen.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="143"/>
-      <source>Set the clearing pattern for the operation.</source>
-      <translation>Ange urfräsningsmönstret för operationen.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="152"/>
-      <source>Set the angle for the operation.</source>
-      <translation>Ange vinkeln för operationen.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="161"/>
-      <source>Set the stepover percentage of tool diameter.</source>
-      <translation>Ange sidsteget i procent av verktygsdiametern.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
-      <source>Set how much stock to leave on the floor for the operation.</source>
-      <translation>Ange hur stor bearbetningsmån som ska lämnas på botten för operationen.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="179"/>
-      <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
-      <translation>Avstånd som skärpassen ska förlängas utanför polygongränsen så att verktyget kan lämna ingreppet.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="188"/>
-      <source>Extends the boundary in both direction.</source>
-      <translation>Utvidgar gränsen i båda riktningarna.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="197"/>
-      <source>Reverse the cutting direction for the selected pattern.</source>
-      <translation>Vänd skärriktningen för det valda mönstret.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="126"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="127"/>
       <source>Axial start position along the rotary axis.</source>
       <translation>Axiell startposition längs rotationsaxeln.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="134"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="135"/>
       <source>Axial stop position along the rotary axis.</source>
       <translation>Axiell slutposition längs rotationsaxeln.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="140"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="141"/>
       <source>Angular start position (degrees).</source>
       <translation>Startvinkel (grader).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="146"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="147"/>
       <source>Angular stop position (degrees).</source>
       <translation>Slutvinkel (grader).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="155"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="156"/>
       <source>Axial advance per full revolution of the rotary axis (spiral pitch).</source>
       <translation>Axiell förflyttning per helt varv på rotationsaxeln (spiralstigning).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="164"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="165"/>
       <source>Angular spacing between sampled toolpath points (degrees).</source>
       <translation>Vinkelavstånd mellan samplade verktygsbanepunkter (grader).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="180"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="181"/>
       <source>Climb or Conventional cutting direction.</source>
       <translation>Skärriktning för medfräsning eller motfräsning.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="189"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="190"/>
       <source>Toolpath pattern. Supports Spiral, Parallel, Rings.</source>
       <translation>Verktygsbanemönster. Stöder Spiral, Parallell och Ringar.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="195"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="196"/>
       <source>Feed-rate strategy.</source>
       <translation>Matningsstrategi.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="206"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="207"/>
       <source>Effective feed clamp (mm/min); used to handle the centerline singularity as r approaches zero. 0 means fall back to the tool controller rapid rate.</source>
       <translation>Effektiv matningsgräns (mm/min), som används för att hantera singulariteten vid centrumlinjen när r närmar sig noll. 0 innebär att verktygsstyrningens snabbförflyttningshastighet används.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="216"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="217"/>
       <source>If true and Base is populated, restrict the toolpath to the projected (axial, angular) extents of selected faces.</source>
       <translation>Om aktiverat och Base innehåller geometri begränsas verktygsbanan till de projicerade (axiella och vinkelmässiga) utsträckningarna för valda ytor.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="225"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="226"/>
       <source>Tessellation linear deflection. Smaller = finer mesh.</source>
       <translation>Linjär avvikelse vid tessellering. Mindre värde ger finare nät.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="234"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="235"/>
       <source>Tessellation angular deflection. Smaller = finer mesh.</source>
       <translation>Vinkelavvikelse vid tessellering. Mindre värde ger finare nät.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
+      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
+      <translation>Välj strategi för 3D-ytbearbetning: Ytskanning för projektionsbaserad finbearbetning, Vattenlinje för konturer med konstant Z eller Z-nivåhybrid som reserv utan OCL.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
+      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
+      <translation>Förenklingsnivå för nät (1–7): 1 = ingen reducering, 7 = snabbast beräkning. Minskar kraftigt antalet trianglar på plana ytor för att snabba upp beräkningen, samtidigt som väggar, avrundningar och skarpa kanter bevaras. (Obs! Kräver att Python-biblioteket ”pyvista” är installerat).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
+      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
+      <translation>Ange minsta samplingsupplösning för adaptiv sampling.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
+      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
+      <translation>Anpassar dynamiskt samplingsdensiteten i områden med hög krökning.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
+      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
+      <translation>Gör det möjligt för verktyget att överlappa det undvikna området (endast positiva värden).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
+      <source>Choose the center point for radial patterns.</source>
+      <translation>Välj centrumpunkt för radiella mönster.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
+      <source>A custom center point for radial patterns.</source>
+      <translation>En anpassad centrumpunkt för radiella mönster.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
+      <source>Number of sub-slices for 3D tool compensation.</source>
+      <translation>Antal delskivor för 3D-verktygskompensering.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
+      <source>Material to leave on the part in the XY plane.</source>
+      <translation>Bearbetningsmån på detaljen i XY-planet.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
+      <source>Clears only detected horizontal floors.</source>
+      <translation>Fräser endast ur identifierade horisontella bottenytor.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
+      <source>Ignore outer waterlines.</source>
+      <translation>Ignorera yttre vattenlinjer.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
+      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
+      <translation>Valda vertikala ytor under ”Basgeometri” fylls eller täcks.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
+      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
+      <translation>Kan kraftigt minska beräkningstiden med 5–150 % beroende på vissa kriterier. Funktionen är fortfarande i beta. Inaktivera den om du får problem.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
+      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
+      <translation>Håll verktyget nere under korta övergångar i stället för att dra tillbaka det till säkerhetshöjden.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
+      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
+      <translation>Största övergångslängd för att hålla verktyget nere, som en multipel av verktygsdiametern (t.ex. 2,0 = två gånger verktygsdiametern).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
+      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
+      <translation>Aktivera intelligenta ingångs- och utgångsrörelser för strategin Ytskanning. Inaktiverar automatiskt Håll verktyget nere när funktionen är aktiv.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
+      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
+      <translation>Matningshastighet för in- och utgång som procent av den horisontella matningshastigheten. 100 % betyder full matningshastighet.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
+      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
+      <translation>Lodrätt lyftavstånd som tillämpas vid in- och utgång.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
+      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
+      <translation>Ökar den horisontella matningshastigheten vid skärpassets överkant med en procentandel (0 % inaktiverar ökningen).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
+      <source>Influences calculation performance vs stability and accuracy.
+Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
+      <translation>Påverkar beräkningsprestanda i förhållande till stabilitet och noggrannhet.
+Större värden ger snabbare beräkningar; mindre värden ger mer exakta verktygsbanor.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
+      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
+      <translation>Största längd för en länkväg som håller verktyget nere, som en multipel av det direkta avståndet mellan dess ändpunkter (t.ex. 3,0). Inte relaterat till verktygsdiametern. Längre länkar dras tillbaka till frigångshöjden.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
+      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
+      <translation>VARNING: Om du inaktiverar detta kan Adaptive2d-algoritmen gå utanför ämnets gräns i öppna fickor. Det kan orsaka oregelbundna nedmatningar, oförutsägbara verktygsbanor och maskinhaverier! Fortsätt med yttersta försiktighet.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Drilling.py" line="244"/>
       <source>Apply G99 retraction: only retract to StartDepth between holes in this operation</source>
       <translation>Tillämpa G99-retur: dra endast tillbaka till StartDepth mellan hålen i operationen</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/FeedsSpeeds/presets.py" line="104"/>
-      <source>JSON-encoded list of feeds &amp; speeds presets</source>
-      <translation>JSON-kodad lista över förinställningar för matningar och varvtal</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="74"/>
@@ -7637,99 +7732,9 @@ Vid återgång efter den senaste tillbakadragningen anger detta pausen före nä
       <translation>Ursprung per fält: vilken källa som angav HorizFeed/VertFeed/SpindleSpeed</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
-      <source>The base path for mirroring</source>
-      <translation>Basbanan för spegling</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
-      <source>The mirroring axis</source>
-      <translation>Speglingsaxeln</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
-      <source>Offset for the mirroring axis </source>
-      <translation>Förskjutning för speglingsaxeln </translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
-      <source>Mirroring at the center of base model</source>
-      <translation>Spegling vid basmodellens mitt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
-      <source>Add path from base operation</source>
-      <translation>Lägg till bana från basoperation</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
-      <source>Center point of selected shape defines offset</source>
-      <translation>Mittpunkten i den valda formen definierar förskjutningen</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
-      <source>Shape to limit toolpath</source>
-      <translation>Form för att begränsa verktygsbanan</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
-      <source>Keep path inside or outside the shape</source>
-      <translation>Håll banan innanför eller utanför formen</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
-      <source>Apply boundary to Rest Machining
-Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
-      <translation>Tillämpa gränsen på restbearbetning
-Påverkar inte den aktuella banan men kan användas av andra operationer med restbearbetning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
-      <source>Apply offset to boundary shape</source>
-      <translation>Tillämpa förskjutning på gränsformen</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
-      <source>The base path</source>
-      <translation>Basbanan</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
-      <source>Distance between passes</source>
-      <translation>Avstånd mellan passeringar</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
-      <source>Use drilling cycles instead of G1 moves</source>
-      <translation>Använd borrningscykler i stället för G1-rörelser</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
-      <source>Use chipbreaking
-Can be used only if Peck Depth not a zero</source>
-      <translation>Använd spånbrytning
-Kan endast användas om borrdjupet per steg inte är noll</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
-      <source>Incremental Drill depth before retracting to clear chips
-Set 0 to disable pecking</source>
-      <translation>Borrdjup per steg innan verktyget dras tillbaka för att avlägsna spån
-Ange 0 för att inaktivera stegvis borrning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
-      <source>R value: height the tool retracts between pecks</source>
-      <translation>R-värde: höjd som verktyget dras tillbaka till mellan borrstegen</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
-      <source>The time to dwell between peck cycles
-Set 0 to disable dwell
-Can be used only if Peck Depth is zero</source>
-      <translation>Uppehållstid mellan borrstegen
-Ange 0 för att inaktivera uppehåll
-Kan endast användas om borrdjupet per steg är noll</translation>
+      <location filename="../../../Path/Tool/FeedsSpeeds/presets.py" line="104"/>
+      <source>JSON-encoded list of feeds &amp; speeds presets</source>
+      <translation>JSON-kodad lista över förinställningar för matningar och varvtal</translation>
     </message>
   </context>
   <context>
@@ -7799,19 +7804,26 @@ Kan endast användas om borrdjupet per steg är noll</translation>
   <context>
     <name>PathDeburr</name>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="93"/>
+      <location filename="../../../Path/Op/Deburr.py" line="79"/>
+      <source>The selected tool has no FlatRadius and no TipDiameter property. Assuming {0}
+</source>
+      <translation type="unfinished">The selected tool has no FlatRadius and no TipDiameter property. Assuming {0}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Deburr.py" line="91"/>
       <source>The selected tool has no CuttingEdgeAngle property. Assuming Endmill
 </source>
       <translation>Det valda verktyget saknar egenskapen CuttingEdgeAngle. Antar att det är en pinnfräs
 </translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="187"/>
+      <location filename="../../../Path/Op/Deburr.py" line="185"/>
       <source>Round</source>
       <translation>Rund</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="188"/>
+      <location filename="../../../Path/Op/Deburr.py" line="186"/>
       <source>Miter</source>
       <translation>Gering</translation>
     </message>
@@ -7897,67 +7909,67 @@ Kan endast användas om borrdjupet per steg är noll</translation>
       <translation>Initierar LinearDeflection till 0,001 mm.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="788"/>
+      <location filename="../../../Path/Op/Surface.py" line="784"/>
       <source>No job</source>
       <translation>Inget jobb</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="813"/>
+      <location filename="../../../Path/Op/Surface.py" line="809"/>
       <source>Canceling 3D Surface operation. Error creating OCL cutter.</source>
       <translation>Avbryter 3D-ytoperationen. Fel vid skapande av OCL-fräs.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1024"/>
+      <location filename="../../../Path/Op/Surface.py" line="1018"/>
       <source>operation time is</source>
       <translation>operationstiden är</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1029"/>
+      <location filename="../../../Path/Op/Surface.py" line="1023"/>
       <source>Canceled 3D Surface operation.</source>
       <translation>Avbröt 3D-ytoperationen.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1129"/>
+      <location filename="../../../Path/Op/Surface.py" line="1123"/>
       <source>No profile geometry shape returned.</source>
       <translation>Ingen form för profilgeometrin returnerades.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1136"/>
+      <location filename="../../../Path/Op/Surface.py" line="1130"/>
       <source>No profile path geometry returned.</source>
       <translation>Ingen geometri för profilbanan returnerades.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1151"/>
+      <location filename="../../../Path/Op/Surface.py" line="1145"/>
       <source>No clearing shape returned.</source>
       <translation>Ingen urfräsningsform returnerades.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1157"/>
+      <location filename="../../../Path/Op/Surface.py" line="1151"/>
       <source>No clearing path geometry returned.</source>
       <translation>Ingen geometri för urfräsningsbanan returnerades.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1177"/>
+      <location filename="../../../Path/Op/Surface.py" line="1171"/>
       <source>No scan data to convert to G-code.</source>
       <translation>Inga skanningsdata att konvertera till G-kod.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2692"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2693"/>
       <source>Failed to identify tool for operation.</source>
       <translation>Kunde inte identifiera verktyget för operationen.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2702"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2703"/>
       <source>Failed to map selected tool to an OCL tool type.</source>
       <translation>Misslyckades med att mappa valt verktyg till en OCL-verktygstyp.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2714"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2715"/>
       <source>Failed to translate active tool to OCL tool type.</source>
       <translation>Kunde inte omvandla det aktiva verktyget till en OCL-verktygstyp.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2726"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2727"/>
       <source>OCL tool not available. Cannot determine is cutter has tilt available.</source>
       <translation>OCL-verktyget är inte tillgängligt. Det går inte att avgöra om fräsen kan lutas.</translation>
     </message>
@@ -7980,27 +7992,27 @@ Kan endast användas om borrdjupet per steg är noll</translation>
       <translation>Använder avgränsningsrutans centrum i stället.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="483"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="484"/>
       <source>Face selection is unavailable for Rotational scans.</source>
       <translation>Ytval är inte tillgängligt för rotationsskanningar.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="485"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="486"/>
       <source>Ignoring selected faces.</source>
       <translation>Ignorerar valda ytor.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="582"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="583"/>
       <source>Failed to pre-process base as a whole.</source>
       <translation>Misslyckades med att förbehandla basen som en helhet.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2372"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2373"/>
       <source>Failed to identify a horizontal cross-section for Face</source>
       <translation>Kunde inte identifiera ett horisontellt tvärsnitt för yta</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2604"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2605"/>
       <source>Diameter dimension missing from ToolBit shape.</source>
       <translation>Diametermått saknas i verktygsdefinitionens form.</translation>
     </message>
@@ -8008,7 +8020,7 @@ Kan endast användas om borrdjupet per steg är noll</translation>
   <context>
     <name>PathVcarve</name>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="726"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="734"/>
       <source>The Job Base Object has no engraveable element. Engraving operation will produce no output.</source>
       <translation>Jobbets basobjekt saknar element som kan graveras. Graveringsoperationen kommer inte att ge några utdata.</translation>
     </message>
@@ -8197,27 +8209,27 @@ Kan endast användas om borrdjupet per steg är noll</translation>
       <translation>AvoidLastX_Faces: Undvik de sista X-ytorna, antalet är begränsat till 100.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="808"/>
+      <location filename="../../../Path/Op/Waterline.py" line="804"/>
       <source>No JOB</source>
       <translation>Inget JOBB</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="833"/>
+      <location filename="../../../Path/Op/Waterline.py" line="829"/>
       <source>Canceling Waterline operation. Error creating OCL cutter.</source>
       <translation>Avbryter vattenlinjeoperationen. Fel vid skapande av OCL-fräs.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1052"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1046"/>
       <source>operation time is</source>
       <translation>operationstiden är</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1295"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1289"/>
       <source>The toolpath has exceeded the stock bounding box limits. Consider using a Boundary Dressup.</source>
       <translation>Verktygsbanan har överskridit ämnets avgränsningsruta. Överväg att använda en gränsmodifiering.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1422"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1416"/>
       <source>Step Down above model. Skipping height : </source>
       <translation>Djupsteg ovanför modellen. Hoppar över höjd: </translation>
     </message>
@@ -8492,6 +8504,13 @@ Val av kant:
 Utan val av delelement:
     Välj modellens samtliga kanter, ytor (Alt) eller hörnpunkter (Ctrl).</translation>
     </message>
+    <message>
+      <location filename="../../../PathCommands.py" line="162"/>
+      <source>Closed loop detection failed in model {0}.
+This type of selection did not give result or not supported yet.</source>
+      <translation type="unfinished">Closed loop detection failed in model {0}.
+This type of selection did not give result or not supported yet.</translation>
+    </message>
   </context>
   <context>
     <name>CAM_DressupLeadInOut</name>
@@ -8672,17 +8691,17 @@ Utan val av delelement:
   <context>
     <name>CAM_DressupTag</name>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1275"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1295"/>
       <source>Cannot insert holding tags for this path - select a profile path</source>
       <translation>Det går inte att infoga hållbryggor för denna bana. Välj en profilbana</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1324"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1344"/>
       <source>The selected object is not a path</source>
       <translation>Det valda objektet är inte en bana</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1328"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1348"/>
       <source>Select a profile object</source>
       <translation>Välj ett profilobjekt</translation>
     </message>
@@ -9174,6 +9193,11 @@ Ta bort den?</translation>
   <context>
     <name>CAM_Inspect</name>
     <message>
+      <location filename="../../../Path/Main/Gui/Inspect.py" line="78"/>
+      <source>CAM Inspect - {0}</source>
+      <translation type="unfinished">CAM Inspect - {0}</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="120"/>
       <source>Raw</source>
       <translation>Rå</translation>
@@ -9507,74 +9531,79 @@ G-koden under markören definierar verktygsformens placering</translation>
       <translation>Datum</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="277"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="280"/>
       <source>The Job&apos;s last post-processed file is missing</source>
       <translation>Jobbets senast postprocessade fil saknas</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="310"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="313"/>
       <source>Operation &apos;{}&apos; is missing from the output: {}</source>
       <translation>Operationen &apos;{}&apos; saknas i utdata: {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="318"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="321"/>
       <source>Operation &apos;{}&apos; is deprecated: {}</source>
       <translation>Operationen &apos;{}&apos; är föråldrad: {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="456"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="459"/>
       <source>Tool number {} is a legacy tool. Legacy tools not 
                     supported by Path-Sanity</source>
       <translation>Verktyg nummer {} är av äldre typ. Äldre verktyg stöds inte
                     av Path-Sanity</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="468"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="471"/>
       <source>Tool number {} used by multiple tools</source>
       <translation>Verktygsnummer {} används av flera verktyg</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="502"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="505"/>
       <source>Toolbit Shape for TC: {} not found</source>
       <translation>Verktygsformen för verktygsstyrningen {} hittades inte</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="527"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="530"/>
       <source>Tool Controller &apos;{}&apos; has no feedrate</source>
       <translation>Verktygsstyrningen '{}' saknar matningshastighet</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="539"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="542"/>
       <source>Tool Controller &apos;{}&apos; has no spindlespeed</source>
       <translation>Verktygsstyrningen '{}' saknar spindelvarvtal</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="565"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="568"/>
       <source>Tool Controller &apos;{}&apos; is not used</source>
       <translation>Verktygsstyrningen '{}' används inte</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="730"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="733"/>
       <source>No operations found in job</source>
       <translation>Inga operationer hittades i jobbet</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="740"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="743"/>
       <source>No model/base geometry found in job</source>
       <translation>Ingen modell/basgeometri hittades i jobbet</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="427"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="430"/>
       <source>Consider Specifying the Stock Material</source>
       <translation>Överväg att ange ämnesmaterialet</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="204"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="72"/>
+      <source>output location {0} doesn&apos;t exist</source>
+      <translation type="unfinished">output location {0} doesn&apos;t exist</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="207"/>
       <source>Document unit schema &apos;{}&apos; expresses velocity per second. Feed rates will not match what the G-code emits. Use a schema with velocity per minute.</source>
       <translation>Dokumentenhetsschemat &apos;{}&apos; anger hastighet per sekund. Matningshastigheterna stämmer inte överens med vad G-koden genererar. Använd ett schema med hastighet per minut.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="260"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="263"/>
       <source>The Job has not been post-processed</source>
       <translation>Jobbet har inte postprocessats</translation>
     </message>
@@ -9603,10 +9632,10 @@ G-koden under markören definierar verktygsformens placering</translation>
 </translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="170"/>
-      <source>=== {len(all_squawks)} issue(s) found, {len(critical_squawks)} critical ===
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="166"/>
+      <source>=== {0} issue(s) found, {1} critical ===
 </source>
-      <translation>=== {len(all_squawks)} problem hittades, varav {len(critical_squawks)} kritiska ===
+      <translation type="unfinished">=== {0} issue(s) found, {1} critical ===
 </translation>
     </message>
   </context>
@@ -9807,25 +9836,25 @@ G-koden under markören definierar verktygsformens placering</translation>
       <translation>Funktionen %s.%s kan inte bearbetas som ett cirkulärt hål - ta bort från basgeometrilistan.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="190"/>
+      <location filename="../../../Path/Op/Pocket.py" line="188"/>
       <source>Final depth set below ZMin of face(s) selected.</source>
       <translation>Slutdjupet är under ZMin för de valda ytorna.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="322"/>
+      <location filename="../../../Path/Op/Pocket.py" line="318"/>
       <source>A planar adaptive start is unavailable. The non-planar will be attempted.</source>
       <translation>En plan adaptiv start är inte tillgänglig. En icke-plan start kommer att provas.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="336"/>
-      <location filename="../../../Path/Op/Pocket.py" line="361"/>
+      <location filename="../../../Path/Op/Pocket.py" line="332"/>
+      <location filename="../../../Path/Op/Pocket.py" line="357"/>
       <source>The non-planar adaptive start is also unavailable.</source>
       <translation>Den icke-plana adaptiva starten är inte heller tillgänglig.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Probe.py" line="59"/>
-      <location filename="../../../Path/Op/Gui/ThreadMilling.py" line="78"/>
       <location filename="../../../Path/Op/Gui/Vcarve.py" line="124"/>
+      <location filename="../../../Path/Op/Gui/ThreadMilling.py" line="78"/>
       <source>No valid toolcontroller</source>
       <translation>Ingen giltig verktygsstyrning</translation>
     </message>
@@ -9891,59 +9920,14 @@ G-koden under markören definierar verktygsformens placering</translation>
       <translation>Borr</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/ballend.py" line="50"/>
-      <source>{diameter} {flutes}-flute ballend, {cutting_edge_height} cutting edge</source>
-      <translation>{flutes}-skärig kulfräs, diameter {diameter}, skärlängd {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/chamfer.py" line="50"/>
-      <source>{diameter} {cutting_edge_angle} chamfer bit, {flutes}-flute</source>
-      <translation>{flutes}-skärig fasfräs, diameter {diameter}, vinkel {cutting_edge_angle}</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Tool/toolbit/models/custom.py" line="44"/>
       <source>Unknown custom toolbit type</source>
       <translation>Okänd typ av anpassad verktygsdefinition</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/dovetail.py" line="50"/>
-      <source>{diameter} {cutting_edge_angle} dovetail bit, {flutes}-flute</source>
-      <translation>{flutes}-skärig laxstjärtsfräs, diameter {diameter}, vinkel {cutting_edge_angle}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/drill.py" line="48"/>
-      <source>{diameter} drill, {tip_angle} tip, {flutes}-flute</source>
-      <translation>{flutes}-skärig borr, diameter {diameter}, spetsvinkel {tip_angle}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/endmill.py" line="50"/>
-      <source>{diameter} {flutes}-flute endmill, {cutting_edge_height} cutting edge</source>
-      <translation>{flutes}-skärig pinnfräs, diameter {diameter}, skärlängd {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/probe.py" line="51"/>
-      <source>{diameter} probe, {length} length, {shaft_diameter} shaft</source>
-      <translation>Prob, diameter {diameter}, längd {length}, skaftdiameter {shaft_diameter}</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Tool/toolbit/models/reamer.py" line="47"/>
       <source>{diameter} reamer, {cutting_edge_height} cutting edge</source>
       <translation>Brotsch, diameter {diameter}, skärlängd {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/slittingsaw.py" line="50"/>
-      <source>{diameter} slitting saw, {blade_thickness} blade, {flutes}-flute</source>
-      <translation>Slitsfräs, diameter {diameter}, bladtjocklek {blade_thickness}, {flutes} tänder</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/threadmill.py" line="50"/>
-      <source>{diameter} thread mill, {flutes}-flute, {cutting_angle} cutting angle</source>
-      <translation>{flutes}-skärig gängfräs, diameter {diameter}, skärvinkel {cutting_angle}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/vbit.py" line="48"/>
-      <source>{diameter} {cutting_edge_angle} v-bit, {flutes}-flute</source>
-      <translation>{flutes}-skärig V-fräs, diameter {diameter}, vinkel {cutting_edge_angle}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/serializers/camotics.py" line="69"/>
@@ -10028,9 +10012,34 @@ This will not delete the toolbits contained within it.</source>
 Detta kommer inte att radera verktygsbitarna som finns i det.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="471"/>
+      <source>Failed to import library: {0} {1}</source>
+      <translation type="unfinished">Failed to import library: {0} {1}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="579"/>
+      <source>Select a library first.</source>
+      <translation>Välj ett bibliotek först.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="641"/>
+      <source>Failed to import toolbit from &apos;{0}&apos; to library &apos;{1}&apos;.</source>
+      <translation type="unfinished">Failed to import toolbit from &apos;{0}&apos; to library &apos;{1}&apos;.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="653"/>
+      <source>Select a toolbit to export.</source>
+      <translation>Välj en verktygsdefinition att exportera.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="662"/>
+      <source>Select only one toolbit to export.</source>
+      <translation>Välj endast en verktygsdefinition att exportera.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="289"/>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="430"/>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="470"/>
-      <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="289"/>
       <source>Error</source>
       <translation>Fel</translation>
     </message>
@@ -10040,57 +10049,22 @@ Detta kommer inte att radera verktygsbitarna som finns i det.</translation>
       <translation>Misslyckades med att ta bort biblioteket &apos;{0}&apos;: {1}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="471"/>
-      <source>Failed to import library: {file_path} {e}</source>
-      <translation>Misslyckades med att importera bibliotek: {file_path} {e}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="508"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="510"/>
       <source>New Toolbit</source>
       <translation>Ny verktygsbit</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="541"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="543"/>
       <source>Error Creating Toolbit</source>
       <translation>Fel vid skapande av verktygsbit</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="576"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="636"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="651"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="660"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="578"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="638"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="652"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="661"/>
       <source>Warning</source>
       <translation>Varning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="577"/>
-      <source>Select a library first.</source>
-      <translation>Välj ett bibliotek först.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="652"/>
-      <source>Select a toolbit to export.</source>
-      <translation>Välj en verktygsdefinition att exportera.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="661"/>
-      <source>Select only one toolbit to export.</source>
-      <translation>Välj endast en verktygsdefinition att exportera.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="640"/>
-      <source>Failed to import toolbit from &apos;{file_path}&apos; to library &apos;{current_library.label}&apos;.</source>
-      <translation>Misslyckades med att importera verktygsbit från &apos;{file_path}&apos; till biblioteket &apos;{current_library.label}&apos;.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/bullnose.py" line="56"/>
-      <source>{diameter} {flutes}-flute bullnose, {cutting_edge_height} cutting edge, {corner_radius} corner radius</source>
-      <translation>{flutes}-skärig hörnradiefräs, diameter {diameter}, skärlängd {cutting_edge_height}, hörnradie {corner_radius}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/radius.py" line="50"/>
-      <source>R{radius} radius mill, {diameter} shank, {flutes}-flute</source>
-      <translation>Radiefräs R{radius}, skaftdiameter {diameter}, {flutes} skär</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="279"/>
@@ -10104,8 +10078,8 @@ Detta kommer inte att radera verktygsbitarna som finns i det.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="290"/>
-      <source>Failed to load toolbit: {e}</source>
-      <translation>Misslyckades med att läsa in verktygsbit: {e}</translation>
+      <source>Failed to load toolbit: {0}</source>
+      <translation type="unfinished">Failed to load toolbit: {0}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="427"/>
@@ -10123,11 +10097,6 @@ Detta kommer inte att radera verktygsbitarna som finns i det.</translation>
       <translation>Markerade ytor ska vara vertikala</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/tap.py" line="78"/>
-      <source>{diameter} {pitch} {rotation} tap, {flutes}-flute, {cutting_edge_length} cutting edge</source>
-      <translation>Gängtapp, diameter {diameter}, stigning {pitch}, rotationsriktning {rotation}, {flutes} skär, skärlängd {cutting_edge_length}</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="106"/>
       <source>No Job found to add a work plane to.</source>
       <translation>Inget jobb hittades att lägga till ett arbetsplan i.</translation>
@@ -10136,407 +10105,6 @@ Detta kommer inte att radera verktygsbitarna som finns i det.</translation>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="137"/>
       <source>Created %s at the Job origin. Select a planar face before the command to derive one from the model.</source>
       <translation>Skapade %s vid jobbets origo. Välj en plan yta före kommandot för att härleda ett från modellen.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="419"/>
-      <source>Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</source>
-      <translation>Den adaptiva operationen kunde inte fastställa gränstråden. Har du valt basgeometri?</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="53"/>
-      <source>{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge</source>
-      <translation>Konisk kulfräs med spetsdiameter {diameter}, konvinkel {taper_angle}, {flutes} skär och skärlängd {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="438"/>
-      <source>File Extension</source>
-      <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
-      <translation>Filändelse</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="444"/>
-      <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
-      <translation>Standardfiländelse för utdatafiler (utan punkt). Vanliga ändelser: nc, gcode, tap, ngc, sbp osv.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="450"/>
-      <source>Tool Radius Compensation (G41/G42)</source>
-      <translation>Verktygsradiekompensering (G41/G42)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="456"/>
-      <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
-      <translation>Aktivera om postprocessorn stöder kommandon för verktygsradiekompensering med G41/G42. När detta är aktiverat kan postprocessorn mata ut koder för verktygsradiekompensering.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="462"/>
-      <source>Supported G-code Commands</source>
-      <translation>G-kodskommandon som stöds</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="468"/>
-      <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
-      <translation>Lista över G-kodskommandon som stöds av postprocessorn (ett per rad). Kommandon som inte finns i listan filtreras bort eller ger varningar.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="474"/>
-      <source>Ignore G-code Commands</source>
-      <translation>Ignorera G-kodskommandon</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="481"/>
-      <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
-      <translation>Lista över G-kodskommandon som tolereras men ignoreras av denna postprocessor (ett per rad). Kommandon i listan filtreras bort.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="487"/>
-      <source>Drill Cycles to Translate</source>
-      <translation>Borrningscykler som ska omvandlas</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="494"/>
-      <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
-      <translation>Lista över borrcykelkommandon som ska översättas till G0/G1-rörelser (en per rad). Standardborrningscykler: {', '.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Lämna tomt om postprocessorn stöder borrningscykler direkt.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="500"/>
-      <source>Preamble</source>
-      <translation>Inledning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="504"/>
-      <source>G-code commands inserted at the start of the program after the header.</source>
-      <translation>G-kodskommandon som infogas i början av programmet efter rubriken.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="510"/>
-      <source>Postamble</source>
-      <translation>Avslutning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="512"/>
-      <source>G-code commands inserted at the end of the program.</source>
-      <translation>G-kodskommandon som infogas i slutet av programmet.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="518"/>
-      <source>Safety Block</source>
-      <translation>Säkerhetsblock</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="523"/>
-      <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
-      <translation>Säkerhetskommandon som återställer maskinen till ett känt säkert tillstånd (t.ex. G40, G49, G80).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="529"/>
-      <source>Pre-Job</source>
-      <translation>Före jobb</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="531"/>
-      <source>G-code commands inserted before each Job.</source>
-      <translation>G-kodskommandon som infogas före varje jobb.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="537"/>
-      <source>Post-Job</source>
-      <translation>Efter jobb</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="539"/>
-      <source>G-code commands inserted after each Job.</source>
-      <translation>G-kodskommandon som infogas efter varje jobb.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="545"/>
-      <source>Pre-Fixture</source>
-      <translation>Före fixtur</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="547"/>
-      <source>G-code commands inserted before fixture change.</source>
-      <translation>G-kodskommandon som infogas före fixturbyte.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="553"/>
-      <source>Post-Fixture</source>
-      <translation>Efter fixtur</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="555"/>
-      <source>G-code commands inserted after fixture change.</source>
-      <translation>G-kodskommandon som infogas efter fixturbyte.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="561"/>
-      <source>Pre-Operation</source>
-      <translation>Före operation</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="563"/>
-      <source>G-code commands inserted before each operation.</source>
-      <translation>G-kodskommandon som infogas före varje operation.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="569"/>
-      <source>Post-Operation</source>
-      <translation>Efter operation</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="571"/>
-      <source>G-code commands inserted after each operation.</source>
-      <translation>G-kodskommandon som infogas efter varje operation.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="577"/>
-      <source>Pre-Tool Change</source>
-      <translation>Före verktygsbyte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="579"/>
-      <source>G-code commands inserted before tool changes.</source>
-      <translation>G-kodskommandon som infogas före verktygsbyten.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="585"/>
-      <source>Post-Tool Change</source>
-      <translation>Efter verktygsbyte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="590"/>
-      <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
-      <translation>G-kod som ska köras omedelbart efter verktygsbyte (M6), innan spindeln startas. Använd för en anpassad rutin för verktygslängdskompensering, anpassad skärkompensering eller en returrörelse innan spindeln startar.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="596"/>
-      <source>Tool Return after tool changes</source>
-      <translation>Verktygsretur efter verktygsbyten</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="601"/>
-      <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
-      <translation>G-kod som ska köras omedelbart efter att spindeln har startats efter ett verktygsbyte.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="607"/>
-      <source>Pre-Rotary Move</source>
-      <translation>Före rotationsrörelse</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="617"/>
-      <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
-      <translation>G-kod som infogas innan rotationsaxlarna flyttas: före en rotationsrörelse och innan ett lutat arbetsplan deklareras när styrsystemet självt positionerar axlarna. Ange här rörelserna som för verktyget fritt från detaljen, i maskinkoordinater (till exempel G53 G0 Z0). En operations frigångshöjd mäts i dess eget arbetsplan och säger inget om verktyget medan bordet vrids.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="623"/>
-      <source>Post-Rotary Move</source>
-      <translation>Efter rotationsrörelse</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="629"/>
-      <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
-      <translation>G-kod som infogas efter att rotationsaxlarna har flyttats och efter att ett lutat arbetsplan har deklarerats och riktats in.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="635"/>
-      <source>Tilted work plane: control positions the rotaries</source>
-      <translation>Lutat arbetsplan: styrsystemet positionerar rotationsaxlarna</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="641"/>
-      <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
-      <translation>Plankommandot positionerar självt rotationsaxlarna (G53.1, TURN). Av innebär att programmet styr dem med en rotationsrörelse innan planet deklareras.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="647"/>
-      <source>Tilted work plane: declare</source>
-      <translation>Lutat arbetsplan: deklarera</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="654"/>
-      <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
-      <translation>Raden som deklarerar ett lutat arbetsplan, där {x} {y} {z} är planets origo och {a1} {a2} {a3} är plankommandots vinklar. Tomt använder plankommandots egen form.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="660"/>
-      <source>Tilted work plane: align</source>
-      <translation>Lutat arbetsplan: rikta in</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="666"/>
-      <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
-      <translation>Raden som riktar verktyget längs ett deklarerat plan när styrsystemet självt positionerar rotationsaxlarna. Tomt använder plankommandots egen form.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="672"/>
-      <source>Tilted work plane: cancel</source>
-      <translation>Lutat arbetsplan: avbryt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="678"/>
-      <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
-      <translation>Raden som avbryter ett deklarerat plan. Tomt använder plankommandots egen form.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="684"/>
-      <source>Show Pre-processing Dialogs</source>
-      <translation>Visa dialogrutor för förprocessning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="690"/>
-      <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
-      <translation>Visa interaktiva dialogrutor under postprocessningen. Inaktivera för automatiserad körning eller testning.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="696"/>
-      <source>Generated Parameter Order for GCode</source>
-      <translation>Genererad parameterordning för G-kod</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="698"/>
-      <source>Generated Parameter Order for GCode for output</source>
-      <translation>Genererad parameterordning för G-kod i utdata</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="704"/>
-      <source>TLO after tool-change</source>
-      <translation>TLO efter verktygsbyte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="709"/>
-      <source>Output a G43 TLO after tool-change</source>
-      <translation>Mata ut G43 TLO efter verktygsbyte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="715"/>
-      <source>Axis precision in output</source>
-      <translation>Axelprecision i utdata</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="720"/>
-      <source>Decimals of precision for axis motion</source>
-      <translation>Antal decimaler för axelrörelser</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="726"/>
-      <source>Feedrate precision in output</source>
-      <translation>Matningsprecision i utdata</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="731"/>
-      <source>Decimals of precision for feedrate (F)</source>
-      <translation>Antal decimaler för matning (F)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="737"/>
-      <source>Spindle-speed precision in output</source>
-      <translation>Spindelvarvtalets precision i utdata</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="742"/>
-      <source>Decimals of precision for spindle-speed</source>
-      <translation>Antal decimaler för spindelvarvtal</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="748"/>
-      <source>Output F parameter for G0 (rapid)</source>
-      <translation>Mata ut F-parameter för G0 (snabbförflyttning)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="753"/>
-      <source>Whether to output the F parameter for G0 (rapid moves)</source>
-      <translation>Om F-parametern ska matas ut för G0 (snabbförflyttningar)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="761"/>
-      <source>Output non-engaging moves at the no-engagement feed rate</source>
-      <translation>Skriv ut rörelser utan ingrepp med matningshastigheten för icke-ingrepp</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="766"/>
-      <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
-      <translation>Vissa G0-kommandon blir G1 för operationer med ”matningshastighet utan ingrepp”</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2125"/>
-      <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
-      <translation>{op} är på ett lutat arbetsplan och {machine} saknar rotationsaxlar för att rikta verktyget längs det. Utan rotationsaxlar måste ett arbetsplan vara parallellt med bordet.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2127"/>
-      <source>the Job</source>
-      <translation>jobbet</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2146"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
-      <translation>{op} är på ett lutat arbetsplan och maskinen '{machine}' anger inte hur den hanterar rotation. Ange dess rotationsstrategi i maskinredigeraren: DWO för ett styrsystem med dynamiska arbetsförskjutningar, TWP för ett med kommando för lutat arbetsplan.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2156"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation>{op} är på ett lutat arbetsplan och maskinen '{machine}' anger eftertransformeringsstrategin, som ännu inte är tillgänglig.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2166"/>
-      <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
-      <translation>{op} är på ett lutat arbetsplan och denna postprocessor kan inte generera den strategi {strategy} som maskinen '{machine}' anger.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2329"/>
-      <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
-      <translation>{op} är på arbetsplanet '{plane}', som maskinen '{machine}' inte kan indexera till: {reason}. Dess rotationsgränser är {limits}.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2372"/>
-      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
-      <translation>Arbetsplanet '{plane}' anger '{fixture}' som sin uppspänning, vilket inte är ett arbetskoordinatsystem (G54-G59.9 eller G54.1 Pn).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3509"/>
-      <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
-      <translation>Rotationsaxlarna flyttas mellan operationer och egenskapen Pre-Rotary Move för maskinen '{machine}' är tom. Ange där rörelserna som för verktyget fritt från detaljen, i maskinkoordinater (till exempel G53 G0 Z0).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3538"/>
-      <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
-      <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3551"/>
-      <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
-      <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3578"/>
-      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
-      <translation>Arbetsplanet '{plane}' anger '{fixture}' som sin uppspänning, vilket inte är ett arbetskoordinatsystem (G54-G59.9 eller G54.1 Pn). Postprocessorn kommer att neka den.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3590"/>
-      <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
-      <translation>Arbetsplanet '{plane}' väljer {fixture}, som också är en av uppspänningarna som jobbet upprepar programmet för. Inom varje repetition gäller planets val.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3735"/>
-      <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
-      <translation> (avmarkera Postprocessa utdata i den anpassade operationen eller sätt ”!” framför ett visst kommando)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4083"/>
-      <source>S parameter is required for a tapping operation</source>
-      <translation>S-parametern krävs för en gängningsoperation</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4091"/>
-      <source>S parameter must be &gt; 0 for a tapping operation</source>
-      <translation>S-parametern måste vara &gt; 0 för en gängningsoperation</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4322"/>
-      <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
-      <translation>{op} är på ett lutat arbetsplan. Den äldre postprocessorn '{post}' kan inte positionera en rotationsmaskin. Välj en postprocessor av aktuell typ.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="221"/>
@@ -10560,138 +10128,400 @@ Detta kommer inte att radera verktygsbitarna som finns i det.</translation>
       <translation>Avbryt</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="105"/>
-      <source>Pierce Delay</source>
-      <translation>Fördröjning för genombränning</translation>
+      <location filename="../../../Path/Post/Processor.py" line="528"/>
+      <source>File Extension</source>
+      <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
+      <translation>Filändelse</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="112"/>
-      <source>Pierce delay in milliseconds to wait after torch ignites (M3) before starting movement</source>
-      <translation>Fördröjning i millisekunder efter att skärbrännaren tänds (M3) innan rörelsen börjar</translation>
+      <location filename="../../../Path/Post/Processor.py" line="534"/>
+      <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
+      <translation>Standardfiländelse för utdatafiler (utan punkt). Vanliga ändelser: nc, gcode, tap, ngc, sbp osv.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="118"/>
-      <source>Cooling Delay</source>
-      <translation>Kylningsfördröjning</translation>
+      <location filename="../../../Path/Post/Processor.py" line="540"/>
+      <source>Tool Radius Compensation (G41/G42)</source>
+      <translation>Verktygsradiekompensering (G41/G42)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="125"/>
-      <source>Cooling delay in milliseconds to wait after torch extinguishes (M5) before movement</source>
-      <translation>Fördröjning i millisekunder efter att skärbrännaren släcks (M5) innan rörelsen börjar</translation>
+      <location filename="../../../Path/Post/Processor.py" line="546"/>
+      <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
+      <translation>Aktivera om postprocessorn stöder kommandon för verktygsradiekompensering med G41/G42. När detta är aktiverat kan postprocessorn mata ut koder för verktygsradiekompensering.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="131"/>
-      <source>Marking Delay</source>
-      <translation>Markeringsfördröjning</translation>
+      <location filename="../../../Path/Post/Processor.py" line="552"/>
+      <source>Supported G-code Commands</source>
+      <translation>G-kodskommandon som stöds</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="138"/>
-      <source>Marking delay in milliseconds to wait after torch ignites (M3) when making a mark</source>
-      <translation>Fördröjning i millisekunder efter att skärbrännaren tänds (M3) vid markering</translation>
+      <location filename="../../../Path/Post/Processor.py" line="558"/>
+      <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
+      <translation>Lista över G-kodskommandon som stöds av postprocessorn (ett per rad). Kommandon som inte finns i listan filtreras bort eller ger varningar.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="143"/>
-      <source>Control Method For Cutter</source>
-      <translation>Styrmetod för skärverktyg</translation>
+      <location filename="../../../Path/Post/Processor.py" line="564"/>
+      <source>Ignore G-code Commands</source>
+      <translation>Ignorera G-kodskommandon</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="151"/>
-      <source>Z_Control: Torch ignites (M3) on Z- movement and extinguishes (M5) on Z+ movement.
-G0_Control: Torch ignites (M3) on change from G0 to G1 and extinguishes (M5) on G1 to G0.
-Spindle_Control: Any M3/M5 commands are output as-is.</source>
-      <translation>Z_Control: Brännaren tänds (M3) vid Z−-rörelse och släcks (M5) vid Z+-rörelse.
-G0_Control: Brännaren tänds (M3) vid växling från G0 till G1 och släcks (M5) vid G1 till G0.
-Spindle_Control: Alla M3/M5-kommandon skickas ut oförändrade.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="571"/>
+      <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
+      <translation>Lista över G-kodskommandon som tolereras men ignoreras av denna postprocessor (ett per rad). Kommandon i listan filtreras bort.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="157"/>
-      <source>Force Rapid Feeds</source>
-      <translation>Tvinga snabbförflyttningshastigheter</translation>
+      <location filename="../../../Path/Post/Processor.py" line="577"/>
+      <source>Drill Cycles to Translate</source>
+      <translation>Borrningscykler som ska omvandlas</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="163"/>
-      <source>Force rapid-feed speeds for all feed specified commands. Useful for dry runs to verify paths without cutting.</source>
-      <translation>Tvinga snabbförflyttningshastigheter för alla kommandon med angiven matning. Användbart vid torrkörning för att kontrollera banor utan skärning.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="584"/>
+      <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
+      <translation>Lista över borrcykelkommandon som ska översättas till G0/G1-rörelser (en per rad). Standardborrningscykler: {', '.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Lämna tomt om postprocessorn stöder borrningscykler direkt.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="169"/>
-      <source>Mark Entry Points Only</source>
-      <translation>Markera endast ingångspunkter</translation>
+      <location filename="../../../Path/Post/Processor.py" line="590"/>
+      <source>Preamble</source>
+      <translation>Inledning</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="175"/>
-      <source>Mark first entry points only (for drilling prep). Skips cutting moves and only marks where the torch would pierce.</source>
-      <translation>Markera endast de första ingångspunkterna (för förberedelse av borrning). Hoppar över skärrörelser och markerar endast var skärbrännaren skulle tränga igenom.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="594"/>
+      <source>G-code commands inserted at the start of the program after the header.</source>
+      <translation>G-kodskommandon som infogas i början av programmet efter rubriken.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="180"/>
-      <source>Strip Z Parameters</source>
-      <translation>Ta bort Z-parametrar</translation>
+      <location filename="../../../Path/Post/Processor.py" line="600"/>
+      <source>Postamble</source>
+      <translation>Avslutning</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="184"/>
-      <source>Skips Z parameters from output should the machine not support them</source>
-      <translation>Utelämnar Z-parametrar från utdata om maskinen inte har stöd för dem</translation>
+      <location filename="../../../Path/Post/Processor.py" line="602"/>
+      <source>G-code commands inserted at the end of the program.</source>
+      <translation>G-kodskommandon som infogas i slutet av programmet.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="189"/>
-      <source>Strip F Parameters</source>
-      <translation>Ta bort F-parametrar</translation>
+      <location filename="../../../Path/Post/Processor.py" line="608"/>
+      <source>Safety Block</source>
+      <translation>Säkerhetsblock</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="193"/>
-      <source>Skips F parameters from output should the machine not support them</source>
-      <translation>Utelämnar F-parametrar från utdata om maskinen inte har stöd för dem</translation>
+      <location filename="../../../Path/Post/Processor.py" line="613"/>
+      <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
+      <translation>Säkerhetskommandon som återställer maskinen till ett känt säkert tillstånd (t.ex. G40, G49, G80).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
-      <source>Generic Sheet Cutting post processor</source>
-      <translation>Generisk postprocessor för plåtskärning</translation>
+      <location filename="../../../Path/Post/Processor.py" line="619"/>
+      <source>Pre-Job</source>
+      <translation>Före jobb</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
-      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
-      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="621"/>
+      <source>G-code commands inserted before each Job.</source>
+      <translation>G-kodskommandon som infogas före varje jobb.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
-      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="627"/>
+      <source>Post-Job</source>
+      <translation>Efter jobb</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
-      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
-      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="629"/>
+      <source>G-code commands inserted after each Job.</source>
+      <translation>G-kodskommandon som infogas efter varje jobb.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
-      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
-      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="635"/>
+      <source>Pre-Fixture</source>
+      <translation>Före fixtur</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
-      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="637"/>
+      <source>G-code commands inserted before fixture change.</source>
+      <translation>G-kodskommandon som infogas före fixturbyte.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
-      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
-      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="643"/>
+      <source>Post-Fixture</source>
+      <translation>Efter fixtur</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
-      <source>Haas post processor</source>
-      <translation type="unfinished">Haas post processor</translation>
+      <location filename="../../../Path/Post/Processor.py" line="645"/>
+      <source>G-code commands inserted after fixture change.</source>
+      <translation>G-kodskommandon som infogas efter fixturbyte.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
-      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
-      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
+      <location filename="../../../Path/Post/Processor.py" line="651"/>
+      <source>Pre-Operation</source>
+      <translation>Före operation</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
-      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
-      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
+      <location filename="../../../Path/Post/Processor.py" line="653"/>
+      <source>G-code commands inserted before each operation.</source>
+      <translation>G-kodskommandon som infogas före varje operation.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="659"/>
+      <source>Post-Operation</source>
+      <translation>Efter operation</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="661"/>
+      <source>G-code commands inserted after each operation.</source>
+      <translation>G-kodskommandon som infogas efter varje operation.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="667"/>
+      <source>Pre-Tool Change</source>
+      <translation>Före verktygsbyte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="669"/>
+      <source>G-code commands inserted before tool changes.</source>
+      <translation>G-kodskommandon som infogas före verktygsbyten.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="675"/>
+      <source>Post-Tool Change</source>
+      <translation>Efter verktygsbyte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="680"/>
+      <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
+      <translation>G-kod som ska köras omedelbart efter verktygsbyte (M6), innan spindeln startas. Använd för en anpassad rutin för verktygslängdskompensering, anpassad skärkompensering eller en returrörelse innan spindeln startar.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="686"/>
+      <source>Tool Return after tool changes</source>
+      <translation>Verktygsretur efter verktygsbyten</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="691"/>
+      <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
+      <translation>G-kod som ska köras omedelbart efter att spindeln har startats efter ett verktygsbyte.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="697"/>
+      <source>Pre-Rotary Move</source>
+      <translation>Före rotationsrörelse</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="707"/>
+      <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
+      <translation>G-kod som infogas innan rotationsaxlarna flyttas: före en rotationsrörelse och innan ett lutat arbetsplan deklareras när styrsystemet självt positionerar axlarna. Ange här rörelserna som för verktyget fritt från detaljen, i maskinkoordinater (till exempel G53 G0 Z0). En operations frigångshöjd mäts i dess eget arbetsplan och säger inget om verktyget medan bordet vrids.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="713"/>
+      <source>Post-Rotary Move</source>
+      <translation>Efter rotationsrörelse</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="719"/>
+      <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
+      <translation>G-kod som infogas efter att rotationsaxlarna har flyttats och efter att ett lutat arbetsplan har deklarerats och riktats in.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="725"/>
+      <source>Tilted work plane: control positions the rotaries</source>
+      <translation>Lutat arbetsplan: styrsystemet positionerar rotationsaxlarna</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="731"/>
+      <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
+      <translation>Plankommandot positionerar självt rotationsaxlarna (G53.1, TURN). Av innebär att programmet styr dem med en rotationsrörelse innan planet deklareras.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="737"/>
+      <source>Tilted work plane: declare</source>
+      <translation>Lutat arbetsplan: deklarera</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="744"/>
+      <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
+      <translation>Raden som deklarerar ett lutat arbetsplan, där {x} {y} {z} är planets origo och {a1} {a2} {a3} är plankommandots vinklar. Tomt använder plankommandots egen form.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="750"/>
+      <source>Tilted work plane: align</source>
+      <translation>Lutat arbetsplan: rikta in</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="756"/>
+      <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
+      <translation>Raden som riktar verktyget längs ett deklarerat plan när styrsystemet självt positionerar rotationsaxlarna. Tomt använder plankommandots egen form.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="762"/>
+      <source>Tilted work plane: cancel</source>
+      <translation>Lutat arbetsplan: avbryt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="768"/>
+      <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
+      <translation>Raden som avbryter ett deklarerat plan. Tomt använder plankommandots egen form.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="774"/>
+      <source>Show Pre-processing Dialogs</source>
+      <translation>Visa dialogrutor för förprocessning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="780"/>
+      <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
+      <translation>Visa interaktiva dialogrutor under postprocessningen. Inaktivera för automatiserad körning eller testning.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="786"/>
+      <source>Generated Parameter Order for GCode</source>
+      <translation>Genererad parameterordning för G-kod</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="788"/>
+      <source>Generated Parameter Order for GCode for output</source>
+      <translation>Genererad parameterordning för G-kod i utdata</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="794"/>
+      <source>TLO after tool-change</source>
+      <translation>TLO efter verktygsbyte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="799"/>
+      <source>Output a G43 TLO after tool-change</source>
+      <translation>Mata ut G43 TLO efter verktygsbyte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="805"/>
+      <source>Axis precision in output</source>
+      <translation>Axelprecision i utdata</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="810"/>
+      <source>Decimals of precision for axis motion</source>
+      <translation>Antal decimaler för axelrörelser</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="816"/>
+      <source>Feedrate precision in output</source>
+      <translation>Matningsprecision i utdata</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="821"/>
+      <source>Decimals of precision for feedrate (F)</source>
+      <translation>Antal decimaler för matning (F)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="827"/>
+      <source>Spindle-speed precision in output</source>
+      <translation>Spindelvarvtalets precision i utdata</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="832"/>
+      <source>Decimals of precision for spindle-speed</source>
+      <translation>Antal decimaler för spindelvarvtal</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="838"/>
+      <source>Output F parameter for G0 (rapid)</source>
+      <translation>Mata ut F-parameter för G0 (snabbförflyttning)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="843"/>
+      <source>Whether to output the F parameter for G0 (rapid moves)</source>
+      <translation>Om F-parametern ska matas ut för G0 (snabbförflyttningar)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="851"/>
+      <source>Output non-engaging moves at the no-engagement feed rate</source>
+      <translation>Skriv ut rörelser utan ingrepp med matningshastigheten för icke-ingrepp</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="856"/>
+      <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
+      <translation>Vissa G0-kommandon blir G1 för operationer med ”matningshastighet utan ingrepp”</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2332"/>
+      <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
+      <translation>{op} är på ett lutat arbetsplan och {machine} saknar rotationsaxlar för att rikta verktyget längs det. Utan rotationsaxlar måste ett arbetsplan vara parallellt med bordet.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2334"/>
+      <source>the Job</source>
+      <translation>jobbet</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2353"/>
+      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
+      <translation>{op} är på ett lutat arbetsplan och maskinen '{machine}' anger inte hur den hanterar rotation. Ange dess rotationsstrategi i maskinredigeraren: DWO för ett styrsystem med dynamiska arbetsförskjutningar, TWP för ett med kommando för lutat arbetsplan.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2363"/>
+      <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
+      <translation>{op} är på ett lutat arbetsplan och denna postprocessor kan inte generera den strategi {strategy} som maskinen '{machine}' anger.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2526"/>
+      <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
+      <translation>{op} är på arbetsplanet '{plane}', som maskinen '{machine}' inte kan indexera till: {reason}. Dess rotationsgränser är {limits}.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2569"/>
+      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
+      <translation>Arbetsplanet '{plane}' anger '{fixture}' som sin uppspänning, vilket inte är ett arbetskoordinatsystem (G54-G59.9 eller G54.1 Pn).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3711"/>
+      <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
+      <translation>Rotationsaxlarna flyttas mellan operationer och egenskapen Pre-Rotary Move för maskinen '{machine}' är tom. Ange där rörelserna som för verktyget fritt från detaljen, i maskinkoordinater (till exempel G53 G0 Z0).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3731"/>
+      <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3747"/>
+      <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3795"/>
+      <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
+      <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3808"/>
+      <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3835"/>
+      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
+      <translation>Arbetsplanet '{plane}' anger '{fixture}' som sin uppspänning, vilket inte är ett arbetskoordinatsystem (G54-G59.9 eller G54.1 Pn). Postprocessorn kommer att neka den.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3847"/>
+      <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
+      <translation>Arbetsplanet '{plane}' väljer {fixture}, som också är en av uppspänningarna som jobbet upprepar programmet för. Inom varje repetition gäller planets val.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3992"/>
+      <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
+      <translation> (avmarkera Postprocessa utdata i den anpassade operationen eller sätt ”!” framför ett visst kommando)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4342"/>
+      <source>S parameter is required for a tapping operation</source>
+      <translation>S-parametern krävs för en gängningsoperation</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4350"/>
+      <source>S parameter must be &gt; 0 for a tapping operation</source>
+      <translation>S-parametern måste vara &gt; 0 för en gängningsoperation</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4581"/>
+      <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
+      <translation>{op} är på ett lutat arbetsplan. Den äldre postprocessorn '{post}' kan inte positionera en rotationsmaskin. Välj en postprocessor av aktuell typ.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="126"/>
@@ -10828,79 +10658,59 @@ The feed is pitch times spindle speed in either case</translation>
       <translation type="unfinished">&apos;{op}&apos; taps with {cmd} but commands no spindle speed; rigid tapping{mode} needs one</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
-      <source>Masso G3 post processor</source>
-      <translation>Masso G3-postprocessor</translation>
+      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
+      <source>Refactored SmoothieBoard post processor</source>
+      <translation>Omstrukturerad SmoothieBoard-postprocessor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
+      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
+      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
+      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
+      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
+      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
+      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
+      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
+      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
+      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
+      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
+      <source>Haas post processor</source>
+      <translation type="unfinished">Haas post processor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
+      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
+      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
+      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
+      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
       <source>Mach3_Mach4 post processor</source>
       <translation>Mach3_Mach4-postprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
-      <source>Marlin post processor</source>
-      <translation>Marlin-postprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
-      <source>Test post processor</source>
-      <translation>Testpostprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
-      <source>Centroid post processor</source>
-      <translation>Centroid-postprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
-      <source>Use Alternative Tool Change</source>
-      <translation>Använd alternativt verktygsbyte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="83"/>
-      <source>Use M0 instead of M6 for tool changes</source>
-      <translation>Använd M0 i stället för M6 vid verktygsbyte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
-      <source>Estlcam post processor</source>
-      <translation>Estlcam-postprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
-      <source>Grbl post processor</source>
-      <translation>Grbl-postprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
-      <source>Automatic Tool Changer</source>
-      <translation>Automatisk verktygsväxlare</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
-      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
-      <translation>Aktivera om maskinen har en automatisk verktygsväxlare. Om detta är inaktiverat pausas verktygsbyten för manuell åtgärd.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
-      <source>Automatic Spindle Control</source>
-      <translation>Automatisk spindelstyrning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
-      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
-      <translation>Aktivera om maskinen har automatisk styrning av spindelvarvtalet. Om detta är inaktiverat leder spindelkommandon till uppmaningar om manuell justering.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
-      <source>OpenSBP post processor for ShopBot controllers</source>
-      <translation>OpenSBP-postprocessor för ShopBot-styrenheter</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
-      <source>Refactored SmoothieBoard post processor</source>
-      <translation>Omstrukturerad SmoothieBoard-postprocessor</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="180"/>
@@ -10999,6 +10809,66 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Heidenhain Klartext-postprocessor</translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
+      <source>Masso G3 post processor</source>
+      <translation>Masso G3-postprocessor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
+      <source>Test post processor</source>
+      <translation>Testpostprocessor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
+      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
+      <translation>G-kod som infogas innan rotationsaxlarna flyttas och innan ett lutat arbetsplan riktas in med G53.1. Lägg de förflyttningar som för verktyget fritt från detaljen här, i maskinkoordinater: G53 G0 Z0 lyfter verktygsspetsen till maskinens Z-nollpunkt; med kinematiken i ändringsförslag #4374 för LinuxCNC parkerar G53.5 G0 Z0 Z-axelns glid oavsett vad huvudet gör. Om fältet lämnas tomt frigörs inte detaljen innan bordet vrids och rimlighetskontrollen meddelar det.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
+      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
+      <translation>Raden som riktar verktyget längs normalriktningen för ett angivet plan. Tomt betyder G53.1, som enbart flyttar rotationsaxlarna och låter verktygsspetsen svänga: G53.1 P1 eller P2 anger vilken av de två positionerna, Q1 låter bordet medverka. G53.6 behåller i stället verktygscentrumet där det är.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
+      <source>Path Blending Mode</source>
+      <translation>Läge för banutjämning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
+      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
+      <translation>Banutjämningsläge: EXACT_PATH (G61) följer den programmerade banan exakt, EXACT_STOP (G61.1) stannar vid slutet av varje programmerat segment och BLEND (G64) tillåter mjuk rörelse</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
+      <source>Blend Tolerance</source>
+      <translation>Tolerans för banutjämning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
+      <translation>Tolerans för BLEND-läge (P-värde): 0 = ingen angiven tolerans (G64), &gt;0 = angiven tolerans (G64 P-), i aktuella enheter</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
+      <source>Tilted work plane: kinematics select</source>
+      <translation>Lutat arbetsplan: val av kinematik</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
+      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
+      <translation>En rad som genereras efter inledningen när jobbet har en operation på ett lutat arbetsplan. G53.1 behöver en kinematiktyp vars referensramar beskriver maskinen. I en växlingsbar modul som börjar med identitetskinematik ska G12.1 P1 placeras här.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
+      <source>LinuxCNC post processor</source>
+      <translation>LinuxCNC-postprocessor</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="139"/>
       <source>Write G43 H&lt;tool&gt; after every tool change. A Delta applies the tool table&apos;s length with the T word; enable this only on a control set up for separate T and H codes.</source>
       <translation>Skriv G43 H&lt;tool&gt; efter varje verktygsbyte. En Delta tillämpar verktygstabellens längd med T-ordet. Aktivera detta endast på en styrning som är inställd för separata T- och H-koder.</translation>
@@ -11069,49 +10939,153 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Sekvensnummer skulle nå N{last}, men en Dynapath stannar vid N{max}. Stäng av radnummer, minska steget eller dela upp utdata.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
-      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
-      <translation>G-kod som infogas innan rotationsaxlarna flyttas och innan ett lutat arbetsplan riktas in med G53.1. Lägg de förflyttningar som för verktyget fritt från detaljen här, i maskinkoordinater: G53 G0 Z0 lyfter verktygsspetsen till maskinens Z-nollpunkt; med kinematiken i ändringsförslag #4374 för LinuxCNC parkerar G53.5 G0 Z0 Z-axelns glid oavsett vad huvudet gör. Om fältet lämnas tomt frigörs inte detaljen innan bordet vrids och rimlighetskontrollen meddelar det.</translation>
+      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
+      <source>Marlin post processor</source>
+      <translation>Marlin-postprocessor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
-      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
-      <translation>Raden som riktar verktyget längs normalriktningen för ett angivet plan. Tomt betyder G53.1, som enbart flyttar rotationsaxlarna och låter verktygsspetsen svänga: G53.1 P1 eller P2 anger vilken av de två positionerna, Q1 låter bordet medverka. G53.6 behåller i stället verktygscentrumet där det är.</translation>
+      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
+      <source>Grbl post processor</source>
+      <translation>Grbl-postprocessor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
-      <source>Path Blending Mode</source>
-      <translation>Läge för banutjämning</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
+      <source>Automatic Tool Changer</source>
+      <translation>Automatisk verktygsväxlare</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="134"/>
-      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
-      <translation>Banutjämningsläge: EXACT_PATH (G61) följer den programmerade banan exakt, EXACT_STOP (G61.1) stannar vid slutet av varje programmerat segment och BLEND (G64) tillåter mjuk rörelse</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
+      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
+      <translation>Aktivera om maskinen har en automatisk verktygsväxlare. Om detta är inaktiverat pausas verktygsbyten för manuell åtgärd.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="140"/>
-      <source>Blend Tolerance</source>
-      <translation>Tolerans för banutjämning</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
+      <source>Automatic Spindle Control</source>
+      <translation>Automatisk spindelstyrning</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="149"/>
-      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
-      <translation>Tolerans för BLEND-läge (P-värde): 0 = ingen angiven tolerans (G64), &gt;0 = angiven tolerans (G64 P-), i aktuella enheter</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
+      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
+      <translation>Aktivera om maskinen har automatisk styrning av spindelvarvtalet. Om detta är inaktiverat leder spindelkommandon till uppmaningar om manuell justering.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
-      <source>Tilted work plane: kinematics select</source>
-      <translation>Lutat arbetsplan: val av kinematik</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
+      <source>OpenSBP post processor for ShopBot controllers</source>
+      <translation>OpenSBP-postprocessor för ShopBot-styrenheter</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
-      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
-      <translation>En rad som genereras efter inledningen när jobbet har en operation på ett lutat arbetsplan. G53.1 behöver en kinematiktyp vars referensramar beskriver maskinen. I en växlingsbar modul som börjar med identitetskinematik ska G12.1 P1 placeras här.</translation>
+      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
+      <source>Centroid post processor</source>
+      <translation>Centroid-postprocessor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
-      <source>LinuxCNC post processor</source>
-      <translation>LinuxCNC-postprocessor</translation>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
+      <source>Use Alternative Tool Change</source>
+      <translation>Använd alternativt verktygsbyte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="83"/>
+      <source>Use M0 instead of M6 for tool changes</source>
+      <translation>Använd M0 i stället för M6 vid verktygsbyte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
+      <source>Estlcam post processor</source>
+      <translation>Estlcam-postprocessor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="105"/>
+      <source>Pierce Delay</source>
+      <translation>Fördröjning för genombränning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="112"/>
+      <source>Pierce delay in milliseconds to wait after torch ignites (M3) before starting movement</source>
+      <translation>Fördröjning i millisekunder efter att skärbrännaren tänds (M3) innan rörelsen börjar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="118"/>
+      <source>Cooling Delay</source>
+      <translation>Kylningsfördröjning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="125"/>
+      <source>Cooling delay in milliseconds to wait after torch extinguishes (M5) before movement</source>
+      <translation>Fördröjning i millisekunder efter att skärbrännaren släcks (M5) innan rörelsen börjar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="131"/>
+      <source>Marking Delay</source>
+      <translation>Markeringsfördröjning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="138"/>
+      <source>Marking delay in milliseconds to wait after torch ignites (M3) when making a mark</source>
+      <translation>Fördröjning i millisekunder efter att skärbrännaren tänds (M3) vid markering</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="143"/>
+      <source>Control Method For Cutter</source>
+      <translation>Styrmetod för skärverktyg</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="151"/>
+      <source>Z_Control: Torch ignites (M3) on Z- movement and extinguishes (M5) on Z+ movement.
+G0_Control: Torch ignites (M3) on change from G0 to G1 and extinguishes (M5) on G1 to G0.
+Spindle_Control: Any M3/M5 commands are output as-is.</source>
+      <translation>Z_Control: Brännaren tänds (M3) vid Z−-rörelse och släcks (M5) vid Z+-rörelse.
+G0_Control: Brännaren tänds (M3) vid växling från G0 till G1 och släcks (M5) vid G1 till G0.
+Spindle_Control: Alla M3/M5-kommandon skickas ut oförändrade.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="157"/>
+      <source>Force Rapid Feeds</source>
+      <translation>Tvinga snabbförflyttningshastigheter</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="163"/>
+      <source>Force rapid-feed speeds for all feed specified commands. Useful for dry runs to verify paths without cutting.</source>
+      <translation>Tvinga snabbförflyttningshastigheter för alla kommandon med angiven matning. Användbart vid torrkörning för att kontrollera banor utan skärning.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="169"/>
+      <source>Mark Entry Points Only</source>
+      <translation>Markera endast ingångspunkter</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="175"/>
+      <source>Mark first entry points only (for drilling prep). Skips cutting moves and only marks where the torch would pierce.</source>
+      <translation>Markera endast de första ingångspunkterna (för förberedelse av borrning). Hoppar över skärrörelser och markerar endast var skärbrännaren skulle tränga igenom.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="180"/>
+      <source>Strip Z Parameters</source>
+      <translation>Ta bort Z-parametrar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="184"/>
+      <source>Skips Z parameters from output should the machine not support them</source>
+      <translation>Utelämnar Z-parametrar från utdata om maskinen inte har stöd för dem</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="189"/>
+      <source>Strip F Parameters</source>
+      <translation>Ta bort F-parametrar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="193"/>
+      <source>Skips F parameters from output should the machine not support them</source>
+      <translation>Utelämnar F-parametrar från utdata om maskinen inte har stöd för dem</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
+      <source>Generic Sheet Cutting post processor</source>
+      <translation>Generisk postprocessor för plåtskärning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="419"/>
+      <source>Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</source>
+      <translation>Den adaptiva operationen kunde inte fastställa gränstråden. Har du valt basgeometri?</translation>
     </message>
     <message>
       <location filename="../../../Path/Base/Generator/leadinout.py" line="950"/>
@@ -11122,6 +11096,71 @@ The feed is pitch times spindle speed in either case</translation>
       <location filename="../../../Path/Base/Generator/leadinout.py" line="971"/>
       <source>Exceeded length in cutTravelBegin</source>
       <translation>Längden överskreds i cutTravelBegin</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/ballend.py" line="47"/>
+      <source>{0} {1}-flute ballend, {2} cutting edge</source>
+      <translation type="unfinished">{0} {1}-flute ballend, {2} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/radius.py" line="47"/>
+      <source>R{0} radius mill, {1} shank, {2}-flute</source>
+      <translation type="unfinished">R{0} radius mill, {1} shank, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/endmill.py" line="47"/>
+      <source>{0} {1}-flute endmill, {2} cutting edge</source>
+      <translation type="unfinished">{0} {1}-flute endmill, {2} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/drill.py" line="47"/>
+      <source>{0} drill, {1} tip, {2}-flute</source>
+      <translation type="unfinished">{0} drill, {1} tip, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/chamfer.py" line="47"/>
+      <source>{0} {1} chamfer bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} chamfer bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/vbit.py" line="47"/>
+      <source>{0} {1} v-bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} v-bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/probe.py" line="47"/>
+      <source>{0} probe, {1} length, {2} shaft</source>
+      <translation type="unfinished">{0} probe, {1} length, {2} shaft</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/bullnose.py" line="54"/>
+      <source>{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius</source>
+      <translation type="unfinished">{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/dovetail.py" line="47"/>
+      <source>{0} {1} dovetail bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} dovetail bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/tap.py" line="74"/>
+      <source>{0} {1} {2} tap, {3}-flute, {4} cutting edge</source>
+      <translation type="unfinished">{0} {1} {2} tap, {3}-flute, {4} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/threadmill.py" line="47"/>
+      <source>{0} thread mill, {1}-flute, {2} cutting angle</source>
+      <translation type="unfinished">{0} thread mill, {1}-flute, {2} cutting angle</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/slittingsaw.py" line="47"/>
+      <source>{0} slitting saw, {1} blade, {2}-flute</source>
+      <translation type="unfinished">{0} slitting saw, {1} blade, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="51"/>
+      <source>{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge</source>
+      <translation type="unfinished">{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge</translation>
     </message>
   </context>
   <context>
@@ -11228,9 +11267,19 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Automatisk definition av konvinkel tillåts endast för koniska ytor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="787"/>
+      <location filename="../../../Path/Op/Helix.py" line="382"/>
+      <source>OverrideProfileDiameter can not be less than tool diameter {0}</source>
+      <translation type="unfinished">OverrideProfileDiameter can not be less than tool diameter {0}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Helix.py" line="785"/>
       <source>Skipped hole at position %s</source>
       <translation>Hoppade över hål vid position %s</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Helix.py" line="877"/>
+      <source>Spiral outer radius {0} is equal or less than inner {1}</source>
+      <translation type="unfinished">Spiral outer radius {0} is equal or less than inner {1}</translation>
     </message>
   </context>
   <context>
@@ -11804,12 +11853,12 @@ Endast följande markeringar från en och samma modell tillåts:
   <context>
     <name>CAM_Vcarve</name>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="685"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="693"/>
       <source>VCarve requires an engraving cutter with a cutting edge angle</source>
       <translation>V-gravering kräver en graveringsfräs med en skärvinkel</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="691"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="699"/>
       <source>Engraver cutting edge angle must be &lt; 180 degrees.</source>
       <translation>Graveringsverktygets skärvinkel måste vara mindre än 180 grader.</translation>
     </message>
@@ -12047,25 +12096,15 @@ Flera operationer kan användas med identisk verktygsstyrning och identiskt kylv
       <translation>Postprocessar det valda jobbet</translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/Command.py" line="212"/>
+      <source>Post process not executed. Job not defined</source>
+      <translation type="unfinished">Post process not executed. Job not defined</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1542"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="176"/>
       <source>(Legacy post-processor)</source>
       <translation>(Äldre postprocessor)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3415"/>
-      <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
-      <translation>'{}' anger spindelhastigheten {} rpm, under maskinens lägsta värde {} rpm</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3427"/>
-      <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
-      <translation>'{}' anger spindelhastigheten {} rpm, över maskinens högsta värde {} rpm</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3451"/>
-      <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
-      <translation>Maskinen definierar {} verktygshuvuden. Spindelhastigheten kontrollerades inte mot deras gränser</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="197"/>
@@ -12075,13 +12114,28 @@ Flera operationer kan användas med identisk verktygsstyrning och identiskt kylv
 </translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/Processor.py" line="3612"/>
+      <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
+      <translation>'{}' anger spindelhastigheten {} rpm, under maskinens lägsta värde {} rpm</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3624"/>
+      <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
+      <translation>'{}' anger spindelhastigheten {} rpm, över maskinens högsta värde {} rpm</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3648"/>
+      <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
+      <translation>Maskinen definierar {} verktygshuvuden. Spindelhastigheten kontrollerades inte mot deras gränser</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="127"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1076"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1089"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1103"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1113"/>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1153"/>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1191"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1152"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1190"/>
       <source>Generate Output</source>
       <translation>Generera utdata</translation>
     </message>
@@ -12152,29 +12206,34 @@ Flera operationer kan användas med identisk verktygsstyrning och identiskt kylv
       <translation>Ingen postprocessor är konfigurerad för jobbet.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1154"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1114"/>
+      <source>Could not load post-processor &apos;{0}&apos;.</source>
+      <translation type="unfinished">Could not load post-processor &apos;{0}&apos;.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1153"/>
       <source>Post-processor returned no output.</source>
       <translation>Postprocessorn returnerade inga utdata.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1192"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1191"/>
       <source>Error during generation:
 {}</source>
       <translation>Fel under genereringen:
 {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1252"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1251"/>
       <source>Rename</source>
       <translation>Byt namn</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1340"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1339"/>
       <source>Select Output Folder</source>
       <translation>Välj utdatamapp</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1375"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1374"/>
       <source>{} error(s) while saving:
 {}</source>
       <translation>{} fel när filerna sparades:
@@ -12447,12 +12506,12 @@ Verktygsnummer för {}:</translation>
   <context>
     <name>CAM_OpActiveToggle</name>
     <message>
-      <location filename="../../../PathCommands.py" line="182"/>
+      <location filename="../../../PathCommands.py" line="181"/>
       <source>Toggle Operation</source>
       <translation>Aktivera/inaktivera operation</translation>
     </message>
     <message>
-      <location filename="../../../PathCommands.py" line="186"/>
+      <location filename="../../../PathCommands.py" line="185"/>
       <source>Toggles the active state of the operation</source>
       <translation>Växlar det aktiva tillståndet för operationen</translation>
     </message>
@@ -12460,12 +12519,12 @@ Verktygsnummer för {}:</translation>
   <context>
     <name>CAM_OperationCopy</name>
     <message>
-      <location filename="../../../PathCommands.py" line="252"/>
+      <location filename="../../../PathCommands.py" line="251"/>
       <source>Copy Operation</source>
       <translation>Kopiera operation</translation>
     </message>
     <message>
-      <location filename="../../../PathCommands.py" line="253"/>
+      <location filename="../../../PathCommands.py" line="252"/>
       <source>Copies the operation in the job</source>
       <translation>Kopierar operationen i jobbet</translation>
     </message>
@@ -12603,79 +12662,79 @@ Verktygsnummer för {}:</translation>
   <context>
     <name>ToolBitShape</name>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="42"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="34"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="34"/>
       <source>Cutting edge height</source>
       <translation>Skärlängd</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/drill.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="38"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
       <source>Diameter</source>
       <translation>Diameter</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="54"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="42"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="54"/>
       <source>Flutes</source>
       <translation>Antal skär</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="58"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="46"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="58"/>
       <source>Overall tool length</source>
       <translation>Verktygets totala längd</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
       <location filename="../../../Path/Tool/shape/models/vbit.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="68"/>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="60"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
       <source>Shank diameter</source>
       <translation>Skaftets diameter</translation>
     </message>
@@ -12685,15 +12744,15 @@ Verktygsnummer för {}:</translation>
       <translation>Halvklot</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="36"/>
       <source>Cutting edge angle</source>
       <translation>Vinkel på skäregg</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="60"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="66"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="60"/>
       <source>Tip diameter</source>
       <translation>Spetsdiameter</translation>
     </message>
@@ -12708,19 +12767,14 @@ Verktygsnummer för {}:</translation>
       <translation>Okänd anpassad form</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="36"/>
       <source>Crest height</source>
       <translation>Krönhöjd</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="40"/>
-      <source>Cutting diameter</source>
-      <translation>Skärdiameter</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="64"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="64"/>
       <source>Cutting angle</source>
       <translation>Skärvinkel</translation>
     </message>
@@ -12735,14 +12789,14 @@ Verktygsnummer för {}:</translation>
       <translation>Största diameter</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="52"/>
       <source>Neck diameter</source>
       <translation>Halsdiameter</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="64"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="56"/>
       <source>Neck length</source>
       <translation>Halslängd</translation>
     </message>
@@ -12833,6 +12887,11 @@ Verktygsnummer för {}:</translation>
       <translation>Gängtapp</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="40"/>
+      <source>Cutting diameter</source>
+      <translation>Skärdiameter</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="72"/>
       <source>Thread Mill</source>
       <translation>Gängfräs</translation>
@@ -12881,8 +12940,8 @@ Verktygsnummer för {}:</translation>
   <context>
     <name>ToolBitToolBitShapeShapeEndMill</name>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="58"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="58"/>
       <source>Shank diameter</source>
       <translation>Skaftets diameter</translation>
     </message>
@@ -13011,14 +13070,6 @@ Verktygsnummer för {}:</translation>
     </message>
   </context>
   <context>
-    <name>LibraryPropertyDialog</name>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/properties.py" line="80"/>
-      <source>Library Properties - {current_name or self.library.label}</source>
-      <translation>Biblioteksegenskaper - {current_name eller self.library.label}</translation>
-    </message>
-  </context>
-  <context>
     <name>Path_Tapping</name>
     <message>
       <location filename="../../../Path/Op/Tapping.py" line="157"/>
@@ -13050,1816 +13101,6 @@ Verktygsnummer för {}:</translation>
       <location filename="../../../InitGui.py" line="189"/>
       <source>Simulators</source>
       <translation>Simulatorer</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAMSimulator::GuiDisplay</name>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="39"/>
-      <source>Play simulation</source>
-      <translation>Spela upp simulering</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="53"/>
-      <source>Single step simulation</source>
-      <translation>Stega simuleringen</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="67"/>
-      <source>Decrease simulation speed</source>
-      <translation>Minska simuleringshastigheten</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="81"/>
-      <source>Increase simulation speed</source>
-      <translation>Öka simuleringshastigheten</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="98"/>
-      <source>x1</source>
-      <translation>x1</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="105"/>
-      <source>Reset camera</source>
-      <translation>Återställ kamera</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="119"/>
-      <source>Toggle view simulation/model</source>
-      <translation>Växla vy mellan simulering och modell</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="136"/>
-      <source>Toggle turn table animation</source>
-      <translation>Aktivera/inaktivera vridbordsanimation</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="153"/>
-      <source>Show/hide tool path</source>
-      <translation>Visa/dölj verktygsbana</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="170"/>
-      <source>Toggle ambient occlusion</source>
-      <translation>Växla omgivningsocklusion</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.cpp" line="99"/>
-      <source>x%1</source>
-      <translation>x%1</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SimulatorGL</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
-      <source>CAM Simulator</source>
-      <translation>CAM-simulator</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
-      <source>Simulates G-code on stock</source>
-      <translation>Simulerar G-kod på ämnet</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_QuickValidate</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
-      <source>Quick Validate</source>
-      <translation>Snabbvalidera</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
-      <source>Validates the CAM job for common issues without generating a full report</source>
-      <translation>Validerar CAM-jobbet för vanliga problem utan att skapa en fullständig rapport</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Workplane</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
-      <source>Work Plane</source>
-      <translation>Arbetsplan</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
-      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
-      <translation>Skapa ett namngivet arbetsplan i jobbet, från en vald plan yta eller vid jobbets origo. Operationer kan dela ett arbetsplan.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
-      <source>Name</source>
-      <translation>Namn</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PlanarSurface</name>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
-      <source>This operation requires OpenCamLib to be installed.</source>
-      <translation>Denna operation kräver att OpenCamLib är installerat.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
-      <source>Surface Scan</source>
-      <translation>Ytskanning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
-      <source>Waterline</source>
-      <translation>Vattenlinje</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
-      <source>Z-Level Hybrid</source>
-      <translation>Z-nivåhybrid</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
-      <source>BaseBoundBox</source>
-      <translation>Basens avgränsningsruta</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
-      <source>Stock</source>
-      <translation>Ämne</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
-      <source>Center of Boundary</source>
-      <translation>Gränsens mittpunkt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
-      <source>Custom</source>
-      <translation>Anpassad</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
-      <source>Conventional</source>
-      <translation>Motfräsning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
-      <source>Climb</source>
-      <translation>Medfräsning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
-      <source>Line</source>
-      <translation>Linje</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
-      <source>ZigZag</source>
-      <translation>Sicksack</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
-      <source>Circular</source>
-      <translation>Cirkelformad</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
-      <source>CircularZigZag</source>
-      <translation>Cirkulärt sicksackmönster</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
-      <source>Spiral</source>
-      <translation>Spiral</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
-      <source>Offset</source>
-      <translation>Förskjutning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
-      <source>None</source>
-      <translation>Inget</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
-      <source>Adaptive</source>
-      <translation>Adaptiv</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
-      <source>Grid</source>
-      <translation>Rutnät</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
-      <source>Single-pass</source>
-      <translation>En passering</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
-      <source>Multi-pass</source>
-      <translation>Flera passeringar</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
-      <source>Standard</source>
-      <translation>Standard</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
-      <source>High</source>
-      <translation>Hög</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
-      <source>Very High</source>
-      <translation>Mycket hög</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
-      <source>Ultra</source>
-      <translation>Ultra</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
-      <source>Collectively</source>
-      <translation>Gemensamt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
-      <source>Individually</source>
-      <translation>Individuellt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
-      <source>First</source>
-      <translation>Första</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
-      <source>Last</source>
-      <translation>Sista</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
-      <source>Only</source>
-      <translation>Endast</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
-      <source>Very Low</source>
-      <translation>Mycket låg</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
-      <source>Low</source>
-      <translation>Låg</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
-      <source>Mesh base objects are not supported with a rotated Workplane.</source>
-      <translation>Basobjekt av nättyp stöds inte med ett roterat arbetsplan.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
-      <source>No JOB</source>
-      <translation>Inget JOBB</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
-      <source>Error creating OCL cutter from tool parameters.</source>
-      <translation>Fel när OCL-skärverktyget skapades från verktygsparametrarna.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
-      <source>Planar Surface</source>
-      <translation>Planär ytbearbetning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
-      <source>Creates a Planar Surface operation from a model</source>
-      <translation>Skapar en operation för planär ytbearbetning från en modell</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Flute</name>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="293"/>
-      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
-</source>
-      <translation>Ytan verkar vara en ensam vägg i ett V-spår (dess centrumlinje sammanfaller med en ytkant). Välj båda väggarna i spåret eller välj kanten i spårets botten direkt.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="601"/>
-      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
-</source>
-      <translation>CAM_Flute: verktygsdiametern ({}) överskrider spårbredden ({}) – banan kan skära för mycket.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="630"/>
-      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
-</source>
-      <translation>CAM_Flute: V-fräsens halvvinkel ({:.1f}°) överskrider spårets halvvinkel ({:.1f}°). Flankerna kan träffa väggarna innan djupet nås.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="950"/>
-      <source>Selected edges do not form a single connected wire.
-</source>
-      <translation>De valda kanterna bildar inte en enda sammanhängande tråd.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1760"/>
-      <location filename="../../../Path/Op/Flute.py" line="1853"/>
-      <source>No depth to cut for: {}
-</source>
-      <translation>Inget skärdjup för: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1790"/>
-      <source>No passes computed for: {}
-</source>
-      <translation>Inga passeringar beräknades för: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1998"/>
-      <source>No base geometry selected for Flute operation.
-</source>
-      <translation>Ingen basgeometri är vald för räfflingsoperationen.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2005"/>
-      <source>StepDown must be greater than zero.
-</source>
-      <translation>StepDown måste vara större än noll.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2038"/>
-      <source>No valid faces or edges found in base geometry.
-</source>
-      <translation>Inga giltiga ytor eller kanter hittades i basgeometrin.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2127"/>
-      <source>Could not determine centerline for: {}
-</source>
-      <translation>Kunde inte fastställa centrumlinjen för: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
-      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
-      <translation>Tvångsvänd riktningen för detta segment (endast 2D-trådar).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
-      <source>Flute</source>
-      <translation>Räffling</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
-      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
-
-For a 3D face (or pair of faces forming a V-bottom), the path follows
-the face centerline.  For a flat (2D) wire, the path follows the wire
-itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
-Both cases step down in multiple passes to final depth.
-
-Supported tool types: flat, bull-nose, V-bit.</source>
-      <translation>Skapa en räffelbana med ramp från en vald bottenyta eller plan tråd.
-
-För en 3D-yta (eller ett par ytor som bildar en V-botten) följer banan
-ytans centrumlinje. För en plan (2D) tråd följer banan själva tråden,
-med Z-rampens form styrd av inställningarna Fluting/Ramp Type.
-I båda fallen går verktyget ned i flera passeringar till slutdjupet.
-
-Verktygstyper som stöds: pinnfräs med plan ände, hörnradiefräs och V-fräs.</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MillFacing</name>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
-      <source>New property added to</source>
-      <translation>Ny egenskap tillagd i</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
-      <source>Check default value(s).</source>
-      <translation>Kontrollera standardvärde(n).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
-      <source>Climb</source>
-      <translation>Medfräsning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
-      <source>Conventional</source>
-      <translation>Motfräsning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
-      <source>ZigZag</source>
-      <translation>Sicksack</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
-      <source>Bidirectional</source>
-      <translation>Dubbelriktad</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
-      <source>Directional</source>
-      <translation>Enkelriktad</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
-      <source>Spiral Circular</source>
-      <translation>Cirkulär spiral</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
-      <source>Spiral Rectangular</source>
-      <translation>Rektangulär spiral</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
-      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
-      <translation>%s: Skapar en tom verktygsbana. Kontrollera förlängningar och verktygsdiameter.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
-      <source>Mill Facing</source>
-      <translation>Planfräsning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
-      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
-      <translation>Skapa en planfräsningsoperation för att bearbeta ämnets övre yta</translation>
-    </message>
-  </context>
-  <context>
-    <name>Waterline</name>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1399"/>
-      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
-      <translation>: Endast steg under modellens övre yta bearbetas.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Pocket_Shape</name>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
-      <source>Pocket_Shape can not process open wire.
-You can enable feature Close Open Path</source>
-      <translation>Pocket_Shape kan inte bearbeta en öppen tråd.
-Du kan aktivera funktionen Close Open Path</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
-      <source>Processing vertical faces was failed</source>
-      <translation>Bearbetningen av vertikala ytor misslyckades</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
-      <source>Processing vertical faces was failed.
-You can enable feature Close Open Path</source>
-      <translation>Bearbetningen av vertikala ytor misslyckades.
-Du kan aktivera funktionen Close Open Path</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_RotarySurface</name>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="112"/>
-      <source>New property added to</source>
-      <translation>Ny egenskap tillagd i</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="114"/>
-      <source>Check default value(s).</source>
-      <translation>Kontrollera standardvärde(n).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="243"/>
-      <source>Climb</source>
-      <translation>Medfräsning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
-      <source>Conventional</source>
-      <translation>Motfräsning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="247"/>
-      <source>Spiral</source>
-      <translation>Spiral</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
-      <source>Parallel</source>
-      <translation>Parallell</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
-      <source>Rings</source>
-      <translation>Ringar</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="252"/>
-      <source>Surface Speed</source>
-      <translation>Ythastighet</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
-      <source>Axial Only</source>
-      <translation>Endast axiellt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
-      <source>Rotary Surface</source>
-      <translation>Roterande ytbearbetning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
-      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
-      <translation>Kontinuerlig fyraxlig ytbearbetning av en detalj monterad på en enda rotationsaxel.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
-      <source>Tool controller not selected for operation %s</source>
-      <translation>Ingen verktygsstyrning har valts för operationen %s</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
-      <source>Path from Shape</source>
-      <translation>Bana från form</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
-      <source>Creates path from selected shapes with tool controller</source>
-      <translation>Skapar en bana från valda former med en verktygsstyrning</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SetStartPoint</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
-      <source>Start Point Selection</source>
-      <translation>Val av startpunkt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
-      <source>Selects the start point</source>
-      <translation>Väljer startpunkten</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_ToolBitDock</name>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
-      <source>Add Toolbit…</source>
-      <translation>Lägg till verktygsdefinition…</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
-      <source>Opens the toolbit selection dialog</source>
-      <translation>Öppnar dialogrutan för att välja verktygsdefinition</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_FeedsSpeeds</name>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
-      <source>Suggest Feeds &amp; Speeds</source>
-      <translation>Föreslå matningar och varvtal</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
-      <source>(no tool)</source>
-      <translation>(inget verktyg)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
-      <source>Tool:</source>
-      <translation>Verktyg:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>(none — generic resolution)</source>
-      <translation>(ingen – generell lösning)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>Material:</source>
-      <translation>Material:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
-      <source>(any)</source>
-      <translation>(valfritt)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
-      <source>Op type:</source>
-      <translation>Operationstyp:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
-      <source>Apply preset:</source>
-      <translation>Tillämpa förinställning:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
-      <source>Suggestion</source>
-      <translation>Förslag</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
-      <source>Source:</source>
-      <translation>Källa:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
-      <source>Confidence:</source>
-      <translation>Tillförlitlighet:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
-      <source>Current</source>
-      <translation>Nuvarande</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
-      <source>Suggested</source>
-      <translation>Föreslaget</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
-      <source>Δ</source>
-      <translation>Δ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
-      <source>Auto (use resolver)</source>
-      <translation>Automatiskt (använd lösaren)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
-      <source>No suggestion available</source>
-      <translation>Inget förslag tillgängligt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
-      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
-      <translation>Ingen matchande förinställning för verktyget. Öppna verktyget från biblioteket för att lägga till förinställningar.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
-      <source>Choose material</source>
-      <translation>Välj material</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
-      <source>e.g. &apos;Aluminum aggressive&apos;</source>
-      <translation>t.ex. &apos;Aggressiv aluminium&apos;</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
-      <source>(none)</source>
-      <translation>(ingen)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
-      <source>Name required</source>
-      <translation>Namn krävs</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
-      <source>Give the preset a name.</source>
-      <translation>Ge förinställningen ett namn.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
-      <source>Duplicate preset</source>
-      <translation>Förinställningen finns redan</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
-      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
-      <translation>Verktyget har redan en förinställning med namnet &apos;%s&apos; för detta material och denna typ av operation.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
-      <source>Name</source>
-      <translation>Namn</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
-      <source>Material</source>
-      <translation>Material</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
-      <source>Op type</source>
-      <translation>Operationstyp</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
-      <source>Surface speed</source>
-      <translation>Skärhastighet</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
-      <source>Chipload</source>
-      <translation>Matning per tand</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
-      <source>Notes</source>
-      <translation>Anteckningar</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
-      <source>Add preset</source>
-      <translation>Lägg till förinställning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
-      <source>Edit</source>
-      <translation>Redigera</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
-      <source>Copy</source>
-      <translation>Kopiera</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
-      <source>Delete</source>
-      <translation>Ta bort</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
-      <source>(any material)</source>
-      <translation>(valfritt material)</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PostSelected</name>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="356"/>
-      <source>Post Process Selected</source>
-      <translation>Postprocessa markerade</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="360"/>
-      <source>Post Processes the selected operations</source>
-      <translation>Postprocessar de valda operationerna</translation>
-    </message>
-  </context>
-  <context>
-    <name>MirrorDressup</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
-      <source>No base operation</source>
-      <translation>Ingen basoperation</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>Basobjektet &apos;%s&apos; är inte härlett från Path::Feature</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>Basoperationen &apos;%s&apos; har en tom bana</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupMirror</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
-      <source>Mirror</source>
-      <translation>Spegla</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
-      <source>Creates mirror of a selected path</source>
-      <translation>Skapar en spegling av en vald bana</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
-      <source>The selected object is not a path</source>
-      <translation>Det valda objektet är inte en bana</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
-      <source>Select a profile object</source>
-      <translation>Välj ett profilobjekt</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPathBoundary2</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
-      <source>Boundary model missing</source>
-      <translation>Gränsmodell saknas</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
-      <source>Boundary has no shape</source>
-      <translation>Gränsen saknar form</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
-      <source>Boundary shape is not a solid</source>
-      <translation>Gränsformen är inte en solid</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
-      <source>No path with such boundary</source>
-      <translation>Ingen verktygsbana med en sådan gräns</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
-      <source>The selected object is not a path</source>
-      <translation>Det valda objektet är inte en bana</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
-      <source>Select a profile object</source>
-      <translation>Välj ett profilobjekt</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
-      <source>Boundary2</source>
-      <translation>Gräns 2</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
-      <source>Creates a boundary dress-up from a selected toolpath</source>
-      <translation>Skapar en gränsmodifiering från en vald verktygsbana</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPlungeMilling</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
-      <source>No base operation</source>
-      <translation>Ingen basoperation</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>Basobjektet &apos;%s&apos; är inte härlett från Path::Feature</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>Basoperationen &apos;%s&apos; har en tom bana</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
-      <source>Negative or zero stepover</source>
-      <translation>Sidsteget är negativt eller noll</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
-      <source>Plunge Milling</source>
-      <translation>Dykfräsning</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
-      <source>Creates plunge milling for a selected path</source>
-      <translation>Skapar dykfräsning för en vald bana</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
-      <source>The selected object is not a path</source>
-      <translation>Det valda objektet är inte en bana</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
-      <source>Select a profile object</source>
-      <translation>Välj ett profilobjekt</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MachineImport</name>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
-      <source>Imported:</source>
-      <translation>Importerat:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
-      <source>Assumed (please review):</source>
-      <translation>Antaget (granska):</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
-      <source>Not imported:</source>
-      <translation>Inte importerat:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
-      <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
-      <translation>Rotationsaxlarna har kopplats ihop till en {label}-konfiguration. Probe-dokumentet beskriver inte hur rotationsaxlarna är monterade. Granska roller och kedjeordning.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
-      <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
-      <translation>Rotationsaxeln {letter} antas vara en bordsrotationsaxel. Granska dess roll.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
-      <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
-      <translation>Rotationsaxlarna {letters} saknar standardkoppling i kedjan. Tilldela roller och överordnade axlar i redigeraren.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
-      <source>Imported from MTConnect probe</source>
-      <translation>Importerad från MTConnects probe-dokument</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
-      <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
-      <translation>Den linjära komponenten ”{name}” är inte en känd axel.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
-      <source>Linear axis {letter}{detail}</source>
-      <translation>Linjär axel {letter}{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
-      <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
-      <translation>Den roterande komponenten ”{name}” är varken en A/B/C-axel eller en spindel.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
-      <source>Rotary axis {letter}{detail}</source>
-      <translation>Rotationsaxel {letter}{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
-      <source>Spindle{detail}</source>
-      <translation>Spindel{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
-      <source>Additional spindles found; only the first was imported.</source>
-      <translation>Fler spindlar hittades; endast den första importerades.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
-      <source>No spindle described by the probe; a default rotary toolhead was added.</source>
-      <translation>Probe-dokumentet beskriver ingen spindel. Ett roterande verktygshuvud med standardinställningar lades till.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
-      <source>Axis velocities are not published by this machine; defaults were used.</source>
-      <translation>Maskinen publicerar inte axelhastigheter; standardvärden användes.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
-      <source>Import assumptions:</source>
-      <translation>Antaganden vid import:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
-      <source>Only http and https URLs are supported.</source>
-      <translation>Endast HTTP- och HTTPS-URL:er stöds.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
-      <source>Import Machine from MTConnect</source>
-      <translation>Importera maskin från MTConnect</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
-      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
-      <translation>Ange URL:en till maskinens MTConnect-agent (till exempel http://machine:5000/probe) eller välj en sparad XML-fil med maskinbeskrivning (probe).</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
-      <source>Select a probe XML file</source>
-      <translation>Välj en XML-fil med maskinbeskrivning (probe)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
-      <source>Import</source>
-      <translation>Importera</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
-      <source>Select Probe XML File</source>
-      <translation>Välj XML-fil med maskinbeskrivning (probe)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
-      <source>XML files (*.xml);;All files (*)</source>
-      <translation>XML-filer (*.xml);;Alla filer (*)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
-      <source>Select Device</source>
-      <translation>Välj enhet</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
-      <source>This agent describes several machines:</source>
-      <translation>Den här agenten beskriver flera maskiner:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
-      <source>Import Failed</source>
-      <translation>Importen misslyckades</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
-      <source>Machine Imported</source>
-      <translation>Maskinen har importerats</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
-      <source>The machine was imported. Review it in the editor.
-
-{summary}</source>
-      <translation>Maskinen importerades. Granska den i redigeraren.
-
-{summary}</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MachineEditor</name>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
-      <source>Main Options</source>
-      <translation>Huvudalternativ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1151"/>
-      <source>Metric</source>
-      <translation>Metriska måttenheter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1152"/>
-      <source>Imperial</source>
-      <translation>Brittiska måttenheter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1154"/>
-      <source>Units</source>
-      <translation>Enheter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
-      <source>Output Header</source>
-      <translation>Mata ut rubrik</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
-      <source>Output Tool Length Offset (G43)</source>
-      <translation>Mata ut verktygslängdskompensering (G43)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
-      <source>Enable Remote Posting</source>
-      <translation>Aktivera fjärröverföring</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
-      <source>Header Options</source>
-      <translation>Rubrikalternativ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
-      <source>Comment Options</source>
-      <translation>Kommentarsalternativ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
-      <source>Formatting Options</source>
-      <translation>Formateringsalternativ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
-      <source>Precision Options</source>
-      <translation>Precisionsalternativ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
-      <source>Duplicate Output Options</source>
-      <translation>Alternativ för duplicerade utdata</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
-      <source>Processing Options</source>
-      <translation>Bearbetningsalternativ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
-      <source>Include Blank Lines</source>
-      <translation>Inkludera tomma rader</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="119"/>
-      <source>Path Labels</source>
-      <translation>Banetiketter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="120"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="168"/>
-      <source>Include Machine Name</source>
-      <translation>Inkludera maskinnamn</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="121"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="122"/>
-      <source>Output Duplicate Axis Values</source>
-      <translation>Mata ut duplicerade axelvärden</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="123"/>
-      <source>Adaptive Output</source>
-      <translation>Adaptiva utdata</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="124"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="187"/>
-      <source>Axis Precision</source>
-      <translation>Axelprecision</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="125"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="188"/>
-      <source>Feed Precision</source>
-      <translation>Matningsprecision</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="126"/>
-      <source>Toolhead Decimals</source>
-      <translation>Decimaler för verktygshuvud</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="127"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="175"/>
-      <source>Comment Symbol</source>
-      <translation>Kommentarsymbol</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="128"/>
-      <source>Modal Output (Suppress Repeats)</source>
-      <translation>Modal utmatning (undertryck upprepningar)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="129"/>
-      <source>Translate Drill Cycles</source>
-      <translation>Omvandla borrningscykler</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="130"/>
-      <source>Translate Rapid Moves</source>
-      <translation>Omvandla snabbförflyttningar</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="131"/>
-      <source>Split Arcs</source>
-      <translation>Dela bågar</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="134"/>
-      <source>XY Before Z After Tool Change</source>
-      <translation>XY före Z efter verktygsbyte</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="135"/>
-      <source>Show Editor After Generation</source>
-      <translation>Visa redigeraren efter generering</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="136"/>
-      <source>List Tools in Preamble</source>
-      <translation>Lista verktyg i inledningen</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="137"/>
-      <source>Show Machine Units</source>
-      <translation>Visa maskinenheter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="138"/>
-      <source>Show Operation Labels</source>
-      <translation>Visa operationsetiketter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="139"/>
-      <source>Output T Before M6</source>
-      <translation>Mata ut T före M6</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="140"/>
-      <source>Chipbreaking Amount (mm)</source>
-      <translation>Spånbrytningssträcka (mm)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="141"/>
-      <source>Toolhead Wait Time (seconds)</source>
-      <translation>Väntetid för verktygshuvud (sekunder)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="142"/>
-      <source>Post Processor</source>
-      <translation>Postprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="143"/>
-      <source>Post Processor Arguments</source>
-      <translation>Postprocessorargument</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
-      <source>Use Tool Length Offset</source>
-      <translation>Använd verktygslängdskompensering</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
-      <source>Stop Toolhead for Tool Change</source>
-      <translation>Stoppa verktygshuvudet vid verktygsbyte</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="152"/>
-      <source>Enable Coolant</source>
-      <translation>Aktivera kylmedel</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="155"/>
-      <source>Enable Machine-Specific Commands</source>
-      <translation>Aktivera maskinspecifika kommandon</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
-      <source>Output Units</source>
-      <translation>Utdataenheter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
-      <source>Include Date</source>
-      <translation>Inkludera datum</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="166"/>
-      <source>Include Description</source>
-      <translation>Inkludera beskrivning</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="167"/>
-      <source>Include Document Name</source>
-      <translation>Inkludera dokumentnamn</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="169"/>
-      <source>Include Project File</source>
-      <translation>Inkludera projektfil</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="170"/>
-      <source>Include Units</source>
-      <translation>Inkludera enheter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="171"/>
-      <source>Include Tool List</source>
-      <translation>Inkludera verktygslista</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="172"/>
-      <source>Include Fixture List</source>
-      <translation>Inkludera fixturlista</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="174"/>
-      <source>Enable Comments</source>
-      <translation>Aktivera kommentarer</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="176"/>
-      <source>Include Operation Labels</source>
-      <translation>Inkludera operationsetiketter</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="178"/>
-      <source>Output bCNC Comments</source>
-      <translation>Mata ut bCNC-kommentarer</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="180"/>
-      <source>Line Numbers</source>
-      <translation>Radnummer</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="181"/>
-      <source>Line Number Start</source>
-      <translation>Startnummer för rader</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="182"/>
-      <source>Line Number Prefix</source>
-      <translation>Prefix för radnummer</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="183"/>
-      <source>Line Increment</source>
-      <translation>Radsteg</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="184"/>
-      <source>Command Space</source>
-      <translation>Mellanslag mellan kommandon</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="185"/>
-      <source>End of Line Chars</source>
-      <translation>Radslutstecken</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="189"/>
-      <source>Toolhead Precision</source>
-      <translation>Precision för verktygshuvud</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="191"/>
-      <source>Duplicate Commands</source>
-      <translation>Duplicera kommandon</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="192"/>
-      <source>Duplicate Parameters</source>
-      <translation>Duplicera parametrar</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="194"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1163"/>
-      <source>Kinematics</source>
-      <translation>Kinematik</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="195"/>
-      <source>Base Frame</source>
-      <translation>Baskoordinatsystem</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="196"/>
-      <source>Origin</source>
-      <translation>Origo</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="197"/>
-      <source>Orientation Quaternion</source>
-      <translation>Orienteringskvaternion</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="198"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
-      <source>TCP Supported</source>
-      <translation>TCP stöds</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
-      <source>Rotation Strategy</source>
-      <translation>Rotationsstrategi</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
-      <source>Kinematics Notes</source>
-      <translation>Kinematikanmärkningar</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1357"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1506"/>
-      <source>Role</source>
-      <translation>Roll</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="203"/>
-      <source>Parent Axis</source>
-      <translation>Överordnad axel</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1381"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1530"/>
-      <source>Sequence</source>
-      <translation>Sekvens</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1468"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1610"/>
-      <source>Joint Origin</source>
-      <translation>Ledens origo</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="206"/>
-      <source>Joint Axis</source>
-      <translation>Ledaxel</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1623"/>
-      <source>Solution Preference</source>
-      <translation>Föredragen lösning</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1631"/>
-      <source>Allow Flip</source>
-      <translation>Tillåt vändning</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
-      <source>Wrap Strategy</source>
-      <translation>Hantering av vinkelomslag</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="395"/>
-      <source>Custom Machine</source>
-      <translation>Anpassad maskin</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="400"/>
-      <source>2-Axis Lathe (X, Z)</source>
-      <translation>2-axlig svarv (X, Z)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="405"/>
-      <source>3-Axis Mill (XYZ)</source>
-      <translation>3-axlig fräs (XYZ)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="410"/>
-      <source>4-Axis Mill (XYZ + A)</source>
-      <translation>4-axlig fräs (XYZ + A)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="415"/>
-      <source>4-Axis Mill (XYZ + B)</source>
-      <translation>4-axlig fräs (XYZ + B)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="420"/>
-      <source>5-Axis Mill (XYZ + A, C)</source>
-      <translation>5-axlig fräs (XYZ + A, C)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="425"/>
-      <source>5-Axis Mill (XYZ + B, C)</source>
-      <translation>5-axlig fräs (XYZ + B, C)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="466"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="681"/>
-      <source>Machine Editor</source>
-      <translation>Maskinredigerare</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="482"/>
-      <source>Machine</source>
-      <translation>Maskin</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="487"/>
-      <source>Toolheads</source>
-      <translation>Verktygshuvuden</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="492"/>
-      <source>Postprocessor</source>
-      <translation>Postprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="497"/>
-      <source>Options</source>
-      <translation>Alternativ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="524"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2450"/>
-      <source>Edit as Text</source>
-      <translation>Redigera som text</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="528"/>
-      <source>Validate</source>
-      <translation>Validera</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="535"/>
-      <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
-      <translation>Kontrollera maskinen för problem som hindrar den från att läsas in eller gör att inställningar ignoreras utan meddelande</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="545"/>
-      <source>Save</source>
-      <translation>Spara</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="548"/>
-      <source>Close</source>
-      <translation>Stäng</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="850"/>
-      <source>Remove Toolhead</source>
-      <translation>Ta bort verktygshuvud</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="851"/>
-      <source>Remove toolhead? This action cannot be undone.</source>
-      <translation>Ta bort verktygshuvudet? Åtgärden kan inte ångras.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="910"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1044"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1127"/>
-      <source>Custom</source>
-      <translation>Anpassad</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="958"/>
-      <source>Community-maintained machine definitions are available in the Machines addon.</source>
-      <translation>Maskindefinitioner som underhålls av gemenskapen finns i tillägget Machines.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="959"/>
-      <source>Open Addon Manager</source>
-      <translation>Öppna tilläggshanteraren</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="960"/>
-      <source>Do not show again</source>
-      <translation>Visa inte igen</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1052"/>
-      <source>Template Load Error</source>
-      <translation>Fel vid inläsning av mall</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1053"/>
-      <source>Could not load template</source>
-      <translation>Kunde inte läsa in mallen</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1110"/>
-      <source>Name</source>
-      <translation>Namn</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1133"/>
-      <source>Load settings from an existing machine template</source>
-      <translation>Läs in inställningar från en befintlig maskinmall</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1134"/>
-      <source>Template</source>
-      <translation>Mall</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1144"/>
-      <source>Manufacturer</source>
-      <translation>Tillverkare</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1148"/>
-      <source>Description</source>
-      <translation>Beskrivning</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1160"/>
-      <source>Type</source>
-      <translation>Typ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
-      <source>Not declared</source>
-      <translation>Inte deklarerad</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1179"/>
-      <source>Dynamic work offset (DWO)</source>
-      <translation>Dynamisk arbetsförskjutning (DWO)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1180"/>
-      <source>Tilted work plane (TWP)</source>
-      <translation>Lutat arbetsplan (TWP)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
-      <source>Post transform (not available yet)</source>
-      <translation>Eftertransformering (inte tillgängligt ännu)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
-      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation>Hur styrsystemet kör en operation på ett lutat arbetsplan. DWO: postprocessorn styr rotationsaxlarna och styrsystemet tillämpar sina pivotförskjutningar. TWP: postprocessorn deklarerar planet och styrsystemet positionerar rotationsaxlarna. En maskin med rotationsaxlar utan strategi kan inte postprocessa en sådan operation. Kommandot som används för att deklarera planet kommer från postprocessorn.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
-      <source>Notes</source>
-      <translation>Anteckningar</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1218"/>
-      <source>Axes</source>
-      <translation>Axlar</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1246"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1247"/>
-      <source>Add Toolhead</source>
-      <translation>Lägg till verktygshuvud</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1372"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1521"/>
-      <source>Parent</source>
-      <translation>Överordnad</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1399"/>
-      <source>Direction</source>
-      <translation>Riktning</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1410"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1538"/>
-      <source>Min Limit</source>
-      <translation>Nedre gräns</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1420"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1545"/>
-      <source>Max Limit</source>
-      <translation>Övre gräns</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1554"/>
-      <source>Max Velocity</source>
-      <translation>Maximal hastighet</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1572"/>
-      <source>Rotation Axis</source>
-      <translation>Rotationsaxel</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1641"/>
-      <source>Prefer Positive</source>
-      <translation>Föredra positivt</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2019"/>
-      <source>Postprocessor Selection</source>
-      <translation>Val av postprocessor</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2029"/>
-      <source>Select the postprocessor file for this machine</source>
-      <translation>Välj postprocessorfil för maskinen</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2055"/>
-      <source>Post Processor:</source>
-      <translation>Postprocessor:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2061"/>
-      <source>Postprocessor Configuration</source>
-      <translation>Postprocessorkonfiguration</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2455"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2617"/>
-      <source>JSON Error</source>
-      <translation>JSON-fel</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2456"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2513"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2618"/>
-      <source>Invalid JSON: {}</source>
-      <translation>Ogiltig JSON: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2461"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2480"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2624"/>
-      <source>Error</source>
-      <translation>Fel</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2462"/>
-      <source>Failed to parse data: {}</source>
-      <translation>Det gick inte att tolka data: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
-      <source>Edit as Form</source>
-      <translation>Redigera som formulär</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
-      <source>Failed to generate JSON: {}</source>
-      <translation>Kunde inte generera JSON: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2512"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2519"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
-      <source>Validation</source>
-      <translation>Validering</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
-      <source>This machine does not load: {}</source>
-      <translation>Maskinen kan inte läsas in: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
-      <source>No problems found.</source>
-      <translation>Inga problem hittades.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
-      <source>{} error(s) and {} warning(s) found.</source>
-      <translation>{} fel och {} varningar hittades.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
-      <source>{} warning(s) found.</source>
-      <translation>{} varningar hittades.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
-      <source>Duplicate Machine Name</source>
-      <translation>Maskinnamnet används redan</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2595"/>
-      <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
-      <translation>Det finns redan en maskin med namnet &apos;{}&apos;. Välj ett annat namn.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2625"/>
-      <source>Failed to save: {}</source>
-      <translation>Kunde inte spara: {}</translation>
     </message>
   </context>
   <context>
@@ -15196,6 +13437,1833 @@ Du kan aktivera funktionen Close Open Path</translation>
       <location filename="../panels/DlgPostProcess.ui" line="562"/>
       <source>Note</source>
       <translation>Anteckning</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MachineImport</name>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
+      <source>Only http and https URLs are supported.</source>
+      <translation>Endast HTTP- och HTTPS-URL:er stöds.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
+      <source>Import Machine from MTConnect</source>
+      <translation>Importera maskin från MTConnect</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
+      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
+      <translation>Ange URL:en till maskinens MTConnect-agent (till exempel http://machine:5000/probe) eller välj en sparad XML-fil med maskinbeskrivning (probe).</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
+      <source>Select a probe XML file</source>
+      <translation>Välj en XML-fil med maskinbeskrivning (probe)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
+      <source>Import</source>
+      <translation>Importera</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
+      <source>Select Probe XML File</source>
+      <translation>Välj XML-fil med maskinbeskrivning (probe)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
+      <source>XML files (*.xml);;All files (*)</source>
+      <translation>XML-filer (*.xml);;Alla filer (*)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
+      <source>Select Device</source>
+      <translation>Välj enhet</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
+      <source>This agent describes several machines:</source>
+      <translation>Den här agenten beskriver flera maskiner:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
+      <source>Import Failed</source>
+      <translation>Importen misslyckades</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
+      <source>Machine Imported</source>
+      <translation>Maskinen har importerats</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
+      <source>The machine was imported. Review it in the editor.
+
+{summary}</source>
+      <translation>Maskinen importerades. Granska den i redigeraren.
+
+{summary}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
+      <source>Imported:</source>
+      <translation>Importerat:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
+      <source>Assumed (please review):</source>
+      <translation>Antaget (granska):</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
+      <source>Not imported:</source>
+      <translation>Inte importerat:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
+      <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
+      <translation>Rotationsaxlarna har kopplats ihop till en {label}-konfiguration. Probe-dokumentet beskriver inte hur rotationsaxlarna är monterade. Granska roller och kedjeordning.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
+      <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
+      <translation>Rotationsaxeln {letter} antas vara en bordsrotationsaxel. Granska dess roll.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
+      <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
+      <translation>Rotationsaxlarna {letters} saknar standardkoppling i kedjan. Tilldela roller och överordnade axlar i redigeraren.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
+      <source>Imported from MTConnect probe</source>
+      <translation>Importerad från MTConnects probe-dokument</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
+      <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
+      <translation>Den linjära komponenten ”{name}” är inte en känd axel.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
+      <source>Linear axis {letter}{detail}</source>
+      <translation>Linjär axel {letter}{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
+      <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
+      <translation>Den roterande komponenten ”{name}” är varken en A/B/C-axel eller en spindel.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
+      <source>Rotary axis {letter}{detail}</source>
+      <translation>Rotationsaxel {letter}{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
+      <source>Spindle{detail}</source>
+      <translation>Spindel{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
+      <source>Additional spindles found; only the first was imported.</source>
+      <translation>Fler spindlar hittades; endast den första importerades.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
+      <source>No spindle described by the probe; a default rotary toolhead was added.</source>
+      <translation>Probe-dokumentet beskriver ingen spindel. Ett roterande verktygshuvud med standardinställningar lades till.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
+      <source>Axis velocities are not published by this machine; defaults were used.</source>
+      <translation>Maskinen publicerar inte axelhastigheter; standardvärden användes.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
+      <source>Import assumptions:</source>
+      <translation>Antaganden vid import:</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MachineEditor</name>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
+      <source>Main Options</source>
+      <translation>Huvudalternativ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1169"/>
+      <source>Metric</source>
+      <translation>Metriska måttenheter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1170"/>
+      <source>Imperial</source>
+      <translation>Brittiska måttenheter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
+      <source>Units</source>
+      <translation>Enheter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
+      <source>Output Header</source>
+      <translation>Mata ut rubrik</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
+      <source>Output Tool Length Offset (G43)</source>
+      <translation>Mata ut verktygslängdskompensering (G43)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
+      <source>Enable Remote Posting</source>
+      <translation>Aktivera fjärröverföring</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
+      <source>Header Options</source>
+      <translation>Rubrikalternativ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
+      <source>Comment Options</source>
+      <translation>Kommentarsalternativ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
+      <source>Formatting Options</source>
+      <translation>Formateringsalternativ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
+      <source>Precision Options</source>
+      <translation>Precisionsalternativ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
+      <source>Duplicate Output Options</source>
+      <translation>Alternativ för duplicerade utdata</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
+      <source>Processing Options</source>
+      <translation>Bearbetningsalternativ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
+      <source>Include Blank Lines</source>
+      <translation>Inkludera tomma rader</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="119"/>
+      <source>Path Labels</source>
+      <translation>Banetiketter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="120"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="168"/>
+      <source>Include Machine Name</source>
+      <translation>Inkludera maskinnamn</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="121"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="122"/>
+      <source>Output Duplicate Axis Values</source>
+      <translation>Mata ut duplicerade axelvärden</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="123"/>
+      <source>Adaptive Output</source>
+      <translation>Adaptiva utdata</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="124"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="187"/>
+      <source>Axis Precision</source>
+      <translation>Axelprecision</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="125"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="188"/>
+      <source>Feed Precision</source>
+      <translation>Matningsprecision</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="126"/>
+      <source>Toolhead Decimals</source>
+      <translation>Decimaler för verktygshuvud</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="127"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="175"/>
+      <source>Comment Symbol</source>
+      <translation>Kommentarsymbol</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="128"/>
+      <source>Modal Output (Suppress Repeats)</source>
+      <translation>Modal utmatning (undertryck upprepningar)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="129"/>
+      <source>Translate Drill Cycles</source>
+      <translation>Omvandla borrningscykler</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="130"/>
+      <source>Translate Rapid Moves</source>
+      <translation>Omvandla snabbförflyttningar</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="131"/>
+      <source>Split Arcs</source>
+      <translation>Dela bågar</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="134"/>
+      <source>XY Before Z After Tool Change</source>
+      <translation>XY före Z efter verktygsbyte</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="135"/>
+      <source>Show Editor After Generation</source>
+      <translation>Visa redigeraren efter generering</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="136"/>
+      <source>List Tools in Preamble</source>
+      <translation>Lista verktyg i inledningen</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="137"/>
+      <source>Show Machine Units</source>
+      <translation>Visa maskinenheter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="138"/>
+      <source>Show Operation Labels</source>
+      <translation>Visa operationsetiketter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="139"/>
+      <source>Output T Before M6</source>
+      <translation>Mata ut T före M6</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="140"/>
+      <source>Chipbreaking Amount (mm)</source>
+      <translation>Spånbrytningssträcka (mm)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="141"/>
+      <source>Toolhead Wait Time (seconds)</source>
+      <translation>Väntetid för verktygshuvud (sekunder)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="142"/>
+      <source>Post Processor</source>
+      <translation>Postprocessor</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="143"/>
+      <source>Post Processor Arguments</source>
+      <translation>Postprocessorargument</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
+      <source>Use Tool Length Offset</source>
+      <translation>Använd verktygslängdskompensering</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
+      <source>Stop Toolhead for Tool Change</source>
+      <translation>Stoppa verktygshuvudet vid verktygsbyte</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="152"/>
+      <source>Enable Coolant</source>
+      <translation>Aktivera kylmedel</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="155"/>
+      <source>Enable Machine-Specific Commands</source>
+      <translation>Aktivera maskinspecifika kommandon</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
+      <source>Output Units</source>
+      <translation>Utdataenheter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
+      <source>Include Date</source>
+      <translation>Inkludera datum</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="166"/>
+      <source>Include Description</source>
+      <translation>Inkludera beskrivning</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="167"/>
+      <source>Include Document Name</source>
+      <translation>Inkludera dokumentnamn</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="169"/>
+      <source>Include Project File</source>
+      <translation>Inkludera projektfil</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="170"/>
+      <source>Include Units</source>
+      <translation>Inkludera enheter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="171"/>
+      <source>Include Tool List</source>
+      <translation>Inkludera verktygslista</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="172"/>
+      <source>Include Fixture List</source>
+      <translation>Inkludera fixturlista</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="174"/>
+      <source>Enable Comments</source>
+      <translation>Aktivera kommentarer</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="176"/>
+      <source>Include Operation Labels</source>
+      <translation>Inkludera operationsetiketter</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="178"/>
+      <source>Output bCNC Comments</source>
+      <translation>Mata ut bCNC-kommentarer</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="180"/>
+      <source>Line Numbers</source>
+      <translation>Radnummer</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="181"/>
+      <source>Line Number Start</source>
+      <translation>Startnummer för rader</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="182"/>
+      <source>Line Number Prefix</source>
+      <translation>Prefix för radnummer</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="183"/>
+      <source>Line Increment</source>
+      <translation>Radsteg</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="184"/>
+      <source>Command Space</source>
+      <translation>Mellanslag mellan kommandon</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="185"/>
+      <source>End of Line Chars</source>
+      <translation>Radslutstecken</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="189"/>
+      <source>Toolhead Precision</source>
+      <translation>Precision för verktygshuvud</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="191"/>
+      <source>Duplicate Commands</source>
+      <translation>Duplicera kommandon</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="192"/>
+      <source>Duplicate Parameters</source>
+      <translation>Duplicera parametrar</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="194"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1181"/>
+      <source>Kinematics</source>
+      <translation>Kinematik</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="195"/>
+      <source>Base Frame</source>
+      <translation>Baskoordinatsystem</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="196"/>
+      <source>Origin</source>
+      <translation>Origo</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="197"/>
+      <source>Orientation Quaternion</source>
+      <translation>Orienteringskvaternion</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="198"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1190"/>
+      <source>TCP Supported</source>
+      <translation>TCP stöds</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1223"/>
+      <source>Rotation Strategy</source>
+      <translation>Rotationsstrategi</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
+      <source>Kinematics Notes</source>
+      <translation>Kinematikanmärkningar</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1377"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1526"/>
+      <source>Role</source>
+      <translation>Roll</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="203"/>
+      <source>Parent Axis</source>
+      <translation>Överordnad axel</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1401"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1550"/>
+      <source>Sequence</source>
+      <translation>Sekvens</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1488"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1630"/>
+      <source>Joint Origin</source>
+      <translation>Ledens origo</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="206"/>
+      <source>Joint Axis</source>
+      <translation>Ledaxel</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1643"/>
+      <source>Solution Preference</source>
+      <translation>Föredragen lösning</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1651"/>
+      <source>Allow Flip</source>
+      <translation>Tillåt vändning</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1673"/>
+      <source>Wrap Strategy</source>
+      <translation>Hantering av vinkelomslag</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="221"/>
+      <source>After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+
+This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</source>
+      <translation type="unfinished">After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+
+This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="413"/>
+      <source>Custom Machine</source>
+      <translation>Anpassad maskin</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="418"/>
+      <source>2-Axis Lathe (X, Z)</source>
+      <translation>2-axlig svarv (X, Z)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="423"/>
+      <source>3-Axis Mill (XYZ)</source>
+      <translation>3-axlig fräs (XYZ)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="428"/>
+      <source>4-Axis Mill (XYZ + A)</source>
+      <translation>4-axlig fräs (XYZ + A)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="433"/>
+      <source>4-Axis Mill (XYZ + B)</source>
+      <translation>4-axlig fräs (XYZ + B)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="438"/>
+      <source>5-Axis Mill (XYZ + A, C)</source>
+      <translation>5-axlig fräs (XYZ + A, C)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="443"/>
+      <source>5-Axis Mill (XYZ + B, C)</source>
+      <translation>5-axlig fräs (XYZ + B, C)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="484"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="699"/>
+      <source>Machine Editor</source>
+      <translation>Maskinredigerare</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="500"/>
+      <source>Machine</source>
+      <translation>Maskin</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="505"/>
+      <source>Toolheads</source>
+      <translation>Verktygshuvuden</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="510"/>
+      <source>Postprocessor</source>
+      <translation>Postprocessor</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="515"/>
+      <source>Options</source>
+      <translation>Alternativ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="542"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2470"/>
+      <source>Edit as Text</source>
+      <translation>Redigera som text</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="546"/>
+      <source>Validate</source>
+      <translation>Validera</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="553"/>
+      <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
+      <translation>Kontrollera maskinen för problem som hindrar den från att läsas in eller gör att inställningar ignoreras utan meddelande</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="563"/>
+      <source>Save</source>
+      <translation>Spara</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="566"/>
+      <source>Close</source>
+      <translation>Stäng</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="868"/>
+      <source>Remove Toolhead</source>
+      <translation>Ta bort verktygshuvud</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="869"/>
+      <source>Remove toolhead? This action cannot be undone.</source>
+      <translation>Ta bort verktygshuvudet? Åtgärden kan inte ångras.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="928"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1062"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1145"/>
+      <source>Custom</source>
+      <translation>Anpassad</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="976"/>
+      <source>Community-maintained machine definitions are available in the Machines addon.</source>
+      <translation>Maskindefinitioner som underhålls av gemenskapen finns i tillägget Machines.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="977"/>
+      <source>Open Addon Manager</source>
+      <translation>Öppna tilläggshanteraren</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="978"/>
+      <source>Do not show again</source>
+      <translation>Visa inte igen</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1070"/>
+      <source>Template Load Error</source>
+      <translation>Fel vid inläsning av mall</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1071"/>
+      <source>Could not load template</source>
+      <translation>Kunde inte läsa in mallen</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1128"/>
+      <source>Name</source>
+      <translation>Namn</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1151"/>
+      <source>Load settings from an existing machine template</source>
+      <translation>Läs in inställningar från en befintlig maskinmall</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1152"/>
+      <source>Template</source>
+      <translation>Mall</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1162"/>
+      <source>Manufacturer</source>
+      <translation>Tillverkare</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1166"/>
+      <source>Description</source>
+      <translation>Beskrivning</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
+      <source>Type</source>
+      <translation>Typ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
+      <source>Not declared</source>
+      <translation>Inte deklarerad</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1197"/>
+      <source>Dynamic work offset (DWO)</source>
+      <translation>Dynamisk arbetsförskjutning (DWO)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1198"/>
+      <source>Tilted work plane (TWP)</source>
+      <translation>Lutat arbetsplan (TWP)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1201"/>
+      <source>Post transform</source>
+      <translation type="unfinished">Post transform</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1216"/>
+      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
+      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1232"/>
+      <source>Notes</source>
+      <translation>Anteckningar</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1238"/>
+      <source>Axes</source>
+      <translation>Axlar</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1266"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1267"/>
+      <source>Add Toolhead</source>
+      <translation>Lägg till verktygshuvud</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1392"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1541"/>
+      <source>Parent</source>
+      <translation>Överordnad</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1419"/>
+      <source>Direction</source>
+      <translation>Riktning</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1558"/>
+      <source>Min Limit</source>
+      <translation>Nedre gräns</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1440"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1565"/>
+      <source>Max Limit</source>
+      <translation>Övre gräns</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1450"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1574"/>
+      <source>Max Velocity</source>
+      <translation>Maximal hastighet</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1592"/>
+      <source>Rotation Axis</source>
+      <translation>Rotationsaxel</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1661"/>
+      <source>Prefer Positive</source>
+      <translation>Föredra positivt</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2039"/>
+      <source>Postprocessor Selection</source>
+      <translation>Val av postprocessor</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2049"/>
+      <source>Select the postprocessor file for this machine</source>
+      <translation>Välj postprocessorfil för maskinen</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2075"/>
+      <source>Post Processor:</source>
+      <translation>Postprocessor:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2081"/>
+      <source>Postprocessor Configuration</source>
+      <translation>Postprocessorkonfiguration</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2637"/>
+      <source>JSON Error</source>
+      <translation>JSON-fel</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2476"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2533"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2638"/>
+      <source>Invalid JSON: {}</source>
+      <translation>Ogiltig JSON: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2500"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2644"/>
+      <source>Error</source>
+      <translation>Fel</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2482"/>
+      <source>Failed to parse data: {}</source>
+      <translation>Det gick inte att tolka data: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2495"/>
+      <source>Edit as Form</source>
+      <translation>Redigera som formulär</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2501"/>
+      <source>Failed to generate JSON: {}</source>
+      <translation>Kunde inte generera JSON: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2532"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2539"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2555"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2571"/>
+      <source>Validation</source>
+      <translation>Validering</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2540"/>
+      <source>This machine does not load: {}</source>
+      <translation>Maskinen kan inte läsas in: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2556"/>
+      <source>No problems found.</source>
+      <translation>Inga problem hittades.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2562"/>
+      <source>{} error(s) and {} warning(s) found.</source>
+      <translation>{} fel och {} varningar hittades.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2567"/>
+      <source>{} warning(s) found.</source>
+      <translation>{} varningar hittades.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2611"/>
+      <source>Duplicate Machine Name</source>
+      <translation>Maskinnamnet används redan</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2615"/>
+      <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
+      <translation>Det finns redan en maskin med namnet &apos;{}&apos;. Välj ett annat namn.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2645"/>
+      <source>Failed to save: {}</source>
+      <translation>Kunde inte spara: {}</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAMSimulator::GuiDisplay</name>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="39"/>
+      <source>Play simulation</source>
+      <translation>Spela upp simulering</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="53"/>
+      <source>Single step simulation</source>
+      <translation>Stega simuleringen</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="67"/>
+      <source>Decrease simulation speed</source>
+      <translation>Minska simuleringshastigheten</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="81"/>
+      <source>Increase simulation speed</source>
+      <translation>Öka simuleringshastigheten</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="98"/>
+      <source>x1</source>
+      <translation>x1</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="105"/>
+      <source>Reset camera</source>
+      <translation>Återställ kamera</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="119"/>
+      <source>Toggle view simulation/model</source>
+      <translation>Växla vy mellan simulering och modell</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="136"/>
+      <source>Toggle turn table animation</source>
+      <translation>Aktivera/inaktivera vridbordsanimation</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="153"/>
+      <source>Show/hide tool path</source>
+      <translation>Visa/dölj verktygsbana</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="170"/>
+      <source>Toggle ambient occlusion</source>
+      <translation>Växla omgivningsocklusion</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.cpp" line="99"/>
+      <source>x%1</source>
+      <translation>x%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Workplane</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
+      <source>Work Plane</source>
+      <translation>Arbetsplan</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
+      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
+      <translation>Skapa ett namngivet arbetsplan i jobbet, från en vald plan yta eller vid jobbets origo. Operationer kan dela ett arbetsplan.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
+      <source>Name</source>
+      <translation>Namn</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SimulatorGL</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
+      <source>CAM Simulator</source>
+      <translation>CAM-simulator</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
+      <source>Simulates G-code on stock</source>
+      <translation>Simulerar G-kod på ämnet</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_QuickValidate</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
+      <source>Quick Validate</source>
+      <translation>Snabbvalidera</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
+      <source>Validates the CAM job for common issues without generating a full report</source>
+      <translation>Validerar CAM-jobbet för vanliga problem utan att skapa en fullständig rapport</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPathBoundary2</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
+      <source>Boundary model missing</source>
+      <translation>Gränsmodell saknas</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
+      <source>Boundary has no shape</source>
+      <translation>Gränsen saknar form</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
+      <source>Boundary shape is not a solid</source>
+      <translation>Gränsformen är inte en solid</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
+      <source>No path with such boundary</source>
+      <translation>Ingen verktygsbana med en sådan gräns</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
+      <source>The selected object is not a path</source>
+      <translation>Det valda objektet är inte en bana</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
+      <source>Select a profile object</source>
+      <translation>Välj ett profilobjekt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
+      <source>Boundary2</source>
+      <translation>Gräns 2</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
+      <source>Creates a boundary dress-up from a selected toolpath</source>
+      <translation>Skapar en gränsmodifiering från en vald verktygsbana</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPlungeMilling</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
+      <source>No base operation</source>
+      <translation>Ingen basoperation</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>Basobjektet &apos;%s&apos; är inte härlett från Path::Feature</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>Basoperationen &apos;%s&apos; har en tom bana</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
+      <source>Negative or zero stepover</source>
+      <translation>Sidsteget är negativt eller noll</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
+      <source>Plunge Milling</source>
+      <translation>Dykfräsning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
+      <source>Creates plunge milling for a selected path</source>
+      <translation>Skapar dykfräsning för en vald bana</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
+      <source>The selected object is not a path</source>
+      <translation>Det valda objektet är inte en bana</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
+      <source>Select a profile object</source>
+      <translation>Välj ett profilobjekt</translation>
+    </message>
+  </context>
+  <context>
+    <name>MirrorDressup</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
+      <source>No base operation</source>
+      <translation>Ingen basoperation</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>Basobjektet &apos;%s&apos; är inte härlett från Path::Feature</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>Basoperationen &apos;%s&apos; har en tom bana</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupMirror</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
+      <source>Mirror</source>
+      <translation>Spegla</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
+      <source>Creates mirror of a selected path</source>
+      <translation>Skapar en spegling av en vald bana</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
+      <source>The selected object is not a path</source>
+      <translation>Det valda objektet är inte en bana</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
+      <source>Select a profile object</source>
+      <translation>Välj ett profilobjekt</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PostSelected</name>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="360"/>
+      <source>Post Process Selected</source>
+      <translation>Postprocessa markerade</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="364"/>
+      <source>Post Processes the selected operations</source>
+      <translation>Postprocessar de valda operationerna</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MillFacing</name>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
+      <source>New property added to</source>
+      <translation>Ny egenskap tillagd i</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
+      <source>Check default value(s).</source>
+      <translation>Kontrollera standardvärde(n).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
+      <source>Climb</source>
+      <translation>Medfräsning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
+      <source>Conventional</source>
+      <translation>Motfräsning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
+      <source>ZigZag</source>
+      <translation>Sicksack</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
+      <source>Bidirectional</source>
+      <translation>Dubbelriktad</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
+      <source>Directional</source>
+      <translation>Enkelriktad</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
+      <source>Spiral Circular</source>
+      <translation>Cirkulär spiral</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
+      <source>Spiral Rectangular</source>
+      <translation>Rektangulär spiral</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
+      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
+      <translation>%s: Skapar en tom verktygsbana. Kontrollera förlängningar och verktygsdiameter.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
+      <source>Mill Facing</source>
+      <translation>Planfräsning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
+      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
+      <translation>Skapa en planfräsningsoperation för att bearbeta ämnets övre yta</translation>
+    </message>
+  </context>
+  <context>
+    <name>Waterline</name>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="1393"/>
+      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
+      <translation>: Endast steg under modellens övre yta bearbetas.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Pocket_Shape</name>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
+      <source>Pocket_Shape can not process open wire.
+You can enable feature Close Open Path</source>
+      <translation>Pocket_Shape kan inte bearbeta en öppen tråd.
+Du kan aktivera funktionen Close Open Path</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
+      <source>Processing vertical faces was failed</source>
+      <translation>Bearbetningen av vertikala ytor misslyckades</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
+      <source>Processing vertical faces was failed.
+You can enable feature Close Open Path</source>
+      <translation>Bearbetningen av vertikala ytor misslyckades.
+Du kan aktivera funktionen Close Open Path</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Flute</name>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="293"/>
+      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
+</source>
+      <translation>Ytan verkar vara en ensam vägg i ett V-spår (dess centrumlinje sammanfaller med en ytkant). Välj båda väggarna i spåret eller välj kanten i spårets botten direkt.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="601"/>
+      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
+</source>
+      <translation>CAM_Flute: verktygsdiametern ({}) överskrider spårbredden ({}) – banan kan skära för mycket.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="630"/>
+      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
+</source>
+      <translation>CAM_Flute: V-fräsens halvvinkel ({:.1f}°) överskrider spårets halvvinkel ({:.1f}°). Flankerna kan träffa väggarna innan djupet nås.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="950"/>
+      <source>Selected edges do not form a single connected wire.
+</source>
+      <translation>De valda kanterna bildar inte en enda sammanhängande tråd.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1760"/>
+      <location filename="../../../Path/Op/Flute.py" line="1853"/>
+      <source>No depth to cut for: {}
+</source>
+      <translation>Inget skärdjup för: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1790"/>
+      <source>No passes computed for: {}
+</source>
+      <translation>Inga passeringar beräknades för: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1998"/>
+      <source>No base geometry selected for Flute operation.
+</source>
+      <translation>Ingen basgeometri är vald för räfflingsoperationen.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2005"/>
+      <source>StepDown must be greater than zero.
+</source>
+      <translation>StepDown måste vara större än noll.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2038"/>
+      <source>No valid faces or edges found in base geometry.
+</source>
+      <translation>Inga giltiga ytor eller kanter hittades i basgeometrin.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2127"/>
+      <source>Could not determine centerline for: {}
+</source>
+      <translation>Kunde inte fastställa centrumlinjen för: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
+      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
+      <translation>Tvångsvänd riktningen för detta segment (endast 2D-trådar).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
+      <source>Flute</source>
+      <translation>Räffling</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
+      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
+
+For a 3D face (or pair of faces forming a V-bottom), the path follows
+the face centerline.  For a flat (2D) wire, the path follows the wire
+itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
+Both cases step down in multiple passes to final depth.
+
+Supported tool types: flat, bull-nose, V-bit.</source>
+      <translation>Skapa en räffelbana med ramp från en vald bottenyta eller plan tråd.
+
+För en 3D-yta (eller ett par ytor som bildar en V-botten) följer banan
+ytans centrumlinje. För en plan (2D) tråd följer banan själva tråden,
+med Z-rampens form styrd av inställningarna Fluting/Ramp Type.
+I båda fallen går verktyget ned i flera passeringar till slutdjupet.
+
+Verktygstyper som stöds: pinnfräs med plan ände, hörnradiefräs och V-fräs.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_RotarySurface</name>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="113"/>
+      <source>New property added to</source>
+      <translation>Ny egenskap tillagd i</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="115"/>
+      <source>Check default value(s).</source>
+      <translation>Kontrollera standardvärde(n).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
+      <source>Climb</source>
+      <translation>Medfräsning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="245"/>
+      <source>Conventional</source>
+      <translation>Motfräsning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
+      <source>Spiral</source>
+      <translation>Spiral</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
+      <source>Parallel</source>
+      <translation>Parallell</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="250"/>
+      <source>Rings</source>
+      <translation>Ringar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
+      <source>Surface Speed</source>
+      <translation>Ythastighet</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="254"/>
+      <source>Axial Only</source>
+      <translation>Endast axiellt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
+      <source>Rotary Surface</source>
+      <translation>Roterande ytbearbetning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
+      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
+      <translation>Kontinuerlig fyraxlig ytbearbetning av en detalj monterad på en enda rotationsaxel.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PlanarSurface</name>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
+      <source>This operation requires OpenCamLib to be installed.</source>
+      <translation>Denna operation kräver att OpenCamLib är installerat.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
+      <source>Surface Scan</source>
+      <translation>Ytskanning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
+      <source>Waterline</source>
+      <translation>Vattenlinje</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
+      <source>Z-Level Hybrid</source>
+      <translation>Z-nivåhybrid</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
+      <source>BaseBoundBox</source>
+      <translation>Basens avgränsningsruta</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
+      <source>Stock</source>
+      <translation>Ämne</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
+      <source>Center of Boundary</source>
+      <translation>Gränsens mittpunkt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
+      <source>Custom</source>
+      <translation>Anpassad</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
+      <source>Conventional</source>
+      <translation>Motfräsning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
+      <source>Climb</source>
+      <translation>Medfräsning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
+      <source>Line</source>
+      <translation>Linje</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
+      <source>ZigZag</source>
+      <translation>Sicksack</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
+      <source>Circular</source>
+      <translation>Cirkelformad</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
+      <source>CircularZigZag</source>
+      <translation>Cirkulärt sicksackmönster</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
+      <source>Spiral</source>
+      <translation>Spiral</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
+      <source>Offset</source>
+      <translation>Förskjutning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
+      <source>None</source>
+      <translation>Inget</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
+      <source>Adaptive</source>
+      <translation>Adaptiv</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
+      <source>Grid</source>
+      <translation>Rutnät</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
+      <source>Single-pass</source>
+      <translation>En passering</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
+      <source>Multi-pass</source>
+      <translation>Flera passeringar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
+      <source>Standard</source>
+      <translation>Standard</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
+      <source>High</source>
+      <translation>Hög</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
+      <source>Very High</source>
+      <translation>Mycket hög</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
+      <source>Ultra</source>
+      <translation>Ultra</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
+      <source>Collectively</source>
+      <translation>Gemensamt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
+      <source>Individually</source>
+      <translation>Individuellt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
+      <source>First</source>
+      <translation>Första</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
+      <source>Last</source>
+      <translation>Sista</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
+      <source>Only</source>
+      <translation>Endast</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
+      <source>Very Low</source>
+      <translation>Mycket låg</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
+      <source>Low</source>
+      <translation>Låg</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
+      <source>Mesh base objects are not supported with a rotated Workplane.</source>
+      <translation>Basobjekt av nättyp stöds inte med ett roterat arbetsplan.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
+      <source>No JOB</source>
+      <translation>Inget JOBB</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
+      <source>Error creating OCL cutter from tool parameters.</source>
+      <translation>Fel när OCL-skärverktyget skapades från verktygsparametrarna.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
+      <source>Planar Surface</source>
+      <translation>Planär ytbearbetning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
+      <source>Creates a Planar Surface operation from a model</source>
+      <translation>Skapar en operation för planär ytbearbetning från en modell</translation>
+    </message>
+  </context>
+  <context>
+    <name>PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
+      <source>Tool controller not selected for operation %s</source>
+      <translation>Ingen verktygsstyrning har valts för operationen %s</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
+      <source>Path from Shape</source>
+      <translation>Bana från form</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
+      <source>Creates path from selected shapes with tool controller</source>
+      <translation>Skapar en bana från valda former med en verktygsstyrning</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SetStartPoint</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
+      <source>Start Point Selection</source>
+      <translation>Val av startpunkt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
+      <source>Selects the start point</source>
+      <translation>Väljer startpunkten</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_FeedsSpeeds</name>
+    <message>
+      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
+      <source>Choose material</source>
+      <translation>Välj material</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
+      <source>Suggest Feeds &amp; Speeds</source>
+      <translation>Föreslå matningar och varvtal</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
+      <source>(no tool)</source>
+      <translation>(inget verktyg)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
+      <source>Tool:</source>
+      <translation>Verktyg:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>(none — generic resolution)</source>
+      <translation>(ingen – generell lösning)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>Material:</source>
+      <translation>Material:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
+      <source>(any)</source>
+      <translation>(valfritt)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
+      <source>Op type:</source>
+      <translation>Operationstyp:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
+      <source>Apply preset:</source>
+      <translation>Tillämpa förinställning:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
+      <source>Suggestion</source>
+      <translation>Förslag</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
+      <source>Source:</source>
+      <translation>Källa:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
+      <source>Confidence:</source>
+      <translation>Tillförlitlighet:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
+      <source>Current</source>
+      <translation>Nuvarande</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
+      <source>Suggested</source>
+      <translation>Föreslaget</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
+      <source>Δ</source>
+      <translation>Δ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
+      <source>Auto (use resolver)</source>
+      <translation>Automatiskt (använd lösaren)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
+      <source>No suggestion available</source>
+      <translation>Inget förslag tillgängligt</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
+      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
+      <translation>Ingen matchande förinställning för verktyget. Öppna verktyget från biblioteket för att lägga till förinställningar.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
+      <source>e.g. &apos;Aluminum aggressive&apos;</source>
+      <translation>t.ex. &apos;Aggressiv aluminium&apos;</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
+      <source>(none)</source>
+      <translation>(ingen)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
+      <source>Name required</source>
+      <translation>Namn krävs</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
+      <source>Give the preset a name.</source>
+      <translation>Ge förinställningen ett namn.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
+      <source>Duplicate preset</source>
+      <translation>Förinställningen finns redan</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
+      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
+      <translation>Verktyget har redan en förinställning med namnet &apos;%s&apos; för detta material och denna typ av operation.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
+      <source>Name</source>
+      <translation>Namn</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
+      <source>Material</source>
+      <translation>Material</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
+      <source>Op type</source>
+      <translation>Operationstyp</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
+      <source>Surface speed</source>
+      <translation>Skärhastighet</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
+      <source>Chipload</source>
+      <translation>Matning per tand</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
+      <source>Notes</source>
+      <translation>Anteckningar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
+      <source>Add preset</source>
+      <translation>Lägg till förinställning</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
+      <source>Edit</source>
+      <translation>Redigera</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
+      <source>Copy</source>
+      <translation>Kopiera</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
+      <source>Delete</source>
+      <translation>Ta bort</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
+      <source>(any material)</source>
+      <translation>(valfritt material)</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_ToolBitDock</name>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
+      <source>Add Toolbit…</source>
+      <translation>Lägg till verktygsdefinition…</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
+      <source>Opens the toolbit selection dialog</source>
+      <translation>Öppnar dialogrutan för att välja verktygsdefinition</translation>
+    </message>
+  </context>
+  <context>
+    <name>LibraryPropertyDialog</name>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/properties.py" line="77"/>
+      <source>Library Properties - {0}</source>
+      <translation type="unfinished">Library Properties - {0}</translation>
     </message>
   </context>
   <context>

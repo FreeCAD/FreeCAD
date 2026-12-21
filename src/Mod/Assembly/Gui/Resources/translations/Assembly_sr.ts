@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation>Растојање</translation>
     </message>
@@ -170,37 +170,37 @@
       <translation>Ремени</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>Неисправна веза у: </translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>Уреди Спој</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>Ажурирај сачуване положаје</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>Потребно је изабрати 2 елемента са 2 различита дела</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>Полупречник 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
       <translation>Корак навоја</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
       <translation>Подеони полупречник</translation>
     </message>
@@ -482,6 +482,11 @@ SLOPE дефинише нагиб прелаза између 0 и H1, и H2 д�
       <translation>Сакриј помоћ</translation>
     </message>
     <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation type="unfinished">Frame {0}</translation>
+    </message>
+    <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
       <source>Animation</source>
       <translation>Анимација</translation>
@@ -606,6 +611,7 @@ SLOPE дефинише нагиб прелаза између 0 и H1, и H2 д�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
       <translation>Прва референца у споју</translation>
     </message>
@@ -621,7 +627,7 @@ SLOPE дефинише нагиб прелаза између 0 и H1, и H2 д�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
       <translation>Одмак првих изабраних елемената споја</translation>
     </message>
@@ -637,7 +643,7 @@ SLOPE дефинише нагиб прелаза између 0 и H1, и H2 д�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
       <translation>Одмак других изабраних елемената споја</translation>
     </message>
@@ -687,7 +693,13 @@ SLOPE дефинише нагиб прелаза између 0 и H1, и H2 д�
       <translation>Ово је минимално угаоно ограничење између координатних система (између њихових X оса)</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>Списак референци за компоненте које треба груписати</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
       <translation>Друга референца у споју</translation>
     </message>
@@ -712,17 +724,7 @@ SLOPE дефинише нагиб прелаза између 0 и H1, и H2 д�
       <translation>Ово је друго растојање споја. Користи се само код зупчастог споја да одреди други полупречник.</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>{order} референци споја</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>Списак референци за компоненте које треба груписати</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>Објекат који треба направити непокретним</translation>
     </message>

@@ -710,9 +710,9 @@ For stock from the base object&apos;s bounding box it means the extra material i
     </message>
     <message>
       <location filename="../panels/PageBaseGeometryEdit.ui" line="72"/>
-      <location filename="../panels/PropertyBag.ui" line="62"/>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="157"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="43"/>
+      <location filename="../panels/PropertyBag.ui" line="62"/>
       <source>Add</source>
       <translation>افزودن</translation>
     </message>
@@ -723,9 +723,9 @@ For stock from the base object&apos;s bounding box it means the extra material i
     </message>
     <message>
       <location filename="../panels/PageBaseGeometryEdit.ui" line="82"/>
-      <location filename="../panels/PropertyBag.ui" line="48"/>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="167"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="53"/>
+      <location filename="../panels/PropertyBag.ui" line="48"/>
       <source>Remove</source>
       <translation>برداشتن</translation>
     </message>
@@ -889,6 +889,46 @@ Reset deletes all current items from the list and fills the list with all circul
       <translation>مقدار Z ویژگی انتخاب شده را به عنوان عمق نهایی عملیات انتقال دهید</translation>
     </message>
     <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
+      <location filename="../panels/PageHeightsEdit.ui" line="190"/>
+      <location filename="../panels/SetupGlobal.ui" line="68"/>
+      <source>Step down</source>
+      <translation>گام عمقی</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="138"/>
+      <location filename="../panels/PageHeightsEdit.ui" line="197"/>
+      <source>The depth in Z-axis the operation moves downwards between layers. This value depends on the tool being used, the material to be cut, available cooling and many other factors. Consult the tool manufacturers data sheets for the proper value.</source>
+      <translation>عمق در محور Z عملیات به سمت پایین بین لایه ها حرکت می کند. این مقدار به ابزار مورد استفاده، موادی که قرار است برش داده شود، خنک کننده موجود و بسیاری از عوامل دیگر بستگی دارد. برای مقدار مناسب با برگه های داده سازنده ابزار مشورت کنید.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="163"/>
+      <location filename="../panels/PageHeightsEdit.ui" line="222"/>
+      <source>Finish step down</source>
+      <translation>گام عمقی پرداخت نهایی</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="170"/>
+      <source>Depth of the final cut of the operation. Can be used to produce a cleaner finish.</source>
+      <translation>عمق برش نهایی عملیات. می توان از آن برای تولید یک روکش تمیزتر استفاده کرد.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDiametersEdit.ui" line="20"/>
+      <source>Min Diameter</source>
+      <translation>حداقل قطر</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="318"/>
+      <source>Max diameter</source>
+      <translation>حداکثر قطر</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDiametersEdit.ui" line="74"/>
+      <source>Transfer the Z value of the selected feature as the final depth for the operation.</source>
+      <translation>مقدار Z ویژگی انتخاب شده را به عنوان عمق نهایی عملیات انتقال دهید.</translation>
+    </message>
+    <message>
       <location filename="../panels/PageHeightsEdit.ui" line="26"/>
       <source>Work plane</source>
       <translation>صفحهٔ کار</translation>
@@ -897,6 +937,11 @@ Reset deletes all current items from the list and fills the list with all circul
       <location filename="../panels/PageHeightsEdit.ui" line="33"/>
       <source>The frame this operation works in. Heights and depths are measured in it, so changing it makes manually entered values stale.</source>
       <translation>چارچوبی که این عملیات در آن کار می‌کند. ارتفاع و عمق در آن اندازه‌گیری می‌شود، بنابراین تغییر آن باعث می‌شود مقادیر وارد شده به‌صورت دستی کهنه شود.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="119"/>
+      <source>The height above which it is safe to move the tool bit with rapid movements. Below this height all lateral and downward movements are performed with feed rate speeds.</source>
+      <translation>ارتفاعی که بالاتر از آن می توان ابزار برش را با حرکات سریع حرکت داد. در زیر این ارتفاع تمام حرکات جانبی و رو به پایین با سرعت سرعت پیشروی انجام می شود.</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="144"/>
@@ -912,25 +957,6 @@ Reset deletes all current items from the list and fills the list with all circul
       <location filename="../panels/PageHeightsEdit.ui" line="164"/>
       <source>Transfer the Z value of the selected feature as the start height for the operation</source>
       <translation>مقدار Z ویژگی انتخاب شده را به عنوان ارتفاع شروع عملیات انتقال دهید</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="190"/>
-      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
-      <location filename="../panels/SetupGlobal.ui" line="68"/>
-      <source>Step down</source>
-      <translation>گام عمقی</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="197"/>
-      <location filename="../panels/PageDepthsEdit.ui" line="138"/>
-      <source>The depth in Z-axis the operation moves downwards between layers. This value depends on the tool being used, the material to be cut, available cooling and many other factors. Consult the tool manufacturers data sheets for the proper value.</source>
-      <translation>عمق در محور Z عملیات به سمت پایین بین لایه ها حرکت می کند. این مقدار به ابزار مورد استفاده، موادی که قرار است برش داده شود، خنک کننده موجود و بسیاری از عوامل دیگر بستگی دارد. برای مقدار مناسب با برگه های داده سازنده ابزار مشورت کنید.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="222"/>
-      <location filename="../panels/PageDepthsEdit.ui" line="163"/>
-      <source>Finish step down</source>
-      <translation>گام عمقی پرداخت نهایی</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="229"/>
@@ -1000,32 +1026,6 @@ Line of Sight: سریعترین - خط مرکزی مسیر را بررسی می 
       <location filename="../panels/PageHeightsEdit.ui" line="366"/>
       <source>Minimum clearance distance between the tool and any solid during linking moves. Applies to all linking modes.</source>
       <translation>حداقل فاصله بین ابزار و هر جسم توپر در طول حرکت پیوند. برای همه حالت های پیوند اعمال می شود.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="170"/>
-      <source>Depth of the final cut of the operation. Can be used to produce a cleaner finish.</source>
-      <translation>عمق برش نهایی عملیات. می توان از آن برای تولید یک روکش تمیزتر استفاده کرد.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="20"/>
-      <source>Min Diameter</source>
-      <translation>حداقل قطر</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="318"/>
-      <source>Max diameter</source>
-      <translation>حداکثر قطر</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="74"/>
-      <source>Transfer the Z value of the selected feature as the final depth for the operation.</source>
-      <translation>مقدار Z ویژگی انتخاب شده را به عنوان عمق نهایی عملیات انتقال دهید.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="119"/>
-      <source>The height above which it is safe to move the tool bit with rapid movements. Below this height all lateral and downward movements are performed with feed rate speeds.</source>
-      <translation>ارتفاعی که بالاتر از آن می توان ابزار برش را با حرکات سریع حرکت داد. در زیر این ارتفاع تمام حرکات جانبی و رو به پایین با سرعت سرعت پیشروی انجام می شود.</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="87"/>
@@ -1132,32 +1132,14 @@ Larger values (further to the right) will calculate faster; smaller values (furt
       <translation>&lt;b&gt;پارامترهای مارپیچ&lt;/b&gt;</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="267"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="86"/>
-      <source>Max pitch</source>
-      <translation>حداکثر گام</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="274"/>
       <source>The maximum allowable descent in a single revolution of the helix. Set to zero to disable limitation by pitch.</source>
       <translation>حداکثر نزول مجاز در یک دوران از مارپیچ. برای غیرفعال کردن محدودیت بر اساس پیچ، روی صفر تنظیم کنید.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="284"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="100"/>
-      <source>Max ramp angle</source>
-      <translation>حداکثر زاویه رمپ</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="291"/>
       <source>The maximum allowable angle of the helix ramp entry. Set to zero to disable limitation by ramp angle.</source>
       <translation>حداکثر زاویه مجاز ورودی رمپ مارپیچ. برای غیرفعال کردن محدودیت با زاویه شیب، روی صفر تنظیم کنید.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="301"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="160"/>
-      <source>Cone angle</source>
-      <translation>زاویه مخروطی</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="325"/>
@@ -1173,13 +1155,6 @@ Larger values (further to the right) will calculate faster; smaller values (furt
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="354"/>
       <source>Minimum acceptable entry diameter, as a percentage of the tool diameter.</source>
       <translation>حداقل قطر ورودی قابل قبول، به عنوان درصدی از قطر ابزار.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="20"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="29"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="35"/>
-      <source>Strategy</source>
-      <translation>استراتژی</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="49"/>
@@ -1325,8 +1300,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>نوع عملیات</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="152"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="486"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="152"/>
       <source>Lift distance</source>
       <translation>فاصله بالابر</translation>
     </message>
@@ -1347,8 +1322,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="33"/>
-      <location filename="../panels/PageOpDeburrEdit.ui" line="49"/>
       <location filename="../panels/PageOpThreadMillingEdit.ui" line="140"/>
+      <location filename="../panels/PageOpDeburrEdit.ui" line="49"/>
       <source>Direction</source>
       <translation>جهت</translation>
     </message>
@@ -1379,50 +1354,10 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>اتصال فارسی‌بُر</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="37"/>
-      <source>Reverse the cut direction (enters at the deep end)</source>
-      <translation>جهت برش را معکوس کنید (در انتهای عمیق وارد می شود)</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="40"/>
-      <source>Reverse Direction</source>
-      <translation>جهت معکوس</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="48"/>
-      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
-      <translation>هنگامی که فلوت به عمق ختم می شود (انتهای کور) انتهای مسیر را با شعاع ابزار به عقب بکشید. وقتی مسیر به قطعهٔ خام سطح برمی‌گردد، هیچ تأثیری ندارد.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="51"/>
-      <source>Blind End Compensation</source>
-      <translation>جبران انتهای بسته</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="59"/>
-      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. Uncheck to keep every selected edge as its own independent flute path.</source>
-      <translation>لبه‌های متصل را که به‌طور پیوسته به هم می‌رسند (خطوط خطی یا منحنی‌های هموار) را در یک مسیر فلوت ادغام کنید. علامت را بردارید تا هر لبه انتخاب شده به عنوان مسیر فلوت مستقل خود باقی بماند.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="62"/>
-      <source>Combine Tangent Segments</source>
-      <translation>ترکیب بخش های مماس</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="70"/>
-      <source>Axial Stock to Leave</source>
-      <translation>اضافه‌بار محوری باقی‌مانده</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="77"/>
-      <source>Stock to leave in the axial (depth) direction</source>
-      <translation>اضافه‌بار باقی‌مانده در راستای محوری (عمق)</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="80"/>
-      <location filename="../panels/PageOpFluteEdit.ui" line="173"/>
       <location filename="../panels/PageOpDeburrEdit.ui" line="116"/>
       <location filename="../panels/PageOpDeburrEdit.ui" line="143"/>
+      <location filename="../panels/PageOpFluteEdit.ui" line="80"/>
+      <location filename="../panels/PageOpFluteEdit.ui" line="173"/>
       <location filename="../panels/ToolEditor.ui" line="77"/>
       <location filename="../panels/ToolEditor.ui" line="134"/>
       <location filename="../panels/ToolEditor.ui" line="144"/>
@@ -1434,81 +1369,6 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/ToolEditor.ui" line="280"/>
       <source>mm</source>
       <translation>میلی متر</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="107"/>
-      <source>2D Fluting (flat wire selected)</source>
-      <translation>فلوتینگ دوبعدی (تخت مسیر لبه‌ای انتخاب شده)</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="110"/>
-      <source>font-weight: bold;</source>
-      <translation>فونت-وزن: پررنگ;</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="118"/>
-      <source>Fluting Type</source>
-      <translation>نوع فلوتینگ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="125"/>
-      <source>Z profile for a flat (2D) wire: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps entry and exit.</source>
-      <translation>نمایه Z برای یک تخت (2 بعدی) مسیر لبه‌ای: RampFull تمام طول را افزایش می دهد. RampStart فقط ورودی را رمپ می کند. RampStartEnd ورودی و خروجی را رمپ می کند.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="133"/>
-      <source>Ramp Type</source>
-      <translation>نوع رمپ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="140"/>
-      <source>Shape of the Z ramp: Linear is a constant-rate plunge; S-Curve eases at both ends (smoothstep); Smooth is tangent to the floor with an angled entry; Fillet rolls tangentially into the floor for a rounded bottom.</source>
-      <translation>شکل شیب دار Z: خطی یک فرورفتگی با نرخ ثابت است. S-Curve در هر دو انتها آسان می شود (هموار). صاف با یک ورودی زاویه دار بر کف مماس است. گردکردن لبه به صورت مماس روی زمین می غلتد تا ته گرد شود.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="148"/>
-      <source>Ramp Length Type</source>
-      <translation>نوع طول شیب دار</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="155"/>
-      <source>Whether Ramp Length or Ramp % defines the ramp size. They are independent — only the selected one is used, and it applies to every selected wire.</source>
-      <translation>اینکه Ramp Length یا Ramp % اندازه سطح شیب دار را مشخص می کند. آنها مستقل هستند - فقط مورد انتخاب شده استفاده می شود و برای هر مسیر لبه‌ای انتخاب شده اعمال می شود.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="163"/>
-      <source>Ramp Length</source>
-      <translation>طول رمپ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="170"/>
-      <source>Length of each ramp segment in mm. Used when Ramp Length Type is set to Length.</source>
-      <translation>طول هر بخش رمپ بر حسب میلی متر. زمانی استفاده می شود که نوع Ramp Length روی Length تنظیم شده باشد.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="181"/>
-      <source>Ramp %</source>
-      <translation>رمپ %</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="188"/>
-      <source>Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</source>
-      <translation>اندازه رمپ به عنوان درصدی از طول هر مسیر لبه‌ای'. زمانی استفاده می شود که نوع طول سطح شیب دار روی درصد تنظیم شده باشد. به طور مستقل برای هر مسیر لبه‌ای انتخاب شده اعمال می شود.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="197"/>
-      <source> %</source>
-      <translation>%</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="205"/>
-      <source>Reverse which end of the flat wire is the ramp entry point.</source>
-      <translation>جابه‌جایی انتهای مسیر تخت که نقطهٔ ورود رمپ است.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="208"/>
-      <source>Flip Start</source>
-      <translation>جابه‌جایی نقطهٔ شروع</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDeburrEdit.ui" line="113"/>
@@ -1526,10 +1386,11 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>برچسب متنی</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="440"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="56"/>
-      <source>Keep tool down</source>
-      <translation>ابزار را پایین نگه دارید</translation>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="35"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="20"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="29"/>
+      <source>Strategy</source>
+      <translation>استراتژی</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="43"/>
@@ -1542,9 +1403,64 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>قلاویزکاری</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="56"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="440"/>
+      <source>Keep tool down</source>
+      <translation>ابزار را پایین نگه دارید</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="68"/>
       <source>Peck</source>
       <translation>سوراخ‌کاری منقطع</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="85"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
+      <source>Extend depth</source>
+      <translation>عمق را گسترش دهید</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="112"/>
+      <source>Retract</source>
+      <translation>عقب‌نشینی</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
+      <source>Chip break</source>
+      <translation>شکستن براده</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="125"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="32"/>
+      <source>Dwell</source>
+      <translation>مکث</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="14"/>
+      <source>Form</source>
+      <translation>فرم</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="78"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="25"/>
+      <source>Time</source>
+      <translation>زمان</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="45"/>
+      <source>Tap tip</source>
+      <translation>نوک قلاویز</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="50"/>
+      <source>2x tap tip</source>
+      <translation>2 برابر طول نوک قلاویز</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="100"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="40"/>
+      <source>None</source>
+      <translation>هیچ کدام</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="105"/>
@@ -1565,55 +1481,6 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/PageOpDrillingEdit.ui" line="145"/>
       <source>Peck retract</source>
       <translation>عقب‌نشینی بین مراحل سوراخ‌کاری</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="85"/>
-      <source>Extend depth</source>
-      <translation>عمق را گسترش دهید</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="112"/>
-      <source>Retract</source>
-      <translation>عقب‌نشینی</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
-      <source>Chip break</source>
-      <translation>شکستن براده</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="32"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="125"/>
-      <source>Dwell</source>
-      <translation>مکث</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="14"/>
-      <source>Form</source>
-      <translation>فرم</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="25"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="78"/>
-      <source>Time</source>
-      <translation>زمان</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="45"/>
-      <source>Tap tip</source>
-      <translation>نوک قلاویز</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="50"/>
-      <source>2x tap tip</source>
-      <translation>2 برابر طول نوک قلاویز</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="40"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="100"/>
-      <source>None</source>
-      <translation>هیچ کدام</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="166"/>
@@ -1648,6 +1515,31 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>حالت برش</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpHelixEdit.ui" line="86"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="267"/>
+      <source>Max pitch</source>
+      <translation>حداکثر گام</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpHelixEdit.ui" line="100"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="284"/>
+      <source>Max ramp angle</source>
+      <translation>حداکثر زاویه رمپ</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
+      <source>%</source>
+      <translation type="unfinished">%</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="140"/>
       <source>Radial stock to leave (outer)</source>
       <translation>اضافه‌بار شعاعی باقی‌مانده (بیرونی)</translation>
@@ -1656,6 +1548,12 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/PageOpHelixEdit.ui" line="150"/>
       <source>Radial stock to leave (inner)</source>
       <translation>اضافه‌بار شعاعی باقی‌مانده (داخلی)</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpHelixEdit.ui" line="160"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="301"/>
+      <source>Cone angle</source>
+      <translation>زاویه مخروطی</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="173"/>
@@ -1763,11 +1661,132 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>شکل مرزی</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="86"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="62"/>
+      <source>°</source>
+      <translation>درجه</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
+      <source>Ignore holes</source>
+      <translation>سوراخ ها را نادیده بگیرید</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="29"/>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="39"/>
       <location filename="../panels/PageOpMillFacingEdit.ui" line="45"/>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="29"/>
       <source>Cut Mode</source>
       <translation>حالت برش</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
+      <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
+      <translation>بالا رفتن: چرخش در جهت مثبت. معمولی: چرخش در جهت منفی. بر علامت A در حرکات برش تأثیر می‌گذارد؛ انتخاب کنید تا با نحوه قرارگیری برشگر روی ماده در دستگاه شما مطابقت داشته باشد.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
+      <source>Cut Pattern</source>
+      <translation>الگوی برش</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
+      <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
+      <translation>مارپیچ: جاروب مارپیچی پیوسته — سریع‌ترین، بهترین پیوستگی سطح. موازی: مسیرهای زیگ‌زاگی محوری که به صورت زاویه‌ای مرحله‌ای می‌شوند. حلقه‌ها: حلقه‌های کامل دوران که به صورت محوری مرحله‌ای می‌شوند. هر سه حالت حرکت XYZA چهار محوره پیوسته ایجاد می‌کنند.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
+      <source>Feed Mode</source>
+      <translation>حالت پیشروی</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
+      <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
+      <translation>ابزار کنترل کننده 's HorizFeed چگونه تفسیر می‌شود. فقط محوری: F=HorizFeed را در هر حرکت برشی ارسال کنید؛ محاسبات پیشروی‌ی خود کنترل کننده ' تعیین می‌کند که چرخشی چگونه خود را هماهنگ نگه دارد — مقادیر F در کد G ثابت هستند. سرعت سطح: F را در هر حرکت مقیاس‌بندی کنید تا نقطه تماس برش، HorizFeed (میلی‌متر/دقیقه) را در طول سطح حفظ کند — F = HorizFeed × 360 / (2π·r). F با شعاع تغییر می‌کند و توسط بیشینه پیشروی محدود می‌شود.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
+      <source>Start X</source>
+      <translation>شروع X</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
+      <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
+      <translation>موقعیت شروع محوری در طول محور چرخشی (میلی‌متر). انتهای پایین منطقه سطح‌سازی شده را مشخص می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
+      <source>Stop X</source>
+      <translation>توقف X</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
+      <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
+      <translation>موقعیت توقف محوری در طول محور چرخشی (میلی‌متر). باید بزرگتر از شروع X باشد.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
+      <source>Start Angle</source>
+      <translation>زاویه شروع</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
+      <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
+      <translation>موقعیت شروع زاویه‌ای (درجه، باز شده). جایی که چرخش شروع می‌شود؛ امکان سطح‌زنی جزئی دوران را می‌دهد.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
+      <source>Stop Angle</source>
+      <translation>زاویه توقف</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
+      <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
+      <translation>موقعیت توقف زاویه‌ای (درجه، باز شده). 360 یک دوران کامل را پوشش می‌دهد؛ هنگام اجرا هشدار می‌دهد اگر از محدودیت‌های محور چرخش دستگاه &apos; فراتر رود.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
+      <source>Step Over</source>
+      <translation>گام جانبی</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
+      <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
+      <translation>پیش رفت محوری در هر دوران کامل (میلی‌متر). مارپیچ: گام. حلقه‌ها: فاصله بین حلقه‌ها. موازی: همچنین گام زاویه‌ای را هدایت می‌کند که از StepOver / max_radius محاسبه می‌شود.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
+      <source>Angular Resolution</source>
+      <translation>رزولوشن زاویه‌ای</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
+      <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
+      <translation>تراکم نمونه زاویه‌ای در طول جهت برش (درجه). هرچه کمتر = سطح صاف‌تر سطح ولی کد G بیشتری؛ معمولاً ۵–۱۵° است.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
+      <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
+      <translation>میزان باقی‌مانده مواد روی دیوارها برای این عملیات. برای مقدار اضافی پرداخت، یک مقدار کوچک مثبت بذارید؛ ۰ مستقیماً به سطح برش می‌زند.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
+      <source>Max Feed</source>
+      <translation>حداکثر سرعت پیشروی</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
+      <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
+      <translation>سقف بالای سرعت پیشروی چرخشی موثر در حرکت‌های برشی (میلی‌متر در دقیقه). جلوی این را می‌گیرد که دستگاه چرخشی به صورت دلخواه و خیلی سریع بچرخد وقتی که برش به خط مرکزی نزدیک می‌شود. 0 = تنظیم نشده؛ به max(HorizRapid, VertRapid, 1000) برمی‌گردد. وقتی Feed Mode = سطح Speed است، feed سطح به گونه‌ای مقیاس‌بندی می‌شود که چرخشی روی این سقف بماند؛ رویدادهای محدود شدن در پایان مسیر در لاگ خلاصه می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
+      <source>Restrict to Selected Faces</source>
+      <translation>محدود کردن به سطوح انتخاب‌شده</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
+      <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
+      <translation>وقتی تیک زده شود، مسیر ابزار را به ناحیه پروجکت شده (محوری، زاویه‌ای) سطوح انتخاب‌شده روی قطعه محدود می‌کند. وقتی تیک زده نشده باشد، مسیر ابزار تمام محدوده Start X…Stop X / Start Angle…Stop Angle را پوشش می‌دهد.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="73"/>
@@ -1807,94 +1826,17 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>زاویه</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
-      <source>Start at</source>
-      <translation type="unfinished">Start at</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
-      <source>Sorting</source>
-      <translation>مرتب‌سازی</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="86"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="62"/>
-      <source>°</source>
-      <translation>درجه</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
-      <source>%</source>
-      <translation type="unfinished">%</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
-      <source>Finishing passes</source>
-      <translation type="unfinished">Finishing passes</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
-      <source>Finishing offset</source>
-      <translation type="unfinished">Finishing offset</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
-      <source>Radial stock to leave</source>
-      <translation>اضافه‌بار شعاعی باقی‌مانده</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
-      <source>Retract threshold</source>
-      <translation>آستانه عقب نشینی</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
-      <source>Finishing one step down</source>
-      <translation type="unfinished">Finishing one step down</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
-      <source>Ignore holes</source>
-      <translation>سوراخ ها را نادیده بگیرید</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="228"/>
       <source>Specify if this operation uses a starting point</source>
       <translation>مشخص کنید که آیا این عملیات از نقطه شروع استفاده می کند یا خیر</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="204"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="415"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
       <source>Use start point</source>
       <translation>از نقطه شروع استفاده کنید</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="238"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="211"/>
-      <source>Set picked point as start point</source>
-      <translation>نقطه انتخاب شده را به عنوان نقطه شروع تنظیم کنید</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="214"/>
@@ -1978,9 +1920,48 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>ماشین‌کاری دایره‌ها</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
+      <source>Start at</source>
+      <translation type="unfinished">Start at</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
+      <source>Radial stock to leave</source>
+      <translation>اضافه‌بار شعاعی باقی‌مانده</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
+      <source>Retract threshold</source>
+      <translation>آستانه عقب نشینی</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="87"/>
       <source>Toggle retract threshold between 0 and tool diameter</source>
       <translation>آستانه جمع شدن را بین 0 و قطر ابزار تغییر دهید</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
+      <source>Finishing passes</source>
+      <translation type="unfinished">Finishing passes</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
+      <source>Finishing offset</source>
+      <translation type="unfinished">Finishing offset</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
+      <source>Finishing one step down</source>
+      <translation type="unfinished">Finishing one step down</translation>
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="176"/>
@@ -1996,6 +1977,12 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="197"/>
       <source>Use longest edge</source>
       <translation type="unfinished">Use longest edge</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="211"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="238"/>
+      <source>Set picked point as start point</source>
+      <translation>نقطه انتخاب شده را به عنوان نقطه شروع تنظیم کنید</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="88"/>
@@ -2083,17 +2070,17 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>امتداد ابتدای مسیر</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpSlotEdit.ui" line="306"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="51"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="59"/>
+      <source>Layer mode</source>
+      <translation>حالت لایه</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="313"/>
       <source>Set the cut pattern for the operation</source>
       <translation>الگوی برش را برای عملیات تنظیم کنید</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="51"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="59"/>
-      <location filename="../panels/PageOpSlotEdit.ui" line="306"/>
-      <source>Layer mode</source>
-      <translation>حالت لایه</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="330"/>
@@ -2126,8 +2113,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>مثبت انتهای مسیر را گسترش می دهد، منفی کوتاه می کند</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="74"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="58"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="74"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth</source>
       <translation>عملیات را با یک پاس در عمق یا چندین پاس به عمق نهایی کامل کنید</translation>
     </message>
@@ -2147,19 +2134,14 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>جهت برش معکوس</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
-      <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
-      <translation>الگوریتم مورد استفاده را انتخاب کنید: &apos;OCL Dropcutter*&apos;، &apos;OCL Adaptive*&apos; یا &apos;Experimental&apos; (بدون OCL).</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="43"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="23"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="43"/>
       <source>Bounding box</source>
       <translation>کادر مرزی</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="55"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="30"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="55"/>
       <source>Select the overall boundary for the operation</source>
       <translation>محدوده کلی برای عملیات را انتخاب کنید</translation>
     </message>
@@ -2175,8 +2157,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
     </message>
     <message>
       <location filename="../panels/PageOpEngraveEdit.ui" line="23"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="65"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="39"/>
       <source>Cut pattern</source>
       <translation>الگوی برش</translation>
@@ -2192,6 +2174,14 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/PageOpSlotEdit.ui" line="317"/>
       <source>Directional</source>
       <translation>جهت دار</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
+      <source>Sorting</source>
+      <translation>مرتب‌سازی</translation>
     </message>
     <message>
       <location filename="../panels/PageOpEngraveEdit.ui" line="52"/>
@@ -2217,8 +2207,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>تقریب</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="72"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
       <source>Set the geometric clearing pattern to use for the operation</source>
       <translation>الگوی پاک‌سازی هندسی برای عملیات را تعیین کنید</translation>
     </message>
@@ -2270,13 +2260,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>خطوط تیغه افتان به موازات این محور ایجاد می‌شوند.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
-      <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
-      <translation>فاصله کناری* ابزار برش بین پاس های متوالی حرکت می کند (*درصد قطر ابزار&apos;s).</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="165"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
       <source>Set the Z-axis depth offset from the target surface</source>
       <translation>تنظیم آفست عمق محور Z نسبت به هدف سطح</translation>
     </message>
@@ -2286,8 +2271,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>اگر مشخص کردن نقطه شروع مد نظر است، آن را درست تنظیم کنید</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="234"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="447"/>
       <source>Optimize linear paths</source>
       <translation>بهینه‌سازی مسیرهای خطی</translation>
@@ -2308,24 +2293,19 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>بهینه سازی انتقال مرحله به مرحله</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="158"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="211"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="158"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>وضوح نمونه برداری را تنظیم کنید. مقادیر کوچکتر به سرعت زمان پردازش را افزایش می دهد.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
-      <source>Min Sample interval</source>
-      <translation>حداقل فاصله نمونه‌برداری</translation>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
+      <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
+      <translation>فاصله کناری* ابزار برش بین پاس های متوالی حرکت می کند (*درصد قطر ابزار&apos;s).</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="175"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>حداقل وضوح نمونه‌برداری را تنظیم کنید. مقادیر کوچکتر سریع‌تر زمان پردازش را افزایش می‌دهند.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="231"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>فعال کردن بهینه سازی مسیرهای خطی (نقاط هم خطی). نقاط هم خطی غیر ضروری را از خروجی کد G حذف می کند.</translation>
     </message>
@@ -2340,18 +2320,33 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>جبران عمق</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
+      <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
+      <translation>الگوریتم مورد استفاده را انتخاب کنید: &apos;OCL Dropcutter*&apos;، &apos;OCL Adaptive*&apos; یا &apos;Experimental&apos; (بدون OCL).</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="226"/>
       <source>Boundary adjustment</source>
       <translation>تنظیم مرز</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="175"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="331"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
+      <source>Min Sample interval</source>
+      <translation>حداقل فاصله نمونه‌برداری</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="175"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>حداقل وضوح نمونه‌برداری را تنظیم کنید. مقادیر کوچکتر سریع‌تر زمان پردازش را افزایش می‌دهند.</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="114"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="175"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="331"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
       <source>Step over</source>
       <translation>گام جانبی</translation>
     </message>
@@ -2363,8 +2358,8 @@ A step over of 100% results in no overlap between two different cycles.</source>
       <translation>میزان جابجایی جانبی ابزار در هر چرخه از الگو، که به درصد قطر ابزار مشخص می‌شود. گام روی 100٪ باعث می‌شود هیچ همپوشانی بین دو چرخه متفاوت ایجاد نشود.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="204"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="154"/>
       <source>Sample interval</source>
       <translation>فاصله نمونه</translation>
@@ -2490,8 +2485,8 @@ Default: 3 mm</source>
       <translation>جهت گیری</translation>
     </message>
     <message>
-      <location filename="../panels/ToolEditor.ui" line="43"/>
       <location filename="../panels/PageOpThreadMillingEdit.ui" line="40"/>
+      <location filename="../panels/ToolEditor.ui" line="43"/>
       <source>Type</source>
       <translation>نوع</translation>
     </message>
@@ -2749,134 +2744,119 @@ If the radius is bigger than that which the tag shape itself supports, the resul
       <translation>شروع از رأس</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
-      <source>Clearing Pattern</source>
-      <translation>الگوی پاک‌سازی</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="37"/>
+      <source>Reverse the cut direction (enters at the deep end)</source>
+      <translation>جهت برش را معکوس کنید (در انتهای عمیق وارد می شود)</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
-      <source>Pass Extension</source>
-      <translation>گسترش مسیر</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="40"/>
+      <source>Reverse Direction</source>
+      <translation>جهت معکوس</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="134"/>
-      <source>Stock Extension</source>
-      <translation>افزایش ابعاد قطعهٔ خام</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="48"/>
+      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
+      <translation>هنگامی که فلوت به عمق ختم می شود (انتهای کور) انتهای مسیر را با شعاع ابزار به عقب بکشید. وقتی مسیر به قطعهٔ خام سطح برمی‌گردد، هیچ تأثیری ندارد.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
-      <source>Axial stock to leave</source>
+      <location filename="../panels/PageOpFluteEdit.ui" line="51"/>
+      <source>Blind End Compensation</source>
+      <translation>جبران انتهای بسته</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="59"/>
+      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. Uncheck to keep every selected edge as its own independent flute path.</source>
+      <translation>لبه‌های متصل را که به‌طور پیوسته به هم می‌رسند (خطوط خطی یا منحنی‌های هموار) را در یک مسیر فلوت ادغام کنید. علامت را بردارید تا هر لبه انتخاب شده به عنوان مسیر فلوت مستقل خود باقی بماند.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="62"/>
+      <source>Combine Tangent Segments</source>
+      <translation>ترکیب بخش های مماس</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="70"/>
+      <source>Axial Stock to Leave</source>
       <translation>اضافه‌بار محوری باقی‌مانده</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
-      <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
-      <translation>بالا رفتن: چرخش در جهت مثبت. معمولی: چرخش در جهت منفی. بر علامت A در حرکات برش تأثیر می‌گذارد؛ انتخاب کنید تا با نحوه قرارگیری برشگر روی ماده در دستگاه شما مطابقت داشته باشد.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="77"/>
+      <source>Stock to leave in the axial (depth) direction</source>
+      <translation>اضافه‌بار باقی‌مانده در راستای محوری (عمق)</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
-      <source>Cut Pattern</source>
-      <translation>الگوی برش</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="107"/>
+      <source>2D Fluting (flat wire selected)</source>
+      <translation>فلوتینگ دوبعدی (تخت مسیر لبه‌ای انتخاب شده)</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
-      <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
-      <translation>مارپیچ: جاروب مارپیچی پیوسته — سریع‌ترین، بهترین پیوستگی سطح. موازی: مسیرهای زیگ‌زاگی محوری که به صورت زاویه‌ای مرحله‌ای می‌شوند. حلقه‌ها: حلقه‌های کامل دوران که به صورت محوری مرحله‌ای می‌شوند. هر سه حالت حرکت XYZA چهار محوره پیوسته ایجاد می‌کنند.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="110"/>
+      <source>font-weight: bold;</source>
+      <translation>فونت-وزن: پررنگ;</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
-      <source>Feed Mode</source>
-      <translation>حالت پیشروی</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="118"/>
+      <source>Fluting Type</source>
+      <translation>نوع فلوتینگ</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
-      <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
-      <translation>ابزار کنترل کننده 's HorizFeed چگونه تفسیر می‌شود. فقط محوری: F=HorizFeed را در هر حرکت برشی ارسال کنید؛ محاسبات پیشروی‌ی خود کنترل کننده ' تعیین می‌کند که چرخشی چگونه خود را هماهنگ نگه دارد — مقادیر F در کد G ثابت هستند. سرعت سطح: F را در هر حرکت مقیاس‌بندی کنید تا نقطه تماس برش، HorizFeed (میلی‌متر/دقیقه) را در طول سطح حفظ کند — F = HorizFeed × 360 / (2π·r). F با شعاع تغییر می‌کند و توسط بیشینه پیشروی محدود می‌شود.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="125"/>
+      <source>Z profile for a flat (2D) wire: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps entry and exit.</source>
+      <translation>نمایه Z برای یک تخت (2 بعدی) مسیر لبه‌ای: RampFull تمام طول را افزایش می دهد. RampStart فقط ورودی را رمپ می کند. RampStartEnd ورودی و خروجی را رمپ می کند.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
-      <source>Start X</source>
-      <translation>شروع X</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="133"/>
+      <source>Ramp Type</source>
+      <translation>نوع رمپ</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
-      <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
-      <translation>موقعیت شروع محوری در طول محور چرخشی (میلی‌متر). انتهای پایین منطقه سطح‌سازی شده را مشخص می‌کند.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="140"/>
+      <source>Shape of the Z ramp: Linear is a constant-rate plunge; S-Curve eases at both ends (smoothstep); Smooth is tangent to the floor with an angled entry; Fillet rolls tangentially into the floor for a rounded bottom.</source>
+      <translation>شکل شیب دار Z: خطی یک فرورفتگی با نرخ ثابت است. S-Curve در هر دو انتها آسان می شود (هموار). صاف با یک ورودی زاویه دار بر کف مماس است. گردکردن لبه به صورت مماس روی زمین می غلتد تا ته گرد شود.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
-      <source>Stop X</source>
-      <translation>توقف X</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="148"/>
+      <source>Ramp Length Type</source>
+      <translation>نوع طول شیب دار</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
-      <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
-      <translation>موقعیت توقف محوری در طول محور چرخشی (میلی‌متر). باید بزرگتر از شروع X باشد.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="155"/>
+      <source>Whether Ramp Length or Ramp % defines the ramp size. They are independent — only the selected one is used, and it applies to every selected wire.</source>
+      <translation>اینکه Ramp Length یا Ramp % اندازه سطح شیب دار را مشخص می کند. آنها مستقل هستند - فقط مورد انتخاب شده استفاده می شود و برای هر مسیر لبه‌ای انتخاب شده اعمال می شود.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
-      <source>Start Angle</source>
-      <translation>زاویه شروع</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="163"/>
+      <source>Ramp Length</source>
+      <translation>طول رمپ</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
-      <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
-      <translation>موقعیت شروع زاویه‌ای (درجه، باز شده). جایی که چرخش شروع می‌شود؛ امکان سطح‌زنی جزئی دوران را می‌دهد.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="170"/>
+      <source>Length of each ramp segment in mm. Used when Ramp Length Type is set to Length.</source>
+      <translation>طول هر بخش رمپ بر حسب میلی متر. زمانی استفاده می شود که نوع Ramp Length روی Length تنظیم شده باشد.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
-      <source>Stop Angle</source>
-      <translation>زاویه توقف</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="181"/>
+      <source>Ramp %</source>
+      <translation>رمپ %</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
-      <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
-      <translation>موقعیت توقف زاویه‌ای (درجه، باز شده). 360 یک دوران کامل را پوشش می‌دهد؛ هنگام اجرا هشدار می‌دهد اگر از محدودیت‌های محور چرخش دستگاه &apos; فراتر رود.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="188"/>
+      <source>Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</source>
+      <translation>اندازه رمپ به عنوان درصدی از طول هر مسیر لبه‌ای'. زمانی استفاده می شود که نوع طول سطح شیب دار روی درصد تنظیم شده باشد. به طور مستقل برای هر مسیر لبه‌ای انتخاب شده اعمال می شود.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
-      <source>Step Over</source>
-      <translation>گام جانبی</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="197"/>
+      <source> %</source>
+      <translation>%</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
-      <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
-      <translation>پیش رفت محوری در هر دوران کامل (میلی‌متر). مارپیچ: گام. حلقه‌ها: فاصله بین حلقه‌ها. موازی: همچنین گام زاویه‌ای را هدایت می‌کند که از StepOver / max_radius محاسبه می‌شود.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="205"/>
+      <source>Reverse which end of the flat wire is the ramp entry point.</source>
+      <translation>جابه‌جایی انتهای مسیر تخت که نقطهٔ ورود رمپ است.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
-      <source>Angular Resolution</source>
-      <translation>رزولوشن زاویه‌ای</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
-      <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
-      <translation>تراکم نمونه زاویه‌ای در طول جهت برش (درجه). هرچه کمتر = سطح صاف‌تر سطح ولی کد G بیشتری؛ معمولاً ۵–۱۵° است.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
-      <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
-      <translation>میزان باقی‌مانده مواد روی دیوارها برای این عملیات. برای مقدار اضافی پرداخت، یک مقدار کوچک مثبت بذارید؛ ۰ مستقیماً به سطح برش می‌زند.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
-      <source>Max Feed</source>
-      <translation>حداکثر سرعت پیشروی</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
-      <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
-      <translation>سقف بالای سرعت پیشروی چرخشی موثر در حرکت‌های برشی (میلی‌متر در دقیقه). جلوی این را می‌گیرد که دستگاه چرخشی به صورت دلخواه و خیلی سریع بچرخد وقتی که برش به خط مرکزی نزدیک می‌شود. 0 = تنظیم نشده؛ به max(HorizRapid, VertRapid, 1000) برمی‌گردد. وقتی Feed Mode = سطح Speed است، feed سطح به گونه‌ای مقیاس‌بندی می‌شود که چرخشی روی این سقف بماند؛ رویدادهای محدود شدن در پایان مسیر در لاگ خلاصه می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
-      <source>Restrict to Selected Faces</source>
-      <translation>محدود کردن به سطوح انتخاب‌شده</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
-      <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
-      <translation>وقتی تیک زده شود، مسیر ابزار را به ناحیه پروجکت شده (محوری، زاویه‌ای) سطوح انتخاب‌شده روی قطعه محدود می‌کند. وقتی تیک زده نشده باشد، مسیر ابزار تمام محدوده Start X…Stop X / Start Angle…Stop Angle را پوشش می‌دهد.</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="208"/>
+      <source>Flip Start</source>
+      <translation>جابه‌جایی نقطهٔ شروع</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="20"/>
@@ -2919,6 +2899,26 @@ Use ! at the start of the line to individually disable post processing on a give
       <location filename="../panels/PageOpCustomEdit.ui" line="86"/>
       <source>Enter the filename containing the G-code</source>
       <translation>نام فایلی که شامل G-code است وارد کنید</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
+      <source>Clearing Pattern</source>
+      <translation>الگوی پاک‌سازی</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
+      <source>Pass Extension</source>
+      <translation>گسترش مسیر</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="134"/>
+      <source>Stock Extension</source>
+      <translation>افزایش ابعاد قطعهٔ خام</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
+      <source>Axial stock to leave</source>
+      <translation>اضافه‌بار محوری باقی‌مانده</translation>
     </message>
   </context>
   <context>
@@ -3526,8 +3526,8 @@ Set to zero to disable G-code highlighter.</source>
       <translation>گوشه‌برداری‌های داگ‌بون</translation>
     </message>
     <message>
-      <location filename="../panels/ZCorrectEdit.ui" line="35"/>
       <location filename="../panels/DogboneEdit.ui" line="35"/>
+      <location filename="../panels/ZCorrectEdit.ui" line="35"/>
       <source>Dressup</source>
       <translation>اصلاح مسیر</translation>
     </message>
@@ -3830,9 +3830,9 @@ Set to zero to disable G-code highlighter.</source>
   <context>
     <name>TaskPathSimulator</name>
     <message>
-      <location filename="../panels/TaskPathCamoticsSim.ui" line="14"/>
       <location filename="../panels/TaskPathSimulator.ui" line="14"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="14"/>
+      <location filename="../panels/TaskPathCamoticsSim.ui" line="14"/>
       <source>Path Simulator</source>
       <translation>شبیه‌ساز مسیر</translation>
     </message>
@@ -3949,45 +3949,45 @@ Set to zero to disable G-code highlighter.</source>
       <translation>ویرایش کار</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1329"/>
+      <location filename="../panels/PathEdit.ui" line="1326"/>
       <source>General</source>
       <translation>عمومی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1347"/>
+      <location filename="../panels/PathEdit.ui" line="1344"/>
       <source>Job</source>
       <translation>کار ماشین‌کاری</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1353"/>
+      <location filename="../panels/PathEdit.ui" line="1350"/>
       <source>Label</source>
       <translation>برچسب</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="357"/>
-      <location filename="../panels/PathEdit.ui" line="1365"/>
+      <location filename="../panels/PathEdit.ui" line="354"/>
+      <location filename="../panels/PathEdit.ui" line="1362"/>
       <source>Model</source>
       <translation>مدل</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1393"/>
-      <location filename="../panels/PathEdit.ui" line="1843"/>
-      <location filename="../panels/PathEdit.ui" line="2094"/>
+      <location filename="../panels/PathEdit.ui" line="1390"/>
+      <location filename="../panels/PathEdit.ui" line="1840"/>
+      <location filename="../panels/PathEdit.ui" line="2091"/>
       <source>Edit</source>
       <translation>ویرایش</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1405"/>
+      <location filename="../panels/PathEdit.ui" line="1402"/>
       <source>Description</source>
       <translation>توصیف</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1422"/>
+      <location filename="../panels/PathEdit.ui" line="1419"/>
       <source>Output</source>
       <translation>خروجی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1465"/>
+      <location filename="../panels/PathEdit.ui" line="1462"/>
       <source>Enter a path and optionally file name (see below) to be used as the default for the post processor export.
 The following substitutions are performed before the name is resolved at the time of the post processing:
 Substitution allows the following:
@@ -4040,27 +4040,27 @@ See the file save policy below on how to deal with name conflicts.</source>
 برای نحوهٔ رسیدگی به تداخل نام‌ها، سیاست ذخیرهٔ فایل را در پایین ببینید.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1503"/>
+      <location filename="../panels/PathEdit.ui" line="1500"/>
       <source>Processor</source>
       <translation>پردازنده</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1513"/>
+      <location filename="../panels/PathEdit.ui" line="1510"/>
       <source>Arguments</source>
       <translation>آرگومان‌ها</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1533"/>
+      <location filename="../panels/PathEdit.ui" line="1530"/>
       <source>Work Coordinate Systems</source>
       <translation>دستگاه‌های مختصات کاری</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1552"/>
+      <location filename="../panels/PathEdit.ui" line="1549"/>
       <source>Systems</source>
       <translation>دستگاه‌ها</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1539"/>
+      <location filename="../panels/PathEdit.ui" line="1536"/>
       <source>Ordering by Fixture, will cause all operations to be performed in the first coordinate system before switching to the second. Then all operations will be performed there in the same order.
 
 This is useful if the operator can safely load work into one coordinate system while the machine is doing work in another.
@@ -4071,14 +4071,14 @@ Ordering by operation will do each operation in all coordinate systems before mo
       <translation>مرتب‌سازی بر اساس نصب، باعث می‌شود که همه عملیات‌ها ابتدا روی اولین دستگاه مختصات انجام شود و سپس به دومین منتقل شود. بعد همه عملیات‌ها به همان ترتیب در آنجا انجام می‌شوند. این روش مفید است اگر اپراتور بتواند به‌صورت ایمن کار را در یک دستگاه مختصات بارگذاری کند در حالی که ماشین در حال انجام کار در دیگری است. مرتب‌سازی بر اساس ابزار، تعویض ابزارها را به حداقل می‌رساند. یک تعویض ابزار انجام می‌شود و سپس همه عملیات‌ها در همه سیستم‌های مختصات قبل از تعویض ابزار بعدی انجام می‌شوند. مرتب‌سازی بر اساس عملیات، هر عملیات را در همه سیستم‌های مختصات انجام می‌دهد قبل از اینکه به عملیات بعدی بروید. این روش مخصوصاً وقتی با خروجی تقسیم شده &apos;-&apos; استفاده شود مفید است، حتی با وجود تنها یک کار دستگاه مختصات، زیرا هر عملیات را در یک فایل جداگانه قرار می‌دهد.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1578"/>
+      <location filename="../panels/PathEdit.ui" line="1575"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Work Coordinate Systems&lt;/span&gt; also called &lt;span style=&quot; font-style:italic;&quot;&gt;Work Offsets&lt;/span&gt;, &lt;span style=&quot; font-style:italic;&quot;&gt;Fixture Offsets&lt;/span&gt;, or &lt;span style=&quot; font-style:italic;&quot;&gt;Fixtures &lt;/span&gt;are useful for building efficient production jobs where the same part is done many times on the machine.
 FreeCAD has no knowledge of where a particular coordinate system exists within the machine coordinate system so adding additional coordinate systems to your job will have no visual change within your job. It will, however, change your G-code output. The exact way in which the output is affected is controlled by the &apos;order by&apos; setting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-style:italic;"&gt;دستگاه‌های مختصات کاری&lt;/span&gt; که &lt;span style=" font-style:italic;"&gt;آفست‌های کاری&lt;/span&gt;، &lt;span style=" font-style:italic;"&gt;آفست‌های فیکسچر&lt;/span&gt; یا &lt;span style=" font-style:italic;"&gt;فیکسچرها &lt;/span&gt;نیز نامیده می‌شوند، برای ایجاد کارهای تولیدی کارآمد که در آن‌ها یک قطعه چندین بار روی دستگاه ساخته می‌شود مفید هستند.
 FreeCAD از موقعیت هر دستگاه مختصات در دستگاه مختصات ماشین اطلاعی ندارد؛ بنابراین افزودن دستگاه‌های مختصات بیشتر به کار ماشین‌کاری، تغییر ظاهری ایجاد نمی‌کند. بااین‌حال، خروجی G-code تغییر خواهد کرد. نحوهٔ دقیق این تغییر با تنظیم «مرتب‌سازی بر اساس» کنترل می‌شود.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1733"/>
+      <location filename="../panels/PathEdit.ui" line="1730"/>
       <source>Split Output</source>
       <translation>خروجی تقسیم شده</translation>
     </message>
@@ -4094,7 +4094,7 @@ FreeCAD از موقعیت هر دستگاه مختصات در دستگاه مخ�
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="45"/>
-      <location filename="../panels/PathEdit.ui" line="378"/>
+      <location filename="../panels/PathEdit.ui" line="375"/>
       <source>Stock</source>
       <translation>قطعهٔ خام</translation>
     </message>
@@ -4104,22 +4104,22 @@ FreeCAD از موقعیت هر دستگاه مختصات در دستگاه مخ�
       <translation>تازه کردن</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1458"/>
+      <location filename="../panels/PathEdit.ui" line="1455"/>
       <source>Output file</source>
       <translation>فایل خروجی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1520"/>
+      <location filename="../panels/PathEdit.ui" line="1517"/>
       <source>Optional arguments passed to the post processor. The arguments are specific for each post processor, please see its documentation for details.</source>
       <translation>آرگومان‌های اختیاری که به پردازنده پس از پردازش ارسال می‌شوند. این آرگومان‌ها برای هر پردازنده پس از پردازش خاص هستند، لطفاً برای جزئیات به مستندات آن مراجعه کنید.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1559"/>
+      <location filename="../panels/PathEdit.ui" line="1556"/>
       <source>Order by</source>
       <translation>مرتب شده بر اساس</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1721"/>
+      <location filename="../panels/PathEdit.ui" line="1718"/>
       <source>If multiple coordinate systems are in use, setting this to TRUE will cause the G-code to be written to multiple output files as controlled by the &apos;order by&apos; property. For example, if ordering by fixture, the first output file will be for the first fixture and separate file for the second.</source>
       <translation>اگر چندین سیستم مختصات در حال استفاده باشند، تنظیم این گزینه روی TRUE باعث می‌شود که کد G به چندین فایل خروجی نوشته شود که توسط &apos;order توسط &apos; ویژگی کنترل می‌شود. به عنوان مثال، اگر بر اساس فیکسچر ترتیب‌دهی شود، فایل خروجی اول برای فیکسچر اول و فایل جداگانه برای فیکسچر دوم خواهد بود.</translation>
     </message>
@@ -4144,154 +4144,154 @@ FreeCAD از موقعیت هر دستگاه مختصات در دستگاه مخ�
       <translation>از جسم توپر موجود استفاده کنید</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="299"/>
+      <location filename="../panels/PathEdit.ui" line="296"/>
       <source>Assign stock material</source>
       <translation>اختصاص دادن مواد اولیه</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="135"/>
+      <location filename="../panels/PathEdit.ui" line="132"/>
       <source>Ext. X</source>
       <translation>افزایش در X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="162"/>
+      <location filename="../panels/PathEdit.ui" line="159"/>
       <source>Ext. Y</source>
       <translation>افزایش در Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="189"/>
+      <location filename="../panels/PathEdit.ui" line="186"/>
       <source>Ext. Z</source>
       <translation>افزایش در Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="232"/>
+      <location filename="../panels/PathEdit.ui" line="229"/>
       <source>Radius</source>
       <translation>شعاع</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="242"/>
-      <location filename="../panels/PathEdit.ui" line="278"/>
+      <location filename="../panels/PathEdit.ui" line="239"/>
+      <location filename="../panels/PathEdit.ui" line="275"/>
       <source>Height</source>
       <translation>بلندا</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="258"/>
+      <location filename="../panels/PathEdit.ui" line="255"/>
       <source>Length</source>
       <translation>طول</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="268"/>
+      <location filename="../panels/PathEdit.ui" line="265"/>
       <source>Width</source>
       <translation>پهنا</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="418"/>
+      <location filename="../panels/PathEdit.ui" line="415"/>
       <source>Move to Origin</source>
       <translation>حرکت به مبدأ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="439"/>
+      <location filename="../panels/PathEdit.ui" line="436"/>
       <source>Set Origin</source>
       <translation>تنظیم مبدأ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="505"/>
+      <location filename="../panels/PathEdit.ui" line="502"/>
       <source>X-Axis</source>
       <translation>محور X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="526"/>
+      <location filename="../panels/PathEdit.ui" line="523"/>
       <source>Y-Axis</source>
       <translation>محور Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="547"/>
+      <location filename="../panels/PathEdit.ui" line="544"/>
       <source>Z-Axis</source>
       <translation>محور Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="568"/>
+      <location filename="../panels/PathEdit.ui" line="565"/>
       <source>X=0</source>
       <translation type="unfinished">X=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="578"/>
+      <location filename="../panels/PathEdit.ui" line="575"/>
       <source>Y=0</source>
       <translation type="unfinished">Y=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="588"/>
+      <location filename="../panels/PathEdit.ui" line="585"/>
       <source>Z=0</source>
       <translation type="unfinished">Z=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1090"/>
+      <location filename="../panels/PathEdit.ui" line="1087"/>
       <source>Compound</source>
       <translation>مرکب</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1150"/>
+      <location filename="../panels/PathEdit.ui" line="1147"/>
       <source>Default values</source>
       <translation>مقادیر پیش‌فرض</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1162"/>
+      <location filename="../panels/PathEdit.ui" line="1159"/>
       <source>Start depth</source>
       <translation>عمق شروع</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1178"/>
+      <location filename="../panels/PathEdit.ui" line="1175"/>
       <source>Final depth</source>
       <translation>عمق نهایی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1194"/>
+      <location filename="../panels/PathEdit.ui" line="1191"/>
       <source>Step down</source>
       <translation>گام عمقی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1298"/>
+      <location filename="../panels/PathEdit.ui" line="1295"/>
       <source>Coolant mode</source>
       <translation>حالت خنک‌کننده</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1881"/>
+      <location filename="../panels/PathEdit.ui" line="1878"/>
       <source>Default Values</source>
       <translation>مقادیر پیش‌فرض</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1156"/>
+      <location filename="../panels/PathEdit.ui" line="1153"/>
       <source>Depths</source>
       <translation>عمق‌ها</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1246"/>
+      <location filename="../panels/PathEdit.ui" line="1243"/>
       <source>Expression set as ClearanceHeight for new operations.
 
 Default: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</source>
       <translation>عبارت تنظیم شده به عنوان ClearanceHeight برای عملیات جدید. پیش‌فرض: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1271"/>
+      <location filename="../panels/PathEdit.ui" line="1268"/>
       <source>Expression set as SafeHeight for new operations.
 
 Default: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</source>
       <translation>عبارت تنظیم شده به عنوان SafeHeight برای عملیات جدید. پیش‌فرض: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1280"/>
+      <location filename="../panels/PathEdit.ui" line="1277"/>
       <source>SafeHeightOffset can be for expressions to set the SafeHeight for new operations.
 
 Default: &quot;5mm&quot;</source>
       <translation>SafeHeightOffset می‌تواند توسط عبارات برای تعیین SafeHeight برای عملیات جدید استفاده شود. پیش‌فرض: &quot;5mm&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1969"/>
+      <location filename="../panels/PathEdit.ui" line="1966"/>
       <source>Active Tool</source>
       <translation>ابزار فعال</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1724"/>
+      <location filename="../panels/PathEdit.ui" line="1721"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If True, post processing will create multiple output files based on the &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; setting.
 
 
@@ -4318,47 +4318,47 @@ If &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; is se
       <translation>قطعهٔ خام را از تنظیمات فعلی بازسازی می‌کند. بعد از تغییر جعبه محدودکننده مدل یا پارامترهای قطعهٔ خام مفید است.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="222"/>
+      <location filename="../panels/PathEdit.ui" line="219"/>
       <source>Axis</source>
       <translation>محور</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="302"/>
+      <location filename="../panels/PathEdit.ui" line="299"/>
       <source>Assign Material</source>
       <translation>اختصاص مواد</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="333"/>
+      <location filename="../panels/PathEdit.ui" line="330"/>
       <source>Stock material currently assigned. Click the material button to change.</source>
       <translation>ماده قطعهٔ خام در حال حاضر تخصیص داده شده است. برای تغییر، روی دکمه ماده کلیک کنید.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="351"/>
+      <location filename="../panels/PathEdit.ui" line="348"/>
       <source>Selection Target</source>
       <translation>هدف انتخاب</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="360"/>
+      <location filename="../panels/PathEdit.ui" line="357"/>
       <source>Set selection target to Model; stock becomes unselectable</source>
       <translation>هدف انتخاب را به مدل تنظیم کنید؛ قطعهٔ خام غیرقابل انتخاب می‌شود</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="381"/>
+      <location filename="../panels/PathEdit.ui" line="378"/>
       <source>Set selection target to Stock; model becomes unselectable</source>
       <translation>هدف انتخاب را به قطعهٔ خام تنظیم کنید؛ مدل غیرقابل انتخاب می‌شود</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="412"/>
+      <location filename="../panels/PathEdit.ui" line="409"/>
       <source>Origin &amp;&amp; Alignment</source>
       <translation>مبدأ &amp;&amp; هم‌ترازی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="421"/>
+      <location filename="../panels/PathEdit.ui" line="418"/>
       <source>Moves the selection to the origin point</source>
       <translation>انتخاب را به نقطه مبداء منتقل می‌کند</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="442"/>
+      <location filename="../panels/PathEdit.ui" line="439"/>
       <source>Sets the origin point to a selected point: a vertex, the center
 of an edge (or arc center), or the center of the selected face.
 The Selection Target buttons control whether the selection comes
@@ -4366,164 +4366,164 @@ from the model or the stock.</source>
       <translation>نقطه مبدا را روی یک نقطه انتخاب‌شده تنظیم می‌کند: یک رأس، مرکز یک لبه (یا مرکز قوس)، یا مرکز وجه انتخاب‌شده. دکمه‌های هدف انتخاب تعیین می‌کنند که انتخاب از مدل باشد یا از قطعه کار.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="463"/>
+      <location filename="../panels/PathEdit.ui" line="460"/>
       <source>Center XYZ in Stock</source>
       <translation>مرکز XYZ در قطعه کار</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="466"/>
+      <location filename="../panels/PathEdit.ui" line="463"/>
       <source>Centers the model in the stock in X, Y and Z</source>
       <translation>مدل را در قطعه کار در طول‌های X، Y و Z متمرکز می‌کند</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="484"/>
+      <location filename="../panels/PathEdit.ui" line="481"/>
       <source>Center XY in Stock</source>
       <translation>مرکز XY در قطعه کار</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="487"/>
+      <location filename="../panels/PathEdit.ui" line="484"/>
       <source>Centers the model in the stock in X and Y; Z is unchanged</source>
       <translation>مدل را در قطعه کار در طول‌های X و Y متمرکز می‌کند؛ Z تغییر نمی‌کند</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="508"/>
+      <location filename="../panels/PathEdit.ui" line="505"/>
       <source>Rotates the model so a picked edge becomes the X-axis</source>
       <translation>مدل را می‌چرخاند تا یک لبه انتخاب‌شده به محور X تبدیل شود</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="529"/>
+      <location filename="../panels/PathEdit.ui" line="526"/>
       <source>Rotates the model so a picked edge becomes the Y-axis</source>
       <translation>مدل را می‌چرخاند تا یک لبه انتخاب‌شده به محور Y تبدیل شود</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="550"/>
+      <location filename="../panels/PathEdit.ui" line="547"/>
       <source>Rotates the model so a picked edge becomes the Z-axis</source>
       <translation>مدل را می‌چرخاند تا یک لبه انتخاب‌شده به محور Z تبدیل شود</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="571"/>
+      <location filename="../panels/PathEdit.ui" line="568"/>
       <source>Translates the model so the picked vertex has X = 0</source>
       <translation>مدل را جابه‌جا می‌کند تا مختصات رأس انتخاب‌شده X = 0 باشد</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="581"/>
+      <location filename="../panels/PathEdit.ui" line="578"/>
       <source>Translates the model so the picked vertex has Y = 0</source>
       <translation>مدل را جابه‌جا می‌کند تا مختصات رأس انتخاب‌شده Y = 0 باشد</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="591"/>
+      <location filename="../panels/PathEdit.ui" line="588"/>
       <source>Translates the model so the picked vertex has Z = 0</source>
       <translation>مدل را جابه‌جا می‌کند تا مختصات رأس انتخاب‌شده Z = 0 باشد</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="598"/>
+      <location filename="../panels/PathEdit.ui" line="595"/>
       <source>Link stock and model</source>
       <translation>پیوند قطعه خام و مدل</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="601"/>
+      <location filename="../panels/PathEdit.ui" line="598"/>
       <source>When checked, stock follows model translations and rotations
 performed in this dialog. When unchecked, stock can be
 positioned independently of the model.</source>
       <translation>وقتی تیک زده شود، قطعهٔ خام از ترجمه‌ها و چرخش‌های مدل که در این دیالوگ انجام شده پیروی می‌کند. وقتی تیک زده نشود، قطعهٔ خام می‌تواند به طور مستقل از مدل موقعیت‌یابی شود.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="613"/>
+      <location filename="../panels/PathEdit.ui" line="610"/>
       <source>Transform</source>
       <translation>تبدیل</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="668"/>
+      <location filename="../panels/PathEdit.ui" line="665"/>
       <source>X/Y</source>
       <translation type="unfinished">X/Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="675"/>
+      <location filename="../panels/PathEdit.ui" line="672"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="712"/>
+      <location filename="../panels/PathEdit.ui" line="709"/>
       <source>Moves the selection along the +Z axis by the step distance</source>
       <translation>انتخاب را به اندازه فاصله مرحله روی محور +Z حرکت می‌دهد</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="745"/>
+      <location filename="../panels/PathEdit.ui" line="742"/>
       <source>Moves the selection along the -Z axis by the step distance</source>
       <translation>انتخاب را به اندازه فاصله مرحله روی محور -Z حرکت می‌دهد</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="793"/>
+      <location filename="../panels/PathEdit.ui" line="790"/>
       <source>Moves the selection along the +Y axis by the step distance</source>
       <translation>انتخاب را به اندازه فاصله مرحله روی محور +Y حرکت می‌دهد</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="826"/>
+      <location filename="../panels/PathEdit.ui" line="823"/>
       <source>Moves the selection along the -X axis by the step distance</source>
       <translation>حرکت دادن انتخاب شده به طول محور -X به اندازه فاصله مرحله‌ای</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="853"/>
+      <location filename="../panels/PathEdit.ui" line="850"/>
       <source>Step distance for model move buttons (in document units)</source>
       <translation>فاصله مرحله‌ای برای دکمه‌های حرکت مدل (به واحد سند)</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="872"/>
+      <location filename="../panels/PathEdit.ui" line="869"/>
       <source>Moves the selection along the +X axis by the step distance</source>
       <translation>حرکت دادن انتخاب شده به طول محور +X به اندازه فاصله مرحله‌ای</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="905"/>
+      <location filename="../panels/PathEdit.ui" line="902"/>
       <source>Moves the selection along the -Y axis by the step distance</source>
       <translation>حرکت دادن انتخاب شده به طول محور -Y به اندازه فاصله مرحله‌ای</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="944"/>
+      <location filename="../panels/PathEdit.ui" line="941"/>
       <source>Rotate</source>
       <translation>چرخاندن</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="974"/>
+      <location filename="../panels/PathEdit.ui" line="971"/>
       <source>Rotates the selection counter-clockwise around the selected axis</source>
       <translation>چرخاندن انتخاب شده به صورت پادساعتگرد حول محور انتخاب شده</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1007"/>
+      <location filename="../panels/PathEdit.ui" line="1004"/>
       <source>Axis the model is rotated around</source>
       <translation>محوری که مدل حول آن چرخانده می‌شود</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1011"/>
+      <location filename="../panels/PathEdit.ui" line="1008"/>
       <source>X Axis</source>
       <translation>محور X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1016"/>
+      <location filename="../panels/PathEdit.ui" line="1013"/>
       <source>Y Axis</source>
       <translation>محور Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1021"/>
+      <location filename="../panels/PathEdit.ui" line="1018"/>
       <source>Z Axis</source>
       <translation>محور Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1038"/>
+      <location filename="../panels/PathEdit.ui" line="1035"/>
       <source>Rotation angle applied by each press of the rotate buttons</source>
       <translation>زاویه چرخشی که با هر بار فشار دادن دکمه‌های چرخش اعمال می‌شود</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1041"/>
+      <location filename="../panels/PathEdit.ui" line="1038"/>
       <source>°</source>
       <translation>درجه</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1069"/>
+      <location filename="../panels/PathEdit.ui" line="1066"/>
       <source>Rotates the selection clockwise around the selected axis</source>
       <translation>چرخاندن انتخاب شده به صورت ساعتگرد حول محور انتخاب شده</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1093"/>
+      <location filename="../panels/PathEdit.ui" line="1090"/>
       <source>Only has an effect when more than one object is selected.
 When checked, all selected objects rotate together around
 the center of their combined bounding box. When unchecked,
@@ -4531,198 +4531,198 @@ each object rotates around its own center.</source>
       <translation>فقط زمانی تأثیر دارد که بیش از یک شیء انتخاب شده باشد. وقتی فعال باشد، تمام اشیاء انتخاب شده با هم حول مرکز جعبه محدودیت ترکیبی‌شان می‌چرخند. وقتی غیرفعال باشد، هر شیء حول مرکز خودش می‌چرخد.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1169"/>
+      <location filename="../panels/PathEdit.ui" line="1166"/>
       <source>Expression set as the StartDepth of a newly created operation.
 
 Default: OpStartDepth</source>
       <translation>عبارت تنظیم شده به عنوان StartDepth برای یک عملیات تازه ایجاد شده. پیش‌فرض: OpStartDepth</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1185"/>
+      <location filename="../panels/PathEdit.ui" line="1182"/>
       <source>Expression set as the FinalDepth for a newly created operation.
 
 Default: OpFinalDepth</source>
       <translation>عبارت تنظیم شده به عنوان FinalDepth برای یک عملیات تازه ایجاد شده. پیش‌فرض: OpFinalDepth</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1201"/>
+      <location filename="../panels/PathEdit.ui" line="1198"/>
       <source>Expression set as the StepDown of a newly created operation.
 
 Default: OpToolDiameter</source>
       <translation>عبارت تنظیم شده به عنوان StepDown برای یک عملیات تازه ایجاد شده. پیش‌فرض: OpToolDiameter</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1213"/>
+      <location filename="../panels/PathEdit.ui" line="1210"/>
       <source>Heights</source>
       <translation>ارتفاع‌ها</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1219"/>
+      <location filename="../panels/PathEdit.ui" line="1216"/>
       <source>Expression</source>
       <translation>عبارت</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1229"/>
+      <location filename="../panels/PathEdit.ui" line="1226"/>
       <source>Offset</source>
       <translation>آفست</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1239"/>
+      <location filename="../panels/PathEdit.ui" line="1236"/>
       <source>Clearance</source>
       <translation>فاصلهٔ آزاد</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1255"/>
+      <location filename="../panels/PathEdit.ui" line="1252"/>
       <source>ClearanceHeightOffset - can be used by expressions to set the default ClearanceHeight for new operations.
 
 Default: 3 mm</source>
       <translation>ClearanceHeightOffset - می‌تواند توسط عبارات برای تعیین ClearanceHeight پیش‌فرض برای عملیات جدید استفاده شود. پیش‌فرض: 3 mm</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1264"/>
+      <location filename="../panels/PathEdit.ui" line="1261"/>
       <source>Safe</source>
       <translation>ایمن</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1292"/>
-      <location filename="../panels/PathEdit.ui" line="2008"/>
+      <location filename="../panels/PathEdit.ui" line="1289"/>
+      <location filename="../panels/PathEdit.ui" line="2005"/>
       <source>Coolant</source>
       <translation>خنک کننده</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1428"/>
+      <location filename="../panels/PathEdit.ui" line="1425"/>
       <source>Machine</source>
       <translation>ماشین</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1441"/>
+      <location filename="../panels/PathEdit.ui" line="1438"/>
       <source>Machine configuration for this job, drawn from machines available in the asset path. New machines can be added with the New Machine button.</source>
       <translation>پیکربندی ماشین برای این کار، استخراج شده از ماشین‌های موجود در مسیر دارایی‌ها. ماشین‌های جدید را می‌توان با دکمه ماشین جدید اضافه کرد.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1448"/>
+      <location filename="../panels/PathEdit.ui" line="1445"/>
       <source>New Machine</source>
       <translation>ماشین جدید</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1451"/>
+      <location filename="../panels/PathEdit.ui" line="1448"/>
       <source>Opens the Machine Editor to create a new machine. The new machine will be available for selection once saved.</source>
       <translation>ویرایشگر ماشین را باز می‌کند تا یک ماشین جدید ایجاد شود. ماشین جدید پس از ذخیره شدن قابل انتخاب خواهد بود.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1757"/>
-      <location filename="../panels/PathEdit.ui" line="1775"/>
+      <location filename="../panels/PathEdit.ui" line="1754"/>
+      <location filename="../panels/PathEdit.ui" line="1772"/>
       <source>Tools</source>
       <translation>ابزارها</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1794"/>
+      <location filename="../panels/PathEdit.ui" line="1791"/>
       <source>Name</source>
       <translation>نام</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1799"/>
+      <location filename="../panels/PathEdit.ui" line="1796"/>
       <source>Nr.</source>
       <translation>شماره</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1804"/>
-      <location filename="../panels/PathEdit.ui" line="1817"/>
+      <location filename="../panels/PathEdit.ui" line="1801"/>
+      <location filename="../panels/PathEdit.ui" line="1814"/>
       <source>Feed</source>
       <translation>پیشروی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1807"/>
+      <location filename="../panels/PathEdit.ui" line="1804"/>
       <source>Horizontal feed</source>
       <translation>پیشروی افقی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1820"/>
+      <location filename="../panels/PathEdit.ui" line="1817"/>
       <source>Vertical feed</source>
       <translation>پیشروی عمودی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1830"/>
+      <location filename="../panels/PathEdit.ui" line="1827"/>
       <source>Spindle</source>
       <translation>اسپیندل</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1850"/>
+      <location filename="../panels/PathEdit.ui" line="1847"/>
       <source>Add</source>
       <translation>افزودن</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1860"/>
+      <location filename="../panels/PathEdit.ui" line="1857"/>
       <source>Remove</source>
       <translation>برداشتن</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1887"/>
+      <location filename="../panels/PathEdit.ui" line="1884"/>
       <source>Rapid Speeds</source>
       <translation>سرعت های سریع</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1896"/>
+      <location filename="../panels/PathEdit.ui" line="1893"/>
       <source>Horizontal</source>
       <translation>افقی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1909"/>
+      <location filename="../panels/PathEdit.ui" line="1906"/>
       <source>Rapid horizontal speed assigned as HorizRapid to new ToolController</source>
       <translation>سرعت افقی سریع اختصاص داده شده به عنوان HorizRapid به کنترل‌کننده ابزار جدید.</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1916"/>
+      <location filename="../panels/PathEdit.ui" line="1913"/>
       <source>Vertical</source>
       <translation>عمودی</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1929"/>
+      <location filename="../panels/PathEdit.ui" line="1926"/>
       <source>Rapid vertical speed assigned to VertRapid of new ToolController</source>
       <translation>سرعت عمودی سریع اختصاص داده شده به VertRapid از ToolController جدید</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1957"/>
+      <location filename="../panels/PathEdit.ui" line="1954"/>
       <source>Workplan</source>
       <translation>برنامه کاری</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1985"/>
+      <location filename="../panels/PathEdit.ui" line="1982"/>
       <source>#</source>
       <translation type="unfinished">#</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1990"/>
+      <location filename="../panels/PathEdit.ui" line="1987"/>
       <source>Operation</source>
       <translation>عملیات</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1995"/>
+      <location filename="../panels/PathEdit.ui" line="1992"/>
       <source>Tool</source>
       <translation>ابزار</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2003"/>
+      <location filename="../panels/PathEdit.ui" line="2000"/>
       <source>Tool Controller</source>
       <translation>کنترل کننده ابزار</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2013"/>
+      <location filename="../panels/PathEdit.ui" line="2010"/>
       <source>Time</source>
       <translation>زمان</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2114"/>
+      <location filename="../panels/PathEdit.ui" line="2111"/>
       <source>Delete</source>
       <translation>حذف</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2125"/>
+      <location filename="../panels/PathEdit.ui" line="2122"/>
       <source>Advanced</source>
       <translation>پیشرفته</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2135"/>
+      <location filename="../panels/PathEdit.ui" line="2132"/>
       <source>Operation Defaults</source>
       <translation>پیش‌فرض‌های عملیات</translation>
     </message>
@@ -4863,7 +4863,7 @@ Default: 3 mm</source>
       <translation>ذخیره گزارش بررسی سلامت</translation>
     </message>
     <message>
-      <location filename="../../../PathScripts/PathUtilsGui.py" line="90"/>
+      <location filename="../../../PathScripts/PathUtilsGui.py" line="89"/>
       <source>Choose a CAM Job</source>
       <translation>انتخاب یک کار ماشین‌کاری CAM</translation>
     </message>
@@ -4922,12 +4922,12 @@ Default: 3 mm</source>
       <location filename="../../../Path/Base/PropertyBag.py" line="77"/>
       <location filename="../../../Path/Base/PropertyBag.py" line="114"/>
       <source>List of custom property groups</source>
-      <extracomment>float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=None) bool = field(default=False) str = field(default=&quot;G54&quot;) str = field(default=&quot;off&quot;) str = Z|R for G98/G99, for drill cycles float = field(default=None) int = field(default=0) int = field(default=None)</extracomment>
       <translation>فهرست گروه‌های سفارشی ویژگی</translation>
     </message>
     <message>
       <location filename="../../../Path/Base/SetupSheet.py" line="125"/>
       <source>Default speed for horizontal rapid moves.</source>
+      <extracomment>float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=None) bool = field(default=False) str = field(default=&quot;G54&quot;) str = field(default=&quot;off&quot;) str = Z|R for G98/G99, for drill cycles float = field(default=None) int = field(default=0) int = field(default=None)</extracomment>
       <translation>سرعت پیش‌فرض برای حرکت‌های سریع افقی.</translation>
     </message>
     <message>
@@ -4989,8 +4989,8 @@ Default: 3 mm</source>
       <translation>استراتژی پیش‌فرض جلوگیری از برخورد برای عملیات جدید.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Dressup/Tags.py" line="912"/>
       <location filename="../../../Path/Dressup/Boundary.py" line="63"/>
-      <location filename="../../../Path/Dressup/Tags.py" line="895"/>
       <location filename="../../../Path/Dressup/Gui/AxisMap.py" line="56"/>
       <source>The base path to modify</source>
       <translation>مسیر پایه برای اصلاح کردن.</translation>
@@ -5004,6 +5004,14 @@ Default: 3 mm</source>
       <location filename="../../../Path/Dressup/Boundary.py" line="84"/>
       <source>Determines if Boundary describes an inclusion or exclusion mask.</source>
       <translation>مشخص می‌کند که مرز شامل یا مستثنی است.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Boundary.py" line="94"/>
+      <location filename="../../../Path/Dressup/Boundary.py" line="145"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="192"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="347"/>
+      <source>Set distance which will attempts to avoid unnecessary retractions.</source>
+      <translation>تنظیم فاصله‌ای که تلاش می‌کند از عقب‌نشینی‌های غیرضروری جلوگیری کند.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Boundary.py" line="103"/>
@@ -5059,38 +5067,38 @@ Can be useful for multi profile operations, e.g. Pocket with ZigZagOffset patter
       <translation>فقط برای پروفیل‌های بیرونی بسته گوشه‌برداری ایجاد کنید می‌تواند برای عملیات چند پروفایل مفید باشد، مثلا پاکت با الگوی ZigZagOffset</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="901"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="918"/>
       <source>Width of tags.</source>
       <translation>عرض پل نگهدارنده‌ها.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="907"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="924"/>
       <source>Height of tags.</source>
       <translation>ارتفاع پل نگهدارنده‌ها.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="913"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="930"/>
       <source>Angle of tag plunge and ascent.</source>
       <translation>زاویه فرو رفتن و صعود پل نگهدارنده.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="919"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="936"/>
       <source>Radius of the fillet for the tag.</source>
       <translation>شعاع گردکردن لبه برای پل نگهدارنده.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="925"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="942"/>
       <source>Locations of inserted holding tags</source>
       <translation>موقعیت‌های پل نگهدارنده‌های نگهدارنده وارد شده</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="931"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="948"/>
       <source>IDs of disabled holding tags</source>
       <translation>شناسه‌های پل نگهدارنده‌های نگهدارنده غیرفعال شده</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="940"/>
-      <location filename="../../../Path/Dressup/Tags.py" line="989"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="957"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1006"/>
       <source>Split B-Spline by arcs and ignore not vertical arcs axis (experimental).</source>
       <translation>تقسیم B-Spline با قوس‌ها و نادیده گرفتن محور قوس‌های غیر عمودی (آزمایشی).</translation>
     </message>
@@ -5119,11 +5127,11 @@ Affects only to Path repesentation in 3d view.</source>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="43"/>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="74"/>
+      <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/ZCorrect.py" line="62"/>
       <location filename="../../../Path/Dressup/Gui/Dragknife.py" line="60"/>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="49"/>
-      <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="49"/>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="74"/>
       <source>The base toolpath to modify</source>
       <translation>مسیر ابزار پایه برای اصلاح</translation>
     </message>
@@ -5153,10 +5161,10 @@ Affects only to Path repesentation in 3d view.</source>
       <translation>اصلاح خروج از مسیر ابزار</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Profile.py" line="202"/>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="70"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="94"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="358"/>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="70"/>
+      <location filename="../../../Path/Op/Profile.py" line="202"/>
       <source>Set distance which will attempts to avoid unnecessary retractions</source>
       <translation>تعیین فاصله‌ای که سعی می‌کند از جمع شدن غیرضروری جلوگیری کند</translation>
     </message>
@@ -5171,6 +5179,16 @@ Affects only to Path repesentation in 3d view.</source>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="243"/>
       <source>The style of motion out of the toolpath</source>
       <translation>سبک حرکت خروج از مسیر ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="120"/>
+      <source>Angle of the Lead-In</source>
+      <translation>زاویه ورود</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="126"/>
+      <source>Angle of the Lead-Out</source>
+      <translation>زاویه خروج</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="171"/>
@@ -5201,16 +5219,6 @@ Only for styles: Arc, Line, Perpendicular and Tangent</source>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="294"/>
       <source>Determine length of the Lead-In</source>
       <translation>تعیین طول ورود</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="120"/>
-      <source>Angle of the Lead-In</source>
-      <translation>زاویه ورود</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="126"/>
-      <source>Angle of the Lead-Out</source>
-      <translation>زاویه خروج</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="138"/>
@@ -5530,6 +5538,12 @@ Above this depth ramps are not generated, but motion commands are passed through
       <translation>ویژگی آزمایشی آگاهی مدل را فعال کنید تا هندسه سه‌بعدی را رعایت کرده و از برش زیر ناودان‌ها جلوگیری کنید.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
+      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
+      <source>Set how much stock to leave on the floor for the operation.</source>
+      <translation>مشخص کنید چه مقدار مواد روی سطح برای عملیات باقی بماند.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
       <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
       <translation>حداکثر کاهش مجاز در یک دوران از هلیکس. برای غیرفعال کردن محدودیت گام، صفر قرار دهید.</translation>
@@ -5563,6 +5577,112 @@ Larger values (further to the right) will calculate faster; smaller values (furt
 مقادیر بزرگتر (بیشتر به سمت راست) سریعتر محاسبه می شود. مقادیر کوچکتر (بیشتر به سمت چپ) منجر به مسیرهای ابزار دقیق تر می شود.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
+      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
+      <translation>استراتژی سطحی‌سازی سه‌بعدی را انتخاب کنید: سطح برای پرداخت مبتنی بر پروجکشن، Waterline برای کانتورهای با ارتفاع ثابت Z، یا Z-Level Hybrid برای حالت پشتیبان غیر OCL.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
+      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
+      <translation>سطح ساده‌سازی مش (۱-۷): ۱=بدون کاهش، ۷=سریع‌ترین پردازش. به‌طور تهاجمی تعداد مثلث‌ها روی سطوح صاف را کاهش می‌دهد تا محاسبه سریع‌تر شود، در حالی که دیوارها، گوشه‌ها و لبه‌های تیز را ایمن حفظ می‌کند. (توجه: نیاز به نصب کتابخانه Python &apos;pyvista&apos; دارد).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
+      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
+      <translation>حداقل وضوح نمونه‌گیری برای نمونه‌گیری تطبیقی را تنظیم کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
+      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
+      <translation>چگالی نمونه‌برداری را در مناطق با انحنای زیاد به‌صورت پویا تنظیم می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
+      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
+      <translation>اجازه می‌دهد ابزار وارد منطقه اجتناب شده شود (فقط برای مقادیر مثبت).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
+      <source>Choose the center point for radial patterns.</source>
+      <translation>نقطه مرکزی برای الگوهای شعاعی را انتخاب کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
+      <source>A custom center point for radial patterns.</source>
+      <translation>یک نقطه مرکزی سفارشی برای الگوهای شعاعی.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
+      <source>Number of sub-slices for 3D tool compensation.</source>
+      <translation>تعداد زیر برش‌ها برای جبران ابزار سه‌بعدی.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
+      <source>Material to leave on the part in the XY plane.</source>
+      <translation>مقدار ماده‌ای که در صفحه XY روی قطعه باقی می‌ماند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
+      <source>Clears only detected horizontal floors.</source>
+      <translation>فقط کف‌های افقی شناسایی شده را پاک می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
+      <source>Ignore outer waterlines.</source>
+      <translation>خطوط آب بیرونی را نادیده بگیرید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
+      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
+      <translation>وجه عمودی انتخاب شده در &apos; Base Geometry&apos; پر/پوشانده خواهد شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
+      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
+      <translation>می‌تواند زمان پردازش را بر اساس معیارهای مشخص شده از ۵٪ تا ۱۵۰٪ به‌طور چشمگیری کاهش دهد. هنوز در مرحله بتا است - اگر با مشکلی مواجه شدید غیرفعال کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
+      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
+      <translation>در طول انتقال‌های کوتاه ابزار را پایین نگه دارید به جای اینکه آن را به ارتفاع ایمن عقب بکشید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
+      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
+      <translation>حداکثر طول انتقال برای نگه داشتن ابزار پایین، به عنوان چند برابر قطر ابزار (مثلاً ۲.۰ = دو برابر قطر ابزار).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
+      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
+      <translation>فعال کردن حرکت‌های هوشمند ورود و خروج برای استراتژی اسکن سطح. هنگام فعال بودن، گزینه Keep Tool Down را به طور خودکار غیرفعال می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
+      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
+      <translation>نرخ پیشروی ورود و خروج به عنوان درصدی از نرخ پیشروی افقی. ۱۰۰٪ به معنی نرخ کامل پیشروی است.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
+      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
+      <translation>فاصله بالابری عمودی اعمال شده به ورود/خروج.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
+      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
+      <translation>سرعت پیشروی افقی در بالای برش را به‌عنوان درصد افزایش می‌دهد (0٪ باعث غیر فعال شدن افزایش می‌شود).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
+      <source>Influences calculation performance vs stability and accuracy.
+Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
+      <translation>روی عملکرد محاسبه در مقابل پایداری و دقت تأثیر می‌گذارد. مقادیر بزرگ‌تر سریع‌تر محاسبه می‌شوند؛ مقادیر کوچکتر مسیر ابزار دقیق‌تری ایجاد می‌کنند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
+      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
+      <translation>حداکثر طول مسیر اتصال ابزار پایین نگه داشته شده به‌عنوان ضریبی از فاصله مستقیم بین نقاط انتهایی آن (مثلاً 3.0). مربوط به قطر ابزار نیست. پیوندهای طولانی‌تر به ارتفاع پاک‌سازی برمی‌گردند.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="584"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1669"/>
       <source>Force plunging into material inside and clearing towards the edges</source>
@@ -5573,6 +5693,25 @@ Larger values (further to the right) will calculate faster; smaller values (furt
       <location filename="../../../Path/Op/Adaptive.py" line="1678"/>
       <source>To take a finishing profile path at the end</source>
       <translation>برای گرفتن مسیر پروفایل نهایی در انتها</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
+      <source>The maximum allowable helix ramp entry angle (degrees)
+Set to zero to disable limitation by ramp angle</source>
+      <translation>حداکثر زاویه ورود رمپ هلیکسی مجاز (درجه) برای غیر فعال کردن محدودیت زاویه رمپ صفر تنظیم کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
+      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
+      <translation>حداکثر قطر ورودی هلیکسی (و اسمی)، به‌صورت درصدی از قطر ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
+      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
+      <translation>هشدار: غیرفعال کردن این مورد به الگوریتم Adaptive2d اجازه می‌دهد که در جیب‌های باز، خارج از محدوده کار حرکت کند. این می‌تواند باعث فرو رفتن‌های غیرقابل پیش‌بینی، مسیرهای ابزار غیرمنتظره و خرابی ماشین شود! با احتیاط زیادی ادامه دهید.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1685"/>
@@ -5744,10 +5883,10 @@ Tool Shape: safest - checks clearance using the cross section of the tool shape<
       <translation>صفحه کاری نامگذاری شده‌ای که این عملیات در آن انجام می‌شود، که با دیگر عملیات‌های کار ماشین‌کاری به اشتراک گذاشته شده است. +Z محلی آن محور ابزار است. خالی یعنی XY مخصوص Job'، که فرزکاری معمولی با محور Z بالا است.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
       <location filename="../../../Path/Op/Slot.py" line="223"/>
-      <location filename="../../../Path/Op/Base.py" line="433"/>
       <location filename="../../../Path/Op/Waterline.py" line="463"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
+      <location filename="../../../Path/Op/Base.py" line="433"/>
       <location filename="../../../Path/Op/Surface.py" line="418"/>
       <source>Make True, if specifying a Start Point</source>
       <translation>درست کنید اگر می‌خواهید یک نقطه شروع را مشخص کنید</translation>
@@ -5910,8 +6049,8 @@ instead of drilling the full depth in one pass</source>
       <translation>طول نوک را محاسبه کرده و از عمق نهایی کم کنید</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Engrave.py" line="108"/>
       <location filename="../../../Path/Op/Vcarve.py" line="409"/>
+      <location filename="../../../Path/Op/Engrave.py" line="108"/>
       <source>Additional base objects to be engraved</source>
       <translation>اشیای پایه اضافی برای حکاکی</translation>
     </message>
@@ -6116,11 +6255,11 @@ For External profile - profile radius</source>
       <translation>نواحی برجسته فرزکاری داخل وجه را حذف نکنید.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
+      <location filename="../../../Path/Op/Profile.py" line="114"/>
       <location filename="../../../Path/Op/Waterline.py" line="267"/>
       <location filename="../../../Path/Op/Pocket.py" line="67"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
       <location filename="../../../Path/Op/Surface.py" line="240"/>
-      <location filename="../../../Path/Op/Profile.py" line="114"/>
       <source>Choose how to process multiple Base Geometry features.</source>
       <translation>نحوه پردازش ویژگی‌های چندگانه Base Geometry را انتخاب کنید.</translation>
     </message>
@@ -6155,41 +6294,10 @@ For External profile - profile radius</source>
       <translation>زاویه شبکه، خط و الگوهای زیگزاگ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="192"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="347"/>
-      <location filename="../../../Path/Dressup/Boundary.py" line="94"/>
-      <location filename="../../../Path/Dressup/Boundary.py" line="145"/>
-      <source>Set distance which will attempts to avoid unnecessary retractions.</source>
-      <translation>تنظیم فاصله‌ای که تلاش می‌کند از عقب‌نشینی‌های غیرضروری جلوگیری کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="212"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="359"/>
-      <location filename="../../../Path/Op/Profile.py" line="213"/>
-      <source>Order processing of the shapes
-Automatic: uses nearest neighbour algorithm to sort shapes
-Manual: uses order of shapes selection</source>
-      <translation>پردازش سفارش اشکالخودکار: از الگوریتم نزدیک‌ترین همسایه برای مرتب‌سازی اشکال استفاده می‌کنددستی: از ترتیب انتخاب اشکال استفاده می‌کند</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/PocketBase.py" line="221"/>
       <location filename="../../../Path/Op/PocketBase.py" line="337"/>
       <source>Force maximum stepover even if not all area is cleared. Without this flag set, the stepover may be reduced (for large stepover, &gt;50%) to ensure full area coverage.</source>
       <translation>اعمال بیشینه فاصله حرکتی حتی اگر همه منطقه پاک نشده باشد. بدون فعال کردن این گزینه، فاصله حرکتی ممکن است کاهش یابد (برای فاصله حرکتی بزرگ، &gt;50٪) تا پوشش کامل منطقه تضمین شود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="230"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="385"/>
-      <location filename="../../../Path/Op/Profile.py" line="222"/>
-      <source>Distance between roughing and finishing passes</source>
-      <translation>فاصله بین عبورهای زبرکاری و پرداخت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="240"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="408"/>
-      <location filename="../../../Path/Op/Profile.py" line="250"/>
-      <source>Adds an additional finishing pass that clears the stock left over from tool deflection</source>
-      <translation>اضافه کردن یک عبور پرداخت اضافی که قطعهٔ خام باقی‌مانده از انحراف ابزار را پاک می‌کند</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="249"/>
@@ -6242,8 +6350,8 @@ Manual: uses order of shapes selection</source>
       <translation>محدود کردن ناحیه پروب بر اساس شکل. نقطه باید در عمق نهایی داخل شکل باشد</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="148"/>
       <location filename="../../../Path/Op/Profile.py" line="105"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="148"/>
       <source>The direction that the toolpath should go around the part ClockWise (CW) or CounterClockWise (CCW)</source>
       <translation>جهتی که مسیر ابزار باید دور قطعه حرکت کند، ساعتگرد (CW) یا پادساعتگرد (CCW)</translation>
     </message>
@@ -6302,6 +6410,22 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
       <translation>نادیده گرفتن نقطه شروع – باید فقط با Individually HandleMultipleFeatures استفاده شود و UseStartPoint غیرفعال باشد</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Profile.py" line="213"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="212"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="359"/>
+      <source>Order processing of the shapes
+Automatic: uses nearest neighbour algorithm to sort shapes
+Manual: uses order of shapes selection</source>
+      <translation>پردازش سفارش اشکالخودکار: از الگوریتم نزدیک‌ترین همسایه برای مرتب‌سازی اشکال استفاده می‌کنددستی: از ترتیب انتخاب اشکال استفاده می‌کند</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Profile.py" line="222"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="230"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="385"/>
+      <source>Distance between roughing and finishing passes</source>
+      <translation>فاصله بین عبورهای زبرکاری و پرداخت</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Profile.py" line="231"/>
       <source>Finish pass will processing with one step down at final depth</source>
       <translation>اتمام عبور نهایی با یک مرحله کاهش در عمق نهایی</translation>
@@ -6312,22 +6436,29 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
       <translation>شروع چندین پروفایل از لبه یا خارج از لبه</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Profile.py" line="250"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="240"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="408"/>
+      <source>Adds an additional finishing pass that clears the stock left over from tool deflection</source>
+      <translation>اضافه کردن یک عبور پرداخت اضافی که قطعهٔ خام باقی‌مانده از انحراف ابزار را پاک می‌کند</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Waterline.py" line="205"/>
       <location filename="../../../Path/Op/Surface.py" line="128"/>
       <source>Show the temporary path construction objects when module is in DEBUG mode.</source>
       <translation>نمایش اشیای موقت ساخت مسیر وقتی ماژول در حالت DEBUG است.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Waterline.py" line="329"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="335"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="344"/>
-      <location filename="../../../Path/Op/Waterline.py" line="329"/>
       <location filename="../../../Path/Op/Surface.py" line="284"/>
       <source>Set the geometric clearing pattern to use for the operation.</source>
       <translation>تنظیم الگوی پاک‌سازی هندسی برای استفاده در عملیات.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
       <location filename="../../../Path/Op/Waterline.py" line="370"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
       <location filename="../../../Path/Op/Surface.py" line="319"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth.</source>
       <translation>تکمیل عملیات در یک عبور در عمق، یا چند عبور تا عمق نهایی.</translation>
@@ -6393,8 +6524,8 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
       <translation>نقطه شروع سفارشی برای مسیر ابزار این عملیات</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
       <location filename="../../../Path/Op/Waterline.py" line="457"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
       <location filename="../../../Path/Op/Surface.py" line="412"/>
       <source>The custom start point for the path of this operation</source>
       <translation>نقطه شروع سفارشی برای مسیر این عملیات</translation>
@@ -6443,8 +6574,8 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
       <translation>صفحه‌ای: اسکن صاف و سه‌بعدی سطح. چرخشی: اسکن چرخشی محور چهارم.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
       <location filename="../../../Path/Op/Waterline.py" line="232"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
       <location filename="../../../Path/Op/Surface.py" line="205"/>
       <source>Avoid cutting the last &apos;N&apos; faces in the Base Geometry list of selected faces.</source>
       <translation>از بریدن آخرین سطوح &apos;N&apos; در لیست هندسه پایه‌ی سطوح انتخاب‌شده خودداری کنید.</translation>
@@ -6456,8 +6587,8 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
       <translation>اجزای داخلی روی سطوحی که اجتناب می‌شوند، برش ندهید.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
       <location filename="../../../Path/Op/Waterline.py" line="249"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
       <location filename="../../../Path/Op/Surface.py" line="222"/>
       <source>Positive values push the cutter toward, or beyond, the boundary. Negative values retract the cutter away from the boundary.</source>
       <translation>مقادیر مثبت ابزار برش را به سمت یا فراتر از مرز هدایت می‌کنند. مقادیر منفی ابزار برش را از مرز عقب می‌کشند.</translation>
@@ -6486,41 +6617,36 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
       <translation>الگوریتمی که می‌خوای استفاده کنی رو انتخاب کن: OCL Dropcutter*، OCL Adaptive یا Experimental (غیر مبتنی بر OCL).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="403"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>حداقل وضوح نمونه‌برداری را تنظیم کنید. مقادیر کوچکتر سریع‌تر زمان پردازش را افزایش می‌دهند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
       <location filename="../../../Path/Op/Waterline.py" line="302"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
       <location filename="../../../Path/Op/Surface.py" line="266"/>
       <source>Select the overall boundary for the operation.</source>
       <translation>محدوده کلی عملیات رو انتخاب کن.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
       <location filename="../../../Path/Op/Waterline.py" line="320"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
       <location filename="../../../Path/Op/Surface.py" line="275"/>
       <source>Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise)</source>
       <translation>جهت ابزار برش برای وارد شدن به ماده رو مشخص کن: Climb (ساعت‌گرد) یا Conventional (پادساعت‌گرد).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
       <location filename="../../../Path/Op/Waterline.py" line="337"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
       <location filename="../../../Path/Op/Surface.py" line="292"/>
       <source>The yaw angle used for certain clearing patterns</source>
       <translation>زاویه yaw که برای بعضی الگوهای پاک‌سازی استفاده می‌شه.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
       <location filename="../../../Path/Op/Waterline.py" line="346"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
       <location filename="../../../Path/Op/Surface.py" line="301"/>
       <source>Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center.</source>
       <translation>ترتیب برش مسیرهای stepover رو برعکس کن. برای الگوهای برش دایره‌ای، از بیرون شروع کن و به سمت مرکز برو.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
       <location filename="../../../Path/Op/Waterline.py" line="355"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
       <location filename="../../../Path/Op/Surface.py" line="310"/>
       <source>Set the Z-axis depth offset from the target surface.</source>
       <translation>افست عمق محور Z نسبت به هدف سطح رو تنظیم کن.</translation>
@@ -6544,150 +6670,30 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
       <translation>لبه‌های انتخاب خود را پروفیل کنید.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
       <location filename="../../../Path/Op/Waterline.py" line="394"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
       <location filename="../../../Path/Op/Surface.py" line="349"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>وضوح نمونه برداری را تنظیم کنید. مقادیر کوچکتر به سرعت زمان پردازش را افزایش می دهد.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
-      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
-      <translation>استراتژی سطحی‌سازی سه‌بعدی را انتخاب کنید: سطح برای پرداخت مبتنی بر پروجکشن، Waterline برای کانتورهای با ارتفاع ثابت Z، یا Z-Level Hybrid برای حالت پشتیبان غیر OCL.</translation>
+      <location filename="../../../Path/Op/Waterline.py" line="403"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>حداقل وضوح نمونه‌برداری را تنظیم کنید. مقادیر کوچکتر سریع‌تر زمان پردازش را افزایش می‌دهند.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
-      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
-      <translation>سطح ساده‌سازی مش (۱-۷): ۱=بدون کاهش، ۷=سریع‌ترین پردازش. به‌طور تهاجمی تعداد مثلث‌ها روی سطوح صاف را کاهش می‌دهد تا محاسبه سریع‌تر شود، در حالی که دیوارها، گوشه‌ها و لبه‌های تیز را ایمن حفظ می‌کند. (توجه: نیاز به نصب کتابخانه Python &apos;pyvista&apos; دارد).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
-      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
-      <translation>حداقل وضوح نمونه‌گیری برای نمونه‌گیری تطبیقی را تنظیم کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
-      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
-      <translation>چگالی نمونه‌برداری را در مناطق با انحنای زیاد به‌صورت پویا تنظیم می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
-      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
-      <translation>اجازه می‌دهد ابزار وارد منطقه اجتناب شده شود (فقط برای مقادیر مثبت).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
       <location filename="../../../Path/Op/Waterline.py" line="412"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
       <location filename="../../../Path/Op/Surface.py" line="358"/>
       <source>Set the stepover percentage, based on the tool&apos;s diameter.</source>
       <translation>درصد حرکت عرضی را بر اساس قطر ابزار &apos; تنظیم کنید.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
-      <source>Choose the center point for radial patterns.</source>
-      <translation>نقطه مرکزی برای الگوهای شعاعی را انتخاب کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
-      <source>A custom center point for radial patterns.</source>
-      <translation>یک نقطه مرکزی سفارشی برای الگوهای شعاعی.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
-      <source>Number of sub-slices for 3D tool compensation.</source>
-      <translation>تعداد زیر برش‌ها برای جبران ابزار سه‌بعدی.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
-      <source>Material to leave on the part in the XY plane.</source>
-      <translation>مقدار ماده‌ای که در صفحه XY روی قطعه باقی می‌ماند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
-      <source>Clears only detected horizontal floors.</source>
-      <translation>فقط کف‌های افقی شناسایی شده را پاک می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
-      <source>Ignore outer waterlines.</source>
-      <translation>خطوط آب بیرونی را نادیده بگیرید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
-      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
-      <translation>وجه عمودی انتخاب شده در &apos; Base Geometry&apos; پر/پوشانده خواهد شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
       <location filename="../../../Path/Op/Waterline.py" line="421"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
       <location filename="../../../Path/Op/Surface.py" line="367"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>فعال کردن بهینه سازی مسیرهای خطی (نقاط هم خطی). نقاط هم خطی غیر ضروری را از خروجی کد G حذف می کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
-      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
-      <translation>می‌تواند زمان پردازش را بر اساس معیارهای مشخص شده از ۵٪ تا ۱۵۰٪ به‌طور چشمگیری کاهش دهد. هنوز در مرحله بتا است - اگر با مشکلی مواجه شدید غیرفعال کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
-      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
-      <translation>در طول انتقال‌های کوتاه ابزار را پایین نگه دارید به جای اینکه آن را به ارتفاع ایمن عقب بکشید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
-      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
-      <translation>حداکثر طول انتقال برای نگه داشتن ابزار پایین، به عنوان چند برابر قطر ابزار (مثلاً ۲.۰ = دو برابر قطر ابزار).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
-      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
-      <translation>فعال کردن حرکت‌های هوشمند ورود و خروج برای استراتژی اسکن سطح. هنگام فعال بودن، گزینه Keep Tool Down را به طور خودکار غیرفعال می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
-      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
-      <translation>نرخ پیشروی ورود و خروج به عنوان درصدی از نرخ پیشروی افقی. ۱۰۰٪ به معنی نرخ کامل پیشروی است.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
-      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
-      <translation>فاصله بالابری عمودی اعمال شده به ورود/خروج.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
-      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
-      <translation>سرعت پیشروی افقی در بالای برش را به‌عنوان درصد افزایش می‌دهد (0٪ باعث غیر فعال شدن افزایش می‌شود).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
-      <source>Influences calculation performance vs stability and accuracy.
-Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
-      <translation>روی عملکرد محاسبه در مقابل پایداری و دقت تأثیر می‌گذارد. مقادیر بزرگ‌تر سریع‌تر محاسبه می‌شوند؛ مقادیر کوچکتر مسیر ابزار دقیق‌تری ایجاد می‌کنند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
-      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
-      <translation>حداکثر طول مسیر اتصال ابزار پایین نگه داشته شده به‌عنوان ضریبی از فاصله مستقیم بین نقاط انتهایی آن (مثلاً 3.0). مربوط به قطر ابزار نیست. پیوندهای طولانی‌تر به ارتفاع پاک‌سازی برمی‌گردند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
-      <source>The maximum allowable helix ramp entry angle (degrees)
-Set to zero to disable limitation by ramp angle</source>
-      <translation>حداکثر زاویه ورود رمپ هلیکسی مجاز (درجه) برای غیر فعال کردن محدودیت زاویه رمپ صفر تنظیم کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
-      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
-      <translation>حداکثر قطر ورودی هلیکسی (و اسمی)، به‌صورت درصدی از قطر ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
-      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
-      <translation>هشدار: غیرفعال کردن این مورد به الگوریتم Adaptive2d اجازه می‌دهد که در جیب‌های باز، خارج از محدوده کار حرکت کند. این می‌تواند باعث فرو رفتن‌های غیرقابل پیش‌بینی، مسیرهای ابزار غیرمنتظره و خرابی ماشین شود! با احتیاط زیادی ادامه دهید.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Waterline.py" line="430"/>
@@ -6824,60 +6830,10 @@ Set to zero to disable limitation by ramp angle</source>
       <translation>نادیده گرفتن واترلاین‌های بیرونی بالاتر از این ارتفاع.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="78"/>
       <location filename="../../../Path/Dressup/Array.py" line="49"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="78"/>
       <source>Pattern method</source>
       <translation>روش الگو</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="132"/>
-      <source>Make copies in X direction before Y in Linear 2D pattern</source>
-      <translation>قبل از Y، در جهت X کپی‌ها را در الگوی خطی دو بعدی ایجاد کنید</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="103"/>
-      <location filename="../../../Path/Dressup/Array.py" line="66"/>
-      <source>The number of copies in X-direction in linear pattern</source>
-      <translation>تعداد کپی‌ها در جهت X در الگوی خطی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="111"/>
-      <location filename="../../../Path/Dressup/Array.py" line="74"/>
-      <source>The number of copies in Y-direction in linear pattern</source>
-      <translation>تعداد کپی‌ها در جهت Y در الگوی خطی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Array.py" line="103"/>
-      <source>Make copies in X-direction before Y in linear 2D pattern</source>
-      <translation>ساخت کپی‌ها در جهت X قبل از Y در الگوی خطی دو بعدی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Array.py" line="109"/>
-      <source>Percent of copies to randomly offset</source>
-      <translation>درصد کپی‌ها برای جابه‌جایی تصادفی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
-      <location filename="../../../Path/Dressup/Array.py" line="115"/>
-      <source>Maximum random offset of copies</source>
-      <translation>حداکثر جابه‌جایی تصادفی کپی‌ها</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
-      <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
-      <source>Use randomly offset</source>
-      <translation>استفاده از جابه‌جایی تصادفی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
-      <location filename="../../../Path/Dressup/Array.py" line="121"/>
-      <source>Seed value for jitter randomness</source>
-      <translation>مقدار مقدار ابتدایی برای تصادفی‌سازی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="55"/>
-      <source>The toolpaths to array</source>
-      <translation>مسیر ابزار برای آرایه کردن</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="70"/>
@@ -6891,16 +6847,9 @@ Should be identical for all base operations</source>
       <translation>تعداد کپی‌ها در الگوی خطی 1 بعدی و قطبی</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="95"/>
-      <location filename="../../../Path/Dressup/Array.py" line="58"/>
-      <source>The spacing between the array copies in linear pattern</source>
-      <translation>فاصله بین کپی‌های آرایه در الگوی خطی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="117"/>
-      <location filename="../../../Path/Dressup/Array.py" line="80"/>
-      <source>Total angle in polar pattern</source>
-      <translation>زاویه کل در الگوی قطبی</translation>
+      <location filename="../../../Path/Op/Gui/Array.py" line="132"/>
+      <source>Make copies in X direction before Y in Linear 2D pattern</source>
+      <translation>قبل از Y، در جهت X کپی‌ها را در الگوی خطی دو بعدی ایجاد کنید</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="141"/>
@@ -6931,10 +6880,67 @@ If selection without sub elements:
       <translation>حالت مرتب‌سازی</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
+      <source>Use randomly offset</source>
+      <translation>استفاده از جابه‌جایی تصادفی</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="194"/>
       <location filename="../../../Path/Op/Gui/Array.py" line="265"/>
       <source>Max angle of rotation for jitter randomness</source>
       <translation>حداکثر زاویه چرخش برای تصادفی‌سازی jitter</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="66"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="103"/>
+      <source>The number of copies in X-direction in linear pattern</source>
+      <translation>تعداد کپی‌ها در جهت X در الگوی خطی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="74"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="111"/>
+      <source>The number of copies in Y-direction in linear pattern</source>
+      <translation>تعداد کپی‌ها در جهت Y در الگوی خطی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="103"/>
+      <source>Make copies in X-direction before Y in linear 2D pattern</source>
+      <translation>ساخت کپی‌ها در جهت X قبل از Y در الگوی خطی دو بعدی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="109"/>
+      <source>Percent of copies to randomly offset</source>
+      <translation>درصد کپی‌ها برای جابه‌جایی تصادفی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="115"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
+      <source>Maximum random offset of copies</source>
+      <translation>حداکثر جابه‌جایی تصادفی کپی‌ها</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="121"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
+      <source>Seed value for jitter randomness</source>
+      <translation>مقدار مقدار ابتدایی برای تصادفی‌سازی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Array.py" line="55"/>
+      <source>The toolpaths to array</source>
+      <translation>مسیر ابزار برای آرایه کردن</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="58"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="95"/>
+      <source>The spacing between the array copies in linear pattern</source>
+      <translation>فاصله بین کپی‌های آرایه در الگوی خطی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="80"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="117"/>
+      <source>Total angle in polar pattern</source>
+      <translation>زاویه کل در الگوی قطبی</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="88"/>
@@ -6942,8 +6948,8 @@ If selection without sub elements:
       <translation>تعداد کپی‌ها در الگوی خطی 1D و قطبی</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="123"/>
       <location filename="../../../Path/Dressup/Array.py" line="94"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="123"/>
       <source>The centre of rotation in polar pattern</source>
       <translation>مرکز چرخش در الگوی قطبی</translation>
     </message>
@@ -7169,18 +7175,18 @@ this gives the pause of the next move</source>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="353"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="859"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="862"/>
       <source>Measurement units for the tool bit</source>
       <translation>واحدهای اندازه‌گیری برای نوک ابزار</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="371"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="895"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="898"/>
       <source>Tool material</source>
       <translation>جنس ابزار</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="835"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="838"/>
       <source>Custom property from shape: {name}</source>
       <translation>ویژگی سفارشی از شکل: {name}</translation>
     </message>
@@ -7197,7 +7203,7 @@ this gives the pause of the next move</source>
     <message>
       <location filename="../../../Path/Tool/Controller.py" line="158"/>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="362"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="876"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="879"/>
       <source>Direction of spindle rotation</source>
       <translation>جهت چرخش اسپیندل</translation>
     </message>
@@ -7291,110 +7297,99 @@ this gives the pause of the next move</source>
       <translation>بار بر دندانه</translation>
     </message>
     <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
+      <source>The base path for mirroring</source>
+      <translation>مسیر پایه برای آینه‌سازی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
+      <source>The mirroring axis</source>
+      <translation>محور آینه‌سازی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
+      <source>Offset for the mirroring axis </source>
+      <translation>آفست برای محور آینه‌سازی </translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
+      <source>Mirroring at the center of base model</source>
+      <translation>آینه‌سازی در مرکز مدل پایه</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
+      <source>Add path from base operation</source>
+      <translation>افزودن مسیر از عملیات پایه</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
+      <source>Center point of selected shape defines offset</source>
+      <translation>نقطه مرکز شکل انتخاب شده، آفست را تعیین می‌کند</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
+      <source>The base path</source>
+      <translation>مسیر پایه</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
+      <source>Distance between passes</source>
+      <translation>فاصله بین عبورها</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
+      <source>Use drilling cycles instead of G1 moves</source>
+      <translation>به جای حرکت‌های G1 از چرخه‌های سوراخ‌کاری استفاده کنید</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
+      <source>Use chipbreaking
+Can be used only if Peck Depth not a zero</source>
+      <translation>از شکستن تراشه استفاده کنیدمی‌توان فقط اگر عمق پیک صفر نباشد استفاده شود</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
+      <source>Incremental Drill depth before retracting to clear chips
+Set 0 to disable pecking</source>
+      <translation>عمق سوراخ‌کاری افزایشی قبل از عقب کشیدن برای پاک کردن تراشه‌هابرای غیرفعال کردن پیک 0 قرار دهید</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
+      <source>R value: height the tool retracts between pecks</source>
+      <translation>مقدار R: ارتفاعی که ابزار بین پیک‌ها عقب می‌کشد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
+      <source>The time to dwell between peck cycles
+Set 0 to disable dwell
+Can be used only if Peck Depth is zero</source>
+      <translation>زمان توقف بین چرخه‌های پیکبرای غیرفعال کردن توقف 0 قرار دهیدمی‌توان فقط اگر عمق پیک صفر باشد استفاده شود</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
+      <source>Shape to limit toolpath</source>
+      <translation>شکل برای محدود کردن مسیر ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
+      <source>Keep path inside or outside the shape</source>
+      <translation>حفظ مسیر داخل یا خارج شکل</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
+      <source>Apply boundary to Rest Machining
+Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
+      <translation>اعمال مرز به ماشین‌کاری باقی‌مانده (Rest Machining) بر مسیر فعلی تاثیری ندارد، اما می‌تواند توسط عملیات دیگر با ویژگی Rest Machining استفاده شود</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
+      <source>Apply offset to boundary shape</source>
+      <translation>اعمال آفست به شکل مرز</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Workplane.py" line="180"/>
       <source>Work coordinate system (G54-G59.9, G54.1 Pn) selected while operations on this plane run. Empty: the Job&apos;s own fixture.</source>
       <translation>کار دستگاه مختصات (G54-G59.9, G54.1 Pn) در حالی که عملیات روی این سطح اجرا می‌شود انتخاب شد. خالی: فیکسچر خود Job&apos;.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1438"/>
-      <source>Reverse the cut direction (enters at the deep end).</source>
-      <translation>جهت برش را معکوس می‌کند (از انتهای عمیق وارد می‌شود).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1447"/>
-      <source>Set the stock to leave in the axial (depth) direction.</source>
-      <translation>مقدار مواد باقی‌مانده در جهت محوری (عمق) را تنظیم کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1458"/>
-      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
-      <translation>هنگامی که فلوت به عمق ختم می شود (انتهای کور) انتهای مسیر را با شعاع ابزار به عقب بکشید. وقتی مسیر به قطعهٔ خام سطح برمی‌گردد، هیچ تأثیری ندارد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1470"/>
-      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. When off, every selected edge is its own independent flute path regardless of tangency.</source>
-      <translation>لبه‌های متصل که به‌صورت مماسی به هم می‌رسند (خطوط هم‌راستا یا منحنی‌های به‌طور صاف متصل‌شده) را به یک مسیر فلوت واحد ادغام کنید. وقتی غیر فعال باشد، هر لبه انتخاب‌شده مسیر فلوت مستقل خودش را دارد، بدون توجه به مماس بودن.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1483"/>
-      <source>Base geometry entries (stored as &apos;ObjectName.SubName&apos;) whose individual edge direction is force-reversed before path generation, regardless of how it was drawn. Set from the checkboxes on the Base Geometry list. Independent of FlipStart2D, which reverses the whole result at the end.</source>
-      <translation>ورودی‌های هندسه پایه (ذخیره شده به صورت &apos;ObjectName.SubName&apos;) که جهت لبه فردی آن‌ها قبل از تولید مسیر به‌صورت اجباری معکوس می‌شود، بدون توجه به نحوه رسم آنها. این را می‌توان از کادرهای انتخاب در لیست هندسه پایه تنظیم کرد. مستقل از FlipStart2D است که کل نتیجه را در پایان معکوس می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1494"/>
-      <source>Z profile applied when a flat (2D) wire is selected: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps both entry and exit.</source>
-      <translation>پروفایل Z زمانی اعمال می‌شود که یک مسیر لبه‌ای صاف (۲ بعدی) انتخاب شده باشد: RampFull کل طول را رمپ می‌کند؛ RampStart فقط ورودی را رمپ می‌کند؛ RampStartEnd هم ورودی و هم خروجی را رمپ می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1507"/>
-      <source>Shape of the Z ramp on 2D wires: Linear is a straight plunge; S-Curve eases at both ends; Smooth is tangent to the floor with an angled entry; Fillet rounds tangentially into the floor.</source>
-      <translation>شکل رمپ Z روی مسیر لبه‌ای‌های ۲ بعدی: Linear یک فرو رفتگی مستقیم است؛ S-Curve در هر دو انتها انحنای ملایم دارد؛ Smooth مماس با کف است و ورودی زاویه‌دار دارد؛ گردکردن لبه به‌صورت مماس به کف گرد می‌شود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1518"/>
-      <source>Reverse which end of the flat wire is treated as the entry point for the 2D ramp profile.</source>
-      <translation>مشخص می‌کند کدام انتهای مسیر لبه‌ای صاف به‌عنوان نقطه ورودی برای پروفایل رمپ ۲ بعدی در نظر گرفته شود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1529"/>
-      <source>Whether Ramp Length or Ramp % defines the ramp size on 2D wires. Only the selected one is used; they are independent (not converted into each other).</source>
-      <translation>مشخص می‌کند طول رمپ یا درصد رمپ اندازه رمپ روی مسیر لبه‌ای‌های ۲ بعدی را تعیین می‌کند. فقط یکی از آن‌ها استفاده می‌شود؛ این دو مستقل هستند (به یکدیگر تبدیل نمی‌شوند).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1541"/>
-      <source>Length of each ramp segment in mm (2D wires only). Used when Ramp Length Type is Length.</source>
-      <translation>طول هر بخش رمپ بر حسب میلی‌متر (فقط برای مسیر لبه‌ای‌های دوبعدی). زمانی استفاده می‌شود که نوع طول رمپ، طول باشد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1554"/>
-      <source>Ramp size as a percentage of each wire&apos;s own length (2D wires only). Used when Ramp Length Type is Percent; applied independently to every selected wire. Capped at 50% for Ramp Start End, since each side already ramps that fraction independently -- beyond 50% the two ramps would overlap.</source>
-      <translation>اندازه رمپ به‌صورت درصدی از طول خود مسیر لبه‌ای' (فقط برای مسیر لبه‌ای‌های دوبعدی). زمانی استفاده می‌شود که نوع طول رمپ، درصد باشد؛ به‌طور مستقل برای هر مسیر لبه‌ای انتخاب‌شده اعمال می‌شود. برای شروع و پایان رمپ تا ۵۰٪ محدود شده است، چون هر طرف آن بخش را به‌طور مستقل رمپ می‌کند -- بیش از ۵۰٪ موجب همپوشانی دو رمپ می‌شود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1568"/>
-      <source>How roughing passes are distributed across step-down depths. Constant Angle: same ramp slope every pass — entry point walks, path shortens (lower peak chip load). Variable Angle: full path length every pass — angle steepens each depth (uniform XY engagement, longer cycle time).</source>
-      <translation>نحوه توزیع گذرهای خشن در عمق‌های مرحله‌ای. زاویه ثابت: شیب رمپ یکسان در هر گذر — نقطه ورود جابجا می‌شود، مسیر کوتاه‌تر می‌شود (بار چیپ کمتر در نقطه اوج). زاویه متغیر: طول مسیر کامل در هر گذر — زاویه با هر عمق تندتر می‌شود (درگیری یکنواخت XY، زمان چرخه طولانی‌تر).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="134"/>
-      <source>Set the cut mode for the operation.</source>
-      <translation>تنظیم حالت برش برای عملیات</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="143"/>
-      <source>Set the clearing pattern for the operation.</source>
-      <translation>تنظیم الگوی پاک‌سازی برای عملیات</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="152"/>
-      <source>Set the angle for the operation.</source>
-      <translation>تنظیم زاویه برای عملیات.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="161"/>
-      <source>Set the stepover percentage of tool diameter.</source>
-      <translation>درصد پیشروی ابزار را نسبت به قطر آن تنظیم کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
-      <source>Set how much stock to leave on the floor for the operation.</source>
-      <translation>مشخص کنید چه مقدار مواد روی سطح برای عملیات باقی بماند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="179"/>
-      <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
-      <translation>فاصله‌ای که برش‌ها باید فراتر از مرز چندضلعی ادامه پیدا کنند تا ابزار جدا شود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="188"/>
-      <source>Extends the boundary in both direction.</source>
-      <translation>مرز را در هر دو جهت گسترش می‌دهد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="197"/>
-      <source>Reverse the cutting direction for the selected pattern.</source>
-      <translation>جهت برش را برای الگوی انتخاب‌شده معکوس کنید.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="126"/>
@@ -7462,6 +7457,101 @@ this gives the pause of the next move</source>
       <translation>انحراف زاویه‌ای تسیسلاسیون. کوچکتر = دقیق‌تر مش.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="134"/>
+      <source>Set the cut mode for the operation.</source>
+      <translation>تنظیم حالت برش برای عملیات</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="143"/>
+      <source>Set the clearing pattern for the operation.</source>
+      <translation>تنظیم الگوی پاک‌سازی برای عملیات</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="152"/>
+      <source>Set the angle for the operation.</source>
+      <translation>تنظیم زاویه برای عملیات.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="161"/>
+      <source>Set the stepover percentage of tool diameter.</source>
+      <translation>درصد پیشروی ابزار را نسبت به قطر آن تنظیم کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="179"/>
+      <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
+      <translation>فاصله‌ای که برش‌ها باید فراتر از مرز چندضلعی ادامه پیدا کنند تا ابزار جدا شود.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="188"/>
+      <source>Extends the boundary in both direction.</source>
+      <translation>مرز را در هر دو جهت گسترش می‌دهد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="197"/>
+      <source>Reverse the cutting direction for the selected pattern.</source>
+      <translation>جهت برش را برای الگوی انتخاب‌شده معکوس کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1438"/>
+      <source>Reverse the cut direction (enters at the deep end).</source>
+      <translation>جهت برش را معکوس می‌کند (از انتهای عمیق وارد می‌شود).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1447"/>
+      <source>Set the stock to leave in the axial (depth) direction.</source>
+      <translation>مقدار مواد باقی‌مانده در جهت محوری (عمق) را تنظیم کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1458"/>
+      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
+      <translation>هنگامی که فلوت به عمق ختم می شود (انتهای کور) انتهای مسیر را با شعاع ابزار به عقب بکشید. وقتی مسیر به قطعهٔ خام سطح برمی‌گردد، هیچ تأثیری ندارد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1470"/>
+      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. When off, every selected edge is its own independent flute path regardless of tangency.</source>
+      <translation>لبه‌های متصل که به‌صورت مماسی به هم می‌رسند (خطوط هم‌راستا یا منحنی‌های به‌طور صاف متصل‌شده) را به یک مسیر فلوت واحد ادغام کنید. وقتی غیر فعال باشد، هر لبه انتخاب‌شده مسیر فلوت مستقل خودش را دارد، بدون توجه به مماس بودن.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1483"/>
+      <source>Base geometry entries (stored as &apos;ObjectName.SubName&apos;) whose individual edge direction is force-reversed before path generation, regardless of how it was drawn. Set from the checkboxes on the Base Geometry list. Independent of FlipStart2D, which reverses the whole result at the end.</source>
+      <translation>ورودی‌های هندسه پایه (ذخیره شده به صورت &apos;ObjectName.SubName&apos;) که جهت لبه فردی آن‌ها قبل از تولید مسیر به‌صورت اجباری معکوس می‌شود، بدون توجه به نحوه رسم آنها. این را می‌توان از کادرهای انتخاب در لیست هندسه پایه تنظیم کرد. مستقل از FlipStart2D است که کل نتیجه را در پایان معکوس می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1494"/>
+      <source>Z profile applied when a flat (2D) wire is selected: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps both entry and exit.</source>
+      <translation>پروفایل Z زمانی اعمال می‌شود که یک مسیر لبه‌ای صاف (۲ بعدی) انتخاب شده باشد: RampFull کل طول را رمپ می‌کند؛ RampStart فقط ورودی را رمپ می‌کند؛ RampStartEnd هم ورودی و هم خروجی را رمپ می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1507"/>
+      <source>Shape of the Z ramp on 2D wires: Linear is a straight plunge; S-Curve eases at both ends; Smooth is tangent to the floor with an angled entry; Fillet rounds tangentially into the floor.</source>
+      <translation>شکل رمپ Z روی مسیر لبه‌ای‌های ۲ بعدی: Linear یک فرو رفتگی مستقیم است؛ S-Curve در هر دو انتها انحنای ملایم دارد؛ Smooth مماس با کف است و ورودی زاویه‌دار دارد؛ گردکردن لبه به‌صورت مماس به کف گرد می‌شود.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1518"/>
+      <source>Reverse which end of the flat wire is treated as the entry point for the 2D ramp profile.</source>
+      <translation>مشخص می‌کند کدام انتهای مسیر لبه‌ای صاف به‌عنوان نقطه ورودی برای پروفایل رمپ ۲ بعدی در نظر گرفته شود.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1529"/>
+      <source>Whether Ramp Length or Ramp % defines the ramp size on 2D wires. Only the selected one is used; they are independent (not converted into each other).</source>
+      <translation>مشخص می‌کند طول رمپ یا درصد رمپ اندازه رمپ روی مسیر لبه‌ای‌های ۲ بعدی را تعیین می‌کند. فقط یکی از آن‌ها استفاده می‌شود؛ این دو مستقل هستند (به یکدیگر تبدیل نمی‌شوند).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1541"/>
+      <source>Length of each ramp segment in mm (2D wires only). Used when Ramp Length Type is Length.</source>
+      <translation>طول هر بخش رمپ بر حسب میلی‌متر (فقط برای مسیر لبه‌ای‌های دوبعدی). زمانی استفاده می‌شود که نوع طول رمپ، طول باشد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1554"/>
+      <source>Ramp size as a percentage of each wire&apos;s own length (2D wires only). Used when Ramp Length Type is Percent; applied independently to every selected wire. Capped at 50% for Ramp Start End, since each side already ramps that fraction independently -- beyond 50% the two ramps would overlap.</source>
+      <translation>اندازه رمپ به‌صورت درصدی از طول خود مسیر لبه‌ای' (فقط برای مسیر لبه‌ای‌های دوبعدی). زمانی استفاده می‌شود که نوع طول رمپ، درصد باشد؛ به‌طور مستقل برای هر مسیر لبه‌ای انتخاب‌شده اعمال می‌شود. برای شروع و پایان رمپ تا ۵۰٪ محدود شده است، چون هر طرف آن بخش را به‌طور مستقل رمپ می‌کند -- بیش از ۵۰٪ موجب همپوشانی دو رمپ می‌شود.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1568"/>
+      <source>How roughing passes are distributed across step-down depths. Constant Angle: same ramp slope every pass — entry point walks, path shortens (lower peak chip load). Variable Angle: full path length every pass — angle steepens each depth (uniform XY engagement, longer cycle time).</source>
+      <translation>نحوه توزیع گذرهای خشن در عمق‌های مرحله‌ای. زاویه ثابت: شیب رمپ یکسان در هر گذر — نقطه ورود جابجا می‌شود، مسیر کوتاه‌تر می‌شود (بار چیپ کمتر در نقطه اوج). زاویه متغیر: طول مسیر کامل در هر گذر — زاویه با هر عمق تندتر می‌شود (درگیری یکنواخت XY، زمان چرخه طولانی‌تر).</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Gui/Drilling.py" line="244"/>
       <source>Apply G99 retraction: only retract to StartDepth between holes in this operation</source>
       <translation>اعمال جمع‌شدن G99: فقط بین سوراخ‌ها به StartDepth عقب‌نشینی شود.</translation>
@@ -7480,96 +7570,6 @@ this gives the pause of the next move</source>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="86"/>
       <source>Per-field provenance: which source set HorizFeed/VertFeed/SpindleSpeed</source>
       <translation>منشأ هر فیلد: مجموعه منبع کدام است HorizFeed/VertFeed/SpindleSpeed</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
-      <source>The base path for mirroring</source>
-      <translation>مسیر پایه برای آینه‌سازی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
-      <source>The mirroring axis</source>
-      <translation>محور آینه‌سازی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
-      <source>Offset for the mirroring axis </source>
-      <translation>آفست برای محور آینه‌سازی </translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
-      <source>Mirroring at the center of base model</source>
-      <translation>آینه‌سازی در مرکز مدل پایه</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
-      <source>Add path from base operation</source>
-      <translation>افزودن مسیر از عملیات پایه</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
-      <source>Center point of selected shape defines offset</source>
-      <translation>نقطه مرکز شکل انتخاب شده، آفست را تعیین می‌کند</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
-      <source>Shape to limit toolpath</source>
-      <translation>شکل برای محدود کردن مسیر ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
-      <source>Keep path inside or outside the shape</source>
-      <translation>حفظ مسیر داخل یا خارج شکل</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
-      <source>Apply boundary to Rest Machining
-Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
-      <translation>اعمال مرز به ماشین‌کاری باقی‌مانده (Rest Machining) بر مسیر فعلی تاثیری ندارد، اما می‌تواند توسط عملیات دیگر با ویژگی Rest Machining استفاده شود</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
-      <source>Apply offset to boundary shape</source>
-      <translation>اعمال آفست به شکل مرز</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
-      <source>The base path</source>
-      <translation>مسیر پایه</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
-      <source>Distance between passes</source>
-      <translation>فاصله بین عبورها</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
-      <source>Use drilling cycles instead of G1 moves</source>
-      <translation>به جای حرکت‌های G1 از چرخه‌های سوراخ‌کاری استفاده کنید</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
-      <source>Use chipbreaking
-Can be used only if Peck Depth not a zero</source>
-      <translation>از شکستن تراشه استفاده کنیدمی‌توان فقط اگر عمق پیک صفر نباشد استفاده شود</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
-      <source>Incremental Drill depth before retracting to clear chips
-Set 0 to disable pecking</source>
-      <translation>عمق سوراخ‌کاری افزایشی قبل از عقب کشیدن برای پاک کردن تراشه‌هابرای غیرفعال کردن پیک 0 قرار دهید</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
-      <source>R value: height the tool retracts between pecks</source>
-      <translation>مقدار R: ارتفاعی که ابزار بین پیک‌ها عقب می‌کشد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
-      <source>The time to dwell between peck cycles
-Set 0 to disable dwell
-Can be used only if Peck Depth is zero</source>
-      <translation>زمان توقف بین چرخه‌های پیکبرای غیرفعال کردن توقف 0 قرار دهیدمی‌توان فقط اگر عمق پیک صفر باشد استفاده شود</translation>
     </message>
   </context>
   <context>
@@ -7848,7 +7848,7 @@ Can be used only if Peck Depth is zero</source>
   <context>
     <name>PathVcarve</name>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="726"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="734"/>
       <source>The Job Base Object has no engraveable element. Engraving operation will produce no output.</source>
       <translation>شیء پایه کار هیچ عنصر قابل حکاکی ندارد. عملیات حکاکی هیچ خروجی تولید نخواهد کرد.</translation>
     </message>
@@ -8493,17 +8493,17 @@ Without sub selection:
   <context>
     <name>CAM_DressupTag</name>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1275"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1295"/>
       <source>Cannot insert holding tags for this path - select a profile path</source>
       <translation>نمی‌توان پل نگهدارنده‌های نگهداری را برای این مسیر وارد کرد - یک مسیر پروفایل انتخاب کنید</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1324"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1344"/>
       <source>The selected object is not a path</source>
       <translation>شیء انتخاب‌شده مسیر نیست</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1328"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1348"/>
       <source>Select a profile object</source>
       <translation>یک شیء پروفایل انتخاب کنید</translation>
     </message>
@@ -9640,9 +9640,9 @@ G-code under the cursor defines tool shape placement</source>
       <translation>شروع تطبیقی غیر صفحه‌ای هم در دسترس نیست.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Gui/Vcarve.py" line="124"/>
       <location filename="../../../Path/Op/Gui/Probe.py" line="59"/>
       <location filename="../../../Path/Op/Gui/ThreadMilling.py" line="78"/>
-      <location filename="../../../Path/Op/Gui/Vcarve.py" line="124"/>
       <source>No valid toolcontroller</source>
       <translation>هیچ کنترل‌کننده ابزار معتبری نیست</translation>
     </message>
@@ -9652,8 +9652,8 @@ G-code under the cursor defines tool shape placement</source>
       <translation>این عملیات به کنترل‌ کننده ابزار با ابزار v-bit نیاز دارد</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Engrave.py" line="70"/>
       <location filename="../../../Path/Op/Gui/Vcarve.py" line="65"/>
+      <location filename="../../../Path/Op/Gui/Engrave.py" line="70"/>
       <source>Base shape %s already in the list</source>
       <translation>شکل پایه %s قبلاً در لیست است</translation>
     </message>
@@ -9944,6 +9944,16 @@ This will not delete the toolbits contained within it.</source>
       <translation>{diameter} {pitch} {rotation} تپ، {flutes}-فلوت، {cutting_edge_length} برش لبه</translation>
     </message>
     <message>
+      <location filename="../../../Path/Base/Generator/leadinout.py" line="950"/>
+      <source>Exceeded length in cutTravelEnd</source>
+      <translation>طول در cutTravelEnd بیش از حد مجاز است</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Base/Generator/leadinout.py" line="971"/>
+      <source>Exceeded length in cutTravelBegin</source>
+      <translation>طول در cutTravelBegin بیش از حد مجاز است</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="106"/>
       <source>No Job found to add a work plane to.</source>
       <translation>هیچ کار ماشین‌کاری برای افزودن یک سطح کاری پیدا نشد.</translation>
@@ -9957,402 +9967,6 @@ This will not delete the toolbits contained within it.</source>
       <location filename="../../../Path/Op/Adaptive.py" line="419"/>
       <source>Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</source>
       <translation>عملیات Adaptive نتوانست مرز ' را تعیین کند مسیر لبه‌ای. آیا هندسه پایه را انتخاب کرده‌اید؟</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="53"/>
-      <source>{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge</source>
-      <translation>{diameter} نوک، {taper_angle} مخروطی، {flutes}-فلوت با نوک کروی مخروطی، {cutting_edge_height} برش لبه</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="438"/>
-      <source>File Extension</source>
-      <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
-      <translation>پسوند فایل</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="444"/>
-      <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
-      <translation>پسوند پیش‌فرض فایل‌های خروجی (بدون نقطه). پسوندهای رایج: nc، gcode، tap، ngc، sbp و غیره.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="450"/>
-      <source>Tool Radius Compensation (G41/G42)</source>
-      <translation>جبران شعاع ابزار (G41/G42)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="456"/>
-      <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
-      <translation>فعال کنید اگر این پست‌پردازنده از دستورات جبران شعاع ابزار G41/G42 پشتیبانی می‌کند. وقتی فعال است، پست‌پردازنده می‌تواند کدهای جبران برش را خروجی دهد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="462"/>
-      <source>Supported G-code Commands</source>
-      <translation>دستورات G-code پشتیبانی شده</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="468"/>
-      <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
-      <translation>فهرست دستورات G-code که توسط این پست‌پردازشگر پشتیبانی می‌شوند (هر کدام در یک خط). دستوراتی که در این فهرست نیستند فیلتر خواهند شد یا هشدار ایجاد می‌کنند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="474"/>
-      <source>Ignore G-code Commands</source>
-      <translation>نادیده گرفتن دستورات G-code</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="481"/>
-      <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
-      <translation>فهرست دستورات G-code که تحمل می‌شوند اما توسط این پست‌پردازشگر نادیده گرفته می‌شوند (هر کدام در یک خط). دستورات موجود در این فهرست فیلتر خواهند شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="487"/>
-      <source>Drill Cycles to Translate</source>
-      <translation>چرخه‌های دریل برای ترجمه</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="494"/>
-      <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
-      <translation>فهرست دستورات چرخه‌ی دریل که باید به حرکت‌های G0/G1 ترجمه شوند (هر کدام در یک خط). چرخه‌های استاندارد دریل: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. اگر پست‌پردازشگر چرخه‌های دریل را به‌طور بومی پشتیبانی می‌کند، خالی بگذارید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="500"/>
-      <source>Preamble</source>
-      <translation>پیش‌نوشت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="504"/>
-      <source>G-code commands inserted at the start of the program after the header.</source>
-      <translation>دستورات G-code که در ابتدای برنامه بعد از هدر قرار می‌گیرند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="510"/>
-      <source>Postamble</source>
-      <translation>پس‌نوشت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="512"/>
-      <source>G-code commands inserted at the end of the program.</source>
-      <translation>دستورات G-code که در پایان برنامه وارد شده‌اند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="518"/>
-      <source>Safety Block</source>
-      <translation>بلوک ایمنی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="523"/>
-      <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
-      <translation>دستورات ایمنی برای بازنشانی دستگاه به وضعیت ایمن شناخته شده (مثلاً G40, G49, G80).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="529"/>
-      <source>Pre-Job</source>
-      <translation>قبل از کار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="531"/>
-      <source>G-code commands inserted before each Job.</source>
-      <translation>دستورات G-code که قبل از هر کار وارد می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="537"/>
-      <source>Post-Job</source>
-      <translation>بعد از کار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="539"/>
-      <source>G-code commands inserted after each Job.</source>
-      <translation>دستورات G-code که بعد از هر کار وارد می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="545"/>
-      <source>Pre-Fixture</source>
-      <translation>قبل از قطعهٔ کار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="547"/>
-      <source>G-code commands inserted before fixture change.</source>
-      <translation>دستورات G-code که قبل از تعویض قطعهٔ کار وارد می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="553"/>
-      <source>Post-Fixture</source>
-      <translation>بعد از قطعهٔ کار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="555"/>
-      <source>G-code commands inserted after fixture change.</source>
-      <translation>دستورات G-code که بعد از تعویض قطعهٔ کار وارد می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="561"/>
-      <source>Pre-Operation</source>
-      <translation>قبل از عملیات</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="563"/>
-      <source>G-code commands inserted before each operation.</source>
-      <translation>دستورات G-code که قبل از هر عملیات وارد می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="569"/>
-      <source>Post-Operation</source>
-      <translation>بعد از عملیات</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="571"/>
-      <source>G-code commands inserted after each operation.</source>
-      <translation>دستورات G-code که بعد از هر عملیات وارد می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="577"/>
-      <source>Pre-Tool Change</source>
-      <translation>قبل از تعویض ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="579"/>
-      <source>G-code commands inserted before tool changes.</source>
-      <translation>دستورات G-code که قبل از تعویض ابزار وارد می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="585"/>
-      <source>Post-Tool Change</source>
-      <translation>بعد از تعویض ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="590"/>
-      <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
-      <translation>G-code که بلافاصله بعد از تعویض ابزار (M6) اجرا می‌شود، قبل از روشن شدن دوار. برای یک روتین سفارشی طول ابزار، جبران برش سفارشی یا حرکت بازگشتی قبل از شروع دوار استفاده کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="596"/>
-      <source>Tool Return after tool changes</source>
-      <translation>بازگشت ابزار بعد از تعویض ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="601"/>
-      <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
-      <translation>G-code که بلافاصله بعد از روشن شدن دوار پس از تعویض ابزار اجرا می‌شود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="607"/>
-      <source>Pre-Rotary Move</source>
-      <translation>قبل از حرکت دورانی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="617"/>
-      <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
-      <translation>دستورات G-code که قبل از حرکت محورهای چرخشی وارد می‌شوند: قبل از یک حرکت موقعیت‌یابی چرخشی و قبل از اینکه یک صفحه کار مایل اعلام شود وقتی کنترل خودش محور‌ها را موقعیت‌دهی می‌کند. حرکاتی که ابزار را از قطعه دور می‌کند اینجا قرار دهید، در مختصات ماشین (مثلاً G53 G0 Z0)؛ ارتفاع پاکسازی عملیات&apos; در صفحه کار خودش اندازه‌گیری می‌شود و هیچ چیزی در مورد ابزار هنگام چرخش میز نمی‌گوید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="623"/>
-      <source>Post-Rotary Move</source>
-      <translation>حرکت بعد از چرخش</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="629"/>
-      <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
-      <translation>دستورات G-code که بعد از حرکت محورهای چرخشی و بعد از اینکه یک صفحه کار مایل اعلام و هم‌تراز شد وارد می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="635"/>
-      <source>Tilted work plane: control positions the rotaries</source>
-      <translation>صفحه کار مایل: کنترل محورهای چرخشی را موقعیت‌دهی می‌کند</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="641"/>
-      <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
-      <translation>دستور صفحه محورهای چرخشی را خود تنظیم می‌کند (G53.1، TURN). خاموش، برنامه آن‌ها را با یک حرکت چرخشی قبل از اعلام صفحه فرماندهی می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="647"/>
-      <source>Tilted work plane: declare</source>
-      <translation>صفحه کار کج‌شده: اعلام</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="654"/>
-      <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
-      <translation>خطی که صفحه کار کج‌شده را اعلام می‌کند، با {x} {y} {z} مبدأ صفحه و &apos;s {a1} {a2} {a3} زاویه‌های دستور صفحه &apos;. خالی از فرم خود دستور صفحه &apos; استفاده می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="660"/>
-      <source>Tilted work plane: align</source>
-      <translation>صفحه کار کج‌شده: تراز کردن</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="666"/>
-      <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
-      <translation>خطی که ابزار را در امتداد یک صفحه اعلام‌شده هدایت می‌کند وقتی کنترل خود محورهای چرخشی را موقعیت‌دهی می‌کند. خالی از فرم خود دستور صفحه &apos; استفاده می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="672"/>
-      <source>Tilted work plane: cancel</source>
-      <translation>صفحه کار مایل: لغو</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="678"/>
-      <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
-      <translation>خطی که یک صفحه اعلام‌شده را لغو می‌کند. خالی از فرم دستور صفحه &apos; خود استفاده می‌کند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="684"/>
-      <source>Show Pre-processing Dialogs</source>
-      <translation>نمایش دیالوگ‌های پیش‌پردازش</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="690"/>
-      <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
-      <translation>نمایش دیالوگ‌های تعاملی هنگام پردازش پسین. برای عملیات خودکار یا تست غیرفعال کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="696"/>
-      <source>Generated Parameter Order for GCode</source>
-      <translation>سفارش تولید شده پارامتر برای GCode</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="698"/>
-      <source>Generated Parameter Order for GCode for output</source>
-      <translation>سفارش تولید شده پارامتر برای GCode برای خروجی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="704"/>
-      <source>TLO after tool-change</source>
-      <translation>TLO بعد از تعویض ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="709"/>
-      <source>Output a G43 TLO after tool-change</source>
-      <translation>خروجی TLO G43 بعد از تعویض ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="715"/>
-      <source>Axis precision in output</source>
-      <translation>دقت محور در خروجی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="720"/>
-      <source>Decimals of precision for axis motion</source>
-      <translation>اعشار دقت برای حرکت محور</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="726"/>
-      <source>Feedrate precision in output</source>
-      <translation>دقت سرعت پیشروی در خروجی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="731"/>
-      <source>Decimals of precision for feedrate (F)</source>
-      <translation>اعشار دقت برای سرعت پیشروی (F)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="737"/>
-      <source>Spindle-speed precision in output</source>
-      <translation>دقت سرعت اسپindle در خروجی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="742"/>
-      <source>Decimals of precision for spindle-speed</source>
-      <translation>اعشار دقت برای سرعت اسپindle</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="748"/>
-      <source>Output F parameter for G0 (rapid)</source>
-      <translation>خروجی F پارامتر برای G0 (سریع)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="753"/>
-      <source>Whether to output the F parameter for G0 (rapid moves)</source>
-      <translation>اینکه آیا F پارامتر برای G0 (حرکات سریع) خروجی داده شود یا خیر</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="761"/>
-      <source>Output non-engaging moves at the no-engagement feed rate</source>
-      <translation>خروجی حرکات غیر مشغول با سرعت پیشروی بدون درگیری</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="766"/>
-      <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
-      <translation>برخی از G0'ها برای عملیات‌هایی که " سرعت پیشروی بدون درگیری " دارند، به G1 تبدیل می‌شوند</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2125"/>
-      <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
-      <translation>{op} روی یک صفحه کاری شیبدار است و {machine} هیچ محور چرخشی برای جهت‌دهی ابزار به آن ندارد. بدون محورهای چرخشی، یک صفحه کاری باید موازی میز باشد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2127"/>
-      <source>the Job</source>
-      <translation>کار ماشین‌کاری</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2146"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
-      <translation>{op} روی یک صفحه کار شیب‌دار قرار دارد و دستگاه &apos;{machine}&apos; نمی‌گوید که چطور چرخش را مدیریت می‌کند. استراتژی چرخش آن را در ویرایشگر دستگاه تنظیم کنید: DWO برای یک کنترل با آفست‌های کاری دینامیک، TWP برای یکی با فرمان صفحه کار شیب‌دار.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2156"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation>{op} روی یک صفحه کار شیب‌دار قرار دارد و دستگاه &apos;{machine}&apos; استراتژی پس از تبدیل را اعلام می‌کند که هنوز در دسترس نیست.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2166"/>
-      <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
-      <translation>{op} روی یک صفحه کار شیب‌دار قرار دارد و این پس‌پردازنده نمی‌تواند استراتژی دستگاه {strategy} را صادر کند که توسط &apos;{machine}&apos; اعلام شده است.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2329"/>
-      <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
-      <translation>{op} روی صفحه کار &apos;{plane}&apos; قرار دارد، که دستگاه &apos;{machine}&apos; نمی‌تواند به آن: {reason} دسترسی پیدا کند. محدودیت‌های چرخشی آن {limits} است.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2372"/>
-      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
-      <translation>صفحه کار &apos;{plane}&apos;، &apos;{fixture}&apos; را به عنوان فیکسچر خود نام‌گذاری کرده است، که یک کار دستگاه مختصات نیست (G54-G59.9 یا G54.1 Pn).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3509"/>
-      <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
-      <translation>محورهای چرخشی بین عملیات حرکت می‌کنند و حرکت پیش‌چرخشی ویژگی دستگاه &apos;{machine}&apos; خالی است. حرکت‌هایی که ابزار را از قطعه دور می‌کند، در آنجا قرار دهید، با مختصات دستگاه (مثلاً G53 G0 Z0).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3538"/>
-      <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
-      <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3551"/>
-      <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
-      <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3578"/>
-      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
-      <translation>صفحه کار &apos;{plane}&apos;، &apos;{fixture}&apos; را به عنوان فیکسچر خودش انتخاب کرده است، که یک صفحه کار دستگاه مختصات نیست (G54-G59.9، یا G54.1 Pn). پست آن را رد خواهد کرد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3590"/>
-      <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
-      <translation>صفحه کار '{plane}'، {fixture} را انتخاب می‌کند، که همچنین یکی از فیکسچرهایی است که کار ماشین‌کاری برنامه اش را برای آن تکرار می‌کند. در هر تکرار، انتخاب صفحه ' برنده می‌شود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3735"/>
-      <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
-      <translation> (در عملیات سفارشی، گزینه Post Process Output را غیرفعال کنید، یا &apos;!&apos; را قبل از دستور خاص قرار دهید)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4083"/>
-      <source>S parameter is required for a tapping operation</source>
-      <translation>S پارامتر برای عملیات قلاویزکاری لازم است.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4091"/>
-      <source>S parameter must be &gt; 0 for a tapping operation</source>
-      <translation>S پارامتر باید برای عملیات قلاویزکاری &gt; 0 باشد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4322"/>
-      <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
-      <translation>{op} روی یک سطح کاری کج قرار دارد. پس‌پردازنده قدیمی '{post}' نمی‌تواند یک دستگاه چرخشی را موقعیت‌دهی کند؛ یک پس‌پردازنده از نوع فعلی انتخاب کنید.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="221"/>
@@ -10374,6 +9988,517 @@ This will not delete the toolbits contained within it.</source>
       <location filename="../../../Path/Post/Utils.py" line="239"/>
       <source>Abort</source>
       <translation>سقط</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="528"/>
+      <source>File Extension</source>
+      <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
+      <translation>پسوند فایل</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="534"/>
+      <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
+      <translation>پسوند پیش‌فرض فایل‌های خروجی (بدون نقطه). پسوندهای رایج: nc، gcode، tap، ngc، sbp و غیره.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="540"/>
+      <source>Tool Radius Compensation (G41/G42)</source>
+      <translation>جبران شعاع ابزار (G41/G42)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="546"/>
+      <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
+      <translation>فعال کنید اگر این پست‌پردازنده از دستورات جبران شعاع ابزار G41/G42 پشتیبانی می‌کند. وقتی فعال است، پست‌پردازنده می‌تواند کدهای جبران برش را خروجی دهد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="552"/>
+      <source>Supported G-code Commands</source>
+      <translation>دستورات G-code پشتیبانی شده</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="558"/>
+      <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
+      <translation>فهرست دستورات G-code که توسط این پست‌پردازشگر پشتیبانی می‌شوند (هر کدام در یک خط). دستوراتی که در این فهرست نیستند فیلتر خواهند شد یا هشدار ایجاد می‌کنند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="564"/>
+      <source>Ignore G-code Commands</source>
+      <translation>نادیده گرفتن دستورات G-code</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="571"/>
+      <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
+      <translation>فهرست دستورات G-code که تحمل می‌شوند اما توسط این پست‌پردازشگر نادیده گرفته می‌شوند (هر کدام در یک خط). دستورات موجود در این فهرست فیلتر خواهند شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="577"/>
+      <source>Drill Cycles to Translate</source>
+      <translation>چرخه‌های دریل برای ترجمه</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="584"/>
+      <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
+      <translation>فهرست دستورات چرخه‌ی دریل که باید به حرکت‌های G0/G1 ترجمه شوند (هر کدام در یک خط). چرخه‌های استاندارد دریل: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. اگر پست‌پردازشگر چرخه‌های دریل را به‌طور بومی پشتیبانی می‌کند، خالی بگذارید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="590"/>
+      <source>Preamble</source>
+      <translation>پیش‌نوشت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="594"/>
+      <source>G-code commands inserted at the start of the program after the header.</source>
+      <translation>دستورات G-code که در ابتدای برنامه بعد از هدر قرار می‌گیرند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="600"/>
+      <source>Postamble</source>
+      <translation>پس‌نوشت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="602"/>
+      <source>G-code commands inserted at the end of the program.</source>
+      <translation>دستورات G-code که در پایان برنامه وارد شده‌اند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="608"/>
+      <source>Safety Block</source>
+      <translation>بلوک ایمنی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="613"/>
+      <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
+      <translation>دستورات ایمنی برای بازنشانی دستگاه به وضعیت ایمن شناخته شده (مثلاً G40, G49, G80).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="619"/>
+      <source>Pre-Job</source>
+      <translation>قبل از کار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="621"/>
+      <source>G-code commands inserted before each Job.</source>
+      <translation>دستورات G-code که قبل از هر کار وارد می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="627"/>
+      <source>Post-Job</source>
+      <translation>بعد از کار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="629"/>
+      <source>G-code commands inserted after each Job.</source>
+      <translation>دستورات G-code که بعد از هر کار وارد می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="635"/>
+      <source>Pre-Fixture</source>
+      <translation>قبل از قطعهٔ کار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="637"/>
+      <source>G-code commands inserted before fixture change.</source>
+      <translation>دستورات G-code که قبل از تعویض قطعهٔ کار وارد می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="643"/>
+      <source>Post-Fixture</source>
+      <translation>بعد از قطعهٔ کار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="645"/>
+      <source>G-code commands inserted after fixture change.</source>
+      <translation>دستورات G-code که بعد از تعویض قطعهٔ کار وارد می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="651"/>
+      <source>Pre-Operation</source>
+      <translation>قبل از عملیات</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="653"/>
+      <source>G-code commands inserted before each operation.</source>
+      <translation>دستورات G-code که قبل از هر عملیات وارد می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="659"/>
+      <source>Post-Operation</source>
+      <translation>بعد از عملیات</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="661"/>
+      <source>G-code commands inserted after each operation.</source>
+      <translation>دستورات G-code که بعد از هر عملیات وارد می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="667"/>
+      <source>Pre-Tool Change</source>
+      <translation>قبل از تعویض ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="669"/>
+      <source>G-code commands inserted before tool changes.</source>
+      <translation>دستورات G-code که قبل از تعویض ابزار وارد می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="675"/>
+      <source>Post-Tool Change</source>
+      <translation>بعد از تعویض ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="680"/>
+      <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
+      <translation>G-code که بلافاصله بعد از تعویض ابزار (M6) اجرا می‌شود، قبل از روشن شدن دوار. برای یک روتین سفارشی طول ابزار، جبران برش سفارشی یا حرکت بازگشتی قبل از شروع دوار استفاده کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="686"/>
+      <source>Tool Return after tool changes</source>
+      <translation>بازگشت ابزار بعد از تعویض ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="691"/>
+      <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
+      <translation>G-code که بلافاصله بعد از روشن شدن دوار پس از تعویض ابزار اجرا می‌شود.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="697"/>
+      <source>Pre-Rotary Move</source>
+      <translation>قبل از حرکت دورانی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="707"/>
+      <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
+      <translation>دستورات G-code که قبل از حرکت محورهای چرخشی وارد می‌شوند: قبل از یک حرکت موقعیت‌یابی چرخشی و قبل از اینکه یک صفحه کار مایل اعلام شود وقتی کنترل خودش محور‌ها را موقعیت‌دهی می‌کند. حرکاتی که ابزار را از قطعه دور می‌کند اینجا قرار دهید، در مختصات ماشین (مثلاً G53 G0 Z0)؛ ارتفاع پاکسازی عملیات&apos; در صفحه کار خودش اندازه‌گیری می‌شود و هیچ چیزی در مورد ابزار هنگام چرخش میز نمی‌گوید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="713"/>
+      <source>Post-Rotary Move</source>
+      <translation>حرکت بعد از چرخش</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="719"/>
+      <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
+      <translation>دستورات G-code که بعد از حرکت محورهای چرخشی و بعد از اینکه یک صفحه کار مایل اعلام و هم‌تراز شد وارد می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="725"/>
+      <source>Tilted work plane: control positions the rotaries</source>
+      <translation>صفحه کار مایل: کنترل محورهای چرخشی را موقعیت‌دهی می‌کند</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="731"/>
+      <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
+      <translation>دستور صفحه محورهای چرخشی را خود تنظیم می‌کند (G53.1، TURN). خاموش، برنامه آن‌ها را با یک حرکت چرخشی قبل از اعلام صفحه فرماندهی می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="737"/>
+      <source>Tilted work plane: declare</source>
+      <translation>صفحه کار کج‌شده: اعلام</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="744"/>
+      <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
+      <translation>خطی که صفحه کار کج‌شده را اعلام می‌کند، با {x} {y} {z} مبدأ صفحه و &apos;s {a1} {a2} {a3} زاویه‌های دستور صفحه &apos;. خالی از فرم خود دستور صفحه &apos; استفاده می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="750"/>
+      <source>Tilted work plane: align</source>
+      <translation>صفحه کار کج‌شده: تراز کردن</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="756"/>
+      <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
+      <translation>خطی که ابزار را در امتداد یک صفحه اعلام‌شده هدایت می‌کند وقتی کنترل خود محورهای چرخشی را موقعیت‌دهی می‌کند. خالی از فرم خود دستور صفحه &apos; استفاده می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="762"/>
+      <source>Tilted work plane: cancel</source>
+      <translation>صفحه کار مایل: لغو</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="768"/>
+      <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
+      <translation>خطی که یک صفحه اعلام‌شده را لغو می‌کند. خالی از فرم دستور صفحه &apos; خود استفاده می‌کند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="774"/>
+      <source>Show Pre-processing Dialogs</source>
+      <translation>نمایش دیالوگ‌های پیش‌پردازش</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="780"/>
+      <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
+      <translation>نمایش دیالوگ‌های تعاملی هنگام پردازش پسین. برای عملیات خودکار یا تست غیرفعال کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="786"/>
+      <source>Generated Parameter Order for GCode</source>
+      <translation>سفارش تولید شده پارامتر برای GCode</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="788"/>
+      <source>Generated Parameter Order for GCode for output</source>
+      <translation>سفارش تولید شده پارامتر برای GCode برای خروجی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="794"/>
+      <source>TLO after tool-change</source>
+      <translation>TLO بعد از تعویض ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="799"/>
+      <source>Output a G43 TLO after tool-change</source>
+      <translation>خروجی TLO G43 بعد از تعویض ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="805"/>
+      <source>Axis precision in output</source>
+      <translation>دقت محور در خروجی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="810"/>
+      <source>Decimals of precision for axis motion</source>
+      <translation>اعشار دقت برای حرکت محور</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="816"/>
+      <source>Feedrate precision in output</source>
+      <translation>دقت سرعت پیشروی در خروجی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="821"/>
+      <source>Decimals of precision for feedrate (F)</source>
+      <translation>اعشار دقت برای سرعت پیشروی (F)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="827"/>
+      <source>Spindle-speed precision in output</source>
+      <translation>دقت سرعت اسپindle در خروجی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="832"/>
+      <source>Decimals of precision for spindle-speed</source>
+      <translation>اعشار دقت برای سرعت اسپindle</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="838"/>
+      <source>Output F parameter for G0 (rapid)</source>
+      <translation>خروجی F پارامتر برای G0 (سریع)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="843"/>
+      <source>Whether to output the F parameter for G0 (rapid moves)</source>
+      <translation>اینکه آیا F پارامتر برای G0 (حرکات سریع) خروجی داده شود یا خیر</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="851"/>
+      <source>Output non-engaging moves at the no-engagement feed rate</source>
+      <translation>خروجی حرکات غیر مشغول با سرعت پیشروی بدون درگیری</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="856"/>
+      <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
+      <translation>برخی از G0'ها برای عملیات‌هایی که " سرعت پیشروی بدون درگیری " دارند، به G1 تبدیل می‌شوند</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2332"/>
+      <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
+      <translation>{op} روی یک صفحه کاری شیبدار است و {machine} هیچ محور چرخشی برای جهت‌دهی ابزار به آن ندارد. بدون محورهای چرخشی، یک صفحه کاری باید موازی میز باشد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2334"/>
+      <source>the Job</source>
+      <translation>کار ماشین‌کاری</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2353"/>
+      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
+      <translation>{op} روی یک صفحه کار شیب‌دار قرار دارد و دستگاه &apos;{machine}&apos; نمی‌گوید که چطور چرخش را مدیریت می‌کند. استراتژی چرخش آن را در ویرایشگر دستگاه تنظیم کنید: DWO برای یک کنترل با آفست‌های کاری دینامیک، TWP برای یکی با فرمان صفحه کار شیب‌دار.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2363"/>
+      <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
+      <translation>{op} روی یک صفحه کار شیب‌دار قرار دارد و این پس‌پردازنده نمی‌تواند استراتژی دستگاه {strategy} را صادر کند که توسط &apos;{machine}&apos; اعلام شده است.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2526"/>
+      <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
+      <translation>{op} روی صفحه کار &apos;{plane}&apos; قرار دارد، که دستگاه &apos;{machine}&apos; نمی‌تواند به آن: {reason} دسترسی پیدا کند. محدودیت‌های چرخشی آن {limits} است.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2569"/>
+      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
+      <translation>صفحه کار &apos;{plane}&apos;، &apos;{fixture}&apos; را به عنوان فیکسچر خود نام‌گذاری کرده است، که یک کار دستگاه مختصات نیست (G54-G59.9 یا G54.1 Pn).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3711"/>
+      <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
+      <translation>محورهای چرخشی بین عملیات حرکت می‌کنند و حرکت پیش‌چرخشی ویژگی دستگاه &apos;{machine}&apos; خالی است. حرکت‌هایی که ابزار را از قطعه دور می‌کند، در آنجا قرار دهید، با مختصات دستگاه (مثلاً G53 G0 Z0).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3731"/>
+      <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3747"/>
+      <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3795"/>
+      <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
+      <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3808"/>
+      <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3835"/>
+      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
+      <translation>صفحه کار &apos;{plane}&apos;، &apos;{fixture}&apos; را به عنوان فیکسچر خودش انتخاب کرده است، که یک صفحه کار دستگاه مختصات نیست (G54-G59.9، یا G54.1 Pn). پست آن را رد خواهد کرد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3847"/>
+      <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
+      <translation>صفحه کار '{plane}'، {fixture} را انتخاب می‌کند، که همچنین یکی از فیکسچرهایی است که کار ماشین‌کاری برنامه اش را برای آن تکرار می‌کند. در هر تکرار، انتخاب صفحه ' برنده می‌شود.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3992"/>
+      <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
+      <translation> (در عملیات سفارشی، گزینه Post Process Output را غیرفعال کنید، یا &apos;!&apos; را قبل از دستور خاص قرار دهید)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4342"/>
+      <source>S parameter is required for a tapping operation</source>
+      <translation>S پارامتر برای عملیات قلاویزکاری لازم است.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4350"/>
+      <source>S parameter must be &gt; 0 for a tapping operation</source>
+      <translation>S پارامتر باید برای عملیات قلاویزکاری &gt; 0 باشد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4581"/>
+      <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
+      <translation>{op} روی یک سطح کاری کج قرار دارد. پس‌پردازنده قدیمی '{post}' نمی‌تواند یک دستگاه چرخشی را موقعیت‌دهی کند؛ یک پس‌پردازنده از نوع فعلی انتخاب کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
+      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
+      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
+      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
+      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
+      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
+      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
+      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
+      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
+      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
+      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
+      <source>Haas post processor</source>
+      <translation type="unfinished">Haas post processor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
+      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
+      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
+      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
+      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
+      <source>Marlin post processor</source>
+      <translation>پس‌پردازنده Marlin</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
+      <source>Centroid post processor</source>
+      <translation>پس‌پردازنده Centroid</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
+      <source>Grbl post processor</source>
+      <translation>پس‌پردازنده Grbl</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
+      <source>Masso G3 post processor</source>
+      <translation>پس‌پردازنده Masso G3</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
+      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
+      <translation>کد G قبل از حرکت محورهای چرخشی و قبل از هم‌تراز کردن صفحه کار کج با G53.1 وارد می‌شود. حرکاتی که ابزار را از قطعه دور می‌کند، اینجا و در مختصات دستگاه قرار دهید: G53 G0 Z0 نوک ابزار را به صفر Z دستگاه می‌برد؛ در کینماتیک درخواست کشش LinuxCNC #4374، G53.5 G0 Z0 اسلاید Z را پارک می‌کند هرکاری که هد انجام دهد. اگر خالی بماند، هیچ چیزی قبل از چرخش میز قطعه را پاک نمی‌کند و بررسی منطقی هم همین را می‌گوید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
+      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
+      <translation>خطی که ابزار را در امتداد سطح اعلام شده &apos;s نرمال هدایت می‌کند. خالی یعنی G53.1، که فقط چرخان‌ها را حرکت می‌دهد و اجازه می‌دهد نوک ابزار بچرخد: G53.1 P1 یا P2 مشخص می‌کند کدام یک از دو حالت، Q1 اجازه می‌دهد میز هم حرکت کند. G53.6 در عوض نقطه مرکز ابزار را سر جای خودش نگه می‌دارد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
+      <source>Path Blending Mode</source>
+      <translation>حالت ترکیب مسیر</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
+      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
+      <translation>حالت ترکیب مسیر: EXACT_PATH (G61) در هر نقطه متوقف می‌شود، EXACT_STOP (G61.1) در انتهای مسیر متوقف می‌شود، BLEND (G64) حرکت صاف را ممکن می‌سازد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
+      <source>Blend Tolerance</source>
+      <translation>تلرانس ترکیب</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
+      <translation>تلرانس برای حالت BLEND (مقدار P): 0 = بدون تلرانس (G64)، &gt;0 = تلرانس (G64 P-)، در واحدهای جاری</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
+      <source>Tilted work plane: kinematics select</source>
+      <translation>سطح کاری مایل: انتخاب سینماتیک</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
+      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
+      <translation>یک خط که بعد از مقدمه صادر می‌شود وقتی که کار روی یک سطح کار شیب‌دار انجام می‌شود. G53.1 نیاز به نوع حرکت‌شناسی دارد که قاب‌ها ماشین را توصیف کنند؛ روی یک ماژول قابل تعویض که در حرکت شناسه شروع می‌شود این جایی است که G12.1 P1 می‌رود.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
+      <source>LinuxCNC post processor</source>
+      <translation>پس‌پردازنده LinuxCNC</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="105"/>
@@ -10461,51 +10586,6 @@ Spindle_Control: Any M3/M5 commands are output as-is.</source>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
       <source>Generic Sheet Cutting post processor</source>
       <translation>پس‌پردازنده برش ورق عمومی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
-      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
-      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
-      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
-      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
-      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
-      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
-      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
-      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
-      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
-      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
-      <source>Haas post processor</source>
-      <translation type="unfinished">Haas post processor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
-      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
-      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
-      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
-      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="126"/>
@@ -10642,31 +10722,6 @@ The feed is pitch times spindle speed in either case</translation>
       <translation type="unfinished">&apos;{op}&apos; taps with {cmd} but commands no spindle speed; rigid tapping{mode} needs one</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
-      <source>Masso G3 post processor</source>
-      <translation>پس‌پردازنده Masso G3</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
-      <source>Mach3_Mach4 post processor</source>
-      <translation>پس‌پردازنده Mach3_Mach4</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
-      <source>Marlin post processor</source>
-      <translation>پس‌پردازنده Marlin</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
-      <source>Test post processor</source>
-      <translation>پس‌پردازنده تست</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
-      <source>Centroid post processor</source>
-      <translation>پس‌پردازنده Centroid</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
       <source>Use Alternative Tool Change</source>
       <translation>استفاده از تغییر ابزار جایگزین</translation>
@@ -10680,41 +10735,6 @@ The feed is pitch times spindle speed in either case</translation>
       <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
       <source>Estlcam post processor</source>
       <translation>پس‌پردازنده Estlcam</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
-      <source>Grbl post processor</source>
-      <translation>پس‌پردازنده Grbl</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
-      <source>Automatic Tool Changer</source>
-      <translation>تعویض‌گر اتوماتیک ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
-      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
-      <translation>فعال کنید اگر ماشین دارای تعویض‌گر اتوماتیک ابزار است. اگر غیر فعال شود، تعویض‌های ابزار برای مداخله دستی متوقف خواهند شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
-      <source>Automatic Spindle Control</source>
-      <translation>کنترل اتوماتیک محور دوار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
-      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
-      <translation>فعال کنید اگر ماشین دارای کنترل سرعت محور دوار اتوماتیک است. اگر غیر فعال شود، فرمان‌های محور دوار برای تنظیم دستی درخواست خواهند شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
-      <source>OpenSBP post processor for ShopBot controllers</source>
-      <translation>پس‌پردازنده OpenSBP برای کنترل‌کننده‌های ShopBot</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
-      <source>Refactored SmoothieBoard post processor</source>
-      <translation>بازسازی شده پس‌پردازنده SmoothieBoard</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="180"/>
@@ -10813,6 +10833,31 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>پس‌پردازنده Heidenhain Klartext</translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
+      <source>Automatic Tool Changer</source>
+      <translation>تعویض‌گر اتوماتیک ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
+      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
+      <translation>فعال کنید اگر ماشین دارای تعویض‌گر اتوماتیک ابزار است. اگر غیر فعال شود، تعویض‌های ابزار برای مداخله دستی متوقف خواهند شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
+      <source>Automatic Spindle Control</source>
+      <translation>کنترل اتوماتیک محور دوار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
+      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
+      <translation>فعال کنید اگر ماشین دارای کنترل سرعت محور دوار اتوماتیک است. اگر غیر فعال شود، فرمان‌های محور دوار برای تنظیم دستی درخواست خواهند شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
+      <source>OpenSBP post processor for ShopBot controllers</source>
+      <translation>پس‌پردازنده OpenSBP برای کنترل‌کننده‌های ShopBot</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="139"/>
       <source>Write G43 H&lt;tool&gt; after every tool change. A Delta applies the tool table&apos;s length with the T word; enable this only on a control set up for separate T and H codes.</source>
       <translation>بعد از هر تغییر ابزار، G43 H&lt;tool&gt; بنویسید. یک Delta طول جدول ابزار &apos; را با کلمه T اعمال می‌کند؛ این را فقط در کنترل‌هایی که برای کدهای جداگانه T و H تنظیم شده‌اند فعال کنید.</translation>
@@ -10883,59 +10928,24 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>شماره‌های دنباله به N{last} می‌رسند؛ یک Dynapath در N{max} متوقف می‌شود. شماره‌های خط را خاموش کنید، افزایش را کاهش دهید یا خروجی را تقسیم کنید.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
-      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
-      <translation>کد G قبل از حرکت محورهای چرخشی و قبل از هم‌تراز کردن صفحه کار کج با G53.1 وارد می‌شود. حرکاتی که ابزار را از قطعه دور می‌کند، اینجا و در مختصات دستگاه قرار دهید: G53 G0 Z0 نوک ابزار را به صفر Z دستگاه می‌برد؛ در کینماتیک درخواست کشش LinuxCNC #4374، G53.5 G0 Z0 اسلاید Z را پارک می‌کند هرکاری که هد انجام دهد. اگر خالی بماند، هیچ چیزی قبل از چرخش میز قطعه را پاک نمی‌کند و بررسی منطقی هم همین را می‌گوید.</translation>
+      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
+      <source>Test post processor</source>
+      <translation>پس‌پردازنده تست</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
-      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
-      <translation>خطی که ابزار را در امتداد سطح اعلام شده &apos;s نرمال هدایت می‌کند. خالی یعنی G53.1، که فقط چرخان‌ها را حرکت می‌دهد و اجازه می‌دهد نوک ابزار بچرخد: G53.1 P1 یا P2 مشخص می‌کند کدام یک از دو حالت، Q1 اجازه می‌دهد میز هم حرکت کند. G53.6 در عوض نقطه مرکز ابزار را سر جای خودش نگه می‌دارد.</translation>
+      <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
+      <source>Mach3_Mach4 post processor</source>
+      <translation>پس‌پردازنده Mach3_Mach4</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
-      <source>Path Blending Mode</source>
-      <translation>حالت ترکیب مسیر</translation>
+      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
+      <source>Refactored SmoothieBoard post processor</source>
+      <translation>بازسازی شده پس‌پردازنده SmoothieBoard</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="134"/>
-      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
-      <translation>حالت ترکیب مسیر: EXACT_PATH (G61) در هر نقطه متوقف می‌شود، EXACT_STOP (G61.1) در انتهای مسیر متوقف می‌شود، BLEND (G64) حرکت صاف را ممکن می‌سازد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="140"/>
-      <source>Blend Tolerance</source>
-      <translation>تلرانس ترکیب</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="149"/>
-      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
-      <translation>تلرانس برای حالت BLEND (مقدار P): 0 = بدون تلرانس (G64)، &gt;0 = تلرانس (G64 P-)، در واحدهای جاری</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
-      <source>Tilted work plane: kinematics select</source>
-      <translation>سطح کاری مایل: انتخاب سینماتیک</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
-      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
-      <translation>یک خط که بعد از مقدمه صادر می‌شود وقتی که کار روی یک سطح کار شیب‌دار انجام می‌شود. G53.1 نیاز به نوع حرکت‌شناسی دارد که قاب‌ها ماشین را توصیف کنند؛ روی یک ماژول قابل تعویض که در حرکت شناسه شروع می‌شود این جایی است که G12.1 P1 می‌رود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
-      <source>LinuxCNC post processor</source>
-      <translation>پس‌پردازنده LinuxCNC</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Base/Generator/leadinout.py" line="950"/>
-      <source>Exceeded length in cutTravelEnd</source>
-      <translation>طول در cutTravelEnd بیش از حد مجاز است</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Base/Generator/leadinout.py" line="971"/>
-      <source>Exceeded length in cutTravelBegin</source>
-      <translation>طول در cutTravelBegin بیش از حد مجاز است</translation>
+      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="53"/>
+      <source>{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge</source>
+      <translation>{diameter} نوک، {taper_angle} مخروطی، {flutes}-فلوت با نوک کروی مخروطی، {cutting_edge_height} برش لبه</translation>
     </message>
   </context>
   <context>
@@ -11611,12 +11621,12 @@ Allowed selection only from one model:
   <context>
     <name>CAM_Vcarve</name>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="685"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="693"/>
       <source>VCarve requires an engraving cutter with a cutting edge angle</source>
       <translation>VCarve نیاز به یک قیچی حکاکی با زاویه برش لبه دارد</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="691"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="699"/>
       <source>Engraver cutting edge angle must be &lt; 180 degrees.</source>
       <translation>زاویه برش حکاکار لبه باید &lt; 180 درجه باشد.</translation>
     </message>
@@ -11853,25 +11863,15 @@ Several operations can be used with identical tool controller and coolant mode</
       <translation>پردازش نهایی کار انتخاب‌شده</translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/Command.py" line="212"/>
+      <source>Post process not executed. Job not defined</source>
+      <translation type="unfinished">Post process not executed. Job not defined</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1542"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="176"/>
       <source>(Legacy post-processor)</source>
       <translation>(پردازشگر نهایی قدیمی)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3415"/>
-      <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
-      <translation>فرمان‌های &apos;{}&apos; سرعت دوار {} دور در دقیقه را دستور می‌دهند، کمتر از حداقل سرعت دستگاه {} دور در دقیقه است</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3427"/>
-      <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
-      <translation>فرمان‌های &apos;{}&apos; سرعت دوار {} دور در دقیقه را دستور می‌دهند، بالاتر از حداکثر سرعت دستگاه {} دور در دقیقه است</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3451"/>
-      <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
-      <translation>دستگاه {} سری ابزار تعریف کرده است؛ سرعت دوار با محدودیت‌های آن بررسی نشد</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="197"/>
@@ -11879,6 +11879,21 @@ Several operations can be used with identical tool controller and coolant mode</
 </source>
       <translation>جایگزین‌های %T، %t، %W و %O بخش خروجی تقسیم شده را نامگذاری می‌کنند. کار خروجی خود را تقسیم نمی‌کند، بنابراین نادیده گرفته می‌شوند.
 </translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3612"/>
+      <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
+      <translation>فرمان‌های &apos;{}&apos; سرعت دوار {} دور در دقیقه را دستور می‌دهند، کمتر از حداقل سرعت دستگاه {} دور در دقیقه است</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3624"/>
+      <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
+      <translation>فرمان‌های &apos;{}&apos; سرعت دوار {} دور در دقیقه را دستور می‌دهند، بالاتر از حداکثر سرعت دستگاه {} دور در دقیقه است</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3648"/>
+      <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
+      <translation>دستگاه {} سری ابزار تعریف کرده است؛ سرعت دوار با محدودیت‌های آن بررسی نشد</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="127"/>
@@ -12407,79 +12422,79 @@ Tool number for {}:</source>
   <context>
     <name>ToolBitShape</name>
     <message>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="46"/>
       <location filename="../../../Path/Tool/shape/models/custom.py" line="42"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="34"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/bullnose.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="46"/>
       <source>Cutting edge height</source>
       <translation>ارتفاع لبهٔ برش</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/custom.py" line="46"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/drill.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="38"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/bullnose.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
       <source>Diameter</source>
       <translation>قطر</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="42"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="54"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
       <source>Flutes</source>
       <translation>شیارها</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="46"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="58"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
       <source>Overall tool length</source>
       <translation>طول کلی ابزار</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="68"/>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/bullnose.py" line="60"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
       <source>Shank diameter</source>
       <translation>قطر تنه</translation>
     </message>
@@ -12489,15 +12504,15 @@ Tool number for {}:</source>
       <translation>نوک توپی</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="36"/>
       <source>Cutting edge angle</source>
       <translation>زاویه برش لبه</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="66"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/vbit.py" line="60"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="66"/>
       <source>Tip diameter</source>
       <translation>قطر نوک</translation>
     </message>
@@ -12556,8 +12571,8 @@ Tool number for {}:</source>
       <translation>دوتیل</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="48"/>
       <source>Tip angle</source>
       <translation>زاویه نوک</translation>
     </message>
@@ -12685,8 +12700,8 @@ Tool number for {}:</source>
   <context>
     <name>ToolBitToolBitShapeShapeEndMill</name>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="58"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="58"/>
       <source>Shank diameter</source>
       <translation>قطر تنه</translation>
     </message>
@@ -12912,1747 +12927,6 @@ Tool number for {}:</source>
       <location filename="../../../PathSimulator/AppGL/GuiDisplay.cpp" line="99"/>
       <source>x%1</source>
       <translation type="unfinished">x%1</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SimulatorGL</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
-      <source>CAM Simulator</source>
-      <translation>شبیه‌ساز CAM</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
-      <source>Simulates G-code on stock</source>
-      <translation>شبیه‌سازی کد G روی قطعه</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_QuickValidate</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
-      <source>Quick Validate</source>
-      <translation>اعتبارسنجی سریع</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
-      <source>Validates the CAM job for common issues without generating a full report</source>
-      <translation>بررسی سریع عملیات CAM برای مشکلات رایج بدون تولید گزارش کامل</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Workplane</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
-      <source>Work Plane</source>
-      <translation>صفحه کار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
-      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
-      <translation>ایجاد صفحه کار نام‌گذاری شده روی کار، از یک وجه صفحه‌ای انتخاب شده یا در مبدا کار. عملیات‌ها می‌توانند یک صفحه کار را به اشتراک بگذارند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
-      <source>Name</source>
-      <translation>نام</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PlanarSurface</name>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
-      <source>This operation requires OpenCamLib to be installed.</source>
-      <translation>برای انجام این عملیات، نصب OpenCamLib ضروری است.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
-      <source>Surface Scan</source>
-      <translation>اسکن سطح</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
-      <source>Waterline</source>
-      <translation>خط آب</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
-      <source>Z-Level Hybrid</source>
-      <translation>ترکیب سطح Z</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
-      <source>BaseBoundBox</source>
-      <translation type="unfinished">BaseBoundBox</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
-      <source>Stock</source>
-      <translation>قطعهٔ خام</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
-      <source>Center of Boundary</source>
-      <translation>مرکز مرز</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
-      <source>Custom</source>
-      <translation>سفارشی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
-      <source>Conventional</source>
-      <translation>فرزکاری خلاف‌جهت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
-      <source>Climb</source>
-      <translation>فرزکاری هم‌جهت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
-      <source>Line</source>
-      <translation>خط</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
-      <source>ZigZag</source>
-      <translation>زیگ زاگ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
-      <source>Circular</source>
-      <translation>دایره ای</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
-      <source>CircularZigZag</source>
-      <translation>زیگزاگ دایره‌ای</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
-      <source>Spiral</source>
-      <translation>مارپیچ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
-      <source>Offset</source>
-      <translation>آفست</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
-      <source>None</source>
-      <translation>هیچ کدام</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
-      <source>Adaptive</source>
-      <translation>تطبیقی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
-      <source>Grid</source>
-      <translation>شبکه</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
-      <source>Single-pass</source>
-      <translation>تک‌عبور</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
-      <source>Multi-pass</source>
-      <translation>چند پاس</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
-      <source>Standard</source>
-      <translation>استاندارد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
-      <source>High</source>
-      <translation>بالا</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
-      <source>Very High</source>
-      <translation>بسیار بالا</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
-      <source>Ultra</source>
-      <translation>فوق‌العاده</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
-      <source>Collectively</source>
-      <translation>به‌صورت جمعی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
-      <source>Individually</source>
-      <translation>به‌صورت فردی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
-      <source>First</source>
-      <translation>اول</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
-      <source>Last</source>
-      <translation>آخر</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
-      <source>Only</source>
-      <translation>فقط</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
-      <source>Very Low</source>
-      <translation>خیلی کم</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
-      <source>Low</source>
-      <translation>کم</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
-      <source>Mesh base objects are not supported with a rotated Workplane.</source>
-      <translation>اشیای پایه مش با یک صفحه کاری چرخیده پشتیبانی نمی‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
-      <source>No JOB</source>
-      <translation>هیچ کاری وجود ندارد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
-      <source>Error creating OCL cutter from tool parameters.</source>
-      <translation>خطا در ایجاد برش‌دهنده OCL از پارامترهای ابزار.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
-      <source>Planar Surface</source>
-      <translation>سطح مسطح</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
-      <source>Creates a Planar Surface operation from a model</source>
-      <translation>ایجاد عملیات مسطح سطح از یک مدل</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Flute</name>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="293"/>
-      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
-</source>
-      <translation>به نظر می‌رسد وجه یک دیوار منفرد از یک شیار V است (خط مرکز آن با وجه لبه هم‌راستا است). هر دو دیوار شیار را انتخاب کنید، یا مستقیماً دره لبه را انتخاب کنید.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="601"/>
-      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
-</source>
-      <translation>CAM_Flute: قطر ابزار ({}) از عرض شیار ({}) بیشتر است - مسیر ممکن است بیش از حد برش دهد.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="630"/>
-      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
-</source>
-      <translation>CAM_Flute: نیم زاویه تیغه V ({:.1f}°) از نیم زاویه شیار ({:.1f}°) بیشتر است - جانبی‌ها ممکن است قبل از رسیدن به عمق با دیوارها تماس پیدا کنند.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="950"/>
-      <source>Selected edges do not form a single connected wire.
-</source>
-      <translation>لبه‌های انتخاب‌شده یک مسیر لبه‌ای متصل واحد را تشکیل نمی‌دهند.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1760"/>
-      <location filename="../../../Path/Op/Flute.py" line="1853"/>
-      <source>No depth to cut for: {}
-</source>
-      <translation>عمقی برای برش یافت نشد برای: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1790"/>
-      <source>No passes computed for: {}
-</source>
-      <translation>هیچ عبوری محاسبه نشد برای: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1998"/>
-      <source>No base geometry selected for Flute operation.
-</source>
-      <translation>هیچ هندسه پایه‌ای برای عملیات فلوت انتخاب نشده است.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2005"/>
-      <source>StepDown must be greater than zero.
-</source>
-      <translation>StepDown باید بزرگتر از صفر باشد.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2038"/>
-      <source>No valid faces or edges found in base geometry.
-</source>
-      <translation>هیچ سطح یا لبه معتبر در هندسه پایه یافت نشد.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2127"/>
-      <source>Could not determine centerline for: {}
-</source>
-      <translation>نتوانست خط مرکزی را برای تعیین کند: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
-      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
-      <translation>این قطعه را مجبور به معکوس کردن جهت ' کن (فقط مسیر لبه‌ای‌های دو بعدی).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
-      <source>Flute</source>
-      <translation>فلوت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
-      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
-
-For a 3D face (or pair of faces forming a V-bottom), the path follows
-the face centerline.  For a flat (2D) wire, the path follows the wire
-itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
-Both cases step down in multiple passes to final depth.
-
-Supported tool types: flat, bull-nose, V-bit.</source>
-      <translation>ایجاد مسیر ابزار فلوتینگ با شیب از یک وجه انتهای پایین انتخاب‌شده یا مسیر لبه‌ای صاف. برای یک وجه سه‌بعدی (یا یک جفت سطح که یک ته V شکل ایجاد می‌کنند)، مسیر از مرکز وجه پیروی می‌کند. برای یک مسیر لبه‌ای صاف (دو‌بعدی)، مسیر از خود مسیر لبه‌ای پیروی می‌کند، با شیب Z آن که توسط تنظیمات نوع فلوتینگ/شیب شکل می‌گیرد. در هر دو حالت، در چند پاس به عمق نهایی می‌رسند. نوع ابزارهای پشتیبانی‌شده: صاف، دم‌بز، تیغه V.</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MillFacing</name>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
-      <source>New property added to</source>
-      <translation>ویژگی جدید اضافه شد به</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
-      <source>Check default value(s).</source>
-      <translation>مقدار(های) پیش‌فرض را بررسی کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
-      <source>Climb</source>
-      <translation>فرزکاری هم‌جهت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
-      <source>Conventional</source>
-      <translation>فرزکاری خلاف‌جهت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
-      <source>ZigZag</source>
-      <translation>زیگ زاگ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
-      <source>Bidirectional</source>
-      <translation>دو جهته</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
-      <source>Directional</source>
-      <translation>جهت دار</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
-      <source>Spiral Circular</source>
-      <translation>مارپیچ دایره‌ای</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
-      <source>Spiral Rectangular</source>
-      <translation>مارپیچ مستطیلی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
-      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
-      <translation>%s: تولید مسیر ابزار خالی. به پسوندها و قطر ابزار توجه کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
-      <source>Mill Facing</source>
-      <translation>سمت آسیاب</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
-      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
-      <translation>یک عملیات سمت آسیاب ایجاد کنید تا قسمت بالای سطح قطعه کار ماشین شود.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Waterline</name>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1399"/>
-      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
-      <translation>: فقط گام‌های زیر وجه بالایی مدل پردازش خواهند شد.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Pocket_Shape</name>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
-      <source>Pocket_Shape can not process open wire.
-You can enable feature Close Open Path</source>
-      <translation>Pocket_Shape نمی‌تواند مسیر لبه‌ای باز را پردازش کند. می‌توانید ویژگی «بستن مسیر باز» را فعال کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
-      <source>Processing vertical faces was failed</source>
-      <translation>پردازش سطوح عمودی ناموفق بود.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
-      <source>Processing vertical faces was failed.
-You can enable feature Close Open Path</source>
-      <translation>پردازش سطوح عمودی ناموفق بود. می‌توانید ویژگی «بستن مسیر باز» را فعال کنید.</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_RotarySurface</name>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="112"/>
-      <source>New property added to</source>
-      <translation>ویژگی جدید اضافه شد به</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="114"/>
-      <source>Check default value(s).</source>
-      <translation>مقدار(های) پیش‌فرض را بررسی کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="243"/>
-      <source>Climb</source>
-      <translation>فرزکاری هم‌جهت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
-      <source>Conventional</source>
-      <translation>فرزکاری خلاف‌جهت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="247"/>
-      <source>Spiral</source>
-      <translation>مارپیچ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
-      <source>Parallel</source>
-      <translation>موازی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
-      <source>Rings</source>
-      <translation>حلقه‌ها</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="252"/>
-      <source>Surface Speed</source>
-      <translation>سطح سرعت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
-      <source>Axial Only</source>
-      <translation>فقط محوری</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
-      <source>Rotary Surface</source>
-      <translation>چرخش سطح</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
-      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
-      <translation>سطح چهارمحوری چرخشی مداوم روی قطعه‌ای که روی یک چرخان قرار گرفته است.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
-      <source>Tool controller not selected for operation %s</source>
-      <translation>کنترل‌کننده ابزار برای عملیات انتخاب نشده است %s</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
-      <source>Path from Shape</source>
-      <translation>مسیر از شکل</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
-      <source>Creates path from selected shapes with tool controller</source>
-      <translation>ایجاد مسیر از شکل‌های انتخاب شده با کنترل‌کننده ابزار</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SetStartPoint</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
-      <source>Start Point Selection</source>
-      <translation>انتخاب نقطه شروع</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
-      <source>Selects the start point</source>
-      <translation>نقطه شروع را انتخاب می‌کند</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_ToolBitDock</name>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
-      <source>Add Toolbit…</source>
-      <translation>افزودن نوک ابزار…</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
-      <source>Opens the toolbit selection dialog</source>
-      <translation>باز کردن گفت‌وگوی انتخاب نوک ابزار</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_FeedsSpeeds</name>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
-      <source>Suggest Feeds &amp; Speeds</source>
-      <translation>پیشنهاد پیشروی و سرعت</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
-      <source>(no tool)</source>
-      <translation>(بدون ابزار)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
-      <source>Tool:</source>
-      <translation>ابزار:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>(none — generic resolution)</source>
-      <translation>(هیچ — رفع مشکلی عمومی)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>Material:</source>
-      <translation>ماده:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
-      <source>(any)</source>
-      <translation>(هرکدام)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
-      <source>Op type:</source>
-      <translation>نوع عملیات:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
-      <source>Apply preset:</source>
-      <translation>اعمال پیش‌تنظیم:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
-      <source>Suggestion</source>
-      <translation>پیشنهاد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
-      <source>Source:</source>
-      <translation>منبع:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
-      <source>Confidence:</source>
-      <translation>اعتماد:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
-      <source>Current</source>
-      <translation>فعلی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
-      <source>Suggested</source>
-      <translation>پیشنهاد شده</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
-      <source>Δ</source>
-      <translation type="unfinished">Δ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
-      <source>Auto (use resolver)</source>
-      <translation>خودکار (استفاده از حل‌کننده)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
-      <source>No suggestion available</source>
-      <translation>پیشنهادی موجود نیست</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
-      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
-      <translation>هیچ پیش‌تنظیم مطابقتی در این ابزار نیست. برای اضافه کردن پیش‌تنظیم‌ها، ابزار را از کتابخانه باز کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
-      <source>Choose material</source>
-      <translation>انتخاب ماده</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
-      <source>e.g. &apos;Aluminum aggressive&apos;</source>
-      <translation>مثال: &apos; آلومینیوم تهاجمی&apos;</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
-      <source>(none)</source>
-      <translation>(هیچ)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
-      <source>Name required</source>
-      <translation>نام لازم است</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
-      <source>Give the preset a name.</source>
-      <translation>به پیش‌تنظیم یک نام بدهید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
-      <source>Duplicate preset</source>
-      <translation>پیش‌تنظیم تکراری</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
-      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
-      <translation>این ابزار قبلاً یک پیش‌تنظیم به نام &apos;%s&apos; برای این ماده و نوع عملیات دارد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
-      <source>Name</source>
-      <translation>نام</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
-      <source>Material</source>
-      <translation>مواد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
-      <source>Op type</source>
-      <translation>نوع عملیات</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
-      <source>Surface speed</source>
-      <translation>سرعت سطح</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
-      <source>Chipload</source>
-      <translation>تراشه‌برداری</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
-      <source>Notes</source>
-      <translation>یادداشت ها</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
-      <source>Add preset</source>
-      <translation>افزودن پیش‌تنظیم</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
-      <source>Edit</source>
-      <translation>ویرایش</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
-      <source>Copy</source>
-      <translation>کپی کنید</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
-      <source>Delete</source>
-      <translation>حذف</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
-      <source>(any material)</source>
-      <translation>(هر ماده‌ای)</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PostSelected</name>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="356"/>
-      <source>Post Process Selected</source>
-      <translation>پردازش پس از انتخاب</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="360"/>
-      <source>Post Processes the selected operations</source>
-      <translation>عملیات‌های انتخاب شده را پردازش پس از تولید می‌کند</translation>
-    </message>
-  </context>
-  <context>
-    <name>MirrorDressup</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
-      <source>No base operation</source>
-      <translation>هیچ عملیاتی پایه وجود ندارد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>شیء پایه &apos;%s&apos; از Path::Feature مشتق نشده است</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>عملیات پایه &apos;%s&apos; با مسیر خالی</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupMirror</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
-      <source>Mirror</source>
-      <translation>آینه</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
-      <source>Creates mirror of a selected path</source>
-      <translation>ایجاد آیینه از یک مسیر انتخاب‌شده</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
-      <source>The selected object is not a path</source>
-      <translation>شیء انتخاب‌شده مسیر نیست</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
-      <source>Select a profile object</source>
-      <translation>یک شیء پروفایل انتخاب کنید</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPathBoundary2</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
-      <source>Boundary model missing</source>
-      <translation>مدل مرزی گم شده است</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
-      <source>Boundary has no shape</source>
-      <translation>مرز شکل ندارد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
-      <source>Boundary shape is not a solid</source>
-      <translation>شکل مرز یک جسم توپر نیست</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
-      <source>No path with such boundary</source>
-      <translation>مسیری با چنین مرزی وجود ندارد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
-      <source>The selected object is not a path</source>
-      <translation>شیء انتخاب‌شده مسیر نیست</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
-      <source>Select a profile object</source>
-      <translation>یک شیء پروفایل انتخاب کنید</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
-      <source>Boundary2</source>
-      <translation>مرز</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
-      <source>Creates a boundary dress-up from a selected toolpath</source>
-      <translation>ایجاد اصلاح مسیرات مرزی از مسیر ابزار انتخاب‌شده</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPlungeMilling</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
-      <source>No base operation</source>
-      <translation>هیچ عملیاتی پایه وجود ندارد</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>شیء پایه &apos;%s&apos; از Path::Feature مشتق نشده است</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>عملیات پایه &apos;%s&apos; با مسیر خالی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
-      <source>Negative or zero stepover</source>
-      <translation>گام‌گذاری منفی یا صفر</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
-      <source>Plunge Milling</source>
-      <translation>فرزکاری عمودی</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
-      <source>Creates plunge milling for a selected path</source>
-      <translation>ایجاد فرزکاری عمودی برای یک مسیر انتخاب‌شده</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
-      <source>The selected object is not a path</source>
-      <translation>شیء انتخاب‌شده مسیر نیست</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
-      <source>Select a profile object</source>
-      <translation>یک شیء پروفایل انتخاب کنید</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MachineImport</name>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
-      <source>Imported:</source>
-      <translation>وارد شد:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
-      <source>Assumed (please review):</source>
-      <translation>فرض شده (لطفاً بررسی کنید):</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
-      <source>Not imported:</source>
-      <translation>وارد نشده:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
-      <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
-      <translation>محورهای چرخشی به‌صورت پیکربندی {label} مسیر لبه‌ای‌کشی شده‌اند؛ پروب نصب چرخشی را توصیف نمی‌کند. نقش‌ها و ترتیب زنجیره را بررسی کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
-      <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
-      <translation>محور چرخشی {letter} فرض شده که یک میز چرخشی است. نقش آن را بررسی کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
-      <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
-      <translation>محورهای چرخشی {letters} سیم‌کشی زنجیره پیش‌فرض ندارند؛ نقش‌ها و والدین را در ویرایشگر اختصاص دهید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
-      <source>Imported from MTConnect probe</source>
-      <translation>وارد شده از پروب MTConnect</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
-      <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
-      <translation>مؤلفه خطی &apos;{name}&apos; یک محور شناخته شده نیست.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
-      <source>Linear axis {letter}{detail}</source>
-      <translation>محور خطی {letter}{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
-      <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
-      <translation>مؤلفه چرخشی &apos;{name}&apos; نه یک محور A/B/C است و نه یک اسپیندل.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
-      <source>Rotary axis {letter}{detail}</source>
-      <translation>محور چرخشی {letter}{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
-      <source>Spindle{detail}</source>
-      <translation>اسپیندل {detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
-      <source>Additional spindles found; only the first was imported.</source>
-      <translation>اسپیندل‌های اضافی پیدا شد؛ فقط اولین مورد وارد شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
-      <source>No spindle described by the probe; a default rotary toolhead was added.</source>
-      <translation>اسپیندلی توسط پروب توصیف نشده است؛ یک ابزارگردان پیش‌فرض اضافه شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
-      <source>Axis velocities are not published by this machine; defaults were used.</source>
-      <translation>سرعت‌های محور توسط این ماشین منتشر نمی‌شود؛ مقادیر پیش‌فرض استفاده شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
-      <source>Import assumptions:</source>
-      <translation>فروض واردات:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
-      <source>Only http and https URLs are supported.</source>
-      <translation>فقط آدرس‌های URL با پروتکل http و https پشتیبانی می‌شوند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
-      <source>Import Machine from MTConnect</source>
-      <translation>وارد کردن دستگاه از MTConnect</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
-      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
-      <translation>نشانی عامل MTConnect دستگاه را وارد کنید (برای مثال http://machine:5000/probe) یا یک فایل XML ذخیره‌شدهٔ پروب را انتخاب کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
-      <source>Select a probe XML file</source>
-      <translation>انتخاب فایل XML پروب</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
-      <source>Import</source>
-      <translation>وارد سازی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
-      <source>Select Probe XML File</source>
-      <translation>انتخاب فایل XML پروب</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
-      <source>XML files (*.xml);;All files (*)</source>
-      <translation>فایل‌های XML (*.xml);;تمام فایل‌ها (*)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
-      <source>Select Device</source>
-      <translation>انتخاب دستگاه</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
-      <source>This agent describes several machines:</source>
-      <translation>این عامل چندین ماشین را توصیف می‌کند:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
-      <source>Import Failed</source>
-      <translation>وارد کردن شکست خورد</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
-      <source>Machine Imported</source>
-      <translation>ماشین وارد شد</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
-      <source>The machine was imported. Review it in the editor.
-
-{summary}</source>
-      <translation>ماشین وارد شد. آن را در ویرایشگر بررسی کنید. {summary}</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MachineEditor</name>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
-      <source>Main Options</source>
-      <translation>گزینه‌های اصلی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1151"/>
-      <source>Metric</source>
-      <translation>متریک</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1152"/>
-      <source>Imperial</source>
-      <translation>امپراتوری</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1154"/>
-      <source>Units</source>
-      <translation>واحد‌ها</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
-      <source>Output Header</source>
-      <translation>سربرگ خروجی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
-      <source>Output Tool Length Offset (G43)</source>
-      <translation>خروجی آفست طول ابزار (G43)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
-      <source>Enable Remote Posting</source>
-      <translation>فعال کردن ارسال از راه دور</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
-      <source>Header Options</source>
-      <translation>گزینه‌های سربرگ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
-      <source>Comment Options</source>
-      <translation>گزینه‌های توضیح</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
-      <source>Formatting Options</source>
-      <translation>گزینه‌های قالب‌بندی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
-      <source>Precision Options</source>
-      <translation>گزینه‌های دقت</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
-      <source>Duplicate Output Options</source>
-      <translation>گزینه‌های خروجی تکراری</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
-      <source>Processing Options</source>
-      <translation>گزینه‌های پردازش</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
-      <source>Include Blank Lines</source>
-      <translation>شامل خطوط خالی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="119"/>
-      <source>Path Labels</source>
-      <translation>برچسب‌های مسیر</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="120"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="168"/>
-      <source>Include Machine Name</source>
-      <translation>شامل کردن نام دستگاه</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="121"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="122"/>
-      <source>Output Duplicate Axis Values</source>
-      <translation>خروجی مقادیر محور تکراری</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="123"/>
-      <source>Adaptive Output</source>
-      <translation>خروجی تطبیقی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="124"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="187"/>
-      <source>Axis Precision</source>
-      <translation>دقت محور</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="125"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="188"/>
-      <source>Feed Precision</source>
-      <translation>دقت حرکت</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="126"/>
-      <source>Toolhead Decimals</source>
-      <translation>اعشار هد ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="127"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="175"/>
-      <source>Comment Symbol</source>
-      <translation>نماد توضیح</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="128"/>
-      <source>Modal Output (Suppress Repeats)</source>
-      <translation>خروجی مدال (کاهش تکرارها)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="129"/>
-      <source>Translate Drill Cycles</source>
-      <translation>ترجمه چرخه‌های سوراخ‌کاری</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="130"/>
-      <source>Translate Rapid Moves</source>
-      <translation>ترجمه حرکت سریع</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="131"/>
-      <source>Split Arcs</source>
-      <translation>تقسیم قوس‌ها</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="134"/>
-      <source>XY Before Z After Tool Change</source>
-      <translation>پس از تعویض ابزار، حرکت XY پیش از حرکت Z</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="135"/>
-      <source>Show Editor After Generation</source>
-      <translation>نمایش ویرایشگر بعد از تولید</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="136"/>
-      <source>List Tools in Preamble</source>
-      <translation>فهرست ابزارها در پیش‌نویس</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="137"/>
-      <source>Show Machine Units</source>
-      <translation>نمایش واحدهای ماشین</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="138"/>
-      <source>Show Operation Labels</source>
-      <translation>نمایش برچسب‌های عملیات</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="139"/>
-      <source>Output T Before M6</source>
-      <translation>خروجی T قبل از M6</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="140"/>
-      <source>Chipbreaking Amount (mm)</source>
-      <translation>مقدار خرد کردن تراشه (میلی‌متر)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="141"/>
-      <source>Toolhead Wait Time (seconds)</source>
-      <translation>زمان انتظار هد ابزار (ثانیه)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="142"/>
-      <source>Post Processor</source>
-      <translation>پس‌پردازنده</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="143"/>
-      <source>Post Processor Arguments</source>
-      <translation>آرگومان‌های پردازنده پسین</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
-      <source>Use Tool Length Offset</source>
-      <translation>استفاده از آفست طول ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
-      <source>Stop Toolhead for Tool Change</source>
-      <translation>توقف هد ابزار برای تعویض ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="152"/>
-      <source>Enable Coolant</source>
-      <translation>فعال کردن خنک‌کننده</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="155"/>
-      <source>Enable Machine-Specific Commands</source>
-      <translation>فعال کردن دستورات مخصوص دستگاه</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
-      <source>Output Units</source>
-      <translation>واحدهای خروجی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
-      <source>Include Date</source>
-      <translation>شامل تاریخ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="166"/>
-      <source>Include Description</source>
-      <translation>شامل توضیحات</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="167"/>
-      <source>Include Document Name</source>
-      <translation>شامل نام سند</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="169"/>
-      <source>Include Project File</source>
-      <translation>شامل کردن فایل پروژه</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="170"/>
-      <source>Include Units</source>
-      <translation>شامل کردن واحدها</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="171"/>
-      <source>Include Tool List</source>
-      <translation>شامل کردن لیست ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="172"/>
-      <source>Include Fixture List</source>
-      <translation>شامل کردن لیست فیکسچر</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="174"/>
-      <source>Enable Comments</source>
-      <translation>فعال کردن نظرات</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="176"/>
-      <source>Include Operation Labels</source>
-      <translation>شامل کردن برچسب‌های عملیات</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="178"/>
-      <source>Output bCNC Comments</source>
-      <translation>خروجی نظرات bCNC</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="180"/>
-      <source>Line Numbers</source>
-      <translation>شماره خطوط</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="181"/>
-      <source>Line Number Start</source>
-      <translation>شروع شماره خط</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="182"/>
-      <source>Line Number Prefix</source>
-      <translation>پیشوند شماره خط</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="183"/>
-      <source>Line Increment</source>
-      <translation>افزایش شماره خط</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="184"/>
-      <source>Command Space</source>
-      <translation>فاصله دستورات</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="185"/>
-      <source>End of Line Chars</source>
-      <translation>کاراکترهای پایان خط</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="189"/>
-      <source>Toolhead Precision</source>
-      <translation>دقت هد ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="191"/>
-      <source>Duplicate Commands</source>
-      <translation>فرمان‌های تکراری</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="192"/>
-      <source>Duplicate Parameters</source>
-      <translation>پارامترهای تکراری</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="194"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1163"/>
-      <source>Kinematics</source>
-      <translation>سینماتیک</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="195"/>
-      <source>Base Frame</source>
-      <translation>قاب پایه</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="196"/>
-      <source>Origin</source>
-      <translation>مبدا</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="197"/>
-      <source>Orientation Quaternion</source>
-      <translation>چهارگان جهت‌گیری</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="198"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
-      <source>TCP Supported</source>
-      <translation>پشتیبانی شده توسط TCP</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
-      <source>Rotation Strategy</source>
-      <translation>استراتژی چرخش</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
-      <source>Kinematics Notes</source>
-      <translation>یادداشت‌های سینماتیک</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1357"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1506"/>
-      <source>Role</source>
-      <translation>نقش</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="203"/>
-      <source>Parent Axis</source>
-      <translation>محور والد</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1381"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1530"/>
-      <source>Sequence</source>
-      <translation>ترتیب</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1468"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1610"/>
-      <source>Joint Origin</source>
-      <translation>مبدا مفصل</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="206"/>
-      <source>Joint Axis</source>
-      <translation>محور مفصل</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1623"/>
-      <source>Solution Preference</source>
-      <translation>ترجیح راه‌حل</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1631"/>
-      <source>Allow Flip</source>
-      <translation>اجازه چرخش</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
-      <source>Wrap Strategy</source>
-      <translation>استراتژی پوشش</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="395"/>
-      <source>Custom Machine</source>
-      <translation>ماشین سفارشی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="400"/>
-      <source>2-Axis Lathe (X, Z)</source>
-      <translation>تراش دو محوره (X, Z)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="405"/>
-      <source>3-Axis Mill (XYZ)</source>
-      <translation>فرز سه محوره (XYZ)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="410"/>
-      <source>4-Axis Mill (XYZ + A)</source>
-      <translation>فرز چهار محوره (XYZ + A)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="415"/>
-      <source>4-Axis Mill (XYZ + B)</source>
-      <translation>فرز چهار محوره (XYZ + B)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="420"/>
-      <source>5-Axis Mill (XYZ + A, C)</source>
-      <translation>فرز پنج محوره (XYZ + A, C)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="425"/>
-      <source>5-Axis Mill (XYZ + B, C)</source>
-      <translation>فرز پنج محوره (XYZ + B, C)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="466"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="681"/>
-      <source>Machine Editor</source>
-      <translation>ویرایشگر ماشین</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="482"/>
-      <source>Machine</source>
-      <translation>ماشین</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="487"/>
-      <source>Toolheads</source>
-      <translation>سری ابزارها</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="492"/>
-      <source>Postprocessor</source>
-      <translation>پس پردازشگر</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="497"/>
-      <source>Options</source>
-      <translation>گزینه ها</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="524"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2450"/>
-      <source>Edit as Text</source>
-      <translation>ویرایش به‌صورت متن</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="528"/>
-      <source>Validate</source>
-      <translation>اعتبارسنجی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="535"/>
-      <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
-      <translation>بررسی این ماشین برای مشکلاتی که ممکن است از بارگذاری آن جلوگیری کنند یا تنظیمات را به‌طور پنهانی حذف کنند</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="545"/>
-      <source>Save</source>
-      <translation>ذخیره</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="548"/>
-      <source>Close</source>
-      <translation>بستن</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="850"/>
-      <source>Remove Toolhead</source>
-      <translation>حذف سری ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="851"/>
-      <source>Remove toolhead? This action cannot be undone.</source>
-      <translation>حذف سری ابزار؟ این عملیات قابل برگشت نیست.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="910"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1044"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1127"/>
-      <source>Custom</source>
-      <translation>سفارشی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="958"/>
-      <source>Community-maintained machine definitions are available in the Machines addon.</source>
-      <translation>تعریف‌های ماشین که توسط جامعه نگهداری می‌شوند در افزونه ماشین‌ها موجود هستند.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="959"/>
-      <source>Open Addon Manager</source>
-      <translation>Addon Manager را باز کنید</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="960"/>
-      <source>Do not show again</source>
-      <translation>دوباره نشان نده</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1052"/>
-      <source>Template Load Error</source>
-      <translation>خطای بارگذاری قالب</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1053"/>
-      <source>Could not load template</source>
-      <translation>امکان بارگذاری قالب وجود ندارد</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1110"/>
-      <source>Name</source>
-      <translation>نام</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1133"/>
-      <source>Load settings from an existing machine template</source>
-      <translation>بارگذاری تنظیمات از قالب ماشین موجود</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1134"/>
-      <source>Template</source>
-      <translation>الگو</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1144"/>
-      <source>Manufacturer</source>
-      <translation>تولیدکننده</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1148"/>
-      <source>Description</source>
-      <translation>توصیف</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1160"/>
-      <source>Type</source>
-      <translation>نوع</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
-      <source>Not declared</source>
-      <translation>اعلام نشده</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1179"/>
-      <source>Dynamic work offset (DWO)</source>
-      <translation>جابجایی کاری دینامیک (DWO)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1180"/>
-      <source>Tilted work plane (TWP)</source>
-      <translation>صفحه کاری مایل (TWP)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
-      <source>Post transform (not available yet)</source>
-      <translation>پس‌پردازش (هنوز در دسترس نیست)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
-      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation>چگونه کنترل یک عملیات را روی صفحه کاری مایل اجرا می‌کند. DWO: پس‌پردازش محورها را فرمان می‌دهد و کنترل جابجایی‌های محور چرخشی خود را اعمال می‌کند. TWP: پس‌پردازش صفحه را اعلام می‌کند و کنترل محورها را موقعیت‌دهی می‌کند. ماشینی با محورهای چرخشی و بدون استراتژی نمی‌تواند چنین عملیاتی را پس‌پردازش کند. فرمانی که با آن صفحه اعلام می‌شود از پردازشگر بعدی می‌آید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
-      <source>Notes</source>
-      <translation>یادداشت ها</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1218"/>
-      <source>Axes</source>
-      <translation>محورها</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1246"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1247"/>
-      <source>Add Toolhead</source>
-      <translation>افزودن سر ابزار</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1372"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1521"/>
-      <source>Parent</source>
-      <translation>والد</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1399"/>
-      <source>Direction</source>
-      <translation>جهت</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1410"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1538"/>
-      <source>Min Limit</source>
-      <translation>حداقل محدودیت</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1420"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1545"/>
-      <source>Max Limit</source>
-      <translation>حداکثر محدودیت</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1554"/>
-      <source>Max Velocity</source>
-      <translation>حداکثر سرعت</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1572"/>
-      <source>Rotation Axis</source>
-      <translation>محور چرخش</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1641"/>
-      <source>Prefer Positive</source>
-      <translation>اولویت مثبت</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2019"/>
-      <source>Postprocessor Selection</source>
-      <translation>انتخاب پس‌پردازشگر</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2029"/>
-      <source>Select the postprocessor file for this machine</source>
-      <translation>فایل پردازشگر بعدی را برای این دستگاه انتخاب کنید</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2055"/>
-      <source>Post Processor:</source>
-      <translation>پردازشگر بعدی:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2061"/>
-      <source>Postprocessor Configuration</source>
-      <translation>تنظیمات پردازشگر بعدی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2455"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2617"/>
-      <source>JSON Error</source>
-      <translation>خطای JSON</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2456"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2513"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2618"/>
-      <source>Invalid JSON: {}</source>
-      <translation>JSON غیر معتبر: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2461"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2480"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2624"/>
-      <source>Error</source>
-      <translation>خطا</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2462"/>
-      <source>Failed to parse data: {}</source>
-      <translation>تجزیه داده‌ها شکست خورد: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
-      <source>Edit as Form</source>
-      <translation>ویرایش به صورت فرم</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
-      <source>Failed to generate JSON: {}</source>
-      <translation>تولید JSON شکست خورد: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2512"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2519"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
-      <source>Validation</source>
-      <translation>اعتبارسنجی</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
-      <source>This machine does not load: {}</source>
-      <translation>این دستگاه بارگیری نمی‌شود: {}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
-      <source>No problems found.</source>
-      <translation>مشکلی پیدا نشد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
-      <source>{} error(s) and {} warning(s) found.</source>
-      <translation>{} خطا و {} هشدار پیدا شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
-      <source>{} warning(s) found.</source>
-      <translation>{} هشدار(ها) پیدا شد.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
-      <source>Duplicate Machine Name</source>
-      <translation>نام ماشین تکراری است</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2595"/>
-      <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
-      <translation>ماشینی با نام &apos;{}&apos; از قبل وجود دارد. لطفاً نام دیگری انتخاب کنید.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2625"/>
-      <source>Failed to save: {}</source>
-      <translation>ذخیره کردن موفق نبود: {}</translation>
     </message>
   </context>
   <context>
@@ -14988,6 +13262,1756 @@ You can enable feature Close Open Path</source>
       <location filename="../panels/DlgPostProcess.ui" line="562"/>
       <source>Note</source>
       <translation>یادداشت</translation>
+    </message>
+  </context>
+  <context>
+    <name>MirrorDressup</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
+      <source>No base operation</source>
+      <translation>هیچ عملیاتی پایه وجود ندارد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>شیء پایه &apos;%s&apos; از Path::Feature مشتق نشده است</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>عملیات پایه &apos;%s&apos; با مسیر خالی</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupMirror</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
+      <source>Mirror</source>
+      <translation>آینه</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
+      <source>Creates mirror of a selected path</source>
+      <translation>ایجاد آیینه از یک مسیر انتخاب‌شده</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
+      <source>The selected object is not a path</source>
+      <translation>شیء انتخاب‌شده مسیر نیست</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
+      <source>Select a profile object</source>
+      <translation>یک شیء پروفایل انتخاب کنید</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPlungeMilling</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
+      <source>No base operation</source>
+      <translation>هیچ عملیاتی پایه وجود ندارد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>شیء پایه &apos;%s&apos; از Path::Feature مشتق نشده است</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>عملیات پایه &apos;%s&apos; با مسیر خالی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
+      <source>Negative or zero stepover</source>
+      <translation>گام‌گذاری منفی یا صفر</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
+      <source>Plunge Milling</source>
+      <translation>فرزکاری عمودی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
+      <source>Creates plunge milling for a selected path</source>
+      <translation>ایجاد فرزکاری عمودی برای یک مسیر انتخاب‌شده</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
+      <source>The selected object is not a path</source>
+      <translation>شیء انتخاب‌شده مسیر نیست</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
+      <source>Select a profile object</source>
+      <translation>یک شیء پروفایل انتخاب کنید</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPathBoundary2</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
+      <source>Boundary model missing</source>
+      <translation>مدل مرزی گم شده است</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
+      <source>Boundary has no shape</source>
+      <translation>مرز شکل ندارد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
+      <source>Boundary shape is not a solid</source>
+      <translation>شکل مرز یک جسم توپر نیست</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
+      <source>No path with such boundary</source>
+      <translation>مسیری با چنین مرزی وجود ندارد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
+      <source>The selected object is not a path</source>
+      <translation>شیء انتخاب‌شده مسیر نیست</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
+      <source>Select a profile object</source>
+      <translation>یک شیء پروفایل انتخاب کنید</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
+      <source>Boundary2</source>
+      <translation>مرز</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
+      <source>Creates a boundary dress-up from a selected toolpath</source>
+      <translation>ایجاد اصلاح مسیرات مرزی از مسیر ابزار انتخاب‌شده</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Workplane</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
+      <source>Work Plane</source>
+      <translation>صفحه کار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
+      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
+      <translation>ایجاد صفحه کار نام‌گذاری شده روی کار، از یک وجه صفحه‌ای انتخاب شده یا در مبدا کار. عملیات‌ها می‌توانند یک صفحه کار را به اشتراک بگذارند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
+      <source>Name</source>
+      <translation>نام</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SimulatorGL</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
+      <source>CAM Simulator</source>
+      <translation>شبیه‌ساز CAM</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
+      <source>Simulates G-code on stock</source>
+      <translation>شبیه‌سازی کد G روی قطعه</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_QuickValidate</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
+      <source>Quick Validate</source>
+      <translation>اعتبارسنجی سریع</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
+      <source>Validates the CAM job for common issues without generating a full report</source>
+      <translation>بررسی سریع عملیات CAM برای مشکلات رایج بدون تولید گزارش کامل</translation>
+    </message>
+  </context>
+  <context>
+    <name>Waterline</name>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="1399"/>
+      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
+      <translation>: فقط گام‌های زیر وجه بالایی مدل پردازش خواهند شد.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_RotarySurface</name>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="112"/>
+      <source>New property added to</source>
+      <translation>ویژگی جدید اضافه شد به</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="114"/>
+      <source>Check default value(s).</source>
+      <translation>مقدار(های) پیش‌فرض را بررسی کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="243"/>
+      <source>Climb</source>
+      <translation>فرزکاری هم‌جهت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
+      <source>Conventional</source>
+      <translation>فرزکاری خلاف‌جهت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="247"/>
+      <source>Spiral</source>
+      <translation>مارپیچ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
+      <source>Parallel</source>
+      <translation>موازی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
+      <source>Rings</source>
+      <translation>حلقه‌ها</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="252"/>
+      <source>Surface Speed</source>
+      <translation>سطح سرعت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
+      <source>Axial Only</source>
+      <translation>فقط محوری</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
+      <source>Rotary Surface</source>
+      <translation>چرخش سطح</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
+      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
+      <translation>سطح چهارمحوری چرخشی مداوم روی قطعه‌ای که روی یک چرخان قرار گرفته است.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Pocket_Shape</name>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
+      <source>Pocket_Shape can not process open wire.
+You can enable feature Close Open Path</source>
+      <translation>Pocket_Shape نمی‌تواند مسیر لبه‌ای باز را پردازش کند. می‌توانید ویژگی «بستن مسیر باز» را فعال کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
+      <source>Processing vertical faces was failed</source>
+      <translation>پردازش سطوح عمودی ناموفق بود.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
+      <source>Processing vertical faces was failed.
+You can enable feature Close Open Path</source>
+      <translation>پردازش سطوح عمودی ناموفق بود. می‌توانید ویژگی «بستن مسیر باز» را فعال کنید.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PlanarSurface</name>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
+      <source>This operation requires OpenCamLib to be installed.</source>
+      <translation>برای انجام این عملیات، نصب OpenCamLib ضروری است.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
+      <source>Surface Scan</source>
+      <translation>اسکن سطح</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
+      <source>Waterline</source>
+      <translation>خط آب</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
+      <source>Z-Level Hybrid</source>
+      <translation>ترکیب سطح Z</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
+      <source>BaseBoundBox</source>
+      <translation type="unfinished">BaseBoundBox</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
+      <source>Stock</source>
+      <translation>قطعهٔ خام</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
+      <source>Center of Boundary</source>
+      <translation>مرکز مرز</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
+      <source>Custom</source>
+      <translation>سفارشی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
+      <source>Conventional</source>
+      <translation>فرزکاری خلاف‌جهت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
+      <source>Climb</source>
+      <translation>فرزکاری هم‌جهت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
+      <source>Line</source>
+      <translation>خط</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
+      <source>ZigZag</source>
+      <translation>زیگ زاگ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
+      <source>Circular</source>
+      <translation>دایره ای</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
+      <source>CircularZigZag</source>
+      <translation>زیگزاگ دایره‌ای</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
+      <source>Spiral</source>
+      <translation>مارپیچ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
+      <source>Offset</source>
+      <translation>آفست</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
+      <source>None</source>
+      <translation>هیچ کدام</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
+      <source>Adaptive</source>
+      <translation>تطبیقی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
+      <source>Grid</source>
+      <translation>شبکه</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
+      <source>Single-pass</source>
+      <translation>تک‌عبور</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
+      <source>Multi-pass</source>
+      <translation>چند پاس</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
+      <source>Standard</source>
+      <translation>استاندارد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
+      <source>High</source>
+      <translation>بالا</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
+      <source>Very High</source>
+      <translation>بسیار بالا</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
+      <source>Ultra</source>
+      <translation>فوق‌العاده</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
+      <source>Collectively</source>
+      <translation>به‌صورت جمعی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
+      <source>Individually</source>
+      <translation>به‌صورت فردی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
+      <source>First</source>
+      <translation>اول</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
+      <source>Last</source>
+      <translation>آخر</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
+      <source>Only</source>
+      <translation>فقط</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
+      <source>Very Low</source>
+      <translation>خیلی کم</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
+      <source>Low</source>
+      <translation>کم</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
+      <source>Mesh base objects are not supported with a rotated Workplane.</source>
+      <translation>اشیای پایه مش با یک صفحه کاری چرخیده پشتیبانی نمی‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
+      <source>No JOB</source>
+      <translation>هیچ کاری وجود ندارد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
+      <source>Error creating OCL cutter from tool parameters.</source>
+      <translation>خطا در ایجاد برش‌دهنده OCL از پارامترهای ابزار.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
+      <source>Planar Surface</source>
+      <translation>سطح مسطح</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
+      <source>Creates a Planar Surface operation from a model</source>
+      <translation>ایجاد عملیات مسطح سطح از یک مدل</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MillFacing</name>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
+      <source>New property added to</source>
+      <translation>ویژگی جدید اضافه شد به</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
+      <source>Check default value(s).</source>
+      <translation>مقدار(های) پیش‌فرض را بررسی کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
+      <source>Climb</source>
+      <translation>فرزکاری هم‌جهت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
+      <source>Conventional</source>
+      <translation>فرزکاری خلاف‌جهت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
+      <source>ZigZag</source>
+      <translation>زیگ زاگ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
+      <source>Bidirectional</source>
+      <translation>دو جهته</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
+      <source>Directional</source>
+      <translation>جهت دار</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
+      <source>Spiral Circular</source>
+      <translation>مارپیچ دایره‌ای</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
+      <source>Spiral Rectangular</source>
+      <translation>مارپیچ مستطیلی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
+      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
+      <translation>%s: تولید مسیر ابزار خالی. به پسوندها و قطر ابزار توجه کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
+      <source>Mill Facing</source>
+      <translation>سمت آسیاب</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
+      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
+      <translation>یک عملیات سمت آسیاب ایجاد کنید تا قسمت بالای سطح قطعه کار ماشین شود.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Flute</name>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="293"/>
+      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
+</source>
+      <translation>به نظر می‌رسد وجه یک دیوار منفرد از یک شیار V است (خط مرکز آن با وجه لبه هم‌راستا است). هر دو دیوار شیار را انتخاب کنید، یا مستقیماً دره لبه را انتخاب کنید.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="601"/>
+      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
+</source>
+      <translation>CAM_Flute: قطر ابزار ({}) از عرض شیار ({}) بیشتر است - مسیر ممکن است بیش از حد برش دهد.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="630"/>
+      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
+</source>
+      <translation>CAM_Flute: نیم زاویه تیغه V ({:.1f}°) از نیم زاویه شیار ({:.1f}°) بیشتر است - جانبی‌ها ممکن است قبل از رسیدن به عمق با دیوارها تماس پیدا کنند.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="950"/>
+      <source>Selected edges do not form a single connected wire.
+</source>
+      <translation>لبه‌های انتخاب‌شده یک مسیر لبه‌ای متصل واحد را تشکیل نمی‌دهند.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1760"/>
+      <location filename="../../../Path/Op/Flute.py" line="1853"/>
+      <source>No depth to cut for: {}
+</source>
+      <translation>عمقی برای برش یافت نشد برای: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1790"/>
+      <source>No passes computed for: {}
+</source>
+      <translation>هیچ عبوری محاسبه نشد برای: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1998"/>
+      <source>No base geometry selected for Flute operation.
+</source>
+      <translation>هیچ هندسه پایه‌ای برای عملیات فلوت انتخاب نشده است.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2005"/>
+      <source>StepDown must be greater than zero.
+</source>
+      <translation>StepDown باید بزرگتر از صفر باشد.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2038"/>
+      <source>No valid faces or edges found in base geometry.
+</source>
+      <translation>هیچ سطح یا لبه معتبر در هندسه پایه یافت نشد.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2127"/>
+      <source>Could not determine centerline for: {}
+</source>
+      <translation>نتوانست خط مرکزی را برای تعیین کند: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
+      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
+      <translation>این قطعه را مجبور به معکوس کردن جهت ' کن (فقط مسیر لبه‌ای‌های دو بعدی).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
+      <source>Flute</source>
+      <translation>فلوت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
+      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
+
+For a 3D face (or pair of faces forming a V-bottom), the path follows
+the face centerline.  For a flat (2D) wire, the path follows the wire
+itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
+Both cases step down in multiple passes to final depth.
+
+Supported tool types: flat, bull-nose, V-bit.</source>
+      <translation>ایجاد مسیر ابزار فلوتینگ با شیب از یک وجه انتهای پایین انتخاب‌شده یا مسیر لبه‌ای صاف. برای یک وجه سه‌بعدی (یا یک جفت سطح که یک ته V شکل ایجاد می‌کنند)، مسیر از مرکز وجه پیروی می‌کند. برای یک مسیر لبه‌ای صاف (دو‌بعدی)، مسیر از خود مسیر لبه‌ای پیروی می‌کند، با شیب Z آن که توسط تنظیمات نوع فلوتینگ/شیب شکل می‌گیرد. در هر دو حالت، در چند پاس به عمق نهایی می‌رسند. نوع ابزارهای پشتیبانی‌شده: صاف، دم‌بز، تیغه V.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
+      <source>Tool controller not selected for operation %s</source>
+      <translation>کنترل‌کننده ابزار برای عملیات انتخاب نشده است %s</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
+      <source>Path from Shape</source>
+      <translation>مسیر از شکل</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
+      <source>Creates path from selected shapes with tool controller</source>
+      <translation>ایجاد مسیر از شکل‌های انتخاب شده با کنترل‌کننده ابزار</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SetStartPoint</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
+      <source>Start Point Selection</source>
+      <translation>انتخاب نقطه شروع</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
+      <source>Selects the start point</source>
+      <translation>نقطه شروع را انتخاب می‌کند</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PostSelected</name>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="360"/>
+      <source>Post Process Selected</source>
+      <translation>پردازش پس از انتخاب</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="364"/>
+      <source>Post Processes the selected operations</source>
+      <translation>عملیات‌های انتخاب شده را پردازش پس از تولید می‌کند</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_FeedsSpeeds</name>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
+      <source>Suggest Feeds &amp; Speeds</source>
+      <translation>پیشنهاد پیشروی و سرعت</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
+      <source>(no tool)</source>
+      <translation>(بدون ابزار)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
+      <source>Tool:</source>
+      <translation>ابزار:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>(none — generic resolution)</source>
+      <translation>(هیچ — رفع مشکلی عمومی)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>Material:</source>
+      <translation>ماده:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
+      <source>(any)</source>
+      <translation>(هرکدام)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
+      <source>Op type:</source>
+      <translation>نوع عملیات:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
+      <source>Apply preset:</source>
+      <translation>اعمال پیش‌تنظیم:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
+      <source>Suggestion</source>
+      <translation>پیشنهاد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
+      <source>Source:</source>
+      <translation>منبع:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
+      <source>Confidence:</source>
+      <translation>اعتماد:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
+      <source>Current</source>
+      <translation>فعلی</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
+      <source>Suggested</source>
+      <translation>پیشنهاد شده</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
+      <source>Δ</source>
+      <translation type="unfinished">Δ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
+      <source>Auto (use resolver)</source>
+      <translation>خودکار (استفاده از حل‌کننده)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
+      <source>No suggestion available</source>
+      <translation>پیشنهادی موجود نیست</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
+      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
+      <translation>هیچ پیش‌تنظیم مطابقتی در این ابزار نیست. برای اضافه کردن پیش‌تنظیم‌ها، ابزار را از کتابخانه باز کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
+      <source>Choose material</source>
+      <translation>انتخاب ماده</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
+      <source>e.g. &apos;Aluminum aggressive&apos;</source>
+      <translation>مثال: &apos; آلومینیوم تهاجمی&apos;</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
+      <source>(none)</source>
+      <translation>(هیچ)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
+      <source>Name required</source>
+      <translation>نام لازم است</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
+      <source>Give the preset a name.</source>
+      <translation>به پیش‌تنظیم یک نام بدهید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
+      <source>Duplicate preset</source>
+      <translation>پیش‌تنظیم تکراری</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
+      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
+      <translation>این ابزار قبلاً یک پیش‌تنظیم به نام &apos;%s&apos; برای این ماده و نوع عملیات دارد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
+      <source>Name</source>
+      <translation>نام</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
+      <source>Material</source>
+      <translation>مواد</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
+      <source>Op type</source>
+      <translation>نوع عملیات</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
+      <source>Surface speed</source>
+      <translation>سرعت سطح</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
+      <source>Chipload</source>
+      <translation>تراشه‌برداری</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
+      <source>Notes</source>
+      <translation>یادداشت ها</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
+      <source>Add preset</source>
+      <translation>افزودن پیش‌تنظیم</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
+      <source>Edit</source>
+      <translation>ویرایش</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
+      <source>Copy</source>
+      <translation>کپی کنید</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
+      <source>Delete</source>
+      <translation>حذف</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
+      <source>(any material)</source>
+      <translation>(هر ماده‌ای)</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_ToolBitDock</name>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
+      <source>Add Toolbit…</source>
+      <translation>افزودن نوک ابزار…</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
+      <source>Opens the toolbit selection dialog</source>
+      <translation>باز کردن گفت‌وگوی انتخاب نوک ابزار</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MachineImport</name>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
+      <source>Imported:</source>
+      <translation>وارد شد:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
+      <source>Assumed (please review):</source>
+      <translation>فرض شده (لطفاً بررسی کنید):</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
+      <source>Not imported:</source>
+      <translation>وارد نشده:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
+      <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
+      <translation>محورهای چرخشی به‌صورت پیکربندی {label} مسیر لبه‌ای‌کشی شده‌اند؛ پروب نصب چرخشی را توصیف نمی‌کند. نقش‌ها و ترتیب زنجیره را بررسی کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
+      <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
+      <translation>محور چرخشی {letter} فرض شده که یک میز چرخشی است. نقش آن را بررسی کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
+      <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
+      <translation>محورهای چرخشی {letters} سیم‌کشی زنجیره پیش‌فرض ندارند؛ نقش‌ها و والدین را در ویرایشگر اختصاص دهید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
+      <source>Imported from MTConnect probe</source>
+      <translation>وارد شده از پروب MTConnect</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
+      <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
+      <translation>مؤلفه خطی &apos;{name}&apos; یک محور شناخته شده نیست.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
+      <source>Linear axis {letter}{detail}</source>
+      <translation>محور خطی {letter}{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
+      <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
+      <translation>مؤلفه چرخشی &apos;{name}&apos; نه یک محور A/B/C است و نه یک اسپیندل.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
+      <source>Rotary axis {letter}{detail}</source>
+      <translation>محور چرخشی {letter}{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
+      <source>Spindle{detail}</source>
+      <translation>اسپیندل {detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
+      <source>Additional spindles found; only the first was imported.</source>
+      <translation>اسپیندل‌های اضافی پیدا شد؛ فقط اولین مورد وارد شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
+      <source>No spindle described by the probe; a default rotary toolhead was added.</source>
+      <translation>اسپیندلی توسط پروب توصیف نشده است؛ یک ابزارگردان پیش‌فرض اضافه شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
+      <source>Axis velocities are not published by this machine; defaults were used.</source>
+      <translation>سرعت‌های محور توسط این ماشین منتشر نمی‌شود؛ مقادیر پیش‌فرض استفاده شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
+      <source>Import assumptions:</source>
+      <translation>فروض واردات:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
+      <source>Only http and https URLs are supported.</source>
+      <translation>فقط آدرس‌های URL با پروتکل http و https پشتیبانی می‌شوند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
+      <source>Import Machine from MTConnect</source>
+      <translation>وارد کردن دستگاه از MTConnect</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
+      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
+      <translation>نشانی عامل MTConnect دستگاه را وارد کنید (برای مثال http://machine:5000/probe) یا یک فایل XML ذخیره‌شدهٔ پروب را انتخاب کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
+      <source>Select a probe XML file</source>
+      <translation>انتخاب فایل XML پروب</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
+      <source>Import</source>
+      <translation>وارد سازی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
+      <source>Select Probe XML File</source>
+      <translation>انتخاب فایل XML پروب</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
+      <source>XML files (*.xml);;All files (*)</source>
+      <translation>فایل‌های XML (*.xml);;تمام فایل‌ها (*)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
+      <source>Select Device</source>
+      <translation>انتخاب دستگاه</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
+      <source>This agent describes several machines:</source>
+      <translation>این عامل چندین ماشین را توصیف می‌کند:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
+      <source>Import Failed</source>
+      <translation>وارد کردن شکست خورد</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
+      <source>Machine Imported</source>
+      <translation>ماشین وارد شد</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
+      <source>The machine was imported. Review it in the editor.
+
+{summary}</source>
+      <translation>ماشین وارد شد. آن را در ویرایشگر بررسی کنید. {summary}</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MachineEditor</name>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
+      <source>Include Blank Lines</source>
+      <translation>شامل خطوط خالی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="119"/>
+      <source>Path Labels</source>
+      <translation>برچسب‌های مسیر</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="120"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="168"/>
+      <source>Include Machine Name</source>
+      <translation>شامل کردن نام دستگاه</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="121"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="122"/>
+      <source>Output Duplicate Axis Values</source>
+      <translation>خروجی مقادیر محور تکراری</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="123"/>
+      <source>Adaptive Output</source>
+      <translation>خروجی تطبیقی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="124"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="187"/>
+      <source>Axis Precision</source>
+      <translation>دقت محور</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="125"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="188"/>
+      <source>Feed Precision</source>
+      <translation>دقت حرکت</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="126"/>
+      <source>Toolhead Decimals</source>
+      <translation>اعشار هد ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="127"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="175"/>
+      <source>Comment Symbol</source>
+      <translation>نماد توضیح</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="128"/>
+      <source>Modal Output (Suppress Repeats)</source>
+      <translation>خروجی مدال (کاهش تکرارها)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="129"/>
+      <source>Translate Drill Cycles</source>
+      <translation>ترجمه چرخه‌های سوراخ‌کاری</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="130"/>
+      <source>Translate Rapid Moves</source>
+      <translation>ترجمه حرکت سریع</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="131"/>
+      <source>Split Arcs</source>
+      <translation>تقسیم قوس‌ها</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="134"/>
+      <source>XY Before Z After Tool Change</source>
+      <translation>پس از تعویض ابزار، حرکت XY پیش از حرکت Z</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="135"/>
+      <source>Show Editor After Generation</source>
+      <translation>نمایش ویرایشگر بعد از تولید</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="136"/>
+      <source>List Tools in Preamble</source>
+      <translation>فهرست ابزارها در پیش‌نویس</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="137"/>
+      <source>Show Machine Units</source>
+      <translation>نمایش واحدهای ماشین</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="138"/>
+      <source>Show Operation Labels</source>
+      <translation>نمایش برچسب‌های عملیات</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="139"/>
+      <source>Output T Before M6</source>
+      <translation>خروجی T قبل از M6</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="140"/>
+      <source>Chipbreaking Amount (mm)</source>
+      <translation>مقدار خرد کردن تراشه (میلی‌متر)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="141"/>
+      <source>Toolhead Wait Time (seconds)</source>
+      <translation>زمان انتظار هد ابزار (ثانیه)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="142"/>
+      <source>Post Processor</source>
+      <translation>پس‌پردازنده</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="143"/>
+      <source>Post Processor Arguments</source>
+      <translation>آرگومان‌های پردازنده پسین</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
+      <source>Use Tool Length Offset</source>
+      <translation>استفاده از آفست طول ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
+      <source>Output Tool Length Offset (G43)</source>
+      <translation>خروجی آفست طول ابزار (G43)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
+      <source>Enable Remote Posting</source>
+      <translation>فعال کردن ارسال از راه دور</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
+      <source>Stop Toolhead for Tool Change</source>
+      <translation>توقف هد ابزار برای تعویض ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="152"/>
+      <source>Enable Coolant</source>
+      <translation>فعال کردن خنک‌کننده</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="155"/>
+      <source>Enable Machine-Specific Commands</source>
+      <translation>فعال کردن دستورات مخصوص دستگاه</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
+      <source>Output Units</source>
+      <translation>واحدهای خروجی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
+      <source>Header Options</source>
+      <translation>گزینه‌های سربرگ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
+      <source>Comment Options</source>
+      <translation>گزینه‌های توضیح</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
+      <source>Formatting Options</source>
+      <translation>گزینه‌های قالب‌بندی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
+      <source>Precision Options</source>
+      <translation>گزینه‌های دقت</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
+      <source>Duplicate Output Options</source>
+      <translation>گزینه‌های خروجی تکراری</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
+      <source>Output Header</source>
+      <translation>سربرگ خروجی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
+      <source>Include Date</source>
+      <translation>شامل تاریخ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="166"/>
+      <source>Include Description</source>
+      <translation>شامل توضیحات</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="167"/>
+      <source>Include Document Name</source>
+      <translation>شامل نام سند</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="169"/>
+      <source>Include Project File</source>
+      <translation>شامل کردن فایل پروژه</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="170"/>
+      <source>Include Units</source>
+      <translation>شامل کردن واحدها</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="171"/>
+      <source>Include Tool List</source>
+      <translation>شامل کردن لیست ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="172"/>
+      <source>Include Fixture List</source>
+      <translation>شامل کردن لیست فیکسچر</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="174"/>
+      <source>Enable Comments</source>
+      <translation>فعال کردن نظرات</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="176"/>
+      <source>Include Operation Labels</source>
+      <translation>شامل کردن برچسب‌های عملیات</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="178"/>
+      <source>Output bCNC Comments</source>
+      <translation>خروجی نظرات bCNC</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="180"/>
+      <source>Line Numbers</source>
+      <translation>شماره خطوط</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="181"/>
+      <source>Line Number Start</source>
+      <translation>شروع شماره خط</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="182"/>
+      <source>Line Number Prefix</source>
+      <translation>پیشوند شماره خط</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="183"/>
+      <source>Line Increment</source>
+      <translation>افزایش شماره خط</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="184"/>
+      <source>Command Space</source>
+      <translation>فاصله دستورات</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="185"/>
+      <source>End of Line Chars</source>
+      <translation>کاراکترهای پایان خط</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="189"/>
+      <source>Toolhead Precision</source>
+      <translation>دقت هد ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="191"/>
+      <source>Duplicate Commands</source>
+      <translation>فرمان‌های تکراری</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="192"/>
+      <source>Duplicate Parameters</source>
+      <translation>پارامترهای تکراری</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="194"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1181"/>
+      <source>Kinematics</source>
+      <translation>سینماتیک</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="195"/>
+      <source>Base Frame</source>
+      <translation>قاب پایه</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="196"/>
+      <source>Origin</source>
+      <translation>مبدا</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="197"/>
+      <source>Orientation Quaternion</source>
+      <translation>چهارگان جهت‌گیری</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="198"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1190"/>
+      <source>TCP Supported</source>
+      <translation>پشتیبانی شده توسط TCP</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1223"/>
+      <source>Rotation Strategy</source>
+      <translation>استراتژی چرخش</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
+      <source>Kinematics Notes</source>
+      <translation>یادداشت‌های سینماتیک</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1377"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1526"/>
+      <source>Role</source>
+      <translation>نقش</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="203"/>
+      <source>Parent Axis</source>
+      <translation>محور والد</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1401"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1550"/>
+      <source>Sequence</source>
+      <translation>ترتیب</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1488"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1630"/>
+      <source>Joint Origin</source>
+      <translation>مبدا مفصل</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="206"/>
+      <source>Joint Axis</source>
+      <translation>محور مفصل</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1643"/>
+      <source>Solution Preference</source>
+      <translation>ترجیح راه‌حل</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1651"/>
+      <source>Allow Flip</source>
+      <translation>اجازه چرخش</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1673"/>
+      <source>Wrap Strategy</source>
+      <translation>استراتژی پوشش</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="221"/>
+      <source>After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+
+This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</source>
+      <translation type="unfinished">After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+
+This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="413"/>
+      <source>Custom Machine</source>
+      <translation>ماشین سفارشی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="418"/>
+      <source>2-Axis Lathe (X, Z)</source>
+      <translation>تراش دو محوره (X, Z)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="423"/>
+      <source>3-Axis Mill (XYZ)</source>
+      <translation>فرز سه محوره (XYZ)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="428"/>
+      <source>4-Axis Mill (XYZ + A)</source>
+      <translation>فرز چهار محوره (XYZ + A)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="433"/>
+      <source>4-Axis Mill (XYZ + B)</source>
+      <translation>فرز چهار محوره (XYZ + B)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="438"/>
+      <source>5-Axis Mill (XYZ + A, C)</source>
+      <translation>فرز پنج محوره (XYZ + A, C)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="443"/>
+      <source>5-Axis Mill (XYZ + B, C)</source>
+      <translation>فرز پنج محوره (XYZ + B, C)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="484"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="699"/>
+      <source>Machine Editor</source>
+      <translation>ویرایشگر ماشین</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="500"/>
+      <source>Machine</source>
+      <translation>ماشین</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="505"/>
+      <source>Toolheads</source>
+      <translation>سری ابزارها</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="510"/>
+      <source>Postprocessor</source>
+      <translation>پس پردازشگر</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="515"/>
+      <source>Options</source>
+      <translation>گزینه ها</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="542"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2470"/>
+      <source>Edit as Text</source>
+      <translation>ویرایش به‌صورت متن</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="546"/>
+      <source>Validate</source>
+      <translation>اعتبارسنجی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="553"/>
+      <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
+      <translation>بررسی این ماشین برای مشکلاتی که ممکن است از بارگذاری آن جلوگیری کنند یا تنظیمات را به‌طور پنهانی حذف کنند</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="563"/>
+      <source>Save</source>
+      <translation>ذخیره</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="566"/>
+      <source>Close</source>
+      <translation>بستن</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="868"/>
+      <source>Remove Toolhead</source>
+      <translation>حذف سری ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="869"/>
+      <source>Remove toolhead? This action cannot be undone.</source>
+      <translation>حذف سری ابزار؟ این عملیات قابل برگشت نیست.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="928"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1062"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1145"/>
+      <source>Custom</source>
+      <translation>سفارشی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="976"/>
+      <source>Community-maintained machine definitions are available in the Machines addon.</source>
+      <translation>تعریف‌های ماشین که توسط جامعه نگهداری می‌شوند در افزونه ماشین‌ها موجود هستند.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="977"/>
+      <source>Open Addon Manager</source>
+      <translation>Addon Manager را باز کنید</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="978"/>
+      <source>Do not show again</source>
+      <translation>دوباره نشان نده</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1070"/>
+      <source>Template Load Error</source>
+      <translation>خطای بارگذاری قالب</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1071"/>
+      <source>Could not load template</source>
+      <translation>امکان بارگذاری قالب وجود ندارد</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1128"/>
+      <source>Name</source>
+      <translation>نام</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1151"/>
+      <source>Load settings from an existing machine template</source>
+      <translation>بارگذاری تنظیمات از قالب ماشین موجود</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1152"/>
+      <source>Template</source>
+      <translation>الگو</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1162"/>
+      <source>Manufacturer</source>
+      <translation>تولیدکننده</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1166"/>
+      <source>Description</source>
+      <translation>توصیف</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1169"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
+      <source>Metric</source>
+      <translation>متریک</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1170"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
+      <source>Imperial</source>
+      <translation>امپراتوری</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
+      <source>Units</source>
+      <translation>واحد‌ها</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
+      <source>Type</source>
+      <translation>نوع</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
+      <source>Not declared</source>
+      <translation>اعلام نشده</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1197"/>
+      <source>Dynamic work offset (DWO)</source>
+      <translation>جابجایی کاری دینامیک (DWO)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1198"/>
+      <source>Tilted work plane (TWP)</source>
+      <translation>صفحه کاری مایل (TWP)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1201"/>
+      <source>Post transform</source>
+      <translation type="unfinished">Post transform</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1216"/>
+      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
+      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1232"/>
+      <source>Notes</source>
+      <translation>یادداشت ها</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1238"/>
+      <source>Axes</source>
+      <translation>محورها</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1266"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1267"/>
+      <source>Add Toolhead</source>
+      <translation>افزودن سر ابزار</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1392"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1541"/>
+      <source>Parent</source>
+      <translation>والد</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1419"/>
+      <source>Direction</source>
+      <translation>جهت</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1558"/>
+      <source>Min Limit</source>
+      <translation>حداقل محدودیت</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1440"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1565"/>
+      <source>Max Limit</source>
+      <translation>حداکثر محدودیت</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1450"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1574"/>
+      <source>Max Velocity</source>
+      <translation>حداکثر سرعت</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1592"/>
+      <source>Rotation Axis</source>
+      <translation>محور چرخش</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1661"/>
+      <source>Prefer Positive</source>
+      <translation>اولویت مثبت</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2039"/>
+      <source>Postprocessor Selection</source>
+      <translation>انتخاب پس‌پردازشگر</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2049"/>
+      <source>Select the postprocessor file for this machine</source>
+      <translation>فایل پردازشگر بعدی را برای این دستگاه انتخاب کنید</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2075"/>
+      <source>Post Processor:</source>
+      <translation>پردازشگر بعدی:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2081"/>
+      <source>Postprocessor Configuration</source>
+      <translation>تنظیمات پردازشگر بعدی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2637"/>
+      <source>JSON Error</source>
+      <translation>خطای JSON</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2476"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2533"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2638"/>
+      <source>Invalid JSON: {}</source>
+      <translation>JSON غیر معتبر: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2500"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2644"/>
+      <source>Error</source>
+      <translation>خطا</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2482"/>
+      <source>Failed to parse data: {}</source>
+      <translation>تجزیه داده‌ها شکست خورد: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2495"/>
+      <source>Edit as Form</source>
+      <translation>ویرایش به صورت فرم</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2501"/>
+      <source>Failed to generate JSON: {}</source>
+      <translation>تولید JSON شکست خورد: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2532"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2539"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2555"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2571"/>
+      <source>Validation</source>
+      <translation>اعتبارسنجی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2540"/>
+      <source>This machine does not load: {}</source>
+      <translation>این دستگاه بارگیری نمی‌شود: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2556"/>
+      <source>No problems found.</source>
+      <translation>مشکلی پیدا نشد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2562"/>
+      <source>{} error(s) and {} warning(s) found.</source>
+      <translation>{} خطا و {} هشدار پیدا شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2567"/>
+      <source>{} warning(s) found.</source>
+      <translation>{} هشدار(ها) پیدا شد.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2611"/>
+      <source>Duplicate Machine Name</source>
+      <translation>نام ماشین تکراری است</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2615"/>
+      <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
+      <translation>ماشینی با نام &apos;{}&apos; از قبل وجود دارد. لطفاً نام دیگری انتخاب کنید.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2645"/>
+      <source>Failed to save: {}</source>
+      <translation>ذخیره کردن موفق نبود: {}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
+      <source>Main Options</source>
+      <translation>گزینه‌های اصلی</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
+      <source>Processing Options</source>
+      <translation>گزینه‌های پردازش</translation>
     </message>
   </context>
   <context>

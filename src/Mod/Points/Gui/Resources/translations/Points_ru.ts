@@ -102,7 +102,7 @@
     <message>
       <location filename="../../Command.cpp" line="406"/>
       <source>Structured Point Cloud</source>
-      <translation>Облако структурированных точек</translation>
+      <translation>Структурированное облако точек</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="407"/>
@@ -164,7 +164,7 @@
     <message>
       <location filename="../../DlgPointsRead.ui" line="14"/>
       <source>ASCII Points Import</source>
-      <translation>Импорт точек ASCII</translation>
+      <translation>Импорт точек из ASCII-файла</translation>
     </message>
     <message>
       <location filename="../../DlgPointsRead.ui" line="34"/>
@@ -184,7 +184,7 @@
     <message>
       <location filename="../../DlgPointsRead.ui" line="101"/>
       <source>Cluster by lines starting with</source>
-      <translation>Кластер по строкам, начиная с</translation>
+      <translation>Начинать новый кластер со строк, начинающихся с</translation>
     </message>
     <message>
       <location filename="../../DlgPointsRead.ui" line="111"/>
@@ -199,7 +199,7 @@
     <message>
       <location filename="../../DlgPointsRead.ui" line="146"/>
       <source>Number separator</source>
-      <translation>Разделитель номеров</translation>
+      <translation>Разделитель чисел</translation>
     </message>
     <message>
       <location filename="../../DlgPointsRead.ui" line="180"/>
@@ -246,12 +246,12 @@
       <location filename="../../DlgPointsRead.ui" line="265"/>
       <location filename="../../DlgPointsRead.ui" line="301"/>
       <source>I (gray value)</source>
-      <translation>I (gray value)</translation>
+      <translation>I (интенсивность серого)</translation>
     </message>
     <message>
       <location filename="../../DlgPointsRead.ui" line="341"/>
       <source>Number of previewed lines</source>
-      <translation>Количество просмотренных строк</translation>
+      <translation>Количество строк предварительного просмотра</translation>
     </message>
     <message>
       <location filename="../../DlgPointsRead.ui" line="314"/>
@@ -275,7 +275,7 @@
     <message>
       <location filename="../../Command.cpp" line="115"/>
       <source>The bounding box of the imported points does not contain the origin. Translate it to the origin?</source>
-      <translation>Бокс, ограничивающий импортируемые точки, не содержит начала координат. Переместить бокс?</translation>
+      <translation>Габаритный параллелепипед импортированных точек не содержит начала координат. Перенести облако точек так, чтобы центр параллелепипеда совпал с началом координат?</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="224"/>

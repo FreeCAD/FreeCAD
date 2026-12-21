@@ -6182,8 +6182,8 @@ in the 3D view for the sweep path.</source>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
       <location filename="../../ViewProvider.cpp" line="53"/>
+      <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
       <source>Edit %1</source>
       <translation>Éditer %1</translation>
     </message>
@@ -6838,10 +6838,10 @@ Continue?</source>
       <translation>Mauvaise sélection</translation>
     </message>
     <message>
-      <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="137"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="198"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="402"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="644"/>
+      <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="137"/>
       <source>Continue</source>
       <translation>Continuer</translation>
     </message>
@@ -7672,12 +7672,12 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
   <context>
     <name>Part::FaceMakerRing</name>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="367"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="369"/>
       <source>Ring facemaker</source>
       <translation>Générateur d'anneaux</translation>
     </message>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="372"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="374"/>
       <source>Supports making planar faces with holes and holes as faces</source>
       <translation>Cela permet la création de faces planes avec des trous et des trous comme faces.</translation>
     </message>
@@ -7947,30 +7947,6 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
     </message>
   </context>
   <context>
-    <name>PartGui::PatternPointParametersWidget</name>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
-      <source>Point object</source>
-      <translation>Objet point</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
-      <source>Select Point Object</source>
-      <translation>Sélectionner un objet point</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
-      <source>Relative to first</source>
-      <translation>Relatif au premier</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation>Indice du point d'origine</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::PatternPathParametersWidget</name>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="17"/>
@@ -8075,43 +8051,140 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
     </message>
   </context>
   <context>
-    <name>Part::FaceMakerBuildFace</name>
+    <name>PartGui::PatternPointParametersWidget</name>
     <message>
-      <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
-      <source>BuildFace facemaker</source>
-      <translation>Générateur de faces BuildFace</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
+      <source>Point object</source>
+      <translation>Objet point</translation>
     </message>
     <message>
-      <location filename="../../../App/FaceMakerBuildFace.cpp" line="65"/>
-      <source>Splits edges at intersections and finds all bounded face regions. Handles arbitrary overlapping geometry.</source>
-      <translation>Divise les arêtes aux intersections et identifie toutes les régions de faces contiguës. Prend en charge les géométries qui se chevauchent de
-manière arbitraire.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Part::FaceMakerUnified</name>
-    <message>
-      <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
-      <source>Unified facemaker</source>
-      <translation>Générateur unifié</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <source>Select Point Object</source>
+      <translation>Sélectionner un objet point</translation>
     </message>
     <message>
-      <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
-      <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
-      <translation>Unifié : prend en charge les trous imbriqués, les polylignes qui se chevauchent et les surfaces courbes.</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <source>Relative to first</source>
+      <translation>Relatif au premier</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
+      <source>Origin point index</source>
+      <translation>Indice du point d'origine</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternInstanceControls</name>
+    <name>PartGui::TaskPatternParameters</name>
     <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Restaure cette instance.</translation>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>Direction 2</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::TaskLinkArrayParameters</name>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
+      <source>Circular Link Array</source>
+      <translation>Réseau circulaire de liens</translation>
     </message>
     <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Supprime cette instance.</translation>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="168"/>
+      <source>Path Link Array</source>
+      <translation>Réseau de copies liées selon une courbe</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="171"/>
+      <source>Point Link Array</source>
+      <translation>Réseau selon des points de liens</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="175"/>
+      <source>Polar Link Array</source>
+      <translation>Réseau polaire de liens</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="178"/>
+      <source>Linear Link Array</source>
+      <translation>Réseau de liens linéaires</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
+      <source>Selecting…</source>
+      <translation>Sélectionner…</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
+      <source>Select Object</source>
+      <translation>Sélectionner un objet</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
+      <source>Select an object to link</source>
+      <translation>Sélectionner un objet à lier</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
+      <source>No reference</source>
+      <translation>Aucune référence</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
+      <source>Object X-axis</source>
+      <translation>Axe X de l'objet</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
+      <source>Object Y-axis</source>
+      <translation>Axe Y de l'objet</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
+      <source>Object Z-axis</source>
+      <translation>Axe Z de l'objet</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
+      <source>Select reference…</source>
+      <translation>Sélectionner une référence…</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
+      <source>Select connected path edges</source>
+      <translation>Sélectionner les arêtes de la trajectoire connectée</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
+      <source>Select a sketch or shape containing points</source>
+      <translation>Sélectionner une esquisse ou une forme contenant des points</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
+      <source>Select a rotation axis</source>
+      <translation>Sélectionner un axe de rotation</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
+      <source>Select a direction reference</source>
+      <translation>Sélectionner une référence de direction</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
+      <source>Input Error</source>
+      <translation>Erreur de saisie</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <source>Select an object to link.</source>
+      <translation>Sélectionner un objet à lier</translation>
     </message>
   </context>
   <context>
@@ -8223,116 +8296,52 @@ manière arbitraire.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskLinkArrayParameters</name>
+    <name>PartGui::PatternInstanceControls</name>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
-      <source>Circular Link Array</source>
-      <translation>Réseau circulaire de liens</translation>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Restaure cette instance.</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="168"/>
-      <source>Path Link Array</source>
-      <translation>Réseau de copies liées selon une courbe</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="171"/>
-      <source>Point Link Array</source>
-      <translation>Réseau selon des points de liens</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="175"/>
-      <source>Polar Link Array</source>
-      <translation>Réseau polaire de liens</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="178"/>
-      <source>Linear Link Array</source>
-      <translation>Réseau de liens linéaires</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="321"/>
-      <source>Selecting…</source>
-      <translation>Sélectionner…</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="327"/>
-      <source>Select Object</source>
-      <translation>Sélectionner un objet</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="345"/>
-      <source>Select an object to link</source>
-      <translation>Sélectionner un objet à lier</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="571"/>
-      <source>No reference</source>
-      <translation>Aucune référence</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="577"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="595"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="610"/>
-      <source>Object X-axis</source>
-      <translation>Axe X de l'objet</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="581"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="598"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="616"/>
-      <source>Object Y-axis</source>
-      <translation>Axe Y de l'objet</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="587"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="619"/>
-      <source>Object Z-axis</source>
-      <translation>Axe Z de l'objet</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
-      <source>Select reference…</source>
-      <translation>Sélectionner une référence…</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="754"/>
-      <source>Select connected path edges</source>
-      <translation>Sélectionner les arêtes de la trajectoire connectée</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="757"/>
-      <source>Select a sketch or shape containing points</source>
-      <translation>Sélectionner une esquisse ou une forme contenant des points</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="761"/>
-      <source>Select a rotation axis</source>
-      <translation>Sélectionner un axe de rotation</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="763"/>
-      <source>Select a direction reference</source>
-      <translation>Sélectionner une référence de direction</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="930"/>
-      <source>Input Error</source>
-      <translation>Erreur de saisie</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
-      <source>Select an object to link.</source>
-      <translation>Sélectionner un objet à lier</translation>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Supprime cette instance.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskPatternParameters</name>
+    <name>Notifications</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>Direction 2</translation>
+      <location filename="../../../App/AttachExtension.cpp" line="767"/>
+      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
+      <translation>Modification de la position à l'ouverture : dans les versions de FreeCAD 1.1 à 26.3, l'orientation des objets ancrés à une ligne de référence ou à un axe pouvait être enregistrée de manière erronée. Vérifier l'ancrage, puis utiliser les commandes « Marquer pour actualiser » et
+« Recalculer » pour mettre à jour les objets dépendants.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Part::FaceMakerBuildFace</name>
+    <message>
+      <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
+      <source>BuildFace facemaker</source>
+      <translation>Générateur de faces BuildFace</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FaceMakerBuildFace.cpp" line="65"/>
+      <source>Splits edges at intersections and finds all bounded face regions. Handles arbitrary overlapping geometry.</source>
+      <translation>Divise les arêtes aux intersections et identifie toutes les régions de faces contiguës. Prend en charge les géométries qui se chevauchent de
+manière arbitraire.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Part::FaceMakerUnified</name>
+    <message>
+      <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
+      <source>Unified facemaker</source>
+      <translation>Générateur unifié</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
+      <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
+      <translation>Unifié : prend en charge les trous imbriqués, les polylignes qui se chevauchent et les surfaces courbes.</translation>
     </message>
   </context>
 </TS>

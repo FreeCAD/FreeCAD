@@ -155,7 +155,7 @@
     <message>
       <location filename="../../Command.cpp" line="1287"/>
       <source>Inserts a new balloon annotation in the selected view</source>
-      <translation>Вставляет новую круглую выноску в выбранный вид</translation>
+      <translation>Вставляет новую позиционную выноску на выбранный вид</translation>
     </message>
   </context>
   <context>
@@ -173,7 +173,7 @@
     <message>
       <location filename="../../CommandAnnotate.cpp" line="579"/>
       <source>Inserts a centerline to a face, or between 2 lines or edges</source>
-      <translation>Вставляет осевую линию используя грань, или между двумя линиями или рёбрами</translation>
+      <translation>Добавляет осевую линию по грани либо между двумя линиями или рёбрами</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="651"/>
@@ -232,7 +232,7 @@
     <message>
       <location filename="../../Command.cpp" line="1472"/>
       <source>Removes a view based on the selected clip group</source>
-      <translation>Удаляет вид на основе выбранной группы обрезки</translation>
+      <translation>Удаляет вид из выбранной группы обрезки</translation>
     </message>
   </context>
   <context>
@@ -245,12 +245,12 @@
     <message>
       <location filename="../../Command.cpp" line="893"/>
       <source>Complex Section View</source>
-      <translation>Комплексный вид Сечения</translation>
+      <translation>Сложный разрез</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="894"/>
       <source>Inserts a complex section view based on the selected view in the current page</source>
-      <translation>Вставляет вид сложного сечения, основанный на выбранном виде текущей страницы</translation>
+      <translation>Вставляет сложный разрез по выбранному виду текущего листа</translation>
     </message>
   </context>
   <context>
@@ -323,7 +323,7 @@
     <message>
       <location filename="../../CommandAnnotate.cpp" line="1252"/>
       <source>Opens the &apos;Line decoration&apos; dialog to edit the selected lines</source>
-      <translation>Открывает диалог &apos;Декорирования линии&apos; для редактирования выбранных линий</translation>
+      <translation>Открывает диалог &apos;Оформление линий&apos; для редактирования выбранных линий</translation>
     </message>
   </context>
   <context>
@@ -341,7 +341,7 @@
     <message>
       <location filename="../../Command.cpp" line="1020"/>
       <source>Inserts a new detail view based on the selected view in the current page</source>
-      <translation>Вставляет новый детализованный вид, основанный на выбранном виде текущей страницы</translation>
+      <translation>Вставляет новый выносной элемент по выбранному виду текущего листа</translation>
     </message>
   </context>
   <context>
@@ -454,7 +454,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1760"/>
       <source>Extends a selected cosmetic line or centerline at both ends by the specified delta distance</source>
-      <translation>Продлевает выбранную линию оформления или осевую с обоих концов на заданное расстояние дельты</translation>
+      <translation>Удлиняет выбранную линию оформления или осевую линию с обоих концов на заданную величину</translation>
     </message>
   </context>
   <context>
@@ -472,7 +472,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1855"/>
       <source>Calculates the area of multiple selected faces</source>
-      <translation>Вычисляет площадь выделенных граней/гарни</translation>
+      <translation>Вычисляет площадь нескольких выбранных граней</translation>
     </message>
   </context>
   <context>
@@ -490,7 +490,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1139"/>
       <source>Evenly spaces the selected horizontal dimensions:&lt;br&gt;- Specify the cascade spacing (optional)&lt;br&gt;- Select two or more horizontal dimensions&lt;br&gt;- The first dimension defines the position&lt;br&gt;- Click this tool</source>
-      <translation>Равномерное размещение горизонтальных размерных линий:&lt;br&gt;- Укажите расстояние между линиями(необязательно)&lt;br&gt;- Выберите два или более горизонтальных размера&lt;br&gt;- Первый размер определяет положение&lt;br&gt;- Примените этот инструмент</translation>
+      <translation>Располагает выбранные горизонтальные размерные линии с равным интервалом:&lt;br&gt;- Задайте интервал (необязательно)&lt;br&gt;- Выберите два или более горизонтальных размера&lt;br&gt;- Первый размер определяет положение&lt;br&gt;- Примените инструмент</translation>
     </message>
   </context>
   <context>
@@ -510,7 +510,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionDims.cpp" line="961"/>
       <location filename="../../CommandExtensionDims.cpp" line="1215"/>
       <source>Evenly spaces the selected horizontal dimensions:&lt;br&gt;- Specify the cascade spacing (optional)&lt;br&gt;- Select two or more horizontal dimensions&lt;br&gt;- The first dimension defines the position&lt;br&gt;- Click this tool</source>
-      <translation>Равномерное размещение горизонтальных размерных линий:&lt;br&gt;- Укажите расстояние между линиями(необязательно)&lt;br&gt;- Выберите два или более горизонтальных размера&lt;br&gt;- Первый размер определяет положение&lt;br&gt;- Примените этот инструмент</translation>
+      <translation>Располагает выбранные горизонтальные размерные линии с равным интервалом:&lt;br&gt;- Задайте интервал (необязательно)&lt;br&gt;- Выберите два или более горизонтальных размера&lt;br&gt;- Первый размер определяет положение&lt;br&gt;- Примените инструмент</translation>
     </message>
   </context>
   <context>
@@ -530,7 +530,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionDims.cpp" line="1103"/>
       <location filename="../../CommandExtensionDims.cpp" line="1233"/>
       <source>Evenly spaces the selected oblique dimensions:&lt;br&gt;- Specify the cascade spacing (optional)&lt;br&gt;- Select two or more parallel oblique dimensions&lt;br&gt;- The first dimension defines the position&lt;br&gt;- Click this tool</source>
-      <translation>Равномерное размещение наклонных размерных линий:&lt;br&gt;- Укажите расстояние между линиями(необязательно)&lt;br&gt;- Выберите два или более наклонных размера&lt;br&gt;- Первый размер определяет положение&lt;br&gt;- Примените этот инструмент</translation>
+      <translation>Располагает выбранные наклонные размерные линии с равным интервалом:&lt;br&gt;- Задайте интервал (необязательно)&lt;br&gt;- Выберите два или более параллельных наклонных размера&lt;br&gt;- Первый размер определяет положение&lt;br&gt;- Примените инструмент</translation>
     </message>
   </context>
   <context>
@@ -550,7 +550,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionDims.cpp" line="1028"/>
       <location filename="../../CommandExtensionDims.cpp" line="1224"/>
       <source>Evenly spaces the selected vertical dimensions:&lt;br&gt;- Specify the cascade spacing (optional)&lt;br&gt;- Select two or more vertical dimensions&lt;br&gt;- The first dimension defines the position&lt;br&gt;- Click this tool</source>
-      <translation>Равномерное размещение вертикальных размерных линий:&lt;br&gt;- Укажите расстояние между линиями(необязательно)&lt;br&gt;- Выберите два или более вертикальных размера&lt;br&gt;- Первый размер определяет положение&lt;br&gt;- Примените этот инструмент</translation>
+      <translation>Располагает выбранные вертикальные размерные линии с равным интервалом:&lt;br&gt;- Задайте интервал (необязательно)&lt;br&gt;- Выберите два или более вертикальных размера&lt;br&gt;- Первый размер определяет положение&lt;br&gt;- Примените инструмент</translation>
     </message>
   </context>
   <context>
@@ -568,7 +568,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="2121"/>
       <source>Inserts a horizontal size and angle dimension for a chamfer from 2 selected vertices</source>
-      <translation>Вставляет размер горизонтальной и угловой по 2 выделенным вершинам</translation>
+      <translation>Наносит горизонтальный линейный и угловой размеры фаски по двум выбранным вершинам</translation>
     </message>
   </context>
   <context>
@@ -586,7 +586,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="757"/>
       <source>Changes the selected cosmetic lines and centerlines to the specified attributes</source>
-      <translation>Изменяет выбранные косметические линии и обозначения центра на указанные атрибуты</translation>
+      <translation>Применяет заданные свойства к выбранным линиям оформления и осевым линиям</translation>
     </message>
   </context>
   <context>
@@ -605,12 +605,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="264"/>
       <source>Adds centerlines to the selected circles and arcs</source>
-      <translation>Добавляет осевые линии к выделенным кругам и дугам</translation>
+      <translation>Добавляет осевые линии к выбранным окружностям и дугам</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="361"/>
       <source>Adds centerlines to selected circles and arcs:</source>
-      <translation>Добавляет осевые линии к выделенным кругам и дугам:</translation>
+      <translation>Добавляет осевые линии к выбранным окружностям и дугам:</translation>
     </message>
   </context>
   <context>
@@ -628,7 +628,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="295"/>
       <source>Adds centerlines to selected circles and arcs</source>
-      <translation>Добавляет осевые линии к выделенным кругам и дугам</translation>
+      <translation>Добавляет осевые линии к выбранным окружностям и дугам</translation>
     </message>
   </context>
   <context>
@@ -641,12 +641,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1512"/>
       <source>Horizontal Chain Dimension</source>
-      <translation>Горизонтальная размерная цепь</translation>
+      <translation>Горизонтальные размеры цепочкой</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1513"/>
       <source>Inserts a sequence of aligned horizontal dimensions to at least three selected vertices, where the first two define the direction</source>
-      <translation>Вставляет последовательность выровненных горизонтальных размеров по крайней мере на три выделенных вершины, где первые две определяют общее направление в цепи</translation>
+      <translation>Наносит цепочку горизонтальных размеров по трём или более выбранным вершинам, причём первые две задают направление</translation>
     </message>
   </context>
   <context>
@@ -659,12 +659,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1882"/>
       <source>Horizontal Coordinate Dimension</source>
-      <translation>Горизонтальный координатный размер</translation>
+      <translation>Горизонтальные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1883"/>
       <source>Adds evenly spaced horizontal dimensions between 3 or more vertices aligned to a shared baseline</source>
-      <translation>Добавляет равномерно расположенные горизонтальные размеры между 3 или более вершинами, выровненными относительно общей базовой линии</translation>
+      <translation>Наносит горизонтальные размеры от общей базы по трём или более вершинам с равными интервалами между размерными линиями</translation>
     </message>
   </context>
   <context>
@@ -722,7 +722,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionDims.cpp" line="1657"/>
       <location filename="../../CommandExtensionDims.cpp" line="1954"/>
       <source>Horizontal Coordinate Dimension</source>
-      <translation>Горизонтальный координатный размер</translation>
+      <translation>Горизонтальные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1658"/>
@@ -760,13 +760,13 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionDims.cpp" line="1480"/>
       <location filename="../../CommandExtensionDims.cpp" line="1595"/>
       <source>Oblique Chain Dimension</source>
-      <translation>Наклонный цепной размер</translation>
+      <translation>Наклонные размеры цепочкой</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1481"/>
       <location filename="../../CommandExtensionDims.cpp" line="1596"/>
       <source>Inserts a sequence of aligned oblique dimensions to at least three selected vertices, where the first two define the direction</source>
-      <translation>Вставляет последовательность выровненных наклонных размеров по крайней мере на три выбранные вершины, где первые две определяют общее направление в цепи</translation>
+      <translation>Наносит цепочку наклонных размеров по трём или более выбранным вершинам, причём первые две задают направление</translation>
     </message>
   </context>
   <context>
@@ -780,13 +780,13 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionDims.cpp" line="1851"/>
       <location filename="../../CommandExtensionDims.cpp" line="1964"/>
       <source>Oblique Coordinate Dimension</source>
-      <translation>Наклонный координатный размер</translation>
+      <translation>Наклонные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1852"/>
       <location filename="../../CommandExtensionDims.cpp" line="1965"/>
       <source>Adds evenly spaced oblique dimensions between 3 or more vertices aligned to a shared baseline</source>
-      <translation>Добавляет равномерно расположенные наклонные размеры между 3 или более вершинами, выровненными относительно общей базовой линии</translation>
+      <translation>Наносит наклонные размеры от общей базы по трём или более вершинам с равными интервалами между размерными линиями</translation>
     </message>
   </context>
   <context>
@@ -800,7 +800,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionDims.cpp" line="1358"/>
       <location filename="../../CommandExtensionDims.cpp" line="1590"/>
       <source>Vertical Chain Dimension</source>
-      <translation>Вертикальный цепной размер</translation>
+      <translation>Вертикальные размеры цепочкой</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1359"/>
@@ -810,7 +810,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1591"/>
       <source>Inserts a sequence of aligned vertical dimensions to at least three selected vertices, where the first two define the direction</source>
-      <translation>Вставляет последовательность выровненных вертикальных размеров по крайней мере на три выбранные вершины, где первые две определяют общее направление в цепи</translation>
+      <translation>Наносит цепочку вертикальных размеров по трём или более выбранным вершинам, причём первые две задают направление</translation>
     </message>
   </context>
   <context>
@@ -844,13 +844,13 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionDims.cpp" line="1726"/>
       <location filename="../../CommandExtensionDims.cpp" line="1959"/>
       <source>Vertical Coordinate Dimension</source>
-      <translation>Вертикальный координатный размер</translation>
+      <translation>Вертикальные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1727"/>
       <location filename="../../CommandExtensionDims.cpp" line="1960"/>
       <source>Adds evenly spaced vertical dimensions between 3 or more vertices aligned to a shared baseline</source>
-      <translation>Добавляет равномерно расположенные вертикальные размеры между 3 или более вершинами, выровненными относительно общей базовой линии</translation>
+      <translation>Наносит вертикальные размеры от общей базы по трём или более вершинам с равными интервалами между размерными линиями</translation>
     </message>
   </context>
   <context>
@@ -868,7 +868,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="2264"/>
       <source>Customizes the format label of a selected dimension or balloon</source>
-      <translation>Настройка формата ярлыка выбранного размера или позиции</translation>
+      <translation>Настраивает формат надписи выбранного размера или позиционной выноски</translation>
     </message>
   </context>
   <context>
@@ -906,7 +906,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1217"/>
       <source>Adds a cosmetic circle based on two vertices, where the first selection is the centerpoint and the second is the radius</source>
-      <translation>Добавляет круг для оформления, по двум вершинам, где первая выделенная точка является центральной точкой, а вторая - радиусом</translation>
+      <translation>Добавляет окружность оформления по двум вершинам: первая задаёт центр, вторая — радиус</translation>
     </message>
   </context>
   <context>
@@ -925,12 +925,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1063"/>
       <source>Adds a cosmetic counter clockwise arc based on three vertices, where the first selection is the center point and the second is the radius and start point</source>
-      <translation>Добавляет дугу для оформления создаваемую против часовой стрелки, по трём вершинам, где первая выделенная точка является центральной, а вторая - радиусом и начальной точкой</translation>
+      <translation>Добавляет дугу оформления против часовой стрелки по трём вершинам: первая задаёт центр, вторая — радиус и начальную точку</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1319"/>
       <source>Adds a cosmetic counter clockwise arc based on three vertices, where the first selection is the center point and the second is the radius and start point.</source>
-      <translation>Добавляет дугу для оформления создаваемую против часовой стрелки, по трём вершинам, где первая выделенная точка является центральной, а вторая - радиусом и начальной точкой.</translation>
+      <translation>Добавляет дугу оформления против часовой стрелки по трём вершинам: первая задаёт центр, вторая — радиус и начальную точку.</translation>
     </message>
   </context>
   <context>
@@ -949,7 +949,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1123"/>
       <source>Adds a cosmetic circle based on two selected vertices, where the first is the center point and the second is the radius</source>
-      <translation>Добавляет круг для оформления, по двум выбранным вершинам, где первая выделенная точка является центральной точкой, а вторая - радиусом</translation>
+      <translation>Добавляет окружность оформления по двум выбранным вершинам: первая задаёт центр, вторая — радиус</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1305"/>
@@ -968,7 +968,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionPack.cpp" line="1185"/>
       <location filename="../../CommandExtensionPack.cpp" line="1313"/>
       <source>Adds a cosmetic circle that passes through 3 selected perimeter points</source>
-      <translation>Добавляет круг для оформления, проходящий через 3 выбранных точки на окружности</translation>
+      <translation>Добавляет окружность оформления, проходящую через три выбранные точки</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1184"/>
@@ -1008,17 +1008,17 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionPack.cpp" line="178"/>
       <location filename="../../CommandExtensionPack.cpp" line="366"/>
       <source>Bolt Circle Centerlines</source>
-      <translation>Осевые линии по кольцу</translation>
+      <translation>Осевые линии отверстий на делительной окружности</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="179"/>
       <source>Adds centerlines to a circular pattern of three or more selected circles</source>
-      <translation>Добавляет осевые линии к круговому массиву из трёх или более выбранных кругов</translation>
+      <translation>Добавляет осевые линии к круговому массиву из трёх или более выбранных окружностей</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="367"/>
       <source>Adds centerlines to a circular pattern of selected circles</source>
-      <translation>Добавляет осевые линию к круговому массиву из выбранных кругов</translation>
+      <translation>Добавляет осевые линии к круговому массиву выбранных окружностей</translation>
     </message>
   </context>
   <context>
@@ -1151,7 +1151,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1399"/>
       <source>Adds a cosmetic circle to 3 selected vertices</source>
-      <translation>Добавляет круг для оформления по 3 выделенным вершинам</translation>
+      <translation>Добавляет окружность оформления по трём выбранным вершинам</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1530"/>
@@ -1176,7 +1176,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
       <location filename="../../CommandExtensionPack.cpp" line="1431"/>
       <location filename="../../CommandExtensionPack.cpp" line="1536"/>
       <source>Adds a cosmetic line perpendicular to the selected line through the selected vertex</source>
-      <translation>Добавляет линию для оформления перпендикулярно выделенной линии через выделенную вершину</translation>
+      <translation>Добавляет линию оформления, перпендикулярную выбранной линии и проходящую через выбранную вершину</translation>
     </message>
   </context>
   <context>
@@ -1207,7 +1207,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="811"/>
       <source>Align Horizontal Chain Dimensions</source>
-      <translation>Выровнять горизонтальную последовательность размеров</translation>
+      <translation>Выровнять цепочку горизонтальных размеров</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="812"/>
@@ -1249,7 +1249,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="776"/>
       <source>Align Oblique Chain Dimensions</source>
-      <translation>Выровнять наклонную последовательность размеров</translation>
+      <translation>Выровнять цепочку наклонных размеров</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="777"/>
@@ -1260,7 +1260,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="902"/>
       <source>Position Oblique Chain Dimensions</source>
-      <translation>Положение наклонной последовательности размеров</translation>
+      <translation>Выровнять цепочку наклонных размеров</translation>
     </message>
   </context>
   <context>
@@ -1273,7 +1273,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="709"/>
       <source>Align Vertical Chain Dimensions</source>
-      <translation>Выровнять вертикальные цепочечные размеры</translation>
+      <translation>Выровнять цепочку вертикальных размеров</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="710"/>
@@ -1284,7 +1284,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="894"/>
       <source>Position Vertical Chain Dimensions</source>
-      <translation>Положение вертикальной последовательности размеров</translation>
+      <translation>Выровнять цепочку вертикальных размеров</translation>
     </message>
   </context>
   <context>
@@ -1320,7 +1320,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="725"/>
       <source>Configures the default attributes for cosmetic lines and centerlines, including cascade spacing and delta distance</source>
-      <translation>Настраивает стандартные атрибуты линий оформления и осевых линий, включая интервалы между размерами и разницу длин</translation>
+      <translation>Настраивает свойства линий оформления и осевых линий по умолчанию, интервал между размерными линиями и величину изменения длины</translation>
     </message>
   </context>
   <context>
@@ -1459,12 +1459,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="814"/>
       <source>Cosmetic Intersection Vertices</source>
-      <translation>Косметическая вершина на пересечении</translation>
+      <translation>Вспомогательные точки пересечения</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="816"/>
       <source>Adds cosmetic vertices at the intersections of selected edges</source>
-      <translation>Добавляет косметические вершины на пересечении выделенных рёбер</translation>
+      <translation>Добавляет вспомогательные точки в местах пересечения выбранных рёбер</translation>
     </message>
   </context>
   <context>
@@ -1477,22 +1477,22 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1875"/>
       <source>Extent Dimension</source>
-      <translation>Размер развёртки</translation>
+      <translation>Габаритный размер</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1876"/>
       <source>Inserts a dimension showing the extent (overall length) of an object or feature</source>
-      <translation>Вставляет размер, показывающий протяжённость (общую длину) объекта или элемента</translation>
+      <translation>Наносит габаритный размер объекта или элемента</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1942"/>
       <source>Horizontal extent</source>
-      <translation>Горизонтальная развёртка</translation>
+      <translation>Горизонтальный габарит</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1947"/>
       <source>Vertical extent</source>
-      <translation>Вертикальная развёртка</translation>
+      <translation>Вертикальный габарит</translation>
     </message>
   </context>
   <context>
@@ -1510,7 +1510,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandAnnotate.cpp" line="682"/>
       <source>Adds a centerline to selected faces</source>
-      <translation>Добавляет осевую линию между выделенными гранями</translation>
+      <translation>Добавляет осевую линию по выбранным граням</translation>
     </message>
   </context>
   <context>
@@ -1541,7 +1541,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandDecorate.cpp" line="177"/>
       <source>Image Hatch</source>
-      <translation>Штриховка из картинки</translation>
+      <translation>Штриховка изображением</translation>
     </message>
     <message>
       <location filename="../../CommandDecorate.cpp" line="178"/>
@@ -1577,12 +1577,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1969"/>
       <source>Horizontal Extent Dimension</source>
-      <translation>Горизонтальный размер развёртки</translation>
+      <translation>Горизонтальный габаритный размер</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1970"/>
       <source>Inserts a dimension showing the horizontal extent (overall length) of an object or feature</source>
-      <translation>Вставляет размер, показывающий горизонтальную протяженность (общую длину) объекта или функции</translation>
+      <translation>Наносит горизонтальный габаритный размер объекта или элемента</translation>
     </message>
   </context>
   <context>
@@ -1623,7 +1623,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandAnnotate.cpp" line="90"/>
       <source>Adds a leader line</source>
-      <translation>Добавляет линию выноски</translation>
+      <translation>Добавляет линию-выноску</translation>
     </message>
   </context>
   <context>
@@ -1654,12 +1654,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandAnnotate.cpp" line="450"/>
       <source>Midpoint Vertices</source>
-      <translation>Средняя точка</translation>
+      <translation>Точки в серединах рёбер</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="451"/>
       <source>Adds cosmetic vertices at the midpoint of the selected edges</source>
-      <translation>Добавляет косметические вершины в средней точке выбранных рёбер</translation>
+      <translation>Добавляет вспомогательные точки в серединах выбранных рёбер</translation>
     </message>
   </context>
   <context>
@@ -1731,7 +1731,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../Command.cpp" line="2013"/>
       <source>Creates a projected geometry of the selected object in the 3D view from the current camera angle</source>
-      <translation>Создаёт проекцию геометрии выбранного объекта из 3D-вида из текущего угла обзора камеры</translation>
+      <translation>Строит проекцию геометрии выбранного объекта в трёхмерном виде по текущему направлению камеры</translation>
     </message>
   </context>
   <context>
@@ -1762,12 +1762,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandAnnotate.cpp" line="489"/>
       <source>Quadrant Vertices</source>
-      <translation>Вершины квадранта</translation>
+      <translation>Точки квадрантов окружности</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="490"/>
       <source>Adds cosmetic vertices at the quadrant points of the selected circles</source>
-      <translation>Добавляет косметические вершины в точках квадрантов выделенных кругов</translation>
+      <translation>Добавляет вспомогательные точки в квадрантах выбранных окружностей</translation>
     </message>
   </context>
   <context>
@@ -1816,12 +1816,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandAnnotate.cpp" line="151"/>
       <source>Rich Text Annotation</source>
-      <translation>Форматированный блок Аннотации</translation>
+      <translation>Форматированный текст</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="152"/>
       <source>Inserts a rich text annotation in the current page</source>
-      <translation>Добавляет текстовый блок аннотации с форматированием на текущую страницу</translation>
+      <translation>Добавляет блок форматированного текста на текущий лист</translation>
     </message>
   </context>
   <context>
@@ -1834,12 +1834,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../Command.cpp" line="738"/>
       <source>Section View (Simple or Complex)</source>
-      <translation>Вид Сечения (простой или сложный)</translation>
+      <translation>Разрез (простой или сложный)</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="739"/>
       <source>Inserts a simple or complex section view in the current page</source>
-      <translation>Вставляет простой или сложный вид сечения на текущий лист</translation>
+      <translation>Вставляет простой или сложный разрез на текущий лист</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="803"/>
@@ -1867,7 +1867,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../Command.cpp" line="831"/>
       <source>Inserts a new section view based on the selected view in the current page</source>
-      <translation>Вставляет новый вид сечения, основанный на выбранном виде текущего листа</translation>
+      <translation>Вставляет новый разрез по выбранному виду текущего листа</translation>
     </message>
   </context>
   <context>
@@ -1921,7 +1921,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandStack.cpp" line="239"/>
       <source>Moves the selected view to the bottom of the stack</source>
-      <translation>Перемещает выбранный вид вниз стека отрисовки</translation>
+      <translation>Перемещает выбранный вид на задний план</translation>
     </message>
   </context>
   <context>
@@ -1939,7 +1939,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandStack.cpp" line="359"/>
       <source>Moves the selected view down 1 level in the view stack</source>
-      <translation>Перемещает выбранный вид вниз на 1 уровень в стеке отрисовки</translation>
+      <translation>Перемещает выбранный вид на один уровень к заднему плану</translation>
     </message>
   </context>
   <context>
@@ -1952,7 +1952,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandStack.cpp" line="65"/>
       <source>View Stacking Order</source>
-      <translation>Порядок отрисовки видов</translation>
+      <translation>Порядок наложения видов</translation>
     </message>
     <message>
       <location filename="../../CommandStack.cpp" line="66"/>
@@ -1995,7 +1995,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandStack.cpp" line="179"/>
       <source>Moves the selected view to the top of the stack</source>
-      <translation>Перемещает выбранный вид вверх стека отрисовки</translation>
+      <translation>Перемещает выбранный вид на передний план</translation>
     </message>
   </context>
   <context>
@@ -2013,7 +2013,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandStack.cpp" line="299"/>
       <source>Moves the selected view up 1 level in the view stack</source>
-      <translation>Перемещает выбранный вид вверх на 1 уровень в стеке отрисовки</translation>
+      <translation>Перемещает выбранный вид на один уровень к переднему плану</translation>
     </message>
   </context>
   <context>
@@ -2026,12 +2026,12 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandAnnotate.cpp" line="1462"/>
       <source>Surface Finish Symbol</source>
-      <translation>Символ финишной обработки</translation>
+      <translation>Обозначение шероховатости поверхности</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="1463"/>
       <source>Adds a surface finish symbol in the selected view</source>
-      <translation>Добавляет символ окончательной обработки поверхности в выбранном виде</translation>
+      <translation>Добавляет обозначение шероховатости поверхности на выбранный вид</translation>
     </message>
   </context>
   <context>
@@ -2085,7 +2085,7 @@ Left clicking on empty space will validate the current dimension. Right clicking
     <message>
       <location filename="../../CommandCreateDims.cpp" line="2095"/>
       <source>Inserts a dimension showing the vertical extent (overall length) of an object or feature</source>
-      <translation>Вставляет размер, показывающий вертикальную протяженность (общую длину) объекта или функции</translation>
+      <translation>Наносит вертикальный габаритный размер объекта или элемента</translation>
     </message>
   </context>
   <context>
@@ -2156,8 +2156,13 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <translation>Создать линию разрыва</translation>
     </message>
     <message>
-      <location filename="../../PagePrinter.cpp" line="497"/>
+      <location filename="../../Command.cpp" line="1774"/>
+      <source>Create Spreadsheet View</source>
+      <translation>Создать вид электронной таблицы</translation>
+    </message>
+    <message>
       <location filename="../../Command.cpp" line="1930"/>
+      <location filename="../../PagePrinter.cpp" line="497"/>
       <source>Save page to DXF</source>
       <translation>Сохранить страницу в файл DXF</translation>
     </message>
@@ -2193,11 +2198,6 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <translation>Вид из верстака Набросок</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1774"/>
-      <source>Create Spreadsheet View</source>
-      <translation type="unfinished">Create Spreadsheet View</translation>
-    </message>
-    <message>
       <location filename="../../Command.cpp" line="347"/>
       <source>Create spreadsheet view</source>
       <translation>Фрагмент из верстака spreadsheet</translation>
@@ -2205,7 +2205,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandAnnotate.cpp" line="335"/>
       <source>Add midpoint vertices</source>
-      <translation>Вершина в средней точке</translation>
+      <translation>Добавить точки в серединах рёбер</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="362"/>
@@ -2213,8 +2213,13 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <translation>Добавить вершины квадрантов</translation>
     </message>
     <message>
-      <location filename="../../CommandAnnotate.cpp" line="545"/>
+      <location filename="../../TaskRichAnno.cpp" line="111"/>
+      <source>Edit Annotation</source>
+      <translation>Редактировать аннотацию</translation>
+    </message>
+    <message>
       <location filename="../../TaskRichAnno.cpp" line="152"/>
+      <location filename="../../CommandAnnotate.cpp" line="545"/>
       <source>Create Annotation</source>
       <translation>Создать Заметку</translation>
     </message>
@@ -2267,7 +2272,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandCreateDims.cpp" line="782"/>
       <source>Add area dimension</source>
-      <translation>Добавить площадь области</translation>
+      <translation>Добавить размер площади</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="793"/>
@@ -2308,7 +2313,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandCreateDims.cpp" line="934"/>
       <source>Add circle to line distance dimension</source>
-      <translation>Добавить размер от круга до линии</translation>
+      <translation>Нанести размер расстояния от окружности до линии</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="949"/>
@@ -2324,12 +2329,12 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandCreateDims.cpp" line="983"/>
       <source>Add circle to circle distance dimension</source>
-      <translation>Добавить размер от круга до круга</translation>
+      <translation>Нанести размер расстояния между окружностями</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1017"/>
       <source>Add ellipse to ellipse distance dimension</source>
-      <translation>Добавить размер от эллипса к эллипсу</translation>
+      <translation>Нанести размер расстояния между эллипсами</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1081"/>
@@ -2399,12 +2404,12 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandCreateDims.cpp" line="2000"/>
       <source>Create Dimension DistanceX</source>
-      <translation>Создать размер Расстояние по Х</translation>
+      <translation>Создать размер расстояния по X</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="2002"/>
       <source>Create Dimension DistanceY</source>
-      <translation>Создать размер Расстояние по Y</translation>
+      <translation>Создать размер расстояния по Y</translation>
     </message>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="2295"/>
@@ -2499,7 +2504,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../TaskComplexSection.cpp" line="558"/>
       <source>Create Complex Section</source>
-      <translation>Создать сложное сечение</translation>
+      <translation>Создать сложный разрез</translation>
     </message>
     <message>
       <location filename="../../TaskComplexSection.cpp" line="659"/>
@@ -2530,17 +2535,17 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="620"/>
       <source>Position Horizontal Chain Dimension</source>
-      <translation>Положение горизонтальной размерной цепи</translation>
+      <translation>Выровнять цепочку горизонтальных размеров</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="681"/>
       <source>Position Vert Chain Dimension</source>
-      <translation>Положение вертикальной размерной цепи</translation>
+      <translation>Выровнять цепочку вертикальных размеров</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="743"/>
       <source>Position Oblique Chain Dimension</source>
-      <translation>Положение наклонной размерной цепи</translation>
+      <translation>Выровнять цепочку наклонных размеров</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="929"/>
@@ -2560,32 +2565,32 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1261"/>
       <source>Create Horizontal Chain Dimension</source>
-      <translation>Создать горизонтальную размерную цепь</translation>
+      <translation>Нанести горизонтальные размеры цепочкой</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1326"/>
       <source>Create Vert Chain dimension</source>
-      <translation>Создать вертикальную размерную цепь</translation>
+      <translation>Нанести вертикальные размеры цепочкой</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1391"/>
       <source>Create oblique chain dimension</source>
-      <translation>Создать наклонную размерную цепь</translation>
+      <translation>Нанести наклонные размеры цепочкой</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1620"/>
       <source>Create Horizontal Coord Dimension</source>
-      <translation>Создать горизонтальный координатный размер</translation>
+      <translation>Нанести горизонтальные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1688"/>
       <source>Create vert coord dimension</source>
-      <translation>Создать вертикальный координатный размер</translation>
+      <translation>Нанести вертикальные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1758"/>
       <source>Create oblique coord dimension</source>
-      <translation>Создать наклонный координатный размер</translation>
+      <translation>Нанести наклонные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1989"/>
@@ -2645,12 +2650,12 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="107"/>
       <source>TechDraw hole circle</source>
-      <translation>Чертёж Отверстие для оформления</translation>
+      <translation>TechDraw: делительная окружность отверстий</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="133"/>
       <source>Bolt circle centerlines</source>
-      <translation>Осевые линии кругового массива окружностей</translation>
+      <translation>Осевые линии отверстий на делительной окружности</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="208"/>
@@ -2675,12 +2680,12 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="828"/>
       <source>TechDraw cosmetic intersection vertices</source>
-      <translation>Чертёж косметическая вершина на пересечении</translation>
+      <translation>TechDraw: вспомогательные точки пересечения</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="831"/>
       <source>Cosmetic intersection vertices</source>
-      <translation>Косметическая вершина на пересечении</translation>
+      <translation>Вспомогательные точки пересечения</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="1024"/>
@@ -2775,22 +2780,17 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../TaskSectionView.cpp" line="503"/>
       <source>Create Section View</source>
-      <translation>Создать Вид Сечения</translation>
+      <translation>Создать разрез</translation>
     </message>
     <message>
       <location filename="../../TaskWeldingSymbol.cpp" line="560"/>
       <source>Create Weld Symbol</source>
-      <translation>Создать символ сварного соединения</translation>
+      <translation>Создать обозначение сварного шва</translation>
     </message>
     <message>
       <location filename="../../TaskWeldingSymbol.cpp" line="568"/>
       <source>Edit Weld Symbol</source>
-      <translation>Редактировать символ сварного соединения</translation>
-    </message>
-    <message>
-      <location filename="../../TaskRichAnno.cpp" line="111"/>
-      <source>Edit Annotation</source>
-      <translation>Редактировать аннотацию</translation>
+      <translation>Редактировать обозначение сварного шва</translation>
     </message>
   </context>
   <context>
@@ -2932,7 +2932,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../mrichtextedit.ui" line="388"/>
       <source>Ordered list (Ctrl+=)</source>
-      <translation>Упорядоченный список (Ctrl+=)</translation>
+      <translation>Нумерованный список (Ctrl+=)</translation>
     </message>
     <message>
       <location filename="../../mrichtextedit.ui" line="414"/>
@@ -3028,7 +3028,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../mrichtextedit.cpp" line="258"/>
       <source>Document Source</source>
-      <translation>Исходный код документа</translation>
+      <translation>Исходный текст документа</translation>
     </message>
     <message>
       <location filename="../../mrichtextedit.cpp" line="355"/>
@@ -3054,25 +3054,6 @@ If no object is selected, a file browser opens to select an SVG or image file.</
   <context>
     <name>QObject</name>
     <message>
-      <location filename="../../CommandHelpers.cpp" line="87"/>
-      <location filename="../../CommandHelpers.cpp" line="100"/>
-      <location filename="../../Command.cpp" line="639"/>
-      <location filename="../../Command.cpp" line="649"/>
-      <location filename="../../Command.cpp" line="866"/>
-      <location filename="../../Command.cpp" line="983"/>
-      <location filename="../../Command.cpp" line="990"/>
-      <location filename="../../Command.cpp" line="995"/>
-      <location filename="../../Command.cpp" line="1033"/>
-      <location filename="../../Command.cpp" line="1132"/>
-      <location filename="../../Command.cpp" line="1399"/>
-      <location filename="../../Command.cpp" line="1416"/>
-      <location filename="../../Command.cpp" line="1421"/>
-      <location filename="../../Command.cpp" line="1430"/>
-      <location filename="../../Command.cpp" line="1483"/>
-      <location filename="../../Command.cpp" line="1502"/>
-      <location filename="../../Command.cpp" line="1627"/>
-      <location filename="../../Command.cpp" line="1705"/>
-      <location filename="../../Command.cpp" line="1711"/>
       <location filename="../../CommandAnnotate.cpp" line="117"/>
       <location filename="../../CommandAnnotate.cpp" line="122"/>
       <location filename="../../CommandAnnotate.cpp" line="313"/>
@@ -3100,6 +3081,25 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <location filename="../../CommandAnnotate.cpp" line="1358"/>
       <location filename="../../CommandAnnotate.cpp" line="1365"/>
       <location filename="../../CommandAnnotate.cpp" line="1429"/>
+      <location filename="../../CommandHelpers.cpp" line="87"/>
+      <location filename="../../CommandHelpers.cpp" line="100"/>
+      <location filename="../../Command.cpp" line="639"/>
+      <location filename="../../Command.cpp" line="649"/>
+      <location filename="../../Command.cpp" line="866"/>
+      <location filename="../../Command.cpp" line="983"/>
+      <location filename="../../Command.cpp" line="990"/>
+      <location filename="../../Command.cpp" line="995"/>
+      <location filename="../../Command.cpp" line="1033"/>
+      <location filename="../../Command.cpp" line="1132"/>
+      <location filename="../../Command.cpp" line="1399"/>
+      <location filename="../../Command.cpp" line="1416"/>
+      <location filename="../../Command.cpp" line="1421"/>
+      <location filename="../../Command.cpp" line="1430"/>
+      <location filename="../../Command.cpp" line="1483"/>
+      <location filename="../../Command.cpp" line="1502"/>
+      <location filename="../../Command.cpp" line="1627"/>
+      <location filename="../../Command.cpp" line="1705"/>
+      <location filename="../../Command.cpp" line="1711"/>
       <source>Wrong selection</source>
       <translation>Неправильный выбор</translation>
     </message>
@@ -3146,12 +3146,12 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../Command.cpp" line="1417"/>
       <source>Select exactly one view to add to clip group</source>
-      <translation>Выберите строго один вид для добавления в группу сечения</translation>
+      <translation>Выберите ровно один вид для добавления в группу обрезки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1484"/>
       <source>Select exactly one view to remove from clip group</source>
-      <translation>Выберите строго один вид для удаления из группы сечения</translation>
+      <translation>Выберите ровно один вид для удаления из группы обрезки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1872"/>
@@ -3194,6 +3194,13 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <location filename="../../CommandStack.cpp" line="191"/>
       <location filename="../../CommandStack.cpp" line="251"/>
       <location filename="../../CommandStack.cpp" line="311"/>
+      <location filename="../../CommandExtensionDims.cpp" line="328"/>
+      <location filename="../../CommandExtensionDims.cpp" line="537"/>
+      <location filename="../../CommandExtensionDims.cpp" line="825"/>
+      <location filename="../../CommandExtensionDims.cpp" line="1153"/>
+      <location filename="../../CommandExtensionDims.cpp" line="1524"/>
+      <location filename="../../CommandExtensionDims.cpp" line="1893"/>
+      <location filename="../../CommandExtensionDims.cpp" line="2131"/>
       <location filename="../../CommandCreateDims.cpp" line="1501"/>
       <location filename="../../CommandCreateDims.cpp" line="1549"/>
       <location filename="../../CommandCreateDims.cpp" line="1597"/>
@@ -3205,16 +3212,6 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <location filename="../../CommandCreateDims.cpp" line="1887"/>
       <location filename="../../CommandCreateDims.cpp" line="1983"/>
       <location filename="../../CommandCreateDims.cpp" line="2108"/>
-      <location filename="../../Command.cpp" line="749"/>
-      <location filename="../../Command.cpp" line="842"/>
-      <location filename="../../Command.cpp" line="905"/>
-      <location filename="../../CommandExtensionDims.cpp" line="328"/>
-      <location filename="../../CommandExtensionDims.cpp" line="537"/>
-      <location filename="../../CommandExtensionDims.cpp" line="825"/>
-      <location filename="../../CommandExtensionDims.cpp" line="1153"/>
-      <location filename="../../CommandExtensionDims.cpp" line="1524"/>
-      <location filename="../../CommandExtensionDims.cpp" line="1893"/>
-      <location filename="../../CommandExtensionDims.cpp" line="2131"/>
       <location filename="../../CommandAnnotate.cpp" line="102"/>
       <location filename="../../CommandAnnotate.cpp" line="163"/>
       <location filename="../../CommandAnnotate.cpp" line="215"/>
@@ -3235,13 +3232,13 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <location filename="../../CommandExtensionPack.cpp" line="1227"/>
       <location filename="../../CommandExtensionPack.cpp" line="1472"/>
       <location filename="../../CommandExtensionPack.cpp" line="1770"/>
+      <location filename="../../Command.cpp" line="749"/>
+      <location filename="../../Command.cpp" line="842"/>
+      <location filename="../../Command.cpp" line="905"/>
       <source>Task in progress</source>
       <translation>Задача обрабатывается</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="750"/>
-      <location filename="../../Command.cpp" line="843"/>
-      <location filename="../../Command.cpp" line="906"/>
       <location filename="../../CommandExtensionDims.cpp" line="329"/>
       <location filename="../../CommandExtensionDims.cpp" line="538"/>
       <location filename="../../CommandExtensionDims.cpp" line="826"/>
@@ -3264,6 +3261,9 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <location filename="../../CommandAnnotate.cpp" line="1265"/>
       <location filename="../../CommandAnnotate.cpp" line="1346"/>
       <location filename="../../CommandAnnotate.cpp" line="1412"/>
+      <location filename="../../Command.cpp" line="750"/>
+      <location filename="../../Command.cpp" line="843"/>
+      <location filename="../../Command.cpp" line="906"/>
       <source>Close active task dialog and try again</source>
       <translation>Закройте окно активной задачи и попробуйте снова</translation>
     </message>
@@ -3308,7 +3308,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../Command.cpp" line="1400"/>
       <source>Select one clip group and one view</source>
-      <translation>Выберите одну группу срезов и один вид</translation>
+      <translation>Выберите одну группу обрезки и один вид</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1908"/>
@@ -3318,17 +3318,17 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../Command.cpp" line="1422"/>
       <source>Select exactly one clip group</source>
-      <translation>Выберите строго одну группу срезов</translation>
+      <translation>Выберите ровно одну группу обрезки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1431"/>
       <source>Clip and view must be from same page</source>
-      <translation>Срез и вид должны быть из одного листа</translation>
+      <translation>Группа обрезки и вид должны находиться на одном листе</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1503"/>
       <source>View does not belong to a clip</source>
-      <translation>Вид не принадлежит срезу</translation>
+      <translation>Вид не входит в группу обрезки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1628"/>
@@ -3437,7 +3437,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <translation>Выберите SVG файл для открытия</translation>
     </message>
     <message>
-      <location filename="../../TaskDimension.cpp" line="553"/>
+      <location filename="../../CommandAlign.cpp" line="55"/>
       <location filename="../../CommandCreateDims.cpp" line="2009"/>
       <location filename="../../CommandCreateDims.cpp" line="2025"/>
       <location filename="../../CommandCreateDims.cpp" line="2051"/>
@@ -3450,20 +3450,20 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <location filename="../../CommandCreateDims.cpp" line="2383"/>
       <location filename="../../CommandCreateDims.cpp" line="2391"/>
       <location filename="../../CommandCreateDims.cpp" line="2400"/>
-      <location filename="../../Command.cpp" line="1201"/>
-      <location filename="../../Command.cpp" line="1208"/>
-      <location filename="../../Command.cpp" line="1216"/>
-      <location filename="../../Command.cpp" line="1228"/>
-      <location filename="../../CommandAlign.cpp" line="55"/>
+      <location filename="../../TaskDimension.cpp" line="553"/>
       <location filename="../../TaskDimRepair.cpp" line="139"/>
       <location filename="../../TaskDimRepair.cpp" line="150"/>
-      <location filename="../../CommandExtensionPack.cpp" line="1883"/>
-      <location filename="../../CommandExtensionPack.cpp" line="2007"/>
       <location filename="../../CommandDecorate.cpp" line="420"/>
       <location filename="../../CommandDecorate.cpp" line="427"/>
       <location filename="../../CommandDecorate.cpp" line="434"/>
       <location filename="../../CommandDecorate.cpp" line="441"/>
       <location filename="../../CommandDecorate.cpp" line="447"/>
+      <location filename="../../CommandExtensionPack.cpp" line="1883"/>
+      <location filename="../../CommandExtensionPack.cpp" line="2007"/>
+      <location filename="../../Command.cpp" line="1201"/>
+      <location filename="../../Command.cpp" line="1208"/>
+      <location filename="../../Command.cpp" line="1216"/>
+      <location filename="../../Command.cpp" line="1228"/>
       <source>Incorrect Selection</source>
       <translation>Некорректный выбор</translation>
     </message>
@@ -3538,7 +3538,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="122"/>
       <source>Can not make hole circle for %1</source>
-      <translation>Не удается создать окружность отверстия для %1</translation>
+      <translation>Не удалось построить делительную окружность отверстий для %1</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionPack.cpp" line="244"/>
@@ -3650,7 +3650,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandAnnotate.cpp" line="853"/>
       <source>Selection not understood</source>
-      <translation>Неопределённый выбор</translation>
+      <translation>Не удалось распознать выбранные элементы</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="944"/>
@@ -3711,7 +3711,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandAnnotate.cpp" line="1430"/>
       <source>Select exactly one leader line or one weld symbol</source>
-      <translation>Выберите строго одну линию выноску или один символ сварного соединения</translation>
+      <translation>Выберите ровно одну линию-выноску или одно обозначение сварного шва</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="1489"/>
@@ -3792,7 +3792,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../DrawGuiUtil.cpp" line="419"/>
       <source>This function needs a page.</source>
-      <translation>Эта функция нуждается в странице.</translation>
+      <translation>Для этой операции требуется лист чертежа.</translation>
     </message>
     <message>
       <location filename="../../MDIViewPage.cpp" line="858"/>
@@ -3916,7 +3916,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../TaskComplexSection.cpp" line="530"/>
       <source>Check SectionNormal, Direction and/or XDirection.</source>
-      <translation>Проверьте нормаль сечения, направление и/или направление по X.</translation>
+      <translation>Проверьте свойства SectionNormal, Direction и/или XDirection.</translation>
     </message>
     <message>
       <location filename="../../TaskComplexSection.cpp" line="726"/>
@@ -4048,12 +4048,12 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1616"/>
       <source>TechDraw Create Horizontal Coordinate Dimension</source>
-      <translation>Чертёж Создать горизонтальный координатный размер</translation>
+      <translation>TechDraw: нанести горизонтальные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="1685"/>
       <source>TechDraw Create Vertical Coord dimension</source>
-      <translation>Чертёж Создать вертикальный координатный размер</translation>
+      <translation>TechDraw: нанести вертикальные размеры от общей базы</translation>
     </message>
     <message>
       <location filename="../../CommandExtensionDims.cpp" line="2383"/>
@@ -4199,7 +4199,7 @@ If no object is selected, a file browser opens to select an SVG or image file.</
     <message>
       <location filename="../../TaskDimRepair.cpp" line="125"/>
       <source>This will change the dimension&apos;s owner view. Continue?</source>
-      <translation>Это изменит размеры на исходном виде. Продолжить?</translation>
+      <translation>Это изменит вид, которому принадлежит размер. Продолжить?</translation>
     </message>
     <message>
       <location filename="../../TaskDimRepair.cpp" line="140"/>
@@ -4284,9 +4284,9 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <translation>Создатель форматированного текста</translation>
     </message>
     <message>
-      <location filename="../../TemplateTextField.cpp" line="58"/>
-      <source>Updates the text</source>
-      <translation>Обновляет текст</translation>
+      <location filename="../../SymbolChooser.cpp" line="61"/>
+      <source>Select a Symbol</source>
+      <translation>Выберите символ</translation>
     </message>
     <message>
       <location filename="../../QGIRichAnno.cpp" line="402"/>
@@ -4294,9 +4294,9 @@ If no object is selected, a file browser opens to select an SVG or image file.</
       <translation>Изменить размер форматированной аннотации</translation>
     </message>
     <message>
-      <location filename="../../SymbolChooser.cpp" line="61"/>
-      <source>Select a Symbol</source>
-      <translation>Выберите символ</translation>
+      <location filename="../../TemplateTextField.cpp" line="58"/>
+      <source>Updates the text</source>
+      <translation>Обновляет текст</translation>
     </message>
   </context>
   <context>
@@ -4311,7 +4311,7 @@ it has a weld symbol that would become broken.</source>
     <message>
       <location filename="../../ViewProviderViewPart.cpp" line="407"/>
       <source>Close open dialog before deleting detail object</source>
-      <translation>Закройте диалоговое окно перед удалением объекта детализации</translation>
+      <translation>Закройте открытое диалоговое окно перед удалением выносного элемента</translation>
     </message>
     <message>
       <location filename="../../ViewProviderViewPart.cpp" line="422"/>
@@ -4320,17 +4320,17 @@ it has a weld symbol that would become broken.</source>
     </message>
     <message>
       <location filename="../../ViewProviderWeld.cpp" line="145"/>
-      <location filename="../../ViewProviderLeader.cpp" line="214"/>
       <location filename="../../ViewProviderTemplate.cpp" line="207"/>
-      <location filename="../../ViewProviderViewPart.cpp" line="411"/>
-      <location filename="../../ViewProviderViewPart.cpp" line="426"/>
       <location filename="../../ViewProviderProjGroup.cpp" line="148"/>
       <location filename="../../ViewProviderProjGroup.cpp" line="165"/>
+      <location filename="../../ViewProviderViewPart.cpp" line="411"/>
+      <location filename="../../ViewProviderViewPart.cpp" line="426"/>
+      <location filename="../../ViewProviderPage.cpp" line="224"/>
       <location filename="../../ViewProviderProjGroupItem.cpp" line="167"/>
       <location filename="../../ViewProviderProjGroupItem.cpp" line="176"/>
       <location filename="../../ViewProviderProjGroupItem.cpp" line="184"/>
       <location filename="../../ViewProviderProjGroupItem.cpp" line="192"/>
-      <location filename="../../ViewProviderPage.cpp" line="224"/>
+      <location filename="../../ViewProviderLeader.cpp" line="214"/>
       <source>Object dependencies</source>
       <translation>Зависимости объекта</translation>
     </message>
@@ -4489,8 +4489,8 @@ it has a tile weld that would become broken.</source>
       <location filename="../../TaskWeldingSymbol.ui" line="42"/>
       <source>Text above arrow side symbol
 Angle, surface finish, root</source>
-      <translation>Текст над символом со стрелкой
-Угол, отделка шва, корень шва</translation>
+      <translation>Текст над обозначением со стороны стрелки
+Угол, обработка поверхности, корень шва</translation>
     </message>
     <message>
       <location filename="../../TaskWeldingSymbol.ui" line="50"/>
@@ -4533,8 +4533,8 @@ Preparation depth, (weld size)</source>
       <location filename="../../TaskWeldingSymbol.ui" line="171"/>
       <source>Text after other side symbol
 Number of welds × length, (gap)</source>
-      <translation>Текст после символа с другой стороны
-Количество сварных швов × длина, (прогал)</translation>
+      <translation>Текст после обозначения с противоположной стороны
+Количество участков шва × длина, (расстояние между участками)</translation>
     </message>
     <message>
       <location filename="../../TaskWeldingSymbol.ui" line="153"/>
@@ -4550,8 +4550,8 @@ Number of welds × length, (gap)</source>
       <location filename="../../TaskWeldingSymbol.ui" line="163"/>
       <source>Text below arrow side symbol
 Angle, surface finish, root</source>
-      <translation>Текст под символом со стрелкой
-Угол, отделка шва, корень шва</translation>
+      <translation>Текст под обозначением со стороны стрелки
+Угол, обработка поверхности, корень шва</translation>
     </message>
     <message>
       <location filename="../../TaskWeldingSymbol.ui" line="216"/>
@@ -4561,7 +4561,7 @@ Angle, surface finish, root</source>
     <message>
       <location filename="../../TaskWeldingSymbol.ui" line="219"/>
       <source>Flip sides</source>
-      <translation>Перевернуть</translation>
+      <translation>Поменять стороны местами</translation>
     </message>
     <message>
       <location filename="../../TaskWeldingSymbol.ui" line="241"/>
@@ -4585,12 +4585,12 @@ at the kink in the leader line</source>
     <message>
       <location filename="../../TaskWeldingSymbol.ui" line="256"/>
       <source>All around</source>
-      <translation>По кругу</translation>
+      <translation>По замкнутому контуру</translation>
     </message>
     <message>
       <location filename="../../TaskWeldingSymbol.ui" line="277"/>
       <source>Tail text</source>
-      <translation>Заключительный текст</translation>
+      <translation>Текст в хвосте обозначения</translation>
     </message>
     <message>
       <location filename="../../TaskWeldingSymbol.ui" line="297"/>
@@ -4649,17 +4649,17 @@ This directory will be used for the symbol selection.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="37"/>
       <source>Switch workbench on click</source>
-      <translation>Переключить верстак при нажатии</translation>
+      <translation>Переключать верстак при щелчке</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="59"/>
       <source>Dump intermediate results during section view processing</source>
-      <translation>Вывод промежуточных результатов во время обработки вида сечения</translation>
+      <translation>Выводить промежуточные результаты построения разреза</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="62"/>
       <source>Debug section</source>
-      <translation>Отладка сечения</translation>
+      <translation>Отладка разреза</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="80"/>
@@ -4669,12 +4669,12 @@ This directory will be used for the symbol selection.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="114"/>
       <source>Dump intermediate results during detail view processing</source>
-      <translation>Вывод промежуточных результатов во время обработки детального вида</translation>
+      <translation>Выводить промежуточные результаты построения выносного элемента</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="117"/>
       <source>Debug detail</source>
-      <translation>Детали отладки</translation>
+      <translation>Отладка выносного элемента</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="136"/>
@@ -4699,17 +4699,17 @@ can be a performance penalty in complex models.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="206"/>
       <source>Allow crazy edges</source>
-      <translation>Разрешить нереалистичные рёбра</translation>
+      <translation>Допускать рёбра с аномальной геометрией</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="219"/>
       <source>Issue progress messages while building view geometry</source>
-      <translation>Выпуск сообщений о ходе вычисления геометрии вида</translation>
+      <translation>Выводить сообщения о ходе построения геометрии вида</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="222"/>
       <source>Report progress</source>
-      <translation>Сообщить о прогрессе</translation>
+      <translation>Показывать ход выполнения</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="235"/>
@@ -4719,27 +4719,27 @@ can be a performance penalty in complex models.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="260"/>
       <source>Face finder algorithm</source>
-      <translation type="unfinished">Face finder algorithm</translation>
+      <translation>Алгоритм поиска граней</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="286"/>
       <source>Use newest or one of the legacy of face finder algorithms</source>
-      <translation type="unfinished">Use newest or one of the legacy of face finder algorithms</translation>
+      <translation>Использовать новейший алгоритм поиска граней или один из прежних</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="299"/>
       <source>FreeCAD v0.17</source>
-      <translation type="unfinished">FreeCAD v0.17</translation>
+      <translation>FreeCAD v0.17</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="304"/>
       <source>FreeCAD v0.21</source>
-      <translation type="unfinished">FreeCAD v0.21</translation>
+      <translation>FreeCAD v0.21</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="309"/>
       <source>FreeCAD v26.3</source>
-      <translation type="unfinished">FreeCAD v26.3</translation>
+      <translation>FreeCAD v26.3</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="322"/>
@@ -4764,12 +4764,12 @@ can be a performance penalty in complex models.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="404"/>
       <source>Perform a fuse operation on input shapes before section view processing</source>
-      <translation>Выполняет операцию слияния входящих фигур перед обработкой вида сечения</translation>
+      <translation>Выполняет булево объединение исходных форм перед построением разреза</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="407"/>
       <source>Fuse before section</source>
-      <translation>Объединить перед сечением</translation>
+      <translation>Объединять перед построением разреза</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="480"/>
@@ -4781,12 +4781,12 @@ Each unit is approximately 0.1mm wide</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="512"/>
       <source>Show section edges</source>
-      <translation>Показать границы Сечения</translation>
+      <translation>Показывать контуры рассечённой поверхности</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="528"/>
       <source>Maximum PAT hatch segments</source>
-      <translation>Максимальное количество сегментов штриховки в PAT файле</translation>
+      <translation>Максимальное число отрезков штриховки PAT</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="535"/>
@@ -4830,7 +4830,7 @@ Increase the limit if necessary.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="164"/>
       <source>Auto-correct dimension references</source>
-      <translation>Автоматически корректировать размерные привязки</translation>
+      <translation>Автоматически восстанавливать ссылки размеров</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="180"/>
@@ -4866,14 +4866,14 @@ Each unit is approx. 0.1 mm wide</source>
       <source>If checked and the face finder algorithm supports it, FreeCAD will attempt
 to decide, whether each drawing face represents either the material, or a hole.
 For large amount of faces the detection can become slow.</source>
-      <translation type="unfinished">If checked and the face finder algorithm supports it, FreeCAD will attempt
-to decide, whether each drawing face represents either the material, or a hole.
-For large amount of faces the detection can become slow.</translation>
+      <translation>Если флажок установлен и алгоритм поиска граней поддерживает эту возможность, FreeCAD попытается
+определить, соответствует ли каждая грань чертежа материалу или пустоте.
+При большом количестве граней определение может выполняться медленно.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="92"/>
       <source>Identify faces representing voids</source>
-      <translation type="unfinished">Identify faces representing voids</translation>
+      <translation>Распознавать грани, соответствующие пустотам</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAdvanced.ui" line="341"/>
@@ -4954,32 +4954,32 @@ when hatching a face with a PAT pattern</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="91"/>
       <source>Draws the section annotation on the source view. Otherwise, no section line, arrows or symbol will be shown in the source view.</source>
-      <translation>Отрисовывает аннотацию сечения на исходном виде. В противном случае на исходном виде не будут отображаться линии сечения, стрелки или символы.</translation>
+      <translation>Наносит обозначение разреза на исходный вид. Иначе линия сечения, стрелки и буквенное обозначение на исходном виде не отображаются.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="94"/>
       <source>Show section line in source view</source>
-      <translation>Показать линию сечения в исходном виде</translation>
+      <translation>Показывать линию сечения на исходном виде</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="134"/>
       <source>Draws a cut line on the source view. Otherwise, only the change marks, arrows and symbols will be displayed.</source>
-      <translation>Рисует линию разреза на исходном виде. В противном случае будут отображаться только метки изменений, стрелки и символы.</translation>
+      <translation>Наносит линию сечения на исходный вид. Иначе отображаются только отметки изменения направления, стрелки и обозначения.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="137"/>
       <source>Include cut line in section annotation</source>
-      <translation>Включить линию разреза в аннотацию сечения</translation>
+      <translation>Включать линию сечения в обозначение разреза</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="177"/>
       <source>Length of horizontal portion of balloon leader</source>
-      <translation>Длина горизонтальной части выноски позиции</translation>
+      <translation>Длина полки позиционной выноски</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="180"/>
       <source>Balloon leader kink length</source>
-      <translation>Длина линии перегиба выноски позиции</translation>
+      <translation>Длина полки позиционной выноски</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="192"/>
@@ -4989,12 +4989,12 @@ when hatching a face with a PAT pattern</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="205"/>
       <source>Restrict filled triangle line end to vertical or horizontal directions</source>
-      <translation>Ограничить конец линии закрашенного треугольника в вертикальном или горизонтальном направлении</translation>
+      <translation>Ограничивает направление закрашенного треугольника на конце линии вертикалью или горизонталью</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="208"/>
       <source>Balloon orthogonal triangle</source>
-      <translation>Ортогональный треугольник выноски позиции</translation>
+      <translation>Ортогональная ориентация треугольника выноски</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="224"/>
@@ -5024,7 +5024,7 @@ when hatching a face with a PAT pattern</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="260"/>
       <source>Displays the outline around a detail view</source>
-      <translation>Отображает контуры вокруг выносного вида</translation>
+      <translation>Отображает контур выносного элемента</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="263"/>
@@ -5034,12 +5034,12 @@ when hatching a face with a PAT pattern</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="279"/>
       <source>Highlights the detail area in the source view of the detail</source>
-      <translation>Подсвечивает область выносного элемента в исходном виде детали</translation>
+      <translation>Выделяет область выносного элемента на исходном виде</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="282"/>
       <source>Detail source show highlight</source>
-      <translation>Подсветка источника выносного элемента</translation>
+      <translation>Показывать обозначение области выносного элемента</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="303"/>
@@ -5049,12 +5049,12 @@ when hatching a face with a PAT pattern</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="324"/>
       <source>Leader line auto horizontal</source>
-      <translation>Автоматическая горизонтальность линии выноски</translation>
+      <translation>Автоматически располагать полку выноски горизонтально</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="358"/>
       <source>Balloon leader end</source>
-      <translation>Кончик выноски позиции</translation>
+      <translation>Ограничитель линии позиционной выноски</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="375"/>
@@ -5074,12 +5074,12 @@ when hatching a face with a PAT pattern</source>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="398"/>
       <source>Balloon shape</source>
-      <translation>Форма Выноски для позиции</translation>
+      <translation>Форма рамки позиционной выноски</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="410"/>
       <source>Section cut surface</source>
-      <translation>Секущая поверхность</translation>
+      <translation>Рассечённая поверхность</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="698"/>
@@ -5087,21 +5087,20 @@ when hatching a face with a PAT pattern</source>
 always be the right choice.  Flat or square caps are useful
 for using drawings as a 1:1 cutting guide.
 </source>
-      <translation>Форма торцев линий. Значение по умолчанию (круг) должно почти
-всегда быть хорошим выбором. 
-Плоские или квадратные торцы полезны если вы планируете 
-использовать чертёж в качестве траекторий для резки 1:1.
+      <translation>Форма концов линий. Закруглённые концы (по умолчанию) подходят почти
+всегда. Плоские или квадратные концы полезны при использовании
+чертежа в качестве направляющей для резки в масштабе 1:1.
 </translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="768"/>
       <source>Line width group</source>
-      <translation>Группа ширины линии</translation>
+      <translation>Группа толщин линий</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="780"/>
       <source>Line end cap shape</source>
-      <translation>Форма кончика линии</translation>
+      <translation>Форма концов линий</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="787"/>
@@ -5116,7 +5115,7 @@ for using drawings as a 1:1 cutting guide.
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="819"/>
       <source>Style of line to be used in broken view.</source>
-      <translation>Тип линии, используемый в виде с линией разрыва.</translation>
+      <translation>Тип линии разрыва на виде.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="509"/>
@@ -5141,12 +5140,12 @@ for using drawings as a 1:1 cutting guide.
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="441"/>
       <source>Shows markers at direction changes on complex section lines</source>
-      <translation>Показывает маркеры в точках изменения направления на линиях сложного сечения</translation>
+      <translation>Показывает отметки в местах изменения направления линий сложных разрезов</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="444"/>
       <source>Complex section line marks</source>
-      <translation>Маркеры сложного сечения</translation>
+      <translation>Отметки изломов линии сложного разреза</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="482"/>
@@ -5166,12 +5165,12 @@ for using drawings as a 1:1 cutting guide.
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="631"/>
       <source>Detail highlight style</source>
-      <translation>Стиль подсветки Выносных элементов</translation>
+      <translation>Тип линии обозначения выносного элемента</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="643"/>
       <source>Section line style</source>
-      <translation>Стиль линии Сечения</translation>
+      <translation>Тип линии сечения</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawAnnotation.ui" line="680"/>
@@ -5320,12 +5319,12 @@ for using drawings as a 1:1 cutting guide.
     <message>
       <location filename="../../DlgPrefsTechDrawColors.ui" line="170"/>
       <source>Section face</source>
-      <translation>Плоскость сечения</translation>
+      <translation>Рассечённая поверхность</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawColors.ui" line="240"/>
       <source>Leader line</source>
-      <translation>Линия выноски</translation>
+      <translation>Линия-выноска</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawColors.ui" line="260"/>
@@ -5350,7 +5349,7 @@ for using drawings as a 1:1 cutting guide.
     <message>
       <location filename="../../DlgPrefsTechDrawColors.ui" line="596"/>
       <source>Template underline</source>
-      <translation>Шаблон подчёркивания</translation>
+      <translation>Подчёркивание полей шаблона</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawColors.ui" line="307"/>
@@ -5450,7 +5449,7 @@ for using drawings as a 1:1 cutting guide.
     <message>
       <location filename="../../DlgPrefsTechDrawColors.ui" line="691"/>
       <source>Break line color for broken views</source>
-      <translation>Цвет линии разрыва для разделенного просмотра</translation>
+      <translation>Цвет линии разрыва на видах с разрывом</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawColors.ui" line="722"/>
@@ -5519,7 +5518,7 @@ for using drawings as a 1:1 cutting guide.
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="96"/>
       <source>Diameter symbol</source>
-      <translation>Символ диаметра</translation>
+      <translation>Знак диаметра</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="119"/>
@@ -5570,28 +5569,28 @@ for using drawings as a 1:1 cutting guide.
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="257"/>
       <source>Tolerance text scale
 Multiplier of &apos;Font size&apos;</source>
-      <translation>Масштаб текста допуска
-Множитель &apos;Размера шрифта&apos;</translation>
+      <translation>Масштаб текста предельных отклонений
+Множитель размера шрифта</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="291"/>
       <source>Tolerance text scale</source>
-      <translation>Масштаб текста допуска</translation>
+      <translation>Масштаб текста предельных отклонений</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="307"/>
       <source>Number of decimals if &apos;Use global decimals&apos; is not used</source>
-      <translation>Количество десятичных знаков, если не активировано &apos;Использование глобальных десятичных дробей&apos;</translation>
+      <translation>Число знаков после запятой, если системная настройка не используется</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="364"/>
       <source>Use global decimals</source>
-      <translation>Использовать глобальные десятичные дроби</translation>
+      <translation>Использовать системное число знаков после запятой</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="398"/>
       <source>Alternate decimals</source>
-      <translation>Альтернативные десятичные дроби</translation>
+      <translation>Пользовательское число знаков после запятой</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="410"/>
@@ -5601,7 +5600,7 @@ Multiplier of &apos;Font size&apos;</source>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="413"/>
       <source>Extension gap factor - ISO</source>
-      <translation>Коэффициент зазора удлинения — ISO</translation>
+      <translation>Коэффициент отступа выносной линии — ISO</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="420"/>
@@ -5616,7 +5615,7 @@ Multiplier of &apos;Font size&apos;</source>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="441"/>
       <source>Extension gap factor - ASME</source>
-      <translation>Коэффициент зазора удлинения - ASME</translation>
+      <translation>Коэффициент отступа выносной линии — ASME</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="448"/>
@@ -5638,14 +5637,14 @@ Multiplier of &apos;Font size&apos;</source>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="491"/>
       <source>Line spacing - ISO</source>
-      <translation>Интервал линий - ISO</translation>
+      <translation>Отступ размерного числа — ISO</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="498"/>
       <source>Controls the gap size between dimension line and dimension text.
  Value multiplied by the line width is the line spacing.</source>
-      <translation>Определяет размер интервала между размерной линией и размерным текстом.
- Значение, умноженное на ширину линии, равно межстрочному интервалу.</translation>
+      <translation>Задаёт расстояние между размерной линией и размерным числом.
+ Расстояние равно значению параметра, умноженному на толщину линии.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="551"/>
@@ -5676,10 +5675,10 @@ This affects only the toolbar; all tools remain available via the menu and short
 &apos;Auto&apos;: The tool will apply radius to arcs and diameter to circles.
 &apos;Diameter&apos;: The tool will apply diameter to all.
 &apos;Radius&apos;: The tool will apply radius to all.</source>
-      <translation>При использовании инструмента размеры вы можете выбрать, как работать с кругами и дугами:
-&apos;Авто&apos;: Инструмент применит радиус к дугам и диаметр к окружностям.
-&apos;Диаметр&apos;: Инструмент применит диаметр ко всему.
-&apos;Радиус&apos;: Инструмент применит радиус для всех.</translation>
+      <translation>При использовании инструмента нанесения размеров можно выбрать способ задания размеров окружностей и дуг:
+&apos;Авто&apos;: радиус для дуг и диаметр для окружностей.
+&apos;Диаметр&apos;: диаметр для дуг и окружностей.
+&apos;Радиус&apos;: радиус для дуг и окружностей.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="595"/>
@@ -5709,7 +5708,7 @@ This affects only the toolbar; all tools remain available via the menu and short
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="684"/>
       <source>Chain factor</source>
-      <translation>Коэффициент цепи</translation>
+      <translation>Коэффициент привязки цепочки размеров</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawDimensions.ui" line="697"/>
@@ -5869,7 +5868,7 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="78"/>
       <source>Allow page override (global policy)</source>
-      <translation>Разрешить перезапись страницы (глобальное правило)</translation>
+      <translation>Разрешить переопределение общей настройки для листа</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="109"/>
@@ -5879,7 +5878,7 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="140"/>
       <source>Auto-distribute secondary views</source>
-      <translation>Автораспределение вторичных видов</translation>
+      <translation>Автоматически размещать дополнительные виды</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="181"/>
@@ -5896,22 +5895,22 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="319"/>
       <source>Projection group angle</source>
-      <translation>Угол группы проекций</translation>
+      <translation>Метод проецирования</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="332"/>
       <source>Use first or third-angle multiview projection convention</source>
-      <translation>Использовать соглашение о многоракурсной проекции с первым (спереди) или третьим (сзади) углом обзора</translation>
+      <translation>Использовать метод первого или третьего угла для прямоугольного проецирования</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="369"/>
       <source>Standard to be used to draw section lines. This affects the position of arrows and symbol.</source>
-      <translation>Стандарт, используемый для рисования линий сечения. Это влияет на положение стрелок и символа.</translation>
+      <translation>Стандарт оформления линий сечения. Определяет расположение стрелок и обозначений.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="400"/>
       <source>Section line convention</source>
-      <translation>Соглашение о линиях сечения</translation>
+      <translation>Стандарт оформления линий сечения</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="444"/>
@@ -5946,7 +5945,7 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="608"/>
       <source>Hatch pattern file</source>
-      <translation>Каталог файлов штриховки</translation>
+      <translation>Файл образца штриховки</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="615"/>
@@ -6006,7 +6005,7 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="958"/>
       <source>Snap detail highlights</source>
-      <translation>Подсвечивать привязку детального вида</translation>
+      <translation>Привязывать обозначения областей выносных элементов</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="643"/>
@@ -6021,7 +6020,7 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="676"/>
       <source>Pattern name</source>
-      <translation>Имя паттерна</translation>
+      <translation>Имя образца штриховки</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="688"/>
@@ -6051,7 +6050,7 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="955"/>
       <source>Check this box if you want detail view highlights to snap to the nearest vertex when dragging.</source>
-      <translation>Установите этот флажок, если вы хотите, чтобы детальный вид привязывался к ближайшей вершине при перетаскивании.</translation>
+      <translation>Установите флажок, чтобы обозначение области выносного элемента при перетаскивании привязывалось к ближайшей вершине.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="974"/>
@@ -6061,12 +6060,12 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="929"/>
       <source>Highlight snapping factor</source>
-      <translation>Выделить фактор привязки</translation>
+      <translation>Коэффициент привязки обозначения области выносного элемента</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="853"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Control when the view boundary frames and labels are displayed.&lt;/p&gt;&lt;p&gt;Auto: Show on hover, On: Always show, Off: Never show.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Контроль при отображении границ кадров и меток.&lt;/p&gt;&lt;p&gt;Авто: Показывать снаружи: Всегда показывать: Никогда не показывать.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&lt;head/&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Определяет, когда отображаются рамки видов и надписи.&lt;/p&gt;&lt;p&gt;Авто: при наведении, Вкл.: всегда, Выкл.: никогда.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="863"/>
@@ -6091,7 +6090,7 @@ can override the global &apos;Update with 3D&apos; parameter</source>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="886"/>
       <source>View frames mode</source>
-      <translation>Режим просмотра рамок</translation>
+      <translation>Режим отображения рамок видов</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawGeneral.ui" line="910"/>
@@ -6140,18 +6139,18 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="140"/>
       <source>Shows hard and outline edges (always shown)</source>
-      <translation>Отображать жёсткие и контурные рёбра (всегда показаны)</translation>
+      <translation>Показывает острые и контурные рёбра (отображаются всегда)</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="143"/>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="176"/>
       <source>Show hard lines</source>
-      <translation>Отображать жёсткие линии</translation>
+      <translation>Показывать острые рёбра</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="173"/>
       <source>Shows hidden hard and outline edges</source>
-      <translation>Показать скрытые жёсткие и контурные рёбра</translation>
+      <translation>Показывает скрытые острые и контурные рёбра</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="200"/>
@@ -6176,18 +6175,18 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="314"/>
       <source>Makes lines of equal parameterization</source>
-      <translation>Создаёт линии с одинаковой параметризацией</translation>
+      <translation>Строит изопараметрические линии</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="317"/>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="344"/>
       <source>Show UV ISO lines</source>
-      <translation>Отображать линии UV ISO</translation>
+      <translation>Показывать изопараметрические линии U/V</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="341"/>
       <source>Shows hidden equal parameterization lines</source>
-      <translation>Показать скрытые линии с одинаковой параметризацией</translation>
+      <translation>Показывает скрытые изопараметрические линии</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawHLR.ui" line="368"/>
@@ -6288,7 +6287,7 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="229"/>
       <source>Legacy symbol scaling</source>
-      <translation>Масштабирование устаревших символов</translation>
+      <translation>Устаревший метод масштабирования символов</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="259"/>
@@ -6298,12 +6297,12 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="267"/>
       <source>Vertex scale</source>
-      <translation>Масштаб вершины</translation>
+      <translation>Размер точек вершин</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="313"/>
       <source>Center mark scale</source>
-      <translation>Масштаб центральной метки</translation>
+      <translation>Масштаб центровых отметок</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="370"/>
@@ -6313,7 +6312,7 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="405"/>
       <source>Welding symbol scale</source>
-      <translation>Масштаб символа сварки</translation>
+      <translation>Масштаб обозначений сварных швов</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="286"/>
@@ -6338,17 +6337,17 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="451"/>
       <source>Screen Mode</source>
-      <translation type="unfinished">Screen Mode</translation>
+      <translation>Экранный режим</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="459"/>
       <source>Draws vertices and edges at a constant size on screen instead of scaling them with the page. Can also be toggled from the page context menu.</source>
-      <translation type="unfinished">Draws vertices and edges at a constant size on screen instead of scaling them with the page. Can also be toggled from the page context menu.</translation>
+      <translation>Отображает вершины и рёбра с постоянным размером на экране, не масштабируя их вместе с листом. Режим также можно переключить из контекстного меню листа.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="462"/>
       <source>Screen mode</source>
-      <translation type="unfinished">Screen mode</translation>
+      <translation>Экранный режим</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="478"/>
@@ -6358,7 +6357,7 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="510"/>
       <source>Size of vertex dots on screen. Only used in screen mode.</source>
-      <translation type="unfinished">Size of vertex dots on screen. Only used in screen mode.</translation>
+      <translation>Размер точек вершин на экране. Используется только в экранном режиме.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="516"/>
@@ -6369,12 +6368,12 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="538"/>
       <source>Edge width</source>
-      <translation type="unfinished">Edge width</translation>
+      <translation>Толщина рёбер</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="557"/>
       <source>Width of edges on screen. Only used in screen mode.</source>
-      <translation type="unfinished">Width of edges on screen. Only used in screen mode.</translation>
+      <translation>Толщина рёбер на экране. Используется только в экранном режиме.</translation>
     </message>
     <message>
       <location filename="../../DlgPrefsTechDrawScale.ui" line="596"/>
@@ -6402,7 +6401,7 @@ Fast, but result is a collection of short straight lines.</source>
     <message>
       <location filename="../../MDIViewPage.cpp" line="112"/>
       <source>Screen &amp;Mode</source>
-      <translation type="unfinished">Screen &amp;Mode</translation>
+      <translation>Экранный &amp;режим</translation>
     </message>
     <message>
       <location filename="../../MDIViewPage.cpp" line="115"/>
@@ -6562,7 +6561,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskBalloon.ui" line="197"/>
       <source>Shape scale</source>
-      <translation>Масштаб фигуры</translation>
+      <translation>Масштаб рамки</translation>
     </message>
     <message>
       <location filename="../../TaskBalloon.ui" line="210"/>
@@ -6582,7 +6581,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskBalloon.ui" line="111"/>
       <source>Bubble shape</source>
-      <translation>Форма пузырька выноски</translation>
+      <translation>Форма рамки выноски</translation>
     </message>
     <message>
       <location filename="../../TaskBalloon.ui" line="229"/>
@@ -6592,7 +6591,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskBalloon.ui" line="291"/>
       <source>Kink length</source>
-      <translation>Длина излома</translation>
+      <translation>Длина полки</translation>
     </message>
     <message>
       <location filename="../../TaskBalloon.ui" line="298"/>
@@ -6680,7 +6679,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskCenterLine.ui" line="77"/>
       <source>The centerline is positioned at the center of the combined bounding box of the selected elements</source>
-      <translation>Осевая линия располагается в центре общей ограничивающей рамки выбранных элементов</translation>
+      <translation>Осевая линия располагается в центре общего габаритного прямоугольника выбранных элементов</translation>
     </message>
     <message>
       <location filename="../../TaskCenterLine.ui" line="95"/>
@@ -6728,7 +6727,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskCenterLine.ui" line="246"/>
       <source>Extends the line by the specified amount beyond its natural endpoints</source>
-      <translation>Удлиняет линию на указанную величину за ее естественные конечные точки</translation>
+      <translation>Продлевает линию на заданную величину за её исходные конечные точки</translation>
     </message>
     <message>
       <location filename="../../TaskCenterLine.ui" line="264"/>
@@ -6827,7 +6826,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskComplexSection.ui" line="162"/>
       <source>Projection strategy</source>
-      <translation>Стратегия проекции</translation>
+      <translation>Метод проецирования</translation>
     </message>
     <message>
       <location filename="../../TaskComplexSection.ui" line="204"/>
@@ -6862,7 +6861,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskComplexSection.ui" line="395"/>
       <source>Check to update display after every property change</source>
-      <translation>Следить за обновлением отображения после каждого изменения свойств</translation>
+      <translation>Установите флажок для обновления изображения после каждого изменения свойства</translation>
     </message>
     <message>
       <location filename="../../TaskComplexSection.ui" line="405"/>
@@ -7093,7 +7092,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskCustomizeFormat.ui" line="382"/>
       <source>Unequal bilateral</source>
-      <translation>Неравный двусторонний</translation>
+      <translation>Несимметричный двусторонний допуск</translation>
     </message>
     <message>
       <location filename="../../TaskCustomizeFormat.ui" line="397"/>
@@ -7118,7 +7117,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskCustomizeFormat.ui" line="573"/>
       <source>Plus - minus</source>
-      <translation>Плюс - Минус</translation>
+      <translation>Плюс-минус</translation>
     </message>
     <message>
       <location filename="../../TaskCustomizeFormat.ui" line="625"/>
@@ -7143,12 +7142,12 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskCustomizeFormat.ui" line="146"/>
       <source>Total run-out</source>
-      <translation>Общее биение</translation>
+      <translation>Полное биение</translation>
     </message>
     <message>
       <location filename="../../TaskCustomizeFormat.ui" line="217"/>
       <source>Minimax (Chebychev)</source>
-      <translation>Минимакс(Чебышева)</translation>
+      <translation>Минимакс (Чебышев)</translation>
     </message>
     <message>
       <location filename="../../TaskCustomizeFormat.ui" line="232"/>
@@ -7342,12 +7341,12 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskDetail.ui" line="42"/>
       <source>Detail view</source>
-      <translation>Детальный вид</translation>
+      <translation>Выносной элемент</translation>
     </message>
     <message>
       <location filename="../../TaskDetail.ui" line="181"/>
       <source>Enables dragging of the detail highlight to a new position</source>
-      <translation>Позволяет перетаскивать выделенную область детального вида в новое положение</translation>
+      <translation>Позволяет переместить обозначение области выносного элемента</translation>
     </message>
     <message>
       <location filename="../../TaskDetail.ui" line="237"/>
@@ -7357,7 +7356,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskDetail.ui" line="79"/>
       <source>Reference label</source>
-      <translation>Метка ссылки</translation>
+      <translation>Буквенное обозначение</translation>
     </message>
     <message>
       <location filename="../../TaskDetail.ui" line="253"/>
@@ -7367,7 +7366,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskDetail.ui" line="150"/>
       <source>Y-position of detail highlight within view</source>
-      <translation>Положение выносного элемента по Y в пределах вида</translation>
+      <translation>Координата Y области выносного элемента на виде</translation>
     </message>
     <message>
       <location filename="../../TaskDetail.ui" line="272"/>
@@ -7382,7 +7381,7 @@ Do you want to continue?</source>
     <message>
       <location filename="../../TaskDetail.ui" line="114"/>
       <source>X position of detail highlight within view</source>
-      <translation>Положение выносного элемента по Х в пределах вида</translation>
+      <translation>Координата X области выносного элемента на виде</translation>
     </message>
     <message>
       <location filename="../../TaskDetail.ui" line="35"/>
@@ -7502,40 +7501,40 @@ Custom: custom scale factor is used</source>
     <message>
       <location filename="../../TaskDimension.ui" line="153"/>
       <source>Overtolerance</source>
-      <translation>Предельный допуск</translation>
+      <translation>Верхнее предельное отклонение</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="166"/>
       <source>Overtolerance value
 If &apos;Equal tolerance&apos; is checked this is also
 the negated value for &apos;Undertolerance&apos;.</source>
-      <translation>Значение верхнего отклонения
-Если установлен флажок "Симметричное отклонение", то это также
-отрицательное значение для "Нижнего отклонения".</translation>
+      <translation>Значение верхнего предельного отклонения.
+Если включено симметричное отклонение,
+нижнее отклонение равно верхнему с противоположным знаком.</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="181"/>
       <source>Undertolerance</source>
-      <translation>Нижнее отклонение</translation>
+      <translation>Нижнее предельное отклонение</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="194"/>
       <source>Undertolerance value
 If &apos;Equal tolerance&apos; is checked it will be replaced
 by negative value of &apos;Overtolerance&apos;.</source>
-      <translation>Значение нижнего отклонения
-Если установлен флажок "Симметричное отклонение", то это также
-отрицательное значение для "Верхнего отклонения".</translation>
+      <translation>Значение нижнего предельного отклонения.
+Если включено симметричное отклонение, оно заменяется
+значением верхнего отклонения с противоположным знаком.</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="28"/>
       <source>Format specifier</source>
-      <translation>Указатель формата</translation>
+      <translation>Спецификатор формата</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="42"/>
       <source>Sets use of &apos;Format spec&apos; instead of the dimension value</source>
-      <translation>Устанавливает использование &apos;Указателя формата&apos; вместо фактического значения размера</translation>
+      <translation>Использует спецификатор формата вместо значения размера</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="45"/>
@@ -7545,12 +7544,12 @@ by negative value of &apos;Overtolerance&apos;.</source>
     <message>
       <location filename="../../TaskDimension.ui" line="129"/>
       <source>Overtolerance format specifier</source>
-      <translation>Формат верхнего отклонения</translation>
+      <translation>Формат верхнего предельного отклонения</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="122"/>
       <source>Undertolerance format specifier</source>
-      <translation>Формат нижнего отклонения</translation>
+      <translation>Формат нижнего предельного отклонения</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="52"/>
@@ -7635,7 +7634,7 @@ by negative value of &apos;Overtolerance&apos;.</source>
     <message>
       <location filename="../../TaskDimension.ui" line="341"/>
       <source>Sets the extension line angle to match the selected edge or vertices</source>
-      <translation>Устанавливает угол линии-выноски в соответствии с выбранным ребром или вершинами</translation>
+      <translation>Задаёт угол выносной линии по выбранному ребру или вершинам</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="357"/>
@@ -7656,7 +7655,7 @@ by negative value of &apos;Overtolerance&apos;.</source>
     <message>
       <location filename="../../TaskDimension.ui" line="423"/>
       <source>Resets the extension line angle to the default orthographic value</source>
-      <translation>Сбрасывает угол линии-выноски до значения по умолчанию для ортогональной проекции</translation>
+      <translation>Сбрасывает угол выносной линии до значения по умолчанию для ортогональной проекции</translation>
     </message>
     <message>
       <location filename="../../TaskDimension.ui" line="390"/>
@@ -7878,7 +7877,7 @@ You can pick further points to get line segments.</source>
     <message>
       <location filename="../../TaskLeaderLine.ui" line="111"/>
       <source>End symbol</source>
-      <translation>Символ кончика</translation>
+      <translation>Знак на конце линии</translation>
     </message>
     <message>
       <location filename="../../TaskLeaderLine.ui" line="244"/>
@@ -8065,7 +8064,7 @@ You can pick further points to get line segments.</source>
     <message>
       <location filename="../../TaskLinkDim.ui" line="54"/>
       <source>Link this 3D geometry</source>
-      <translation>Связать это с 3D геометрией</translation>
+      <translation>Связать эту трёхмерную геометрию</translation>
     </message>
     <message>
       <location filename="../../TaskLinkDim.ui" line="67"/>
@@ -8113,12 +8112,12 @@ You can pick further points to get line segments.</source>
     <message>
       <location filename="../../TaskProjGroup.ui" line="76"/>
       <source>Scale numerator</source>
-      <translation>Числитель Масштаба</translation>
+      <translation>Числитель масштаба</translation>
     </message>
     <message>
       <location filename="../../TaskProjGroup.ui" line="99"/>
       <source>Scale denominator</source>
-      <translation>Знаменатель Масштаба</translation>
+      <translation>Знаменатель масштаба</translation>
     </message>
     <message>
       <location filename="../../TaskProjGroup.ui" line="120"/>
@@ -8194,12 +8193,12 @@ You can pick further points to get line segments.</source>
     <message>
       <location filename="../../TaskProjGroup.ui" line="252"/>
       <source>Sets the document front view as primary direction</source>
-      <translation>Устанавливает вид спереди в качестве основного направления документа</translation>
+      <translation>Задаёт направление вида спереди документа в качестве главного направления</translation>
     </message>
     <message>
       <location filename="../../TaskProjGroup.ui" line="303"/>
       <source>Sets the direction of the camera, or selected face if any, as the primary direction</source>
-      <translation>Устанавливает направление камеры или выбранную грань в качестве основного направления</translation>
+      <translation>Задаёт направление камеры или нормаль выбранной грани в качестве главного направления</translation>
     </message>
     <message>
       <location filename="../../TaskProjGroup.ui" line="333"/>
@@ -8268,17 +8267,17 @@ You can pick further points to get line segments.</source>
     <message>
       <location filename="../../TaskProjGroup.ui" line="559"/>
       <source>First or third angle</source>
-      <translation>Вид спереди или сзади</translation>
+      <translation>Метод первого или третьего угла</translation>
     </message>
     <message>
       <location filename="../../TaskProjGroup.ui" line="563"/>
       <source>First angle</source>
-      <translation>Спереди</translation>
+      <translation>Метод первого угла (Е)</translation>
     </message>
     <message>
       <location filename="../../TaskProjGroup.ui" line="568"/>
       <source>Third angle</source>
-      <translation>Сзади</translation>
+      <translation>Метод третьего угла (А)</translation>
     </message>
     <message>
       <location filename="../../TaskProjGroup.ui" line="583"/>
@@ -8372,7 +8371,7 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../TaskProjection.ui" line="62"/>
       <source>Visible isoparameters</source>
-      <translation>Параметры отображения изометрии</translation>
+      <translation>Видимые изопараметрические линии</translation>
     </message>
     <message>
       <location filename="../../TaskProjection.ui" line="72"/>
@@ -8387,7 +8386,7 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../TaskProjection.ui" line="86"/>
       <source>Hidden sewn edges</source>
-      <translation>Скрытые cшитые рёбра</translation>
+      <translation>Скрытые сшитые рёбра</translation>
     </message>
     <message>
       <location filename="../../TaskProjection.ui" line="93"/>
@@ -8397,7 +8396,7 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../TaskProjection.ui" line="100"/>
       <source>Hidden iso-parameters</source>
-      <translation>Скрытые изопараметры</translation>
+      <translation>Скрытые изопараметрические линии</translation>
     </message>
     <message>
       <location filename="../../TaskProjection.cpp" line="64"/>
@@ -8626,7 +8625,7 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../TaskSectionView.ui" line="295"/>
       <source>Global 3D coordinates defining the shortest distance from the 3D origin to the section plane</source>
-      <translation>Глобальные трёхмерные координаты, определяющие кратчайшее расстояние от начала координат до плоскости сечения</translation>
+      <translation>Глобальные трёхмерные координаты, определяющие кратчайшее расстояние от начала координат до секущей плоскости</translation>
     </message>
     <message>
       <location filename="../../TaskSectionView.ui" line="455"/>
@@ -8773,7 +8772,7 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../TaskSurfaceFinishSymbols.ui" line="248"/>
       <source>Symbol angle</source>
-      <translation>Символ угла</translation>
+      <translation>Угол поворота обозначения</translation>
     </message>
     <message>
       <location filename="../../TaskSurfaceFinishSymbols.ui" line="255"/>
@@ -8793,7 +8792,7 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../TaskHoleShaftFit.ui" line="29"/>
       <source>Hole/Shaft Fit ISO 286</source>
-      <translation>Посадка Отверстие/Вал по ISO 286</translation>
+      <translation>Посадки отверстия и вала по ISO 286</translation>
     </message>
     <message>
       <location filename="../../TaskHoleShaftFit.ui" line="37"/>
@@ -9046,12 +9045,12 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../../TechDrawTools/TaskMoveView.py" line="109"/>
       <source>Select from page.</source>
-      <translation>Выберите со страницы.</translation>
+      <translation>Выберите исходный лист.</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/TaskMoveView.py" line="132"/>
       <source>Select to page.</source>
-      <translation>Выбор на какую страницу.</translation>
+      <translation>Выберите целевой лист.</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/TaskMoveView.py" line="110"/>
@@ -9070,12 +9069,12 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../../TechDrawTools/CommandShareView.py" line="52"/>
       <source>Shares a view on a second page</source>
-      <translation>Дублировать вид на следующий лист</translation>
+      <translation>Размещает один и тот же вид также на втором листе</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/TaskShareView.py" line="49"/>
       <source>Share View With Another Page</source>
-      <translation>Дублировать вид на другой лист</translation>
+      <translation>Разместить вид также на другом листе</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/TaskShareView.py" line="50"/>
@@ -9085,17 +9084,17 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../../TechDrawTools/TaskShareView.py" line="87"/>
       <source>Select view to share from list.</source>
-      <translation>Выберите вид для дублирования из списка.</translation>
+      <translation>Выберите из списка вид для совместного использования.</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/TaskShareView.py" line="110"/>
       <source>Select from page.</source>
-      <translation>Выберите с листа.</translation>
+      <translation>Выберите исходный лист.</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/TaskShareView.py" line="134"/>
       <source>Select to page.</source>
-      <translation>Выберите на какой лист.</translation>
+      <translation>Выберите целевой лист.</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/TaskShareView.py" line="88"/>
@@ -9189,7 +9188,7 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="2133"/>
       <source>Repairs broken or incorrect dimension references</source>
-      <translation>Восстанавливает повреждённые или неправильные ссылки на размеры</translation>
+      <translation>Восстанавливает повреждённые или неверные ссылки размера на геометрию</translation>
     </message>
   </context>
   <context>
@@ -9197,12 +9196,12 @@ using the given X/Y spacings</source>
     <message>
       <location filename="../../../TechDrawTools/CommandHoleShaftFit.py" line="53"/>
       <source>Hole/Shaft Fit</source>
-      <translation>Посадка Отверстие/Вал</translation>
+      <translation>Посадка отверстия/вала</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/CommandHoleShaftFit.py" line="57"/>
       <source>Adds a hole or shaft fit to a selected length or diameter dimension</source>
-      <translation>Добавляет посадку отверстия или вала в соответствии с выбранным линейным размером или диаметром</translation>
+      <translation>Добавляет к выбранному линейному размеру или диаметру обозначение поля допуска отверстия или вала</translation>
     </message>
     <message>
       <location filename="../../../TechDrawTools/CommandHoleShaftFit.py" line="72"/>
@@ -9664,23 +9663,23 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../../TechDrawTools/TaskAddOffsetVertex.py" line="49"/>
       <source>Offset Vertex</source>
-      <translation>Сместить вершину</translation>
+      <translation>Точка со смещением</translation>
     </message>
   </context>
   <context>
     <name>TechDraw_FillTemplateFields</name>
     <message>
-      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="140"/>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="142"/>
       <source>Fill Template Fields In </source>
       <translation>Заполнить поля шаблона в </translation>
     </message>
     <message>
-      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="147"/>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="149"/>
       <source>Update</source>
       <translation>Обновить</translation>
     </message>
     <message>
-      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="407"/>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="409"/>
       <source>Update All</source>
       <translation>Обновить все</translation>
     </message>
@@ -9698,27 +9697,37 @@ there is an open task dialog.</source>
   <context>
     <name>Techdraw_FillTemplateFields</name>
     <message>
-      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="83"/>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="85"/>
       <source> file does not contain the correct field names therefore exiting</source>
       <translation> файл не содержит правильные названия переменных полей поэтому выходим</translation>
     </message>
     <message>
-      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="89"/>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="91"/>
       <source> file has not been found therefore exiting</source>
       <translation> файл не найден, поэтому выход</translation>
     </message>
     <message>
-      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="110"/>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="112"/>
       <source>View or projection group missing</source>
       <translation>Вид или группа проекций отсутствует</translation>
     </message>
     <message>
-      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="447"/>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="116"/>
+      <source>There must be a view or projection group to establish data for the scale field in {0}</source>
+      <translation type="unfinished">There must be a view or projection group to establish data for the scale field in {0}</translation>
+    </message>
+    <message>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="449"/>
       <source>Corresponding template fields missing</source>
       <translation>Соответствующие переменные поля шаблона отсутствуют</translation>
     </message>
     <message>
-      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="536"/>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="452"/>
+      <source>There were no corresponding fields found in {0}</source>
+      <translation type="unfinished">There were no corresponding fields found in {0}</translation>
+    </message>
+    <message>
+      <location filename="../../../TechDrawTools/TaskFillTemplateFields.py" line="537"/>
       <source>Fill template fields</source>
       <translation>Заполнить поля шаблона</translation>
     </message>
@@ -9944,7 +9953,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../../App/LineNameEnum.cpp" line="105"/>
       <source>Phantom</source>
-      <translation>Фантом</translation>
+      <translation>Линия условного контура</translation>
     </message>
     <message>
       <location filename="../../../App/LineNameEnum.cpp" line="106"/>
@@ -10019,7 +10028,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../Command.cpp" line="559"/>
       <source>Inserts a new broken view for the selected objects or base view and break definition objects</source>
-      <translation>Вставляет новый вид с разрывом для выбранных объектов или базовый вид и объекты определяющие места разрыва</translation>
+      <translation>Вставляет новый вид с разрывом по выбранным объектам либо по исходному виду и объектам, определяющим разрыв</translation>
     </message>
   </context>
   <context>
@@ -10220,7 +10229,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../Command.cpp" line="804"/>
       <source>Inserts a simple section view</source>
-      <translation>Вставляет вид простого сечения</translation>
+      <translation>Вставляет простой разрез</translation>
     </message>
   </context>
   <context>
@@ -10228,7 +10237,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../Command.cpp" line="809"/>
       <source>Inserts a complex section view</source>
-      <translation>Вставляет вид сложного (ломаного) сечения (разреза)</translation>
+      <translation>Вставляет сложный разрез</translation>
     </message>
   </context>
   <context>
@@ -10236,7 +10245,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="278"/>
       <source>Inserts a cosmetic vertex into a view</source>
-      <translation>Добавляет косметические вершины в вид</translation>
+      <translation>Добавляет вспомогательную точку на вид</translation>
     </message>
   </context>
   <context>
@@ -10244,7 +10253,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="282"/>
       <source>Inserts cosmetic vertices at the midpoint of the selected edges</source>
-      <translation>Добавляет косметические вершины в середине выделенных рёбер</translation>
+      <translation>Добавляет вспомогательные точки в серединах выбранных рёбер</translation>
     </message>
   </context>
   <context>
@@ -10252,7 +10261,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="286"/>
       <source>Inserts cosmetic vertices at the quadrant points of the selected circles</source>
-      <translation>Добавляет косметические вершины в точках квадрантов выделенных кругов</translation>
+      <translation>Добавляет вспомогательные точки в квадрантах выбранных окружностей</translation>
     </message>
   </context>
   <context>
@@ -10284,7 +10293,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1944"/>
       <source>Insert horizontal extent dimension</source>
-      <translation>Вставить горизонтальный размер габарита</translation>
+      <translation>Нанести горизонтальный габаритный размер</translation>
     </message>
   </context>
   <context>
@@ -10292,7 +10301,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../CommandCreateDims.cpp" line="1948"/>
       <source>Insert vertical extent dimension</source>
-      <translation>Вставить вертикальный размер габарита</translation>
+      <translation>Нанести вертикальный габаритный размер</translation>
     </message>
   </context>
   <context>
@@ -10300,7 +10309,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../CommandStack.cpp" line="144"/>
       <source>Moves the view to the top of the stack</source>
-      <translation>Перемещает вид вверх стека отрисовки</translation>
+      <translation>Перемещает вид на передний план</translation>
     </message>
   </context>
   <context>
@@ -10308,7 +10317,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../CommandStack.cpp" line="148"/>
       <source>Moves the view to the bottom of the stack</source>
-      <translation>Перемещает вид вниз стека отрисовки</translation>
+      <translation>Перемещает вид на задний план</translation>
     </message>
   </context>
   <context>
@@ -10367,50 +10376,11 @@ there is an open task dialog.</source>
     </message>
   </context>
   <context>
-    <name>TechDraw_ExtensionPositionSectionView</name>
-    <message>
-      <location filename="../../../TechDrawTools/CommandPositionSectionView.py" line="53"/>
-      <source>Position Section View</source>
-      <translation type="unfinished">Position Section View</translation>
-    </message>
-    <message>
-      <location filename="../../../TechDrawTools/CommandPositionSectionView.py" line="57"/>
-      <source>Aligns the selected section view with its source view orthogonally or the selected edge in the section view to the selected vertex in the base view</source>
-      <translation type="unfinished">Aligns the selected section view with its source view orthogonally or the selected edge in the section view to the selected vertex in the base view</translation>
-    </message>
-  </context>
-  <context>
-    <name>TechDraw_CommandVertexCreationGroup</name>
-    <message>
-      <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="62"/>
-      <source>Cosmetic Intersection Vertices</source>
-      <translation>Косметическая вершина на пересечении</translation>
-    </message>
-    <message>
-      <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="65"/>
-      <source>Adds cosmetic vertices at the intersectionss of selected edges</source>
-      <translation type="unfinished">Adds cosmetic vertices at the intersectionss of selected edges</translation>
-    </message>
-  </context>
-  <context>
-    <name>TechDraw_CommandAddOffsetVertex</name>
-    <message>
-      <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="83"/>
-      <source>Offset Vertex</source>
-      <translation>Сместить вершину</translation>
-    </message>
-    <message>
-      <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="86"/>
-      <source>Creates an offset from one selected vertex</source>
-      <translation type="unfinished">Creates an offset from one selected vertex</translation>
-    </message>
-  </context>
-  <context>
     <name>TaskSpreadsheetView</name>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="14"/>
       <source>Spreadsheet View Parameters</source>
-      <translation type="unfinished">Spreadsheet View Parameters</translation>
+      <translation>Параметры вида электронной таблицы</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="20"/>
@@ -10430,22 +10400,22 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="37"/>
       <source> to </source>
-      <translation type="unfinished"> to </translation>
+      <translation> по </translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="44"/>
       <source>Enter the bottom-right cell of the range (e.g., B2)</source>
-      <translation type="unfinished">Enter the bottom-right cell of the range (e.g., B2)</translation>
+      <translation>Введите правую нижнюю ячейку диапазона (например, B2)</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="47"/>
       <source>B2</source>
-      <translation type="unfinished">B2</translation>
+      <translation>B2</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="54"/>
       <source>View Appearance</source>
-      <translation type="unfinished">View Appearance</translation>
+      <translation>Внешний вид</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="60"/>
@@ -10455,7 +10425,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="67"/>
       <source>Scale of the view. Let you adjust the overall size of the table.</source>
-      <translation type="unfinished">Scale of the view. Let you adjust the overall size of the table.</translation>
+      <translation>Масштаб вида. Позволяет настроить общий размер таблицы.</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="83"/>
@@ -10470,7 +10440,7 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="100"/>
       <source>Font size in points</source>
-      <translation type="unfinished">Font size in points</translation>
+      <translation>Размер шрифта в пунктах</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="119"/>
@@ -10490,25 +10460,56 @@ there is an open task dialog.</source>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="147"/>
       <source>Width of the cell border lines</source>
-      <translation type="unfinished">Width of the cell border lines</translation>
+      <translation>Толщина линий границ ячеек</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="172"/>
       <source>Claim spreadsheet as child</source>
-      <translation type="unfinished">Claim spreadsheet as child</translation>
+      <translation>Сделать электронную таблицу дочерним объектом</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="175"/>
       <source>If checked, this view will claim the associated spreadsheet as child in the tree.</source>
-      <translation type="unfinished">If checked, this view will claim the associated spreadsheet as child in the tree.</translation>
+      <translation>Если флажок установлен, этот вид будет содержать связанную электронную таблицу как дочерний объект в дереве.</translation>
     </message>
   </context>
   <context>
-    <name>TechDrawGui::TaskDlgLineDecor</name>
+    <name>TechDraw_ExtensionPositionSectionView</name>
     <message>
-      <location filename="../../TaskLineDecor.cpp" line="458"/>
-      <source>Restore Invisible Lines</source>
-      <translation>Восстановить невидимые линии</translation>
+      <location filename="../../../TechDrawTools/CommandPositionSectionView.py" line="53"/>
+      <source>Position Section View</source>
+      <translation>Расположить вид разреза</translation>
+    </message>
+    <message>
+      <location filename="../../../TechDrawTools/CommandPositionSectionView.py" line="57"/>
+      <source>Aligns the selected section view with its source view orthogonally or the selected edge in the section view to the selected vertex in the base view</source>
+      <translation>Выравнивает выбранный вид разреза ортогонально исходному виду либо выбранное ребро на виде разреза по выбранной вершине базового вида</translation>
+    </message>
+  </context>
+  <context>
+    <name>TechDraw_CommandVertexCreationGroup</name>
+    <message>
+      <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="62"/>
+      <source>Cosmetic Intersection Vertices</source>
+      <translation>Косметическая вершина на пересечении</translation>
+    </message>
+    <message>
+      <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="65"/>
+      <source>Adds cosmetic vertices at the intersectionss of selected edges</source>
+      <translation>Добавляет вспомогательные вершины в точках пересечения выбранных рёбер</translation>
+    </message>
+  </context>
+  <context>
+    <name>TechDraw_CommandAddOffsetVertex</name>
+    <message>
+      <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="83"/>
+      <source>Offset Vertex</source>
+      <translation>Сместить вершину</translation>
+    </message>
+    <message>
+      <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="86"/>
+      <source>Creates an offset from one selected vertex</source>
+      <translation>Создаёт вершину со смещением от одной выбранной вершины</translation>
     </message>
   </context>
   <context>
@@ -10525,60 +10526,11 @@ there is an open task dialog.</source>
     </message>
   </context>
   <context>
-    <name>CmdTechDrawExportPagePDF</name>
+    <name>TechDrawGui::TaskDlgLineDecor</name>
     <message>
-      <location filename="../../Command.cpp" line="1949"/>
-      <source>File</source>
-      <translation>Файл</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1950"/>
-      <source>Export Page as PDF</source>
-      <translation>Экспортировать страницу в PDF</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1951"/>
-      <source>Exports the current page as a PDF</source>
-      <translation>Экспортирует текущую страницу в DXF</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdTechDrawExportGroup</name>
-    <message>
-      <location filename="../../Command.cpp" line="1979"/>
-      <source>TechDraw</source>
-      <translation>Технический чертёж</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1980"/>
-      <source>Print All Pages</source>
-      <translation>Распечатать все страницы</translation>
-    </message>
-  </context>
-  <context>
-    <name>TechDrawGui::TaskSpreadsheetView</name>
-    <message>
-      <location filename="../../TaskSpreadsheetView.cpp" line="187"/>
-      <source>Invalid Range</source>
-      <translation>Недопустимый диапазон</translation>
-    </message>
-    <message>
-      <location filename="../../TaskSpreadsheetView.cpp" line="187"/>
-      <source>The specified cell range is invalid. Please correct it.</source>
-      <translation>Указанный диапазон недействителен. Пожалуйста, исправьте его.</translation>
-    </message>
-  </context>
-  <context>
-    <name>TechDrawGui::TaskDlgSpreadsheetView</name>
-    <message>
-      <location filename="../../TaskSpreadsheetView.cpp" line="727"/>
-      <source>Create Spreadsheet View</source>
-      <translation type="unfinished">Create Spreadsheet View</translation>
-    </message>
-    <message>
-      <location filename="../../TaskSpreadsheetView.cpp" line="728"/>
-      <source>Edit Spreadsheet View</source>
-      <translation>Редактировать Электронную таблицу</translation>
+      <location filename="../../TaskLineDecor.cpp" line="458"/>
+      <source>Restore Invisible Lines</source>
+      <translation>Восстановить невидимые линии</translation>
     </message>
   </context>
   <context>
@@ -10631,6 +10583,63 @@ there is an open task dialog.</source>
       <location filename="../../CommandDecorate.cpp" line="142"/>
       <source>Toggles the grid on the active page</source>
       <translation>Переключает сетку на активной странице</translation>
+    </message>
+  </context>
+  <context>
+    <name>TechDrawGui::TaskSpreadsheetView</name>
+    <message>
+      <location filename="../../TaskSpreadsheetView.cpp" line="187"/>
+      <source>Invalid Range</source>
+      <translation>Недопустимый диапазон</translation>
+    </message>
+    <message>
+      <location filename="../../TaskSpreadsheetView.cpp" line="187"/>
+      <source>The specified cell range is invalid. Please correct it.</source>
+      <translation>Указанный диапазон недействителен. Пожалуйста, исправьте его.</translation>
+    </message>
+  </context>
+  <context>
+    <name>TechDrawGui::TaskDlgSpreadsheetView</name>
+    <message>
+      <location filename="../../TaskSpreadsheetView.cpp" line="727"/>
+      <source>Create Spreadsheet View</source>
+      <translation>Создать вид электронной таблицы</translation>
+    </message>
+    <message>
+      <location filename="../../TaskSpreadsheetView.cpp" line="728"/>
+      <source>Edit Spreadsheet View</source>
+      <translation>Редактировать вид электронной таблицы</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdTechDrawExportPagePDF</name>
+    <message>
+      <location filename="../../Command.cpp" line="1949"/>
+      <source>File</source>
+      <translation>Файл</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1950"/>
+      <source>Export Page as PDF</source>
+      <translation>Экспортировать страницу в PDF</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1951"/>
+      <source>Exports the current page as a PDF</source>
+      <translation>Экспортирует текущий лист в PDF</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdTechDrawExportGroup</name>
+    <message>
+      <location filename="../../Command.cpp" line="1979"/>
+      <source>TechDraw</source>
+      <translation>Технический чертёж</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1980"/>
+      <source>Print All Pages</source>
+      <translation>Распечатать все страницы</translation>
     </message>
   </context>
 </TS>

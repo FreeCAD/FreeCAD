@@ -16,7 +16,7 @@
     <message>
       <location filename="../../Command.cpp" line="248"/>
       <source>Approximates a cylinder</source>
-      <translation>Обрисовывает цилиндр</translation>
+      <translation>Аппроксимирует цилиндром</translation>
     </message>
   </context>
   <context>
@@ -34,7 +34,7 @@
     <message>
       <location filename="../../Command.cpp" line="143"/>
       <source>Approximates a plane</source>
-      <translation>Обрисовывает плоскость</translation>
+      <translation>Аппроксимирует плоскостью</translation>
     </message>
   </context>
   <context>
@@ -52,7 +52,7 @@
     <message>
       <location filename="../../Command.cpp" line="364"/>
       <source>Approximates a polynomial surface</source>
-      <translation>Обрисовывает полиномиальную поверхность</translation>
+      <translation>Аппроксимирует полиномиальной поверхностью</translation>
     </message>
   </context>
   <context>
@@ -70,7 +70,7 @@
     <message>
       <location filename="../../Command.cpp" line="316"/>
       <source>Approximates a sphere</source>
-      <translation>Обрисовывает сферу</translation>
+      <translation>Аппроксимирует сферой</translation>
     </message>
   </context>
   <context>
@@ -83,12 +83,12 @@
     <message>
       <location filename="../../Command.cpp" line="103"/>
       <source>Approximate B-Spline Surface…</source>
-      <translation>Обрисовать поверхность B-сплайна…</translation>
+      <translation>Аппроксимация B-сплайн-поверхностью…</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="104"/>
       <source>Approximates a B-spline surface</source>
-      <translation>Обрисовывает поверхность B-сплайна</translation>
+      <translation>Выполняет аппроксимацию B-сплайн-поверхностью</translation>
     </message>
   </context>
   <context>
@@ -101,12 +101,12 @@
     <message>
       <location filename="../../Command.cpp" line="532"/>
       <source>Wire From Mesh Boundary…</source>
-      <translation>Ломаная из границ сетки…</translation>
+      <translation>Контур из границы сетки…</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="533"/>
       <source>Creates a wire from mesh boundaries</source>
-      <translation>Создаёт ломаную из рёбер полигональной сетки</translation>
+      <translation>Строит контур по граничным рёбрам полигональной сетки</translation>
     </message>
   </context>
   <context>
@@ -119,7 +119,7 @@
     <message>
       <location filename="../../Command.cpp" line="597"/>
       <source>Poisson…</source>
-      <translation>Преобразование Пуассона…</translation>
+      <translation>Реконструкция методом Пуассона…</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="598"/>
@@ -237,8 +237,8 @@
       <translation>Расположение</translation>
     </message>
     <message>
-      <location filename="../../FitBSplineSurface.cpp" line="242"/>
       <location filename="../../FitBSplineCurve.cpp" line="152"/>
+      <location filename="../../FitBSplineSurface.cpp" line="242"/>
       <source>Fit B-spline</source>
       <translation>Разместить B-сплайн</translation>
     </message>
@@ -552,7 +552,7 @@
     <message>
       <location filename="../../SegmentationManual.ui" line="297"/>
       <source>Respect only triangles with screen-facing normals</source>
-      <translation>Принимать только треугольники с нормалями, которые направлены к экрану</translation>
+      <translation>Учитывать только треугольники с нормалями, направленными к наблюдателю</translation>
     </message>
     <message>
       <location filename="../../SegmentationManual.ui" line="287"/>
@@ -641,7 +641,7 @@
     <message>
       <location filename="../../FitBSplineCurve.ui" line="47"/>
       <source>Equidistant</source>
-      <translation>Равноотстоящие</translation>
+      <translation>Равномерная</translation>
     </message>
     <message>
       <location filename="../../FitBSplineCurve.ui" line="55"/>
@@ -729,12 +729,12 @@
     <message>
       <location filename="../../Command.cpp" line="68"/>
       <source>Approximate B-Spline Curve…</source>
-      <translation>Обрисовать поверхность B-сплайна…</translation>
+      <translation>Аппроксимация B-сплайн-кривой…</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="69"/>
       <source>Approximates a B-spline curve</source>
-      <translation>Обрисовывает поверхность B-сплайна</translation>
+      <translation>Выполняет аппроксимацию B-сплайн-кривой</translation>
     </message>
   </context>
   <context>

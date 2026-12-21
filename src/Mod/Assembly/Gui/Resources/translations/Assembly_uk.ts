@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation>Відстань Х</translation>
     </message>
@@ -170,37 +170,37 @@
       <translation>Ремінь</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>Пошкоджений зв'язок у: </translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>Редагувати з'єднання</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>Оновити збережені положення</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>Виберіть 2 елементи з 2 окремих деталей</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>Радіус 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
       <translation>Крок різьби</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
       <translation>Радіус ділильного кола</translation>
     </message>
@@ -482,6 +482,11 @@ SLOPE — крутизна переходів між 0 та H1 і H2 до 0 в �
       <translation>Приховати довідку</translation>
     </message>
     <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation type="unfinished">Frame {0}</translation>
+    </message>
+    <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
       <source>Animation</source>
       <translation>Анімація</translation>
@@ -606,6 +611,7 @@ SLOPE — крутизна переходів між 0 та H1 і H2 до 0 в �
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
       <translation>Перше посилання на з'єднання</translation>
     </message>
@@ -621,7 +627,7 @@ SLOPE — крутизна переходів між 0 та H1 і H2 до 0 в �
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
       <translation>Це зміщення прикріплення першого конектора з'єднання</translation>
     </message>
@@ -637,7 +643,7 @@ SLOPE — крутизна переходів між 0 та H1 і H2 до 0 в �
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
       <translation>Це зміщення прикріплення другого конектора з'єднання</translation>
     </message>
@@ -687,7 +693,13 @@ SLOPE — крутизна переходів між 0 та H1 і H2 до 0 в �
       <translation>Це максимальне обмеження кута між обома системами координат (між їх осями X)</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>Список посилань на компоненти, які потрібно згрупувати разом</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
       <translation>Друге посилання на з'єднання</translation>
     </message>
@@ -712,17 +724,7 @@ SLOPE — крутизна переходів між 0 та H1 і H2 до 0 в �
       <translation>Це друга відстань з'єднання. Вона використовується тільки зубчастим з'єднанням для зберігання другого радіуса.</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>Посилання {order} на з'єднання</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>Список посилань на компоненти, які потрібно згрупувати разом</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>Об'єкт для закріплення</translation>
     </message>

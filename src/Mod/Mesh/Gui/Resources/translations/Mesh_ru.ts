@@ -16,7 +16,7 @@
     <message>
       <location filename="../../Command.cpp" line="753"/>
       <source>Adds a triangle manually to a mesh</source>
-      <translation>Добавляет треугольник в сетку в ручном режиме</translation>
+      <translation>Добавляет треугольник в сетку вручную</translation>
     </message>
   </context>
   <context>
@@ -106,7 +106,7 @@
     <message>
       <location filename="../../Command.cpp" line="174"/>
       <source>Creates a boolean difference of the selected meshes</source>
-      <translation>Создаёт логическую (булеву) разницу из выбранных сеток</translation>
+      <translation>Выполняет булево вычитание выбранных сеток</translation>
     </message>
   </context>
   <context>
@@ -137,7 +137,7 @@
     <message>
       <location filename="../../Command.cpp" line="1308"/>
       <source>Evaluate Solid</source>
-      <translation>Оценить сплошность</translation>
+      <translation>Проверить твердотельность</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1309"/>
@@ -155,7 +155,7 @@
     <message>
       <location filename="../../Command.cpp" line="1082"/>
       <source>Evaluate and Repair</source>
-      <translation>Оценить и восстановить сетку</translation>
+      <translation>Анализ и восстановление сетки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1083"/>
@@ -263,12 +263,12 @@
     <message>
       <location filename="../../Command.cpp" line="557"/>
       <source>Mesh From Shape</source>
-      <translation>Сетка из фигуры</translation>
+      <translation>Сетка из формы</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="558"/>
       <source>Tessellates the selected shape to a mesh</source>
-      <translation>Создаёт полигональную сетку из выбранной фигуры</translation>
+      <translation>Выполняет тесселяцию выбранной формы для построения сетки</translation>
     </message>
   </context>
   <context>
@@ -322,7 +322,7 @@
     <message>
       <location filename="../../Command.cpp" line="260"/>
       <source>Creates a boolean intersection from the selected meshes</source>
-      <translation>Создаёт логическое (булево) пересечение из выбранных сеток</translation>
+      <translation>Выполняет булево пересечение выбранных сеток</translation>
     </message>
   </context>
   <context>
@@ -430,12 +430,12 @@
     <message>
       <location filename="../../Command.cpp" line="1224"/>
       <source>Refinement</source>
-      <translation>Улучшить</translation>
+      <translation>Уточнить сетку</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1225"/>
       <source>Refines an existing mesh</source>
-      <translation>Улучшает существующую сетку</translation>
+      <translation>Уточняет существующую сетку</translation>
     </message>
   </context>
   <context>
@@ -453,7 +453,7 @@
     <message>
       <location filename="../../Command.cpp" line="1259"/>
       <source>Marks a component to remove it from the mesh</source>
-      <translation>Пометить компонент для удаления из полигональной сетки</translation>
+      <translation>Помечает компонент для удаления из полигональной сетки</translation>
     </message>
   </context>
   <context>
@@ -489,7 +489,7 @@
     <message>
       <location filename="../../Command.cpp" line="1849"/>
       <source>Scales the selected mesh objects</source>
-      <translation>Масштабирует выбранные объекты из полигональной сетки</translation>
+      <translation>Масштабирует выбранные объекты полигональных сеток</translation>
     </message>
   </context>
   <context>
@@ -507,7 +507,7 @@
     <message>
       <location filename="../../Command.cpp" line="966"/>
       <source>Sections the mesh with the selected plane</source>
-      <translation>Разделяет сетку выбранной плоскостью</translation>
+      <translation>Строит сечение сетки выбранной плоскостью</translation>
     </message>
   </context>
   <context>
@@ -525,7 +525,7 @@
     <message>
       <location filename="../../Command.cpp" line="1680"/>
       <source>Creates new mesh segments from the mesh</source>
-      <translation>Создаёт новые сетчатые сегменты из текущей сетки</translation>
+      <translation>Создаёт новые сегменты полигональной сетки</translation>
     </message>
   </context>
   <context>
@@ -538,12 +538,12 @@
     <message>
       <location filename="../../Command.cpp" line="1716"/>
       <source>Segmentation From Best-Fit Surfaces</source>
-      <translation>Сегментировать по лучшим поверхностям</translation>
+      <translation>Сегментация по аппроксимирующим поверхностям</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1717"/>
       <source>Creates new mesh segments from the best-fit surfaces</source>
-      <translation>Создаёт новые сегменты сетки из самых подходящих поверхностей</translation>
+      <translation>Создаёт новые сегменты сетки по поверхностям наилучшего приближения</translation>
     </message>
   </context>
   <context>
@@ -597,7 +597,7 @@
     <message>
       <location filename="../../Command.cpp" line="937"/>
       <source>Trims a mesh by removing faces on one side of a selected plane</source>
-      <translation>Обрезает сетку удаляя грани с одной стороны выбранной плоскости</translation>
+      <translation>Обрезает сетку, удаляя грани с одной стороны выбранной плоскости</translation>
     </message>
   </context>
   <context>
@@ -729,7 +729,7 @@
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="666"/>
       <source>Remove non-manifolds</source>
-      <translation>Удалить однообразные</translation>
+      <translation>Удалить элементы с нарушениями топологической многообразности</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="773"/>
@@ -764,12 +764,12 @@
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="1196"/>
       <source>Repair Mesh</source>
-      <translation>Починить сетку</translation>
+      <translation>Восстановить сетку</translation>
     </message>
     <message>
       <location filename="../../RemoveComponents.cpp" line="164"/>
       <source>Delete selection</source>
-      <translation>Удалить выделение</translation>
+      <translation>Удалить выделенные элементы</translation>
     </message>
     <message>
       <location filename="../../ViewProvider.cpp" line="955"/>
@@ -809,7 +809,7 @@
     <message>
       <location filename="../../DlgDecimating.ui" line="14"/>
       <source>Decimating</source>
-      <translation>Упростить</translation>
+      <translation>Упрощение сетки</translation>
     </message>
     <message>
       <location filename="../../DlgDecimating.ui" line="20"/>
@@ -888,7 +888,7 @@
     <message>
       <location filename="../../DlgEvaluateMesh.ui" line="14"/>
       <source>Evaluate and Repair Mesh</source>
-      <translation>Оценить и восстановить полигональную сетку</translation>
+      <translation>Анализ и восстановление полигональной сетки</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateMesh.ui" line="37"/>
@@ -1029,7 +1029,7 @@
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="688"/>
       <source>Cannot remove non-manifolds</source>
-      <translation>Невозможно удалить однообразие</translation>
+      <translation>Не удаётся устранить нарушения топологической многообразности</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="728"/>
@@ -1089,13 +1089,13 @@
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="927"/>
       <source>Duplicated Faces</source>
-      <translation>Повторяющиеся Грани</translation>
+      <translation>Повторяющиеся грани</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="969"/>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="997"/>
       <source>Duplicated Points</source>
-      <translation>Повторяющиеся Точки</translation>
+      <translation>Повторяющиеся точки</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="1295"/>
@@ -1139,7 +1139,7 @@
     <message>
       <location filename="../../DlgEvaluateSettings.ui" line="14"/>
       <source>Evaluation Settings</source>
-      <translation>Параметры оценки</translation>
+      <translation>Параметры анализа</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateSettings.ui" line="20"/>
@@ -1149,7 +1149,7 @@
     <message>
       <location filename="../../DlgEvaluateSettings.ui" line="26"/>
       <source>Check for non-manifold points</source>
-      <translation>Проверить наличие точек однородности</translation>
+      <translation>Проверять наличие точек с нарушениями топологической многообразности</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateSettings.ui" line="33"/>
@@ -1313,7 +1313,7 @@
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="31"/>
       <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Tessellation&lt;/span&gt;&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;span style=" font-weight:400;"&gt;Defines the maximum deviation of the tessellated mesh to the surface. The smaller the value is the slower the render speed which results in increased detail/resolution.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Распределение (тесселяция)&lt;/span&gt;&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;span style=" font-weight:400;"&gt;Определяет максимальное отклонение от поверхности сетки сетки. Чем меньше значение — тем медленнее скорость рендеринга (отрисовки), что приводит к увеличению детализации/разрешения.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Тесселяция&lt;/span&gt;&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;span style=" font-weight:400;"&gt;Задаёт максимальное отклонение тесселированной сетки от поверхности. Чем меньше значение, тем выше детализация (разрешение), но ниже скорость отрисовки.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="34"/>
@@ -1338,12 +1338,12 @@
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="82"/>
       <source>Always export mesh as model type in 3MF format even if not a solid</source>
-      <translation>Всегда экспортировать сетку с типом "модель" в формате 3MF, даже если она не является твёрдотельной</translation>
+      <translation>Всегда экспортировать сетку в формате 3MF с типом model, даже если она не образует твёрдого тела</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="85"/>
       <source>Export 3MF files as model type</source>
-      <translation>Экспортировать 3MF файлы как тип модели</translation>
+      <translation>Экспортировать файлы 3MF с типом model</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="114"/>
@@ -1427,12 +1427,12 @@ is used when writing a file in AMF format</source>
     <message>
       <location filename="../../DlgSettingsMeshView.ui" line="356"/>
       <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;This is the smallest angle between two faces where normals get calculated to do flat shading.&lt;/p&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;If the angle between the normals of two neighbouring faces is less than the crease angle, the faces will be smoothshaded around their common edge.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Это наименьший угол между двумя гранями, при котором нормали вычисляются так, чтобы они имели плоскоское (сплошное, ровное) затенение.&lt;/p&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Если угол между нормалями двух соседних граней меньше порогового угла кривизны, грани будут иметь плавное (сглаженное) затенение вокруг их общего ребра.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Это минимальный угол между двумя гранями, при котором нормали вычисляются для плоского затенения.&lt;/p&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Если угол между нормалями двух соседних граней меньше порогового угла, затенение вдоль их общего ребра сглаживается.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMeshView.ui" line="404"/>
       <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Hint&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Defining the normals per vertex is also called &lt;span style=" font-style:italic;"&gt;Phong shading&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt; font-style:italic;"&gt;&lt;span style=" font-style:normal;"&gt;while defining the normals per face is called &lt;/span&gt;Flat shading&lt;span style=" font-style:normal;"&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Подсказка&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Определение нормалей для каждой вершины также называется &lt;span style=" font-style:italic;"&gt;Затенение Фонга&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt; font-style:italic;"&gt;&lt;span style=" font-style:normal;"&gt;в то время как определении нормалей для каждой грани называется &lt;/span&gt;Плоское затенение&lt;span style=" font-style:normal;"&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Подсказка&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Задание нормалей в вершинах соответствует &lt;span style=" font-style:italic;"&gt;затенению по Фонгу&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt; font-style:italic;"&gt;&lt;span style=" font-style:normal;"&gt;а задание нормалей для каждой грани — &lt;/span&gt;плоскому затенению&lt;span style=" font-style:normal;"&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMeshView.ui" line="359"/>
@@ -1442,7 +1442,7 @@ is used when writing a file in AMF format</source>
     <message>
       <location filename="../../DlgSettingsMeshView.ui" line="14"/>
       <source>Mesh View</source>
-      <translation>Полигональная сетка</translation>
+      <translation>Отображение сетки</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMeshView.ui" line="35"/>
@@ -1455,10 +1455,10 @@ is used when writing a file in AMF format</source>
 If not checked, it depends on the option "Enable backlight color"
 (preferences section Display -&gt; 3D View). Either the backlight color
 will be used or black.</source>
-      <translation>Нижняя сторона поверхности будет отображаться так же, как и верхняя.
-Если флажок не установлен, то это зависит от параметра "Включить цвет задней подсветки"
-(в разделе настроек Отображение -&gt; 3D-вид). 
-Будет использоваться либо цвет подсветки, либо чёрный.</translation>
+      <translation>Обратная сторона поверхности отображается так же, как лицевая.
+Если флажок снят, отображение зависит от параметра «Включить цвет контрового света»
+(раздел настроек Отображение -&gt; 3D-вид). Используется либо цвет
+контрового света, либо чёрный цвет.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMeshView.ui" line="334"/>
@@ -1469,14 +1469,13 @@ With flat shading the surface normals are not defined per vertex that leads
 to an unreal appearance for curved surfaces while using Phong shading leads
 to a smoother appearance.
 </source>
-      <translation>Если опция установлена, используется затенение Фонга, иначе — плоское затенение. 
-Затенение определяет внешний вид поверхностей.  
+      <translation>Если параметр включён, используется затенение Фонга, иначе — плоское затенение.
+Затенение определяет внешний вид поверхностей.
 
-При плоском затенении нормали поверхности не определяются 
-для каждой вершины, что приводит к нереалистичному внешнему 
-виду изогнутых поверхностей, в то время как использование 
-затенения Фонга приводит к более сглаженному внешнему виду.
- </translation>
+При плоском затенении нормали не задаются для каждой вершины,
+поэтому криволинейные поверхности выглядят неестественно. Затенение Фонга
+обеспечивает более плавное отображение.
+</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMeshView.ui" line="369"/>
@@ -1484,10 +1483,10 @@ to a smoother appearance.
 
  If face angle ≥ crease angle, facet shading is used
  If face angle &lt; crease angle, smooth shading is used</source>
-      <translation>Угол сгиба — это пороговый угол между двумя гранями.
+      <translation>Пороговый угол — предельный угол между двумя гранями.
 
- Если угол грани ≥ угла складки, используется затенение граней.
- Если угол грани &lt; угла складки, используется плавное затенение.</translation>
+ Если угол между гранями ≥ порогового угла, используется плоское затенение
+ Если угол между гранями &lt; порогового угла, используется сглаженное затенение</translation>
     </message>
   </context>
   <context>
@@ -1563,12 +1562,12 @@ to a smoother appearance.
     <message>
       <location filename="../../RemeshGmsh.cpp" line="105"/>
       <source>Frontal quad</source>
-      <translation>Фронтальный квадрант</translation>
+      <translation>Фронтальный метод для четырёхугольников</translation>
     </message>
     <message>
       <location filename="../../RemeshGmsh.cpp" line="107"/>
       <source>Quasi-structured quad</source>
-      <translation>Квазиструктурированный квадрант</translation>
+      <translation>Квазиструктурированная четырёхугольная сетка</translation>
     </message>
     <message>
       <location filename="../../RemeshGmsh.cpp" line="201"/>
@@ -1601,7 +1600,7 @@ to a smoother appearance.
     <message>
       <location filename="../../MeshEditor.cpp" line="255"/>
       <source>Cannot add triangle to avoid non-manifolds.</source>
-      <translation>Невозможно добавить треугольник для предотвращения образования не-многообразных (non-manifold) элементов.</translation>
+      <translation>Добавление треугольника невозможно: оно нарушило бы топологическую многообразность сетки.</translation>
     </message>
     <message>
       <location filename="../../MeshEditor.cpp" line="407"/>
@@ -1611,7 +1610,7 @@ to a smoother appearance.
     <message>
       <location filename="../../MeshEditor.cpp" line="408"/>
       <source>Flip Normal</source>
-      <translation>Развернуть нормали</translation>
+      <translation>Обратить нормаль</translation>
     </message>
     <message>
       <location filename="../../MeshEditor.cpp" line="409"/>
@@ -1637,7 +1636,7 @@ to a smoother appearance.
     <message>
       <location filename="../../SegmentationBestFit.cpp" line="176"/>
       <source>Surface Fit</source>
-      <translation>Градуировать поверхность</translation>
+      <translation>Аппроксимация поверхности</translation>
     </message>
     <message>
       <location filename="../../SegmentationBestFit.cpp" line="183"/>
@@ -1792,7 +1791,7 @@ to a smoother appearance.
     <message>
       <location filename="../../RemoveComponents.ui" line="208"/>
       <source>Respect only triangles with screen-facing normals</source>
-      <translation>Принимать только треугольники с нормалями, которые обращены к экрану</translation>
+      <translation>Учитывать только треугольники с нормалями, направленными к наблюдателю</translation>
     </message>
     <message>
       <location filename="../../RemoveComponents.ui" line="96"/>
@@ -1867,12 +1866,12 @@ to a smoother appearance.
     <message>
       <location filename="../../Segmentation.ui" line="109"/>
       <source>Tolerance (flat)</source>
-      <translation>Допуск (плоскостной)</translation>
+      <translation>Допуск (плоские участки)</translation>
     </message>
     <message>
       <location filename="../../Segmentation.ui" line="126"/>
       <source>Tolerance (curved)</source>
-      <translation>Допуск (кривизны)</translation>
+      <translation>Допуск (криволинейные участки)</translation>
     </message>
     <message>
       <location filename="../../Segmentation.ui" line="235"/>
@@ -1947,7 +1946,7 @@ to a smoother appearance.
     <message>
       <location filename="../../SegmentationBestFit.cpp" line="380"/>
       <source>Normal</source>
-      <translation>Обычный (либо Нормаль)</translation>
+      <translation>Нормаль</translation>
     </message>
     <message>
       <location filename="../../SegmentationBestFit.cpp" line="405"/>
@@ -1987,12 +1986,12 @@ to a smoother appearance.
     <message>
       <location filename="../../Selection.ui" line="53"/>
       <source>Accept only visible triangles</source>
-      <translation>Принимать только видимые треугольники</translation>
+      <translation>Учитывать только видимые треугольники</translation>
     </message>
     <message>
       <location filename="../../Selection.ui" line="63"/>
       <source>Accept only triangles with screen-facing normals</source>
-      <translation>Принимать только треугольники с нормалями, которые обращены к экрану</translation>
+      <translation>Учитывать только треугольники с нормалями, направленными к наблюдателю</translation>
     </message>
     <message>
       <location filename="../../Selection.cpp" line="87"/>
@@ -2070,7 +2069,7 @@ Visit https://openscad.org/ to install it.</source>
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="1345"/>
       <source>Evaluate &amp; Repair Mesh</source>
-      <translation>Оценить и восстановить сетку</translation>
+      <translation>Анализ и восстановление сетки</translation>
     </message>
   </context>
   <context>
@@ -2113,7 +2112,7 @@ Visit https://openscad.org/ to install it.</source>
       <location filename="../../Command.cpp" line="362"/>
       <location filename="../../Command.cpp" line="429"/>
       <source>Alias Mesh</source>
-      <translation>Псевдоним сетки</translation>
+      <translation>Сетка Alias</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="363"/>
@@ -2231,7 +2230,7 @@ Visit https://openscad.org/ to install it.</source>
     <message>
       <location filename="../../Command.cpp" line="1592"/>
       <source>Fill holes with maximum number of edges</source>
-      <translation>Заполнить отверстия максимальным числом рёбер</translation>
+      <translation>Заполнить отверстия с числом рёбер не более</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1865"/>
@@ -2264,15 +2263,15 @@ Visit https://openscad.org/ to install it.</source>
       <translation>Отображать цвета</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1701"/>
       <location filename="../../ViewProviderCurvature.cpp" line="475"/>
+      <location filename="../../ViewProvider.cpp" line="1701"/>
       <source>Leave Info Mode</source>
       <translation>Выйти из информационного режима</translation>
     </message>
     <message>
       <location filename="../../ViewProvider.cpp" line="1745"/>
       <source>Mesh: %1</source>
-      <translation>Мешей: %1</translation>
+      <translation>Сетка: %1</translation>
     </message>
     <message>
       <location filename="../../ViewProvider.cpp" line="1748"/>
@@ -2287,7 +2286,7 @@ Visit https://openscad.org/ to install it.</source>
     <message>
       <location filename="../../ViewProvider.cpp" line="1758"/>
       <source>Neighbours: &lt;%1, %2, %3&gt;</source>
-      <translation>Соседние: &lt;%1, %2, %3&gt;</translation>
+      <translation>Соседние грани: &lt;%1, %2, %3&gt;</translation>
     </message>
     <message>
       <location filename="../../ViewProvider.cpp" line="1764"/>
@@ -2370,7 +2369,7 @@ Visit https://openscad.org/ to install it.</source>
     <message>
       <location filename="../../Workbench.cpp" line="47"/>
       <source>Cutting</source>
-      <translation>Резание</translation>
+      <translation>Обрезка</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="48"/>
@@ -2390,7 +2389,7 @@ Visit https://openscad.org/ to install it.</source>
     <message>
       <location filename="../../Workbench.cpp" line="51"/>
       <source>Mesh Cutting</source>
-      <translation>Резка полигональной сетки</translation>
+      <translation>Обрезка полигональных сеток</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="52"/>
@@ -2408,7 +2407,7 @@ Visit https://openscad.org/ to install it.</source>
     <message>
       <location filename="../../../Init.py" line="19"/>
       <source>STL Mesh</source>
-      <translation>STL полигональная сетка</translation>
+      <translation>Полигональная сетка STL</translation>
     </message>
     <message>
       <location filename="../../../Init.py" line="20"/>
@@ -2425,7 +2424,7 @@ Visit https://openscad.org/ to install it.</source>
       <location filename="../../../Init.py" line="27"/>
       <source>Object File Format Mesh</source>
       <extracomment>Translation note: "Object File Format" is the official name and should not be translated</extracomment>
-      <translation>Полигональная сетка в формате Object File Format</translation>
+      <translation>Полигональная сетка в формате OBJ</translation>
     </message>
   </context>
 </TS>

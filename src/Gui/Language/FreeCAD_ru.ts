@@ -26,10 +26,10 @@
       <translation>Положение</translation>
     </message>
     <message>
-      <location filename="../propertyeditor/PropertyItem.cpp" line="3014"/>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="376"/>
+      <location filename="../propertyeditor/PropertyItem.cpp" line="3014"/>
       <source>Enum</source>
-      <translation>Перечисления</translation>
+      <translation>Перечисление</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyModel.cpp" line="274"/>
@@ -47,7 +47,7 @@
     <message>
       <location filename="../CommandTest.cpp" line="706"/>
       <source>Runs test cases to verify console messages</source>
-      <translation>Запускает тесты для проверки вывода сообщений на консоль</translation>
+      <translation>Запускает тесты для проверки сообщений консоли</translation>
     </message>
   </context>
   <context>
@@ -98,14 +98,14 @@
       <translation>Импорт всех ссылок</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="839"/>
+      <location filename="../CommandStd.cpp" line="838"/>
       <source>Insert text document</source>
       <translation>Вставить текстовый документ</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1071"/>
+      <location filename="../CommandStd.cpp" line="1070"/>
       <source>Create Annotation Label</source>
-      <translation>Создать метку аннотации </translation>
+      <translation>Создать надпись аннотации</translation>
     </message>
     <message>
       <location filename="../CommandStructure.cpp" line="64"/>
@@ -134,9 +134,9 @@
     </message>
     <message>
       <location filename="../Transform.cpp" line="108"/>
+      <location filename="../ViewProviderAnnotation.cpp" line="514"/>
       <location filename="../TaskTransform.cpp" line="152"/>
       <location filename="../TaskTransform.cpp" line="1069"/>
-      <location filename="../ViewProviderAnnotation.cpp" line="514"/>
       <source>Transform</source>
       <translation>Переместить</translation>
     </message>
@@ -146,8 +146,8 @@
       <translation>Переключить элементы массива</translation>
     </message>
     <message>
-      <location filename="../TaskView/TaskImage.cpp" line="342"/>
       <location filename="../TaskView/TaskOrientation.cpp" line="66"/>
+      <location filename="../TaskView/TaskImage.cpp" line="342"/>
       <source>Edit image</source>
       <translation>Редактировать изображение</translation>
     </message>
@@ -159,7 +159,7 @@
     <message>
       <location filename="../CommandFeat.cpp" line="209"/>
       <source>Toggle freeze</source>
-      <translation>Переключить заморозку</translation>
+      <translation>Переключить состояние заморозки</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="259"/>
@@ -184,12 +184,12 @@
     <message>
       <location filename="../CommandView.cpp" line="1139"/>
       <source>Toggle Selectability</source>
-      <translation>Переключить выделяемость</translation>
+      <translation>Переключить возможность выделения</translation>
     </message>
     <message>
       <location filename="../TaskElementColors.cpp" line="202"/>
       <source>Set colors</source>
-      <translation>Задайте цвета </translation>
+      <translation>Задать цвета</translation>
     </message>
   </context>
   <context>
@@ -285,7 +285,7 @@
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="22"/>
       <source>Global sensitivity</source>
-      <translation>Глобальная чувствительность</translation>
+      <translation>Общая чувствительность</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="54"/>
@@ -295,12 +295,12 @@
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="72"/>
       <source>Enable translations</source>
-      <translation>Включить переводы</translation>
+      <translation>Разрешить линейные перемещения</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="82"/>
       <source>Enable rotations</source>
-      <translation>Включить вращения</translation>
+      <translation>Разрешить вращение</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="107"/>
@@ -350,7 +350,7 @@ The property of this object will refer to the property of the Variable Set.</sou
     <message>
       <location filename="../Dialogs/DlgExpressionInput.ui" line="187"/>
       <source>Store in Variable Set…</source>
-      <translation>Сохранить в Наборе переменных…</translation>
+      <translation>Сохранить в наборе переменных…</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.ui" line="260"/>
@@ -401,7 +401,7 @@ The property of this object will refer to the property of the Variable Set.</sou
     <message>
       <location filename="../Application.h" line="302"/>
       <source>The object will be edited using the mode defined internally to be the most appropriate for the object type</source>
-      <translation>Объект будет отредактирован с помощью режима, определяемого внутри наиболее подходящего для типа объекта</translation>
+      <translation>Объект редактируется в режиме, который внутренне определён как наиболее подходящий для его типа</translation>
     </message>
     <message>
       <location filename="../Application.h" line="310"/>
@@ -411,7 +411,7 @@ The property of this object will refer to the property of the Variable Set.</sou
     <message>
       <location filename="../Application.h" line="319"/>
       <source>Cu&amp;tting</source>
-      <translation>&amp;Обрезка</translation>
+      <translation>&amp;Отсечение</translation>
     </message>
     <message>
       <location filename="../Application.h" line="328"/>
@@ -421,17 +421,17 @@ The property of this object will refer to the property of the Variable Set.</sou
     <message>
       <location filename="../Application.h" line="329"/>
       <source>The object will have the color of its individual faces editable with the Appearance per Face command</source>
-      <translation>Цвет отдельных граней объекта можно изменить с помощью команды Внешний вид грани</translation>
+      <translation>Цвет отдельных граней объекта можно редактировать командой «Внешний вид отдельных граней»</translation>
     </message>
     <message>
       <location filename="../Application.h" line="311"/>
       <source>The object will have its placement editable with the Std TransformManip command</source>
-      <translation>Объекта будет иметь размещение, редактируемое с помощью стандартной команды Переместить (TransformManip)</translation>
+      <translation>Размещение объекта можно редактировать стандартной командой Std TransformManip</translation>
     </message>
     <message>
       <location filename="../Application.h" line="320"/>
       <source>This edit mode is implemented as available but currently does not seem to be used by any object</source>
-      <translation>Этот режим редактирования реализован как доступный, но в настоящее время он не используется ни одним объектом</translation>
+      <translation>Этот режим редактирования доступен, но, по-видимому, пока не используется ни одним объектом</translation>
     </message>
   </context>
   <context>
@@ -506,7 +506,7 @@ The property of this object will refer to the property of the Variable Set.</sou
     <message>
       <location filename="../Assistant.cpp" line="95"/>
       <source>%1 help files not found (%2). You might need to install the %1 documentation package.</source>
-      <translation>%1 файлов справки не найдено (%2). Возможно, Вам необходимо установить пакет документации %1.</translation>
+      <translation>Файлы справки %1 не найдены (%2). Возможно, потребуется установить пакет документации %1.</translation>
     </message>
     <message>
       <location filename="../Assistant.cpp" line="132"/>
@@ -670,7 +670,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgAbout.cpp" line="338"/>
       <source>FreeCAD would not be possible without the contributions of:</source>
-      <translation>FreeCAD не был бы возможен без вклада следующих людей:</translation>
+      <translation>FreeCAD был бы невозможен без вклада:</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAbout.cpp" line="339"/>
@@ -721,7 +721,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.cpp" line="242"/>
       <source>The cache directory %1 exceeds the size of %2.</source>
-      <translation>Каталог временных файлов %1 превышает размер %2.</translation>
+      <translation>Размер каталога кэша %1 превышает %2.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.cpp" line="244"/>
@@ -731,7 +731,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.cpp" line="245"/>
       <source>Warning: Make sure that this is the only running %1 instance and that no documents are opened as this may result into data loss!</source>
-      <translation>Предупреждение: Пожалуйста, убедитесь, что это единственный запущенный экземпляр %1 и что ни один документ не открыт, так как это может привести к потере данных!</translation>
+      <translation>Предупреждение: убедитесь, что запущен только один экземпляр %1 и все документы закрыты. В противном случае возможна потеря данных!</translation>
     </message>
   </context>
   <context>
@@ -810,7 +810,7 @@ while doing a left or right click and move the mouse up or down</source>
       <location filename="../Clipping.ui" line="100"/>
       <location filename="../Clipping.ui" line="145"/>
       <source>Flip</source>
-      <translation>Разворот</translation>
+      <translation>Обратить направление</translation>
     </message>
     <message>
       <location filename="../Clipping.ui" line="65"/>
@@ -825,7 +825,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Clipping.ui" line="155"/>
       <source>Custom Clipping Direction</source>
-      <translation>Пользовательское направление обрезки</translation>
+      <translation>Произвольное направление отсечения</translation>
     </message>
     <message>
       <location filename="../Clipping.ui" line="190"/>
@@ -1110,7 +1110,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgCreateNewPreferencePackImp.cpp" line="195"/>
       <source>A preference pack with that name already exists. Overwrite it?</source>
-      <translation>Пакет настроек с таким именем уже существует. Перезаписать?</translation>
+      <translation>Набор настроек с таким именем уже существует. Перезаписать?</translation>
     </message>
   </context>
   <context>
@@ -1118,7 +1118,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="14"/>
       <source>Macros</source>
-      <translation>Макрос</translation>
+      <translation>Макросы</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="23"/>
@@ -1128,7 +1128,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="60"/>
       <source>Macro</source>
-      <translation>Макрокоманда</translation>
+      <translation>Макрос</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="67"/>
@@ -1143,7 +1143,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="81"/>
       <source>Status text</source>
-      <translation>Текст состояния</translation>
+      <translation>Текст строки состояния</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="88"/>
@@ -1191,7 +1191,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="83"/>
       <source>Macros</source>
-      <translation>Макрос</translation>
+      <translation>Макросы</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="212"/>
@@ -1523,17 +1523,17 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgMacroExecute.ui" line="92"/>
       <source>Case-insensitive search for filenames, regular expressions supported</source>
-      <translation>Поиск по именам файлов без учета регистра, поддерживаются регулярные выражения</translation>
+      <translation>Поиск по именам файлов без учёта регистра с поддержкой регулярных выражений</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMacroExecute.ui" line="14"/>
       <source>Execute Macro</source>
-      <translation>Выполнить макрокоманду</translation>
+      <translation>Выполнить макрос</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMacroExecute.ui" line="55"/>
       <source>Macro Name</source>
-      <translation>Имя макрокоманды</translation>
+      <translation>Имя макроса</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMacroExecute.ui" line="85"/>
@@ -1689,9 +1689,9 @@ This file already exists.</source>
 
 Note: your changes will be applied when you next switch workbenches
 </source>
-      <translation>Это поможет вам настроить этот макрос в настраиваемой глобальной панели инструментов.  Инструкции будут отображаться красным шрифтом в диалоговом окне.
+      <translation>Мастер поможет добавить этот макрос на пользовательскую глобальную панель инструментов. Инструкции будут выделены красным цветом в диалоговом окне.
 
-Примечание: ваши изменения будут применены при следующем переключении верстаков
+Примечание: изменения вступят в силу при следующем переключении верстака
 </translation>
     </message>
     <message>
@@ -1717,7 +1717,7 @@ Note: your changes will be applied when you next switch workbenches
     <message>
       <location filename="../Dialogs/DlgMacroExecuteImp.cpp" line="479"/>
       <source>Read-Only</source>
-      <translation>Только чтение</translation>
+      <translation>Только для чтения</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMacroExecuteImp.cpp" line="499"/>
@@ -1827,7 +1827,7 @@ Perhaps a file permission error?</source>
       <location filename="../Dialogs/DlgMacroRecordImp.cpp" line="114"/>
       <location filename="../Dialogs/DlgMacroRecordImp.cpp" line="144"/>
       <source>Macro Recorder</source>
-      <translation>Макрос рекордер</translation>
+      <translation>Запись макросов</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMacroRecordImp.cpp" line="105"/>
@@ -1857,7 +1857,7 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMacroRecordImp.cpp" line="191"/>
       <source>Choose Macro Directory</source>
-      <translation>Выберите директорию макроса</translation>
+      <translation>Выберите каталог макросов</translation>
     </message>
   </context>
   <context>
@@ -1870,7 +1870,7 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="179"/>
       <source>Defines how much light passes through an object, making it partially or fully see-through</source>
-      <translation>Определяет, сколько света проходит через объект, делая его частично или полностью прозрачным. </translation>
+      <translation>Определяет, сколько света проходит через объект, делая его частично или полностью прозрачным</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="192"/>
@@ -1895,7 +1895,7 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="50"/>
       <source>Defines the base color of a surface when illuminated by light. It represents how the object scatters light evenly in all directions, independent of the viewer’s angle. This property will influence the material color the most.</source>
-      <translation>Определяет базовый цвет поверхности при освещении. Он показывает, как объект равномерно рассеивает свет во всех направлениях, независимо от угла обзора. Это свойство оказывает наибольшее влияние на цвет материала. </translation>
+      <translation>Определяет основной цвет освещённой поверхности, то есть цвет света, равномерно рассеиваемого во всех направлениях независимо от угла наблюдения. Это свойство сильнее всего влияет на цвет материала.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="57"/>
@@ -1905,7 +1905,7 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="60"/>
       <source>Defines the size and sharpness of specular highlights on a surface. Higher values produce small, sharp highlights, while lower values create broad, soft highlights. Note that the highlight intensity is defined by specular color.</source>
-      <translation>Определяет размер и резкость зеркальной подсветки на поверхности. Более высокие значения дают малые, острые подсветки, а низкие значения создают широкие, мягкие подсветки. Обратите внимание, что интенсивность подсветки определяется зеркальностью цвета.</translation>
+      <translation>Определяет размер и резкость зеркальных бликов на поверхности. Большие значения дают мелкие резкие блики, меньшие — широкие мягкие блики. Интенсивность бликов определяется цветом зеркального отражения.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="80"/>
@@ -1920,7 +1920,7 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="90"/>
       <source>Defines the color of a surface under indirect, uniform lighting, representing how it appears when illuminated only by ambient light in a scene, without directional light, shading, or highlights</source>
-      <translation>Определяет цвет поверхности при непрямом и равномерном освещении, отображая ее внешний вид при рассеянном освещении сцены, без направленного света, теней и бликов</translation>
+      <translation>Определяет цвет поверхности при непрямом равномерном освещении, то есть её внешний вид при освещении только фоновым светом сцены, без направленного света, затенения и бликов</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="126"/>
@@ -1940,7 +1940,7 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="149"/>
       <source>Changes all values to default values</source>
-      <translation>Изменяет все значения на значения по умолчанию</translation>
+      <translation>Восстанавливает значения всех параметров по умолчанию</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="166"/>
@@ -1950,7 +1950,7 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="169"/>
       <source>Defines the color of a surface that appears to emit as if it were a light source, independent of external lighting, making the object look self-illuminated. Set to black to have no emissive color.</source>
-      <translation>Определяет цвет поверхности, которая отображается как источник света, независимо от внешнего освещения, делая объект светоизлучающим. Установите на чёрный, чтобы свечения не было.</translation>
+      <translation>Определяет цвет собственного свечения поверхности независимо от внешнего освещения, создавая впечатление, что объект излучает свет. Чёрный цвет отключает собственное свечение.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="176"/>
@@ -2342,12 +2342,12 @@ Specify another directory.</source>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="142"/>
       <source>Unit system</source>
-      <translation>Система измерения</translation>
+      <translation>Система единиц измерения</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="159"/>
       <source>Created &amp;by</source>
-      <translation>Создано</translation>
+      <translation>&amp;Автор</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="182"/>
@@ -2362,12 +2362,12 @@ Specify another directory.</source>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="231"/>
       <source>Last &amp;modification date</source>
-      <translation>Дата последнего изменения</translation>
+      <translation>Дата последнего &amp;изменения</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="257"/>
       <source>Com&amp;pany</source>
-      <translation>Организация</translation>
+      <translation>&amp;Организация</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformation.ui" line="280"/>
@@ -2452,13 +2452,13 @@ Specify another directory.</source>
       <location filename="../Dialogs/DlgProjectUtility.cpp" line="62"/>
       <location filename="../Dialogs/DlgProjectUtility.cpp" line="79"/>
       <source>Empty Source</source>
-      <translation>Пустой источник</translation>
+      <translation>Не указан источник</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectUtility.cpp" line="67"/>
       <location filename="../Dialogs/DlgProjectUtility.cpp" line="83"/>
       <source>Empty Destination</source>
-      <translation>Куда?</translation>
+      <translation>Не указано назначение</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectUtility.cpp" line="103"/>
@@ -2503,12 +2503,12 @@ Specify another directory.</source>
     <message>
       <location filename="../Dialogs/DlgRevertToBackupConfig.ui" line="14"/>
       <source>Revert to Backup Config</source>
-      <translation>Вернуться к конфигурации из Резервной копии</translation>
+      <translation>Восстановить конфигурацию из резервной копии</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgRevertToBackupConfig.ui" line="26"/>
       <source>WARNING: this process will undo any preference changes made since the specified date, and will also reset your recent files and Macros to their state on that date.</source>
-      <translation>ВНИМАНИЕ: этот процесс отменит все изменения настроек, внесённые после указанной даты, а также сбросит ваши недавние файлы и макросы до состояния на эту дату.</translation>
+      <translation>ВНИМАНИЕ: будут отменены все изменения настроек после указанной даты, а списки недавних файлов и макросов будут восстановлены до состояния на эту дату.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgRevertToBackupConfig.ui" line="52"/>
@@ -2559,7 +2559,7 @@ Specify another directory.</source>
     <message>
       <location filename="../Dialogs/DlgRunExternal.ui" line="138"/>
       <source>Help</source>
-      <translation>Помощь</translation>
+      <translation>Справка</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgRunExternal.cpp" line="127"/>
@@ -2593,7 +2593,7 @@ lower right corner within opened files</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="107"/>
       <source>Axis letter and FPS counter color</source>
-      <translation>Буква оси и цвет счетчика FPS</translation>
+      <translation>Цвет обозначений осей и счётчика FPS</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="131"/>
@@ -2696,7 +2696,7 @@ will be shown at the lower left corner in opened files</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="442"/>
       <source>Render types of transparent objects</source>
-      <translation>Типы отрисовки прозрачных объектов</translation>
+      <translation>Способы отрисовки прозрачных объектов</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="452"/>
@@ -2727,12 +2727,13 @@ will be shown at the lower left corner in opened files</source>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="74"/>
       <source>Size of main coordinate system representation
 in the corner in % of height/width of the viewport</source>
-      <translation>Размер отображения основной системы координат в углу, выраженный в % от соотношения высоты/ширины окна просмотра</translation>
+      <translation>Размер обозначения основной системы координат в углу
+в процентах от высоты/ширины области просмотра</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="100"/>
       <source>Letter color</source>
-      <translation>Цвет буквы</translation>
+      <translation>Цвет буквенных обозначений</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="286"/>
@@ -2744,7 +2745,7 @@ Changing this option requires a restart of the application.</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="386"/>
       <source>Method of multisample anti-aliasing</source>
-      <translation>Метод многократного сглаживания</translation>
+      <translation>Метод многовыборочного сглаживания (MSAA)</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="478"/>
@@ -2797,7 +2798,7 @@ remember to report this setting as enabled when seeking support.</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="314"/>
       <source>Force use of OpenGL VBO (Vertex Buffer Object)</source>
-      <translation>Принудительно использовать OpenGL VBO (объект вершинного буфера)</translation>
+      <translation>Принудительно использовать OpenGL VBO (объекты буферов вершин)</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="406"/>
@@ -2810,12 +2811,12 @@ bounding box size of the 3D object that is currently displayed.</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="501"/>
       <source>Datum size</source>
-      <translation>Опорный размер</translation>
+      <translation>Размер опорной геометрии</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="514"/>
       <source>Size of core datum objects</source>
-      <translation>Базовые размеры опорных объектов</translation>
+      <translation>Размер базовых объектов опорной геометрии</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="517"/>
@@ -2856,7 +2857,7 @@ Set to 0 to redraw as fast as the graphics driver allows.</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="631"/>
       <source>Objects will be in orthographic projection</source>
-      <translation>Объекты будут отображаться в ортографической проекции</translation>
+      <translation>Объекты отображаются в ортогональной проекции</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="615"/>
@@ -2913,17 +2914,17 @@ Set to 0 to redraw as fast as the graphics driver allows.</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DViewImp.cpp" line="191"/>
       <source>20px</source>
-      <translation>20 пикс</translation>
+      <translation>20 пикс.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DViewImp.cpp" line="192"/>
       <source>25px</source>
-      <translation>25 пикс</translation>
+      <translation>25 пикс.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DViewImp.cpp" line="193"/>
       <source>30px</source>
-      <translation>30 пикс</translation>
+      <translation>30 пикс.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DViewImp.cpp" line="248"/>
@@ -2946,7 +2947,7 @@ Set to 0 to redraw as fast as the graphics driver allows.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.ui" line="42"/>
       <source>Browse cache directory</source>
-      <translation>Просмотр директории временных файлов</translation>
+      <translation>Открыть каталог кэша</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.ui" line="20"/>
@@ -2996,7 +2997,7 @@ Set to 0 to redraw as fast as the graphics driver allows.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.ui" line="119"/>
       <source>Cache size limit</source>
-      <translation>Ограничение размера временных файлов</translation>
+      <translation>Предельный размер кэша</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.ui" line="164"/>
@@ -3006,7 +3007,7 @@ Set to 0 to redraw as fast as the graphics driver allows.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.cpp" line="55"/>
       <source>Notify the user if the cache size exceeds the specified limit</source>
-      <translation>Уведомить пользователя, если размер временных файлов превышает установленное ограничение</translation>
+      <translation>Уведомлять пользователя, если размер кэша превышает заданный предел</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsCacheDirectory.cpp" line="57"/>
@@ -3034,17 +3035,17 @@ Set to 0 to redraw as fast as the graphics driver allows.</source>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="32"/>
       <source>&amp;Gradient</source>
-      <translation>Градиент:</translation>
+      <translation>&amp;Градиент</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="43"/>
       <source>Red-yellow-green-cyan-blue</source>
-      <translation>Красный-желтый-зеленый-голубой-синий</translation>
+      <translation>Красный-жёлтый-зелёный-голубой-синий</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="48"/>
       <source>Blue-cyan-green-yellow-red</source>
-      <translation>Синий-голубой-зеленый-желтый-красный</translation>
+      <translation>Синий-голубой-зелёный-жёлтый-красный</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="53"/>
@@ -3054,7 +3055,7 @@ Set to 0 to redraw as fast as the graphics driver allows.</source>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="58"/>
       <source>Black-white</source>
-      <translation>Черно-белый</translation>
+      <translation>Чёрно-белый</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="85"/>
@@ -3138,22 +3139,22 @@ will be displayed with transparency</source>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="196"/>
       <source>Ma&amp;ximum</source>
-      <translation>Максимум</translation>
+      <translation>Ма&amp;ксимум</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="241"/>
       <source>&amp;Labels</source>
-      <translation>&amp;Метки</translation>
+      <translation>&amp;Подписи</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="267"/>
       <source>Mi&amp;nimum</source>
-      <translation>Минимум</translation>
+      <translation>Ми&amp;нимум</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="296"/>
       <source>&amp;Decimals</source>
-      <translation>&amp;Десятичные</translation>
+      <translation>Знаки после &amp;запятой</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsColorGradient.ui" line="257"/>
@@ -3195,7 +3196,7 @@ besides the color bar</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="20"/>
       <source>General</source>
-      <translation>Главный</translation>
+      <translation>Общие</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="152"/>
@@ -3272,22 +3273,22 @@ besides the color bar</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="65"/>
       <source>Maximum undo/redo steps</source>
-      <translation>Максимум шагов отмен/повторов</translation>
+      <translation>Максимальное число шагов отмены и повтора</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="72"/>
       <source>How many undo/redo steps should be recorded</source>
-      <translation>Сколько шагов отмены/повтора следует записывать</translation>
+      <translation>Количество сохраняемых шагов отмены и повтора</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="103"/>
       <source>This experimental feature allows more responsive GUI while recomputing features.</source>
-      <translation>Эта экспериментальная функция позволяет быстрее реагировать графическому интерфейсу при перерасчете.</translation>
+      <translation>Эта экспериментальная функция повышает отзывчивость графического интерфейса при пересчёте операций моделирования.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="106"/>
       <source>Enables async document recomputation</source>
-      <translation>Включить асинхронный перерасчет документов</translation>
+      <translation>Включить асинхронный пересчёт документов</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="122"/>
@@ -3316,8 +3317,8 @@ Common sizes are 128, 256 and 512.</source>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="412"/>
       <source>If there is a recovery file available, the application will
 automatically run a file recovery when it is started</source>
-      <translation>Если файл восстановления доступен приложение 
-автоматически выполнит восстановление при его запуске</translation>
+      <translation>При наличии файла восстановления приложение
+автоматически выполняет восстановление при запуске</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="448"/>
@@ -3332,7 +3333,7 @@ automatically run a file recovery when it is started</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="472"/>
       <source>Save auto-recovery information every</source>
-      <translation>Автосохранение каждые</translation>
+      <translation>Сохранять данные автовосстановления каждые</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="529"/>
@@ -3354,7 +3355,7 @@ get date suffix according to the specified format</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="571"/>
       <source>Suppresses the version mismatch warning when saving files created with an older FreeCAD version</source>
-      <translation>Убирает предупреждение о несоответствиях версии, при сохранении файлов, созданных в более старой версией FreeCAD</translation>
+      <translation>Отключает предупреждение о несовпадении версий при сохранении файлов, созданных в более ранней версии FreeCAD</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="574"/>
@@ -3539,7 +3540,7 @@ You can also use the form: John Doe &lt;john@doe.com&gt;</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocumentImp.cpp" line="119"/>
       <source>Warning: The format '%1' produces '%2' which contains invalid characters. They will be replaced with '-' when saving.</source>
-      <translation>Предупреждение: формат «%1» дает результат «%2», содержащий недопустимые символы. При сохранении они будут заменены на «-».</translation>
+      <translation>Предупреждение: формат «%1» даёт результат «%2», содержащий недопустимые символы. При сохранении они заменяются на «-».</translation>
     </message>
   </context>
   <context>
@@ -3711,12 +3712,12 @@ You can also use the form: John Doe &lt;john@doe.com&gt;</source>
     <message>
       <location filename="../Dialogs/DlgSettingsImageImp.cpp" line="58"/>
       <source>Framebuffer (custom)</source>
-      <translation>Видеобуфер (пользовательский)</translation>
+      <translation>Буфер кадра (заданный размер)</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgSettingsImageImp.cpp" line="59"/>
       <source>Framebuffer (as is)</source>
-      <translation>Видеобуфер (как есть)</translation>
+      <translation>Буфер кадра (без изменений)</translation>
     </message>
   </context>
   <context>
@@ -3754,12 +3755,12 @@ You can also use the form: John Doe &lt;john@doe.com&gt;</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsMacro.ui" line="69"/>
       <source>Macro Path</source>
-      <translation>Путь к макросу </translation>
+      <translation>Путь к макросам</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsMacro.ui" line="109"/>
       <source>Gui Commands</source>
-      <translation>Команды в графическом интерфейсе</translation>
+      <translation>Команды графического интерфейса</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsMacro.ui" line="130"/>
@@ -3938,7 +3939,7 @@ You can also use the form: John Doe &lt;john@doe.com&gt;</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="298"/>
       <source>Color and transparency</source>
-      <translation>Цвета и прозрачность</translation>
+      <translation>Цвет и прозрачность</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="311"/>
@@ -4032,7 +4033,7 @@ Some navigation styles (OpenInventor, Gesture, OpenSCAD) require Ctrl+LMB instea
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="535"/>
       <source>Rotations in 3D will use current cursor position as center for rotation</source>
-      <translation>Вращение в 3D виде будет использовать текущую позицию курсора как центр вращения</translation>
+      <translation>При вращении в 3D-виде текущее положение указателя используется как центр вращения</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="542"/>
@@ -4095,7 +4096,7 @@ Ctrl + прокрутка (Cmd на macOS) изменяет масштаб.
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="808"/>
       <source>Enable spinning animations that are used in some navigation styles after dragging</source>
-      <translation>Включает анимацию вращения, которая используется в некоторых стилях навигации после перетаскивания</translation>
+      <translation>Включает анимацию вращения после перетаскивания в поддерживающих её стилях навигации</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="811"/>
@@ -4105,7 +4106,7 @@ Ctrl + прокрутка (Cmd на macOS) изменяет масштаб.
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="795"/>
       <source>Duration of navigation animations that have a fixed duration</source>
-      <translation>Продолжительность навигационных анимаций, имеющих фиксированную продолжительность</translation>
+      <translation>Длительность анимаций навигации с фиксированным временем выполнения</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="764"/>
@@ -4221,7 +4222,8 @@ Zoom step of '1' means a factor of 7.5 for every zoom step.</source>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="719"/>
       <source>Prevents view tilting when pinch-zooming.
 Mouse tilting is not disabled by this setting.</source>
-      <translation>Предотвращает наклонения при масштабировании двумя пальцами. Влияет только на стиль навигации жестами. Эта настройка не выключает наклонение мышью.</translation>
+      <translation>Предотвращает наклон вида при масштабировании жестом сведения или разведения пальцев.
+Наклон с помощью мыши не отключается.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="723"/>
@@ -4286,7 +4288,7 @@ Mouse tilting is not disabled by this setting.</source>
       <location filename="../PreferencePages/DlgSettingsNavigation.cpp" line="234"/>
       <location filename="../PreferencePages/DlgSettingsNavigation.cpp" line="271"/>
       <source>Custom</source>
-      <translation>Произвольный</translation>
+      <translation>Произвольно</translation>
     </message>
   </context>
   <context>
@@ -4341,7 +4343,7 @@ horizontal space in Python console</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsPythonConsole.ui" line="91"/>
       <source>The interval in milliseconds at which the profiler runs when there is Python code running (to keep the GUI responding). Set to 0 to disable.</source>
-      <translation>Интервал в миллисекундах, при котором профайлер запускается, когда запускается код Python (для поддержания соответствия GUI). Установите значение 0 для отключения.</translation>
+      <translation>Интервал в миллисекундах, с которым профилировщик запускается во время выполнения кода Python для сохранения отзывчивости графического интерфейса. Задайте 0 для отключения.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsPythonConsole.ui" line="125"/>
@@ -4361,7 +4363,7 @@ horizontal space in Python console</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsPythonConsole.ui" line="144"/>
       <source>Used for package installation with pip and debugging with debugpy. Autodetected if needed and not specified.</source>
-      <translation>Используется для установки пакетов с помощью pip и отладки с помощью debugpy. Определяется автоматически, если необходимо, и не указывается.</translation>
+      <translation>Используется для установки пакетов через pip и отладки через debugpy. При необходимости определяется автоматически, если путь не задан.</translation>
     </message>
   </context>
   <context>
@@ -4379,7 +4381,7 @@ horizontal space in Python console</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="26"/>
       <source>The color used for highlighting selected objects in the 3D view</source>
-      <translation>Цвет, используемый для подсветки выделенных объектов в 3D виде</translation>
+      <translation>Цвет подсветки выделенных объектов в 3D-виде</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="70"/>
@@ -4397,12 +4399,12 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="131"/>
       <source>The color used for highlighting preselected objects in the 3D view</source>
-      <translation>Цвет, используемый для подсветки предварительно выбранных объектов в 3D виде</translation>
+      <translation>Цвет подсветки предварительно выделенных объектов в 3D-виде</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="160"/>
       <source>Enable preselection, highlighted with specified color</source>
-      <translation>Включает предварительный выбор, с подсветкой указанным цветом</translation>
+      <translation>Включает предварительное выделение с подсветкой заданным цветом</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="163"/>
@@ -4422,17 +4424,17 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="207"/>
       <source>Selecting an item in the Tree View automatically activates its document and switches to its 3D view.</source>
-      <translation>Выбор элемента в окне дерева проекта автоматически активирует его документ и переключается на его трёхмерный вид.</translation>
+      <translation>Выделение элемента в дереве проекта автоматически активирует его документ и переключает на соответствующий 3D-вид.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="220"/>
       <source>Auto expand tree item when the corresponding object is selected in the 3D view</source>
-      <translation>Автоматически разворачивать элемент дерева при выделении соответствующего объекта в 3D виде</translation>
+      <translation>Автоматически раскрывать элемент дерева при выделении соответствующего объекта в 3D-виде</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="255"/>
       <source>Provides persistent selection toggles for each item. Simplifies batch operations and complex multi-selection without holding modifier keys (Ctrl/Shift).</source>
-      <translation>Обеспечивает постоянные переключатели выделения для каждого элемента. Упрощает пакетные операции и сложную многоэлементную выборку без удерживания клавиш модификатора (Ctrl/Shift).</translation>
+      <translation>Предоставляет постоянные переключатели выделения для каждого элемента. Упрощает пакетные операции и сложное множественное выделение без удержания клавиш-модификаторов Ctrl/Shift.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="49"/>
@@ -4442,7 +4444,7 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="52"/>
       <source>Enable selection</source>
-      <translation>Включить подсветку выбора</translation>
+      <translation>Включить выделение</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="204"/>
@@ -4452,7 +4454,7 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="223"/>
       <source>Locates and reveals the selected object within the tree hierarchy. Prevents manual scrolling in deep, complex document structures.</source>
-      <translation>Выделяет и раскрывает выделенный объект в иерархии дерева. Избавляет от ручной прокрутки в глубоких, сложных структурах документов.</translation>
+      <translation>Находит и показывает выделенный объект в иерархии дерева. Устраняет необходимость вручную прокручивать глубокие и сложные структуры документов.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="236"/>
@@ -4462,7 +4464,7 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="239"/>
       <source>Enables selection history. Use 'Back' and 'Forward' navigation to toggle between previously selected objects without re-searching the tree.</source>
-      <translation>Включает историю выбора. Используйте навигацию 'Назад' и 'Вперёд' для переключения между ранее выбранными объектами без повторного их поиска в дереве проекта.</translation>
+      <translation>Включает историю выделения. Команды «Назад» и «Вперёд» позволяют переключаться между ранее выделенными объектами без повторного поиска в дереве.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsSelection.ui" line="252"/>
@@ -4480,7 +4482,7 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="20"/>
       <source>Background color for the model view</source>
-      <translation>Цвет фона окна 3D вида</translation>
+      <translation>Цвет фона 3D-вида модели</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="64"/>
@@ -4500,12 +4502,12 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="412"/>
       <source>Color Bar</source>
-      <translation>Цветовая панель</translation>
+      <translation>Цветовая шкала</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="459"/>
       <source>Label text color</source>
-      <translation>Цвет текста метки</translation>
+      <translation>Цвет текста подписей</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="495"/>
@@ -4590,12 +4592,12 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="475"/>
       <source>Color bar label text color (e.g. in Mesh and FEM)</source>
-      <translation>Цвет текста метки в цветовой панели (например, в верстаках Сетки-Mesh и МКЭ-FEM)</translation>
+      <translation>Цвет текста подписей цветовой шкалы (например, в Mesh и FEM)</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="502"/>
       <source>Color bar label text size (e.g. in Mesh and FEM)</source>
-      <translation>Размер текста метки в цветовой панели (например, в верстаках Сетки-Mesh и МКЭ-FEM)</translation>
+      <translation>Размер текста подписей цветовой шкалы (например, в Mesh и FEM)</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.ui" line="234"/>
@@ -4650,7 +4652,7 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="48"/>
       <source>Input the unit for the result</source>
-      <translation>Введите сюда единицу измерения результата конвертации</translation>
+      <translation>Введите единицу измерения результата преобразования</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="58"/>
@@ -4678,33 +4680,34 @@ To add a calculation press Return in the value input field</source>
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="117"/>
       <source>Unit system</source>
-      <translation>Система измерения</translation>
+      <translation>Система единиц измерения</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="124"/>
       <source>Unit system to be used for the Quantity.
 The preference system is the one set in the general preferences.</source>
-      <translation>Система единиц измерения, которая будет использоваться для Количества. Предпочтительная система (preference system) — это система, установленная в общих настройках.</translation>
+      <translation>Система единиц измерения для величины (Quantity).
+При выборе системы из настроек используется система, заданная в общих настройках.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="132"/>
       <source>Decimals</source>
-      <translation>Десятичные</translation>
+      <translation>Знаки после запятой</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="139"/>
       <source>Decimals for the quantity</source>
-      <translation>Десятичные знаки для поля количество</translation>
+      <translation>Количество знаков после запятой для величины</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="155"/>
       <source>Unit category</source>
-      <translation>Категория единицы</translation>
+      <translation>Категория единицы измерения</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="168"/>
       <source>Unit category for the quantity</source>
-      <translation>Категория единицы измерения для поля количество</translation>
+      <translation>Категория единицы измерения величины</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgUnitsCalculator.ui" line="193"/>
@@ -4782,7 +4785,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../DocumentRecovery.cpp" line="203"/>
       <source>Original file corrupted</source>
-      <translation>Исходный файл поврежден</translation>
+      <translation>Исходный файл повреждён</translation>
     </message>
     <message>
       <location filename="../DocumentRecovery.cpp" line="207"/>
@@ -4819,18 +4822,18 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../DocumentRecovery.cpp" line="650"/>
       <source>Delete the selected recovery documents?</source>
-      <translation>Удалить выбранные восстанавливаемые документы?</translation>
+      <translation>Удалить выбранные документы для восстановления?</translation>
     </message>
     <message>
       <location filename="../DocumentRecovery.cpp" line="651"/>
       <location filename="../DocumentRecovery.cpp" line="684"/>
       <source>Recovery documents cannot be restored after deletion.</source>
-      <translation>Восстанавливаемые документы будет невозможно восстановить после удаления.</translation>
+      <translation>После удаления документов для восстановления их восстановление будет невозможно.</translation>
     </message>
     <message>
       <location filename="../DocumentRecovery.cpp" line="683"/>
       <source>Delete all recovery documents?</source>
-      <translation>Удалить все восстанавливаемые документы?</translation>
+      <translation>Удалить все документы для восстановления?</translation>
     </message>
     <message>
       <location filename="../DocumentRecovery.cpp" line="701"/>
@@ -4860,7 +4863,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../DownloadItem.cpp" line="448"/>
       <source>Open Containing Folder</source>
-      <translation>Открыть содержащую папку</translation>
+      <translation>Открыть папку с файлом</translation>
     </message>
     <message>
       <location filename="../DownloadItem.cpp" line="464"/>
@@ -4966,7 +4969,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="600"/>
       <source>Add Icon Folder</source>
-      <translation>Добавить директорию значков</translation>
+      <translation>Добавить папку со значками</translation>
     </message>
   </context>
   <context>
@@ -4979,7 +4982,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="628"/>
       <source>Remove Folder</source>
-      <translation>Удалить директорию</translation>
+      <translation>Удалить папку</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="629"/>
@@ -5297,12 +5300,12 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../Placement.ui" line="400"/>
       <source>Roll (around X-axis)</source>
-      <translation>Поворот (вокруг оси-X)</translation>
+      <translation>Крен (вокруг оси X)</translation>
     </message>
     <message>
       <location filename="../Placement.ui" line="407"/>
       <source>Roll (around the X-axis)</source>
-      <translation>Крен (вокруг оси-X)</translation>
+      <translation>Крен (вокруг оси X)</translation>
     </message>
     <message>
       <location filename="../Placement.ui" line="445"/>
@@ -5317,17 +5320,17 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../Placement.cpp" line="761"/>
       <source>Select 1, 2, or 3 points before clicking this button. A point may be on a vertex, face, or edge.  If on a face or edge the point used will be the point at the mouse position along face or edge.  If 1 point is selected it will be used as the center of rotation.  If 2 points are selected the midpoint between them will be the center of rotation and a new custom axis will be created, if needed.  If 3 points are selected the first point becomes the center of rotation and lies on the vector that is normal to the plane defined by the 3 points.  Some distance and angle information is provided in the report view, which can be useful when aligning objects.  For your convenience when Shift + click is used the appropriate distance or angle is copied to the clipboard.</source>
-      <translation>Выберите 1, 2 или 3 точки, прежде чем нажать эту кнопку. Точка может быть на вершине, грани или ребре. Если используемая точка на грани или ребре, то она будет точкой на позиции мыши вдоль грани или кромки. Если выбрана 1 точка, то она будет использоваться в качестве центра вращения. Если выбраны 2 точки, то центр вращения будет посредине между ними и, при необходимости, будет создана новая пользовательская ось. Если выбраны 3 точки, то первая точка становится центром вращения, и будет лежать на векторе, который перпендикулярен плоскости, проходящей через эти 3 точки. Некоторые расстояния и углы содержатся в отчёте, который может быть полезен при выравнивании объектов. Для Вашего удобства при использовании Shift + щелчок мыши соответствующее расстояние или угол копируются в буфер обмена.</translation>
+      <translation>Перед нажатием кнопки выберите 1, 2 или 3 точки. Точка может быть вершиной или лежать на грани либо ребре. При выборе на грани или ребре используется точка под указателем мыши. Если выбрана 1 точка, она становится центром вращения. Если выбраны 2 точки, центром вращения становится их середина и при необходимости создаётся новая произвольная ось. Если выбраны 3 точки, первая становится центром вращения и лежит на оси, нормальной к плоскости этих 3 точек. В окне отчёта приводятся сведения о расстояниях и углах, которые могут помочь при совмещении объектов. При щелчке с удержанием Shift соответствующее расстояние или угол копируется в буфер обмена.</translation>
     </message>
     <message>
       <location filename="../Placement.cpp" line="862"/>
       <source>Incorrect Quantity</source>
-      <translation>Неверное количество</translation>
+      <translation>Недопустимая величина</translation>
     </message>
     <message>
       <location filename="../Placement.cpp" line="864"/>
       <source>There are input fields with incorrect input. Ensure valid placement values!</source>
-      <translation>Некоторые поля заполнены неверно. Убедитесь в правильности единиц измерения!</translation>
+      <translation>Некоторые поля содержат недопустимые значения. Проверьте параметры размещения!</translation>
     </message>
   </context>
   <context>
@@ -5348,7 +5351,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../RemoteDebugger.ui" line="14"/>
       <source>Attach to Remote Debugger</source>
-      <translation>Прикрепить к удалённому отладчику</translation>
+      <translation>Подключиться к удалённому отладчику</translation>
     </message>
     <message>
       <location filename="../RemoteDebugger.ui" line="24"/>
@@ -5442,7 +5445,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../TextureMapping.cpp" line="167"/>
       <source>No 3D View</source>
-      <translation>Нет трёхмерого вида</translation>
+      <translation>Нет трёхмерного вида</translation>
     </message>
     <message>
       <location filename="../TextureMapping.cpp" line="167"/>
@@ -5456,7 +5459,7 @@ The 'Status' column shows whether the document could be recovered.</source>
       <location filename="../Transform.cpp" line="322"/>
       <location filename="../Transform.cpp" line="460"/>
       <source>Transform</source>
-      <translation>Переместить</translation>
+      <translation>Преобразование</translation>
     </message>
   </context>
   <context>
@@ -5469,7 +5472,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.ui" line="32"/>
       <source>The selected objects contain other dependencies. Select which objects to export. All dependencies are auto-selected by default.</source>
-      <translation>Выбранные объекты содержат другие зависимости. Выберите, какие объекты необходимо экспортировать. По умолчанию все зависимости выбираются автоматически.</translation>
+      <translation>Выбранные объекты имеют зависимости от других объектов. Выберите объекты для экспорта. По умолчанию все объекты-зависимости выделяются автоматически.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.ui" line="157"/>
@@ -5506,7 +5509,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.cpp" line="134"/>
       <source>Selections</source>
-      <translation>Выделения</translation>
+      <translation>Выбранные объекты</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.cpp" line="140"/>
@@ -5516,7 +5519,7 @@ The 'Status' column shows whether the document could be recovered.</source>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.cpp" line="170"/>
       <source>&amp;Use Original Selection</source>
-      <translation>Использовать исходное выделение</translation>
+      <translation>&amp;Использовать исходное выделение</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgObjectSelection.cpp" line="172"/>
@@ -5570,7 +5573,7 @@ originally selected prior to opening this dialog</source>
     <message>
       <location filename="../ReportView.cpp" line="695"/>
       <source>Redirect Python Output</source>
-      <translation>Перенаправление вывода Python</translation>
+      <translation>Перенаправлять вывод Python</translation>
     </message>
     <message>
       <location filename="../ReportView.cpp" line="703"/>
@@ -5612,7 +5615,7 @@ originally selected prior to opening this dialog</source>
     <message>
       <location filename="../ReportView.cpp" line="655"/>
       <source>Show Report View On</source>
-      <translation>Показать Просмотр отчёта на</translation>
+      <translation>Показывать окно отчёта при</translation>
     </message>
     <message>
       <location filename="../ReportView.cpp" line="733"/>
@@ -5675,7 +5678,7 @@ originally selected prior to opening this dialog</source>
     <message>
       <location filename="../Selection/SelectionView.cpp" line="637"/>
       <source>Select Only</source>
-      <translation>Только выделенные</translation>
+      <translation>Выделить только этот объект</translation>
     </message>
     <message>
       <location filename="../Selection/SelectionView.cpp" line="645"/>
@@ -5690,17 +5693,17 @@ originally selected prior to opening this dialog</source>
     <message>
       <location filename="../Selection/SelectionView.cpp" line="652"/>
       <source>Mark to Recompute</source>
-      <translation>Отметить для пересчета</translation>
+      <translation>Пометить для пересчёта</translation>
     </message>
     <message>
       <location filename="../Selection/SelectionView.cpp" line="654"/>
       <source>Marks this object to be recomputed</source>
-      <translation>Пометить этот объект для повторного вычисления</translation>
+      <translation>Помечает этот объект для пересчёта</translation>
     </message>
     <message>
       <location filename="../Selection/SelectionView.cpp" line="656"/>
       <source>To Python Console</source>
-      <translation>К консоли Python</translation>
+      <translation>Отправить в консоль Python</translation>
     </message>
     <message>
       <location filename="../Selection/SelectionView.cpp" line="663"/>
@@ -5775,7 +5778,7 @@ originally selected prior to opening this dialog</source>
 This has been modified outside of the source editor. Reload it?</source>
       <translation>%1.
 
-Изменения были внесены вне исходного редактора. Перезагрузить?</translation>
+Файл был изменён вне редактора исходного кода. Загрузить его заново?</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="365"/>
@@ -5822,17 +5825,17 @@ Save all changes?</source>
     <message>
       <location filename="../EditorView.cpp" line="688"/>
       <source>%1 search</source>
-      <translation>Найдено %1</translation>
+      <translation>%1 — поиск</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="690"/>
       <source>%1 toggle breakpoint</source>
-      <translation>%1 переключил точки останова</translation>
+      <translation>%1 — переключить точку останова</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="693"/>
       <source>(%1) %2 (un)indent</source>
-      <translation>DOdo</translation>
+      <translation>(%1) %2 — изменить отступ</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="698"/>
@@ -5842,22 +5845,22 @@ Save all changes?</source>
     <message>
       <location filename="../EditorView.cpp" line="702"/>
       <source>%1 execute selection</source>
-      <translation>%1 выполняется выбор</translation>
+      <translation>%1 — выполнить выделенный код</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="709"/>
       <source>%1 auto-complete</source>
-      <translation>%1 автозавершение</translation>
+      <translation>%1 — автодополнение</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="719"/>
       <source>%1 next result</source>
-      <translation>%1 следующий</translation>
+      <translation>%1 — следующий результат</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="722"/>
       <source>%1 close search</source>
-      <translation>%1 Закрыть поиск</translation>
+      <translation>%1 — закрыть поиск</translation>
     </message>
   </context>
   <context>
@@ -5921,7 +5924,7 @@ Save all changes?</source>
     <message>
       <location filename="../Navigation/GestureNavigationStyle.cpp" line="965"/>
       <source>Pinch (place two fingers on the screen and drag them apart from or towards each other) OR scroll mouse wheel OR PgUp/PgDown on keyboard.</source>
-      <translation>Щепок (поместите два пальца на экран и раздвиньте их в стороны или сдвиньте друг к другу) ИЛИ прокрутите колесо мыши ИЛИ нажмите клавиши PgUp/PgDown на клавиатуре.</translation>
+      <translation>Сведите или разведите два пальца на экране ИЛИ прокрутите колесо мыши ИЛИ нажмите PgUp/PgDown на клавиатуре.</translation>
     </message>
   </context>
   <context>
@@ -5967,14 +5970,14 @@ Save all changes?</source>
       <translation>Точечный рисунок</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="411"/>
-      <location filename="../CommandDoc.cpp" line="765"/>
-      <source>Export Graph</source>
+      <location filename="../GraphvizView.cpp" line="474"/>
+      <source>Export graph</source>
       <translation>Экспортировать граф</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="474"/>
-      <source>Export graph</source>
+      <location filename="../CommandDoc.cpp" line="765"/>
+      <location filename="../GraphvizView.cpp" line="411"/>
+      <source>Export Graph</source>
       <translation>Экспортировать граф</translation>
     </message>
   </context>
@@ -6025,66 +6028,66 @@ Save all changes?</source>
   <context>
     <name>Gui::LocationDialog</name>
     <message>
+      <location filename="../InputVector.cpp" line="104"/>
+      <location filename="../InputVector.cpp" line="118"/>
       <location filename="../InputVector.h" line="131"/>
       <location filename="../InputVector.h" line="154"/>
       <location filename="../InputVector.h" line="277"/>
       <location filename="../InputVector.h" line="300"/>
       <location filename="../InputVector.h" line="475"/>
       <location filename="../InputVector.h" line="489"/>
-      <location filename="../InputVector.cpp" line="104"/>
-      <location filename="../InputVector.cpp" line="118"/>
       <source>X</source>
       <translation>X</translation>
     </message>
     <message>
+      <location filename="../InputVector.cpp" line="105"/>
+      <location filename="../InputVector.cpp" line="119"/>
       <location filename="../InputVector.h" line="132"/>
       <location filename="../InputVector.h" line="155"/>
       <location filename="../InputVector.h" line="278"/>
       <location filename="../InputVector.h" line="301"/>
       <location filename="../InputVector.h" line="476"/>
       <location filename="../InputVector.h" line="490"/>
-      <location filename="../InputVector.cpp" line="105"/>
-      <location filename="../InputVector.cpp" line="119"/>
       <source>Y</source>
       <translation>Y</translation>
     </message>
     <message>
+      <location filename="../InputVector.cpp" line="106"/>
+      <location filename="../InputVector.cpp" line="120"/>
       <location filename="../InputVector.h" line="133"/>
       <location filename="../InputVector.h" line="156"/>
       <location filename="../InputVector.h" line="279"/>
       <location filename="../InputVector.h" line="302"/>
       <location filename="../InputVector.h" line="477"/>
       <location filename="../InputVector.h" line="491"/>
-      <location filename="../InputVector.cpp" line="106"/>
-      <location filename="../InputVector.cpp" line="120"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
     <message>
+      <location filename="../InputVector.cpp" line="107"/>
+      <location filename="../InputVector.cpp" line="123"/>
       <location filename="../InputVector.h" line="134"/>
       <location filename="../InputVector.h" line="159"/>
       <location filename="../InputVector.h" line="280"/>
       <location filename="../InputVector.h" line="305"/>
       <location filename="../InputVector.h" line="478"/>
       <location filename="../InputVector.h" line="494"/>
-      <location filename="../InputVector.cpp" line="107"/>
-      <location filename="../InputVector.cpp" line="123"/>
       <source>User defined…</source>
-      <translation>Определено пользователем…</translation>
+      <translation>Задать вручную…</translation>
     </message>
     <message>
+      <location filename="../InputVector.cpp" line="215"/>
       <location filename="../InputVector.h" line="240"/>
       <location filename="../InputVector.h" line="375"/>
       <location filename="../InputVector.h" line="564"/>
-      <location filename="../InputVector.cpp" line="215"/>
       <source>Wrong direction</source>
       <translation>Неправильное направление</translation>
     </message>
     <message>
+      <location filename="../InputVector.cpp" line="216"/>
       <location filename="../InputVector.h" line="241"/>
       <location filename="../InputVector.h" line="376"/>
       <location filename="../InputVector.h" line="565"/>
-      <location filename="../InputVector.cpp" line="216"/>
       <source>Direction must not be the null vector</source>
       <translation>Направление не должно быть нулевым вектором</translation>
     </message>
@@ -6148,7 +6151,7 @@ Save all changes?</source>
       <location filename="../MainWindow.cpp" line="476"/>
       <source>Preselection</source>
       <extracomment>A context menu action used to show or hide the preselection info in the status bar</extracomment>
-      <translation>Предварительный отбор </translation>
+      <translation>Предварительное выделение</translation>
     </message>
     <message>
       <location filename="../MainWindow.cpp" line="491"/>
@@ -6166,7 +6169,7 @@ Save all changes?</source>
       <location filename="../MainWindow.cpp" line="546"/>
       <source>Toggles the bottom dock panels</source>
       <extracomment>Tooltip for the status bar button that toggles bottom dock panels</extracomment>
-      <translation>Переключает нижние закрепляемые панели</translation>
+      <translation>Переключает видимость нижних закрепляемых панелей</translation>
     </message>
     <message>
       <location filename="../MainWindow.cpp" line="556"/>
@@ -6267,17 +6270,17 @@ Save the document now?</source>
     <message>
       <location filename="../ManualAlignment.cpp" line="864"/>
       <source>Select at least 1 point in the left and the right view</source>
-      <translation>Выберите хотя бы 1 точку слева и справа</translation>
+      <translation>Выберите хотя бы 1 точку в каждом из двух видов — левом и правом</translation>
     </message>
     <message>
       <location filename="../ManualAlignment.cpp" line="865"/>
       <source>Select at least %1 points in the left and the right view</source>
-      <translation>Выберите по крайней мере %1 точек слева и справа</translation>
+      <translation>Выберите не менее %1 точек в каждом из двух видов — левом и правом</translation>
     </message>
     <message>
       <location filename="../ManualAlignment.cpp" line="927"/>
       <source>Select points in the left and right view</source>
-      <translation>Выберите точки слева и справа</translation>
+      <translation>Выберите точки в левом и правом видах</translation>
     </message>
     <message>
       <location filename="../ManualAlignment.cpp" line="1013"/>
@@ -6377,7 +6380,7 @@ How do you want to proceed?</source>
     <message>
       <location filename="../Navigation/MayaGestureNavigationStyle.cpp" line="101"/>
       <source>Drag screen with two fingers OR press Alt + middle mouse button.</source>
-      <translation>Перетаскивайте экран двумя пальцами ИЛИ нажатием ALT + средней кнопки мыши.</translation>
+      <translation>Проведите двумя пальцами по экрану ИЛИ нажмите Alt и среднюю кнопку мыши.</translation>
     </message>
     <message>
       <location filename="../Navigation/MayaGestureNavigationStyle.cpp" line="103"/>
@@ -6387,7 +6390,7 @@ How do you want to proceed?</source>
     <message>
       <location filename="../Navigation/MayaGestureNavigationStyle.cpp" line="108"/>
       <source>Pinch (place two fingers on the screen and drag them apart from or towards each other) OR scroll mouse wheel OR press Alt + right mouse button OR PgUp/PgDown on keyboard.</source>
-      <translation>Щепок (поместите два пальца на экран и раздвиньте их в стороны или сдвиньте друг к другу) ИЛИ прокрутите колесо мыши ИЛИ нажмите Alt + правую кнопку мыши ИЛИ PgUp/PgDown на клавиатуре.</translation>
+      <translation>Сведите или разведите два пальца на экране ИЛИ прокрутите колесо мыши ИЛИ нажмите Alt и правую кнопку мыши ИЛИ PgUp/PgDown на клавиатуре.</translation>
     </message>
   </context>
   <context>
@@ -6473,7 +6476,7 @@ How do you want to proceed?</source>
       <location filename="../ProgressBar.cpp" line="448"/>
       <source>Progress Indicator</source>
       <extracomment>A context menu action used to show or hide the progress indicator in the status bar</extracomment>
-      <translation>Индикатор прогресса</translation>
+      <translation>Индикатор выполнения</translation>
     </message>
     <message>
       <location filename="../ProgressBar.cpp" line="559"/>
@@ -6537,7 +6540,7 @@ How do you want to proceed?</source>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="871"/>
       <source>Expand to Default</source>
-      <translation>Развернуть по умолчанию</translation>
+      <translation>Раскрыть до состояния по умолчанию</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="873"/>
@@ -6588,12 +6591,12 @@ How do you want to proceed?</source>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1021"/>
       <source>The property %1 in object %2 (%3) in document %4 is referenced by:</source>
-      <translation>Свойство %1 в объекте %2 (%3) в документе %4 ссылается:</translation>
+      <translation>На свойство %1 объекта %2 (%3) в документе %4 ссылаются:</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1037"/>
       <source>(No references found.)</source>
-      <translation>(Ссылки не найдено)</translation>
+      <translation>(Ссылок не найдено.)</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1055"/>
@@ -6652,7 +6655,7 @@ How do you want to proceed?</source>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1163"/>
       <source>Show Hidden</source>
-      <translation>Показывать скрытые</translation>
+      <translation>Показывать скрытые свойства</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1180"/>
@@ -6662,7 +6665,7 @@ How do you want to proceed?</source>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1354"/>
       <source>Property name</source>
-      <translation>Название свойства</translation>
+      <translation>Имя свойства</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1384"/>
@@ -6768,7 +6771,7 @@ Exit without saving all data?</source>
     <message>
       <location filename="../PythonConsole.cpp" line="1354"/>
       <source>&amp;Paste</source>
-      <translation>Вставить</translation>
+      <translation>В&amp;ставить</translation>
     </message>
     <message>
       <location filename="../PythonConsole.cpp" line="1359"/>
@@ -6848,7 +6851,7 @@ Exit without saving all data?</source>
     <message>
       <location filename="../Action.cpp" line="914"/>
       <source>Clear the list of recent files?</source>
-      <translation>Очистить список последних файлов?</translation>
+      <translation>Очистить список недавних файлов?</translation>
     </message>
     <message>
       <location filename="../Action.cpp" line="989"/>
@@ -6922,7 +6925,7 @@ Exit without saving all data?</source>
     <message>
       <location filename="../EditorView.cpp" line="970"/>
       <source>No results</source>
-      <translation>Ничего не найденo</translation>
+      <translation>Ничего не найдено</translation>
     </message>
   </context>
   <context>
@@ -7121,7 +7124,7 @@ Specify another directory?</source>
     <message>
       <location filename="../TaskView/TaskSelectLinkProperty.cpp" line="41"/>
       <source>Edit Selection</source>
-      <translation>Изменить выделенное</translation>
+      <translation>Изменить выделение</translation>
     </message>
   </context>
   <context>
@@ -7166,17 +7169,17 @@ Specify another directory?</source>
     <message>
       <location filename="../Navigation/TouchpadNavigationStyle.cpp" line="50"/>
       <source>Press Shift button</source>
-      <translation>Нажмите кнопку Shift</translation>
+      <translation>Нажмите клавишу Shift</translation>
     </message>
     <message>
       <location filename="../Navigation/TouchpadNavigationStyle.cpp" line="52"/>
       <source>Press Alt button</source>
-      <translation>Нажмите кнопку Alt</translation>
+      <translation>Нажмите клавишу Alt</translation>
     </message>
     <message>
       <location filename="../Navigation/TouchpadNavigationStyle.cpp" line="54"/>
       <source>Press Ctrl and Shift buttons</source>
-      <translation>Нажмите кнопки Ctrl и Shift</translation>
+      <translation>Нажмите клавиши Ctrl и Shift</translation>
     </message>
   </context>
   <context>
@@ -7240,7 +7243,6 @@ Specify another directory?</source>
     </message>
     <message>
       <location filename="Translator.cpp" line="241"/>
-      <location filename="Translator.cpp" line="279"/>
       <source>English</source>
       <translation>Английский</translation>
     </message>
@@ -7363,7 +7365,6 @@ Specify another directory?</source>
     </message>
     <message>
       <location filename="Translator.cpp" line="266"/>
-      <location filename="Translator.cpp" line="278"/>
       <source>Spanish</source>
       <translation>Испанский</translation>
     </message>
@@ -7424,9 +7425,14 @@ Specify another directory?</source>
       <translation>Иврит</translation>
     </message>
     <message>
-      <location filename="Translator.cpp" line="280"/>
+      <location filename="Translator.cpp" line="278"/>
       <source>Persian</source>
-      <translation type="unfinished">Persian</translation>
+      <translation>Персидский</translation>
+    </message>
+    <message>
+      <location filename="Translator.cpp" line="279"/>
+      <source>Azerbaijani</source>
+      <translation type="unfinished">Azerbaijani</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="239"/>
@@ -7508,7 +7514,7 @@ Specify another directory?</source>
     <message>
       <location filename="../Tree.cpp" line="3392"/>
       <source>File does not exist.</source>
-      <translation>Файл не существует. </translation>
+      <translation>Файл не существует.</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3413"/>
@@ -7538,7 +7544,7 @@ Specify another directory?</source>
     <message>
       <location filename="../Tree.cpp" line="3898"/>
       <source>Shows items that are marked as 'hidden' in the tree view</source>
-      <translation>Показывает элементы, помеченные как 'скрытые - hidden' в дереве проекта</translation>
+      <translation>Показывает элементы, помеченные как скрытые в дереве проекта</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3901"/>
@@ -7553,12 +7559,12 @@ Specify another directory?</source>
     <message>
       <location filename="../Tree.cpp" line="3907"/>
       <source>Creates a group</source>
-      <translation>Создаётся группа</translation>
+      <translation>Создаёт группу</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3910"/>
       <source>Renames object</source>
-      <translation>Переименовать объект</translation>
+      <translation>Переименовывает объект</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3912"/>
@@ -7588,7 +7594,7 @@ Specify another directory?</source>
     <message>
       <location filename="../Tree.cpp" line="3924"/>
       <source>Reveals the current file location in Finder</source>
-      <translation>Показывает текущее расположение файла в Поисковике - Finder</translation>
+      <translation>Показывает расположение текущего файла в Finder</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3927"/>
@@ -7608,12 +7614,12 @@ Specify another directory?</source>
     <message>
       <location filename="../Tree.cpp" line="3933"/>
       <source>Skip Recomputes</source>
-      <translation>Пропустить пересчёт</translation>
+      <translation>Пропускать пересчёты</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3934"/>
       <source>Enables or disables the recomputations of document</source>
-      <translation>Включает или отключает повторные вычисления в документе</translation>
+      <translation>Включает или отключает пересчёт документа</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3936"/>
@@ -7623,12 +7629,12 @@ Specify another directory?</source>
     <message>
       <location filename="../Tree.cpp" line="3937"/>
       <source>Enables or disables the recomputating editing object when 'skip recomputation' is enabled</source>
-      <translation>Включает или отключает повторное вычисление редактируемого объекта, когда включена функция 'пропустить пересчёт'</translation>
+      <translation>Включает или отключает пересчёт редактируемого объекта при включённом режиме пропуска пересчётов</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3941"/>
       <source>Mark to Recompute</source>
-      <translation>Отметить для пересчёта</translation>
+      <translation>Пометить для пересчёта</translation>
     </message>
     <message>
       <location filename="../Tree.cpp" line="3942"/>
@@ -7735,7 +7741,7 @@ Specify another directory?</source>
     <message>
       <location filename="../View3DInventor.cpp" line="337"/>
       <source>Can't open file '%1' for writing.</source>
-      <translation>Не удается записать в файл '%1'.</translation>
+      <translation>Не удаётся открыть файл «%1» для записи.</translation>
     </message>
   </context>
   <context>
@@ -8024,23 +8030,23 @@ Specify another directory?</source>
     <message>
       <location filename="../Application.cpp" line="1228"/>
       <source>Recomputation required</source>
-      <translation>Требуется повторный расчет</translation>
+      <translation>Требуется пересчёт</translation>
     </message>
     <message>
       <location filename="../Application.cpp" line="1229"/>
       <source>Some documents require recomputation for migration purposes. It is highly recommended to perform a recomputation before any modification to avoid compatibility problems.
 
 Recompute now?</source>
-      <translation>Некоторые документы требуют пересчёта для целей миграции. Настоятельно рекомендуется выполнить повторный расчёт перед любым изменением, чтобы избежать проблем совместимости.
+      <translation>Для миграции некоторых документов требуется пересчёт. Во избежание проблем совместимости настоятельно рекомендуется пересчитать документы до внесения любых изменений.
 
-Выполнить пересчёт сейчас?</translation>
+Пересчитать сейчас?</translation>
     </message>
     <message>
       <location filename="../Application.cpp" line="1255"/>
       <source>Failed to recompute some documents.
 Check the report view for more details.</source>
       <translation>Не удалось пересчитать некоторые документы.
-Пожалуйста, проверьте Отчёт для получения более подробной информации.</translation>
+Подробности приведены в окне отчёта.</translation>
     </message>
     <message>
       <location filename="../Application.cpp" line="1254"/>
@@ -8060,7 +8066,7 @@ Check the report view for more details.</source>
     <message>
       <location filename="../StartupProcess.cpp" line="357"/>
       <source>This system is running OpenGL %1.%2. FreeCAD requires OpenGL 2.0 or above. Upgrade the graphics driver and/or card as required.</source>
-      <translation>В вашей системе используется OpenGL %1.%2. FreeCAD требует OpenGL 2.0 или выше. Пожалуйста, обновите ваш графический драйвер и/или карту при необходимости.</translation>
+      <translation>В системе используется OpenGL %1.%2. FreeCAD требует OpenGL 2.0 или новее. При необходимости обновите графический драйвер или видеокарту.</translation>
     </message>
     <message>
       <location filename="../StartupProcess.cpp" line="368"/>
@@ -8096,16 +8102,16 @@ Check the report view for more details.</source>
       <location filename="../Dialogs/DlgVersionMigrator.cpp" line="499"/>
       <source>%n file(s) could not be copied and were skipped. A full list has been saved to %1 in your new configuration directory.</source>
       <translation>
-        <numerusform>%n файл не может быть скопирован и пропущен. Полный список был сохранен в %1 в вашей новой директории конфигурации.</numerusform>
-        <numerusform>%n файла не могут быть скопированы и пропущены. Полный список был сохранен в %1 в вашей новой директории конфигурации.</numerusform>
-        <numerusform>%n файлов не могут быть скопированы и пропущены. Полный список был сохранен в %1 в вашей новой директории конфигурации.</numerusform>
-        <numerusform>%n файлов не могут быть скопированы и пропущены. Полный список был сохранен в %1 в вашей новой директории конфигурации.</numerusform>
+        <numerusform>Не удалось скопировать %n файл. Он пропущен. Полный список сохранён в %1 в новом каталоге конфигурации.</numerusform>
+        <numerusform>Не удалось скопировать %n файла. Они пропущены. Полный список сохранён в %1 в новом каталоге конфигурации.</numerusform>
+        <numerusform>Не удалось скопировать %n файлов. Они пропущены. Полный список сохранён в %1 в новом каталоге конфигурации.</numerusform>
+        <numerusform>Не удалось скопировать %n файлов. Они пропущены. Полный список сохранён в %1 в новом каталоге конфигурации.</numerusform>
       </translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgVersionMigrator.cpp" line="516"/>
       <source>Migration Failed</source>
-      <translation>Миграция провалена</translation>
+      <translation>Не удалось выполнить миграцию</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgVersionMigrator.cpp" line="517"/>
@@ -8131,7 +8137,7 @@ Check the report view for more details.</source>
     <message>
       <location filename="../Application.cpp" line="1269"/>
       <source>There were errors while loading the file. Some data might have been modified or not recovered at all. Look in the report view for more specific information about the objects involved.</source>
-      <translation>При загрузке файла возникли ошибки. Некоторые данные могли быть изменены или вообще не восстановлены. Просмотрите представление отчета для получения более подробной информации о задействованных объектах.</translation>
+      <translation>При загрузке файла возникли ошибки. Некоторые данные могли измениться или остаться невосстановленными. Подробные сведения о затронутых объектах приведены в окне отчёта.</translation>
     </message>
     <message>
       <location filename="../Application.cpp" line="1284"/>
@@ -8147,7 +8153,7 @@ Check the report view for more details.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="193"/>
       <source>Open Document</source>
-      <translation>Открыть документ </translation>
+      <translation>Открыть документ</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="319"/>
@@ -8163,7 +8169,14 @@ Check the report view for more details.</source>
       <location filename="../CommandDoc.cpp" line="674"/>
       <location filename="../CommandDoc.cpp" line="686"/>
       <source>Merge Document</source>
-      <translation>Объединить документ </translation>
+      <translation>Объединить документ</translation>
+    </message>
+    <message>
+      <location filename="../CommandDoc.cpp" line="676"/>
+      <location filename="../Document.cpp" line="1775"/>
+      <location filename="../Document.cpp" line="1911"/>
+      <source>%1 document</source>
+      <translation>Документ %1</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="687"/>
@@ -8189,7 +8202,7 @@ Check the report view for more details.</source>
       <location filename="../CommandDoc.cpp" line="1767"/>
       <location filename="../CommandDoc.cpp" line="1777"/>
       <source>Delete Failed</source>
-      <translation>Сбой удаления </translation>
+      <translation>Не удалось удалить</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="2287"/>
@@ -8479,7 +8492,7 @@ Continue?</source>
     <message>
       <location filename="../NotificationArea.cpp" line="1199"/>
       <source>Too many opened non-intrusive notifications. Notifications are being omitted!</source>
-      <translation>Слишком много открытых ненавязчивых уведомлений. Уведомления пропускаются!</translation>
+      <translation>Открыто слишком много ненавязчивых уведомлений. Новые уведомления пропускаются!</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="1453"/>
@@ -8520,7 +8533,7 @@ Continue?</source>
     <message>
       <location filename="../Document.cpp" line="1504"/>
       <source>Identical physical path</source>
-      <translation>Идентичная физическая директория</translation>
+      <translation>Совпадение физических путей</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="1516"/>
@@ -8560,11 +8573,11 @@ Saving will upgrade the file format. The file may not be readable by older versi
 
 Use 'Save As…' to preserve the original file.
 </source>
-      <translation>Этот файл был создан в версии %1, но вы используете v%2.%3.
+      <translation>Этот файл создан в %1, но сейчас используется версия %2.%3.
 
-Сохранение обновит формат файла. После сохранения файл не сможет прочитаться более ранними версиями FreeCAD.
+При сохранении формат файла будет обновлён. После сохранения файл может перестать открываться в более ранних версиях FreeCAD.
 
-Для сохранения исходного файла используйте 'Сохранить как…'.
+Чтобы сохранить исходный файл, используйте «Сохранить как…».
 </translation>
     </message>
     <message>
@@ -8590,7 +8603,7 @@ Use 'Save As…' to preserve the original file.
     <message>
       <location filename="../Document.cpp" line="1625"/>
       <source>Do not show this warning again</source>
-      <translation>Больше не показывать это сообщение</translation>
+      <translation>Больше не показывать это предупреждение</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="1691"/>
@@ -8612,13 +8625,6 @@ Use 'Save As…' to preserve the original file.
       <location filename="../Document.cpp" line="1758"/>
       <source>Save document under new filename…</source>
       <translation>Сохранить документ под новым именем файла…</translation>
-    </message>
-    <message>
-      <location filename="../Document.cpp" line="1775"/>
-      <location filename="../Document.cpp" line="1911"/>
-      <location filename="../CommandDoc.cpp" line="676"/>
-      <source>%1 document</source>
-      <translation>%1 документ </translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="1897"/>
@@ -8655,12 +8661,12 @@ Use 'Save As…' to preserve the original file.
     <message>
       <location filename="../Document.cpp" line="2627"/>
       <source>Failed to save document '%1'. Would you like to cancel the closure?</source>
-      <translation>Не удалось сохранить документ '%1'. Хотите отменить?</translation>
+      <translation>Не удалось сохранить документ «%1». Отменить закрытие?</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="2629"/>
       <source>Document saving failed. Would you like to cancel the closure?</source>
-      <translation>Не удалось сохранить документ. Вы хотите отменить закрытие??</translation>
+      <translation>Не удалось сохранить документ. Отменить закрытие?</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="2634"/>
@@ -8680,7 +8686,7 @@ Use 'Save As…' to preserve the original file.
     <message>
       <location filename="../Document.cpp" line="3007"/>
       <source>There are grouped transactions in the following documents with other preceding transactions</source>
-      <translation>В следующих документах есть сгруппированные транзакции с другими предшествующими транзакциями</translation>
+      <translation>В следующих документах сгруппированным транзакциям предшествуют другие транзакции</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="3012"/>
@@ -8777,8 +8783,8 @@ Choose 'Abort' to abort</source>
       <translation>Уточнить выбор</translation>
     </message>
     <message>
-      <location filename="../MainWindow.cpp" line="996"/>
       <location filename="../CommandDoc.cpp" line="1466"/>
+      <location filename="../MainWindow.cpp" line="996"/>
       <source>Unsaved Document</source>
       <translation>Несохранённый документ</translation>
     </message>
@@ -8825,7 +8831,7 @@ Choose 'Abort' to abort</source>
     <message>
       <location filename="../Inventor/Draggers/SoPlanarDragger.cpp" line="281"/>
       <source>Translation XY:</source>
-      <translation>Перемещение XY:</translation>
+      <translation>Перенос в плоскости XY:</translation>
     </message>
     <message>
       <location filename="../Inventor/Draggers/SoRotationDragger.cpp" line="265"/>
@@ -8848,7 +8854,7 @@ Choose 'Abort' to abort</source>
       <location filename="../CommandLink.cpp" line="111"/>
       <location filename="../CommandLink.cpp" line="127"/>
       <source>Group With Transform Links</source>
-      <translation>Группа со ссылками и преобразованием</translation>
+      <translation>Группа со ссылками с преобразованием</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="244"/>
@@ -8902,8 +8908,8 @@ Choose 'Abort' to abort</source>
       <translation>Перетаскивание не удалось</translation>
     </message>
     <message>
-      <location filename="../MainWindow.cpp" line="1010"/>
       <location filename="../ViewProviderLink.cpp" line="3055"/>
+      <location filename="../MainWindow.cpp" line="1010"/>
       <source>Apply to all</source>
       <translation>Применить ко всем</translation>
     </message>
@@ -8915,7 +8921,7 @@ Choose 'Abort' to abort</source>
     <message>
       <location filename="../ViewProviderLink.cpp" line="3031"/>
       <source>Selects which object to copy or exclude when configuration changes. All external linked objects are excluded by default.</source>
-      <translation>Выбирает, какой объект копировать или исключать при изменении конфигурации. Все внешние связанные объекты по умолчанию исключаются.</translation>
+      <translation>Позволяет выбрать объекты для копирования или исключения при изменении конфигурации. По умолчанию исключаются все внешние связанные объекты.</translation>
     </message>
     <message>
       <location filename="../ViewProviderLink.cpp" line="3053"/>
@@ -8972,19 +8978,20 @@ Also auto redo the copy if the original linked object is changed.
 creating a new deep copy. Any changes made to
 the current copy will be lost.
 </source>
-      <translation>Синхронизирует исходный конфигурируемый объект-источник путём создания новой глубокой копии. 
-Обратите внимание, что любые изменения, внесённые в текущую копию, будут потеряны.
+      <translation>Синхронизирует конфигурируемый объект с исходным объектом,
+создавая новую глубокую копию. Все изменения текущей копии
+будут потеряны.
 </translation>
     </message>
     <message>
       <location filename="../ViewProviderLink.cpp" line="3220"/>
       <source>Toggle Array Elements</source>
-      <translation>Переключить элементы массива</translation>
+      <translation>Переключить раскрытие элементов массива</translation>
     </message>
     <message>
       <location filename="../ViewProviderLink.cpp" line="3233"/>
       <source>Changes whether to show each link array element as individual objects</source>
-      <translation>Изменяет, отображать или нет каждый элемент массива ссылок как отдельный объект</translation>
+      <translation>Переключает отображение элементов массива ссылок в виде отдельных объектов</translation>
     </message>
     <message>
       <location filename="../ViewProviderLink.cpp" line="3242"/>
@@ -9013,15 +9020,15 @@ the current copy will be lost.
       <translation>Переключить наложение</translation>
     </message>
     <message>
-      <location filename="../OverlayManager.cpp" line="1131"/>
       <location filename="../OverlayWidgets.cpp" line="2588"/>
+      <location filename="../OverlayManager.cpp" line="1131"/>
       <source>Toggle floating window</source>
       <translation>Переключить плавающее окно</translation>
     </message>
     <message>
       <location filename="../OverlayManager.cpp" line="1132"/>
       <source>Close dock window</source>
-      <translation>Закрыть прикрепленное окно</translation>
+      <translation>Закрыть закрепляемую панель</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="395"/>
@@ -9036,7 +9043,7 @@ the current copy will be lost.
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="399"/>
       <source>Delay mouse wheel pass through</source>
-      <translation>Задержка прохода колеса мыши</translation>
+      <translation>Задержка передачи событий колеса мыши</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="404"/>
@@ -9106,7 +9113,7 @@ the current copy will be lost.
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="480"/>
       <source>Layout delay</source>
-      <translation>Задержка макета</translation>
+      <translation>Задержка обновления компоновки</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="485"/>
@@ -9136,7 +9143,7 @@ the current copy will be lost.
     <message>
       <location filename="../SplashScreen.cpp" line="196"/>
       <source>Do not use it in a production environment.</source>
-      <translation>Не используйте его в производственной области.</translation>
+      <translation>Не используйте в производственной среде.</translation>
     </message>
     <message>
       <location filename="../OverlayWidgets.cpp" line="117"/>
@@ -9172,22 +9179,22 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderDocumentObjectGroup.cpp" line="107"/>
       <source>Select Group Contents</source>
-      <translation>Выбрать содержимое группы</translation>
+      <translation>Выделить содержимое группы</translation>
     </message>
     <message>
       <location filename="../ViewProviderDocumentObjectGroup.cpp" line="109"/>
       <source>Selects all objects that are children of this group</source>
-      <translation>Выбирает все объекты, которые являются дочерними элементами этой группы</translation>
+      <translation>Выделяет все дочерние объекты этой группы</translation>
     </message>
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="243"/>
       <source>The group '%1' contains %2 object(s). Delete them as well?</source>
-      <translation>Группа '%1' содержит %2 объект(ов). Хотите также удалить их?</translation>
+      <translation>Группа «%1» содержит объекты (%2). Удалить и их?</translation>
     </message>
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="249"/>
       <source>The group '%1' contains %2 direct children and %3 total descendants (including nested groups). Do you want to delete all of them recursively?</source>
-      <translation>Группа "%1" содержит %2 прямых дочерних элемента и %3 полных потомка (включая вложенные группы). Вы хотите удалить их все рекурсивно?</translation>
+      <translation>Группа «%1» содержит непосредственные дочерние объекты (%2), всего вложенных объектов — %3 (включая вложенные группы). Удалить их все рекурсивно?</translation>
     </message>
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="260"/>
@@ -9197,7 +9204,17 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="270"/>
       <source>Apply to all selected objects (%1) and their children</source>
-      <translation>Применить ко всем выбранным объектам (%1) и их потомкам</translation>
+      <translation>Применить ко всем выделенным объектам (%1) и их дочерним объектам</translation>
+    </message>
+    <message>
+      <location filename="../ViewProviderImagePlane.cpp" line="172"/>
+      <source>Edit Image Plane</source>
+      <translation>Редактировать плоскость изображения</translation>
+    </message>
+    <message>
+      <location filename="../ViewProviderImagePlane.cpp" line="252"/>
+      <source>Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</source>
+      <translation>Не удалось загрузить изображение %1. После декодирования ему требуется не менее %2 МиБ, что превышает предел %3 МиБ. Уменьшите размеры изображения перед загрузкой.</translation>
     </message>
     <message>
       <location filename="../FileDialog.cpp" line="301"/>
@@ -9209,26 +9226,16 @@ the current copy will be lost.
       <source>Part</source>
       <translation>Деталь</translation>
     </message>
-    <message>
-      <location filename="../ViewProviderImagePlane.cpp" line="172"/>
-      <source>Edit Image Plane</source>
-      <translation>Редактировать плоскость изображения</translation>
-    </message>
-    <message>
-      <location filename="../ViewProviderImagePlane.cpp" line="252"/>
-      <source>Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</source>
-      <translation>Невозможно загрузить файл изображения %1. Декодированное изображение требует не менее %2 MiB, что превышает лимит %3 MiB. Уменьшите его размеры перед загрузкой.</translation>
-    </message>
   </context>
   <context>
     <name>SelectionFilter</name>
     <message>
-      <location filename="../Selection/Selection.cpp" line="978"/>
+      <location filename="../Selection/Selection.cpp" line="983"/>
       <source>Not allowed:</source>
       <translation>Не допускается:</translation>
     </message>
     <message>
-      <location filename="../Selection/Selection.cpp" line="1338"/>
+      <location filename="../Selection/Selection.cpp" line="1343"/>
       <source>Selection not allowed by filter</source>
       <translation>Выбор отвергнут фильтром</translation>
     </message>
@@ -9264,7 +9271,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandWindow.cpp" line="168"/>
       <source>&amp;Next</source>
-      <translation>&amp;Далее</translation>
+      <translation>&amp;Следующее</translation>
     </message>
     <message>
       <location filename="../CommandWindow.cpp" line="169"/>
@@ -9282,7 +9289,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandWindow.cpp" line="198"/>
       <source>Switches to the previously active window</source>
-      <translation>Переключает на предыдущее активное окно</translation>
+      <translation>Переключает на ранее активное окно</translation>
     </message>
   </context>
   <context>
@@ -9422,17 +9429,17 @@ the current copy will be lost.
     <message>
       <location filename="../CommandDoc.cpp" line="371"/>
       <source>Exports an object in the active document</source>
-      <translation>Экспортирует объект из текущего активного документа</translation>
+      <translation>Экспортирует объект из активного документа</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="519"/>
       <source>No Selection</source>
-      <translation>Не выбрано</translation>
+      <translation>Нет выделенных объектов</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="520"/>
       <source>Select objects to export before using the Export command.</source>
-      <translation>Выберите объекты для экспорта перед использованием команды Экспортировать.</translation>
+      <translation>Перед вызовом команды экспорта выделите объекты для экспорта.</translation>
     </message>
   </context>
   <context>
@@ -9440,7 +9447,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandDoc.cpp" line="2237"/>
       <source>Expression Actions</source>
-      <translation>Действия с выражением</translation>
+      <translation>Действия с выражениями</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="2238"/>
@@ -9464,12 +9471,12 @@ the current copy will be lost.
   <context>
     <name>StdCmdFreeCADForum</name>
     <message>
-      <location filename="../CommandStd.cpp" line="767"/>
+      <location filename="../CommandStd.cpp" line="766"/>
       <source>FreeCAD &amp;Forum</source>
       <translation>Форум FreeCAD</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="768"/>
+      <location filename="../CommandStd.cpp" line="767"/>
       <source>Opens the FreeCAD forum to find help from other users</source>
       <translation>Открывает форум FreeCAD, чтобы найти помощь от других пользователей</translation>
     </message>
@@ -9497,7 +9504,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandDoc.cpp" line="271"/>
       <source>Imports a file into the active document</source>
-      <translation>Импортирует файл в текущий активный документ</translation>
+      <translation>Импортирует файл в активный документ</translation>
     </message>
   </context>
   <context>
@@ -9523,7 +9530,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandLink.cpp" line="639"/>
       <source>Unlinks the object by placing it directly in the container</source>
-      <translation>Отсоединяет объект, помещая его непосредственно в контейнер</translation>
+      <translation>Разрывает ссылку, помещая объект непосредственно в контейнер</translation>
     </message>
   </context>
   <context>
@@ -9586,7 +9593,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandDoc.cpp" line="237"/>
       <source>Cannot Open File</source>
-      <translation>Не удается открыть файл</translation>
+      <translation>Не удаётся открыть файл</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="238"/>
@@ -9625,7 +9632,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandStd.cpp" line="147"/>
       <source>Open &amp;Recent</source>
-      <translation>Открыть &amp;недавнее</translation>
+      <translation>Открыть &amp;недавние файлы</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="148"/>
@@ -9695,7 +9702,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandDoc.cpp" line="1530"/>
       <source>Selects all objects in the active document</source>
-      <translation>Выбирает все объекты в активном документе</translation>
+      <translation>Выделяет все объекты активного документа</translation>
     </message>
   </context>
   <context>
@@ -9773,7 +9780,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1440"/>
       <source>Sets the camera to the bottom view</source>
-      <translation>Устанавливает камеру на вид снизу</translation>
+      <translation>Устанавливает вид снизу</translation>
     </message>
   </context>
   <context>
@@ -9786,7 +9793,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1644"/>
       <source>Sets the camera to the dimetric view</source>
-      <translation>Устанавливает камеру в диметрический вид</translation>
+      <translation>Устанавливает диметрическую проекцию</translation>
     </message>
   </context>
   <context>
@@ -9825,7 +9832,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1469"/>
       <source>Sets the camera to the front view</source>
-      <translation>Устанавливает камеру на вид спереди</translation>
+      <translation>Устанавливает вид спереди</translation>
     </message>
   </context>
   <context>
@@ -9838,7 +9845,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1416"/>
       <source>Sets the camera to the default home view</source>
-      <translation>Устанавливает камеру в исходное положение по умолчанию</translation>
+      <translation>Устанавливает исходный вид по умолчанию</translation>
     </message>
   </context>
   <context>
@@ -9851,7 +9858,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1615"/>
       <source>Sets the camera to the isometric view</source>
-      <translation>Устанавливает камеру в изометрический вид</translation>
+      <translation>Устанавливает изометрическую проекцию</translation>
     </message>
   </context>
   <context>
@@ -9864,7 +9871,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1498"/>
       <source>Sets the camera to the left view</source>
-      <translation>Устанавливает камеру на вид слева</translation>
+      <translation>Устанавливает вид слева</translation>
     </message>
   </context>
   <context>
@@ -9877,7 +9884,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1527"/>
       <source>Sets the camera to the rear view</source>
-      <translation>Устанавливает камеру на вид сзади</translation>
+      <translation>Устанавливает вид сзади</translation>
     </message>
   </context>
   <context>
@@ -9890,7 +9897,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1556"/>
       <source>Sets the camera to the right view</source>
-      <translation>Устанавливает камеру на вид справа</translation>
+      <translation>Устанавливает вид справа</translation>
     </message>
   </context>
   <context>
@@ -9916,7 +9923,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1585"/>
       <source>Sets the camera to the top view</source>
-      <translation>Устанавливает камеру на вид сверху</translation>
+      <translation>Устанавливает вид сверху</translation>
     </message>
   </context>
   <context>
@@ -9929,7 +9936,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1672"/>
       <source>Sets the camera to the trimetric view</source>
-      <translation>Устанавливает камеру в триметрический вид</translation>
+      <translation>Устанавливает триметрическую проекцию</translation>
     </message>
   </context>
   <context>
@@ -9968,7 +9975,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandStd.cpp" line="77"/>
       <source>Switches between workbenches</source>
-      <translation>Переключает между различными верстаками</translation>
+      <translation>Переключает верстаки</translation>
     </message>
   </context>
   <context>
@@ -10015,7 +10022,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="3312"/>
       <source>Collapse/E&amp;xpand</source>
-      <translation>Свернуть/Развернуть</translation>
+      <translation>Свернуть/&amp;развернуть</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3313"/>
@@ -10046,7 +10053,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1848"/>
       <source>Displays the active view either in fullscreen, undocked, or docked mode</source>
-      <translation>Отображает активный вид в полноэкранном, отстыкованном или закреплённом режимах</translation>
+      <translation>Отображает активный вид в полноэкранном, отдельном или закреплённом режиме</translation>
     </message>
   </context>
   <context>
@@ -10059,7 +10066,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1945"/>
       <source>Displays the active view either in fullscreen, undocked, or docked mode</source>
-      <translation>Отображает активный вид в полноэкранном, отстыкованном или закреплённом режимах</translation>
+      <translation>Отображает активный вид в полноэкранном, отдельном или закреплённом режиме</translation>
     </message>
   </context>
   <context>
@@ -10080,7 +10087,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="1878"/>
       <source>&amp;Undocked</source>
-      <translation>&amp;Откреплённое</translation>
+      <translation>В &amp;отдельном окне</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1879"/>
@@ -10098,7 +10105,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="2600"/>
       <source>Increases the zoom factor by a fixed amount</source>
-      <translation>Увеличивает масштаб в 3Д виде на фиксированную величину</translation>
+      <translation>Увеличивает коэффициент масштабирования на фиксированную величину</translation>
     </message>
   </context>
   <context>
@@ -10111,7 +10118,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="2629"/>
       <source>Decreases the zoom factor by a fixed amount</source>
-      <translation>Уменьшает масштаб в 3Д виде на фиксированную величину</translation>
+      <translation>Уменьшает коэффициент масштабирования на фиксированную величину</translation>
     </message>
   </context>
   <context>
@@ -10122,7 +10129,7 @@ the current copy will be lost.
 
 Continue?
 </source>
-      <translation>Следующие объекты со ссылками могут быть повреждены.
+      <translation>Может нарушиться работоспособность следующих объектов, содержащих ссылки.
 
 Продолжить?
 </translation>
@@ -10130,7 +10137,7 @@ Continue?
     <message>
       <location filename="../CommandDoc.cpp" line="1721"/>
       <source>Object Dependencies</source>
-      <translation>Зависимости объектов </translation>
+      <translation>Зависимости объектов</translation>
     </message>
   </context>
   <context>
@@ -10143,7 +10150,7 @@ Continue?
     <message>
       <location filename="../CommandView.cpp" line="843"/>
       <source>As Is</source>
-      <translation>Как есть </translation>
+      <translation>Как есть</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="846"/>
@@ -10170,7 +10177,7 @@ Continue?
     <message>
       <location filename="../CommandView.cpp" line="852"/>
       <source>Hidden Line</source>
-      <translation>Скрытая линия </translation>
+      <translation>Удаление скрытых линий</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="853"/>
@@ -10182,7 +10189,7 @@ Continue?
     <message>
       <location filename="../CommandView.cpp" line="855"/>
       <source>No Shading</source>
-      <translation>Без затенения </translation>
+      <translation>Без затенения</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="856"/>
@@ -10241,12 +10248,12 @@ Save the document now?</source>
     <message>
       <location filename="../TreeParams.cpp" line="1352"/>
       <source>Tree view item background. Only effective in overlay.</source>
-      <translation>Фоновое изображение элементов дерева проекта. Работает только в режиме наложения.</translation>
+      <translation>Фон элементов дерева проекта. Действует только в режиме наложения.</translation>
     </message>
     <message>
       <location filename="../TreeParams.cpp" line="1384"/>
       <source>Tree view item background padding.</source>
-      <translation>Заполнение фона панели дерева проекта.</translation>
+      <translation>Внутренние отступы фона элементов дерева проекта.</translation>
     </message>
     <message>
       <location filename="../TreeParams.cpp" line="1416"/>
@@ -10324,7 +10331,7 @@ Save the document now?</source>
     <message>
       <location filename="../Workbench.cpp" line="605"/>
       <source>&amp;Online Help</source>
-      <translation>&amp;Онлайн справка</translation>
+      <translation>Справка в &amp;интернете</translation>
     </message>
     <message>
       <location filename="../Workbench.cpp" line="613"/>
@@ -10430,7 +10437,7 @@ Save the document now?</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="64"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum amount of time the notification will be shown (unless mouse buttons are clicked). It also controls when user notifications will be removed if the &amp;quot;Auto-remove user notifications&amp;quot; setting is checked.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Максимальное время, в течение которого уведомление будет отображаться (если не нажимать кнопки мыши). Также контролирует, когда уведомления пользователя будут удаляться, если отмечен параметр &amp;quot;Автоматически удалять уведомления пользователя&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Максимальное время отображения уведомления (если не нажимать кнопки мыши). Также определяет момент удаления пользовательских уведомлений, если включён параметр &amp;quot;Автоматически удалять уведомления пользователя&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="67"/>
@@ -10461,7 +10468,7 @@ Save the document now?</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="47"/>
       <source>Minimum duration</source>
-      <translation>Максимальная длительность</translation>
+      <translation>Минимальная длительность</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="57"/>
@@ -10526,7 +10533,7 @@ Save the document now?</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="257"/>
       <source>Controls the amount of notifications to show in the list.</source>
-      <translation>Контролирует количество уведомлений для отображения в списке.</translation>
+      <translation>Задаёт количество уведомлений, отображаемых в списке.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="260"/>
@@ -10541,7 +10548,7 @@ Save the document now?</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="266"/>
       <source>Limits the number of notifications that will be kept in the list. If 0, there is no limit.</source>
-      <translation>Ограничение количества уведомлений, которые будут храниться в списке. Если 0, то ограничения нет.</translation>
+      <translation>Ограничивает количество уведомлений, сохраняемых в списке. Значение 0 отключает ограничение.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="292"/>
@@ -10585,18 +10592,18 @@ Save the document now?</source>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="38"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You can reorder workbenches by drag and drop or sort them by right-clicking on any workbench and select &lt;span style="  font-weight:600; font-style:italic;"&gt;Sort alphabetically&lt;/span&gt;. Additional workbenches can be installed through the addon manager.&lt;/p&gt;&lt;p&gt;
 Currently installed workbenches:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Вы можете переупорядочить верстаки путём перетаскивания или сортировки, нажав правую кнопку мыши на любом верстаке и выбра &lt;span style="  font-weight:600; font-style:italic;"&gt;Сортировка по алфавиту&lt;/span&gt;. Дополнительные верстаки можно установить через менеджер дополнений.&lt;/p&gt;&lt;p&gt;
-В настоящий момент у вас установлены следующие верстаки:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Порядок верстаков можно изменить перетаскиванием. Для сортировки щёлкните правой кнопкой мыши по любому верстаку и выберите &lt;span style="  font-weight:600; font-style:italic;"&gt;Сортировать по алфавиту&lt;/span&gt;. Дополнительные верстаки можно установить через менеджер дополнений.&lt;/p&gt;&lt;p&gt;
+Установленные верстаки:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="55"/>
       <source>Selectors</source>
-      <translation>Селекторы</translation>
+      <translation>Средства выбора верстака</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="78"/>
       <source>Workbench selector items style</source>
-      <translation>Стиль элементов селектора рабочего стола</translation>
+      <translation>Стиль элементов переключателя верстаков</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="85"/>
@@ -10627,17 +10634,18 @@ Currently installed workbenches:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="160"/>
       <source>Changes which workbench will be activated and shown
 after FreeCAD launches</source>
-      <translation>Выберите, какой верстак будет активным и отображён после запуска FreeCAD</translation>
+      <translation>Определяет верстак, активируемый и отображаемый
+после запуска FreeCAD</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="170"/>
       <source>Remembers which workbench is active for each tab of the viewport</source>
-      <translation>Запоминает, какой верстак активен для каждой вкладки окна представления</translation>
+      <translation>Запоминает активный верстак для каждой вкладки области просмотра</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="173"/>
       <source>Remember active workbench by tab</source>
-      <translation>Запомнить активный верстак у каждой вкладки</translation>
+      <translation>Запоминать активный верстак для каждой вкладки</translation>
     </message>
   </context>
   <context>
@@ -10645,7 +10653,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskOrientation.ui" line="14"/>
       <source>Choose Orientation</source>
-      <translation>Выбрать направление</translation>
+      <translation>Выбрать ориентацию</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskOrientation.ui" line="20"/>
@@ -10758,7 +10766,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="244"/>
       <source>Scales the image interactively by setting a length between two points of the image</source>
-      <translation>Интерактивно масштабирует изображение, устанавливая длину между двумя точками изображения</translation>
+      <translation>Интерактивно масштабирует изображение по заданному расстоянию между двумя его точками</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="247"/>
@@ -10773,22 +10781,22 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="260"/>
       <source>Snap rotation to line</source>
-      <translation>Привязка вращения к линии</translation>
+      <translation>Привязка поворота к линии</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="263"/>
       <source>Rotate the image to align the drawn line to the nearest 45 degree angle</source>
-      <translation>Повернуть изображение, чтобы выровнять нарисованную линию до ближайшего угла в 45 градусов</translation>
+      <translation>Повернуть изображение так, чтобы проведённая линия образовала ближайший угол, кратный 45°</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="273"/>
       <source>Center on midpoint</source>
-      <translation>Центрировать по средней точке</translation>
+      <translation>Центрировать по середине</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="276"/>
       <source>Center the image on the midpoint of the drawn line</source>
-      <translation>Центрировать изображение на средней точке линии</translation>
+      <translation>Совместить центр изображения с серединой проведённой линии</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="288"/>
@@ -10803,7 +10811,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="215"/>
       <source>%1 snap angle</source>
-      <translation>%1 угол привязки</translation>
+      <translation>%1 — привязка угла</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="216"/>
@@ -10813,12 +10821,12 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="217"/>
       <source>%1 toggle rotating to line</source>
-      <translation>%1 переключить поворот к линии</translation>
+      <translation>%1 переключить поворот по линии</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="218"/>
       <source>%1 accept distance</source>
-      <translation>%1 допустимое расстояние</translation>
+      <translation>%1 подтвердить расстояние</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="224"/>
@@ -10841,12 +10849,12 @@ after FreeCAD launches</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="101"/>
       <source>Toggles the visibility of %1 in the available workbenches</source>
-      <translation>Переключает видимость %1 в доступных верстаках</translation>
+      <translation>Переключает отображение %1 в списке доступных верстаков</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="107"/>
       <source>This is the current startup module, and must be enabled</source>
-      <translation>Это текущий модуль запуска и должен быть включен</translation>
+      <translation>Это верстак, выбранный для запуска; он должен быть включён</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="134"/>
@@ -10856,7 +10864,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="150"/>
       <source>Loads %1 automatically when FreeCAD starts</source>
-      <translation>Автозагрузка %1 при запуске FreeCAD</translation>
+      <translation>Автоматически загружает %1 при запуске FreeCAD</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="156"/>
@@ -10876,7 +10884,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="168"/>
       <source>To preserve resources, FreeCAD does not load workbenches until they are used. Loading them may provide access to additional preferences related to their functionality.</source>
-      <translation>Для сохранения ресурсов FreeCAD не загружает рабочие столы до тех пор, пока они не используются. Загрузка может обеспечить доступ к дополнительным настройкам, связанным с их функциональностью.</translation>
+      <translation>Для экономии ресурсов FreeCAD загружает верстаки только при их использовании. Загрузка верстака может открыть доступ к дополнительным настройкам его функций.</translation>
     </message>
   </context>
   <context>
@@ -10902,7 +10910,7 @@ after FreeCAD launches</source>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="598"/>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="609"/>
       <source>Icon and text</source>
-      <translation>Иконка и текст</translation>
+      <translation>Значок и текст</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenchesImp.cpp" line="599"/>
@@ -10963,7 +10971,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../ImageView.cpp" line="181"/>
       <source>Fit to Window</source>
-      <translation>Подогнать по окну</translation>
+      <translation>Вписать в окно</translation>
     </message>
     <message>
       <location filename="../ImageView.cpp" line="186"/>
@@ -10999,7 +11007,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../NaviCube.cpp" line="1383"/>
       <source>Drags and places the NaviCube</source>
-      <translation>Перетаскивание и размещение куба навигации</translation>
+      <translation>Позволяет перетаскивать и размещать навигационный куб</translation>
     </message>
   </context>
   <context>
@@ -11041,7 +11049,7 @@ after FreeCAD launches</source>
       <location filename="../Widgets.cpp" line="1633"/>
       <location filename="../Widgets.cpp" line="1700"/>
       <source>An error occurred -- see Report View for information</source>
-      <translation>Произошла ошибка -- смотрите Отчёт для информации</translation>
+      <translation>Возникла ошибка — подробности в окне отчёта</translation>
     </message>
   </context>
   <context>
@@ -11104,7 +11112,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsEditor.ui" line="291"/>
       <source>Family</source>
-      <translation>Шрифт</translation>
+      <translation>Семейство шрифтов</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsEditor.ui" line="311"/>
@@ -11274,13 +11282,12 @@ after FreeCAD launches</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="62"/>
       <source>Unit system for all parts of the application. Can be overridden by specifying a document unit system.</source>
-      <translation>Система единиц измерения для всех элементов приложения.  Может быть переопределена путем указания 
-системы единиц измерения для документа.</translation>
+      <translation>Система единиц измерения для всего приложения. Может быть переопределена системой единиц конкретного документа.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="96"/>
       <source>Ignore project unit system and use default</source>
-      <translation>Игнорировать систему единиц проекта и использовать значение по умолчанию</translation>
+      <translation>Игнорировать систему единиц документа и использовать систему по умолчанию</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="110"/>
@@ -11290,7 +11297,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="174"/>
       <source>Substitute decimal separator</source>
-      <translation>Замена десятичного разделителя</translation>
+      <translation>Подменять десятичный разделитель</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="190"/>
@@ -11300,7 +11307,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="254"/>
       <source>Tree View and Property View mode</source>
-      <translation>Режим просмотра дерева проекта и свойств</translation>
+      <translation>Режим отображения дерева проекта и панели свойств</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="278"/>
@@ -11335,7 +11342,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="103"/>
       <source>Minimum fractional inch</source>
-      <translation>Минимальный дробной дюйм</translation>
+      <translation>Минимальная дробная доля дюйма</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="152"/>
@@ -11347,7 +11354,9 @@ after FreeCAD launches</source>
       <source>Substitutes numerical keypad decimal separator with locale separator, except
 in the Python console and the macro editor where a
 dot/period will always be printed</source>
-      <translation>Заменяет десятичный разделитель цифровой клавиатуры на разделитель, соответствующий локализации, за исключением консоли Python и редактора макросов, где всегда будет отображаться точка/запятая</translation>
+      <translation>Заменяет десятичный разделитель цифровой клавиатуры разделителем текущей локали,
+кроме консоли Python и редактора макросов, где
+всегда вводится точка</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="211"/>
@@ -11372,7 +11381,7 @@ dot/period will always be printed</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="247"/>
       <source>Icon size in the toolbar</source>
-      <translation>Размер иконки на панели инструментов</translation>
+      <translation>Размер значка на панели инструментов</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="261"/>
@@ -11380,20 +11389,20 @@ dot/period will always be printed</source>
 
 'Combined': combine tree and property view into one panel.
 'Independent': split tree and property view into separate panels.</source>
-      <translation>Настроить отображение дерева проекта в панели (требуется перезапуск).
+      <translation>Настройка отображения дерева проекта (требуется перезапуск).
 
-'Совмещённый': комбинирует панель дерева и свойств в одну панель.
-'Независимый': разделяет панели дерева и свойств в отдельные панели.</translation>
+«Совмещённый»: объединяет дерево проекта и свойства в одной панели.
+«Независимый»: размещает дерево проекта и свойства в отдельных панелях.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="271"/>
       <source>Size of recent file list</source>
-      <translation>Размер списка последних файлов</translation>
+      <translation>Длина списка недавних файлов</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="294"/>
       <source>Background of the main window (when no document is opened) will consist of tiles of an image.</source>
-      <translation>Фон главного окна (когда не открыт ни один документ) будет составлен из плиток этого изображения.</translation>
+      <translation>Фон главного окна при отсутствии открытых документов заполняется повторяющимся изображением.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="297"/>
@@ -11422,7 +11431,7 @@ display the splash screen.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="328"/>
       <source>Enable splash screen at start-up</source>
-      <translation>Включить экран заставки при запуске</translation>
+      <translation>Показывать заставку при запуске</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="344"/>
@@ -11438,27 +11447,28 @@ display the splash screen.</source>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="363"/>
       <source>Prevent the mouse wheel from changing the value of combo boxes,
 and spin boxes with hover focus</source>
-      <translation>Предотвратите изменение значений в выпадающем списке с помощью колесика мыши и вращайте поле при наведении курсора мыши.</translation>
+      <translation>Предотвращает изменение значений полей со списком и счётчиков колесом мыши,
+если они получили фокус при наведении указателя</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="367"/>
       <source>Ignore mouse wheel on hover focused input fields</source>
-      <translation>Игнорировать колесико мыши при наведении курсора на выделенное поле ввода.</translation>
+      <translation>Игнорировать колесо мыши в полях ввода с фокусом при наведении</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="383"/>
       <source>Activate fine-grained recomputation of documents</source>
-      <translation>Активировать уточенный перерасчет документов</translation>
+      <translation>Включить детализированный пересчёт документов</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="386"/>
       <source>Fine-grained recompute (experimental)</source>
-      <translation>Уточенный перерасчет документов (экспериментальный)</translation>
+      <translation>Детализированный пересчёт (экспериментальный)</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="405"/>
       <source>Preference Packs</source>
-      <translation>Пакет настроек</translation>
+      <translation>Наборы настроек</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="516"/>
@@ -11478,7 +11488,7 @@ and spin boxes with hover focus</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="543"/>
       <source>Revert</source>
-      <translation>Вернуть</translation>
+      <translation>Восстановить</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="471"/>
@@ -11553,7 +11563,7 @@ and spin boxes with hover focus</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.cpp" line="690"/>
       <source>Applies the %1 preference pack</source>
-      <translation>Применить набор настроек %1</translation>
+      <translation>Применяет набор настроек %1</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.cpp" line="775"/>
@@ -11627,34 +11637,37 @@ and spin boxes with hover focus</source>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="111"/>
       <source>When an error has occurred, the Report View dialog becomes visible
 on-screen while displaying the error</source>
-      <translation>При возникновении ошибки на экране появляется диалоговое окно Просмотра Отчёта с отображением ошибки</translation>
+      <translation>При возникновении ошибки открывается окно отчёта,
+в котором отображается сообщение об ошибке</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="115"/>
       <source>Show report view on error</source>
-      <translation>Показать Отчёт при возникновении ошибки</translation>
+      <translation>Показывать окно отчёта при ошибке</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="131"/>
       <source>When a warning has occurred, the Report View dialog becomes visible
 on-screen while displaying the warning</source>
-      <translation>При появлении предупреждения на экране отображается диалоговое окно Просмотра Отчёта с отображением предупреждения</translation>
+      <translation>При появлении предупреждения открывается окно отчёта,
+в котором отображается предупреждение</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="135"/>
       <source>Show report view on warning</source>
-      <translation>Показать Отчёт при предупреждении</translation>
+      <translation>Показывать окно отчёта при предупреждении</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="148"/>
       <source>When a normal message has occurred, the Report View dialog becomes visible
 on-screen while displaying the message</source>
-      <translation>При появлении обычного сообщения на экране отображается диалоговое окно Просмотра Отчёта с отображением сообщения</translation>
+      <translation>При появлении обычного сообщения открывается окно отчёта,
+в котором отображается это сообщение</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="152"/>
       <source>Show report view on normal message</source>
-      <translation>Показать Отчёт при появлении обычного сообщения</translation>
+      <translation>Показывать окно отчёта при обычном сообщении</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="168"/>
@@ -11666,7 +11679,7 @@ on-screen while displaying the log message</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="172"/>
       <source>Show report view on log message</source>
-      <translation>Показать Отчёт для сообщений журнала</translation>
+      <translation>Показывать окно отчёта при сообщении журнала</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="188"/>
@@ -11711,29 +11724,29 @@ on-screen while displaying the log message</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="283"/>
       <source>Font color for normal messages in Report view panel</source>
-      <translation>Цвет шрифта для обычных сообщений в панели Просмотр Отчёта</translation>
+      <translation>Цвет текста обычных сообщений в окне отчёта</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="341"/>
       <source>Font color for log messages in Report view panel</source>
-      <translation>Цвет шрифта для журнала сообщений в панели Просмотр Отчёта</translation>
+      <translation>Цвет текста сообщений журнала в окне отчёта</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="399"/>
       <source>Font color for warning messages in Report view panel</source>
-      <translation>Цвет шрифта предупреждающих сообщений в панели Просмотр Отчёта</translation>
+      <translation>Цвет текста предупреждений в окне отчёта</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="457"/>
       <source>Font color for error messages in Report view panel</source>
-      <translation>Цвет шрифта для сообщений об ошибках в панели Просмотр Отчёта</translation>
+      <translation>Цвет текста сообщений об ошибках в окне отчёта</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="507"/>
       <source>Internal Python output will be redirected
 from Python console to Report view panel</source>
-      <translation>Внутренний вывод Python будет перенаправлен
-из консоли Python в панель Просмотр Отчёта</translation>
+      <translation>Внутренний вывод Python перенаправляется
+из консоли Python в окно отчёта</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="511"/>
@@ -11744,13 +11757,13 @@ from Python console to Report view panel</source>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="527"/>
       <source>Internal Python error messages will be redirected
 from Python console to Report view panel</source>
-      <translation>Внутренние сообщения об ошибках Python будут перенаправлены
-из консоли Python в панель Просмотр Отчёта</translation>
+      <translation>Внутренние сообщения об ошибках Python перенаправляются
+из консоли Python в окно отчёта</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsReportView.ui" line="531"/>
       <source>Redirect internal Python errors to report view</source>
-      <translation>Перенаправить внутренние ошибки Python в Отчёт</translation>
+      <translation>Перенаправлять внутренние ошибки Python в окно отчёта</translation>
     </message>
   </context>
   <context>
@@ -11784,7 +11797,7 @@ from Python console to Report view panel</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsLightSources.ui" line="224"/>
       <source>Backlight</source>
-      <translation>Задняя подсветка</translation>
+      <translation>Контровой свет</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsLightSources.ui" line="250"/>
@@ -11804,7 +11817,7 @@ from Python console to Report view panel</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsLightSources.ui" line="438"/>
       <source>Ambient light</source>
-      <translation>Свет окружающей среды</translation>
+      <translation>Фоновое освещение</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsLightSources.ui" line="145"/>
@@ -11830,23 +11843,24 @@ from Python console to Report view panel</source>
     <message>
       <location filename="../OverlayParams.cpp" line="429"/>
       <source>Overlay splitter handle auto hide delay. Set zero to disable auto hiding.</source>
-      <translation>Задержка автоматического скрытия ручки разделителя наложения. Установите ноль, чтобы отключить автоматическое скрытие.</translation>
+      <translation>Задержка автоматического скрытия ручки разделителя наложенных панелей. Значение 0 отключает автоматическое скрытие.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="464"/>
       <source>Show auto hidden dock overlay on mouse over.
 If disabled, then show on mouse click.</source>
-      <translation>Показывать автоматически скрываемое наложение панели при наведении курсора мыши. Если отключено, то показывать при щелчке мыши.</translation>
+      <translation>Показывать автоматически скрытую наложенную панель при наведении указателя мыши.
+Если отключено, панель отображается при щелчке.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="500"/>
       <source>Auto mouse click through transparent part of dock overlay.</source>
-      <translation>Автоматический щелчок мышью через прозрачную часть наложения панели.</translation>
+      <translation>Автоматически передавать щелчки мыши сквозь прозрачные участки наложенной панели.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="365"/>
       <source>Overlay layout delay</source>
-      <translation>Задержка наложения элементов</translation>
+      <translation>Задержка обновления компоновки наложенных панелей</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="535"/>
@@ -11857,8 +11871,8 @@ If disabled, then show on mouse click.</source>
       <location filename="../OverlayParams.cpp" line="570"/>
       <source>Delay capturing mouse wheel event for passing through if it is
 previously handled by other widget.</source>
-      <translation>Задержка захвата события колеса мыши для пропуска, если оно
-ранее обрабатывалось другим виджетом.</translation>
+      <translation>Задержка перехвата события колеса мыши для передачи сквозь панель,
+если ранее оно обрабатывалось другим виджетом.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="606"/>
@@ -11866,83 +11880,85 @@ previously handled by other widget.</source>
 defines a region of alpha test under the mouse cursor.
 Auto click through is only activated if all pixels within
 the region are non-opaque.</source>
-      <translation>Если включена функция автоматического щелчка мышью, этот радиус определяет область альфа-теста под курсором мыши.
-Автоматический щелчок активируется только в том случае, если все пиксели в пределах области являются непрозрачными.</translation>
+      <translation>Если включена автоматическая передача щелчков сквозь панель, этот радиус
+задаёт область проверки прозрачности (альфа-канала) под указателем мыши.
+Щелчок передаётся сквозь панель только тогда, когда все пиксели
+в этой области не являются непрозрачными.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="644"/>
       <source>Leave space for Navigation Cube in dock overlay</source>
-      <translation>Оставлять место для куба навигации в накладной панели</translation>
+      <translation>Оставлять место для навигационного куба в режиме наложения панелей</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="676"/>
       <source>Auto hide hint visual display triggering width</source>
-      <translation>Ширина визуального отображения подсказки срабатывания автоматического скрытия</translation>
+      <translation>Ширина области срабатывания индикатора автоматически скрытой панели</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="708"/>
       <source>Auto hide hint visual display width</source>
-      <translation>Автоматическое скрытие ширины визуального отображения подсказки</translation>
+      <translation>Ширина видимого индикатора автоматически скрытой панели</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="740"/>
       <source>Auto hide hint visual display length for left panel. Set to zero to fill the space.</source>
-      <translation>Длина визуального отображения подсказки автоматического скрытия для левой панели. Установите на ноль, чтобы заполнить пространство.</translation>
+      <translation>Длина индикатора автоматически скрытой левой панели. Значение 0 заполняет доступное пространство.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="775"/>
       <source>Auto hide hint visual display length for right panel. Set to zero to fill the space.</source>
-      <translation>Длина визуального отображения подсказки автоматического скрытия для правой панели. Установите на ноль, чтобы заполнить пространство.</translation>
+      <translation>Длина индикатора автоматически скрытой правой панели. Значение 0 заполняет доступное пространство.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="810"/>
       <source>Auto hide hint visual display length for top panel. Set to zero to fill the space.</source>
-      <translation>Длина визуального отображения подсказки автоматического скрытия для верхней панели. Установите на ноль, чтобы заполнить пространство.</translation>
+      <translation>Длина индикатора автоматически скрытой верхней панели. Значение 0 заполняет доступное пространство.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="845"/>
       <source>Auto hide hint visual display length for bottom panel. Set to zero to fill the space.</source>
-      <translation>Длина визуального отображения подсказки автоматического скрытия для нижней панели. Установите на ноль, чтобы заполнить пространство.</translation>
+      <translation>Длина индикатора автоматически скрытой нижней панели. Значение 0 заполняет доступное пространство.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="880"/>
       <source>Auto hide hint visual display offset for left panel</source>
-      <translation>Смещение визуального отображения подсказки автоматического скрытия для левой панели</translation>
+      <translation>Смещение индикатора автоматически скрытой левой панели</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="912"/>
       <source>Auto hide hint visual display offset for right panel</source>
-      <translation>Смещение визуального отображения подсказки автоматического скрытия для правой панели</translation>
+      <translation>Смещение индикатора автоматически скрытой правой панели</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="944"/>
       <source>Auto hide hint visual display offset for top panel</source>
-      <translation>Смещение визуального отображения подсказки автоматического скрытия для верхней панели</translation>
+      <translation>Смещение индикатора автоматически скрытой верхней панели</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="976"/>
       <source>Auto hide hint visual display offset for bottom panel</source>
-      <translation>Смещение визуального отображения подсказки автоматического скрытия для нижней панели</translation>
+      <translation>Смещение индикатора автоматически скрытой нижней панели</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="1008"/>
       <source>Show tab bar on mouse over when auto hide</source>
-      <translation>Показывать панель вкладок при наведении курсора мыши при автоматическом скрытии</translation>
+      <translation>Показывать панель вкладок при наведении указателя в режиме автоматического скрытия</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="1040"/>
       <source>Hide tab bar in dock overlay</source>
-      <translation>Скрыть панель вкладок в наложении дока</translation>
+      <translation>Скрывать панель вкладок в режиме наложения</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="1072"/>
       <source>Delay before show hint visual</source>
-      <translation>Задержка перед отображением визуальной подсказки</translation>
+      <translation>Задержка перед показом индикатора</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="1104"/>
       <source>Auto hide animation duration, 0 to disable</source>
-      <translation>Продолжительность анимации автоматического скрытия, установите 0, чтобы отключить</translation>
+      <translation>Длительность анимации автоматического скрытия; 0 отключает анимацию</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="1136"/>
@@ -11952,12 +11968,12 @@ the region are non-opaque.</source>
     <message>
       <location filename="../OverlayParams.cpp" line="1168"/>
       <source>Hide property view scroll bar in dock overlay</source>
-      <translation>Скрыть полосу прокрутки окна свойств в накладной панели</translation>
+      <translation>Скрывать полосу прокрутки панели свойств в режиме наложения</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="1200"/>
       <source>Minimum overlay dock widget width/height</source>
-      <translation>Минимальная ширина/высота закрепляемого виджета наложения</translation>
+      <translation>Минимальная ширина/высота наложенной закрепляемой панели</translation>
     </message>
   </context>
   <context>
@@ -11965,7 +11981,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../OverlayWidgets.cpp" line="991"/>
       <source>Toggle transparent mode</source>
-      <translation>Переключить прозрачный режим</translation>
+      <translation>Переключить режим прозрачности</translation>
     </message>
     <message>
       <location filename="../OverlayWidgets.cpp" line="992"/>
@@ -11985,7 +12001,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../OverlayWidgets.cpp" line="995"/>
       <source>Auto hide docked widgets on leave</source>
-      <translation>Автоматически скрывать закрепленные виджеты при выходе из зоны виджета</translation>
+      <translation>Автоматически скрывать закрепляемые панели при уходе указателя</translation>
     </message>
     <message>
       <location filename="../OverlayWidgets.cpp" line="996"/>
@@ -11995,7 +12011,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../OverlayWidgets.cpp" line="997"/>
       <source>Auto hide docked widgets on editing</source>
-      <translation>Автоматическое скрытие закрепленных виджетов при редактировании</translation>
+      <translation>Автоматически скрывать закрепляемые панели при редактировании</translation>
     </message>
     <message>
       <location filename="../OverlayWidgets.cpp" line="998"/>
@@ -12005,17 +12021,17 @@ the region are non-opaque.</source>
     <message>
       <location filename="../OverlayWidgets.cpp" line="999"/>
       <source>Auto show docked widgets on editing</source>
-      <translation>Автоматически показывать закрепленные виджеты при редактировании</translation>
+      <translation>Автоматически показывать закрепляемые панели при редактировании</translation>
     </message>
     <message>
       <location filename="../OverlayWidgets.cpp" line="1000"/>
       <source>Auto task</source>
-      <translation>Автоматическая задача</translation>
+      <translation>Автоматически по задачам</translation>
     </message>
     <message>
       <location filename="../OverlayWidgets.cpp" line="1002"/>
       <source>Auto show task view for any current task, and hide the view when there is no task.</source>
-      <translation>Автоматически отображать панель задач для любой текущей задачи и скрывать, когда нет задач.</translation>
+      <translation>Автоматически показывать панель задач при наличии активной задачи и скрывать при её отсутствии.</translation>
     </message>
     <message>
       <location filename="../OverlayWidgets.cpp" line="1004"/>
@@ -12033,12 +12049,12 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="2197"/>
       <source>Propert&amp;ies</source>
-      <translation>Свойства</translation>
+      <translation>С&amp;войства</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="2198"/>
       <source>Shows the property view, which displays the properties of the selected object.</source>
-      <translation>Отображает панель свойств, в котором отображаются свойства выбранного объекта.</translation>
+      <translation>Показывает панель свойств выбранного объекта.</translation>
     </message>
   </context>
   <context>
@@ -12046,12 +12062,12 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandFeat.cpp" line="190"/>
       <source>Toggle Freeze</source>
-      <translation>Переключить заморозку</translation>
+      <translation>Переключить состояние заморозки</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="193"/>
       <source>Toggles freeze state of the selected objects. A frozen object is not recomputed when its parents change.</source>
-      <translation>Переключает состояние заморозки выбранных объектов. Замороженный объект не пересчитывается при изменении его родителей.</translation>
+      <translation>Переключает состояние заморозки выбранных объектов. Замороженный объект не пересчитывается при изменении его родительских объектов.</translation>
     </message>
   </context>
   <context>
@@ -12065,12 +12081,12 @@ the region are non-opaque.</source>
   <context>
     <name>StdCmdReloadStyleSheet</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1002"/>
+      <location filename="../CommandStd.cpp" line="1001"/>
       <source>&amp;Reload Stylesheet</source>
       <translation>&amp;Перезагрузить таблицу стилей</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1003"/>
+      <location filename="../CommandStd.cpp" line="1002"/>
       <source>Reloads the current stylesheet</source>
       <translation>Перезагружает текущую таблицу стилей</translation>
     </message>
@@ -12085,7 +12101,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="38"/>
       <source>Accent color 1</source>
-      <translation>Цвет акцента 1</translation>
+      <translation>Акцентный цвет 1</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="54"/>
@@ -12097,17 +12113,17 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="74"/>
       <source>Accent color 2</source>
-      <translation>Цвет акцента 2</translation>
+      <translation>Акцентный цвет 2</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="84"/>
       <source>Accent color 3</source>
-      <translation>Цвет акцента 3</translation>
+      <translation>Акцентный цвет 3</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="166"/>
       <source>Style sheet how user interface will look like</source>
-      <translation>Таблица стилей, как будет выглядеть пользовательский интерфейс</translation>
+      <translation>Таблица стилей, определяющая внешний вид пользовательского интерфейса</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="260"/>
@@ -12122,7 +12138,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="283"/>
       <source>Resizable columns</source>
-      <translation>Изменяемые размеры столбцов</translation>
+      <translation>Столбцы с изменяемой шириной</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="296"/>
@@ -12137,7 +12153,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="26"/>
       <source>Customize the current theme. The offered settings are optional for theme developers so they may or may not have an effect in the current theme.</source>
-      <translation>Настройка текущей темы. Предлагаемые настройки являются необязательными для разработчиков тем, поэтому они могут иметь или не иметь эффект в текущей теме.</translation>
+      <translation>Настройте текущую тему. Поддержка этих параметров необязательна для разработчиков тем, поэтому в текущей теме они могут не действовать.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="94"/>
@@ -12172,7 +12188,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="232"/>
       <source>Font size override, set to 0 for the default value.</source>
-      <translation>Переопределить размер шрифта, установите 0 для значения по умолчанию.</translation>
+      <translation>Переопределение размера шрифта; значение 0 соответствует размеру по умолчанию.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="244"/>
@@ -12232,7 +12248,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="401"/>
       <source>Hide tab bar in dock overlay</source>
-      <translation>Скрывает панель вкладок в накладной панели</translation>
+      <translation>Скрывает панель вкладок в режиме наложения</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="404"/>
@@ -12257,22 +12273,22 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="439"/>
       <source>Hide property view scroll bar</source>
-      <translation>Скрыть полосу прокрутки на вкладке свойства</translation>
+      <translation>Скрыть полосу прокрутки панели свойств</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="452"/>
       <source>Automatically hide overlaid dock panels when in non 3D view (e.g. TechDraw or Spreadsheet)</source>
-      <translation>Автоматически скрывает наложенные закреплённые панели в режиме просмотра, не имеющего 3D вид (например, ТехническийЧертёж или ЭлектроннаТаблица)</translation>
+      <translation>Автоматически скрывает наложенные закрепляемые панели в видах, отличных от 3D-вида (например, TechDraw или Spreadsheet)</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="455"/>
       <source>Automatically hide in non-3D view</source>
-      <translation>Автоматически скрывать в отсутствии 3D вида</translation>
+      <translation>Автоматически скрывать вне 3D-вида</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="474"/>
       <source>Automatically pass through of the mouse cursor</source>
-      <translation>Автоматически проходить сквозь курсором мыши</translation>
+      <translation>Автоматически передавать события указателя мыши сквозь панель</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="490"/>
@@ -12282,7 +12298,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="493"/>
       <source>Automatically pass through of the mouse wheel</source>
-      <translation>Автоматически проходить сквозь колесом мыши</translation>
+      <translation>Автоматически передавать события колеса мыши сквозь панель</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="512"/>
@@ -12292,12 +12308,12 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="518"/>
       <source>Suggest actions in the task view based on the selection</source>
-      <translation>Предлагать действия в панели задач на основе выбора</translation>
+      <translation>Предлагать действия на панели задач в зависимости от выделения</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="471"/>
       <source>Auto mouse click through transparent part of dock overlay.</source>
-      <translation>Автоматический щелчок мышью через прозрачную часть наложенной панели.</translation>
+      <translation>Автоматически передавать щелчки мыши сквозь прозрачные участки наложенной панели.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.cpp" line="124"/>
@@ -12331,12 +12347,12 @@ the region are non-opaque.</source>
     <message>
       <location filename="../OnlineDocumentation.cpp" line="325"/>
       <source>Python &amp;Modules Documentation</source>
-      <translation>Документация по модулям Python</translation>
+      <translation>Документация по &amp;модулям Python</translation>
     </message>
     <message>
       <location filename="../OnlineDocumentation.cpp" line="326"/>
       <source>Opens the Python Modules documentation</source>
-      <translation>Открывает документацию о модулях Python</translation>
+      <translation>Открывает документацию по модулям Python</translation>
     </message>
   </context>
   <context>
@@ -12362,7 +12378,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandStd.cpp" line="585"/>
       <source>Opens the Help documentation</source>
-      <translation>Открывает документации по справке</translation>
+      <translation>Открывает справочную документацию</translation>
     </message>
   </context>
   <context>
@@ -12370,7 +12386,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandStd.cpp" line="704"/>
       <source>FreeCAD W&amp;ebsite</source>
-      <translation>Сайт FreeCAD</translation>
+      <translation>&amp;Сайт FreeCAD</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="705"/>
@@ -12394,12 +12410,12 @@ the region are non-opaque.</source>
   <context>
     <name>StdCmdReportBug</name>
     <message>
-      <location filename="../CommandStd.cpp" line="798"/>
+      <location filename="../CommandStd.cpp" line="797"/>
       <source>Report an &amp;Issue</source>
       <translation>Сообщить о проблеме</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="799"/>
+      <location filename="../CommandStd.cpp" line="798"/>
       <source>Opens the bugtracker to report an issue</source>
       <translation>Открывает систему отслеживания ошибок для сообщения о проблеме</translation>
     </message>
@@ -12414,7 +12430,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="2042"/>
       <source>Transforms the selected object in the 3D view</source>
-      <translation>Преобразует выбранный объект в 3D виде</translation>
+      <translation>Преобразует выбранный объект в 3D-виде</translation>
     </message>
   </context>
   <context>
@@ -12442,7 +12458,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../TaskTransform.ui" line="118"/>
       <source>Align dragger rotation with selected coordinate system</source>
-      <translation>Выровнять разворот пиктограммы перекрестья с выбранной системой координат</translation>
+      <translation>Совместить ориентацию манипулятора с выбранной системой координат</translation>
     </message>
     <message>
       <location filename="../TaskTransform.ui" line="156"/>
@@ -12481,7 +12497,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../TaskTransform.ui" line="314"/>
       <source>Translate</source>
-      <translation>Преобразовать</translation>
+      <translation>Перенести</translation>
     </message>
     <message>
       <location filename="../TaskTransform.ui" line="324"/>
@@ -12516,13 +12532,13 @@ the region are non-opaque.</source>
     <message>
       <location filename="../TaskTransform.ui" line="430"/>
       <source>Align W/Z</source>
-      <translation>Выровнять V/Y</translation>
+      <translation>Выровнять W/Z</translation>
     </message>
     <message>
       <location filename="../TaskTransform.ui" line="100"/>
       <location filename="../TaskTransform.ui" line="617"/>
       <source>Pick Reference</source>
-      <translation>Выбрать ориентир</translation>
+      <translation>Выбрать опорный элемент</translation>
     </message>
     <message>
       <location filename="../TaskTransform.ui" line="487"/>
@@ -12532,7 +12548,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../TaskTransform.ui" line="497"/>
       <source>Dragger</source>
-      <translation>Перетаскиватель</translation>
+      <translation>Манипулятор</translation>
     </message>
     <message>
       <location filename="../TaskTransform.ui" line="527"/>
@@ -12562,7 +12578,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsPDF.ui" line="14"/>
       <source>PDF</source>
-      <translation>PDF </translation>
+      <translation>PDF</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsPDF.ui" line="26"/>
@@ -12577,7 +12593,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsPDF.ui" line="41"/>
       <source>This is the PDF Version FreeCAD will use to export to PDF</source>
-      <translation>Это версия PDF формата, которую FreeCAD будет использовать для экспорта в PDF</translation>
+      <translation>Версия формата PDF, используемая FreeCAD при экспорте</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsPDF.ui" line="51"/>
@@ -12587,7 +12603,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsPDF.ui" line="56"/>
       <source>PDF/A-1b</source>
-      <translation>PDF/A-1b </translation>
+      <translation>PDF/A-1b</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsPDF.ui" line="61"/>
@@ -12602,7 +12618,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsPDF.cpp" line="81"/>
       <source>This archival PDF format does not support transparency or layers. All content must be self-contained and static.</source>
-      <translation>Этот формат PDF архива не поддерживает прозрачность или слои. Весь контент должен быть автономным и статичным.</translation>
+      <translation>Этот архивный формат PDF не поддерживает прозрачность и слои. Всё содержимое должно быть самодостаточным и статическим.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsPDF.cpp" line="87"/>
@@ -12635,13 +12651,13 @@ the region are non-opaque.</source>
     <message>
       <location filename="../TaskTransform.cpp" line="202"/>
       <source>Center of mass / centroid</source>
-      <translation>Центр масс / сердцевина</translation>
+      <translation>Центр масс / геометрический центр</translation>
     </message>
     <message>
       <location filename="../TaskTransform.cpp" line="208"/>
       <location filename="../TaskTransform.cpp" line="218"/>
       <source>Custom</source>
-      <translation>Произвольный</translation>
+      <translation>Произвольно</translation>
     </message>
     <message>
       <location filename="../TaskTransform.cpp" line="215"/>
@@ -12684,7 +12700,7 @@ the region are non-opaque.</source>
       <location filename="../InputHintWidget.cpp" line="263"/>
       <source>Backtab</source>
       <extracomment>Keyboard key for Backtab</extracomment>
-      <translation>Прошлая вкладка</translation>
+      <translation>Shift+Tab</translation>
     </message>
     <message>
       <location filename="../InputHintWidget.cpp" line="267"/>
@@ -12726,13 +12742,13 @@ the region are non-opaque.</source>
       <location filename="../InputHintWidget.cpp" line="275"/>
       <source>Print</source>
       <extracomment>Keyboard key for Print</extracomment>
-      <translation>Печать </translation>
+      <translation>Print</translation>
     </message>
     <message>
       <location filename="../InputHintWidget.cpp" line="277"/>
       <source>SysReq</source>
       <extracomment>Keyboard key for SysReq</extracomment>
-      <translation>&lt;SysReq&gt;</translation>
+      <translation>SysReq</translation>
     </message>
     <message>
       <location filename="../InputHintWidget.cpp" line="279"/>
@@ -12846,7 +12862,7 @@ the region are non-opaque.</source>
       <location filename="../InputHintWidget.cpp" line="315"/>
       <source>Caps Lock</source>
       <extracomment>Keyboard key for Caps Lock</extracomment>
-      <translation>Caps Lock </translation>
+      <translation>Caps Lock</translation>
     </message>
     <message>
       <location filename="../InputHintWidget.cpp" line="317"/>
@@ -12904,7 +12920,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../Dialogs/DlgLocationAngle.ui" line="86"/>
       <source>Angle snap</source>
-      <translation>Угловая привязки</translation>
+      <translation>Угловая привязка</translation>
     </message>
   </context>
   <context>
@@ -12927,7 +12943,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.ui" line="43"/>
       <source>RadioButton</source>
-      <translation>Радиокнопка</translation>
+      <translation>Переключатель</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.ui" line="70"/>
@@ -12942,7 +12958,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.ui" line="29"/>
       <source>PushButton</source>
-      <translation>Нажмите кнопку</translation>
+      <translation>Кнопка</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.ui" line="101"/>
@@ -12970,7 +12986,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../TaskView/TaskSolverMessages.ui" line="52"/>
       <source>Forces the recomputation of the active document</source>
-      <translation>Принудительно пересчитать активный документ</translation>
+      <translation>Принудительно пересчитывает активный документ</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskSolverMessages.ui" line="72"/>
@@ -12993,7 +13009,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../Application.cpp" line="490"/>
       <source>Theme Parameters - Fallback</source>
-      <translation>Параметры темы - Откат</translation>
+      <translation>Параметры темы — резервные значения</translation>
     </message>
     <message>
       <location filename="../Application.cpp" line="502"/>
@@ -13035,12 +13051,12 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="751"/>
       <source>Export Dependency &amp;Graph…</source>
-      <translation>Экспорт зависимостей и графа… </translation>
+      <translation>Экспорт &amp;графа зависимостей…</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="752"/>
       <source>Exports the dependency graph as a Graphviz (.gv) file</source>
-      <translation>Экспортирует граф зависимостей в Graphviz (.gv) файл</translation>
+      <translation>Экспортирует граф зависимостей в файл Graphviz (.gv)</translation>
     </message>
   </context>
   <context>
@@ -13048,12 +13064,12 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="871"/>
       <source>Save &amp;As…</source>
-      <translation>Сохранить как…</translation>
+      <translation>Сохранить &amp;как…</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="872"/>
       <source>Saves the active document under a new file name</source>
-      <translation>Сохраняет активный документ под новым именем файла</translation>
+      <translation>Сохраняет активный документ под новым именем</translation>
     </message>
   </context>
   <context>
@@ -13061,12 +13077,12 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="904"/>
       <source>Save a Cop&amp;y…</source>
-      <translation>Сохранить &amp;копию </translation>
+      <translation>Сохранить &amp;копию…</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="906"/>
       <source>Saves a copy of the active document under a new file name</source>
-      <translation>Сохраняет копию активного документа под новым именем файла</translation>
+      <translation>Сохраняет копию активного документа под новым именем</translation>
     </message>
   </context>
   <context>
@@ -13074,7 +13090,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="1011"/>
       <source>Revert Document</source>
-      <translation>Откатить документ</translation>
+      <translation>Вернуться к сохранённой версии документа</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="1013"/>
@@ -13092,7 +13108,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="1040"/>
       <source>Doc&amp;ument Information</source>
-      <translation>Информация о документе</translation>
+      <translation>&amp;Сведения о документе</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="1042"/>
@@ -13105,7 +13121,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="1072"/>
       <source>Do&amp;cument Utility</source>
-      <translation>Инструменты документа</translation>
+      <translation>Инструменты &amp;документа</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="1074"/>
@@ -13157,7 +13173,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../CommandDoc.cpp" line="1426"/>
       <source>Duplicate Selecti&amp;on</source>
-      <translation>Дублировать выбранное</translation>
+      <translation>Дублировать &amp;выделенное</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="1427"/>
@@ -13187,7 +13203,7 @@ Check the report view for more details.
 
 Proceed?</source>
       <translation>Документ содержит циклические зависимости.
-Более подробную информацию смотрите в Отчёте.
+Подробности приведены в окне отчёта.
 
 Продолжить?</translation>
     </message>
@@ -13202,7 +13218,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandDoc.cpp" line="1934"/>
       <source>Transforms the selected object</source>
-      <translation>Трансформирует положение выбранного объекта</translation>
+      <translation>Преобразует выбранный объект</translation>
     </message>
   </context>
   <context>
@@ -13210,7 +13226,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandDoc.cpp" line="1985"/>
       <source>P&amp;lacement</source>
-      <translation>Размещение</translation>
+      <translation>&amp;Размещение</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="1987"/>
@@ -13223,7 +13239,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandDoc.cpp" line="2082"/>
       <source>Ali&amp;gn To…</source>
-      <translation>Выровнять по…</translation>
+      <translation>&amp;Выровнять по…</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="2084"/>
@@ -13241,7 +13257,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandFeat.cpp" line="111"/>
       <source>Assigns random diffuse colors for the selected objects</source>
-      <translation>Назначает случайные цвета рассеивания (видимые) для выбранных объектов</translation>
+      <translation>Назначает выбранным объектам случайные цвета диффузного отражения</translation>
     </message>
   </context>
   <context>
@@ -13254,7 +13270,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandFeat.cpp" line="365"/>
       <source>Enables or disables the recomputations of the document</source>
-      <translation>Включает или отключает повторные вычисления в документе</translation>
+      <translation>Включает или отключает пересчёт документа</translation>
     </message>
   </context>
   <context>
@@ -13293,7 +13309,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandLink.cpp" line="356"/>
       <source>Creates a sub-object or sub-element link</source>
-      <translation>Создаёт ссылку на вложенный объект или вложенный элемент</translation>
+      <translation>Создаёт ссылку на подобъект или подэлемент</translation>
     </message>
   </context>
   <context>
@@ -13345,7 +13361,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandLink.cpp" line="787"/>
       <source>Selects the linked object and switches to its original document</source>
-      <translation>Позволяет выбрать связанный объект и перейти к документу, в котором он находится</translation>
+      <translation>Выделяет объект, на который ведёт ссылка, и переключается на его исходный документ</translation>
     </message>
   </context>
   <context>
@@ -13353,12 +13369,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandLink.cpp" line="934"/>
       <source>Go to &amp;Deepest Linked Object</source>
-      <translation>Перейти на самый глубокий связанный объект</translation>
+      <translation>Перейти к &amp;конечному объекту цепочки ссылок</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="935"/>
       <source>Selects the deepest linked object and switches to its original document</source>
-      <translation>Позволяет выбрать самый глубокий связанный объект и перейти к документу, в котором он находится</translation>
+      <translation>Выделяет конечный объект цепочки ссылок и переключается на его исходный документ</translation>
     </message>
   </context>
   <context>
@@ -13366,12 +13382,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandLink.cpp" line="974"/>
       <source>Select &amp;All Links</source>
-      <translation>Выбрать все ссылки</translation>
+      <translation>Выделить &amp;все ссылки</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="975"/>
       <source>Selects all links to the current selected object</source>
-      <translation>Выбирает все ссылки на текущий выбранный объект</translation>
+      <translation>Выделяет все ссылки на текущий выбранный объект</translation>
     </message>
   </context>
   <context>
@@ -13392,7 +13408,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandMacro.cpp" line="95"/>
       <source>Ma&amp;cros</source>
-      <translation>&amp;Макрос</translation>
+      <translation>&amp;Макросы</translation>
     </message>
     <message>
       <location filename="../CommandMacro.cpp" line="97"/>
@@ -13405,12 +13421,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandMacro.cpp" line="125"/>
       <source>&amp;Execute Macro</source>
-      <translation>&amp;Выполнить макрокоманду</translation>
+      <translation>&amp;Выполнить макрос</translation>
     </message>
     <message>
       <location filename="../CommandMacro.cpp" line="126"/>
       <source>Executes the macro in the editor</source>
-      <translation>Выполняет макрокоманду в редакторе</translation>
+      <translation>Выполняет макрос, открытый в редакторе</translation>
     </message>
   </context>
   <context>
@@ -13423,7 +13439,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandMacro.cpp" line="153"/>
       <source>Attaches to a remotely running debugger</source>
-      <translation>Подключается к удалённо работающему отладчику</translation>
+      <translation>Подключается к отладчику, запущенному удалённо</translation>
     </message>
   </context>
   <context>
@@ -13449,7 +13465,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandStd.cpp" line="192"/>
       <source>Displays the list of recently used macros</source>
-      <translation>Показывает список недавно открытых макросов</translation>
+      <translation>Показывает список недавно использованных макросов</translation>
     </message>
   </context>
   <context>
@@ -13483,7 +13499,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandStd.cpp" line="507"/>
       <source>Cu&amp;stomize</source>
-      <translation>&amp;Персонализация </translation>
+      <translation>&amp;Настроить</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="508"/>
@@ -13496,7 +13512,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandStd.cpp" line="535"/>
       <source>Command &amp;Line</source>
-      <translation>Командная строка</translation>
+      <translation>Командная &amp;строка</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="537"/>
@@ -13533,12 +13549,12 @@ Proceed?</source>
   <context>
     <name>StdCmdTextDocument</name>
     <message>
-      <location filename="../CommandStd.cpp" line="827"/>
+      <location filename="../CommandStd.cpp" line="826"/>
       <source>Te&amp;xt Document</source>
       <translation>&amp;Текстовый документ</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="828"/>
+      <location filename="../CommandStd.cpp" line="827"/>
       <source>Adds a text document to the active document</source>
       <translation>Добавляет текстовый документ в активный документ</translation>
     </message>
@@ -13546,25 +13562,25 @@ Proceed?</source>
   <context>
     <name>StdCmdUnitsCalculator</name>
     <message>
-      <location filename="../CommandStd.cpp" line="865"/>
+      <location filename="../CommandStd.cpp" line="864"/>
       <source>&amp;Units Converter</source>
-      <translation>&amp;Конвертер величин</translation>
+      <translation>&amp;Преобразователь единиц измерения</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="867"/>
+      <location filename="../CommandStd.cpp" line="866"/>
       <source>Starts the units converter</source>
-      <translation>Запускает конвертер единиц</translation>
+      <translation>Запускает преобразователь единиц измерения</translation>
     </message>
   </context>
   <context>
     <name>StdCmdUserEditMode</name>
     <message>
-      <location filename="../CommandStd.cpp" line="906"/>
+      <location filename="../CommandStd.cpp" line="905"/>
       <source>Edit &amp;Mode</source>
-      <translation>Режим редактирования</translation>
+      <translation>Режим &amp;редактирования</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="907"/>
+      <location filename="../CommandStd.cpp" line="906"/>
       <source>Defines behavior when editing an object from the tree view</source>
       <translation>Определяет поведение при редактировании объекта из дерева проекта</translation>
     </message>
@@ -13579,7 +13595,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandStructure.cpp" line="50"/>
       <source>Creates a part, which is a general-purpose container to group objects so they act as a unit in the 3D view. It is intended to arrange objects that have a part TopoShape, like part primitives, Part Design bodies, and other parts.</source>
-      <translation>Создаёт деталь, которая представляет собой контейнер общего назначения для группировки объектов, чтобы они действовали как единое целое в 3D-виде. Предназначена для упорядочивания объектов, имеющих TopoShape (ТопологиюПоверхности) детали, таких как примитивы верстака Детали, тела верстака ПроектнаяДеталь и другие объекты.</translation>
+      <translation>Создаёт объект Part — универсальный контейнер для группировки объектов, которые должны вести себя как единое целое в 3D-виде. Предназначен для организации объектов с топологической формой Part (TopoShape), например примитивов Part, тел Part Design и других объектов Part.</translation>
     </message>
   </context>
   <context>
@@ -13592,7 +13608,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandStructure.cpp" line="132"/>
       <source>Creates a group, which is a general-purpose container to group objects in the tree view, regardless of their data type. It is a simple folder to organize the objects in a model.</source>
-      <translation>Создаёт группу, которая представляет собой контейнер общего назначения для группировки объектов в дереве проекта, независимо от их типа данных. Это простая папка для организации объектов внутри модели.</translation>
+      <translation>Создаёт группу — универсальный контейнер для группировки объектов в дереве проекта независимо от типа их данных. Группа представляет собой папку для организации объектов модели.</translation>
     </message>
   </context>
   <context>
@@ -13605,7 +13621,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandStructure.cpp" line="205"/>
       <source>Creates a variable set, which is an object that maintains a set of properties to be used as variables</source>
-      <translation>Создаёт набор переменных - это объект, содержащий набор свойств, которые используются в качестве переменных</translation>
+      <translation>Создаёт набор переменных — объект, содержащий свойства, используемые в качестве переменных</translation>
     </message>
   </context>
   <context>
@@ -13626,12 +13642,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="276"/>
       <source>Restore Saved Camera</source>
-      <translation>Восстановить сохранённую камеру</translation>
+      <translation>Восстановить настройки камеры</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="277"/>
       <source>Restores the saved camera settings</source>
-      <translation>Восстанавливает настройки сохранённой камеры</translation>
+      <translation>Восстанавливает сохранённые настройки камеры</translation>
     </message>
   </context>
   <context>
@@ -13639,12 +13655,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="677"/>
       <source>Clippin&amp;g View</source>
-      <translation>Плоскость сечения</translation>
+      <translation>&amp;Отсечение вида</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="678"/>
       <source>Toggles clipping of the active view</source>
-      <translation>Переключает сечение в активном виде</translation>
+      <translation>Включает или отключает отсечение активного вида</translation>
     </message>
   </context>
   <context>
@@ -13657,7 +13673,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="764"/>
       <source>Changes the draw style of the objects</source>
-      <translation>Изменить стиль отрисовки объектов</translation>
+      <translation>Изменяет стиль отрисовки объектов</translation>
     </message>
   </context>
   <context>
@@ -13670,7 +13686,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="971"/>
       <source>Toggles the visibility of the selection</source>
-      <translation>Переключает видимость выделенного объекта</translation>
+      <translation>Переключает видимость выделенных объектов</translation>
     </message>
   </context>
   <context>
@@ -13683,7 +13699,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1006"/>
       <source>Toggles the transparency of the selected objects. Transparency can be fine-tuned in the appearance task dialog</source>
-      <translation>Переключает прозрачность выбранных объектов. Прозрачность можно точно настроить в диалоговом окне задач внешнего вида</translation>
+      <translation>Переключает прозрачность выбранных объектов. Точная настройка прозрачности доступна в диалоге внешнего вида на панели задач</translation>
     </message>
   </context>
   <context>
@@ -13691,12 +13707,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1117"/>
       <source>Toggle Se&amp;lectability</source>
-      <translation>Переключить выбираемость</translation>
+      <translation>Переключить возможность &amp;выделения</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1118"/>
       <source>Toggles the property of the objects to get selected in the 3D view</source>
-      <translation>Переключает свойство доступности объекта для выбора в 3D-виде</translation>
+      <translation>Включает или отключает возможность выделения объектов в 3D-виде</translation>
     </message>
   </context>
   <context>
@@ -13704,7 +13720,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1179"/>
       <source>Sho&amp;w Selection</source>
-      <translation>Показать выделенные</translation>
+      <translation>&amp;Показать выделенное</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1180"/>
@@ -13717,7 +13733,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1207"/>
       <source>&amp;Hide Selection</source>
-      <translation>Скрыть выделенные</translation>
+      <translation>&amp;Скрыть выделенное</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1208"/>
@@ -13730,7 +13746,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1235"/>
       <source>&amp;Select Visible Objects</source>
-      <translation>Выделить видимые объекты</translation>
+      <translation>Выделить &amp;видимые объекты</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1236"/>
@@ -13743,7 +13759,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1279"/>
       <source>To&amp;ggle All Objects</source>
-      <translation>&amp;Переключить все объекты</translation>
+      <translation>Переключить видимость &amp;всех объектов</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1280"/>
@@ -13756,7 +13772,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1331"/>
       <source>Show &amp;All Objects</source>
-      <translation>Показать все объекты</translation>
+      <translation>Показать &amp;все объекты</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1332"/>
@@ -13769,7 +13785,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1373"/>
       <source>Hide All &amp;Objects</source>
-      <translation>Скрыть все объекты</translation>
+      <translation>Скрыть все &amp;объекты</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1374"/>
@@ -13808,7 +13824,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1778"/>
       <source>Fit &amp;Selection</source>
-      <translation>Уместить выделенное</translation>
+      <translation>Уместить &amp;выделенное</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1779"/>
@@ -13834,7 +13850,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="1976"/>
       <source>D&amp;ocument Window</source>
-      <translation>Окно документа</translation>
+      <translation>&amp;Окно документа</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1977"/>
@@ -13847,12 +13863,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="2328"/>
       <source>New 3D View</source>
-      <translation>Новый 3D вид</translation>
+      <translation>Новый 3D-вид</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="2329"/>
       <source>Opens a new 3D view window for the active document</source>
-      <translation>Создаёт ещё одно новое окно 3D-вида для активного документа</translation>
+      <translation>Открывает новое окно 3D-вида активного документа</translation>
     </message>
   </context>
   <context>
@@ -13860,12 +13876,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="2357"/>
       <source>Toggle Navigation/&amp;Edit Mode</source>
-      <translation>Переключить Навигация/Редактирование</translation>
+      <translation>Переключить режим навигации/&amp;редактирования</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="2358"/>
       <source>Toggles between navigation and edit mode</source>
-      <translation>Переключает между режимами навигации и редактирования</translation>
+      <translation>Переключает режимы навигации и редактирования</translation>
     </message>
   </context>
   <context>
@@ -13873,12 +13889,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="2405"/>
       <source>Toggle A&amp;xis Cross</source>
-      <translation>Показать/скрыть Оси координат</translation>
+      <translation>Показать/скрыть &amp;перекрестие осей</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="2406"/>
       <source>Toggles the axis cross at the origin</source>
-      <translation>Переключает видимость перекрестья осей в начале координат документа</translation>
+      <translation>Переключает видимость перекрестия осей в начале координат</translation>
     </message>
   </context>
   <context>
@@ -13899,12 +13915,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="2541"/>
       <source>Issue Camera &amp;Position</source>
-      <translation>Вывести положение камеры</translation>
+      <translation>Вывести &amp;положение камеры</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="2542"/>
       <source>Issues the camera position to the console and to a macro, to easily recall this position</source>
-      <translation>Отправляет положение камеры на консоль и в макрос, для быстрого вызова этого положения</translation>
+      <translation>Выводит положение камеры в консоль и макрос, чтобы его можно было легко восстановить</translation>
     </message>
   </context>
   <context>
@@ -13938,7 +13954,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="2895"/>
       <source>Bo&amp;x Element Selection</source>
-      <translation>Область выбора элементов</translation>
+      <translation>Выделить &amp;элементы рамкой</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="2896"/>
@@ -13956,7 +13972,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="2952"/>
       <source>Scrolls to the first selected item</source>
-      <translation>Перемещается к первому выбранному элементу</translation>
+      <translation>Прокручивает дерево до первого выделенного элемента</translation>
     </message>
   </context>
   <context>
@@ -14003,7 +14019,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3096"/>
       <source>Scene I&amp;nspector</source>
-      <translation>Инспектор сцены</translation>
+      <translation>&amp;Инспектор сцены</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3097"/>
@@ -14016,12 +14032,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3130"/>
       <source>Text&amp;ure Mapping</source>
-      <translation>Наложение текстур</translation>
+      <translation>Наложение &amp;текстур</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3131"/>
       <source>Maps textures to shapes</source>
-      <translation>Накладывает текстуры на фигуры</translation>
+      <translation>Накладывает текстуры на формы</translation>
     </message>
   </context>
   <context>
@@ -14029,7 +14045,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3156"/>
       <source>View &amp;Turntable</source>
-      <translation>Поворотный стол</translation>
+      <translation>&amp;Вращение вида</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3157"/>
@@ -14042,12 +14058,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3186"/>
       <source>Selection &amp;Back</source>
-      <translation>Откатить выделение</translation>
+      <translation>Выделение — &amp;назад</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3188"/>
       <source>Restores the previous tree view selection. Only works if tree RecordSelection mode is switched on.</source>
-      <translation>Восстанавливает предыдущий выбор в дереве проекта. Работает только в том случае, если включен режим записи выбора в дереве проекта.</translation>
+      <translation>Восстанавливает предыдущее выделение в дереве проекта. Работает только при включённом режиме RecordSelection (история выделения).</translation>
     </message>
   </context>
   <context>
@@ -14055,12 +14071,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3220"/>
       <source>Selection &amp;Forward</source>
-      <translation>Восстановить выделение</translation>
+      <translation>Выделение — &amp;вперёд</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3222"/>
       <source>Restores the next tree view selection. Only works if tree RecordSelection mode is switched on.</source>
-      <translation>Восстанавливает последующий, только что отменённый выбор в дереве проекта. Работает только в том случае, если включен режим записи выбора в дереве проекта.</translation>
+      <translation>Восстанавливает следующее выделение в дереве проекта. Работает только при включённом режиме RecordSelection (история выделения).</translation>
     </message>
   </context>
   <context>
@@ -14068,7 +14084,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3278"/>
       <source>&amp;Single Document</source>
-      <translation>&amp;Одиночный документ</translation>
+      <translation>&amp;Один документ</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3279"/>
@@ -14081,7 +14097,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3295"/>
       <source>&amp;Multi Document</source>
-      <translation>&amp;Множество документов</translation>
+      <translation>&amp;Все документы</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3296"/>
@@ -14094,12 +14110,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3355"/>
       <source>Sync View</source>
-      <translation>Синхронизация просмотра </translation>
+      <translation>Синхронизация вида</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3356"/>
       <source>Switches to the 3D view containing the selected item from the tree view</source>
-      <translation>Переключается на 3D-вид, содержащий выбранный элемент в дереве проекта</translation>
+      <translation>Переключается на 3D-вид, содержащий элемент, выделенный в дереве проекта</translation>
     </message>
   </context>
   <context>
@@ -14107,7 +14123,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3375"/>
       <source>Sync Selection</source>
-      <translation>Синхронизировать выбранные элементы </translation>
+      <translation>Синхронизация выделения</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3376"/>
@@ -14120,12 +14136,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3395"/>
       <source>Sync Placement</source>
-      <translation>Синхронизация размещения </translation>
+      <translation>Синхронизация размещения</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3397"/>
       <source>Adjusts the placement on drag-and-drop of objects across coordinate systems (e.g. in part containers)</source>
-      <translation>Настраивает размещение при перетаскивании объектов между системами координат (например, в контейнерах Деталь)</translation>
+      <translation>Корректирует размещение объектов при перетаскивании между системами координат (например, контейнерами Part)</translation>
     </message>
   </context>
   <context>
@@ -14133,12 +14149,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3434"/>
       <source>Record Selection</source>
-      <translation>Сохранять в избранное </translation>
+      <translation>Сохранять историю выделения</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3436"/>
       <source>Records the selection in the tree view in order to go back/forward using the navigation buttons</source>
-      <translation>Записывает выделение в дереве проекта для перехода назад/вперед с помощью кнопок навигации</translation>
+      <translation>Сохраняет историю выделения в дереве проекта для перехода назад и вперёд кнопками навигации</translation>
     </message>
   </context>
   <context>
@@ -14146,12 +14162,12 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3453"/>
       <source>Initiate &amp;Dragging</source>
-      <translation>Инициировать перетаскивание</translation>
+      <translation>Начать &amp;перетаскивание</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3454"/>
       <source>Initiates dragging of the currently selected tree items</source>
-      <translation>Инициирует перетаскивание выбранных элементов внутри дерева проекта</translation>
+      <translation>Начинает перетаскивание выделенных элементов дерева проекта</translation>
     </message>
   </context>
   <context>
@@ -14185,7 +14201,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3578"/>
       <source>Toggle Overl&amp;ay for All Panels</source>
-      <translation>Переключить наложение для всех панелей</translation>
+      <translation>Переключить &amp;наложение всех панелей</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3579"/>
@@ -14198,14 +14214,14 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3601"/>
       <source>Toggle Tra&amp;nsparent Panels</source>
-      <translation>Переключить прозрачность панелей</translation>
+      <translation>Переключить &amp;прозрачность всех панелей</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3602"/>
       <source>Toggles transparent mode for all docked overlay panels.
 This makes the docked panels stay transparent at all times.</source>
-      <translation>Включает/выключает Прозрачный режим для всех закреплённых наложенных панелей.
-Благодаря этому закреплённые панели остаются прозрачными в любое время.</translation>
+      <translation>Переключает режим прозрачности всех наложенных закрепляемых панелей.
+В этом режиме панели постоянно остаются прозрачными.</translation>
     </message>
   </context>
   <context>
@@ -14213,12 +14229,12 @@ This makes the docked panels stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3627"/>
       <source>Toggle &amp;Overlay</source>
-      <translation>Переключить наложение</translation>
+      <translation>Переключить &amp;наложение</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3628"/>
       <source>Toggles overlay mode for the docked window under the cursor</source>
-      <translation>Переключает режим наложения для закреплённых панелей под курсором</translation>
+      <translation>Переключает режим наложения закрепляемой панели под указателем</translation>
     </message>
   </context>
   <context>
@@ -14226,13 +14242,14 @@ This makes the docked panels stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3650"/>
       <source>Toggle Tran&amp;sparent Mode</source>
-      <translation>Переключить прозрачность</translation>
+      <translation>Переключить &amp;прозрачность</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3651"/>
       <source>Toggles transparent mode for the docked panel under cursor.
 This makes the docked panel stay transparent at all times.</source>
-      <translation>Включает/выключает Прозрачный режим для закреплённой панели под курсором. Благодаря этому закреплённая панель всегда остаётся прозрачной.</translation>
+      <translation>Переключает режим прозрачности закрепляемой панели под указателем.
+В этом режиме панель постоянно остаётся прозрачной.</translation>
     </message>
   </context>
   <context>
@@ -14240,12 +14257,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3676"/>
       <source>Toggle &amp;Left</source>
-      <translation>Переключить влево</translation>
+      <translation>Показать/скрыть &amp;левую панель</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3677"/>
       <source>Toggles the visibility of the left overlay panel</source>
-      <translation>Включает/выключает Видимость левой накладной панели</translation>
+      <translation>Переключает видимость левой наложенной панели</translation>
     </message>
   </context>
   <context>
@@ -14253,12 +14270,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3701"/>
       <source>Toggle &amp;Right</source>
-      <translation>Переключить вправо</translation>
+      <translation>Показать/скрыть &amp;правую панель</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3702"/>
       <source>Toggles the visibility of the right overlay panel</source>
-      <translation>Включает/выключает Видимость правой накладной панели</translation>
+      <translation>Переключает видимость правой наложенной панели</translation>
     </message>
   </context>
   <context>
@@ -14266,12 +14283,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3726"/>
       <source>Toggle &amp;Top</source>
-      <translation>Переключить сверху</translation>
+      <translation>Показать/скрыть &amp;верхнюю панель</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3727"/>
       <source>Toggles the visibility of the top overlay panel</source>
-      <translation>Включает/выключает Видимость верхней накладной панели</translation>
+      <translation>Переключает видимость верхней наложенной панели</translation>
     </message>
   </context>
   <context>
@@ -14279,12 +14296,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3751"/>
       <source>Toggle &amp;Bottom</source>
-      <translation>Переключить снизу</translation>
+      <translation>Показать/скрыть &amp;нижнюю панель</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3752"/>
       <source>Toggles the visibility of the bottom overlay panel</source>
-      <translation>Включает/выключает Видимость нижней накладной панели</translation>
+      <translation>Переключает видимость нижней наложенной панели</translation>
     </message>
   </context>
   <context>
@@ -14292,12 +14309,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3776"/>
       <source>Bypass &amp;Mouse Events in Overlay Panels</source>
-      <translation>Пропускать события мыши в накладных панелях</translation>
+      <translation>&amp;Пропускать события мыши сквозь наложенные панели</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3777"/>
       <source>Bypasses all mouse events in docked overlay panels</source>
-      <translation>Игнорирует все события мыши в закреплённых накладных панелях</translation>
+      <translation>Передаёт все события мыши сквозь наложенные закрепляемые панели</translation>
     </message>
   </context>
   <context>
@@ -14305,7 +14322,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3822"/>
       <source>Overlay Docked Panel</source>
-      <translation>Накладная закреплённая панель</translation>
+      <translation>Наложение закрепляемой панели</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3823"/>
@@ -14318,7 +14335,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3956"/>
       <source>St&amp;ore Working View</source>
-      <translation>Сохранить рабочий вид</translation>
+      <translation>&amp;Сохранить рабочий вид</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3957"/>
@@ -14331,12 +14348,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandView.cpp" line="3984"/>
       <source>R&amp;ecall Working View</source>
-      <translation>Вызвать рабочий вид</translation>
+      <translation>&amp;Восстановить рабочий вид</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3985"/>
       <source>Recalls a previously stored temporary working view</source>
-      <translation>Возвращает ранее сохранённый временный рабочий режим</translation>
+      <translation>Восстанавливает ранее сохранённый временный рабочий вид</translation>
     </message>
   </context>
   <context>
@@ -14357,7 +14374,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandWindow.cpp" line="232"/>
       <source>Choose Open &amp;Window</source>
-      <translation>Выбрать окно</translation>
+      <translation>Выбрать открытое &amp;окно</translation>
     </message>
     <message>
       <location filename="../CommandWindow.cpp" line="234"/>
@@ -14383,12 +14400,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../CommandWindow.cpp" line="350"/>
       <source>Lock Toolbars</source>
-      <translation>Блокировать панели</translation>
+      <translation>Зафиксировать панели инструментов</translation>
     </message>
     <message>
       <location filename="../CommandWindow.cpp" line="351"/>
       <source>Locks toolbars so they are no longer moveable</source>
-      <translation>Блокирует панели инструментов, чтобы их нельзя было перемещать</translation>
+      <translation>Фиксирует панели инструментов, предотвращая их перемещение</translation>
     </message>
   </context>
   <context>
@@ -14434,7 +14451,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../OverlayWidgets.cpp" line="2244"/>
       <source>Mouse pass through, Esc to stop</source>
-      <translation>Пропустить ход мыши, Esc для остановки</translation>
+      <translation>События мыши передаются сквозь панель; Esc — отключить</translation>
     </message>
   </context>
   <context>
@@ -14468,7 +14485,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="523"/>
       <source>Invalid property name: %1</source>
-      <translation>Неверное имя свойства '%1</translation>
+      <translation>Недопустимое имя свойства: %1</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="527"/>
@@ -14484,7 +14501,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="543"/>
       <source>%1 is a unit</source>
-      <translation>%1 является единицей</translation>
+      <translation>%1 является единицей измерения</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="548"/>
@@ -14532,7 +14549,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.cpp" line="142"/>
       <source>Tuple</source>
-      <translation>Кортеж </translation>
+      <translation>Кортеж</translation>
     </message>
   </context>
   <context>
@@ -14545,7 +14562,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.cpp" line="565"/>
       <source>Root</source>
-      <translation>Корневая</translation>
+      <translation>Корень</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.cpp" line="696"/>
@@ -14587,7 +14604,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Navigation/SiemensNXNavigationStyle.cpp" line="425"/>
       <source>Press middle+right click</source>
-      <translation>Нажмите среднюю+правую кнопки мыши</translation>
+      <translation>Нажмите среднюю и правую кнопки мыши</translation>
     </message>
     <message>
       <location filename="../Navigation/SiemensNXNavigationStyle.cpp" line="427"/>
@@ -14626,7 +14643,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="306"/>
       <source>Value out of range (%1 out of [%2, %3])</source>
-      <translation>Значение вне диапазона (%1 из [%2, %3])</translation>
+      <translation>Значение вне диапазона (%1 за пределами [%2, %3])</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="391"/>
@@ -14636,7 +14653,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="399"/>
       <source>Unit mismatch between result and required unit</source>
-      <translation>Несоответствие единиц исчисления результата и требуемых единиц</translation>
+      <translation>Несоответствие единицы измерения результата требуемой единице</translation>
     </message>
   </context>
   <context>
@@ -14650,7 +14667,7 @@ This makes the docked panel stay transparent at all times.</source>
       <location filename="../CommandView.cpp" line="4047"/>
       <source>Displays a context menu at the mouse cursor to select overlapping or obstructed geometry in the 3D view.
 </source>
-      <translation>Показывает контекстное меню при наведении курсора мыши для выбора перекрывающей или мешающей геометрии в 3D-виде.
+      <translation>Отображает контекстное меню у указателя мыши для выделения перекрывающихся или заслонённых элементов геометрии в 3D-виде.
 </translation>
     </message>
   </context>
@@ -14708,12 +14725,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgVersionMigrator.cpp" line="147"/>
       <source>Share configuration between versions</source>
-      <translation>Поделиться конфигурацией между версиями</translation>
+      <translation>Использовать общую конфигурацию для разных версий</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgVersionMigrator.cpp" line="171"/>
       <source>Share configuration with previous version</source>
-      <translation>Общий доступ к конфигурации из предыдущей версии</translation>
+      <translation>Использовать общую конфигурацию с предыдущей версией</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgVersionMigrator.cpp" line="172"/>
@@ -14749,7 +14766,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../FreeCADGuiInit.py" line="567"/>
       <source>Portable Document Format</source>
-      <translation>Портативный формат документа </translation>
+      <translation>Формат PDF (Portable Document Format)</translation>
     </message>
   </context>
   <context>
@@ -14777,14 +14794,14 @@ This makes the docked panel stay transparent at all times.</source>
       <source>Time in milliseconds to wait for the next keystroke of the current key sequence.
 For example, pressing 'F' twice in less than the time delay setting here will be
 treated as shortcut key sequence 'F, F'.</source>
-      <translation>Время в миллисекундах ожидания следующего нажатия клавиши текущей последовательности клавиш.
-Например, нажатие кнопки «F» дважды за время, меньшее, чем установленное здесь время задержки, будет
-рассматривается как последовательность клавиш быстрого доступа «F, F».</translation>
+      <translation>Время ожидания следующего нажатия клавиши в текущей последовательности, в миллисекундах.
+Например, два нажатия F с интервалом меньше заданного времени
+распознаются как последовательность клавиш F, F.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgKeyboard.ui" line="65"/>
       <source>Multi-key sequence delay</source>
-      <translation>Задержка последовательности нескольких клавиш</translation>
+      <translation>Интервал между нажатиями клавиш в последовательности</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgKeyboard.ui" line="75"/>
@@ -14877,7 +14894,7 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../Dialogs/DlgDocumentObject.ui" line="53"/>
       <source>Synchronizes the 3D view selection with the full object hierarchy</source>
-      <translation>Синхронизирует выбор в 3D виде со всей иерархией объектов</translation>
+      <translation>Синхронизирует выделение в 3D-виде со всей иерархией объектов</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgDocumentObject.ui" line="56"/>
@@ -14903,151 +14920,6 @@ treated as shortcut key sequence 'F, F'.</source>
       <location filename="../Dialogs/DlgDocumentObject.cpp" line="119"/>
       <source>Clear</source>
       <translation>Очистить</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdHelpGroup</name>
-    <message>
-      <location filename="../CommandStd.cpp" line="322"/>
-      <source>Help</source>
-      <translation>Справка</translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="323"/>
-      <source>Opens the documentation corresponding to the selection</source>
-      <translation>Открывает документацию, соответствующую выделению</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdAnnotationLabel</name>
-    <message>
-      <location filename="../CommandStd.cpp" line="1024"/>
-      <source>Tools</source>
-      <translation>Инструменты</translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="1025"/>
-      <source>Annotation Label</source>
-      <translation>Метка аннотации </translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="1026"/>
-      <source>Creates a new annotation label at the picked location in the 3D view</source>
-      <translation>Создает новую метку аннотации в выбранном месте на 3D-виде. </translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdToggleSuppress</name>
-    <message>
-      <location filename="../CommandFeat.cpp" line="240"/>
-      <source>Toggle Suppressed</source>
-      <translation>Переключить подавление</translation>
-    </message>
-    <message>
-      <location filename="../CommandFeat.cpp" line="242"/>
-      <source>Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</source>
-      <translation>Переключает скрытое состояние выделенных объектов. Выделенный объект ведет себя подобно удалению.</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdToggleBottomPanels</name>
-    <message>
-      <location filename="../CommandView.cpp" line="3858"/>
-      <source>Toggle Bottom Panels</source>
-      <translation>Переключить нижние панели </translation>
-    </message>
-    <message>
-      <location filename="../CommandView.cpp" line="3859"/>
-      <source>Toggles the bottom dock panels</source>
-      <translation>Переключает нижние закрепляемые панели</translation>
-    </message>
-  </context>
-  <context>
-    <name>FileDialog</name>
-    <message>
-      <location filename="../FileDialog.cpp" line="579"/>
-      <source>Save As</source>
-      <translation>Сохранить как</translation>
-    </message>
-    <message>
-      <location filename="../FileDialog.cpp" line="715"/>
-      <location filename="../FileDialog.cpp" line="811"/>
-      <source>Open</source>
-      <translation>Открыть</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui::Command</name>
-    <message>
-      <location filename="../Command.cpp" line="1071"/>
-      <source>Experimental</source>
-      <translation>Экспериментальная</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1073"/>
-      <source>EXPERIMENTAL: this command may change.</source>
-      <translation>ЭКСПЕРИМЕНТАЛЬНАЯ: эта команда может измениться.</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1077"/>
-      <source>Development preview</source>
-      <translation>Разрабатываемая версия</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1078"/>
-      <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
-      <translation>РАЗРАБАТЫВАЕМАЯ ВЕРСИЯ: эта команда может быть удалена или изменена.</translation>
-    </message>
-  </context>
-  <context>
-    <name>NumericInput</name>
-    <message>
-      <location filename="../NumericLocale.cpp" line="86"/>
-      <source>Incomplete number</source>
-      <translation>Незавершенное значение</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="88"/>
-      <source>Malformed grouping separator placement</source>
-      <translation>Неправильное размещение разделителя группировки</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="90"/>
-      <source>Invalid number</source>
-      <translation>Недопустимое число</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="92"/>
-      <source>Invalid expression</source>
-      <translation>Недопустимое выражение</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="94"/>
-      <source>Expression could not be evaluated</source>
-      <translation>Выражение не может быть высчитано</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="96"/>
-      <source>Incompatible unit</source>
-      <translation>Недопустимая единица измерения</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="98"/>
-      <source>Value is outside the allowed range</source>
-      <translation>Значение вне допустимого диапазона</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui::PropertyMapEditor</name>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Key</source>
-      <translation>Ключ</translation>
-    </message>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Value</source>
-      <translation>Значение</translation>
     </message>
   </context>
   <context>
@@ -15077,18 +14949,169 @@ treated as shortcut key sequence 'F, F'.</source>
     </message>
   </context>
   <context>
+    <name>Gui::PropertyMapEditor</name>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Key</source>
+      <translation>Ключ</translation>
+    </message>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Value</source>
+      <translation>Значение</translation>
+    </message>
+  </context>
+  <context>
+    <name>NumericInput</name>
+    <message>
+      <location filename="../NumericLocale.cpp" line="86"/>
+      <source>Incomplete number</source>
+      <translation>Незавершённое число</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="88"/>
+      <source>Malformed grouping separator placement</source>
+      <translation>Неверное расположение разделителя разрядов</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="90"/>
+      <source>Invalid number</source>
+      <translation>Недопустимое число</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="92"/>
+      <source>Invalid expression</source>
+      <translation>Недопустимое выражение</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="94"/>
+      <source>Expression could not be evaluated</source>
+      <translation>Не удалось вычислить выражение</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="96"/>
+      <source>Incompatible unit</source>
+      <translation>Недопустимая единица измерения</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="98"/>
+      <source>Value is outside the allowed range</source>
+      <translation>Значение вне допустимого диапазона</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdToggleSuppress</name>
+    <message>
+      <location filename="../CommandFeat.cpp" line="240"/>
+      <source>Toggle Suppressed</source>
+      <translation>Переключить подавление</translation>
+    </message>
+    <message>
+      <location filename="../CommandFeat.cpp" line="242"/>
+      <source>Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</source>
+      <translation>Переключает состояние подавления выделенных объектов. Подавленный объект ведёт себя так, как если бы он был удалён.</translation>
+    </message>
+  </context>
+  <context>
+    <name>FileDialog</name>
+    <message>
+      <location filename="../FileDialog.cpp" line="579"/>
+      <source>Save As</source>
+      <translation>Сохранить как</translation>
+    </message>
+    <message>
+      <location filename="../FileDialog.cpp" line="715"/>
+      <location filename="../FileDialog.cpp" line="811"/>
+      <source>Open</source>
+      <translation>Открыть</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdHelpGroup</name>
+    <message>
+      <location filename="../CommandStd.cpp" line="322"/>
+      <source>Help</source>
+      <translation>Справка</translation>
+    </message>
+    <message>
+      <location filename="../CommandStd.cpp" line="323"/>
+      <source>Opens the documentation corresponding to the selection</source>
+      <translation>Открывает документацию, соответствующую выделению</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdAnnotationLabel</name>
+    <message>
+      <location filename="../CommandStd.cpp" line="1023"/>
+      <source>Tools</source>
+      <translation>Инструменты</translation>
+    </message>
+    <message>
+      <location filename="../CommandStd.cpp" line="1024"/>
+      <source>Annotation Label</source>
+      <translation>Надпись аннотации</translation>
+    </message>
+    <message>
+      <location filename="../CommandStd.cpp" line="1025"/>
+      <source>Creates a new annotation label at the picked location in the 3D view</source>
+      <translation>Создаёт надпись аннотации в указанном месте 3D-вида</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdToggleBottomPanels</name>
+    <message>
+      <location filename="../CommandView.cpp" line="3858"/>
+      <source>Toggle Bottom Panels</source>
+      <translation>Переключить видимость нижних панелей</translation>
+    </message>
+    <message>
+      <location filename="../CommandView.cpp" line="3859"/>
+      <source>Toggles the bottom dock panels</source>
+      <translation>Переключает нижние закрепляемые панели</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::Command</name>
+    <message>
+      <location filename="../Command.cpp" line="1071"/>
+      <source>Experimental</source>
+      <translation>Экспериментальная</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1073"/>
+      <source>EXPERIMENTAL: this command may change.</source>
+      <translation>ЭКСПЕРИМЕНТАЛЬНАЯ: эта команда может измениться.</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1077"/>
+      <source>Development preview</source>
+      <translation>Предварительная версия в разработке</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1078"/>
+      <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
+      <translation>ПРЕДВАРИТЕЛЬНАЯ ВЕРСИЯ: команда может измениться или быть удалена.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui</name>
+    <message>
+      <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
+      <source>New parameter…</source>
+      <translation>Новый параметр…</translation>
+    </message>
+  </context>
+  <context>
     <name>Gui::PropertyEditor::PropertyMaterialItem</name>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3586"/>
       <source>Defines the base color of a surface when illuminated by light. It represents how the object scatters light evenly in all directions, independent of the viewer’s angle. This property will influence the material color the most.</source>
-      <translation>Определяет базовый цвет поверхности при освещении. Он показывает, насколько равномерно объект рассеивает свет.
-Во всех направлениях, независимо от угла обзора наблюдателя. Именно это свойство в наибольшей степени влияет на цвет материала. </translation>
+      <translation>Определяет основной цвет освещённой поверхности, то есть цвет света, равномерно рассеиваемого во всех направлениях независимо от угла наблюдения. Это свойство сильнее всего влияет на цвет материала.</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3596"/>
       <source>Defines the color of a surface under indirect, uniform lighting, representing how it appears when illuminated only by ambient light in a scene, without directional light, shading, or highlights</source>
-      <translation>Определяет цвет поверхности при непрямом и равномерном освещении, отображая ее внешний вид при освещении только прямым светом.
-Рассеянное освещение сцены, без направленного света, теней и бликов. </translation>
+      <translation>Определяет цвет поверхности при непрямом равномерном освещении, то есть её внешний вид при освещении только фоновым светом сцены, без направленного света, затенения и бликов</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3606"/>
@@ -15098,12 +15121,12 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3616"/>
       <source>Defines the color of a surface that appears to emit as if it were a light source, independent of external lighting, making the object look self-illuminated. Set to black to have no emissive color.</source>
-      <translation>Определяет цвет поверхности, которая отображается как источник света, независимо от внешнего освещения, делая объект светоизлучающим. Установите на чёрный, чтобы свечения не было.</translation>
+      <translation>Определяет цвет собственного свечения поверхности независимо от внешнего освещения, создавая впечатление, что объект излучает свет. Чёрный цвет отключает собственное свечение.</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3628"/>
       <source>Defines the size and sharpness of specular highlights on a surface. Higher values produce small, sharp highlights, while lower values create broad, soft highlights. Note that the highlight intensity is defined by specular color.</source>
-      <translation>Определяет размер и резкость бликов на поверхности. Более высокие значения дают мелкие, резкие блики, тогда как низкие значения создают широкие, мягкие блики. Обратите внимание, что интенсивность блика определяется цветом блика (specular color).</translation>
+      <translation>Определяет размер и резкость зеркальных бликов на поверхности. Большие значения дают мелкие резкие блики, меньшие — широкие мягкие блики. Интенсивность бликов определяется цветом зеркального отражения.</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3640"/>
@@ -15116,12 +15139,12 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3952"/>
       <source>Defines the base color of a surface when illuminated by light. It represents how the object scatters light evenly in all directions, independent of the viewer’s angle. This property will influence the material color the most.</source>
-      <translation>Определяет базовый цвет поверхности при освещении. Этот параметр характеризует способность объекта равномерно рассеивать свет во всех направлениях, независимо от угла зрения наблюдателя. Данное свойство оказывает наибольшее влияние на цвет материала.</translation>
+      <translation>Определяет основной цвет освещённой поверхности, то есть цвет света, равномерно рассеиваемого во всех направлениях независимо от угла наблюдения. Это свойство сильнее всего влияет на цвет материала.</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3962"/>
       <source>Defines the color of a surface under indirect, uniform lighting, representing how it appears when illuminated only by ambient light in a scene, without directional light, shading, or highlights</source>
-      <translation>Определяет цвет поверхности при непрямом равномерном освещении; этот цвет соответствует тому, как поверхность выглядит при освещении исключительно фоновым светом сцены — без направленного света, теней или бликов</translation>
+      <translation>Определяет цвет поверхности при непрямом равномерном освещении, то есть её внешний вид при освещении только фоновым светом сцены, без направленного света, затенения и бликов</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3972"/>
@@ -15131,12 +15154,12 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3982"/>
       <source>Defines the color of a surface that appears to emit as if it were a light source, independent of external lighting, making the object look self-illuminated. Set to black to have no emissive color.</source>
-      <translation>Определяет цвет поверхности, которая отображается как источник света, независимо от внешнего освещения, делая объект светоизлучающим. Установите на чёрный, чтобы свечения не было.</translation>
+      <translation>Определяет цвет собственного свечения поверхности независимо от внешнего освещения, создавая впечатление, что объект излучает свет. Чёрный цвет отключает собственное свечение.</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3994"/>
       <source>Defines the size and sharpness of specular highlights on a surface. Higher values produce small, sharp highlights, while lower values create broad, soft highlights. Note that the highlight intensity is defined by specular color.</source>
-      <translation>Определяет размер и резкость бликов на поверхности. Более высокие значения дают мелкие, резкие блики, тогда как низкие значения создают широкие, мягкие блики. Обратите внимание, что интенсивность блика определяется цветом блика (specular color).</translation>
+      <translation>Определяет размер и резкость зеркальных бликов на поверхности. Большие значения дают мелкие резкие блики, меньшие — широкие мягкие блики. Интенсивность бликов определяется цветом зеркального отражения.</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="4006"/>
@@ -15150,14 +15173,6 @@ treated as shortcut key sequence 'F, F'.</source>
       <location filename="../propertyeditor/PropertyItem.cpp" line="4928"/>
       <source>Map</source>
       <translation>Карта</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui</name>
-    <message>
-      <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
-      <source>New parameter…</source>
-      <translation>Новый параметр…</translation>
     </message>
   </context>
 </TS>

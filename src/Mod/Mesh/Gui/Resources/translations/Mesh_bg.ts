@@ -263,12 +263,12 @@
     <message>
       <location filename="../../Command.cpp" line="557"/>
       <source>Mesh From Shape</source>
-      <translation type="unfinished">Mesh From Shape</translation>
+      <translation>Мрежа от форма</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="558"/>
       <source>Tessellates the selected shape to a mesh</source>
-      <translation type="unfinished">Tessellates the selected shape to a mesh</translation>
+      <translation>Разбива избраната фигура на мрежа</translation>
     </message>
   </context>
   <context>
@@ -1323,7 +1323,7 @@
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="41"/>
       <source>Maximal deviation between mesh and object</source>
-      <translation type="unfinished">Maximal deviation between mesh and object</translation>
+      <translation>Максимално отклонение между мрежа и обект</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="63"/>

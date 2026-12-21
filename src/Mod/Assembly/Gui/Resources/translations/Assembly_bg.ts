@@ -11,7 +11,7 @@
     <message>
       <location filename="../../../CommandExportASMT.py" line="50"/>
       <source>Export currently active assembly as a ASMT file.</source>
-      <translation>Ескпорт на настоящата асемблировка като ASMT файл.</translation>
+      <translation>Ескпорт на настоящата сглобка като ASMT файл.</translation>
     </message>
   </context>
   <context>
@@ -19,12 +19,12 @@
     <message>
       <location filename="../../../CommandInsertLink.py" line="55"/>
       <source>&lt;p&gt;Inserts a component into the active assembly. This will create dynamic links to parts, bodies, primitives, and assemblies. To insert external components, make sure that the file is &lt;b&gt;open in the current session&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Insert by left clicking items in the list.&lt;/li&gt;&lt;li&gt;Remove by right clicking items in the list.&lt;/li&gt;&lt;li&gt;Press shift to add several instances of the component while clicking on the view.&lt;/li&gt;&lt;/ul&gt;</source>
-      <translation>&lt;p&gt;Прикачете компонента в активната асемблировка. Това ще създаде динамични връзки към детайли, тела, примитиви и асемблировки. За да прикачите външни компоненти, убедете се, че файлът е &lt;b&gt;отворен в настоящата сесия&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Прикачете с ляв клик върху обектите от списъка.&lt;/li&gt;&lt;li&gt;Премахнете чрез десен клик върху обектите от списъка.&lt;/li&gt;&lt;li&gt;Натиснете shift за да добавите няколко разновидности на компонента докато кликвате в изгледа.&lt;/li&gt;&lt;/ul&gt;</translation>
+      <translation>&lt;p&gt;Прикачва компонент в активната сглобка. Това ще създаде динамични връзки към детайли, тела, примитиви и сглобки. За да прикачите външни компоненти, се уверете, че файлът е &lt;b&gt;отворен в настоящата сесия&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Вмъквате с щракване на левия бутон на мишката върху елементи в списъка.&lt;/li&gt;&lt;li&gt;Премахвате с щракване на десния бутон върху обекти от списъка.&lt;/li&gt;&lt;li&gt;Натиснете shift за да добавите няколко екземпляра на компонента докато щраквате в изгледа.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
       <location filename="../../../CommandInsertLink.py" line="80"/>
       <source>Insert Component</source>
-      <translation type="unfinished">Insert Component</translation>
+      <translation>Вмъкване на компонент</translation>
     </message>
   </context>
   <context>
@@ -111,7 +111,7 @@
     <message>
       <location filename="../../../JointObject.py" line="51"/>
       <source>Revolute</source>
-      <translation>Завъртане</translation>
+      <translation>Въртеливо</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="52"/>
@@ -121,12 +121,12 @@
     <message>
       <location filename="../../../JointObject.py" line="53"/>
       <source>Slider</source>
-      <translation>Плъзгач</translation>
+      <translation>Плъзгащо</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="54"/>
       <source>Ball</source>
-      <translation>Сфера</translation>
+      <translation>Сферично</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
@@ -137,7 +137,7 @@
     <message>
       <location filename="../../../JointObject.py" line="56"/>
       <source>Parallel</source>
-      <translation>Паралел</translation>
+      <translation>Паралелно</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="57"/>
@@ -147,7 +147,7 @@
     <message>
       <location filename="../../../JointObject.py" line="58"/>
       <source>Angle</source>
-      <translation>Ъгъл</translation>
+      <translation>Ъглово</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="59"/>
@@ -327,7 +327,7 @@
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="125"/>
       <source>Joint new part origin</source>
-      <translation>Присъединете началото на координатите на новия компонент</translation>
+      <translation>Съединение на началото на новия компонент</translation>
     </message>
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="161"/>
@@ -574,7 +574,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../../../CommandCreateView.py" line="399"/>
       <source>Rotation</source>
-      <translation type="unfinished">Rotation</translation>
+      <translation>Ротация</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="402"/>
@@ -724,7 +724,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../../../JointObject.py" line="1454"/>
       <source>The object to ground</source>
-      <translation type="unfinished">The object to ground</translation>
+      <translation>Обектът, който да се заземи</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="529"/>
@@ -813,7 +813,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="79"/>
       <source>Distance</source>
-      <translation>Разстояние</translation>
+      <translation>Дистантно</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="103"/>
@@ -828,7 +828,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="151"/>
       <source>Rotation</source>
-      <translation type="unfinished">Rotation</translation>
+      <translation>Ротация</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="175"/>
@@ -843,7 +843,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="215"/>
       <source>Show advanced offsets</source>
-      <translation type="unfinished">Show advanced offsets</translation>
+      <translation>Показване на допълнителни отмествания</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="14"/>
@@ -853,7 +853,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="25"/>
       <source>Isolate</source>
-      <translation>Изолиране</translation>
+      <translation>Откррояване</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="55"/>
@@ -873,7 +873,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="237"/>
       <source>Reverse the direction of the joint</source>
-      <translation type="unfinished">Reverse the direction of the joint</translation>
+      <translation>Обръщане посоката на съединението</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="240"/>
@@ -883,12 +883,12 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="257"/>
       <source>Rotate the joint 90 degrees</source>
-      <translation type="unfinished">Rotate the joint 90 degrees</translation>
+      <translation>Завъртане на съединението на 90 градуса</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="260"/>
       <source>Rotate</source>
-      <translation>Завъртане</translation>
+      <translation>Въртеливо</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="291"/>
@@ -918,7 +918,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="404"/>
       <source>Reverse rotation</source>
-      <translation>Обърни посока</translation>
+      <translation>Обратно завъртане</translation>
     </message>
   </context>
   <context>
@@ -936,17 +936,17 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../panels/TaskAssemblyInsertLink.ui" line="39"/>
       <source>Cannot find the part?</source>
-      <translation type="unfinished">Cannot find the part?</translation>
+      <translation>Не можете да намерите частта?</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyInsertLink.ui" line="46"/>
       <source>Open File</source>
-      <translation>Отвори файл</translation>
+      <translation>Отворете файл</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyInsertLink.ui" line="55"/>
       <source>Shows only parts in the list</source>
-      <translation>Показване само части от списъка</translation>
+      <translation>Показване само на части в списъка</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyInsertLink.ui" line="58"/>
@@ -960,16 +960,16 @@ Rigid means that the added sub-assembly will be considered as a solid unit withi
 Flexible means that the added sub-assembly will allow movement of its individual components' joints within the parent assembly.
 You can change this behavior at any time by either right-clicking the sub-assembly on the document tree and toggling the
 'Turn rigid'/'Turn flexible' command there, or by editing its Rigid property in the property editor.</source>
-      <translation type="unfinished">Sets whether the inserted sub-assemblies will be rigid or flexible.
-Rigid means that the added sub-assembly will be considered as a solid unit within the parent assembly.
-Flexible means that the added sub-assembly will allow movement of its individual components' joints within the parent assembly.
-You can change this behavior at any time by either right-clicking the sub-assembly on the document tree and toggling the
-'Turn rigid'/'Turn flexible' command there, or by editing its Rigid property in the property editor.</translation>
+      <translation>Задава дали вмъкнатите подсглобки ще бъдат твърди или гъвкави.
+Твърда означава, че добавената подсглобка ще се счита за солидна единица в рамките на родителската сглобка.
+Гъвкава означава, че добавената подсглобка ще позволи движение на отделните си компоненти в рамките на родителската сглобка.
+Можете да промените това поведение по всяко време, като щракнете с десния бутон върху подсглобката в дървовидния изглед на документа и превключвате
+"Твърди подсглобки" там или като редактирате свойството Rigid в редактора на свойствата.</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyInsertLink.ui" line="81"/>
       <source>Rigid sub-assemblies</source>
-      <translation type="unfinished">Rigid sub-assemblies</translation>
+      <translation>Твърди подсглобки</translation>
     </message>
   </context>
   <context>
@@ -994,12 +994,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../preferences/Assembly.ui" line="59"/>
       <source>Ground first part</source>
-      <translation type="unfinished">Ground first part</translation>
+      <translation>Заземяване на първата част</translation>
     </message>
     <message>
       <location filename="../preferences/Assembly.ui" line="66"/>
       <source>When inserting the first part in the assembly, it can be grounded automatically</source>
-      <translation type="unfinished">When inserting the first part in the assembly, it can be grounded automatically</translation>
+      <translation>При поставяне на първата част в сглобката, тя може да бъде заземена автоматично</translation>
     </message>
     <message>
       <location filename="../preferences/Assembly.ui" line="23"/>
@@ -1022,7 +1022,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../ViewProviderAssembly.cpp" line="226"/>
       <source>Do you want to move the object and delete associated joints?</source>
-      <translation type="unfinished">Do you want to move the object and delete associated joints?</translation>
+      <translation>Искате ли да преместите обекта и да изтриете свързаните с него стави?</translation>
     </message>
     <message>
       <location filename="../../ViewProviderAssembly.cpp" line="1143"/>
@@ -1032,7 +1032,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../ViewProviderAssembly.cpp" line="1898"/>
       <source>Empty Assembly</source>
-      <translation type="unfinished">Empty Assembly</translation>
+      <translation>Празна сглобка</translation>
     </message>
     <message>
       <location filename="../../ViewProviderAssembly.cpp" line="1910"/>
@@ -1169,7 +1169,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../panels/TaskAssemblyCreateBom.ui" line="77"/>
       <source>Columns</source>
-      <translation type="unfinished">Columns</translation>
+      <translation>Колони</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateBom.ui" line="86"/>
@@ -1221,12 +1221,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="54"/>
       <source>New Part</source>
-      <translation type="unfinished">New Part</translation>
+      <translation>Нова част</translation>
     </message>
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="59"/>
       <source>Insert a new part into the active assembly. The new part's origin can be positioned in the assembly.</source>
-      <translation type="unfinished">Insert a new part into the active assembly. The new part's origin can be positioned in the assembly.</translation>
+      <translation>Вмъкване на нова част в активната сглобка. Базовата точка на новата част може да бъде позиционирано в сглобката.</translation>
     </message>
   </context>
   <context>
@@ -1549,12 +1549,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="454"/>
       <source>Toggle Grounded</source>
-      <translation type="unfinished">Toggle Grounded</translation>
+      <translation>Превключване на заземяването</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="460"/>
       <source>&lt;p&gt;Toggles the grounding of a part.&lt;/p&gt;&lt;p&gt;Grounding a part permanently locks its position in the assembly, preventing any movement or rotation.</source>
-      <translation type="unfinished">&lt;p&gt;Toggles the grounding of a part.&lt;/p&gt;&lt;p&gt;Grounding a part permanently locks its position in the assembly, preventing any movement or rotation.</translation>
+      <translation>&lt;p&gt;Превключва заземяването на част.&lt;/p&gt;&lt;p&gt;Заземяването на част трайно заключва позицията ѝ в сглобката, предотвратявайки всяко движение или въртене.</translation>
     </message>
   </context>
   <context>
@@ -1588,7 +1588,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandInsertLink.py" line="64"/>
       <source>Insert Component</source>
-      <translation type="unfinished">Insert Component</translation>
+      <translation>Вмъкване на компонент</translation>
     </message>
     <message>
       <location filename="../../../CommandInsertLink.py" line="222"/>
@@ -1606,12 +1606,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../TaskAssemblyMessages.cpp" line="38"/>
       <source>Solver messages</source>
-      <translation type="unfinished">Solver messages</translation>
+      <translation>Съобщения за решаването</translation>
     </message>
     <message>
       <location filename="../../TaskAssemblyMessages.cpp" line="56"/>
       <source>Selects these conflicting joints</source>
-      <translation type="unfinished">Selects these conflicting joints</translation>
+      <translation>Избира тези противоречиви съединения</translation>
     </message>
     <message>
       <location filename="../../TaskAssemblyMessages.cpp" line="59"/>
@@ -1623,32 +1623,14 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
       <source>The assembly has unconstrained components giving rise to those Degrees Of Freedom.
 Selects these unconstrained components.
 Note: Currently this selects only unconnected parts, not constrained parts that still have free DoF.</source>
-      <translation type="unfinished">The assembly has unconstrained components giving rise to those Degrees Of Freedom.
-Selects these unconstrained components.
-Note: Currently this selects only unconnected parts, not constrained parts that still have free DoF.</translation>
+      <translation>Сглобката има неограничени компоненти, които пораждат тези степени на свобода.
+Избира тези неограничени компоненти.
+Забележка: В момента това избира само несвързани части, а не ограничени части, които все още имат степени на свобода DoF.</translation>
     </message>
     <message>
       <location filename="../../TaskAssemblyMessages.cpp" line="70"/>
       <source>Selects these malformed joints</source>
       <translation type="unfinished">Selects these malformed joints</translation>
-    </message>
-  </context>
-  <context>
-    <name>Assembly_CreateJointRigidGroup</name>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="413"/>
-      <source>Select at least 2 components to create a rigid group</source>
-      <translation type="unfinished">Select at least 2 components to create a rigid group</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="536"/>
-      <source>Create Rigid Group</source>
-      <translation type="unfinished">Create Rigid Group</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="542"/>
-      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1675,6 +1657,24 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
       <location filename="../../../CommandCreateSnapshot.py" line="249"/>
       <source>Restore Snapshot</source>
       <translation type="unfinished">Restore Snapshot</translation>
+    </message>
+  </context>
+  <context>
+    <name>Assembly_CreateJointRigidGroup</name>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="413"/>
+      <source>Select at least 2 components to create a rigid group</source>
+      <translation type="unfinished">Select at least 2 components to create a rigid group</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="536"/>
+      <source>Create Rigid Group</source>
+      <translation type="unfinished">Create Rigid Group</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="542"/>
+      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>

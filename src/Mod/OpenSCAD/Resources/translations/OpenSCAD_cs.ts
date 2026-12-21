@@ -406,7 +406,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="570"/>
       <source>Creates a hull</source>
-      <translation type="unfinished">Creates a hull</translation>
+      <translation/>
     </message>
   </context>
   <context>
@@ -427,7 +427,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="138"/>
       <source>Convert Edges to Faces</source>
-      <translation type="unfinished">Convert Edges to Faces</translation>
+      <translation/>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="141"/>

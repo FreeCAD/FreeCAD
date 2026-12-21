@@ -6,17 +6,17 @@
     <message>
       <location filename="../../Command.cpp" line="146"/>
       <source>Inspect Appearance</source>
-      <translation>Исследовать внешний вид</translation>
+      <translation>Просмотреть свойства внешнего вида</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="147"/>
       <source>Inspects the appearance properties of the selected object</source>
-      <translation>Исследует свойства внешнего вида выбранного объекта</translation>
+      <translation>Показывает свойства внешнего вида выбранного объекта</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="149"/>
       <source>Inspect the appearance properties of the selected object</source>
-      <translation>Исследовать свойства внешнего вида выбранного объекта</translation>
+      <translation>Просмотреть свойства внешнего вида выбранного объекта</translation>
     </message>
   </context>
   <context>
@@ -24,17 +24,17 @@
     <message>
       <location filename="../../Command.cpp" line="173"/>
       <source>Inspect Material</source>
-      <translation>Исследовать материал</translation>
+      <translation>Просмотреть свойства материала</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="174"/>
       <source>Inspects the material properties of the selected object</source>
-      <translation>Исследует свойства материала выбранного объекта</translation>
+      <translation>Показывает свойства материала выбранного объекта</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="176"/>
       <source>Inspect the material properties of the selected object</source>
-      <translation>Исследовать свойства материала выбранного объекта</translation>
+      <translation>Просмотреть свойства материала выбранного объекта</translation>
     </message>
   </context>
   <context>
@@ -216,7 +216,7 @@
     <message>
       <location filename="../../DlgInspectAppearance.ui" line="64"/>
       <source>Label / internal name</source>
-      <translation>Ярлык / Внутреннее Имя</translation>
+      <translation>Метка / внутреннее имя</translation>
     </message>
     <message>
       <location filename="../../DlgInspectAppearance.ui" line="74"/>
@@ -226,7 +226,7 @@
     <message>
       <location filename="../../DlgInspectAppearance.ui" line="81"/>
       <source>Shape.TypeID / TypeID</source>
-      <translation>Форма.ИдентификаторТипа / ИдентификаторТипа</translation>
+      <translation>Shape.TypeID / TypeID</translation>
     </message>
     <message>
       <location filename="../../DlgInspectAppearance.ui" line="100"/>
@@ -251,17 +251,17 @@
     <message>
       <location filename="../../DlgInspectAppearance.cpp" line="204"/>
       <source>Defines the base color of a surface when illuminated by light. It represents how the object scatters light evenly in all directions, independent of the viewer’s angle. This property will influence the material color the most.</source>
-      <translation>Задаёт базовый цвет освещенной поверхности. Он показывает способность объекта рассеивать свет во всех направлениях, независимо от угла зрения. Это свойство в наибольшей степени влияет на цвет материала.</translation>
+      <translation>Задаёт базовый цвет поверхности при освещении. Определяет равномерное рассеяние света объектом во всех направлениях независимо от угла наблюдения. Это свойство в наибольшей степени влияет на цвет материала.</translation>
     </message>
     <message>
       <location filename="../../DlgInspectAppearance.cpp" line="215"/>
       <source>Ambient color</source>
-      <translation>Окружающий цвет</translation>
+      <translation>Цвет при фоновом освещении</translation>
     </message>
     <message>
       <location filename="../../DlgInspectAppearance.cpp" line="217"/>
       <source>Defines the color of a surface under indirect, uniform lighting, representing how it appears when illuminated only by ambient light in a scene, without directional light, shading, or highlights</source>
-      <translation>Определяет цвет поверхности при непрямом, равномерном освещении, показывая, как она выглядит при освещении только окружающим светом в сцене, без направленного света, затенения или бликов</translation>
+      <translation>Определяет цвет поверхности при непрямом равномерном освещении: так поверхность выглядит при одном лишь фоновом освещении сцены, без направленного света, затенения и бликов</translation>
     </message>
     <message>
       <location filename="../../DlgInspectAppearance.cpp" line="228"/>
@@ -271,7 +271,7 @@
     <message>
       <location filename="../../DlgInspectAppearance.cpp" line="230"/>
       <source>Defines the color of a surface that appears to emit as if it were a light source, independent of external lighting, making the object look self-illuminated. Set to black to have no emissive color.</source>
-      <translation>Определяет цвет поверхности, который выглядит так, как будто она излучает свет, подобно источнику света, независимо от внешнего освещения, делая объект самосветящимся. Установите черный цвет, чтобы не было эмиссионного цвета.</translation>
+      <translation>Задаёт цвет собственного свечения поверхности независимо от внешнего освещения, как если бы объект сам являлся источником света. Для отключения свечения задайте чёрный цвет.</translation>
     </message>
     <message>
       <location filename="../../DlgInspectAppearance.cpp" line="241"/>
@@ -291,7 +291,7 @@
     <message>
       <location filename="../../DlgInspectAppearance.cpp" line="256"/>
       <source>Defines the size and sharpness of specular highlights on a surface. Higher values produce small, sharp highlights, while lower values create broad, soft highlights. Note that the highlight intensity is defined by specular color.</source>
-      <translation>Определяет размер и резкость зеркальных бликов на поверхности. Более высокие значения дают маленькие, резкие блики, в то время как более низкие значения создают широкие, мягкие блики. Обратите внимание, что интенсивность бликов определяется цветом зеркального отражения.</translation>
+      <translation>Определяет размер и резкость зеркальных бликов на поверхности. Большие значения дают мелкие резкие блики, меньшие — широкие и мягкие. Интенсивность бликов определяется цветом зеркального отражения.</translation>
     </message>
     <message>
       <location filename="../../DlgInspectAppearance.cpp" line="268"/>
@@ -339,7 +339,7 @@
     <message>
       <location filename="../../DlgInspectMaterial.ui" line="81"/>
       <source>Shape.TypeID / TypeID</source>
-      <translation>Форма.ИдентификаторТипа / ИдентификаторТипа</translation>
+      <translation>Shape.TypeID / TypeID</translation>
     </message>
     <message>
       <location filename="../../DlgInspectMaterial.ui" line="94"/>
@@ -410,7 +410,7 @@
       <location filename="../../DlgInspectMaterial.cpp" line="273"/>
       <location filename="../../DlgInspectMaterial.cpp" line="346"/>
       <source>Library directory: </source>
-      <translation>Директория библиотеки: </translation>
+      <translation>Каталог библиотеки: </translation>
     </message>
     <message>
       <location filename="../../DlgInspectMaterial.cpp" line="276"/>
@@ -456,7 +456,7 @@
     <message>
       <location filename="../../DlgInspectMaterial.cpp" line="333"/>
       <source>Has value: </source>
-      <translation>Имеет значение: </translation>
+      <translation>Значение задано: </translation>
     </message>
     <message>
       <location filename="../../DlgInspectMaterial.cpp" line="333"/>
@@ -516,12 +516,12 @@
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="23"/>
       <source>Card Resources</source>
-      <translation>Ресурсы карты</translation>
+      <translation>Источники карточек материалов</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="31"/>
       <source>The cards built-in to FreeCAD will be listed as available</source>
-      <translation>Карты, встроенные в FreeCAD, будут указаны как доступные</translation>
+      <translation>Карточки материалов, встроенные во FreeCAD, будут включены в список доступных</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="50"/>
@@ -531,7 +531,7 @@
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="69"/>
       <source>Cards from FreeCAD’s preferences directory are also listed as available</source>
-      <translation>Карты из каталога настроек FreeCAD также указаны как доступные</translation>
+      <translation>Карточки материалов из каталога настроек FreeCAD также будут включены в список доступных</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="72"/>
@@ -541,7 +541,7 @@
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="88"/>
       <source>Material cards from the specified directory will also be listed as available</source>
-      <translation>Карты материалов из указанного каталога также будут указаны как доступные</translation>
+      <translation>Карточки материалов из указанного каталога также будут включены в список доступных</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="91"/>
@@ -551,12 +551,12 @@
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="154"/>
       <source>Card Sorting and Duplicates</source>
-      <translation>Сортировка и дубликаты карт</translation>
+      <translation>Сортировка карточек материалов и обработка дубликатов</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="160"/>
       <source>Duplicate cards will be deleted from the displayed material card list</source>
-      <translation>Дубликаты карт будут удалены из списка отображаемых материалов</translation>
+      <translation>Дубликаты карточек будут исключены из отображаемого списка материалов</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="163"/>
@@ -567,8 +567,8 @@
       <location filename="../../DlgSettingsMaterial.ui" line="179"/>
       <source>Material cards appear sorted by their resources (locations).
 If unchecked, they will be sorted by their name.</source>
-      <translation>Карты материалов отображаются отсортированными по их источникам (местоположениям).
-Если флажок снят, они будут отсортированы по имени.</translation>
+      <translation>Карточки материалов сортируются по источникам (местоположениям).
+Если флажок снят, сортировка выполняется по имени.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsMaterial.ui" line="183"/>
@@ -732,7 +732,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../MaterialSave.cpp" line="196"/>
       <source>Save over &apos;%1&apos;?</source>
-      <translation>Сохранить поверх &apos;%1&apos;?</translation>
+      <translation>Перезаписать &apos;%1&apos;?</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="221"/>
@@ -747,7 +747,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../MaterialSave.cpp" line="248"/>
       <source>Confirm Save as Copy</source>
-      <translation>Подтвердить сохранение как копии</translation>
+      <translation>Подтверждение сохранения копии</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="250"/>
@@ -757,7 +757,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../MaterialSave.cpp" line="253"/>
       <source>Saving a copy is not recommended as it can break other documents. It is recommended to save as a new material.</source>
-      <translation>Сохранение копии не рекомендуется, так как может повредить другие документы. Рекомендуется сохранить как новый материал.</translation>
+      <translation>Сохранять копию не рекомендуется, поскольку это может нарушить работу других документов. Рекомендуется сохранить как новый материал.</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="256"/>
@@ -767,7 +767,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../MaterialSave.cpp" line="257"/>
       <source>Save As New</source>
-      <translation>Сохранить как новый</translation>
+      <translation>Сохранить как новый материал</translation>
     </message>
     <message>
       <location filename="../../MaterialSave.cpp" line="489"/>
@@ -851,12 +851,12 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../MaterialsEditor.ui" line="202"/>
       <source>Adds or removes to/from favorites</source>
-      <translation>Добавляет или удаляет из избранного</translation>
+      <translation>Добавляет в избранное или удаляет из него</translation>
     </message>
     <message>
       <location filename="../../MaterialsEditor.ui" line="205"/>
       <source>Toggle Favorite</source>
-      <translation>Переключить Избранное</translation>
+      <translation>Добавить в избранное или удалить из него</translation>
     </message>
     <message>
       <location filename="../../MaterialsEditor.ui" line="164"/>
@@ -1020,7 +1020,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../ModelSelect.ui" line="162"/>
       <source>Toggle Favorites</source>
-      <translation>Переключить Избранное</translation>
+      <translation>Добавить в избранное или удалить из него</translation>
     </message>
     <message>
       <location filename="../../ModelSelect.ui" line="172"/>
@@ -1078,12 +1078,12 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../ui/materials-editor.ui" line="22"/>
       <source>Material Card</source>
-      <translation>Карта материала</translation>
+      <translation>Карточка материала</translation>
     </message>
     <message>
       <location filename="../ui/materials-editor.ui" line="40"/>
       <source>Opens the Product URL of this material in an external browser</source>
-      <translation>Открывает URL-адрес продукта этого материала во внешнем браузере</translation>
+      <translation>Открывает адрес страницы продукта для этого материала во внешнем браузере</translation>
     </message>
     <message>
       <location filename="../ui/materials-editor.ui" line="56"/>
@@ -1196,8 +1196,8 @@ If unchecked, they will be sorted by their name.</source>
     </message>
     <message>
       <location filename="../../Array2D.cpp" line="170"/>
-      <location filename="../../ListEdit.cpp" line="142"/>
       <location filename="../../MaterialSave.cpp" line="568"/>
+      <location filename="../../ListEdit.cpp" line="142"/>
       <source>Confirm Delete</source>
       <translation>Подтвердите удаление</translation>
     </message>
@@ -1254,7 +1254,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../TaskMigrateExternal.ui" line="14"/>
       <source>Materials Migration</source>
-      <translation>Миграция материалов</translation>
+      <translation>Перенос материалов</translation>
     </message>
     <message>
       <location filename="../../TaskMigrateExternal.ui" line="27"/>
@@ -1284,7 +1284,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../TaskMigrateExternal.cpp" line="178"/>
       <source>&amp;Migrate</source>
-      <translation>&amp;Миграция</translation>
+      <translation>&amp;Перенести</translation>
     </message>
   </context>
   <context>
@@ -1312,18 +1312,18 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../DlgSettingsExternal.ui" line="91"/>
       <source>Model cache size</source>
-      <translation>Размер временных файлов модели</translation>
+      <translation>Размер кэша моделей</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsExternal.ui" line="98"/>
       <location filename="../../DlgSettingsExternal.ui" line="124"/>
       <source>Hit rate</source>
-      <translation>Рейтинг</translation>
+      <translation>Доля попаданий в кэш</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsExternal.ui" line="134"/>
       <source>Material cache size</source>
-      <translation>Размер временных файлов материала</translation>
+      <translation>Размер кэша материалов</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsExternal.cpp" line="95"/>
@@ -1336,7 +1336,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../TaskMigrateExternal.cpp" line="75"/>
       <source>Migrating models…</source>
-      <translation>Миграция моделей…</translation>
+      <translation>Перенос моделей…</translation>
     </message>
     <message>
       <location filename="../../TaskMigrateExternal.cpp" line="81"/>
@@ -1362,7 +1362,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../TaskMigrateExternal.cpp" line="99"/>
       <source>Migrating materials…</source>
-      <translation>Миграция материалов…</translation>
+      <translation>Перенос материалов…</translation>
     </message>
     <message>
       <location filename="../../TaskMigrateExternal.cpp" line="111"/>
@@ -1373,7 +1373,7 @@ If unchecked, they will be sorted by their name.</source>
       <location filename="../../TaskMigrateExternal.cpp" line="145"/>
       <location filename="../../TaskMigrateExternal.cpp" line="148"/>
       <source>Unknown exception - aborted</source>
-      <translation>Неизвестное исключение - прервано</translation>
+      <translation>Неизвестное исключение — операция прервана</translation>
     </message>
     <message>
       <location filename="../../TaskMigrateExternal.cpp" line="125"/>
@@ -1400,7 +1400,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../Command.cpp" line="55"/>
       <source>Edits material properties</source>
-      <translation>Редактировать свойства материала</translation>
+      <translation>Редактирует свойства материала</translation>
     </message>
   </context>
   <context>
@@ -1431,7 +1431,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../DlgDisplayPropertiesImp.cpp" line="185"/>
       <source>Texture appearance</source>
-      <translation>Внешний вид текстур</translation>
+      <translation>Внешний вид с текстурами</translation>
     </message>
     <message>
       <location filename="../../DlgDisplayPropertiesImp.cpp" line="190"/>
@@ -1444,7 +1444,7 @@ If unchecked, they will be sorted by their name.</source>
     <message>
       <location filename="../../DlgMaterialImp.cpp" line="263"/>
       <source>Set Material</source>
-      <translation>Установить материал</translation>
+      <translation>Назначить материал</translation>
     </message>
   </context>
 </TS>

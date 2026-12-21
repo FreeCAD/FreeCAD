@@ -67,7 +67,7 @@
     <message>
       <location filename="../../QuickMeasure.cpp" line="226"/>
       <source>Nominal distance: %1, Axis distance: %2</source>
-      <translation>Номинальное расстояние: %1, Осевое расстояние: %2</translation>
+      <translation>Номинальное расстояние: %1, расстояние между осями: %2</translation>
     </message>
     <message>
       <location filename="../../QuickMeasure.cpp" line="233"/>
@@ -87,12 +87,12 @@
     <message>
       <location filename="../../QuickMeasure.cpp" line="252"/>
       <source>Total area: %1, Axis distance: %2</source>
-      <translation>Общая площадь: %1, Осевое расстояние: %2</translation>
+      <translation>Общая площадь: %1, расстояние между осями: %2</translation>
     </message>
     <message>
       <location filename="../../QuickMeasure.cpp" line="257"/>
       <source>Total area: %1, Axis distance: %2, Axis angle: %3</source>
-      <translation>Общая площадь: %1, Осевое расстояние: %2, осевой угол: %3</translation>
+      <translation>Общая площадь: %1, расстояние между осями: %2, угол между осями: %3</translation>
     </message>
     <message>
       <location filename="../../QuickMeasure.cpp" line="266"/>
@@ -132,7 +132,7 @@
     <message>
       <location filename="../../QuickMeasure.cpp" line="292"/>
       <source>Minimum distance: %1, Axis distance: %2</source>
-      <translation>Минимальное расстояние: %1, Осевое расстояние: %2</translation>
+      <translation>Минимальное расстояние: %1, расстояние до оси: %2</translation>
     </message>
     <message>
       <location filename="../../QuickMeasure.cpp" line="298"/>
@@ -148,22 +148,22 @@
     <message>
       <location filename="../../QuickMeasure.cpp" line="312"/>
       <source>Total length: %1, Center distance: %2, Axis angle: %3</source>
-      <translation>Общая длина: %1, расстояние до центра: %2, осевой угол: %3</translation>
+      <translation>Общая длина: %1, расстояние между центрами: %2, угол между осями: %3</translation>
     </message>
     <message>
       <location filename="../../QuickMeasure.cpp" line="327"/>
       <source>Center surface distance: %1</source>
-      <translation>Расстояние от центра поверхности: %1</translation>
+      <translation>Расстояние от центра окружности до поверхности: %1</translation>
     </message>
     <message>
       <location filename="../../QuickMeasure.cpp" line="332"/>
       <source>Center axis distance: %1</source>
-      <translation>Расстояние от центра осей: %1</translation>
+      <translation>Расстояние от центра окружности до оси цилиндра: %1</translation>
     </message>
     <message>
       <location filename="../../QuickMeasure.cpp" line="335"/>
       <source>Center axis distance: %1, Axis angle: %2</source>
-      <translation>Расстояние от центра осей: %1, осевой угол: %2</translation>
+      <translation>Расстояние от центра окружности до оси цилиндра: %1, угол между осями: %2</translation>
     </message>
   </context>
   <context>
@@ -447,54 +447,6 @@
     </message>
   </context>
   <context>
-    <name>TaskMeasure</name>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="121"/>
-      <source>Distance</source>
-      <translation>Расстояние</translation>
-    </message>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="129"/>
-      <source>Distance Free</source>
-      <translation>Свободное расстояние</translation>
-    </message>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="137"/>
-      <source>Angle</source>
-      <translation>Угол</translation>
-    </message>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="145"/>
-      <source>Length</source>
-      <translation>Длина</translation>
-    </message>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="153"/>
-      <source>Position</source>
-      <translation>Положение</translation>
-    </message>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="161"/>
-      <source>Area</source>
-      <translation>Площадь</translation>
-    </message>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="169"/>
-      <source>Diameter</source>
-      <translation>Диаметр</translation>
-    </message>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="177"/>
-      <source>Radius</source>
-      <translation>Радиус</translation>
-    </message>
-    <message>
-      <location filename="../../../App/AppMeasure.cpp" line="185"/>
-      <source>Geometric Center</source>
-      <translation>Геометрический центр</translation>
-    </message>
-  </context>
-  <context>
     <name>MassPropertiesGui::TaskMassProperties</name>
     <message>
       <location filename="../../TaskMassProperties.cpp" line="355"/>
@@ -553,6 +505,54 @@
       <location filename="../../Command.cpp" line="98"/>
       <source>Calculates mass properties of selected objects</source>
       <translation>Вычисляет физические свойства выбранных объектов</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskMeasure</name>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="121"/>
+      <source>Distance</source>
+      <translation>Расстояние</translation>
+    </message>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="129"/>
+      <source>Distance Free</source>
+      <translation>Свободное расстояние</translation>
+    </message>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="137"/>
+      <source>Angle</source>
+      <translation>Угол</translation>
+    </message>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="145"/>
+      <source>Length</source>
+      <translation>Длина</translation>
+    </message>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="153"/>
+      <source>Position</source>
+      <translation>Положение</translation>
+    </message>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="161"/>
+      <source>Area</source>
+      <translation>Площадь</translation>
+    </message>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="169"/>
+      <source>Diameter</source>
+      <translation>Диаметр</translation>
+    </message>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="177"/>
+      <source>Radius</source>
+      <translation>Радиус</translation>
+    </message>
+    <message>
+      <location filename="../../../App/AppMeasure.cpp" line="185"/>
+      <source>Geometric Center</source>
+      <translation>Геометрический центр</translation>
     </message>
   </context>
 </TS>
