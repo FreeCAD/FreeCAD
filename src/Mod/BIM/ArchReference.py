@@ -129,7 +129,11 @@ class ArchReference:
             elif obj.ReferenceMode == "Transient":
                 if obj.ViewObject and obj.ViewObject.Proxy:
                     obj.ViewObject.Proxy.unloadInventor(obj)
-                self.reload = False
+                if (not obj.Shape) or obj.Shape.isNull():
+                    self.reload = True
+                    obj.touch()
+                else:
+                    self.reload = False
             elif obj.ReferenceMode == "Lightweight":
                 self.reload = False
                 import Part
@@ -790,10 +794,13 @@ class ViewProviderArchReference:
             )
             return
 
-        # keep a copy of the original nodes
-        self.orig_flatlines = switch.getChild(0).copy()
-        self.orig_shaded = switch.getChild(1).copy()
-        self.orig_wireframe = switch.getChild(2).copy()
+        # keep references to the original nodes so ViewProviderPartExt stays connected
+        self.orig_flatlines = switch.getChild(0)
+        self.orig_shaded = switch.getChild(1)
+        self.orig_wireframe = switch.getChild(2)
+        self.orig_flatlines.ref()
+        self.orig_shaded.ref()
+        self.orig_wireframe.ref()
 
         # replace root node of object
         switch.replaceChild(0, flatlines)
@@ -826,6 +833,11 @@ class ViewProviderArchReference:
         switch.replaceChild(0, self.orig_flatlines)
         switch.replaceChild(1, self.orig_shaded)
         switch.replaceChild(2, self.orig_wireframe)
+
+        # release our extra references now that switch owns them again
+        self.orig_flatlines.unref()
+        self.orig_shaded.unref()
+        self.orig_wireframe.unref()
 
         # discard old content
         self.orig_flatlines = None

@@ -19,7 +19,11 @@
 #                                                                              #
 ################################################################################
 
+import os
+import tempfile
+
 import Arch
+import FreeCAD
 from bimtests import TestArchBase
 
 
@@ -33,3 +37,36 @@ class TestArchReference(TestArchBase.TestArchBase):
         obj = Arch.makeReference()
         self.assertIsNotNone(obj, "makeReference failed to create an object")
         self.assertEqual(obj.Label, "External Reference", "Incorrect default label for Reference")
+
+    def test_reference_mode_lightweight_to_normal_and_transient(self):
+        """Test switching ReferenceMode from Lightweight back to Normal/Transient (#26091)."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            src_path = os.path.join(tmpdir, "box_source.FCStd")
+            src_doc = FreeCAD.newDocument("BoxSource")
+            try:
+                src_doc.addObject("Part::Box", "Box")
+                src_doc.recompute()
+                src_doc.saveAs(src_path)
+            finally:
+                FreeCAD.closeDocument(src_doc.Name)
+                FreeCAD.setActiveDocument(self.document.Name)
+
+            ref = Arch.makeReference(src_path)
+            self.document.recompute()
+            self.assertEqual(len(ref.Shape.Solids), 1)
+
+            ref.ReferenceMode = "Lightweight"
+            self.document.recompute()
+            self.assertTrue(ref.Shape.isNull())
+
+            ref.ReferenceMode = "Normal"
+            self.document.recompute()
+            self.assertEqual(len(ref.Shape.Solids), 1)
+
+            ref.ReferenceMode = "Lightweight"
+            self.document.recompute()
+            self.assertTrue(ref.Shape.isNull())
+
+            ref.ReferenceMode = "Transient"
+            self.document.recompute()
+            self.assertEqual(len(ref.Shape.Solids), 1)
