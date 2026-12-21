@@ -27,6 +27,8 @@ import shutil
 import tempfile
 import unittest
 
+import Arch
+import ArchIFC
 import Draft
 from bimtests import TestArchBase
 
@@ -99,3 +101,80 @@ class TestIfcExportImport2D(TestArchBase.TestArchBase):
         objs = Draft.getObjectsOfType(self.document.Objects, "IfcAnnotation")
         total_edges = sum(len(obj.Shape.Edges) for obj in objs)
         self.assertEqual(total_edges, 14)
+
+    def _make_georeferenced_project(self, data_overrides=None):
+        # A project whose RepresentationContexts complex attribute holds a
+        # complete target CRS and map conversion, as entered in the IFC view
+        # of a BIM Project (see ArchIFCView.createMapConversionFormLayout).
+        project = Arch.makeProject(name="GeoProject")
+        data = {
+            "name": "EPSG:28992",
+            "description": "Amersfoort / RD New",
+            "geodetic_datum": "Amersfoort",
+            "vertical_datum": "NAP",
+            "map_projection": "RD",
+            "map_zone": "31",
+            "map_unit": "Metre",
+            "eastings": "155000.0",
+            "northings": "463000.0",
+            "orthogonal_height": "2.5",
+            "true_north": "1.5",
+            "scale": "1.0",
+        }
+        if data_overrides:
+            data.update(data_overrides)
+        ArchIFC.IfcRoot.setObjIfcComplexAttributeValue(
+            None, project, "RepresentationContexts", data
+        )
+        return project
+
+    def test_export_georeferenced_project(self):
+        # Exporting a project with map conversion data must write an
+        # IfcMapConversion (and its IfcProjectedCRS) into the IFC file.
+        project = self._make_georeferenced_project()
+        rect = Draft.make_rectangle(60, 40)
+        self.document.recompute()
+        exportIFC.export([project, rect], self.test_filename)
+
+        ifc_file = ifcopenshell.open(self.test_filename)
+        map_conversions = ifc_file.by_type("IfcMapConversion")
+        self.assertEqual(len(map_conversions), 1)
+        map_conversion = map_conversions[0]
+        self.assertAlmostEqual(map_conversion.Eastings, 155000.0)
+        self.assertAlmostEqual(map_conversion.Northings, 463000.0)
+        self.assertAlmostEqual(map_conversion.OrthogonalHeight, 2.5)
+        self.assertAlmostEqual(map_conversion.Scale, 1.0)
+        # true_north is degrees anti-clockwise from +Y, so the X axis
+        # direction ratios are cos/sin of (true_north + 90 degrees).
+        self.assertAlmostEqual(map_conversion.XAxisAbscissa, -0.0261769483, places=6)
+        self.assertAlmostEqual(map_conversion.XAxisOrdinate, 0.9996573250, places=6)
+
+        crs = map_conversion.TargetCRS
+        self.assertIsNotNone(crs)
+        self.assertEqual(crs.Name, "EPSG:28992")
+        self.assertEqual(crs.GeodeticDatum, "Amersfoort")
+        self.assertEqual(crs.MapZone, "31")
+
+    def test_export_without_georeferencing(self):
+        # Without a project carrying map conversion data, the exported file
+        # must not claim to be georeferenced.
+        rect = Draft.make_rectangle(60, 40)
+        self.document.recompute()
+        exportIFC.export([rect], self.test_filename)
+
+        ifc_file = ifcopenshell.open(self.test_filename)
+        self.assertEqual(len(ifc_file.by_type("IfcMapConversion")), 0)
+        self.assertEqual(len(ifc_file.by_type("IfcProjectedCRS")), 0)
+
+    def test_export_invalid_map_conversion_is_skipped(self):
+        # Invalid map conversion data currently makes the exporter silently
+        # skip georeferencing instead of failing the whole export. This
+        # characterizes that behavior; warning the user is left to a
+        # separate fix.
+        project = self._make_georeferenced_project({"eastings": "not-a-number"})
+        rect = Draft.make_rectangle(60, 40)
+        self.document.recompute()
+        exportIFC.export([project, rect], self.test_filename)
+
+        ifc_file = ifcopenshell.open(self.test_filename)
+        self.assertEqual(len(ifc_file.by_type("IfcMapConversion")), 0)
