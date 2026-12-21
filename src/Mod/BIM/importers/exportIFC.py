@@ -562,6 +562,7 @@ def export(exportList, filename, colors=None, preferences=None):
                     group.extend([subobj] + Draft.get_windows(subobj))
             else:
                 group = [FreeCAD.ActiveDocument.getObject(n[:-1]) for n in obj.getSubObjects()]
+            group = Arch.pruneIncluded(group)
             assemblyElements.extend(subobj.Name for subobj in group)
 
         if assemblyElements:
@@ -1438,7 +1439,9 @@ def export(exportList, filename, colors=None, preferences=None):
     # assembly relations
 
     for objName, assemblyElements in assemblyElementsTotal:
-        assemblyElements = [products[name] for name in assemblyElements]
+        assemblyElements = [products[name] for name in assemblyElements if name in products]
+        if not assemblyElements or objName not in products:
+            continue
         ifcfile.createIfcRelAggregates(
             ifcopenshell.guid.new(), history, "Assembly", "", products[objName], assemblyElements
         )

@@ -28,6 +28,7 @@ import tempfile
 import unittest
 
 import Draft
+import FreeCAD
 from bimtests import TestArchBase
 
 # The IFC importer and exporter need ifcopenshell, which is an optional dependency
@@ -99,3 +100,57 @@ class TestIfcExportImport2D(TestArchBase.TestArchBase):
         objs = Draft.getObjectsOfType(self.document.Objects, "IfcAnnotation")
         total_edges = sum(len(obj.Shape.Edges) for obj in objs)
         self.assertEqual(total_edges, 14)
+
+
+@unittest.skipUnless(_HAS_IFCOPENSHELL, "ifcopenshell not available")
+class TestIfcExportAppPart(TestArchBase.TestArchBase):
+    """Check that exporting an App::Part does not export the base objects
+    of its members as separate products and does not crash when a member
+    has no IFC product (see #28368)."""
+
+    def setUp(self):
+        super().setUp()
+        self.test_dir = tempfile.mkdtemp()
+        self.test_filename = os.path.join(self.test_dir, "TestIFCExportAppPart.ifc")
+
+    def tearDown(self):
+        shutil.rmtree(self.test_dir, ignore_errors=True)
+        super().tearDown()
+
+    def test_export_app_part_prunes_base_objects(self):
+        doc = self.document
+
+        box1 = doc.addObject("Part::Box", "Box1")
+        box1.Label = "BaseBox"
+        box2 = doc.addObject("Part::Box", "Box2")
+        box2.Label = "ToolBox"
+        box2.Placement.Base = FreeCAD.Vector(5, 0, 0)
+
+        fuse = doc.addObject("Part::Fuse", "Fuse")
+        fuse.Label = "FuseBox"
+        fuse.Base = box1
+        fuse.Tool = box2
+
+        rect = Draft.make_rectangle(10, 10)
+        rect.Label = "ProfileRect"
+
+        part = doc.addObject("App::Part", "Part")
+        part.Label = "AssemblyPart"
+        for obj in (fuse, box1, box2, rect):
+            part.addObject(obj)
+
+        doc.recompute()
+        exportIFC.export(list(doc.Objects), self.test_filename)
+
+        ifcfile = ifcopenshell.open(self.test_filename)
+        product_names = [prod.Name for prod in ifcfile.by_type("IfcProduct")]
+        self.assertNotIn("BaseBox", product_names)
+        self.assertNotIn("ToolBox", product_names)
+
+        assemblies = ifcfile.by_type("IfcElementAssembly")
+        self.assertEqual([prod.Name for prod in assemblies], ["AssemblyPart"])
+        aggregated = []
+        for rel in ifcfile.by_type("IfcRelAggregates"):
+            if rel.RelatingObject == assemblies[0]:
+                aggregated = [prod.Name for prod in rel.RelatedObjects]
+        self.assertEqual(aggregated, ["FuseBox"])
