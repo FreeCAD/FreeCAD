@@ -236,7 +236,12 @@ def getPreferences():
         schema = ifcopenshell.schema_identifier
     else:
         # v0.6 onwards allows one to set our own schema
-        schema = PARAMS.GetString("DefaultIfcExportVersion", "IFC4")
+        ifc_version_idx = params.get_param_arch("IfcVersion")
+        if 0 <= ifc_version_idx < len(ArchIFCSchema.ifcVersions):
+            default_schema = ArchIFCSchema.ifcVersions[ifc_version_idx]
+        else:
+            default_schema = "IFC4"
+        schema = PARAMS.GetString("DefaultIfcExportVersion", default_schema) or default_schema
     preferences["SCHEMA"] = schema
 
     return preferences

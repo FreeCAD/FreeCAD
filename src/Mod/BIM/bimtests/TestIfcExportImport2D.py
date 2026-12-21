@@ -99,3 +99,21 @@ class TestIfcExportImport2D(TestArchBase.TestArchBase):
         objs = Draft.getObjectsOfType(self.document.Objects, "IfcAnnotation")
         total_edges = sum(len(obj.Shape.Edges) for obj in objs)
         self.assertEqual(total_edges, 14)
+
+    def test_export_respects_ifc_version_preference(self):
+        """Test that exportIFC uses the IfcVersion preference (#22978)."""
+        from draftutils import params
+
+        old_version = params.get_param_arch("IfcVersion")
+        try:
+            params.set_param_arch("IfcVersion", 1)  # IFC2X3
+            prefs = exportIFC.getPreferences()
+            self.assertEqual(prefs["SCHEMA"], "IFC2X3")
+
+            box = self.document.addObject("Part::Box", "TestBox")
+            self.document.recompute()
+            exportIFC.export([box], self.test_filename)
+            ifcfile = ifcopenshell.open(self.test_filename)
+            self.assertEqual(ifcfile.schema, "IFC2X3")
+        finally:
+            params.set_param_arch("IfcVersion", old_version)
