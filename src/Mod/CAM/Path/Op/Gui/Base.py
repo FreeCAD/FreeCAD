@@ -1299,6 +1299,10 @@ class TaskPanelHeightsPage(TaskPanelPage):
         if self.haveFinalDepth():
             self.finalDepth.updateProperty()
         if self.haveStepDown():
+            # a step down typed negative is taken as how far each pass goes down
+            value = self.form.stepDown.property("rawValue")
+            if value < 0 and not self.stepDown.expression():
+                self.form.stepDown.setProperty("rawValue", -value)
             self.stepDown.updateProperty()
         if self.haveFinishDepth():
             self.finishDepth.updateProperty()

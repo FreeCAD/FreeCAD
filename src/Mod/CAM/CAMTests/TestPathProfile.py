@@ -186,6 +186,37 @@ class TestPathProfile(PathTestBase):
         self.assertRoughly(profile.StartDepth.Value, start)
         self.doc.removeObject(profile.Name)
 
+    def testFinishDepthAgainstStepDownSize(self):
+        """The finish depth is checked against the size of the step down, as the passes use it:
+        a negative step down is not an error."""
+        profile = PathProfile.Create("ProfileFinishDepth")
+        self.doc.recompute()
+        profile.setExpression("StepDown", None)
+        profile.StepDown = -5
+        profile.FinishDepth = 0
+        self.assertTrue(profile.Proxy.checkDepths(profile))
+        profile.FinishDepth = 6
+        self.assertFalse(profile.Proxy.checkDepths(profile))
+        self.doc.removeObject(profile.Name)
+
+    def testRestoredStepDownIsPositive(self):
+        """A negative step down from an older document is made positive when it is opened: a
+        typed value flipped, an expression wrapped in abs()."""
+        profile = PathProfile.Create("ProfileNegativeStepDown")
+        self.doc.recompute()
+        profile.setExpression("StepDown", None)
+        profile.StepDown = -5
+        profile.Proxy.onDocumentRestored(profile)
+        self.assertRoughly(profile.StepDown.Value, 5)
+
+        profile.setExpression("StepDown", "-2 mm")
+        self.doc.recompute()
+        profile.Proxy.onDocumentRestored(profile)
+        self.assertIn(("StepDown", "abs(-2 mm)"), profile.ExpressionEngine)
+        self.doc.recompute()
+        self.assertRoughly(profile.StepDown.Value, 2)
+        self.doc.removeObject(profile.Name)
+
     def testAttachedWorkplaneKeepsFrameValues(self):
         """On a work plane attached to the model, the start point picked in the 3D view moves
         with the model, while a typed depth and a point kept in the plane's frame stay as they
