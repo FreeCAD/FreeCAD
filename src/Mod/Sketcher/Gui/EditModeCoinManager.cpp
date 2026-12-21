@@ -136,8 +136,9 @@ bool isVirtualLineMidpoint(
     if (coinMapping.getPointPosId(pointIndex, layerIndex) != Sketcher::PointPos::mid) {
         return false;
     }
-    const Part::Geometry* geometry
-        = geolist.getGeometryFromGeoId(coinMapping.getPointGeoId(pointIndex, layerIndex));
+    const Part::Geometry* geometry = geolist.getGeometryFromGeoId(
+        coinMapping.getPointGeoId(pointIndex, layerIndex)
+    );
     return geometry && geometry->is<Part::GeomLineSegment>();
 }
 
@@ -1352,12 +1353,8 @@ bool EditModeCoinManager::detectPointPreselection(
     else {
         result.Kind = PreselectionResult::HitKind::Point;
         const auto geolistfacade = ViewProviderSketchCoinAttorney::getGeoListFacade(viewProvider);
-        result.IsLineMidpoint = isVirtualLineMidpoint(
-            coinMapping,
-            geolistfacade,
-            pointIndex,
-            layerIndex
-        );
+        result.IsLineMidpoint
+            = isVirtualLineMidpoint(coinMapping, geolistfacade, pointIndex, layerIndex);
     }
 
     result.setPickedPoint(point);
