@@ -380,6 +380,8 @@ class ArchReference:
 
         parts = {}
         materials = {}
+        shape_containers = set()
+        container_children = set()
         zdoc = zipfile.ZipFile(filename)
         with zdoc.open("Document.xml") as docf:
             name = None
@@ -388,14 +390,31 @@ class ArchReference:
             materials = {}
             is_buildingpart = False
             writemode = False
+            in_container_group = False
             for line in docf:
                 line = line.decode("utf8")
-                if "<Object name=" in line:
+                if "<Object type=" in line and "name=" in line:
+                    t = re.findall(r"type=\"(.*?)\"", line)
+                    n = re.findall(r"name=\"(.*?)\"", line)
+                    if t and n and t[0] in ("PartDesign::Body", "Assembly::AssemblyObject"):
+                        shape_containers.add(n[0])
+                elif "<Object name=" in line:
                     n = re.findall(r"name=\"(.*?)\"", line)
                     if n:
                         name = n[0]
                 elif 'class="BuildingPart"' in line:
                     is_buildingpart = True
+                elif (
+                    name in shape_containers
+                    and '<Property name="Group" type="App::PropertyLinkList"' in line
+                ):
+                    in_container_group = True
+                elif in_container_group and "<Link value=" in line:
+                    n = re.findall(r"value=\"(.*?)\"", line)
+                    if n:
+                        container_children.add(n[0])
+                elif in_container_group and "</LinkList>" in line:
+                    in_container_group = False
                 elif '<Property name="Label"' in line:
                     writemode = True
                 elif writemode and "<String value=" in line:
@@ -428,6 +447,10 @@ class ArchReference:
                     materials = {}
                     is_buildingpart = False
                     writemode = False
+                    in_container_group = False
+        for child in container_children:
+            if child in parts:
+                parts[child][3] = True
         return parts
 
     def getIfcFile(self, filename):
