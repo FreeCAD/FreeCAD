@@ -103,9 +103,7 @@ void ViewProviderHole::setErrorState(bool error)
           );
     const float toolOpacity = error
         ? 0.0F
-        : static_cast<float>(
-              styleParameterManager->resolve(StyleParameters::PreviewToolOpacity).value
-          );
+        : static_cast<float>(styleParameterManager->resolve(StyleParameters::PreviewToolOpacity).value);
 
     pcPreviewShape->transparency = 1.0F - shapeOpacity;
     setToolPreviewOpacity(toolOpacity);
