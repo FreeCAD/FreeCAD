@@ -749,16 +749,14 @@ protected:
     void removeRedundantAutoConstraints()
     {
         if (!filterRedundantAutoConstraints(AutoConstraints)) {
-            // This exception stops the procedure here, which means that:
-            // 1) Geometry (and constraints of the geometry in case of a multicurve shape)
-            // are created 2) No autoconstrains are actually added 3) No widget mandated
-            // constraints are added
+            // Geometry and any constraints added before this check are kept.
+            // Only the pending autoconstraints are skipped.
             THROWM(
                 Base::RuntimeError,
                 QT_TRANSLATE_NOOP(
                     "Notifications",
-                    "Redundant constraint is not an autoconstraint. No autoconstraints "
-                    "or additional constraints were added. Please report!"
+                    "Adding autoconstraints would make an existing constraint redundant. "
+                    "No autoconstraints were added."
                 ) "\n"
             );
         }
