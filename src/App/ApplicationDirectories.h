@@ -123,6 +123,13 @@ namespace App {
         /// Get the user's home directory
         static std::filesystem::path getUserHome();
 
+        /// Bring a directory into the form all members are stored in: with native separators (Qt
+        /// and CMake provide '/' on Windows) and without trailing ones; see
+        /// Base::FileInfo::directoryToString() to get them back. Root directories keep theirs.
+        /// \param path The directory to normalize
+        /// \returns The normalized directory
+        static std::filesystem::path normalizeDirectory(const std::filesystem::path& path);
+
         /// Returns true if the current active directory set is custom, and false if it's the
         /// standard system default.
         bool usingCustomDirectories() const;
