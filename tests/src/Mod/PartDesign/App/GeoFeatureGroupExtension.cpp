@@ -117,12 +117,7 @@ void createRectangle(Sketcher::SketchObject* sketch, double width, double height
                               .release());
 }
 
-PartDesign::Body* addPaddedBody(
-    App::Document* doc,
-    const std::string& name,
-    double width,
-    double height
-)
+PartDesign::Body* addPaddedBody(App::Document* doc, const std::string& name, double width, double height)
 {
     auto* body = doc->addObject<PartDesign::Body>(name.c_str());
     const std::string sketchName = name + "Sketch";
@@ -161,8 +156,7 @@ void removeBodyFromDocument(PartDesign::Body* body)
 bool containsObject(const std::vector<App::DocumentObject*>& objects, std::string_view name)
 {
     return std::ranges::any_of(objects, [name](const App::DocumentObject* obj) {
-        return obj && obj->getNameInDocument()
-            && std::string_view(obj->getNameInDocument()) == name;
+        return obj && obj->getNameInDocument() && std::string_view(obj->getNameInDocument()) == name;
     });
 }
 
@@ -318,12 +312,7 @@ TEST_F(GeoFeatureGroupTest, testRemoveBodyWithMultipleAndEmptyBooleans)
     auto result = addPaddedBody(_doc, "MultiResult", 10.0, 10.0);
     auto tool = addPaddedBody(_doc, "MultiTool", 10.0, 20.0);
     auto boolOp = addBoolean(_doc, result, "MultiBool", {tool});
-    auto emptyBool = addBoolean(
-        _doc,
-        result,
-        "MultiEmptyBool",
-        std::vector<App::DocumentObject*> {}
-    );
+    auto emptyBool = addBoolean(_doc, result, "MultiEmptyBool", std::vector<App::DocumentObject*> {});
     _doc->recompute();
 
     ASSERT_EQ(boolOp->Group.getValues().size(), 1u);
@@ -529,8 +518,7 @@ TEST_F(GeoFeatureGroupTest, testRemoveBodyWithSharedToolBetweenBooleans)
     auto* survivingBoolB = _doc->getObject("SharedBoolB");
     ASSERT_NE(survivingBoolB, nullptr);
     ASSERT_TRUE(survivingBoolB->isDerivedFrom<PartDesign::Boolean>());
-    const auto& survivingTools
-        = static_cast<PartDesign::Boolean*>(survivingBoolB)->Group.getValues();
+    const auto& survivingTools = static_cast<PartDesign::Boolean*>(survivingBoolB)->Group.getValues();
     ASSERT_EQ(survivingTools.size(), 1u);
     EXPECT_EQ(survivingTools.front(), _doc->getObject("SharedTool"));
 
