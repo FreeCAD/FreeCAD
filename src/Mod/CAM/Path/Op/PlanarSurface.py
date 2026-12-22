@@ -1767,10 +1767,10 @@ class ObjectSurface(PathOp.ObjectOp):
                 f"stepover_dist={tool_diam * (obj.StepOver / 100.0)}"
             )
 
-            # OCL fixes some cutters' length itself (the tapered ball-nose),
-            # whatever extension is asked for: a Waterline cutter shorter than
-            # the operation depth would pass through the vertical walls that
-            # mesh optimization and C++ tessellation leave out of the mesh.
+            # OCL fixes some cutters' length itself (tapered ball-nose, flat-tipped V-bit),
+            # whatever extension is asked for: a Waterline cutter shorter than the operation
+            # depth would pass through the vertical walls that mesh optimization and C++
+            # tessellation leave out of the mesh.
             if is_waterline and cutter.getLength() < op_depth:
                 Path.Log.warning(
                     translate(
