@@ -30,6 +30,7 @@
 #include <Gui/Application.h>
 #include <Mod/PartDesign/App/FeatureExtrude.h>
 #include <Mod/Part/Gui/ReferenceHighlighter.h>
+#include <Mod/Part/Gui/ViewProviderPreviewExtension.h>
 
 #include "TaskExtrudeParameters.h"
 #include "ViewProviderExtrude.h"
@@ -64,5 +65,35 @@ void PartDesignGui::ViewProviderExtrude::highlightShapeFaces(const std::vector<s
         highlighter.getFaceMaterials(faces, materials);
 
         baseViewProvider->setHighlightedFaces(materials);
+    }
+}
+
+void ViewProviderExtrude::updatePreview()
+{
+    ViewProviderSketchBased::updatePreview();
+
+    if (!getObject<PartDesign::FeatureExtrude>()->hasZeroLength()) {
+        return;
+    }
+
+    // Failed extrusion leaves the cached shapes intact. Clear only their
+    // rendered geometry, leaving the profile and task gizmos available.
+    for (auto* preview : {getPreviewShapeNode(), pcToolPreview.get()}) {
+        if (preview) {
+            preview->faceset->coordIndex.setNum(0);
+            preview->lineset->coordIndex.setNum(0);
+            preview->coords->point.setNum(0);
+        }
+    }
+}
+
+void ViewProviderExtrude::updateData(const App::Property* prop)
+{
+    ViewProviderSketchBased::updateData(prop);
+    const auto* extrude = getObject<PartDesign::FeatureExtrude>();
+    if (extrude && isPreviewEnabled()
+        && (prop == &extrude->Length || prop == &extrude->Length2
+            || prop == &extrude->SideType || prop == &extrude->Type || prop == &extrude->Type2)) {
+        updatePreview();
     }
 }
