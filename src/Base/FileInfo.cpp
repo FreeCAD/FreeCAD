@@ -83,9 +83,7 @@ const std::string& FileInfo::getTempPath()
     static std::string tempPath;
 
     if (tempPath.empty()) {
-        fs::path tmp = fs::temp_directory_path();
-        tmp += fs::path::preferred_separator;
-        tempPath = pathToString(tmp);
+        tempPath = directoryToString(fs::temp_directory_path());
     }
 
     return tempPath;
@@ -180,6 +178,12 @@ std::string FileInfo::pathToString(const fs::path& path)
 #else
     return path.string();
 #endif
+}
+
+std::string FileInfo::directoryToString(const fs::path& path)
+{
+    // Appending an empty name adds a separator only where the path does not end with one
+    return pathToString(path / "");
 }
 
 void FileInfo::setFile(std::string name)
