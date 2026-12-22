@@ -45,10 +45,17 @@ using namespace Gui;
 
 namespace
 {
+bool ownsGroupChildren(const App::GroupExtension* group)
+{
+    // Global-scoped groups (for example PartDesign::Boolean) hold references to tools rather
+    // than owned children, so generic group deletion must leave those tools alone.
+    return group && group->Group.getScope() != App::LinkScope::Global;
+}
+
 // helper function to recursively delete group contents while respecting view provider onDelete methods
 void deleteGroupContentsRecursively(App::GroupExtension* group)
 {
-    if (!group) {
+    if (!ownsGroupChildren(group)) {
         return;
     }
 
@@ -99,7 +106,7 @@ std::vector<App::DocumentObject*> selectedNonEmptyGroups()
             continue;
         }
         auto* group = obj->getExtensionByType<App::GroupExtension>();
-        if (group->Group.getValues().empty()) {
+        if (!ownsGroupChildren(group) || group->Group.getValues().empty()) {
             continue;
         }
         if (std::ranges::find(groups, obj) == groups.end()) {
@@ -219,6 +226,10 @@ bool ViewProviderGroupExtension::extensionOnDelete(const std::vector<std::string
 
     auto* currentObj = getExtendedViewProvider()->getObject();
     auto* group = currentObj->getExtensionByType<App::GroupExtension>();
+
+    if (!ownsGroupChildren(group)) {
+        return true;
+    }
 
     std::vector<App::DocumentObject*> directChildren = group->Group.getValues();
 

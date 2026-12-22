@@ -377,16 +377,24 @@ void ViewProviderBoolean::beforeDelete()
 
     restoreActiveBodyExposure();
 
-    // Object removal unclaims the tools before this callback. Put each member back at its real
-    // scene-graph location after restoring the temporary exposure.
+    // Object removal unclaims the tools before this callback. Put each surviving member back at
+    // its real scene-graph location and make it visible again after restoring the temporary
+    // exposure. Tools removed as part of the same deletion are left untouched.
     for (auto* member : members) {
+        if (!member || !member->isAttachedToDocument() || member->isRemoving()) {
+            continue;
+        }
         auto* memberVP = Gui::Application::Instance->getViewProvider(member);
+        if (!memberVP) {
+            continue;
+        }
         if (App::GeoFeatureGroupExtension::getGroupOfObject(member)) {
             removeFromTopLevelSceneGraph(getDocument(), memberVP);
         }
         else {
             addToTopLevelSceneGraph(getDocument(), memberVP);
         }
+        memberVP->show();
     }
 
     ViewProvider::beforeDelete();

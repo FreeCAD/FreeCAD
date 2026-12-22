@@ -496,6 +496,12 @@ std::vector<App::DocumentObject*> GroupExtension::getAllChildren() const
 void GroupExtension::getAllChildren(std::vector<App::DocumentObject*>& res,
                                     std::set<App::DocumentObject*>& rset) const
 {
+    // Global-scoped groups (for example PartDesign::Boolean) hold references to tools rather
+    // than owned children, so do not treat their entries as descendants.
+    if (Group.getScope() == App::LinkScope::Global) {
+        return;
+    }
+
     for (auto obj : Group.getValues()) {
         if (!obj || !obj->isAttachedToDocument()) {
             continue;

@@ -207,6 +207,12 @@ bool Boolean::hasObject(const App::DocumentObject* /*object*/, bool /*recursive*
     return false;
 }
 
+void Boolean::removeObjectsFromDocument()
+{
+    // The tools in Group are referenced, not owned; removing the Boolean feature,
+    // for example when deleting its Body, must leave the tool bodies intact.
+}
+
 App::DocumentObjectExecReturn* Boolean::execute()
 {
     // Get the operation type

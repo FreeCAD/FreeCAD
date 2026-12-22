@@ -219,6 +219,24 @@ class TestActiveObject(unittest.TestCase):
 
         self.assertEqual(self._countActiveSceneGraphPaths(tools[0].ViewObject), 0)
 
+    def testBooleanToolsVisibleAfterDeletingResultBody(self):
+        boolean, tools = self._createBooleanWithTwoTools()
+        resultBody = boolean.getParentGeoFeatureGroup()
+        self.assertFalse(tools[0].ViewObject.isVisible())
+        self.assertFalse(tools[1].ViewObject.isVisible())
+
+        FreeCADGui.Selection.clearSelection()
+        FreeCADGui.Selection.addSelection(self.doc.Name, resultBody.Name)
+        FreeCADGui.runCommand("Std_Delete")
+        FreeCADGui.updateGui()
+
+        self.assertIsNone(self.doc.getObject("ResultBody"))
+        self.assertIsNone(self.doc.getObject("Boolean"))
+        self.assertIsNotNone(self.doc.getObject("ToolBody0"))
+        self.assertIsNotNone(self.doc.getObject("ToolBody1"))
+        self.assertTrue(tools[0].ViewObject.isVisible())
+        self.assertTrue(tools[1].ViewObject.isVisible())
+
     def testBooleanActiveBodyVisibilityWhenBooleanIsNotTip(self):
         boolean, tools = self._createBooleanWithTwoTools()
         resultBody = boolean.getParentGeoFeatureGroup()
