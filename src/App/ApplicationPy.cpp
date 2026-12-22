@@ -33,6 +33,7 @@
 #include <Base/Sequencer.h>
 
 #include "Application.h"
+#include "ApplicationDirectories.h"
 #include "ApplicationPy.h"
 #include "DocumentPy.h"
 #include "DocumentObserverPython.h"
@@ -751,7 +752,9 @@ PyObject* ApplicationPy::sGetUserMacroDir(PyObject* /*self*/, PyObject* args)
         macroDir = App::GetApplication()
                        .GetParameterGroupByPath("User parameter:BaseApp/Preferences/Macro")
                        ->GetASCII("MacroPath", macroDir.c_str());
-        std::replace(macroDir.begin(), macroDir.end(), '/', PATHSEP);
+        macroDir = Base::FileInfo::directoryToString(
+            ApplicationDirectories::normalizeDirectory(Base::FileInfo::stringToPath(macroDir))
+        );
     }
 
     Py::String user_macro_dir(macroDir, "utf-8");
