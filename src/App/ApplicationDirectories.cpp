@@ -245,7 +245,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     appendVersionIfPossible(dataHome, dataSubdirs, MissingDirectoryBehavior::doNotAppend);
     fs::path data = findPath(dataHome, customData, dataSubdirs, true);
     _userAppData = data;
-    mConfig["UserAppData"] = Base::FileInfo::pathToString(data) + PATHSEP;
+    mConfig["UserAppData"] = Base::FileInfo::directoryToString(data);
 
 
     // User config path
@@ -254,7 +254,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     appendVersionIfPossible(configHome, configSubdirs, MissingDirectoryBehavior::doNotAppend);
     fs::path config = findPath(configHome, customHome, configSubdirs, true);
     _userConfig = config;
-    mConfig["UserConfigPath"] = Base::FileInfo::pathToString(config) + PATHSEP;
+    mConfig["UserConfigPath"] = Base::FileInfo::directoryToString(config);
 
 
     // User cache path
@@ -264,7 +264,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     cacheDirs.emplace_back("Cache");
     fs::path cache = findPath(cacheHome, customTemp, cacheDirs, true);
     _userCache = cache;
-    mConfig["UserCachePath"] = Base::FileInfo::pathToString(cache) + PATHSEP;
+    mConfig["UserCachePath"] = Base::FileInfo::directoryToString(cache);
 
 
     // Set application temporary directory
@@ -272,7 +272,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     std::vector<std::string> empty;
     fs::path tmp = findPath(tempPath, customTemp, empty, true);
     _temp = tmp;
-    mConfig["AppTempPath"] = Base::FileInfo::pathToString(tmp) + PATHSEP;
+    mConfig["AppTempPath"] = Base::FileInfo::directoryToString(tmp);
 
 
     // Set the default macro directory
@@ -280,7 +280,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     std::vector<std::string> macrodirs{"Macro"};
     fs::path macro = findPath(_userAppData, customData, macrodirs, true);
     _userMacro = macro;
-    mConfig["UserMacroPath"] = Base::FileInfo::pathToString(macro) + PATHSEP;
+    mConfig["UserMacroPath"] = Base::FileInfo::directoryToString(macro);
 }
 
 bool ApplicationDirectories::startSafeMode(std::map<std::string,std::string>& mConfig)
