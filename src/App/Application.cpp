@@ -1342,7 +1342,7 @@ int64_t Application::uniqueInstanceId()
 
 std::string Application::getHomePath()
 {
-    return Base::FileInfo::pathToString(Application::directories()->getHomePath()) + PATHSEP;
+    return Base::FileInfo::directoryToString(Application::directories()->getHomePath());
 }
 
 std::string Application::getExecutablePath()
@@ -1377,7 +1377,7 @@ const std::unique_ptr<ApplicationDirectories>& Application::directories() {
 
 std::string Application::getTempPath()
 {
-    return Base::FileInfo::pathToString(_appDirs->getTempPath()) + PATHSEP;
+    return Base::FileInfo::directoryToString(_appDirs->getTempPath());
 }
 
 std::string Application::getTempFileName(const char* FileName)
@@ -1387,37 +1387,37 @@ std::string Application::getTempFileName(const char* FileName)
 
 std::string Application::getUserCachePath()
 {
-    return Base::FileInfo::pathToString(_appDirs->getUserCachePath()) + PATHSEP;
+    return Base::FileInfo::directoryToString(_appDirs->getUserCachePath());
 }
 
 std::string Application::getUserConfigPath()
 {
-    return Base::FileInfo::pathToString(_appDirs->getUserConfigPath()) + PATHSEP;
+    return Base::FileInfo::directoryToString(_appDirs->getUserConfigPath());
 }
 
 std::string Application::getUserAppDataDir()
 {
-    return Base::FileInfo::pathToString(_appDirs->getUserAppDataDir()) + PATHSEP;
+    return Base::FileInfo::directoryToString(_appDirs->getUserAppDataDir());
 }
 
 std::string Application::getUserMacroDir()
 {
-    return Base::FileInfo::pathToString(_appDirs->getUserMacroDir()) + PATHSEP;
+    return Base::FileInfo::directoryToString(_appDirs->getUserMacroDir());
 }
 
 std::string Application::getResourceDir()
 {
-    return Base::FileInfo::pathToString(_appDirs->getResourceDir()) + PATHSEP;
+    return Base::FileInfo::directoryToString(_appDirs->getResourceDir());
 }
 
 std::string Application::getLibraryDir()
 {
-    return Base::FileInfo::pathToString(_appDirs->getLibraryDir()) + PATHSEP;
+    return Base::FileInfo::directoryToString(_appDirs->getLibraryDir());
 }
 
 std::string Application::getHelpDir()
 {
-    return Base::FileInfo::pathToString(_appDirs->getHelpDir()) + PATHSEP;
+    return Base::FileInfo::directoryToString(_appDirs->getHelpDir());
 }
 
 int Application::checkLinkDepth(int depth, MessageOption option)
