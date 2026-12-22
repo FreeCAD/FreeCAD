@@ -201,7 +201,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     bool keepDeprecatedPaths = mConfig.contains("KeepDeprecatedPaths");
 
     // std paths
-    _home = Base::FileInfo::stringToPath(mConfig.at("AppHomePath"));
+    _home = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")));
     mConfig["BinPath"] = mConfig.at("AppHomePath") + "bin" + PATHSEP;
     mConfig["DocPath"] = mConfig.at("AppHomePath") + "doc" + PATHSEP;
 
@@ -222,7 +222,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
 
     // User home path
     //
-    fs::path homePath = findUserHomePath(customHome);
+    fs::path homePath = normalizeDirectory(findUserHomePath(customHome));
     mConfig["UserHomePath"] = Base::FileInfo::pathToString(homePath);
     _userHome = homePath;
 
@@ -243,7 +243,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     //
     auto dataSubdirs = subdirs;
     appendVersionIfPossible(dataHome, dataSubdirs, MissingDirectoryBehavior::doNotAppend);
-    fs::path data = findPath(dataHome, customData, dataSubdirs, true);
+    fs::path data = normalizeDirectory(findPath(dataHome, customData, dataSubdirs, true));
     _userAppData = data;
     mConfig["UserAppData"] = Base::FileInfo::directoryToString(data);
 
@@ -252,7 +252,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     //
     auto configSubdirs = subdirs;
     appendVersionIfPossible(configHome, configSubdirs, MissingDirectoryBehavior::doNotAppend);
-    fs::path config = findPath(configHome, customHome, configSubdirs, true);
+    fs::path config = normalizeDirectory(findPath(configHome, customHome, configSubdirs, true));
     _userConfig = config;
     mConfig["UserConfigPath"] = Base::FileInfo::directoryToString(config);
 
@@ -262,7 +262,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     std::vector<std::string> cacheDirs = subdirs;
     appendVersionIfPossible(cacheHome, cacheDirs, MissingDirectoryBehavior::create);
     cacheDirs.emplace_back("Cache");
-    fs::path cache = findPath(cacheHome, customTemp, cacheDirs, true);
+    fs::path cache = normalizeDirectory(findPath(cacheHome, customTemp, cacheDirs, true));
     _userCache = cache;
     mConfig["UserCachePath"] = Base::FileInfo::directoryToString(cache);
 
@@ -270,7 +270,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     // Set application temporary directory
     //
     std::vector<std::string> empty;
-    fs::path tmp = findPath(tempPath, customTemp, empty, true);
+    fs::path tmp = normalizeDirectory(findPath(tempPath, customTemp, empty, true));
     _temp = tmp;
     mConfig["AppTempPath"] = Base::FileInfo::directoryToString(tmp);
 
@@ -278,7 +278,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     // Set the default macro directory
     //
     std::vector<std::string> macrodirs{"Macro"};
-    fs::path macro = findPath(_userAppData, customData, macrodirs, true);
+    fs::path macro = normalizeDirectory(findPath(_userAppData, customData, macrodirs, true));
     _userMacro = macro;
     mConfig["UserMacroPath"] = Base::FileInfo::directoryToString(macro);
 }
@@ -308,17 +308,25 @@ std::filesystem::path ApplicationDirectories::sanitizePath(const std::string& pa
     return {pathAsString};
 }
 
+fs::path ApplicationDirectories::normalizeDirectory(const fs::path& path)
+{
+    fs::path dir = path.has_filename() || !path.has_relative_path() ? path : path.parent_path();
+    return dir.make_preferred();
+}
+
 void ApplicationDirectories::configureResourceDirectory(const std::map<std::string,std::string>& mConfig) {
 #ifdef RESOURCEDIR
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(RESOURCEDIR);
     if (path.is_absolute()) {
-        _resource = path;
+        _resource = normalizeDirectory(path);
     } else {
-        _resource = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _resource = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _resource = Base::FileInfo::stringToPath(mConfig.at("AppHomePath"));
+    _resource = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")));
 #endif
 }
 
@@ -327,12 +335,14 @@ void ApplicationDirectories::configureLibraryDirectory(const std::map<std::strin
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(LIBRARYDIR);
     if (path.is_absolute()) {
-        _library = path;
+        _library = normalizeDirectory(path);
     } else {
-        _library = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _library = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _library = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / "lib";
+    _library = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / "lib");
 #endif
 }
 
@@ -343,12 +353,14 @@ void ApplicationDirectories::configureHelpDirectory(const std::map<std::string,s
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(DOCDIR);
     if (path.is_absolute()) {
-        _help = path;
+        _help = normalizeDirectory(path);
     } else {
-        _help = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _help = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _help = Base::FileInfo::stringToPath(mConfig.at("DocPath"));
+    _help = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("DocPath")));
 #endif
 }
 
