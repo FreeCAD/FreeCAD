@@ -156,6 +156,12 @@ LinearGizmo::LinearGizmo(QuantitySpinBox* property)
     this->property = property;
 }
 
+LinearGizmo::~LinearGizmo()
+{
+    QuantitySpinBox::disconnect(quantityChangedConnection);
+    QuantitySpinBox::disconnect(formulaDialogConnection);
+}
+
 SoInteractionKit* LinearGizmo::initDragger()
 {
     draggerContainer = new SoLinearDraggerContainer;
@@ -371,6 +377,9 @@ RotationGizmo::RotationGizmo(QuantitySpinBox* property)
 
 RotationGizmo::~RotationGizmo()
 {
+    QuantitySpinBox::disconnect(quantityChangedConnection);
+    QuantitySpinBox::disconnect(formulaDialogConnection);
+
     translationSensor.detach();
     translationSensor.setData(nullptr);
     translationSensor.setFunction(nullptr);
@@ -910,9 +919,9 @@ Qt::KeyboardModifier GizmoContainer::getFineSnapModifier()
 InputHint::UserInput GizmoContainer::getFineSnapKey()
 {
     if (getFineSnapModifier() == Qt::ControlModifier) {
-        return InputHint::UserInput::ModifierCtrl;
+        return Qt::ControlModifier;
     }
-    return InputHint::UserInput::ModifierShift;
+    return Qt::ShiftModifier;
 }
 
 bool GizmoContainer::isCoarseByDefault()

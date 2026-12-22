@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2016 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2016 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import math
 
@@ -211,6 +209,25 @@ G0 Z0.500000
         )
         self.assertAlmostEqual(absolute_center_path.Length, expected_length, places=12)
 
+    def test_collinear_radial_mismatch_bound_box(self):
+        """A rounded arc endpoint still produces full-circle bounds."""
+        for direction in ("G2", "G3"):
+            with self.subTest(direction=direction):
+                path = Path.Path(
+                    [
+                        Path.Command("G17"),
+                        Path.Command("G90"),
+                        Path.Command("G91.1"),
+                        Path.Command("G0 X25 Y0 Z0"),
+                        Path.Command(f"{direction} X25.001 Y0 I-5 J0"),
+                    ]
+                )
+                bounds = path.BoundBox
+                self.assertAlmostEqual(bounds.XMin, 0.0, places=6)
+                self.assertAlmostEqual(bounds.XMax, 25.001, places=6)
+                self.assertLess(bounds.YMin, -4.9)
+                self.assertGreater(bounds.YMax, 4.9)
+
     # Command (App/Command.cpp) does not try to correctly parse modal g-code.
     # (strings with just the axis, missing the "command" part).
     # As implemented, Command (setFromGCode()) skips non-alpha leading chars (unless comment).
@@ -261,3 +278,27 @@ G0 Z0.500000
         check_ramp_cycle_time(h_feed)
         check_ramp_cycle_time(v_feed)
         check_ramp_cycle_time((h_feed + v_feed) / 2)
+
+    def test_cleared_area_plunge_retract(self):
+        """A plunge followed by a retract at the same XY clears a circle the size of the tool."""
+        diameter = 2
+        bbox = FreeCAD.BoundBox(-10, -10, -10, 10, 10, 10)
+
+        def area_cleared(commands):
+            path = Path.Path([Path.Command(c) for c in commands])
+            area = path.getClearedArea(diameter, 0, bbox)
+            area.setParams(Fill=1)  # return a Face, instead of wires
+            return area.getShape().Area
+
+        plunge_gcodes = [["G0 X5 Y5 Z10", "G1 Z-1"]]  # plunge
+        plunge_gcodes.append(plunge_gcodes[-1] + ["G0 Z10"])  # plunge, retract
+        plunge_gcodes.append(plunge_gcodes[-1] + ["G1 Z-1"])  # plunge, retract, plunge
+        areas_cleared = [area_cleared(gcode) for gcode in plunge_gcodes]
+
+        # Each cleared area is the tool circle, oversized by getClearedArea's buffer of
+        # 3 * Accuracy. Assert that the area is as expected
+        accuracy = Path.Area.getDefaultParams()["Accuracy"]
+        radius = diameter / 2 + 3 * accuracy
+        for gcode, area in zip(plunge_gcodes, areas_cleared):
+            with self.subTest(gcode=gcode):
+                self.assertAlmostEqual(area, math.pi * radius**2)

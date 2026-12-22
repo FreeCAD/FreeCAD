@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2016 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2016 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 import Part
@@ -157,10 +155,9 @@ class _CommandSelectLoop:
                 Path.Log.warning(
                     translate(
                         "CAM_SelectLoop",
-                        "Closed loop detection failed in model %s."
-                        "\nThis type of selection did not give result or not supported yet."
-                        % obj.Label,
-                    )
+                        "Closed loop detection failed in model {0}."
+                        "\nThis type of selection did not give result or not supported yet.",
+                    ).format(obj.Label)
                 )
 
         if newSelection:
@@ -188,53 +185,23 @@ class _ToggleOperation:
         }
 
     def IsActive(self):
-        selection = FreeCADGui.Selection.getSelection()
-        if not selection:
-            return False
-
-        if len(selection) == 1:
-            # allows to toggle all operations in Job
-            sel = selection[0]
-            if hasattr(sel, "Group") and sel.Name.startswith("Job"):
-                return True
-            if hasattr(sel, "Group") and sel.Name.startswith("Operations"):
-                return True
-
-        for sel in selection:
-            baseOp = Path.Dressup.Utils.baseOp(sel)
-            if not hasattr(baseOp, "Active"):
-                return False
-
-        return True
+        return bool(FreeCADGui.Selection.getSelection())
 
     def Activated(self):
         selection = FreeCADGui.Selection.getSelection()
-        if (len(selection) == 1 and hasattr(selection[0], "Group")) and (
-            selection[0].Name.startswith("Job") or selection[0].Name.startswith("Operations")
-        ):
-            sel = selection[0]
-            # process all Operations in Job
-            if sel.Name.startswith("Job"):
-                selection = sel.Operations.Group
-            elif sel.Name.startswith("Operations"):
-                selection = sel.Group
+        operations = []
+        for sel in selection:
+            if hasattr(sel, "Group"):
+                operations.extend(PathUtils.getOperations(sel))
+            elif hasattr(sel, "Path"):
+                operations.append(sel)
 
-            states = [Path.Dressup.Utils.baseOp(sel).Active for sel in selection]
-            if all(states) or not any(states):
-                # all operations in one state (active or inactive) - toggle state
-                for sel in selection:
-                    baseOp = Path.Dressup.Utils.baseOp(sel)
-                    baseOp.Active = not baseOp.Active
-            else:
-                # operations in different states - set Active state
-                for sel in selection:
-                    baseOp = Path.Dressup.Utils.baseOp(sel)
-                    baseOp.Active = True
-
-        else:
-            for sel in selection:
-                baseOp = Path.Dressup.Utils.baseOp(sel)
-                baseOp.Active = not baseOp.Active
+        operations = {Path.Dressup.Utils.baseOp(op) for op in operations}
+        operations = {op for op in operations if hasattr(op, "Active")}
+        activeStates = sum(1 for op in operations if op.Active)
+        setAllTrue = activeStates != len(operations)
+        for op in operations:
+            op.Active = setAllTrue or not op.Active
 
         FreeCAD.ActiveDocument.recompute()
 

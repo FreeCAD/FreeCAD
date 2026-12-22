@@ -1,25 +1,23 @@
-// SPDX - License - Identifier: LGPL - 2.1 - or -later
-/****************************************************************************
- *                                                                          *
- *   Copyright (c) 2025 Pierre-Louis Boyer                                  *
- *                                                                          *
- *   This file is part of FreeCAD.                                          *
- *                                                                          *
- *   FreeCAD is free software: you can redistribute it and/or modify it     *
- *   under the terms of the GNU Lesser General Public License as            *
- *   published by the Free Software Foundation, either version 2.1 of the   *
- *   License, or (at your option) any later version.                        *
- *                                                                          *
- *   FreeCAD is distributed in the hope that it will be useful, but         *
- *   WITHOUT ANY WARRANTY; without even the implied warranty of             *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU       *
- *   Lesser General Public License for more details.                        *
- *                                                                          *
- *   You should have received a copy of the GNU Lesser General Public       *
- *   License along with FreeCAD. If not, see                                *
- *   <https://www.gnu.org/licenses/>.                                       *
- *                                                                          *
- ***************************************************************************/
+// SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2025 Pierre-Louis Boyer
+// SPDX-FileNotice: Part of the FreeCAD project.
+
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 
 #ifndef SKETCHERGUI_DrawSketchHandlerText_H
@@ -723,7 +721,7 @@ void DSHTextController::addConstraints()
 
 Gui::InputHint DrawSketchHandlerText::switchModeHint()
 {
-    return {QObject::tr("%1 switch mode"), {Gui::InputHint::UserInput::KeyM}};
+    return {QObject::tr("%1 switch mode"), {{Qt::Key_M}}};
 }
 
 DrawSketchHandlerText::HintTable DrawSketchHandlerText::getTextHintTable()
@@ -733,20 +731,16 @@ DrawSketchHandlerText::HintTable DrawSketchHandlerText::getTextHintTable()
         // Structure: {constructionMethod, state, {hints...}}
         {static_cast<int>(ConstructionMethod::Height),
          0,
-         {{QObject::tr("%1 pick bottom-left point"), {Gui::InputHint::UserInput::MouseLeft}},
-          switchHint}},
+         {{QObject::tr("%1 pick bottom-left point"), {{Gui::MouseInput::MouseLeft}}}, switchHint}},
         {static_cast<int>(ConstructionMethod::Height),
          1,
-         {{QObject::tr("%1 pick top-left point"), {Gui::InputHint::UserInput::MouseLeft}},
-          switchHint}},
+         {{QObject::tr("%1 pick top-left point"), {{Gui::MouseInput::MouseLeft}}}, switchHint}},
         {static_cast<int>(ConstructionMethod::Width),
          0,
-         {{QObject::tr("%1 pick bottom-left point"), {Gui::InputHint::UserInput::MouseLeft}},
-          switchHint}},
+         {{QObject::tr("%1 pick bottom-left point"), {{Gui::MouseInput::MouseLeft}}}, switchHint}},
         {static_cast<int>(ConstructionMethod::Width),
          1,
-         {{QObject::tr("%1 pick bottom-right point"), {Gui::InputHint::UserInput::MouseLeft}},
-          switchHint}}
+         {{QObject::tr("%1 pick bottom-right point"), {{Gui::MouseInput::MouseLeft}}}, switchHint}}
     };
 }
 

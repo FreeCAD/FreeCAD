@@ -32,7 +32,7 @@ import FreeCAD as App
 from draftgeoutils.general import geomType
 from draftobjects.base import DraftObject
 from draftutils import gui_utils
-from draftutils.messages import _err, _log
+from draftutils.messages import _err, _log, _wrn
 from draftutils.translate import translate
 
 
@@ -253,7 +253,7 @@ class Hatch(DraftObject):
             with open(filename) as patfile:
                 for line in patfile:
                     if line.startswith("*"):
-                        patterns.append(line.split(",")[0][1:])
+                        patterns.append(line.split(",")[0][1:].strip())
         return patterns
 
     def add_faces(self, obj, face_links):

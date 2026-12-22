@@ -1,25 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-/***************************************************************************
- *   Copyright (c) 2014 Yorik van Havre <yorik@uncreated.net>              *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+// SPDX-FileCopyrightText: 2014 Yorik van Havre
+// SPDX-FileNotice: Part of the FreeCAD project.
+
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 
 #include "Base/GeometryPyCXX.h"
@@ -29,6 +27,7 @@
 #include "PathPy.cpp"
 
 #include "Area.h"
+#include "AnnotationPy.h"
 #include "AreaPy.h"
 #include "CommandPy.h"
 
@@ -120,6 +119,57 @@ Py::Object PathPy::getCenter() const
 void PathPy::setCenter(Py::Object obj)
 {
     getToolpathPtr()->setCenter(Py::Vector(obj).toVector());
+}
+
+// Annotations attribute get/set
+
+namespace
+{
+void addAnnotationsFromDict(Path::Toolpath& path, PyObject* dict)
+{
+    // Convert all items first: a refused item must not leave the path half changed.
+    const Path::AnnotationMap items = Path::AnnotationPy::fromDict(dict);
+    for (const auto& [ckey, cvalue] : items) {
+        if (const std::string* text = std::get_if<std::string>(&cvalue)) {
+            path.setAnnotation(ckey, *text);
+        }
+        else {
+            path.setAnnotation(ckey, std::get<double>(cvalue));
+        }
+    }
+}
+}  // namespace
+
+Py::Dict PathPy::getAnnotations() const
+{
+    Py::Dict dict;
+    for (const auto& [key, value] : getToolpathPtr()->getAnnotations()) {
+        if (const std::string* text = std::get_if<std::string>(&value)) {
+            dict.setItem(key, Py::String(*text));
+        }
+        else {
+            dict.setItem(key, Py::Float(std::get<double>(value)));
+        }
+    }
+    return dict;
+}
+
+void PathPy::setAnnotations(Py::Dict arg)
+{
+    Path::Toolpath scratch;
+    addAnnotationsFromDict(scratch, arg.ptr());
+    getToolpathPtr()->setAnnotations(scratch.getAnnotations());
+}
+
+PyObject* PathPy::addAnnotations(PyObject* args)
+{
+    PyObject* dict = nullptr;
+    if (!PyArg_ParseTuple(args, "O!", &PyDict_Type, &dict)) {
+        throw Py::TypeError("Argument must be a dictionary");
+    }
+    addAnnotationsFromDict(*getToolpathPtr(), dict);
+    Py_INCREF(this);
+    return this;
 }
 
 // read-only attributes
@@ -238,7 +288,7 @@ int PathPy::setCustomAttributes(const char* /*attr*/, PyObject* /*obj*/)
     return 0;
 }
 
-PyObject* PathPy::getClearedArea(PyObject* args)
+PyObject* PathPy::getClearedArea(PyObject* args) const
 {
     PY_TRY
     {

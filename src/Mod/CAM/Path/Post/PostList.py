@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2026 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2026 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
 #                                                                              #
@@ -24,6 +25,7 @@ from typing import Any, List, Optional, Tuple
 
 import Path
 import Path.Base.Util as PathUtil
+from Path.Main.Workplane import zeroPlacement
 
 debug = False
 if debug:
@@ -66,6 +68,8 @@ class Postable:
         source:    Reference to the original object for traceability (read-only).
         data:      Extension dict. Standard keys:
                      "tool_controller" (Postable) - Present on operation items.
+                     "annotations" (dict) - Present on operation items: a copy of
+                       the operation-level annotations (Path.Path.Annotations).
                      "tool_number" (int/float) - Present on tool_controller items.
     """
 
@@ -197,8 +201,11 @@ def _wrap_op(op: Any) -> Postable:
 
     Data keys populated:
         "tool_controller" (Postable) - Present when the operation has a ToolController.
+        "annotations" (dict) - The operation-level annotations (op.Path.Annotations).
     """
-    data = {}  # WHATIF: = op.postable_annotations()
+    # The pipeline replaces `path` several times, so keep the operation-level
+    # annotations in `data`, where they stay for the life of the Postable.
+    data = {"annotations": dict(op.Path.Annotations) if op.Path else {}}
     raw_tc = PathUtil.toolControllerForOp(op)
     if raw_tc is not None:
         data["tool_controller"] = _wrap_tc(raw_tc)
@@ -218,9 +225,11 @@ def create_fixture_setup(processor: Any, order: int, fixture: str) -> Postable:
     commands = [c1]
 
     if order != 0:
+        # measured from the Job's zero, as the operations are
         clearance_z = (
             processor._job.Stock.Shape.BoundBox.ZMax
             + processor._job.SetupSheet.ClearanceHeightOffset.Value
+            - zeroPlacement(processor._job).Base.z
         )
         commands.append(Path.Command(f"G0 Z{clearance_z}"))
 
@@ -302,7 +311,8 @@ def build_postlist_by_tool(processor: Any) -> list:
         if len(curlist) > 0:
             for fixture in fixturelist:
                 sublist.append(fixture)
-                sublist.extend(curlist)
+                # each its own: the post's steps change an item's path in place
+                sublist.extend(_wrap_op(op.source) for op in curlist)
             postlist.append((toolstring, sublist))
 
     Path.Log.track(processor._job.PostProcessorOutputFile)
@@ -371,7 +381,8 @@ def build_postlist_by_operation(processor: Any) -> list:
                 if processor._job.SplitOutput or needsTcOp(currTc, tc_postable):
                     sublist.append(_wrap_tc(tc_postable.source))
                     currTc = tc_postable
-            sublist.append(wrapped_op)
+            # each its own: the post's steps change an item's path in place
+            sublist.append(_wrap_op(obj))
 
         postlist.append((wrapped_op.label, sublist))
 
@@ -410,91 +421,4 @@ def buildPostList(processor: Any) -> List[Tuple[str, List]]:
     else:
         final_postlist = [("allitems", [item for sublist in postlist for item in sublist[1]])]
 
-    # Apply early_tool_prep if configured on the machine
-    early_tool_prep = False
-    if (
-        hasattr(processor, "_machine")
-        and processor._machine
-        and hasattr(processor._machine, "processing")
-    ):
-        early_tool_prep = getattr(processor._machine.processing, "early_tool_prep", False)
-
-    if early_tool_prep:
-        return apply_early_tool_prep(final_postlist)
     return final_postlist
-
-
-def apply_early_tool_prep(postlist: List[Tuple[str, List]]) -> List[Tuple[str, List]]:
-    """
-    Apply early tool preparation optimization to the postlist.
-
-    This function modifies tool change commands to enable early tool preparation:
-    - Always outputs tool changes as "Tn M6" (tool number followed by change command)
-    - Additionally emits standalone "Tn" prep commands immediately after the previous M6
-      to allow the machine to prepare the next tool while the current tool is working
-
-    Example output:
-        T4 M6      <- change to tool 4
-        T5         <- prep tool 5 early (while T4 is working)
-        <gcode>    <- operations with T4
-        T5 M6      <- change to tool 5 (already prepped)
-        T7         <- prep tool 7 early (while T5 is working)
-        <gcode>    <- operations with T5
-        T7 M6      <- change to tool 7 (already prepped)
-    """
-    # Collect all tool controllers across all groups to find the next tool
-    all_tool_controllers = []
-    for group_idx, (name, sublist) in enumerate(postlist):
-        for item_idx, item in enumerate(sublist):
-            if item.item_type == "tool_controller":
-                all_tool_controllers.append((group_idx, item_idx, item))
-
-    new_postlist = []
-    for group_idx, (name, sublist) in enumerate(postlist):
-        new_sublist = []
-        i = 0
-        while i < len(sublist):
-            item = sublist[i]
-            if item.item_type == "tool_controller":
-                m6_cmd = None
-                for cmd in item.path.Commands:
-                    if cmd.Name == "M6":
-                        m6_cmd = cmd
-                        break
-
-                if m6_cmd and len(m6_cmd.Parameters) > 0:
-                    tc_position = next(
-                        (
-                            idx
-                            for idx, (g_idx, i_idx, tc) in enumerate(all_tool_controllers)
-                            if g_idx == group_idx and i_idx == i
-                        ),
-                        None,
-                    )
-
-                    next_tc = (
-                        all_tool_controllers[tc_position + 1][2]
-                        if tc_position is not None and tc_position + 1 < len(all_tool_controllers)
-                        else None
-                    )
-
-                    new_sublist.append(item)
-
-                    if next_tc is not None:
-                        next_tool_number = next_tc.data["tool_number"]
-                        prep_cmd = Path.Command(f"T{next_tool_number}")
-                        new_sublist.append(
-                            Postable(
-                                item_type="command",
-                                label="Command",
-                                path=Path.Path([prep_cmd]),
-                                source=None,
-                            )
-                        )
-                else:
-                    new_sublist.append(item)
-            else:
-                new_sublist.append(item)
-            i += 1
-        new_postlist.append((name, new_sublist))
-    return new_postlist

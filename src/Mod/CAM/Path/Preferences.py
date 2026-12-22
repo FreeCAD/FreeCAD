@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2014 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2014 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 import Path
@@ -66,6 +64,8 @@ ToolPath = "ToolPath"
 LastToolLibrary = "LastToolLibrary"
 LastToolLibrarySortKey = "LastToolLibrarySortKey"
 ToolUpdateOnLoad = "ToolUpdateOnLoad"
+AssetStoreSearchOrder = "AssetStoreSearchOrder"
+AssetStoreWriteStore = "AssetStoreWriteStore"
 
 # Linear tolerance to use when generating Paths, eg when tessellating geometry
 GeometryTolerance = "GeometryTolerance"
@@ -254,6 +254,38 @@ def getLastToolLibrarySortKey() -> Optional[str]:
 def setLastToolLibrarySortKey(name: str):
     pref = tool_preferences()
     pref.SetString(LastToolLibrarySortKey, name)
+
+
+def getAssetStoreSearchOrder(default: Optional[tuple[str, ...]] = None) -> tuple[str, ...]:
+    pref = tool_preferences()
+    value = pref.GetString(AssetStoreSearchOrder, "")
+    if value:
+        stores = [store.strip() for store in value.split(",") if store.strip()]
+        if stores:
+            return tuple(stores)
+    if default is None:
+        return ("local", "builtin")
+    return default
+
+
+def setAssetStoreSearchOrder(stores: tuple[str, ...] | list[str] | str):
+    if isinstance(stores, str):
+        value = stores
+    else:
+        value = ",".join(stores)
+    pref = tool_preferences()
+    pref.SetString(AssetStoreSearchOrder, value)
+
+
+def getAssetStoreWriteStore(default: str = "local") -> str:
+    pref = tool_preferences()
+    value = pref.GetString(AssetStoreWriteStore, "")
+    return value or default
+
+
+def setAssetStoreWriteStore(store: str):
+    pref = tool_preferences()
+    pref.SetString(AssetStoreWriteStore, store)
 
 
 def allAvailablePostProcessors():

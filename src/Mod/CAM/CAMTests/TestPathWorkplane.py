@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2026 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2026 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -153,7 +153,7 @@ class TestWorkplaneOnOperation(PathTestUtils.PathTestBase):
             min_limit=-360,
             max_limit=360,
             role=AxisRole.TABLE_ROTARY,
-            parent=None,
+            parent="A",
             sequence=0,
         )
         machine.rotary_axes["A"] = RotaryAxis(
@@ -162,7 +162,7 @@ class TestWorkplaneOnOperation(PathTestUtils.PathTestBase):
             min_limit=-120,
             max_limit=120,
             role=AxisRole.TABLE_ROTARY,
-            parent="C",
+            parent=None,
             sequence=1,
         )
         self.job.Proxy.getMachine = lambda: machine
@@ -235,7 +235,7 @@ class TestWorkplaneOnOperation(PathTestUtils.PathTestBase):
         op.Proxy.onDocumentRestored(op)
 
         self.assertIsNone(op.Workplane)
-        self.assertEqual([], self.job.Workplanes.Group)
+        self.assertEqual([self.job.Zero], self.job.Workplanes.Group)
 
     def test_migrationFromPrototypeLink(self):
         """A prototype document with placement plus WorkplaneLink keeps the link."""
@@ -392,7 +392,11 @@ class TestDepthDefaultsAcrossWorkplaneChange(PathTestUtils.PathTestBase):
 
         machine = Machine(name="Test CA Machine")
         machine.rotary_axes["C"] = RotaryAxis(
-            name="C", rotation_vector=Vector(0, 0, 1), role=AxisRole.TABLE_ROTARY, sequence=0
+            name="C",
+            rotation_vector=Vector(0, 0, 1),
+            role=AxisRole.TABLE_ROTARY,
+            parent="A",
+            sequence=0,
         )
         machine.rotary_axes["A"] = RotaryAxis(
             name="A",
@@ -400,7 +404,7 @@ class TestDepthDefaultsAcrossWorkplaneChange(PathTestUtils.PathTestBase):
             min_limit=-120,
             max_limit=120,
             role=AxisRole.TABLE_ROTARY,
-            parent="C",
+            parent=None,
             sequence=1,
         )
         self.job.Proxy.getMachine = lambda: machine

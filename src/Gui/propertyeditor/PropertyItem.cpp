@@ -854,9 +854,9 @@ QWidget* PropertyStringItem::createEditor(
     FrameOption frameOption
 ) const
 {
-    Q_UNUSED(method);
     auto le = new ExpLineEdit(parent);
     le->setFrame(static_cast<bool>(frameOption));
+    QObject::connect(le, &ExpLineEdit::textChanged, method);
     if (isBound()) {
         le->bind(getPath());
         le->setAutoApply(autoApply());
@@ -3077,7 +3077,7 @@ void PropertyEnumItem::setValue(const QVariant& value)
     }
     else if (value.canConvert<QString>()) {
         std::string str = Base::Tools::escapedUnicodeFromUtf8(value.toString().toUtf8());
-        ss << "u\"" << str << "\"";
+        ss << "u\"" << Base::Tools::escapeQuotesFromString(str) << "\"";
         setPropertyValue(ss.str());
     }
 }

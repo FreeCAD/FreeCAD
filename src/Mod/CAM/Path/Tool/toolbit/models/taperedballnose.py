@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2026 Billy Huddleston
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
-#                                                                              #
-#   © 2026 Billy Huddleston <billy@ivdc.com>                                   #
 #                                                                              #
 #   FreeCAD is free software: you can redistribute it and/or modify            #
 #   it under the terms of the GNU Lesser General Public License as             #
@@ -18,6 +18,7 @@
 #   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
 #                                                                              #
 ################################################################################
+
 import FreeCAD
 import Path
 from typing import Optional, Mapping
@@ -47,6 +48,5 @@ class ToolBitTaperedBallNose(ToolBit, CuttingToolMixin, RotaryToolBitMixin):
         taper_angle = self.get_property_str("TaperAngle", "?", precision=1)
 
         return FreeCAD.Qt.translate(
-            "CAM",
-            f"{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge",
-        )
+            "CAM", "{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge"
+        ).format(diameter, taper_angle, flutes, cutting_edge_height)

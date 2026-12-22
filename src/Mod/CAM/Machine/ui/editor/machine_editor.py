@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2025 Billy Huddleston <billy@ivdc.com>
-# SPDX-FileCopyrightText: 2026 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2025 Billy Huddleston
+# SPDX-FileCopyrightText: 2026 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -209,6 +209,18 @@ class DataclassGUIGenerator:
         "wrap_strategy": translate("CAM_MachineEditor", "Wrap Strategy"),
     }
 
+    # Field tooltips, shown on the field and its label
+    FIELD_TOOLTIPS = {
+        "xy_before_z_after_tool_change": translate(
+            "CAM_MachineEditor",
+            "After a tool change, the first XY rapid goes before the Z rapids, so the tool moves "
+            "over the part before it comes down. Only rapids are reordered.\n\n"
+            "This assumes the tool change leaves the tool at a safe height. Leave it off if it "
+            "does not, such as a manual change that only pauses the program (M0), or a machine "
+            "that homes Z at the bottom.",
+        ),
+    }
+
     @staticmethod
     def get_field_label(field_name: str) -> str:
         """Get a human-readable label for a field name."""
@@ -216,6 +228,14 @@ class DataclassGUIGenerator:
             return DataclassGUIGenerator.FIELD_LABELS[field_name]
         # Convert snake_case to Title Case
         return " ".join(word.capitalize() for word in field_name.split("_"))
+
+    @staticmethod
+    def _get_enum_tooltip(combo: QtGui.QComboBox) -> None:
+        """Show the selected enum member's tooltip if it has a tooltip parameter
+        otherwise use the combo box's tooltip"""
+        member = combo.itemData(combo.currentIndex())
+        if hasattr(member, "tooltip"):
+            combo.setToolTip(member.tooltip or "")
 
     @staticmethod
     def create_widget_for_field(
@@ -252,12 +272,23 @@ class DataclassGUIGenerator:
         if isinstance(field_type, type) and issubclass(field_type, Enum):
             widget = QtGui.QComboBox()
             for member in field_type:
-                widget.addItem(member.value if hasattr(member, "value") else str(member), member)
+                # Enums can have ``label`` or ``tooltip`` properties; fall back to the value
+                text = getattr(member, "label", None)
+                if text is None:
+                    text = member.value if hasattr(member, "value") else str(member)
+                widget.addItem(str(text), member)
+                tooltip = getattr(member, "tooltip", None)
+                if tooltip:
+                    widget.setItemData(widget.count() - 1, tooltip, QtCore.Qt.ToolTipRole)
             if current_value:
                 index = widget.findData(current_value)
                 if index >= 0:
                     widget.setCurrentIndex(index)
             widget.value_getter = lambda: widget.itemData(widget.currentIndex())
+            DataclassGUIGenerator._get_enum_tooltip(widget)
+            widget.currentIndexChanged.connect(
+                lambda _i, w=widget: DataclassGUIGenerator._get_enum_tooltip(w)
+            )
             return widget
 
         # List[str] -> Multi-line text area
@@ -346,6 +377,12 @@ class DataclassGUIGenerator:
 
             label = DataclassGUIGenerator.get_field_label(field.name)
             layout.addRow(label, widget)
+            tooltip = DataclassGUIGenerator.FIELD_TOOLTIPS.get(field.name)
+            if tooltip:
+                # Rich text so Qt wraps it
+                tooltip = QtGui.Qt.convertFromPlainText(tooltip, QtCore.Qt.WhiteSpaceNormal)
+                widget.setToolTip(tooltip)
+                layout.labelForField(widget).setToolTip(tooltip)
             widgets[field.name] = widget
 
         return group, widgets
@@ -490,13 +527,6 @@ class MachineEditorDialog(QtGui.QDialog):
         # Text editor (initially hidden)
         self.text_editor = CodeEditor()
 
-        p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Editor")
-        font = QtGui.QFont()
-        font.setFamily(p.GetString("Font", "Courier"))
-        font.setFixedPitch(True)
-        font.setPointSize(p.GetInt("FontSize", 10))
-
-        self.text_editor.setFont(font)
         self.layout.addWidget(self.text_editor)
         self.text_editor.hide()
 
@@ -1161,7 +1191,7 @@ class MachineEditorDialog(QtGui.QDialog):
             (RotationStrategy.TWP, translate("CAM_MachineEditor", "Tilted work plane (TWP)")),
             (
                 RotationStrategy.POST_TRANSFORM,
-                translate("CAM_MachineEditor", "Post transform (not available yet)"),
+                translate("CAM_MachineEditor", "Post transform"),
             ),
         ):
             self.rotation_strategy_combo.addItem(label, member)
@@ -1171,6 +1201,8 @@ class MachineEditorDialog(QtGui.QDialog):
                 "How the control runs an operation on a tilted work plane. DWO: the post "
                 "commands the rotary axes and the control applies its pivot offsets. TWP: "
                 "the post declares the plane and the control positions the rotary axes. "
+                "Post transform: the post commands the rotary axes and rotates the path about "
+                "the work offset's zero, which has to lie on the rotary axes. "
                 "A machine with rotary axes and no strategy cannot post such an operation. "
                 "The command the plane is declared with comes from the post-processor.",
             )
@@ -2170,15 +2202,20 @@ class MachineEditorDialog(QtGui.QDialog):
                 widget.blockSignals(False)
             elif isinstance(widget, QtGui.QComboBox):
                 widget.blockSignals(True)
-                if hasattr(value, "value"):  # Enum
-                    value = value.value
+                enum_value = value.value if hasattr(value, "value") else value  # Enum
                 # Find the item with this value
                 for i in range(widget.count()):
                     item_data = widget.itemData(i)
-                    if item_data == value or widget.itemText(i) == str(value):
+                    item_value = getattr(item_data, "value", item_data)
+                    if (
+                        item_data == value
+                        or item_value == enum_value
+                        or widget.itemText(i) == str(enum_value)
+                    ):
                         widget.setCurrentIndex(i)
                         break
                 widget.blockSignals(False)
+                DataclassGUIGenerator._get_enum_tooltip(widget)
 
         # Update nested dataclass fields
         dataclass_groups = [

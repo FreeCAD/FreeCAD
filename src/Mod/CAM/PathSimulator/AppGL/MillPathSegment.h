@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2024 Shai Seger
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2024 Shai Seger <shaise at gmail>                       *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #pragma once
 
@@ -49,23 +46,64 @@ public:
     /// <param name="endmill">Mill object</param>
     /// <param name="from">Start point</param>
     /// <param name="to">End point</param>
-    MillPathSegment(const EndMill& endmill, const MillMotion& from, const MillMotion& to);
+    /// <param name="frame">Frame both points are given in; places the segment in the world</param>
+    MillPathSegment(
+        const EndMill& endmill,
+        const MillMotion& from,
+        const MillMotion& to,
+        const mat4x4 frame
+    );
     virtual ~MillPathSegment();
 
     virtual void AppendPathPoints(std::vector<MillPathPosition>& pointsBuffer);
     virtual void render(int substep);
     virtual void GetHeadPosition(vec3 headPos);
+    void GetToolRotation(mat4x4 rot) const;
+    void SetMinSimSteps(int steps);
+    float Length() const;
+    // the world box of the tool's sweep over steps (fromStep, toStep], as render draws it
+    void StepBox(int fromStep, int toStep, vec3 lo, vec3 hi) const;
+    void SetStepNumber(int step)
+    {
+        mStepNumber = step;
+    }
     static float SetQuality(float quality, float maxStockDimension);  // 1 minimum, 10 maximum
+    // how long a line's steps are, mm
+    static float Resolution()
+    {
+        return mResolution;
+    }
 
 public:
     const EndMill* endmill = nullptr;
     bool isMultyPart;
+    bool isCutting = true;  // false for a move that changes the tool axis between frames
+    int frameFrom = 0;      // frame of the motion the segment starts from
+    int frameTo = 0;        // frame the segment is given and drawn in
+    float feed = 0;         // mm/s, 0 when not known
+    bool isRapid = false;
+    double duration = 0;   // seconds the machine takes for the segment
+    double startTime = 0;  // seconds from program start to the segment's start
+    int firstStep = 0;     // simulation step the segment starts at
+    int op = -1;           // operation the segment's move belongs to
+    float turn = 0;        // degrees between the two poses of an index segment; 0 for a normal move
+    float axisTurn = 0;    // rotary travel over the index summed over the axes, degrees, if known
+    float rotaryTime = 0;  // seconds of the segment's duration spent turning the rotaries
+    bool index = false;    // rotaries turn between frames; the tool cuts nothing new
+    bool continuous = false;  // program turns the rotaries while cutting (XYZA moves and similar)
+    std::vector<float> angFrom, angTo;  // rotary positions at the segment ends, degrees
+    float machineLength = 0;            // continuous move: machine X, Y, Z travel
+    float rotaryTravel = 0;             // continuous move: largest rotary travel, degrees
+    vec3 machineFrom = {0, 0, 0};       // continuous move: end points in machine coordinates
+    vec3 machineTo = {0, 0, 0};
     int numSimSteps;
     int indexInArray = -1;
     int segmentIndex = -1;
 
 protected:
     mat4x4 mShearMat;
+    mat4x4 mFrame;
+    mat4x4 mFrameRot;
     Shape mShape;
     float mXYDistance;
     float mXYZDistance;

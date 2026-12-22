@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2024 Ondsel
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2024 Ondsel <development@ondsel.com>                    *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 from Path.Main.Sanity import Sanity
@@ -511,34 +509,6 @@ class TestCAMSanity(PathTestBase):
         self.assertTrue(
             len(caution_squawks) > 0,
             f"Expected CAUTION squawk for duplicate tool numbers, got: {squawks}",
-        )
-
-    def test240_not_postprocessed_squawk(self):
-        """A job with no prior post-processing should produce a squawk in _outputData().
-
-        Given: A job whose LastPostProcessOutput is an empty string.
-        When: _outputData() is called.
-        Then: squawkData contains an entry mentioning "post-process".
-
-        Example: job.LastPostProcessOutput = ""
-          → squawkData contains {"Note": "The Job has not been post-processed"}
-        """
-        mock_job = MagicMock()
-        mock_job.LastPostProcessDate = ""
-        mock_job.LastPostProcessOutput = ""
-        mock_job.PostProcessor = "linuxcnc"
-        mock_job.PostProcessorArgs = ""
-        mock_job.PostProcessorOutputFile = ""
-        mock_job.Operations.Group = []
-
-        S = self._make_sanity_with_mock_job(mock_job)
-        data = S._outputData()
-
-        squawks = data.get("squawkData", [])
-        self.assertTrue(len(squawks) > 0, "Expected at least one squawk for unprocessed job")
-        self.assertTrue(
-            any("post-process" in s["Note"].lower() for s in squawks),
-            f"Expected squawk mentioning post-processing, got: {squawks}",
         )
 
     def test242_deprecated_operation_squawk(self):

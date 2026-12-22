@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# /**************************************************************************
-#                                                                           *
-#    Copyright (c) 2023 Ondsel <development@ondsel.com>                     *
-#                                                                           *
-#    This file is part of FreeCAD.                                          *
-#                                                                           *
-#    FreeCAD is free software: you can redistribute it and/or modify it     *
-#    under the terms of the GNU Lesser General Public License as            *
-#    published by the Free Software Foundation, either version 2.1 of the   *
-#    License, or (at your option) any later version.                        *
-#                                                                           *
-#    FreeCAD is distributed in the hope that it will be useful, but         *
-#    WITHOUT ANY WARRANTY; without even the implied warranty of             *
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU       *
-#    Lesser General Public License for more details.                        *
-#                                                                           *
-#    You should have received a copy of the GNU Lesser General Public       *
-#    License along with FreeCAD. If not, see                                *
-#    <https://www.gnu.org/licenses/>.                                       *
-#                                                                           *
-# **************************************************************************/
+# SPDX-FileCopyrightText: 2023 Ondsel
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import math
 
@@ -513,7 +511,13 @@ class Joint:
                         "App::PropertyXLinkSubHidden",
                         reference_attr,
                         connector_label,
-                        QT_TRANSLATE_NOOP("App::Property", f"The {order} reference of the joint"),
+                        (
+                            QT_TRANSLATE_NOOP("App::Property", "The first reference of the joint")
+                            if order == "first"
+                            else QT_TRANSLATE_NOOP(
+                                "App::Property", "The second reference of the joint"
+                            )
+                        ),
                         locked=True,
                     )
 
@@ -1294,7 +1298,6 @@ class RigidGroupJoint:
             "RigidGroup",
             QT_TRANSLATE_NOOP("App::Property", "List of references to compnents to group together"),
         )
-        joint.ObjectsToRigidGroup = objects_to_rigid_group
 
         joint.addProperty(
             "App::PropertyPlacementList",
@@ -1302,6 +1305,9 @@ class RigidGroupJoint:
             "RigidGroup",
             "Relative placements for restore",
         )
+
+        joint.ObjectsToRigidGroup = objects_to_rigid_group
+
         joint.setPropertyStatus("RigidPlacements", "Hidden")
         joint.setPropertyStatus("RigidPlacements", "ReadOnly")
 

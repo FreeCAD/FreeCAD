@@ -24,6 +24,7 @@ import math
 import Path
 from Path.Base.Gui.Util import QuantitySpinBox
 import Path.Dressup.Utils as PathDressup
+from Path.Main.Workplane import zeroPlacement
 import Path.Post.Utils as PostUtils
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
@@ -103,7 +104,7 @@ class ObjectDressup:
             ]
             if cylinders:
                 cylinder = max(cylinders, key=lambda c: c.Radius)
-                obj.Centre = cylinder.Center
+                obj.Centre = zeroPlacement(job).inverse().multVec(cylinder.Center)
                 obj.Radius = cylinder.Radius
                 if Path.Geom.compareVecs(cylinder.Axis, FreeCAD.Vector(0, 1, 0)):
                     obj.AxisMap = "X->B"
@@ -257,14 +258,15 @@ class ViewProviderDressup:
     def loads(self, state):
         return
 
-    def onDelete(self, arg1=None, arg2=None):
+    def onDelete(self, vobj=None, args=None):
         """this makes sure that the base operation is added back to the project and visible"""
-        if arg1.Object and arg1.Object.Base:
-            FreeCADGui.ActiveDocument.getObject(arg1.Object.Base.Name).Visibility = True
-            job = PathUtils.findParentJob(arg1.Object)
-            if job:
-                job.Proxy.addOperation(arg1.Object.Base, arg1.Object)
-            arg1.Object.Base = None
+        Path.Log.debug("Deleting Dressup")
+        if base := getattr(vobj.Object, "Base", None):
+            base.Visibility = True
+            if job := PathUtils.findParentJob(self.obj):
+                before = None if "group_recursive_deletion" in args else vobj.Object
+                job.Proxy.addOperation(base, before=before)
+            vobj.Object.Base = None
         return True
 
     def clearTaskPanel(self):

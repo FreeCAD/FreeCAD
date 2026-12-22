@@ -1,28 +1,25 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2002 Jürgen Riegel
+// SPDX-FileCopyrightText: 2022 Zheng Lei
+// SPDX-FileCopyrightText: 2023 FreeCAD Project Association
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/****************************************************************************
- *                                                                          *
- *   Copyright (c) 2002 Jürgen Riegel <juergen.riegel@web.de>               *
- *   Copyright (c) 2022 Zheng, Lei <realthunder.dev@gmail.com>              *
- *   Copyright (c) 2023 FreeCAD Project Association                         *
- *                                                                          *
- *   This file is part of FreeCAD.                                          *
- *                                                                          *
- *   FreeCAD is free software: you can redistribute it and/or modify it     *
- *   under the terms of the GNU Lesser General Public License as            *
- *   published by the Free Software Foundation, either version 2.1 of the   *
- *   License, or (at your option) any later version.                        *
- *                                                                          *
- *   FreeCAD is distributed in the hope that it will be useful, but         *
- *   WITHOUT ANY WARRANTY; without even the implied warranty of             *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU       *
- *   Lesser General Public License for more details.                        *
- *                                                                          *
- *   You should have received a copy of the GNU Lesser General Public       *
- *   License along with FreeCAD. If not, see                                *
- *   <https://www.gnu.org/licenses/>.                                       *
- *                                                                          *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <cstdlib>
 #include <limits>
@@ -34,6 +31,7 @@
 #include "ElementNamingUtils.h"
 
 #include <Base/BoundBox.h>
+#include <Base/Console.h>
 #include <Base/Placement.h>
 #include <Base/Reader.h>
 #include <Base/Rotation.h>
@@ -286,7 +284,7 @@ ComplexGeoData::getElementName(const char* name, ElementIDRefs* sid, bool copy) 
     // Strip out the trailing '.XXXX' if any
     const char* dot = strchr(name, '.');
     if (dot) {
-        result.name = MappedName(name, static_cast<int>(dot - name));
+        result.name = MappedName(std::string_view(name, dot - name));
     }
     else if (copy) {
         result.name = name;
@@ -424,7 +422,7 @@ char ComplexGeoData::elementType(const char* name) const
         MappedName mappedName;
         const char* dot = strchr(name, '.');
         if (dot) {
-            mappedName = MappedName(name, static_cast<int>(dot - name));
+            mappedName = MappedName(std::string_view(name, dot - name));
             type = dot + 1;
         }
         else {
@@ -531,6 +529,7 @@ void ComplexGeoData::Restore(Base::XMLReader& reader)
 void ComplexGeoData::readElements(Base::XMLReader& reader, size_t count)
 {
     size_t invalid_count = 0;
+    size_t skipped_count = 0;
     bool warned = false;
 
     const auto& types = getElementTypes();
@@ -565,13 +564,21 @@ void ComplexGeoData::readElements(Base::XMLReader& reader, size_t count)
                 }
             }
         }
-        ensureElementMap()->setElementName(IndexedName(reader.getAttribute<const char*>("value"), types),
+        IndexedName element(reader.getAttribute<const char*>("value"), types);
+        if (!element) {
+            ++skipped_count;
+            continue;
+        }
+        ensureElementMap()->setElementName(element,
                                            MappedName(reader.getAttribute<const char*>("key")),
                                            Tag,
                                            &sids);
     }
     if (invalid_count != 0) {
         FC_ERR("Found " << invalid_count << " invalid string id");  // NOLINT
+    }
+    if (skipped_count != 0) {
+        FC_ERR("Skipped " << skipped_count << " element map entries with invalid element name");  // NOLINT
     }
 }
 
@@ -580,6 +587,7 @@ void ComplexGeoData::restoreStream(std::istream& stream, std::size_t count)
     resetElementMap();
 
     size_t invalid_count = 0;
+    size_t skipped_count = 0;
     std::string key;
     std::string value;
     std::string sid;
@@ -624,10 +632,12 @@ void ComplexGeoData::restoreStream(std::istream& stream, std::size_t count)
                     FC_ERR("missing hasher");  // NOLINT
                 }
             }
-            _elementMap->setElementName(IndexedName(value.c_str(), types),
-                                        MappedName(key),
-                                        Tag,
-                                        &sids);
+            IndexedName element(value.c_str(), types);
+            if (!element) {
+                ++skipped_count;
+                continue;
+            }
+            ensureElementMap()->setElementName(element, MappedName(key), Tag, &sids);
         }
     }
     catch (Base::Exception& e) {
@@ -637,6 +647,9 @@ void ComplexGeoData::restoreStream(std::istream& stream, std::size_t count)
     }
     if (invalid_count != 0) {
         FC_ERR("Found " << invalid_count << " invalid string id");  // NOLINT
+    }
+    if (skipped_count != 0) {
+        FC_ERR("Skipped " << skipped_count << " element map entries with invalid element name");  // NOLINT
     }
 }
 
