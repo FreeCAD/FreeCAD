@@ -1319,6 +1319,29 @@ Action* StdCmdRedo::createAction()
     return pcAction;
 }
 
+namespace
+{
+// The view provider in edit mode of the active document may take over Cut, Copy and Paste
+ViewProvider* editClipboardTarget(ViewProvider::EditClipboardAction action)
+{
+    if (auto* doc = Application::Instance->activeDocument()) {
+        auto* vp = doc->getInEdit();
+        if (vp && vp->canHandleEditClipboard(action)) {
+            return vp;
+        }
+    }
+    return nullptr;
+}
+
+// These commands are ForEdit to let the edit mode take them over. Everything else is
+// disabled while an edit dialog forbids changes, like it is for commands that are not ForEdit.
+bool editDialogBlocks(App::Document* doc)
+{
+    return !Control().isAllowedAlterDocument(doc) || !Control().isAllowedAlterView(doc)
+        || !Control().isAllowedAlterSelection(doc);
+}
+}  // namespace
+
 //===========================================================================
 // Std_Cut
 //===========================================================================
@@ -1334,16 +1357,27 @@ StdCmdCut::StdCmdCut()
     sStatusTip = sToolTipText;
     sPixmap = "edit-cut";
     sAccel = keySequenceToAccel(QKeySequence::Cut);
+    eType = AlterDoc | Alter3DView | AlterSelection | ForEdit;
 }
 
 void StdCmdCut::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (auto* vp = editClipboardTarget(ViewProvider::EditClipboardAction::Cut)) {
+        vp->editClipboard(ViewProvider::EditClipboardAction::Cut);
+        return;
+    }
     getGuiApplication()->sendMsgToActiveView("Cut");
 }
 
 bool StdCmdCut::isActive()
 {
+    if (editClipboardTarget(ViewProvider::EditClipboardAction::Cut)) {
+        return true;
+    }
+    if (editDialogBlocks(getDocument())) {
+        return false;
+    }
     return getGuiApplication()->sendHasMsgToActiveView("Cut");
 }
 
@@ -1362,11 +1396,16 @@ StdCmdCopy::StdCmdCopy()
     sStatusTip = sToolTipText;
     sPixmap = "edit-copy";
     sAccel = keySequenceToAccel(QKeySequence::Copy);
+    eType = AlterDoc | Alter3DView | AlterSelection | ForEdit;
 }
 
 void StdCmdCopy::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (auto* vp = editClipboardTarget(ViewProvider::EditClipboardAction::Copy)) {
+        vp->editClipboard(ViewProvider::EditClipboardAction::Copy);
+        return;
+    }
     bool done = getGuiApplication()->sendMsgToFocusView("Copy");
     if (!done) {
         QMimeData* mimeData = getMainWindow()->createMimeDataFromSelection();
@@ -1377,6 +1416,12 @@ void StdCmdCopy::activated(int iMsg)
 
 bool StdCmdCopy::isActive()
 {
+    if (editClipboardTarget(ViewProvider::EditClipboardAction::Copy)) {
+        return true;
+    }
+    if (editDialogBlocks(getDocument())) {
+        return false;
+    }
     if (getGuiApplication()->sendHasMsgToFocusView("Copy")) {
         return true;
     }
@@ -1398,11 +1443,16 @@ StdCmdPaste::StdCmdPaste()
     sStatusTip = sToolTipText;
     sPixmap = "edit-paste";
     sAccel = keySequenceToAccel(QKeySequence::Paste);
+    eType = AlterDoc | Alter3DView | AlterSelection | ForEdit;
 }
 
 void StdCmdPaste::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (auto* vp = editClipboardTarget(ViewProvider::EditClipboardAction::Paste)) {
+        vp->editClipboard(ViewProvider::EditClipboardAction::Paste);
+        return;
+    }
     bool done = getGuiApplication()->sendMsgToFocusView("Paste");
     if (!done) {
         QClipboard* cb = QApplication::clipboard();
@@ -1416,6 +1466,12 @@ void StdCmdPaste::activated(int iMsg)
 
 bool StdCmdPaste::isActive()
 {
+    if (editClipboardTarget(ViewProvider::EditClipboardAction::Paste)) {
+        return true;
+    }
+    if (editDialogBlocks(getDocument())) {
+        return false;
+    }
     if (getGuiApplication()->sendHasMsgToFocusView("Paste")) {
         return true;
     }

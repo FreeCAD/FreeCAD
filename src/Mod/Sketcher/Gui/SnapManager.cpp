@@ -19,6 +19,8 @@
  *                                                                            *
  ******************************************************************************/
 
+#include <algorithm>
+
 #include <QApplication>
 
 #include <Base/Tools.h>
@@ -171,7 +173,11 @@ SnapManager::SnapManager(ViewProviderSketch& vp)
 SnapManager::~SnapManager()
 {}
 
-Base::Vector2d SnapManager::snap(Base::Vector2d inputPos, SnapType mask)
+Base::Vector2d SnapManager::snap(
+    Base::Vector2d inputPos,
+    SnapType mask,
+    const std::vector<int>* ignoredGeoIds
+)
 {
     if (!snapRequested) {
         return inputPos;
@@ -196,7 +202,7 @@ Base::Vector2d SnapManager::snap(Base::Vector2d inputPos, SnapType mask)
     if ((static_cast<int>(mask)
          & (static_cast<int>(SnapType::Point) | static_cast<int>(SnapType::Edge)))
         && snapToObjectsRequested) {
-        snappedToObject = snapToObject(inputPos, snapPos, mask);
+        snappedToObject = snapToObject(inputPos, snapPos, mask, ignoredGeoIds);
         if (snappedToObject) {
             return snapPos;  // Full snap (point or curve) - done
         }
@@ -235,8 +241,18 @@ bool SnapManager::snapAtAngle(Base::Vector2d inputPos, Base::Vector2d& snapPos)
     return true;
 }
 
-bool SnapManager::snapToObject(Base::Vector2d inputPos, Base::Vector2d& snapPos, SnapType mask)
+bool SnapManager::snapToObject(
+    Base::Vector2d inputPos,
+    Base::Vector2d& snapPos,
+    SnapType mask,
+    const std::vector<int>* ignoredGeoIds
+)
 {
+    auto isIgnored = [ignoredGeoIds](int id) {
+        return ignoredGeoIds
+            && std::find(ignoredGeoIds->begin(), ignoredGeoIds->end(), id) != ignoredGeoIds->end();
+    };
+
     Sketcher::SketchObject* Obj = viewProvider.getSketchObject();
     int geoId = GeoEnum::GeoUndef;
     Sketcher::PointPos posId = Sketcher::PointPos::none;
@@ -252,6 +268,10 @@ bool SnapManager::snapToObject(Base::Vector2d inputPos, Base::Vector2d& snapPos,
         }
         else if (VtId >= 0) {
             Obj->getGeoVertexIndex(VtId, geoId, posId);
+        }
+
+        if (isIgnored(geoId)) {
+            return false;
         }
 
         snapPos.x = Obj->getPoint(geoId, posId).x;
@@ -270,6 +290,10 @@ bool SnapManager::snapToObject(Base::Vector2d inputPos, Base::Vector2d& snapPos,
             return false;
         }
         else if (CrvId >= 0 || CrvId <= Sketcher::GeoEnum::RefExt) {  // Curves
+
+            if (isIgnored(CrvId)) {
+                return false;
+            }
 
             const Part::Geometry* geo = Obj->getGeometry(CrvId);
 
@@ -402,5 +426,5 @@ Base::Vector2d SketcherGui::SnapManager::SnapHandle::compute(SnapType mask)
     if (!mgr) {
         return cursorPos;
     }
-    return mgr->snap(cursorPos, mask);
+    return mgr->snap(cursorPos, mask, ignoredGeoIds);
 }

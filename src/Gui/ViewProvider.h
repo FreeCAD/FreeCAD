@@ -712,6 +712,28 @@ public:
     {
         return false;
     }
+    /// Clipboard actions of the Std_Cut, Std_Copy and Std_Paste commands
+    enum class EditClipboardAction
+    {
+        Cut,
+        Copy,
+        Paste
+    };
+    /// is called when the provider is in edit to ask whether it takes over the given Std
+    /// clipboard action. If so, the Std command is enabled even while an edit dialog forbids
+    /// document changes, and calls editClipboard() when triggered.
+    virtual bool canHandleEditClipboard(EditClipboardAction action) const
+    {
+        Q_UNUSED(action)
+        return false;
+    }
+    /// is called when the provider is in edit and the user triggers a Std clipboard command
+    /// for which canHandleEditClipboard() returned true
+    virtual bool editClipboard(EditClipboardAction action)
+    {
+        Q_UNUSED(action)
+        return false;
+    }
     /// is called when the provider is in edit and a key event occurs. Only ESC ends edit.
     virtual bool keyPressed(bool pressed, int key);
     /// Is called by the tree if the user double clicks on the object. It returns the string

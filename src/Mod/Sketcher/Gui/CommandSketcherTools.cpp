@@ -63,6 +63,7 @@
 #include "DrawSketchHandlerRotate.h"
 #include "DrawSketchHandlerScale.h"
 #include "DrawSketchHandlerSymmetry.h"
+#include "DrawSketchHandlerPaste.h"
 #include "SnapManager.h"
 
 // Hint: this is to prevent to re-format big parts of the file. Remove it later again.
@@ -323,7 +324,6 @@ CmdSketcherCopyClipboard::CmdSketcherCopyClipboard()
     sWhatsThis = "Sketcher_CopyClipboard";
     sStatusTip = sToolTipText;
     sPixmap = "edit-copy";
-    sAccel = keySequenceToAccel(QKeySequence::Copy);
     eType = ForEdit;
 }
 
@@ -354,7 +354,6 @@ CmdSketcherCut::CmdSketcherCut()
     sWhatsThis = "Sketcher_Cut";
     sStatusTip = sToolTipText;
     sPixmap = "edit-cut";
-    sAccel = keySequenceToAccel(QKeySequence::Cut);
     eType = ForEdit;
 }
 
@@ -394,7 +393,6 @@ CmdSketcherPaste::CmdSketcherPaste()
     sWhatsThis = "Sketcher_Paste";
     sStatusTip = sToolTipText;
     sPixmap = "edit-paste";
-    sAccel = keySequenceToAccel(QKeySequence::Paste);
     eType = ForEdit;
 }
 
@@ -414,12 +412,29 @@ void CmdSketcherPaste::activated(int iMsg)
 
    openCommand(QT_TRANSLATE_NOOP("Command", "Paste in Sketcher"));
 
+    const int geometryCountBefore = obj->getHighestCurveIndex() + 1;
+
     Gui::Command::doCommand(Gui::Command::Doc, data.c_str());
+
+    const int geometryCountAfter = obj->getHighestCurveIndex() + 1;
+
+    std::vector<int> pastedGeometryIds;
+    for (int geoId = geometryCountBefore; geoId < geometryCountAfter; ++geoId) {
+        pastedGeometryIds.push_back(geoId);
+    }
 
     obj->solve(true);
     vp->draw(false, false);
 
-    commitCommand();
+    if (pastedGeometryIds.empty()) {
+        commitCommand();
+        return;
+    }
+
+    ActivateHandler(
+        doc,
+        std::make_unique<DrawSketchHandlerPaste>(std::move(pastedGeometryIds), transactionID())
+    );
 }
 
 bool CmdSketcherPaste::isActive()

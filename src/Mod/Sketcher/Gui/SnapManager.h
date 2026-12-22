@@ -25,6 +25,8 @@
 
 #pragma once
 
+#include <vector>
+
 #include <App/Application.h>
 
 #include <Base/Tools2D.h>
@@ -111,9 +113,19 @@ public:
     explicit SnapManager(ViewProviderSketch& vp);
     ~SnapManager();
 
-    Base::Vector2d snap(Base::Vector2d inputPos, SnapType mask);
+    /// Geometry ids listed in ignoredGeoIds are not used as snap targets.
+    Base::Vector2d snap(
+        Base::Vector2d inputPos,
+        SnapType mask,
+        const std::vector<int>* ignoredGeoIds = nullptr
+    );
     bool snapAtAngle(Base::Vector2d inputPos, Base::Vector2d& snapPos);
-    bool snapToObject(Base::Vector2d inputPos, Base::Vector2d& snapPos, SnapType mask);
+    bool snapToObject(
+        Base::Vector2d inputPos,
+        Base::Vector2d& snapPos,
+        SnapType mask,
+        const std::vector<int>* ignoredGeoIds = nullptr
+    );
     bool snapToGrid(Base::Vector2d inputPos, Base::Vector2d& snapPos);
 
     bool snapToLineMiddle(Base::Vector3d& pointToOverride, const Part::GeomLineSegment* line);
@@ -125,6 +137,8 @@ public:
     {
         SnapManager* mgr = nullptr;
         Base::Vector2d cursorPos;
+        /// Geometry that must not attract the snap, e.g. geometry that is being moved.
+        const std::vector<int>* ignoredGeoIds = nullptr;
 
         SnapHandle(SnapManager* m, const Base::Vector2d& cursorPos)
             : mgr(m)

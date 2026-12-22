@@ -692,6 +692,11 @@ public:
     /// is called when the provider is in edit and a "Select All" command was issued
     /// Provider shall return 'false' is it ignores the command, 'true' otherwise
     bool selectAll() override;
+    /// is called when the Provider is in edit and the Std Cut, Copy or Paste command is asked
+    /// whether the Sketcher takes it over (the elements are copied, not the document objects)
+    bool canHandleEditClipboard(EditClipboardAction action) const override;
+    /// is called when the Provider is in edit and a Std Cut, Copy or Paste command is triggered
+    bool editClipboard(EditClipboardAction action) override;
     /// is called by the tree if the user double clicks on the object
     bool doubleClicked() override;
     /// is called when the Provider is in edit and the mouse is moved

@@ -36,6 +36,7 @@
 #include <Inventor/nodes/SoTransform.h>
 
 #include <QApplication>
+#include <QClipboard>
 #include <QFontMetricsF>
 #include <QHelpEvent>
 #include <QListWidget>
@@ -59,6 +60,7 @@
 #include <Base/Vector3D.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
+#include <Gui/Command.h>
 #include <Gui/CommandT.h>
 #include <Gui/Control.h>
 #include <Gui/Document.h>
@@ -3407,6 +3409,53 @@ void ViewProviderSketch::updateColor()
     if (!selection.selectionBuffering) {
         editCoinManager->updateColor();
     }
+}
+
+namespace
+{
+const char* sketcherClipboardCommand(Gui::ViewProvider::EditClipboardAction action)
+{
+    switch (action) {
+        case Gui::ViewProvider::EditClipboardAction::Cut:
+            return "Sketcher_Cut";
+        case Gui::ViewProvider::EditClipboardAction::Copy:
+            return "Sketcher_CopyClipboard";
+        case Gui::ViewProvider::EditClipboardAction::Paste:
+            return "Sketcher_Paste";
+    }
+    return nullptr;
+}
+}  // namespace
+
+bool ViewProviderSketch::canHandleEditClipboard(EditClipboardAction action) const
+{
+    if (!isInEditMode()) {
+        return false;
+    }
+
+    auto* cmd = Gui::Application::Instance->commandManager().getCommandByName(
+        sketcherClipboardCommand(action)
+    );
+    if (!cmd || !cmd->isActive()) {
+        return false;
+    }
+
+    if (action == EditClipboardAction::Paste) {
+        // only sketcher data in the clipboard can be pasted
+        return QGuiApplication::clipboard()->text().contains(
+            QStringLiteral("# Copied from sketcher.")
+        );
+    }
+    return true;
+}
+
+bool ViewProviderSketch::editClipboard(EditClipboardAction action)
+{
+    if (!canHandleEditClipboard(action)) {
+        return false;
+    }
+    Gui::Application::Instance->commandManager().runCommandByName(sketcherClipboardCommand(action));
+    return true;
 }
 
 bool ViewProviderSketch::selectAll()
