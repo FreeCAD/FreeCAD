@@ -680,16 +680,19 @@ std::unique_ptr<Constraint> getNewConstraintAtTrimCut(
     newConstr->First = cutGeoId;
     newConstr->FirstPos = cutPosId;
     newConstr->Second = cuttingGeoId;
-    if (isPointAtPosition(obj, cuttingGeoId, PointPos::start, cutPointVec)) {
+
+    // Full circles and ellipses return their seam for start/end, but only the center is a vertex.
+    const auto* cuttingGeo = obj->getGeometry(cuttingGeoId);
+    const bool hasEndpoints = cuttingGeo->isDerivedFrom<Part::GeomBoundedCurve>();
+    if (hasEndpoints && isPointAtPosition(obj, cuttingGeoId, PointPos::start, cutPointVec)) {
         newConstr->Type = Sketcher::Coincident;
         newConstr->SecondPos = PointPos::start;
     }
-    else if (isPointAtPosition(obj, cuttingGeoId, PointPos::end, cutPointVec)) {
+    else if (hasEndpoints && isPointAtPosition(obj, cuttingGeoId, PointPos::end, cutPointVec)) {
         newConstr->Type = Sketcher::Coincident;
         newConstr->SecondPos = PointPos::end;
     }
     else {
-        // Points are sufficiently far apart: use point-on-object
         newConstr->Type = Sketcher::PointOnObject;
         newConstr->SecondPos = PointPos::none;
     }
