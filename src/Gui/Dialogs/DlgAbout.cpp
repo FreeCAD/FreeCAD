@@ -194,7 +194,7 @@ void AboutDialog::setupLabels()
 {
     // fonts are rendered smaller on Mac so point size can't be the same for all platforms
     int fontSize = 8;
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     fontSize = 11;
 #endif
     // avoid overriding user set style sheet

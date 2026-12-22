@@ -1348,7 +1348,7 @@ TaskSketcherElements::TaskSketcherElements(ViewProviderSketch* sketchView)
         Gui::BitmapFactory().iconFromTheme("view-filter", ui->filterButton->icon()));
     ui->settingsButton->setIcon(
         Gui::BitmapFactory().iconFromTheme("Sketcher_Settings", ui->settingsButton->icon()));
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     QString cmdKey = QStringLiteral("\xe2\x8c\x98");// U+2318
 #else
     // translate the text (it's offered by Qt's translation files)
