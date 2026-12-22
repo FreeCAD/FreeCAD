@@ -92,8 +92,8 @@ void ViewProviderExtrude::updateData(const App::Property* prop)
     ViewProviderSketchBased::updateData(prop);
     const auto* extrude = getObject<PartDesign::FeatureExtrude>();
     if (extrude && isPreviewEnabled()
-        && (prop == &extrude->Length || prop == &extrude->Length2
-            || prop == &extrude->SideType || prop == &extrude->Type || prop == &extrude->Type2)) {
+        && (prop == &extrude->Length || prop == &extrude->Length2 || prop == &extrude->SideType
+            || prop == &extrude->Type || prop == &extrude->Type2)) {
         updatePreview();
     }
 }
