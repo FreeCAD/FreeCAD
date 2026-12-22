@@ -861,6 +861,39 @@ TEST_F(ApplicationDirectoriesTest, sanitizeReturnsUnchangedIfNoNullCharacter)
     EXPECT_EQ(result.string().find('\0'), std::string::npos);
 }
 
+TEST_F(ApplicationDirectoriesTest, normalizeDirectoryDropsTrailingSeparator)
+{
+    const fs::path path = tempDir() / "dir";
+    EXPECT_EQ(App::ApplicationDirectories::normalizeDirectory(path / ""), path);
+    EXPECT_EQ(App::ApplicationDirectories::normalizeDirectory(path), path);
+}
+
+TEST_F(ApplicationDirectoriesTest, normalizeDirectoryKeepsRootAndEmptyPath)
+{
+    const fs::path root = tempDir().root_path();
+    EXPECT_EQ(App::ApplicationDirectories::normalizeDirectory(root), root);
+    EXPECT_EQ(App::ApplicationDirectories::normalizeDirectory({}), fs::path());
+}
+
+// Only Windows has a preferred separator other than '/'
+TEST_F(ApplicationDirectoriesTest, normalizeDirectoryUsesNativeSeparators)
+{
+    fs::path expected("some/nested/dir");
+    expected.make_preferred();
+    const auto result = App::ApplicationDirectories::normalizeDirectory("some/nested/dir/");
+    EXPECT_EQ(result.native(), expected.native());
+}
+
+// AppHomePath always ends with a separator
+TEST_F(ApplicationDirectoriesTest, homePathHasNoTrailingSeparator)
+{
+    auto config = generateConfig({{"AppHomePath", (tempDir() / "").string()}});
+    const ApplicationDirectoriesTestClass appDirs(config);
+    EXPECT_EQ(appDirs.getHomePath(), tempDir());
+    EXPECT_TRUE(appDirs.getResourceDir().has_filename());
+    EXPECT_TRUE(appDirs.getHelpDir().has_filename());
+}
+
 // --- Tests for MissingDirectoryBehavior::create ---
 
 // Base exists, current version dir already present -> append current, no extra creation needed
