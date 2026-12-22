@@ -260,7 +260,9 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     // User cache path
     //
     std::vector<std::string> cacheDirs = subdirs;
-    appendVersionIfPossible(cacheHome, cacheDirs, MissingDirectoryBehavior::create);
+    if (customTemp.empty()) {
+        appendVersionIfPossible(cacheHome, cacheDirs, MissingDirectoryBehavior::create);
+    }
     cacheDirs.emplace_back("Cache");
     fs::path cache = normalizeDirectory(findPath(cacheHome, customTemp, cacheDirs, true));
     _userCache = cache;
