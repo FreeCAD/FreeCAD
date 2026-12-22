@@ -1052,16 +1052,11 @@ class ObjectSurface(PathOp.ObjectOp):
         tc = obj.ToolController
         tool = tc.Tool
 
-        tool_type = None
-        if hasattr(tool, "ShapeType"):
-            tool_type = tool.ShapeType.lower()
-        elif hasattr(tool, "ShapeName"):
-            tool_type = tool.ShapeName.lower()
+        # A restored toolbit always has ShapeType: its class name, such as "VBit".
+        tool_type = tool.ShapeType.lower()
         diameter = float(getattr(tool, "Diameter", 0.0))
-        flat_radius = float(getattr(tool, "FlatRadius", 0.0))
         corner_radius = float(getattr(tool, "CornerRadius", 0.0))
-        if hasattr(tool, "CornerRadius"):
-            flat_radius = (diameter / 2.0) - corner_radius
+        flat_radius = diameter / 2.0 - corner_radius if hasattr(tool, "CornerRadius") else 0.0
         edge_height = float(getattr(tool, "CuttingEdgeHeight", 0.0))
         edge_angle = float(getattr(tool, "CuttingEdgeAngle", 0.0))
         length_offset = float(getattr(tool, "LengthOffset", 0.0))
