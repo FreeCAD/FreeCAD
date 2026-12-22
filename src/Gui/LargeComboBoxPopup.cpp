@@ -4,6 +4,7 @@
 #include "LargeComboBoxFilterModel.h"
 
 #include <QAbstractItemModel>
+#include <QApplication>
 #include <QFrame>
 #include <QGuiApplication>
 #include <QHideEvent>
@@ -31,17 +32,19 @@ LargeComboBoxPopup::LargeComboBoxPopup(LargeComboBox& combo)
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(1, 1, 1, 1);
     layout->setSpacing(2);
+    layout->setSizeConstraint(QLayout::SetNoConstraint);
 
     m_search = new QLineEdit(this);
     m_search->setPlaceholderText(tr("Search..."));
     m_search->setClearButtonEnabled(true);
+    m_search->installEventFilter(this);
 
     m_view = new QListView(this);
     m_gridView = new QTableView(this);
     QAbstractItemView* views[] = {m_view, m_gridView};
     for (auto* view : views) {
         view->setSelectionMode(QAbstractItemView::SingleSelection);
-        view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        view->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
         view->setVerticalScrollMode(QAbstractItemView::ScrollPerItem);
         view->setEditTriggers(QAbstractItemView::NoEditTriggers);
         connect(view, &QAbstractItemView::clicked, this, &LargeComboBoxPopup::selectItem);
@@ -94,7 +97,8 @@ void LargeComboBoxPopup::selectItem(const QModelIndex& index)
     }
     const auto proxyIndex = index.model() == m_gridModel ? m_gridModel->sourceIndex(index) : index;
     const auto sourceIndex = m_proxy->mapToSource(proxyIndex);
-    if (sourceIndex.isValid()) {
+    if (sourceIndex.isValid() && (sourceIndex.flags() & Qt::ItemIsEnabled)
+        && (sourceIndex.flags() & Qt::ItemIsSelectable)) {
         Q_EMIT itemSelected(sourceIndex.row());
     }
 }
@@ -141,26 +145,45 @@ void LargeComboBoxPopup::updatePopupSize()
     const int itemHeight = calculateItemHeight();
     const QMargins margins = layout()->contentsMargins();
     const int searchHeight = m_combo.isSearchable() ? m_search->sizeHint().height() : 0;
-    const int wantedHeight = searchHeight + (m_combo.isSearchable() ? 2 : 1) * layout()->spacing()
-        + rows * itemHeight + view->frameWidth() * 2 + margins.top() + margins.bottom();
-    const int screenHeight = availablePopupHeight();
-    const bool scroll = m_combo.popupScrollBar() || wantedHeight > screenHeight;
-    view->setVerticalScrollBarPolicy(scroll ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff);
-    setFixedHeight(
-        scroll ? qMin(wantedHeight, qMin(m_combo.popupMaximumHeight(), screenHeight)) : wantedHeight
+    int wantedHeight = searchHeight + (m_combo.isSearchable() ? 2 : 1) * layout()->spacing()
+        + rows * itemHeight + (frameWidth() + view->frameWidth()) * 2 + margins.top()
+        + margins.bottom();
+    const QRect available = availablePopupGeometry();
+    const QPoint topLeft = m_combo.mapToGlobal(QPoint(0, 0));
+    const int below = available.bottom() + 1 - topLeft.y() - m_combo.height();
+    const int above = topLeft.y() - available.top();
+    const int heightLimit
+        = qMin(m_combo.popupMaximumHeight(), qBound(1, qMax(below, above), available.height()));
+    const int scrollExtent = view->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, view);
+    bool verticalScroll = wantedHeight > heightLimit;
+    const bool horizontalScroll = updateColumnWidths(0, verticalScroll ? scrollExtent : 0);
+    if (horizontalScroll) {
+        wantedHeight += scrollExtent;
+        if (!verticalScroll && wantedHeight > heightLimit) {
+            verticalScroll = true;
+            updateColumnWidths(0, scrollExtent);
+        }
+    }
+    view->setVerticalScrollBarPolicy(
+        verticalScroll || m_combo.popupScrollBar() ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff
     );
+    setFixedHeight(qMin(wantedHeight, heightLimit));
 
     if (grid) {
         m_gridView->verticalHeader()->setDefaultSectionSize(itemHeight);
         m_gridView->verticalHeader()->setMinimumSectionSize(itemHeight);
     }
-    const int scrollWidth = height() < wantedHeight
-        ? view->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, view)
-        : 0;
-    updateColumnWidths(0, scrollWidth);
+
+    QPoint position = topLeft + QPoint(0, m_combo.height());
+    if (position.y() + height() > available.bottom() + 1) {
+        position.setY(topLeft.y() - height());
+    }
+    position.setX(qBound(available.left(), position.x(), available.right() + 1 - width()));
+    position.setY(qBound(available.top(), position.y(), available.bottom() + 1 - height()));
+    move(position);
 }
 
-void LargeComboBoxPopup::updateColumnWidths(int availableWidth, int scrollWidth)
+bool LargeComboBoxPopup::updateColumnWidths(int availableWidth, int scrollWidth)
 {
     const bool grid = m_combo.isGrid();
     QAbstractItemView* view = m_view;
@@ -171,7 +194,7 @@ void LargeComboBoxPopup::updateColumnWidths(int availableWidth, int scrollWidth)
     const int rows = view->model()->rowCount();
     QStyleOptionViewItem option;
     option.initFrom(view);
-    QVector<int> widths(columns, 0);
+    QVector<int> widths(columns, grid ? m_gridView->horizontalHeader()->minimumSectionSize() : 0);
     int contentWidth = 0;
     for (int column = 0; column < columns; ++column) {
         for (int row = 0; row < rows; ++row) {
@@ -182,13 +205,14 @@ void LargeComboBoxPopup::updateColumnWidths(int availableWidth, int scrollWidth)
         contentWidth += widths[column];
     }
     const auto margins = layout()->contentsMargins();
-    const int frame = view->frameWidth() * 2 + margins.left() + margins.right();
+    const int frame = (frameWidth() + view->frameWidth()) * 2 + margins.left() + margins.right();
     const int viewWidth = contentWidth + frame + scrollWidth;
     if (!availableWidth) {
         const int searchWidth = m_combo.isSearchable()
-            ? m_search->sizeHint().width() + margins.left() + margins.right()
+            ? m_search->sizeHint().width() + margins.left() + margins.right() + frameWidth() * 2
             : 0;
-        setFixedWidth(qMax(viewWidth, searchWidth));
+        const int wantedWidth = qMax(m_combo.width(), qMax(viewWidth, searchWidth));
+        setFixedWidth(qMin(wantedWidth, availablePopupGeometry().width()));
         availableWidth = width() - frame - scrollWidth;
     }
     if (grid) {
@@ -197,6 +221,7 @@ void LargeComboBoxPopup::updateColumnWidths(int availableWidth, int scrollWidth)
             m_gridView->setColumnWidth(column, qMax(1, widths[column]));
         }
     }
+    return contentWidth > availableWidth;
 }
 
 void LargeComboBoxPopup::popup()
@@ -218,34 +243,6 @@ void LargeComboBoxPopup::popup()
         }
     }
 
-    const QPoint comboTopLeft = m_combo.mapToGlobal(QPoint(0, 0));
-    const QPoint comboBottomLeft = m_combo.mapToGlobal(QPoint(0, m_combo.height()));
-
-    QScreen* screen = QGuiApplication::screenAt(comboBottomLeft);
-
-    if (!screen) {
-        screen = QGuiApplication::primaryScreen();
-    }
-
-    QPoint position = comboBottomLeft;
-
-    if (screen) {
-        const QRect available = screen->availableGeometry();
-
-        if (position.y() + height() > available.bottom()) {
-            position.setY(comboTopLeft.y() - height());
-        }
-
-        if (position.x() + width() > available.right()) {
-            position.setX(available.right() - width());
-        }
-
-        if (position.x() < available.left()) {
-            position.setX(available.left());
-        }
-    }
-
-    move(position);
 
     show();
     raise();
@@ -260,6 +257,27 @@ void LargeComboBoxPopup::popup()
     else {
         m_view->setFocus(Qt::PopupFocusReason);
     }
+}
+
+bool LargeComboBoxPopup::eventFilter(QObject* watched, QEvent* event)
+{
+    if (watched == m_search && event->type() == QEvent::KeyPress) {
+        auto* key = static_cast<QKeyEvent*>(event);
+        switch (key->key()) {
+            case Qt::Key_Up:
+            case Qt::Key_Down:
+            case Qt::Key_PageUp:
+            case Qt::Key_PageDown:
+                QApplication::sendEvent(
+                    m_combo.isGrid() ? static_cast<QWidget*>(m_gridView) : m_view,
+                    key
+                );
+                return true;
+            default:
+                break;
+        }
+    }
+    return QFrame::eventFilter(watched, event);
 }
 
 void LargeComboBoxPopup::keyPressEvent(QKeyEvent* event)
@@ -292,25 +310,18 @@ void LargeComboBoxPopup::hideEvent(QHideEvent* event)
     m_search->clear();
 }
 
-int LargeComboBoxPopup::availablePopupHeight() const
+QRect LargeComboBoxPopup::availablePopupGeometry() const
 {
-    const QPoint topLeft = m_combo.mapToGlobal(QPoint(0, 0));
-    const QPoint bottomLeft = m_combo.mapToGlobal(QPoint(0, m_combo.height()));
-
-    QScreen* screen = QGuiApplication::screenAt(bottomLeft);
-
+    QScreen* screen = QGuiApplication::screenAt(m_combo.mapToGlobal(m_combo.rect().center()));
+    if (!screen) {
+        screen = m_combo.screen();
+    }
     if (!screen) {
         screen = QGuiApplication::primaryScreen();
     }
-
-    if (!screen) {
-        return m_combo.popupMaximumHeight();
-    }
-
-    const QRect available = screen->availableGeometry();
-
-    const int spaceBelow = available.bottom() - bottomLeft.y();
-    const int spaceAbove = topLeft.y() - available.top();
-
-    return qMax(1, qMax(spaceBelow, spaceAbove));
+    return screen ? screen->availableGeometry()
+                  : QRect(
+                        m_combo.mapToGlobal(QPoint(0, 0)),
+                        QSize(m_combo.width(), m_combo.popupMaximumHeight())
+                    );
 }

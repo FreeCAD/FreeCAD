@@ -30,16 +30,17 @@ Q_SIGNALS:
     void itemSelected(int sourceRow);
 
 protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
     void hideEvent(QHideEvent* event) override;
     void keyPressEvent(QKeyEvent* event) override;
 
 private:
     void selectItem(const QModelIndex& index);
     void updatePopupSize();
-    void updateColumnWidths(int availableWidth, int scrollWidth = 0);
+    bool updateColumnWidths(int availableWidth, int scrollWidth = 0);
     int calculateItemHeight() const;
     int calculateGridColumns() const;
-    int availablePopupHeight() const;
+    QRect availablePopupGeometry() const;
 
     LargeComboBox& m_combo;
     QLineEdit* m_search = nullptr;
