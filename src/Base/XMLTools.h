@@ -38,6 +38,8 @@ namespace XERCES_CPP_NAMESPACE
 class DOMNode;
 class DOMElement;
 class DOMDocument;
+class DOMLSParser;
+class XercesDOMParser;
 }  // namespace XERCES_CPP_NAMESPACE
 
 // Helper class
@@ -49,6 +51,15 @@ public:
     static std::string escapeXml(const std::string& input);
     static void initialize();
     static void terminate();
+
+    /**
+     * \brief Block external entities, external DTDs and entity expansion for untrusted input.
+     *
+     * \param[in,out] parser The parser to configure, before its parse method is called.
+     */
+    static void disableEntities(XERCES_CPP_NAMESPACE::XercesDOMParser& parser);
+    /// \copydoc disableEntities(XERCES_CPP_NAMESPACE::XercesDOMParser&)
+    static void disableEntities(XERCES_CPP_NAMESPACE::DOMLSParser& parser);
 
 private:
     static std::unique_ptr<XERCES_CPP_NAMESPACE::XMLTranscoder> transcoder;  // NOLINT

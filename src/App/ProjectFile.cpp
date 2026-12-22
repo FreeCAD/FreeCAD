@@ -334,6 +334,7 @@ bool ProjectFile::loadDocument()
         parser->setDoSchema(false);
         parser->setValidationSchemaFullChecking(false);
         parser->setCreateEntityReferenceNodes(false);
+        XMLTools::disableEntities(*parser);
 
         try {
             Base::StdInputSource inputSource(*str, stdFile.c_str());
@@ -379,6 +380,7 @@ ProjectFile::Metadata ProjectFile::parseMetadata() const
             MetaDataParser filter(meta);
             domBuilder->setFilter(&filter);
             domBuilder->getDomConfig()->setParameter(XMLUni::fgDOMEntities, false);
+            XMLTools::disableEntities(*domBuilder);
             domBuilder->parse(input);
         }
         catch (const XMLException&) {

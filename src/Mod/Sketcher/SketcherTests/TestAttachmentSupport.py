@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
 # test for FreeCAD issue https://github.com/FreeCAD/FreeCAD/issues/22341
 
 import unittest

@@ -26,6 +26,12 @@ fs::path writeXMLFile(const std::string& content)
     fout.close();
     return tmpfile;
 }
+
+std::string fileUrl(const fs::path& path)
+{
+    const std::string name = path.generic_string();
+    return (name.starts_with('/') ? "file://" : "file:///") + name;
+}
 }  // namespace
 
 class XMLParserTest: public ::testing::Test
@@ -71,6 +77,34 @@ TEST_F(XMLParserTest, TestLoadInvalidDocument)
     EXPECT_THROW({ auto parsedXML = Base::ParseXMLFile(tmpfile); }, Base::XMLBaseException);
 }
 
+TEST_F(XMLParserTest, TestDoesNotLoadExternalDTD)
+{
+    const fs::path dtdFile = writeXMLFile(R"(<!ATTLIST FCParameters injected CDATA "external">)");
+    const fs::path xmlFile = writeXMLFile(
+        "<!DOCTYPE FCParameters SYSTEM \"" + dtdFile.generic_string()
+        + "\">"
+          "<FCParameters/>"
+    );
+
+    const auto parsedXML = Base::ParseXMLFile(xmlFile);
+    EXPECT_FALSE(parsedXML->attrs.contains("injected"));
+    fs::remove(xmlFile);
+    fs::remove(dtdFile);
+}
+
+TEST_F(XMLParserTest, TestDoesNotLoadExternalEntity)
+{
+    const fs::path entityFile = writeXMLFile("external content");
+    const fs::path xmlFile = writeXMLFile(
+        "<!DOCTYPE FCParameters [<!ENTITY external SYSTEM \"" + entityFile.generic_string()
+        + "\">]><FCParameters>&external;</FCParameters>"
+    );
+
+    EXPECT_THROW(Base::ParseXMLFile(xmlFile), Base::XMLBaseException);
+    fs::remove(xmlFile);
+    fs::remove(entityFile);
+}
+
 TEST_F(XMLParserTest, TestLoadEmptyDocument)
 {
     const std::string emptyFile;
@@ -84,6 +118,27 @@ TEST_F(XMLParserTest, TestLoadInvalidPath)
         { auto parsedXML = Base::ParseXMLFile(Base::FileInfo::getTempFileName()); },
         Base::XMLBaseException
     );
+}
+
+TEST_F(XMLParserTest, TestLoadRejectsExternalEntity)
+{
+    const fs::path secret = writeXMLFile("secret");
+    const fs::path tmpfile = writeXMLFile(
+        R"(<!DOCTYPE FCParameters [<!ENTITY leak SYSTEM ")" + fileUrl(secret)
+        + R"(">]><FCParameters>&leak;</FCParameters>)"
+    );
+    EXPECT_THROW({ auto parsedXML = Base::ParseXMLFile(tmpfile); }, Base::XMLBaseException);
+    fs::remove(tmpfile);
+    fs::remove(secret);
+}
+
+TEST_F(XMLParserTest, TestLoadRejectsEntityExpansion)
+{
+    const fs::path tmpfile = writeXMLFile(
+        R"(<!DOCTYPE FCParameters [<!ENTITY a "aaaa">]><FCParameters>&a;</FCParameters>)"
+    );
+    EXPECT_THROW({ auto parsedXML = Base::ParseXMLFile(tmpfile); }, Base::XMLBaseException);
+    fs::remove(tmpfile);
 }
 
 TEST_F(XMLParserTest, TestCheckValidFile)
@@ -139,4 +194,22 @@ TEST_F(XMLParserTest, TestWriteValidDocument)
     EXPECT_EQ(line, "");
     std::getline(fin, line);
     EXPECT_EQ(line, "</FCParameters>");
+}
+
+TEST_F(XMLParserTest, TestWriteUTF8Content)
+{
+    Base::XMLElement xml;
+    xml.tag = "FCParameters";
+    auto text = std::make_unique<Base::XMLElement>();
+    text->tag = "FCText";
+    const std::string value = "caf\xC3\xA9-th\xC3\xA9\xC3\xA2tre";
+    text->content = value;
+    xml.children.emplace_back(std::move(text));
+
+    const fs::path saveTo = Base::FileInfo::getTempFileName();
+    Base::SaveXMLFile(saveTo, xml);
+    auto parsedXML = Base::ParseXMLFile(saveTo);
+
+    ASSERT_EQ(parsedXML->children.size(), 1);
+    EXPECT_EQ(parsedXML->children[0]->content, value);
 }

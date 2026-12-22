@@ -28,6 +28,7 @@
 
 #include <Base/Console.h>
 #include <Base/Exception.h>
+#include <Base/FileInfo.h>
 #include <Base/Reader.h>
 #include <Base/Writer.h>
 #include <Base/Tools.h>
@@ -3385,6 +3386,7 @@ public:
     std::string myPath;
     App::Document* pcDoc {nullptr};
     std::set<PropertyXLink*> links;
+    bool remoteOpenRefused {false};
 
     static std::string getDocPath(const char* filename,
                                   App::Document* pDoc,
@@ -3448,12 +3450,7 @@ public:
             info = it->second;
             if (!info->pcDoc) {
                 QString fullpath(info->getFullPath());
-                if (fullpath.size()
-                    && App::GetApplication().addPendingDocument(
-                           fullpath.toUtf8().constData(),
-                           objName,
-                           l->testFlag(PropertyLinkBase::LinkAllowPartial))
-                        == 0) {
+                if (fullpath.size() && info->addPendingDocument(pDoc, objName, l) == 0) {
                     for (App::Document* doc : App::GetApplication().getDocuments()) {
                         if (getFullPath(doc->getFileName()) == fullpath) {
                             info->attach(doc);
@@ -3466,7 +3463,7 @@ public:
         else {
             info = std::make_shared<DocInfo>();
             auto ret = _DocInfoMap.insert(std::make_pair(path, info));
-            info->init(ret.first, objName, l);
+            info->init(ret.first, pDoc, objName, l);
         }
 
         if (info->pcDoc) {
@@ -3525,7 +3522,7 @@ public:
         pcDoc = nullptr;
     }
 
-    void init(DocInfoMap::iterator pos, const char* objName, PropertyXLink* l)
+    void init(DocInfoMap::iterator pos, const App::Document* owner, const char* objName, PropertyXLink* l)
     {
         myPos = pos;
         myPath = myPos->first.toUtf8().constData();
@@ -3556,10 +3553,48 @@ public:
                 }
             }
             FC_LOG("document pending " << filePath());
-            app.addPendingDocument(fullpath.toUtf8().constData(),
-                                   objName,
-                                   l->testFlag(PropertyLinkBase::LinkAllowPartial));
+            addPendingDocument(owner, objName, l);
         }
+    }
+
+    /**
+     * @brief Queues the linked document for opening while the owner document is restored.
+     *
+     * A document on a network host other than the owner's is never opened automatically, because
+     * merely checking for its existence may send the user's credentials to that host.
+     *
+     * @return The result of App::Application::addPendingDocument(), or 0 if nothing was queued.
+     */
+    int addPendingDocument(const App::Document* owner, const char* objName, const PropertyXLink* l)
+    {
+        const QString fullpath(getFullPath());
+        if (!isOnPermittedHost(fullpath, owner)) {
+            if (!remoteOpenRefused && App::GetApplication().isRestoring()) {
+                remoteOpenRefused = true;
+                FC_WARN(
+                    "Not automatically opening linked document '"
+                    << fullpath.toUtf8().constData()
+                    << "' on a different network host; open it manually to restore its links"
+                );
+            }
+            return 0;
+        }
+        return App::GetApplication().addPendingDocument(
+            fullpath.toUtf8().constData(),
+            objName,
+            l->testFlag(PropertyLinkBase::LinkAllowPartial)
+        );
+    }
+
+    static bool isOnPermittedHost(const QString& fullpath, const App::Document* owner)
+    {
+        const Base::FileInfo target(fullpath.toUtf8().constData());
+        if (!target.isNetworkPath()) {
+            return true;
+        }
+        const std::string targetHost = target.networkHost();
+        return !targetHost.empty() && owner
+            && targetHost == Base::FileInfo(owner->getFileName()).networkHost();
     }
 
     void attach(Document* doc)

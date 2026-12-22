@@ -105,12 +105,22 @@ class AddToGroup(gui_base.GuiCommandNeedsSelection):
             + [None]
             + [self.ui.getIcon(":/icons/list-add.svg")]
         )
+        # Groups the selection cannot be added to are greyed out, not removed,
+        # so that the user does not think they are missing: a selected group
+        # itself, and groups that depend on a selected object, for example a
+        # group inside a selected Std_Part (that would create a cycle).
+        sel = Gui.Selection.getSelection()
+        self.disabled = [
+            i + 2
+            for i, obj in enumerate(objs)
+            if obj in sel or any(parent in sel for parent in obj.InListRecursive)
+        ]
 
         # It uses the `DraftToolBar` class defined in the `DraftGui` module and
         # globally initialized in the `Gui` namespace to pop up a menu.
         # Once the desired option is chosen it launches the `proceed` method.
         self.ui.sourceCmd = self
-        self.ui.popupMenu(self.labels, self.icons)
+        self.ui.popupMenu(self.labels, ilist=self.icons, disabled=self.disabled)
 
     def proceed(self, option):
         """Place the selected objects in the chosen group or ungroup them.
@@ -156,12 +166,26 @@ def moveToGroup(group):
     Place the selected objects in the chosen group.
     """
 
-    for obj in Gui.Selection.getSelection():
+    for child in Gui.Selection.getSelection():
         try:
+            if hasattr(group, "addObject"):
+                group.addObject(child)
+            elif hasattr(group, "Proxy") and hasattr(group.Proxy, "addObject"):
+                group.Proxy.addObject(group, child)
             # retrieve group's visibility
-            obj.ViewObject.Visibility = group.ViewObject.Visibility
-            group.addObject(obj)
-
+            child.ViewObject.Visibility = group.ViewObject.Visibility
+            # Child is automatically removed from an old group if both groups have App::GroupExtension.
+            # The code below is there for other cases such as Arch_Space objects.
+            for parent in child.InList:
+                if (
+                    parent != group
+                    and child in getattr(parent, "Group", [])
+                    and utils.get_type(parent) != "Layer"
+                ):
+                    if hasattr(parent, "removeObject"):
+                        parent.removeObject(child)
+                    elif hasattr(parent, "Proxy") and hasattr(parent.Proxy, "removeObject"):
+                        parent.Proxy.removeObject(parent, child)
         except Exception:
             pass
 
@@ -293,7 +317,7 @@ class SetAutoGroup(gui_base.GuiCommandSimplest):
         pos = self.ui.autoGroupButton.mapToGlobal(
             QtCore.QPoint(0, self.ui.autoGroupButton.geometry().height())
         )
-        self.ui.popupMenu(self.labels, self.icons, pos)
+        self.ui.popupMenu(self.labels, ilist=self.icons, pos=pos)
 
     def proceed(self, option):
         """Set the defined autogroup, or create a new layer.
