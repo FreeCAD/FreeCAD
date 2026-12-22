@@ -704,3 +704,17 @@ class FileSystem(unittest.TestCase):
         ):
             with self.subTest(getter=getter):
                 self.assertDirectoryFormat(getattr(FreeCAD, getter)())
+
+    def testCustomMacroDirFormat(self):
+        param = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Macro")
+        if "MacroPath" in param.GetStrings():
+            self.addCleanup(param.SetString, "MacroPath", param.GetString("MacroPath"))
+        else:
+            self.addCleanup(param.RemString, "MacroPath")
+
+        for path in ("/some/macros", "/some/macros/", "/some/macros//"):
+            with self.subTest(path=path):
+                param.SetString("MacroPath", path)
+                macro_dir = FreeCAD.getUserMacroDir(True)
+                self.assertDirectoryFormat(macro_dir)
+                self.assertEqual(os.path.normpath(macro_dir), os.path.normpath(path))
