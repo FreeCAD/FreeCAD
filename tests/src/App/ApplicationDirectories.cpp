@@ -5,6 +5,10 @@
 
 #include <random>
 #include <fstream>
+#include <optional>
+#include <QByteArray>
+#include <QStandardPaths>
+#include <QtGlobal>
 #include "Base/Exception.h"
 
 /* NOLINTBEGIN(
@@ -72,6 +76,16 @@ protected:
     void SetUp() override
     {
         _tempDir = MakeUniqueTempDir();
+        // Keep the user directories of every ApplicationDirectories instance in the temp dir
+        const fs::path userHome = _tempDir / "UserHome";
+        fs::create_directory(userHome);
+        for (const char* name : userEnvironment) {
+            _savedEnvironment.emplace_back(
+                qEnvironmentVariableIsSet(name) ? std::optional(qgetenv(name)) : std::nullopt
+            );
+            qunsetenv(name);
+        }
+        qputenv("FREECAD_USER_HOME", QByteArray::fromStdString(userHome.string()));
     }
 
     std::map<std::string, std::string> generateConfig(
@@ -107,6 +121,14 @@ protected:
 
     void TearDown() override
     {
+        for (std::size_t i = 0; i < std::size(userEnvironment); ++i) {
+            if (_savedEnvironment[i]) {
+                qputenv(userEnvironment[i], *_savedEnvironment[i]);
+            }
+            else {
+                qunsetenv(userEnvironment[i]);
+            }
+        }
         fs::remove_all(_tempDir);
     }
 
@@ -116,7 +138,13 @@ protected:
     }
 
 private:
+    static constexpr const char* userEnvironment[] {
+        "FREECAD_USER_HOME",
+        "FREECAD_USER_DATA",
+        "FREECAD_USER_TEMP"
+    };
     fs::path _tempDir;
+    std::vector<std::optional<QByteArray>> _savedEnvironment;
 };
 
 namespace fs = std::filesystem;
@@ -882,6 +910,24 @@ TEST_F(ApplicationDirectoriesTest, normalizeDirectoryUsesNativeSeparators)
     expected.make_preferred();
     const auto result = App::ApplicationDirectories::normalizeDirectory("some/nested/dir/");
     EXPECT_EQ(result.native(), expected.native());
+}
+
+// The fixture sets FREECAD_USER_HOME, which replaces the standard cache location
+TEST_F(ApplicationDirectoriesTest, customUserHomeLeavesStandardCacheAlone)
+{
+    constexpr int major = 98;
+    constexpr int minor = 76;
+    const fs::path standardCache = fs::path(
+        QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation).toStdString()
+    );
+    const fs::path versionedCache = standardCache / "Vendor" / "Test"
+        / App::ApplicationDirectories::versionStringForPath(major, minor);
+    ASSERT_FALSE(fs::exists(versionedCache));
+
+    const auto appDirs = makeAppDirsForVersion(major, minor);
+
+    EXPECT_FALSE(fs::exists(versionedCache));
+    EXPECT_EQ(appDirs->getUserCachePath(), fs::canonical(tempDir()) / "UserHome" / "temp");
 }
 
 // AppHomePath always ends with a separator
