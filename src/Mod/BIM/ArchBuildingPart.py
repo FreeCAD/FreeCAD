@@ -782,6 +782,7 @@ class ViewProviderBuildingPart:
                 locked=True,
             )
             vobj.CutMargin = 1600
+        vobj.setPropertyStatus("CutMargin", "AllowNegativeValues")
         if not "AutoCutView" in pl:
             vobj.addProperty(
                 "App::PropertyBool",

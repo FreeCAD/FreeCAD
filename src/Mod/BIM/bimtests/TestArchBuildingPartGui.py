@@ -12,6 +12,12 @@ from bimtests.TestArchBaseGui import TestArchBaseGui
 
 class TestArchBuildingPartGui(TestArchBaseGui):
 
+    def test_drawing_negative_cut_margin(self):
+        """A drawing can clip below its reference plane."""
+        view = Arch.make2DDrawing().ViewObject
+        view.CutMargin = -250
+        self.assertEqual(view.CutMargin.Value, -250)
+
     def testBuildingPart(self):
         """Create a BuildingPart from a wall with a window and check its shape."""
         # Also regression test for:
