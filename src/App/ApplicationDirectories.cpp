@@ -287,12 +287,12 @@ bool ApplicationDirectories::startSafeMode(std::map<std::string,std::string>& mC
 {
     SafeMode::StartSafeMode();
     if (SafeMode::SafeModeEnabled()) {
-        _userAppData = mConfig["UserAppData"];
-        _userConfig = mConfig["UserConfigPath"];
-        _userCache = mConfig["UserCachePath"];
-        _temp = mConfig["AppTempPath"];
-        _userMacro = mConfig["UserMacroPath"];
-        _userHome = mConfig["UserHomePath"];
+        _userAppData = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserAppData"]));
+        _userConfig = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserConfigPath"]));
+        _userCache = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserCachePath"]));
+        _temp = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["AppTempPath"]));
+        _userMacro = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserMacroPath"]));
+        _userHome = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserHomePath"]));
         _usingCustomDirectories = true;
         return true;
     }
