@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText:  2025 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2025 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 """
@@ -96,6 +96,10 @@ GCODE_DISTANCE_MODE = GCODE_ABSOLUTE + GCODE_INCREMENTAL
 
 # Coordinate system offset
 GCODE_OFFSET = ["G92"]
+
+# X, Y and Z on these are not points of the path but machine positions and work offsets, the same
+# wherever the path is placed
+GCODE_NOT_PATH_POINTS = ["G10", "G28", "G30", "G53"] + GCODE_OFFSET
 
 # Tool length offset
 GCODE_TOOL_LENGTH_OFFSET = ["G43"]

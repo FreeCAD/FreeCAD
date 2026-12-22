@@ -65,9 +65,8 @@ class CAMSanity:
         # set the filelocation to the parent of the output filename
         if not os.path.isdir(self.filelocation):
             raise ValueError(
-                translate(
-                    "CAM_Sanity",
-                    "output location {} doesn't exist".format(os.path.dirname(output_file)),
+                translate("CAM_Sanity", "output location {0} doesn't exist").format(
+                    os.path.dirname(output_file)
                 )
             )
 
@@ -80,13 +79,17 @@ class CAMSanity:
         """
 
         data = {}
-        data["baseData"] = self._baseObjectData()
-        data["designData"] = self._designData()
-        data["toolData"] = self._toolData()
-        data["runData"] = self._runData()
-        data["outputData"] = self._outputData()
-        data["fixtureData"] = self._fixtureData()
-        data["stockData"] = self._stockData()
+        try:
+            data["baseData"] = self._baseObjectData()
+            data["designData"] = self._designData()
+            data["toolData"] = self._toolData()
+            data["runData"] = self._runData()
+            data["outputData"] = self._outputData()
+            data["fixtureData"] = self._fixtureData()
+            data["stockData"] = self._stockData()
+        finally:
+            # the pictures are taken, or one failed: the document shows what it did again
+            self.image_builder.finish()
         # data["squawkData"] = self._squawkData()
 
         return data
@@ -241,7 +244,7 @@ class CAMSanity:
             fname = obj.PostProcessorOutputFile
             data["outputfilename"] = os.path.splitext(os.path.basename(fname))[0]
 
-        for op in obj.Operations.Group:
+        for op in PathUtils.getOperations(obj):
             if "Stop" in op.Name and hasattr(op, "Stop") and op.Stop is True:
                 data["optionalstops"] = "True"
 
@@ -266,7 +269,7 @@ class CAMSanity:
         deleted op (Path.Op.Base.RemovedOp) generates no toolpath, so the program is
         missing its moves and the squawk is a CAUTION."""
         squawks = []
-        for op in self.job.Operations.Group:
+        for op in PathUtils.getOperations(self.job):
             base_op = PathDressup.baseOp(op)
             proxy = getattr(base_op, "Proxy", None)
             if not hasattr(proxy, "opDeprecationNotice"):
@@ -312,12 +315,14 @@ class CAMSanity:
 
         data["cycletotal"] = str(obj.CycleTime)
         # Z in Job coordinates: an operation on a work plane stores its path
-        # in the plane's frame, so the placed path is the one that says where
-        # the tool goes. The Job's own Path is empty; its range is its
-        # operations'.
+        # in the plane's frame, so the path placed as the program has it is
+        # the one that says where the tool goes. The Job's own Path is empty;
+        # its range is its operations'.
+        from Path.Post.Processor import _program_placement
+
         placed = {}
-        for op in obj.Operations.Group:
-            path = PathUtils.getPathWithPlacement(op)
+        for op in PathUtils.getOperations(obj):
+            path = PathUtils.applyPlacementToPath(_program_placement(obj, op), op.Path)
             if path.BoundBox.isValid():
                 placed[op.Name] = path.BoundBox
         if placed:
@@ -328,7 +333,7 @@ class CAMSanity:
         data["jobDescription"] = obj.Description
 
         data["operations"] = []
-        for op in obj.Operations.Group:
+        for op in PathUtils.getOperations(obj):
             oplabel = op.Label
             Path.Log.debug(oplabel)
             ctime = op.CycleTime if hasattr(op, "CycleTime") else "00:00:00"
@@ -525,7 +530,7 @@ class CAMSanity:
                 )
 
             used = False
-            for op in obj.Operations.Group:
+            for op in PathUtils.getOperations(obj):
                 base_op = PathDressup.baseOp(op)
                 if hasattr(base_op, "ToolController") and base_op.ToolController is TC:
                     used = True
@@ -704,7 +709,7 @@ class CAMSanity:
         job_squawks = []
 
         # Check if job has operations
-        if not hasattr(self.job, "Operations") or not self.job.Operations:
+        if not hasattr(self.job, "Operations") or not PathUtils.getOperations(self.job):
             job_squawks.append(
                 self.squawk(
                     "CAMSanity",

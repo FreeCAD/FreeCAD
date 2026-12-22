@@ -1,23 +1,23 @@
-# ***************************************************************************
-# *   Copyright (c) 2025 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2025 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """Mock objects for postprocessor testing.
 
@@ -98,20 +98,7 @@ class MockStock:
         self.Shape = type(
             "obj",
             (object,),
-            {
-                "BoundBox": type(
-                    "obj",
-                    (object,),
-                    {
-                        "XMin": xmin,
-                        "XMax": xmax,
-                        "YMin": ymin,
-                        "YMax": ymax,
-                        "ZMin": zmin,
-                        "ZMax": zmax,
-                    },
-                )()
-            },
+            {"BoundBox": FreeCAD.BoundBox(xmin, ymin, zmin, xmax, ymax, zmax)},
         )()
 
 
@@ -186,6 +173,13 @@ class MockJob:
     def InList(self):
         """Mock InList for fixture setup."""
         return []
+
+
+def moveZero(test, job, x, y, z):
+    """Give a mock job a zero at x, y, z for the length of a test."""
+    placement = FreeCAD.Placement(FreeCAD.Vector(x, y, z), FreeCAD.Rotation())
+    job.Zero = type("obj", (object,), {"Placement": placement})()
+    test.addCleanup(delattr, job, "Zero")
 
 
 def create_default_job_with_operation():

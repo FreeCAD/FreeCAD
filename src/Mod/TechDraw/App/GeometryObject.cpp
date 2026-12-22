@@ -69,7 +69,6 @@
 #include "Cosmetic.h"
 #include "DrawUtil.h"
 #include "DrawViewDetail.h"
-#include "DrawViewPart.h"
 #include "GeometryObject.h"
 #include "DrawProjectSplit.h"
 #include "ShapeUtils.h"
@@ -256,31 +255,26 @@ void GeometryObject::makeTDGeometry()
     extractGeometry(EdgeClass::OUTLINE,
                         true);
 
-    const DrawViewPart* dvp = static_cast<const DrawViewPart*>(m_parent);
-    if (!dvp) {
-        return;//some routines do not have a dvp (ex shape outline)
-    }
-
-    if (dvp->SmoothVisible.getValue()) {
+    if (m_edgeSelection.smoothVisible) {
         extractGeometry(EdgeClass::SMOOTH, true);
     }
-    if (dvp->SeamVisible.getValue()) {
+    if (m_edgeSelection.seamVisible) {
         extractGeometry(EdgeClass::SEAM, true);
     }
-    if ((dvp->IsoVisible.getValue()) && (dvp->IsoCount.getValue() > 0)) {
+    if (m_edgeSelection.isoVisible && (m_isoCount > 0)) {
         extractGeometry(EdgeClass::UVISO, true);
     }
-    if (dvp->HardHidden.getValue()) {
+    if (m_edgeSelection.hardHidden) {
         extractGeometry(EdgeClass::HARD, false);
         extractGeometry(EdgeClass::OUTLINE, false);
     }
-    if (dvp->SmoothHidden.getValue()) {
+    if (m_edgeSelection.smoothHidden) {
         extractGeometry(EdgeClass::SMOOTH, false);
     }
-    if (dvp->SeamHidden.getValue()) {
+    if (m_edgeSelection.seamHidden) {
         extractGeometry(EdgeClass::SEAM, false);
     }
-    if (dvp->IsoHidden.getValue() && (dvp->IsoCount.getValue() > 0)) {
+    if (m_edgeSelection.isoHidden && (m_isoCount > 0)) {
         extractGeometry(EdgeClass::UVISO, false);
     }
 }

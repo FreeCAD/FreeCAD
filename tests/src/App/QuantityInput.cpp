@@ -58,7 +58,16 @@ namespace App::QuantityInputTest
 const Base::NumericLocaleContext enUs {"en_US", ".", ",", "+", "-", 3, 3, "0"};
 const Base::NumericLocaleContext deDE {"de_DE", ",", ".", "+", "-", 3, 3, "0"};
 
-TEST(QuantityInput, QuantityInputUnitUsesDisplayedScaleAndSafeFallbacks)
+class QuantityInput: public ::testing::Test
+{
+protected:
+    static void SetUpTestSuite()
+    {
+        tests::initApplication();
+    }
+};
+
+TEST_F(QuantityInput, QuantityInputUnitUsesDisplayedScaleAndSafeFallbacks)
 {
     const QuantityInputUnit base {Base::Unit::Length};
     EXPECT_EQ(base.getUnit(), Base::Unit::Length);
@@ -82,7 +91,7 @@ TEST(QuantityInput, QuantityInputUnitUsesDisplayedScaleAndSafeFallbacks)
     EXPECT_TRUE(dimensionless.getSymbol().empty());
 }
 
-TEST(QuantityInput, AppliesDisplayedScaleToQuantitiesAndExpressions)
+TEST_F(QuantityInput, AppliesDisplayedScaleToQuantitiesAndExpressions)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -157,7 +166,7 @@ TEST(QuantityInput, AppliesDisplayedScaleToQuantitiesAndExpressions)
     EXPECT_DOUBLE_EQ(explicitInches.quantity->getValue(), 25.4);
 }
 
-TEST(QuantityInput, EditingAndCommitDistinguishIncompleteNumbers)
+TEST_F(QuantityInput, EditingAndCommitDistinguishIncompleteNumbers)
 {
     const ObjectIdentifier path;
     const QuantityConstraints constraints;
@@ -274,7 +283,7 @@ TEST(QuantityInput, EditingAndCommitDistinguishIncompleteNumbers)
     }
 }
 
-TEST(QuantityInput, TrailingGroupingSeparatorFollowsTheInputPhase)
+TEST_F(QuantityInput, TrailingGroupingSeparatorFollowsTheInputPhase)
 {
     const ObjectIdentifier path;
     const QuantityConstraints constraints;
@@ -306,7 +315,7 @@ TEST(QuantityInput, TrailingGroupingSeparatorFollowsTheInputPhase)
     EXPECT_EQ(commit.diagnostic->kind, InputDiagnosticKind::IncompleteNumber);
 }
 
-TEST(QuantityInput, ReportsGroupingAndUnitDiagnostics)
+TEST_F(QuantityInput, ReportsGroupingAndUnitDiagnostics)
 {
     const ObjectIdentifier path;
     const QuantityConstraints constraints;
@@ -353,7 +362,7 @@ TEST(QuantityInput, ReportsGroupingAndUnitDiagnostics)
     EXPECT_EQ(incompatible.diagnostic->kind, InputDiagnosticKind::IncompatibleUnit);
 }
 
-TEST(QuantityInput, AcceptsGroupedQuantityAndNormalizesIt)
+TEST_F(QuantityInput, AcceptsGroupedQuantityAndNormalizesIt)
 {
     const ObjectIdentifier path;
     const QuantityConstraints constraints;
@@ -372,7 +381,7 @@ TEST(QuantityInput, AcceptsGroupedQuantityAndNormalizesIt)
     EXPECT_DOUBLE_EQ(result.quantity->getValue(), 12345.67);
 }
 
-TEST(QuantityInput, ReportsExpressionEvaluationAndRangeDiagnostics)
+TEST_F(QuantityInput, ReportsExpressionEvaluationAndRangeDiagnostics)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -421,7 +430,7 @@ TEST(QuantityInput, ReportsExpressionEvaluationAndRangeDiagnostics)
     EXPECT_EQ(outOfRange.diagnostic->kind, InputDiagnosticKind::OutOfRange);
 }
 
-TEST(QuantityInput, GrammarSelectionIsExplicit)
+TEST_F(QuantityInput, GrammarSelectionIsExplicit)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -468,7 +477,7 @@ TEST(QuantityInput, GrammarSelectionIsExplicit)
     EXPECT_DOUBLE_EQ(comment.quantity->getValue(), 1.0);
 }
 
-TEST(QuantityInput, PositiveSignsAndCompactAdditionRemainExpressionSyntax)
+TEST_F(QuantityInput, PositiveSignsAndCompactAdditionRemainExpressionSyntax)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -629,7 +638,7 @@ void checkWithGrammars(
     }
 }
 
-TEST(QuantityInput, DefaultUnitAppliesToBareAdditiveTerms)
+TEST_F(QuantityInput, DefaultUnitAppliesToBareAdditiveTerms)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -731,7 +740,7 @@ TEST(QuantityInput, DefaultUnitAppliesToBareAdditiveTerms)
     );
 }
 
-TEST(QuantityInput, RejectsMalformedGroupingAfterExpressionOperand)
+TEST_F(QuantityInput, RejectsMalformedGroupingAfterExpressionOperand)
 {
     const ObjectIdentifier path;
     const QuantityConstraints constraints;
@@ -748,7 +757,7 @@ TEST(QuantityInput, RejectsMalformedGroupingAfterExpressionOperand)
     EXPECT_EQ(result.status, InputStatus::Invalid);
 }
 
-TEST(QuantityInput, DefaultUnitPreservesExpressionDependencies)
+TEST_F(QuantityInput, DefaultUnitPreservesExpressionDependencies)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -789,7 +798,7 @@ TEST(QuantityInput, DefaultUnitPreservesExpressionDependencies)
     EXPECT_TRUE(updatedObjectDependencies->second.contains("Value"));
 }
 
-TEST(QuantityInput, DefaultUnitDoesNotRewriteNestedMultiplicativeSubexpressions)
+TEST_F(QuantityInput, DefaultUnitDoesNotRewriteNestedMultiplicativeSubexpressions)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -825,7 +834,7 @@ TEST(QuantityInput, DefaultUnitDoesNotRewriteNestedMultiplicativeSubexpressions)
     EXPECT_EQ(quantity->getUnit(), Base::Unit::Length);
 }
 
-TEST(QuantityInput, DefaultUnitExpressionsRoundTripThroughSerialization)
+TEST_F(QuantityInput, DefaultUnitExpressionsRoundTripThroughSerialization)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -865,7 +874,7 @@ TEST(QuantityInput, DefaultUnitExpressionsRoundTripThroughSerialization)
     }
 }
 
-TEST(QuantityInput, EditingAndCommitExposeTheSameInvalidGrouping)
+TEST_F(QuantityInput, EditingAndCommitExposeTheSameInvalidGrouping)
 {
     const ObjectIdentifier path;
     const QuantityConstraints constraints;
@@ -885,7 +894,7 @@ TEST(QuantityInput, EditingAndCommitExposeTheSameInvalidGrouping)
     }
 }
 
-TEST(QuantityInput, SharedLocalizedInputCorpus)
+TEST_F(QuantityInput, SharedLocalizedInputCorpus)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -929,7 +938,7 @@ TEST(QuantityInput, SharedLocalizedInputCorpus)
     }
 }
 
-TEST(QuantityInput, UnitsPunctuationOperators)
+TEST_F(QuantityInput, UnitsPunctuationOperators)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -972,7 +981,7 @@ TEST(QuantityInput, UnitsPunctuationOperators)
     }
 }
 
-TEST(QuantityInput, UnaryOperators)
+TEST_F(QuantityInput, UnaryOperators)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -999,7 +1008,7 @@ TEST(QuantityInput, UnaryOperators)
     }
 }
 
-TEST(QuantityInput, QuantityOrExpressionHasValueSemantics)
+TEST_F(QuantityInput, QuantityOrExpressionHasValueSemantics)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -1056,8 +1065,9 @@ TEST(QuantityInput, QuantityOrExpressionHasValueSemantics)
     EXPECT_FALSE(quantityPrecedence.expression);
 }
 
-TEST(QuantityInput, QuantityOrExpressionAcceptsLocalizedUnarySigns)
+TEST_F(QuantityInput, QuantityOrExpressionAcceptsLocalizedUnarySigns)
 {
+    tests::initApplication();
     const ObjectIdentifier path;
     const QuantityConstraints constraints;
     const Base::NumericLocaleContext custom {"custom", ".", ",", "plus", "minus", 3, 3, "0"};
@@ -1081,7 +1091,7 @@ TEST(QuantityInput, QuantityOrExpressionAcceptsLocalizedUnarySigns)
     }
 }
 
-TEST(QuantityInput, AlphaNumericIds)
+TEST_F(QuantityInput, AlphaNumericIds)
 {
     tests::initApplication();
     std::string docName = App::GetApplication().getUniqueDocumentName("quantity_input");
@@ -1117,7 +1127,7 @@ TEST(QuantityInput, AlphaNumericIds)
     App::GetApplication().closeDocument(docName.c_str());
 }
 
-TEST(QuantityInput, Trigonometry)
+TEST_F(QuantityInput, Trigonometry)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -1162,7 +1172,7 @@ TEST(QuantityInput, Trigonometry)
     }
 }
 
-TEST(QuantityInput, DivideAndPlus)
+TEST_F(QuantityInput, DivideAndPlus)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -1189,7 +1199,7 @@ TEST(QuantityInput, DivideAndPlus)
     }
 }
 
-TEST(QuantityInput, UnaryAndBinaryAdditiveOperators)
+TEST_F(QuantityInput, UnaryAndBinaryAdditiveOperators)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;
@@ -1227,7 +1237,7 @@ TEST(QuantityInput, UnaryAndBinaryAdditiveOperators)
     }
 }
 
-TEST(QuantityInput, AdditiveTermsKeepQuantitySemantics)
+TEST_F(QuantityInput, AdditiveTermsKeepQuantitySemantics)
 {
     tests::initApplication();
     ScopedExpressionOwner owner;

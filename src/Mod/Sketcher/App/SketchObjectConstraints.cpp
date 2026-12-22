@@ -1892,7 +1892,10 @@ const std::vector<std::map<int, Sketcher::PointPos>> SketchObject::getCoincidenc
     std::vector<std::map<int, Sketcher::PointPos>> coincidenttree;
     // push the constraints
     for (const auto& constr : vals) {
-        if (constr->Type != Sketcher::Coincident) {
+        if (constr->Type != Sketcher::Coincident
+            && !(constr->Type == Sketcher::Tangent
+             && (constr->FirstPos == PointPos::start || constr->FirstPos == PointPos::end)
+             && (constr->SecondPos == PointPos::start || constr->SecondPos == PointPos::end))) {
             continue;
         }
 

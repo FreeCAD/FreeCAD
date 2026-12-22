@@ -25,6 +25,8 @@
 
 #pragma once
 
+#include <array>
+
 #include "Vector3D.h"
 #include <FCGlobal.h>
 
@@ -39,7 +41,7 @@ class BaseExport Rotation
 public:
     /** Construction. */
     //@{
-    Rotation();
+    Rotation() = default;
     Rotation(const Vector3d& axis, double fAngle);
     Rotation(const Matrix4D& matrix);
     Rotation(const double q[4]);
@@ -141,13 +143,9 @@ public:
     Rotation operator*(const Rotation& q) const;
     bool operator==(const Rotation& q) const;
     bool operator!=(const Rotation& q) const;
-    double& operator[](unsigned short usIndex)
-    {
-        return quat[usIndex];
-    }
     const double& operator[](unsigned short usIndex) const
     {
-        return quat[usIndex];
+        return quat.at(usIndex);
     }
     Rotation& operator=(const Rotation&) = default;
     Rotation& operator=(Rotation&&) = default;
@@ -190,9 +188,9 @@ public:
 private:
     void normalize();
     void evaluateVector();
-    double quat[4];
-    Vector3d _axis;  // the axis kept not to lose direction when angle is 0
-    double _angle;   // this angle to keep the angle chosen by the user
+    std::array<double, 4> quat {0.0, 0.0, 0.0, 1.0};
+    Vector3d _axis {0.0, 0.0, 1.0};  // the axis kept not to lose direction when angle is 0
+    double _angle {0.0};             // this angle to keep the angle chosen by the user
 };
 
 }  // namespace Base

@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2019 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2019 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 from typing import cast
 import json
@@ -38,6 +36,7 @@ from Path.Tool.toolbit import (
     ToolBitEndmill,
     ToolBitBullnose,
     ToolBitDovetail,
+    ToolBitFaceMill,
     ToolBitKeyway,
     ToolBitLollipop,
     ToolBitReamer,
@@ -292,6 +291,42 @@ class TestPathToolBitDerivedShapes(_InDocument):
         self._recompute(obj)
         self.assertAlmostEqual(obj.CuttingEdgeHeight.Value, 9.0)
         self.assertGreater(obj.BitBody.Shape.Volume, volume)
+
+    def testFaceMill(self):
+        """Face mill: the cutting edge leans out by TaperAngle; any corner radius builds"""
+        obj = self._bit(ToolBitFaceMill, "facemill", "facemill")
+        self._recompute(obj)
+        self.assertNotIn("MaxDiameter", obj.PropertiesList)
+        # the cutting edge from 50 to 62 mm over 6 mm, then the 60 mm body up to 40 mm
+        cone = math.pi * 6 / 3 * (25**2 + 25 * 31 + 31**2)
+        expected = cone + math.pi * 30**2 * 34
+        self.assertAlmostEqual(obj.BitBody.Shape.Volume, expected, delta=50)
+        cases = (
+            # TaperAngle, CornerRadius, Diameter, radius of the widest point
+            ("45 deg", "0.8 mm", "50 mm", 31.0),
+            ("0 deg", "0.8 mm", "50 mm", 25.0),
+            ("45 deg", "0 mm", "50 mm", 31.0),
+            ("15 deg", "3 mm", "160 mm", 80 + 6 * math.tan(math.radians(15))),
+        )
+        for taper, corner, diameter, xmax in cases:
+            with self.subTest(taper=taper, corner=corner, diameter=diameter):
+                obj.TaperAngle = FreeCAD.Units.Quantity(taper)
+                obj.CornerRadius = FreeCAD.Units.Quantity(corner)
+                obj.Diameter = FreeCAD.Units.Quantity(diameter)
+                obj.ShankDiameter = FreeCAD.Units.Quantity("40 mm")  # under the cutting edge
+                self._recompute(obj)
+                solid = obj.BitBody.Shape
+                self.assertTrue(solid.isValid())
+                box = solid.optimalBoundingBox()
+                self.assertAlmostEqual(box.ZMin, 0.0, places=6)
+                self.assertAlmostEqual(box.XMax, xmax, places=6)
+                self.assertAlmostEqual(box.ZMax, 40.0, places=6)
+        # the summary names the corner radius, unless the corner is sharp
+        obj.CornerRadius = FreeCAD.Units.Quantity("0.8 mm")
+        self.assertIn("0.8", obj.Proxy.summary)
+        self.assertIn("corner radius", obj.Proxy.summary)
+        obj.CornerRadius = FreeCAD.Units.Quantity("0 mm")
+        self.assertNotIn("corner radius", obj.Proxy.summary)
 
     def testLollipop(self):
         """Lollipop: CuttingEdgeHeight is where the neck meets the ball, read-only"""

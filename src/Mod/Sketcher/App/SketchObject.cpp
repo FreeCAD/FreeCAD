@@ -401,7 +401,7 @@ void SketchObject::buildShape()
         }
         vertex.setElementName(
             Data::IndexedName::fromConst("Vertex", 1),
-            Data::MappedName::fromRawData(name.c_str()),
+            Data::MappedName::fromRawData(name),
             0L
         );
         vertices.push_back(vertex);
@@ -577,6 +577,8 @@ Part::TopoShape SketchObject::buildInternals(const Part::TopoShape &edges) const
             return openWires;   // No face, but we have open wires to return as a shape
         }
         return result.makeElementCompound({result, openWires}); // Compound and return both
+    } catch (Base::AbortException &) {
+        throw;
     } catch (Base::Exception &e) {
         FC_WARN("Failed to make face for sketch: " << e.what());
     } catch (Standard_Failure &e) {
@@ -1806,7 +1808,7 @@ App::DocumentObject *SketchObject::getSubObject(
             shape.resetElementMap(std::make_shared<Data::ElementMap>());
         }
         shape.setElementName(Data::IndexedName::fromConst("Vertex", 1),
-                             Data::MappedName::fromRawData(name.c_str()),0);
+                             Data::MappedName::fromRawData(name),0);
     }
     shape.Tag = getID();
     *pyObj = Py::new_reference_to(Part::shape2pyshape(shape));

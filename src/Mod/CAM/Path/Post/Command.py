@@ -367,7 +367,10 @@ class CommandPathPostSelected(CommandPathPost):
         if not selection:
             return False
 
-        return all(hasattr(op, "Path") and not op.Name.startswith("Job") for op in selection)
+        return all(
+            hasattr(sel, "Path") or (hasattr(sel, "Group") and PathUtils.getOperations(sel))
+            for sel in selection
+        )
 
     def Activated(self):
         """
@@ -378,20 +381,25 @@ class CommandPathPostSelected(CommandPathPost):
 
         selection = FreeCADGui.Selection.getSelection()
         job = PathUtils.findParentJob(selection[0])
-        if (
-            not job
-            and hasattr(selection[0], "Base")
-            and isinstance(selection[0].Base, list)
-            and selection[0].Base
-        ):
-            # find 'job' for operation inside 'Array' with multi tool controller
-            baseOp = FreeCAD.ActiveDocument.getObject(selection[0].Base[0])
-            job = PathUtils.findParentJob(baseOp)
+        if not job:
+            Path.Log.info(translate("CAM_Post", "Post process not executed. Job not defined"))
+            return
+
         self.candidate = job
 
-        opCandidates = [op for op in selection if hasattr(op, "Path") and "Job" not in op.Name]
+        opCandidates = []
+        for sel in selection:
+            if hasattr(sel, "Group"):
+                opCandidates.extend(PathUtils.getOperations(sel))
+            else:
+                opCandidates.append(sel)
+
+        allOpFromJob = PathUtils.getOperations(job)
+        opCandidates = {o for o in opCandidates if o in allOpFromJob}
+        opCandidates = sorted(opCandidates, key=lambda o: allOpFromJob.index(o))
+
         self.operations = None
-        if opCandidates and job.Operations.Group != opCandidates:
+        if opCandidates and set(allOpFromJob) != set(opCandidates):
             msgBox = QtGui.QMessageBox()
             msgBox.setWindowTitle("Post Process")
             msgBox.setText("<p align='center'>What needs to be exported?</p>")

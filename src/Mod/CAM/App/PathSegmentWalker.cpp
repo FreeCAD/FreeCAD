@@ -1,26 +1,25 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-/***************************************************************************
- *   Copyright (c) 2019 sliptonic <shopinthewoods@gmail.com>               *
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU Lesser General Public License (LGPL)    *
- *   as published by the Free Software Foundation; either version 2 of     *
- *   the License, or (at your option) any later version.                   *
- *   for detail see the LICENCE text file.                                 *
- *                                                                         *
- *   This program is distributed in the hope that it will be useful,       *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this program; if not, write to the Free Software   *
- *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
- *   USA                                                                   *
- *                                                                         *
- ***************************************************************************/
+// SPDX-FileCopyrightText: 2019 sliptonic
+// SPDX-FileNotice: Part of the FreeCAD project.
 
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
+#include <cmath>
 #include <vector>
 
 #include <App/Application.h>
@@ -263,17 +262,17 @@ void PathSegmentWalker::walk(PathSegmentVisitor& cb, const Base::Vector3d& start
             double angle = (next0 - center0).GetAngle(last0 - center0);
             // GetAngle will always return the minor angle. Switch if needed
             Base::Vector3d anorm = (last0 - center0) % (next0 - center0);
-            if (anorm.*pz < 0) {
-                if (name == "G3" || name == "G03") {
-                    angle = std::numbers::pi * 2 - angle;
-                }
+            // GetAngle can be nonzero even for identical radius vectors
+            // Recognize full circles by exact projected endpoints, without Vector3 comparison tolerance
+            const bool fullCircle = last0.x == next0.x && last0.y == next0.y && last0.z == next0.z;
+            if (fullCircle && std::isfinite(angle)) {
+                angle = std::numbers::pi * 2;
             }
-            else if (anorm.*pz > 0) {
-                if (name == "G2" || name == "G02") {
-                    angle = std::numbers::pi * 2 - angle;
-                }
+            else if ((anorm.*pz) * (norm.*pz) < 0.0) {
+                angle = std::numbers::pi * 2 - angle;
             }
-            else if (angle == 0) {
+            else if (angle == 0.0 && (anorm.*pz) == 0.0) {
+                // A collinear end radius can differ slightly from the start radius.
                 angle = std::numbers::pi * 2;
             }
 

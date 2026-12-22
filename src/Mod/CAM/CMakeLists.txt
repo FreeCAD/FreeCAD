@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 disable_occt8_deprecation_warnings()
 
@@ -230,6 +231,7 @@ SET(PathPythonToolsToolBitModels_SRCS
     Path/Tool/toolbit/models/dovetail.py
     Path/Tool/toolbit/models/drill.py
     Path/Tool/toolbit/models/endmill.py
+    Path/Tool/toolbit/models/facemill.py
     Path/Tool/toolbit/models/keyway.py
     Path/Tool/toolbit/models/lollipop.py
     Path/Tool/toolbit/models/radius.py
@@ -310,6 +312,7 @@ SET(PathPythonToolsShapeModels_SRCS
     Path/Tool/shape/models/dovetail.py
     Path/Tool/shape/models/drill.py
     Path/Tool/shape/models/endmill.py
+    Path/Tool/shape/models/facemill.py
     Path/Tool/shape/models/keyway.py
     Path/Tool/shape/models/lollipop.py
     Path/Tool/shape/models/radius.py
@@ -560,6 +563,8 @@ SET(Tools_Shape_SRCS
     Tools/Shape/drill.svg
     Tools/Shape/endmill.fcstd
     Tools/Shape/endmill.svg
+    Tools/Shape/facemill.fcstd
+    Tools/Shape/facemill.svg
     Tools/Shape/keyway.fcstd
     Tools/Shape/keyway.svg
     Tools/Shape/lollipop.fcstd
@@ -708,6 +713,7 @@ SET(Tests_SRCS
     CAMTests/TestPathVoronoi.py
     CAMTests/TestPathWorkplane.py
     CAMTests/TestPathWorkplaneFrame.py
+    CAMTests/TestPathJobZero.py
     CAMTests/TestPathTiltedWorkPlane.py
     CAMTests/TestPathJobModelLinks.py
     CAMTests/TestPathSharedWorkplane.py

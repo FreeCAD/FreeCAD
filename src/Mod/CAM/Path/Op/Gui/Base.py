@@ -683,7 +683,7 @@ class TaskPanelPage:
         tcCount = 0
         selfBase = PathDressupUtils.baseOp(self.obj)
         for job in PathUtils.GetJobs():
-            for op in job.Operations.Group:
+            for op in PathUtils.getOperations(job):
                 opBase = PathDressupUtils.baseOp(op)
                 if opBase == selfBase:
                     continue
@@ -820,7 +820,7 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
         Helper method to modify the current form immediately after
         it is loaded."""
         # Determine if Job operations are available with Base Geometry
-        ops = self.job.Operations.Group
+        ops = PathUtils.getOperations(self.job)
         availableOps = []
         for op in ops:
             if hasattr(op, "Base") and isinstance(op.Base, list) and op.Base:
@@ -1074,7 +1074,6 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
                 deletedRows.append(row)
                 self.formLoc.baseList.removeRow(row)
         self.updateLocations()
-        FreeCAD.ActiveDocument.recompute()
 
     def updateLocations(self):
         Path.Log.track()
@@ -1085,16 +1084,18 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
             location = FreeCAD.Vector(x, y, 0)
             locations.append(location)
         self.obj.Locations = locations
+        self.setDirty()
 
     def addLocation(self):
-        self.getPoint.getPoint(self.addLocationAt)
+        self.getPoint.getPoint(self.addLocationAt, frame=PathUtil.workplaneForOp(self.obj))
 
     def addLocationAt(self, point, obj):
         if point:
             locations = self.obj.Locations
-            locations.append(point)
+            # the point is the document's, the locations are in the operation's frame
+            locations.append(PathUtil.workplaneForOp(self.obj).inverse().multVec(point))
             self.obj.Locations = locations
-            FreeCAD.ActiveDocument.recompute()
+            self.setDirty()
 
     def editLocation(self):
         selected = self.formLoc.baseList.selectedItems()
@@ -1103,15 +1104,16 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
             self.editRow = row
             x = self.formLoc.baseList.item(row, 0).data(self.DataLocation)
             y = self.formLoc.baseList.item(row, 1).data(self.DataLocation)
-            start = FreeCAD.Vector(x, y, 0)
-            self.getPoint.getPoint(self.editLocationAt, start)
+            frame = PathUtil.workplaneForOp(self.obj)
+            start = frame.multVec(FreeCAD.Vector(x, y, 0))
+            self.getPoint.getPoint(self.editLocationAt, start, frame)
 
     def editLocationAt(self, point, obj):
         if point:
+            point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
             self.formLoc.baseList.item(self.editRow, 0).setData(self.DataLocation, point.x)
             self.formLoc.baseList.item(self.editRow, 1).setData(self.DataLocation, point.y)
             self.updateLocations()
-            FreeCAD.ActiveDocument.recompute()
 
     def itemActivated(self):
         if self.formLoc.baseList.selectedItems():
@@ -1246,7 +1248,11 @@ class TaskPanelHeightsPage(TaskPanelPage):
             combo.addItem(translate("CAM_Operation", "None (Job XY)"), "")
             job = PathUtils.findParentJob(obj)
             group = getattr(job, "Workplanes", None) if job else None
+            # the Job's zero is what None measures from: offered only to an operation already on it
+            zero = getattr(job, "Zero", None) if job else None
             for workplane in getattr(group, "Group", []) or []:
+                if workplane == zero and getattr(obj, "Workplane", None) != zero:
+                    continue
                 combo.addItem(workplane.Label, workplane.Name)
         finally:
             combo.blockSignals(False)
