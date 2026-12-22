@@ -29,7 +29,9 @@ A successful reproduction is only part of that review.
 - Assist the contributor's decisions; do not act as the contributor. They understand, review,
   test, and take responsibility for the work, including correctness and licensing.
 - Do not communicate on GitHub or other project channels. Do not open, comment on, submit
-  reviews to, label, or react to issues and PRs, even when tools allow it.
+  reviews to, label, or react to issues and PRs, even when tools allow it. The only exception is
+  a review tool that the project itself has configured, on PRs whose author opted in as
+  AI_POLICY.md describes. It does not extend to any other agent or tool.
 - The contributor writes commit messages, PR titles/descriptions, issue reports, comments, and
   review replies. Do not supply paste-ready text or polish their wording for those places.
   When asked, provide short factual notes: cause, changed behavior, affected files, validation,

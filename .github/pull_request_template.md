@@ -11,6 +11,7 @@ Unless you know exactly what you're doing, please leave the checkbox 'Allow edit
 
 <!--
 FreeCAD does not accept raw and unverified AI output in PRs and no AI output in issues, PRs and their comments.
+The only exception is a review by an AI review tool that the project has configured. It is optional: if you want one, ask for it in this PR.
 Please check the following box:
 -->
 
