@@ -267,7 +267,7 @@ void PropertyEditor::keyPressEvent(QKeyEvent* event)
 
     const bool allowedDeleteModifiers = mods == Qt::NoModifier || mods == Qt::KeypadModifier;
 
-#if defined(Q_OS_MACOS) || defined(Q_OS_MAC)
+#ifdef Q_OS_MACOS
     const bool isDeleteKey = key == Qt::Key_Backspace || key == Qt::Key_Delete;
     const bool isEditKey = (mods == Qt::NoModifier)
         && (key == Qt::Key_Return || key == Qt::Key_Enter);
