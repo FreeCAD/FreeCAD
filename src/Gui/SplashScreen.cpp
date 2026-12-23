@@ -62,7 +62,7 @@ public:
     SplashObserver& operator=(const SplashObserver&) = delete;
     SplashObserver& operator=(SplashObserver&&) = delete;
 
-    explicit SplashObserver(QSplashScreen* splasher = nullptr)
+    explicit SplashObserver(QSplashScreen* splasher)
         : splash(splasher)
         , alignment(Qt::AlignBottom | Qt::AlignLeft)
         , textColor(Qt::black)
