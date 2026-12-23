@@ -72,6 +72,9 @@ class PropertyDefHandler(xml.sax.ContentHandler):
             self.writing = True
         elif tag == "DataType":
             self.currenttype = attributes["type"]
+        elif tag == "EnumList":
+            # enumerated properties (such as Status) have no DataType: their values are labels
+            self.currenttype = "IfcLabel"
         elif tag == "QtoType":
             self.qtotype = True
             self.writing = True
