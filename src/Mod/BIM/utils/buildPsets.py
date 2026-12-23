@@ -21,7 +21,9 @@
 
 """This script retrieves a list of standard property sets from the IFC4 official
 documentation website and stores them into 1) a pset_definitions.csv  and 2)
-a qto_definitions.csv files in the directory ../Presets."""
+a qto_definitions.csv files in the directory ../Presets. The allowed values of
+the enumerated properties are stored in pset_enumerations.csv, one line per
+property: pset;property;value;value…"""
 
 import os
 from urllib.request import urlopen
@@ -49,7 +51,10 @@ class PropertyDefHandler(xml.sax.ContentHandler):
 
     def __init__(self, pset):
         super().__init__()
-        self.line = pset.removesuffix(".xml") + ";"
+        self.pset = pset.removesuffix(".xml")
+        self.line = self.pset + ";"
+        self.enums = []  # one "pset;property;value;value…" line per enumerated property
+        self.currentenum = None
         self.currentprop = None
         self.currenttype = None
         self.charbuffer = []
@@ -75,6 +80,9 @@ class PropertyDefHandler(xml.sax.ContentHandler):
         elif tag == "EnumList":
             # enumerated properties (such as Status) have no DataType: their values are labels
             self.currenttype = "IfcLabel"
+            self.currentenum = []
+        elif tag == "EnumItem":
+            self.writing = True
         elif tag == "QtoType":
             self.qtotype = True
             self.writing = True
@@ -82,7 +90,11 @@ class PropertyDefHandler(xml.sax.ContentHandler):
     # Call when an elements ends
 
     def endElement(self, tag):
-        if tag in ["Name", "QtoType"]:
+        if tag == "EnumItem":
+            self.currentenum.append("".join(self.charbuffer))
+            self.writing = False
+            self.charbuffer = []
+        elif tag in ["Name", "QtoType"]:
             if self.prop:
                 self.currentprop = "".join(self.charbuffer)
             elif self.qtotype:
@@ -92,6 +104,11 @@ class PropertyDefHandler(xml.sax.ContentHandler):
             self.qtotype = False
             self.charbuffer = []
         elif tag in ["PropertyDef", "QtoDef"]:
+            if self.currentprop and self.currentenum:
+                self.enums.append(
+                    self.pset + ";" + self.currentprop + ";" + ";".join(self.currentenum)
+                )
+            self.currentenum = None
             if self.currentprop and self.currenttype:
                 if self.currenttype in QTO_TYPES:
                     self.currenttype = QTO_TYPES[self.currenttype]
@@ -114,6 +131,7 @@ print("Reading xml definitions…")
 
 psets = []
 qtos = []
+enums = []
 
 with ZipFile("psd.zip", "r") as z:
     for entry in z.namelist():
@@ -123,6 +141,7 @@ with ZipFile("psd.zip", "r") as z:
         xml.sax.parseString(xml_data, handler)
         if entry.startswith("Pset"):
             psets.append(handler.line)
+            enums.extend(handler.enums)
         else:
             qtos.append(handler.line)
 
@@ -131,6 +150,10 @@ print("Saving files…")
 with open("../Presets/pset_definitions.csv", "w") as f:
     for l in psets:
         f.write(l.strip(";") + "\n")
+
+with open("../Presets/pset_enumerations.csv", "w") as f:
+    for l in enums:
+        f.write(l + "\n")
 
 with open("../Presets/qto_definitions.csv", "w") as f:
     for l in qtos:
