@@ -76,6 +76,9 @@ namespace App {
         /// of a single program execution (that is, files are not deleted from it *during* the run).
         const std::filesystem::path& getTempPath() const;
 
+        /// Use another existing directory for temporary files.
+        void setTempPath(const std::filesystem::path& path);
+
         /// Get a file in the temp directory. WARNING: NOT THREAD-SAFE! Currently just forwards to
         /// the FileInfo class.  TODO: Rewrite to be thread safe
         std::filesystem::path getTempFileName(const std::string & filename = "") const;

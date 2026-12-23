@@ -84,6 +84,11 @@ const fs::path& ApplicationDirectories::getTempPath() const {
     return this->_temp;
 }
 
+void ApplicationDirectories::setTempPath(const fs::path& path)
+{
+    _temp = normalizeDirectory(path);
+}
+
 fs::path ApplicationDirectories::getTempFileName(const std::string & filename) const
 {
     auto tempPath = Base::FileInfo::pathToString(getTempPath());
