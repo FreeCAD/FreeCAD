@@ -3697,8 +3697,7 @@ public:
 
         QFileInfo info(myPos->first);
         QString path(info.absoluteFilePath());
-        const char* filename = doc.getFileName();
-        QString docPath(getFullPath(filename));
+        QString docPath(getFullPath(doc.getFileName()));
 
         if (path.isEmpty() || path != docPath) {
             FC_LOG("document '" << doc.getName() << "' path changed");
@@ -3718,7 +3717,10 @@ public:
             for (auto link : tmp) {
                 auto owner = static_cast<DocumentObject*>(link->getContainer());
                 // adjust file path for each PropertyXLink
-                DocInfo::get(filename, owner->getDocument(), link, link->objectName.c_str());
+                DocInfo::get(docPath.toUtf8().constData(),
+                             owner->getDocument(),
+                             link,
+                             link->objectName.c_str());
             }
         }
 
@@ -4030,7 +4032,8 @@ void PropertyXLink::setValue(App::DocumentObject* lValue,
                     throw Base::RuntimeError("Linked document not saved");
                 }
                 FC_LOG("xlink set to new document " << lValue->getDocument()->getName());
-                info = DocInfo::get(filename, owner->getDocument(), this, name);
+                const QByteArray path = DocInfo::getFullPath(filename).toUtf8();
+                info = DocInfo::get(path.constData(), owner->getDocument(), this, name);
                 assert(info && info->pcDoc == lValue->getDocument());
             }
             else {
