@@ -783,7 +783,7 @@ if FreeCAD.GuiUp:
                 editor = QtGui.QComboBox(parent)
             else:  # property value
                 ptype = index.sibling(index.row(), 1).data()
-                values = self.enumValues(index)
+                values = self.enumValues(index) if ptype in ("IfcLabel", "Label") else None
                 if values:
                     editor = QtGui.QComboBox(parent)
                     editor.addItems(values)
@@ -820,7 +820,7 @@ if FreeCAD.GuiUp:
                 value = index.data()
                 if value and editor.findText(value) < 0:
                     editor.addItem(value)  # keep a value from an existing file
-                editor.setCurrentIndex(max(editor.findText(value or ""), 0))
+                editor.setCurrentIndex(editor.findText(value or ""))
             elif index.column() == 0:
                 editor.setText(index.data())
             elif index.column() == 1:
@@ -882,7 +882,10 @@ if FreeCAD.GuiUp:
                     model.setData(index, data)
             else:
                 if editor.objectName() == "editor_enumeration":
-                    model.setData(index, editor.currentText())
+                    value = editor.currentText()
+                    if value == (index.data() or ""):
+                        return
+                    model.setData(index, value)
                 elif ("Integer" in editor.objectName()) or ("Real" in editor.objectName()):
                     model.setData(index, str(editor.value()))
                 elif ("Boolean" in editor.objectName()) or ("Logical" in editor.objectName()):

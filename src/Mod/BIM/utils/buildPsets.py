@@ -148,7 +148,7 @@ with ZipFile("psd.zip", "r") as z:
 print("Saving files…")
 
 with open("../Presets/pset_definitions.csv", "w") as f:
-    for l in psets:
+    for l in sorted(psets):
         f.write(l.strip(";") + "\n")
 
 with open("../Presets/pset_enumerations.csv", "w") as f:
@@ -156,7 +156,7 @@ with open("../Presets/pset_enumerations.csv", "w") as f:
         f.write(l + "\n")
 
 with open("../Presets/qto_definitions.csv", "w") as f:
-    for l in qtos:
+    for l in sorted(qtos):
         f.write(l.strip(";") + "\n")
 
 os.remove("psd.zip")
