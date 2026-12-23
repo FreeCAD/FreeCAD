@@ -39,6 +39,7 @@
 #include <format>
 #include <map>
 #include <stdexcept>
+#include <string>
 
 #include <QApplication>
 #include <QLocale>
@@ -114,32 +115,30 @@ static bool desktopFileIsAvailable(const QString&)
 }
 #endif
 
-static void displayCritical(const QString& msg, bool preformatted = true)
+static void printStartupMessage(FILE* stream, const std::string& msg)
 {
-    if (inGuiMode()) {
-        QString appName = QString::fromStdString(App::Application::getExecutableName());
-        QString title = QObject::tr("Initialization of %1 failed").arg(appName);
-        QString text = preformatted ? QStringLiteral("<pre>%1</pre>").arg(msg) : msg;
-        QMessageBox::critical(nullptr, title, text);
+#if defined(FC_OS_WIN32)
+    // A Windows GUI executable does not automatically attach to the launching console.
+    if (_fileno(stream) < 0 && (GetConsoleCP() != 0 || AttachConsole(ATTACH_PARENT_PROCESS))) {
+        std::freopen("CONOUT$", "w", stream);
     }
-    else {
-        std::cerr << msg.toStdString();
-    }
+#endif
+    std::fputs(msg.c_str(), stream);
 }
 
-#if defined(FC_OS_WIN32)
-static void connectStartupStream(FILE* stream)
+static void displayCritical(const QString& msg, App::ProcessArguments arguments)
 {
-    if (_fileno(stream) >= 0) {
+    if (!inGuiMode()) {
+        printStartupMessage(stderr, msg.toStdString());
         return;
     }
 
-    // A Windows GUI executable does not automatically attach to the launching console.
-    if (GetConsoleCP() != 0 || AttachConsole(ATTACH_PARENT_PROCESS)) {
-        std::freopen("CONOUT$", "w", stream);
-    }
+    // Popup an own dialog box instead of that one of Windows
+    QApplication app(arguments.argc(), arguments.argv());
+    const QString appName = QString::fromStdString(App::Application::getExecutableName());
+    const QString title = QObject::tr("Initialization of %1 failed").arg(appName);
+    QMessageBox::critical(nullptr, title, msg);
 }
-#endif
 
 static App::ProcessArguments captureProcessArguments(int argc, char** argv)
 {
@@ -249,10 +248,7 @@ int main(int argc, char** argv)
         // Inits the Application from the already parsed command line.
         const App::StartupResult startup = App::Application::init(options, pythonArguments);
         if (startup.shouldExit()) {
-#if defined(FC_OS_WIN32)
-            connectStartupStream(stdout);
-#endif
-            std::cout << startup.message;
+            printStartupMessage(stdout, startup.message);
             exit(0);
         }
 #if defined(FC_OS_WIN32)
@@ -292,16 +288,10 @@ int main(int argc, char** argv)
         }
     }
     catch (const Base::UnknownProgramOption& e) {
-#if defined(FC_OS_WIN32)
-        connectStartupStream(stderr);
-#endif
-        std::cerr << e.what();
+        printStartupMessage(stderr, e.what());
         exit(1);
     }
     catch (const Base::Exception& e) {
-        // Popup an own dialog box instead of that one of Windows
-        auto qtArguments = processArguments;
-        QApplication app(qtArguments.argc(), qtArguments.argv());
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr("While initializing %1 the following exception occurred: '%2'\n\n")
                           .arg(appName, QString::fromUtf8(e.what()));
@@ -329,20 +319,17 @@ int main(int argc, char** argv)
             );
         }
 
-        displayCritical(msg, false);
+        displayCritical(msg, processArguments);
         return 100;
     }
     catch (...) {
-        // Popup an own dialog box instead of that one of Windows
-        auto qtArguments = processArguments;
-        QApplication app(qtArguments.argc(), qtArguments.argv());
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr(
                           "Unknown runtime error occurred while initializing %1.\n\n"
                           "Please contact the application's support team for more information.\n\n"
         )
                           .arg(appName);
-        displayCritical(msg, false);
+        displayCritical(msg, processArguments);
         return 101;
     }
 
