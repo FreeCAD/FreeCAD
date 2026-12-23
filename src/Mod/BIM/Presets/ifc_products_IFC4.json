@@ -1015,6 +1015,7 @@
                     "COMPLEX",
                     "ELEMENT",
                     "PARTIAL",
+                    "PROVISIONFORSPACE",
                     "PROVISIONFORVOID",
                     "USERDEFINED",
                     "NOTDEFINED"
@@ -4582,7 +4583,7 @@
                     "EXTERNAL_WATER",
                     "EXTERNAL_FIRE",
                     "USERDEFINED",
-                    "NOTDEFIEND"
+                    "NOTDEFINED"
                 ]
             }
         ],
@@ -8782,6 +8783,7 @@
                     "CO2SENSOR",
                     "CONDUCTANCESENSOR",
                     "CONTACTSENSOR",
+                    "COSENSOR",
                     "FIRESENSOR",
                     "FLOWSENSOR",
                     "FROSTSENSOR",
