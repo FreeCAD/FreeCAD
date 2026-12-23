@@ -1036,6 +1036,22 @@ TEST_F(ApplicationDirectoriesTest, appendCreateAlreadyVersionedBails)
     EXPECT_EQ(sub, before);
 }
 
+// A file in place of a directory makes everything below it inaccessible, even for root
+TEST_F(ApplicationDirectoriesTest, appendVersionIgnoresInaccessibleDirectory)
+{
+    auto appDirs = makeAppDirsForVersion(5, 4);
+    touchFile(tempDir() / "blocked");
+    const std::string version = App::ApplicationDirectories::versionStringForPath(5, 4);
+
+    std::vector<std::string> sub {"configs"};
+    EXPECT_NO_THROW(appDirs->wrapAppendVersionIfPossible(tempDir() / "blocked", sub));
+    EXPECT_EQ(sub.back(), version);
+
+    sub = {"configs"};
+    EXPECT_NO_THROW(appDirs->wrapAppendVersionIfPossibleCreate(tempDir() / "blocked", sub));
+    EXPECT_EQ(sub.back(), version);
+}
+
 TEST_F(ApplicationDirectoriesTest, findExecutablePathIsAbsoluteAndPointsToAFile)
 {
 #ifdef __OpenBSD__

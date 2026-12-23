@@ -174,6 +174,10 @@ PyMOD_INIT_FUNC(FreeCAD)
         std::cout << "Please contact the application's support team for more information."
                   << std::endl;
     }
+    catch (const std::exception& e) {
+        PyErr_SetString(PyExc_ImportError, e.what());
+        return nullptr;
+    }
 
     Base::EmptySequencer* seq = new Base::EmptySequencer();
     (void)seq;
