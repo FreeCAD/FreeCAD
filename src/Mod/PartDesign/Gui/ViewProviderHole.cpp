@@ -108,7 +108,7 @@ void ViewProviderHole::updateData(const App::Property* prop)
             const std::string threadDepthType = pcHole->ThreadDepthType.getValueAsString();
             m_threadExtension.updateClipPlanes(
                 pcHole->ThreadDepth.getValue(),
-                threadDepthType != "Hole depth"
+                threadDepthType != "Hole Depth"
             );
         }
         return;
@@ -156,7 +156,7 @@ std::vector<ThreadedBore> ViewProviderHole::getThreadedBores() const
     const bool tapered = pcHole->Tapered.getValue();
     const double threadDepth = pcHole->ThreadDepth.getValue();
     const std::string threadDepthType = pcHole->ThreadDepthType.getValueAsString();
-    const bool clipAtThreadDepth = threadDepthType != "Hole depth";
+    const bool clipAtThreadDepth = threadDepthType != "Hole Depth";
 
     std::vector<ThreadedBore> bores;
     bores.reserve(locations.size());
@@ -209,6 +209,11 @@ std::optional<gp_Dir> ViewProviderHole::getHoleNormal(const PartDesign::Hole* pc
     // Reject if direction is mathematically zero (invalid for gp_Dir)
     if (normal.IsNull()) {
         return std::nullopt;
+    }
+
+    // The hole is drilled along the profile normal, or against it when reversed.
+    if (pcHole->Reversed.getValue()) {
+        normal *= -1.0;
     }
 
     return Base::convertTo<gp_Dir>(normal);
