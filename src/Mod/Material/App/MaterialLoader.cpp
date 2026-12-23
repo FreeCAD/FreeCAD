@@ -29,7 +29,8 @@
 
 #include <App/Application.h>
 #include <Base/Interpreter.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 #include <Gui/MetaTypes.h>
 
 #include "Materials.h"
@@ -434,7 +435,7 @@ MaterialLoader::getMaterialFromPath(const std::shared_ptr<MaterialLibraryLocal>&
     }
 
     Base::FileInfo info(pathName);
-    Base::ifstream fin(info);
+    std::ifstream fin(info.path());
     if (!fin) {
         Base::Console().error("YAML file open error: '{}'\n", pathName);
         return model;

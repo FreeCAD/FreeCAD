@@ -57,6 +57,7 @@
 #include <Base/Placement.h>
 #include <Base/Reader.h>
 #include <Base/Sequencer.h>
+#include <fstream>
 #include <Base/Stream.h>
 #include <Base/Tools.h>
 #include <Base/Writer.h>
@@ -130,7 +131,7 @@ public:
         : tmp {Base::FileInfo::getTempFileName()}
     {
         Base::ZipTools::rewrite(filename, tmp.filePath().c_str());
-        str.open(tmp, std::ios::in | std::ios::binary);
+        str.open(tmp.path(), std::ios::binary);
     }
 
     ~ZipFixer()
@@ -138,14 +139,14 @@ public:
         tmp.deleteFile();
     }
 
-    Base::ifstream& getStream()
+    std::ifstream& getStream()
     {
         return str;
     }
 
 private:
     Base::FileInfo tmp;
-    Base::ifstream str;
+    std::ifstream str;
 };
 
 }  // namespace MeshCore
@@ -239,7 +240,7 @@ bool MeshInput::LoadAny(const char* FileName)
         throw Base::FileReadPermissionException(FileName);
     }
 
-    Base::ifstream str(fi, std::ios::in | std::ios::binary);
+    std::ifstream str(fi.path(), std::ios::binary);
 
     if (fi.hasExtension("bms")) {
         _rclMesh.Read(str);
@@ -408,7 +409,7 @@ bool MeshInput::LoadOBJ(std::istream& input, const char* filename)
             Base::FileInfo fi(filename);
             std::string fn = fi.dirPath() + "/" + this->_material->library;
             fi.setFile(fn);
-            Base::ifstream mtl(fi, std::ios::in | std::ios::binary);
+            std::ifstream mtl(fi.path(), std::ios::binary);
             reader.LoadMaterial(mtl);
             mtl.close();
         }
@@ -1418,7 +1419,7 @@ bool MeshOutput::SaveAny(const char* FileName, MeshIO::Format format) const
         fileformat = GetFormat(FileName);
     }
 
-    Base::ofstream str(file, std::ios::out | std::ios::binary);
+    std::ofstream str(file.path(), std::ios::binary);
 
     if (fileformat == MeshIO::BMS) {
         _rclMesh.Write(str);
@@ -1730,7 +1731,7 @@ bool MeshOutput::SaveOBJ(std::ostream& out, const char* filename) const
             Base::FileInfo fi(filename);
             std::string fn = fi.dirPath() + "/" + this->_material->library;
             fi.setFile(fn);
-            Base::ofstream mtl(fi, std::ios::out | std::ios::binary);
+            std::ofstream mtl(fi.path(), std::ios::binary);
             writer.SaveMaterial(mtl);
             mtl.close();
         }

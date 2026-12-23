@@ -32,7 +32,7 @@
 #include "Core/MeshKernel.h"
 #include <Base/Color.h>
 #include <Base/FileInfo.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Tools.h>
 
 #include "ReaderOBJ.h"
@@ -350,7 +350,7 @@ ReaderOBJ::ReaderOBJ(MeshKernel& kernel, Material* material)
 bool ReaderOBJ::Load(const std::string& file)
 {
     Base::FileInfo fi(file);
-    Base::ifstream str(fi, std::ios::in);
+    std::ifstream str(fi.path());
     return Load(str);
 }
 

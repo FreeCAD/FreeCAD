@@ -10,7 +10,7 @@
 #include "InitApplication.h"
 #include <App/ProjectFile.h>
 #include <App/InventorObject.h>
-#include <Base/Stream.h>
+#include <Base/FileInfo.h>
 #include <Base/Type.h>
 
 // NOLINTBEGIN
@@ -168,7 +168,7 @@ TEST_F(ProjectFileTest, getThumbnailFile)
 {
     App::ProjectFile proj(fileName());
     Base::FileInfo fi(Base::FileInfo::getTempFileName());
-    Base::ofstream file(fi, std::ios::out | std::ios::binary);
+    std::ofstream file(fi.path(), std::ios::binary);
     proj.readInputFileDirect(imageFileName(), file);
     file.flush();
     file.close();

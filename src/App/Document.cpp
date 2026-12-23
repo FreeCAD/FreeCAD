@@ -64,6 +64,7 @@
 #include <Base/XMLTools.h>
 #include <Base/Uuid.h>
 #include <Base/Sequencer.h>
+#include <fstream>
 #include <Base/Stream.h>
 #include <Base/UnitsApi.h>
 
@@ -2027,7 +2028,7 @@ bool Document::saveToFile(const char* filename) const
     // open extra scope to close ZipWriter properly
     {
         Base::FileInfo tmp(fn);
-        Base::ofstream file(tmp, std::ios::out | std::ios::binary);
+        std::ofstream file(tmp.path(), std::ios::binary);
 
         Base::ZipWriter writer(file);
         if (!file.is_open()) {
@@ -2175,7 +2176,7 @@ void Document::restore(const char* filename,
         filename = FileName.getValue();
     }
     Base::FileInfo fi(filename);
-    Base::ifstream file(fi, std::ios::in | std::ios::binary);
+    std::ifstream file(fi.path(), std::ios::binary);
     std::streambuf* buf = file.rdbuf();
     std::streamoff size = buf->pubseekoff(0, std::ios::end, std::ios::in);
     buf->pubseekoff(0, std::ios::beg, std::ios::in);
@@ -3705,11 +3706,11 @@ Document::copyObject(const std::vector<DocumentObject*>& objs, bool recursive, b
     }
     else {
         static Base::FileInfo fi(Application::getTempFileName());
-        Base::ofstream ostr(fi, std::ios::out | std::ios::binary);
+        std::ofstream ostr(fi.path(), std::ios::binary);
         exportObjects(deps, ostr);
         ostr.close();
 
-        Base::ifstream istr(fi, std::ios::in | std::ios::binary);
+        std::ifstream istr(fi.path(), std::ios::binary);
         imported = md.importObjects(istr);
     }
 
@@ -3760,12 +3761,12 @@ Document::importLinks(const std::vector<DocumentObject*>& objs)
     Base::FileInfo fi(Application::getTempFileName());
     {
         // save stuff to temp file
-        Base::ofstream str(fi, std::ios::out | std::ios::binary);
+        std::ofstream str(fi.path(), std::ios::binary);
         MergeDocuments mimeView(this);
         exportObjects(depObjs, str);
         str.close();
     }
-    Base::ifstream str(fi, std::ios::in | std::ios::binary);
+    std::ifstream str(fi.path(), std::ios::binary);
     MergeDocuments mimeView(this);
     depObjs = mimeView.importObjects(str);
     str.close();

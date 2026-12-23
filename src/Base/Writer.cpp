@@ -38,7 +38,7 @@
 #include "Exception.h"
 #include "FileInfo.h"
 #include "Persistence.h"
-#include "Stream.h"
+#include <fstream>
 #include "Tools.h"
 
 #include <boost/iostreams/filtering_stream.hpp>
@@ -171,7 +171,7 @@ void Writer::insertText(const std::string& str)
 void Writer::insertAsciiFile(const char* FileName)
 {
     Base::FileInfo fi(FileName);
-    Base::ifstream from(fi);
+    std::ifstream from(fi.path());
     if (!from) {
         throw Base::FileException("Writer::insertAsciiFile() Could not open file!");
     }
@@ -189,7 +189,7 @@ void Writer::insertAsciiFile(const char* FileName)
 void Writer::insertBinFile(const char* FileName)
 {
     Base::FileInfo fi(FileName);
-    Base::ifstream from(fi, std::ios::in | std::ios::binary | std::ios::ate);
+    std::ifstream from(fi.path(), std::ios::binary | std::ios::ate);
     if (!from) {
         throw Base::FileException("Writer::insertAsciiFile() Could not open file!");
     }

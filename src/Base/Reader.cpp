@@ -40,7 +40,8 @@
 #include "InputSource.h"
 #include "Persistence.h"
 #include "Sequencer.h"
-#include "Stream.h"
+#include <fstream>
+#include "FileInfo.h"
 #include "XMLTools.h"
 
 #ifdef _MSC_VER
@@ -326,7 +327,7 @@ void Base::XMLReader::readEndElement(const char* ElementName, int level)
 void Base::XMLReader::readCharacters(const char* filename, CharStreamFormat format)
 {
     Base::FileInfo fi(filename);
-    Base::ofstream to(fi, std::ios::out | std::ios::binary | std::ios::trunc);
+    std::ofstream to(fi.path(), std::ios::binary | std::ios::trunc);
     if (!to) {
         throw Base::FileException("XMLReader::readCharacters() Could not open file!");
     }
@@ -422,7 +423,7 @@ std::istream& Base::XMLReader::beginCharStream(CharStreamFormat format)
 void Base::XMLReader::readBinFile(const char* filename)
 {
     Base::FileInfo fi(filename);
-    Base::ofstream to(fi, std::ios::out | std::ios::binary);
+    std::ofstream to(fi.path(), std::ios::binary);
     if (!to) {
         throw Base::FileException("XMLReader::readBinFile() Could not open file!");
     }
