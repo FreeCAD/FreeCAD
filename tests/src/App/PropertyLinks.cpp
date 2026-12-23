@@ -105,3 +105,13 @@ TEST_F(PropertyXLinkTest, linkFollowsDocumentSavedUnderRelativeName)
 
     EXPECT_EQ(linkedFile(_dir / "sub" / "asm.FCStd"), _dir / "part2.FCStd");
 }
+
+TEST_F(PropertyXLinkTest, documentPathFollowsRenamedDocument)
+{
+    save(_part, _dir / "part.FCStd");
+    save(_assembly, _dir / "asm.FCStd");
+    auto* link = addLink();
+    save(_part, _dir / "sub" / "part2.FCStd");
+
+    EXPECT_EQ(fs::path(link->getDocumentPath()), _dir / "sub" / "part2.FCStd");
+}

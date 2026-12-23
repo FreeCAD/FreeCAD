@@ -3711,6 +3711,7 @@ public:
             }
             _DocInfoMap.erase(myPos);
             myPos = ret.first;
+            myPath = myPos->first.toUtf8().constData();
 
             std::set<PropertyXLink*> tmp;
             tmp.swap(links);
