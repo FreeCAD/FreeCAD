@@ -12,7 +12,7 @@ import unittest
 
 import FreeCAD
 import FreeCADGui
-from PySide6 import QtWidgets
+from PySide6 import QtCore, QtWidgets
 
 
 class RejectAllGate:
@@ -57,3 +57,19 @@ class TestTaskDialogGate(unittest.TestCase):
         FreeCADGui.ActiveDocument = FreeCADGui.getDocument(self.doc.Name)
 
         self.assertFalse(self.is_box_selectable())
+
+    def test_filter_as_gate(self):
+        edges = FreeCADGui.Selection.Filter("SELECT Part::Feature SUBELEMENT Edge")
+        FreeCADGui.Selection.addSelectionGate(edges)
+
+        self.assertFalse(self.is_box_selectable())
+
+    def test_python_gate_replaced_by_command(self):
+        FreeCADGui.activateWorkbench("PartWorkbench")
+        FreeCADGui.Selection.addSelectionGate(RejectAllGate())
+        action = FreeCADGui.Command.get("Part_Fillet").getAction()[0]
+        action.setEnabled(True)
+        QtCore.QTimer.singleShot(0, action, QtCore.SLOT("trigger()"))
+        QtWidgets.QApplication.processEvents()
+
+        self.assertTrue(FreeCADGui.Control.activeDialog())
