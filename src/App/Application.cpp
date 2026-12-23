@@ -679,7 +679,7 @@ bool Application::closeDocument(const char* name)
     }
     const std::unique_ptr<Document> delDoc (pos->second);
     DocMap.erase( pos );
-    DocFileMap.erase(Base::FileInfo(delDoc->FileName.getValue()).filePath());
+    std::erase_if(DocFileMap, [&delDoc](const auto& item) { return item.second == delDoc.get(); });
 
     _objCount = -1;
 
