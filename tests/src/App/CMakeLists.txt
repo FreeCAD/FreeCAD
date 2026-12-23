@@ -25,6 +25,7 @@ add_executable(App_tests_run
         Metadata.cpp
         ProjectFile.cpp
         PropertyFile.cpp
+        PropertyLinks.cpp
         Property.h
         Property.cpp
         PropertyExpressionEngine.cpp
