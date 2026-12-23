@@ -105,6 +105,9 @@ class BIM_IfcProperties:
         custompath = os.path.join(FreeCAD.getUserAppDataDir(), "BIM", "CustomPsets.csv")
         self.psetdefs = self.readFromCSV(psetpath)
         self.psetdefs.update(self.readFromCSV(custompath))
+        self.psetenums = self.readEnumerations(
+            os.path.join(FreeCAD.getResourceDir(), "Mod", "BIM", "Presets", "pset_enumerations.csv")
+        )
         self.psetkeys = [
             "".join(map(lambda x: x if x.islower() else " " + x, t[5:]))[1:]
             for t in self.psetdefs.keys()
@@ -240,6 +243,21 @@ class BIM_IfcProperties:
                 reader = csv.reader(f, delimiter=";")
                 for row in reader:
                     result[row[0]] = row[1:]
+        return result
+
+    def readEnumerations(self, csvfile):
+        """reads the allowed values of enumerated properties from a csv file
+        and returns a dict {(property set, property): [values]}"""
+
+        import csv
+
+        result = {}
+        if os.path.exists(csvfile):
+            with open(csvfile, "r") as f:
+                reader = csv.reader(f, delimiter=";")
+                for row in reader:
+                    if len(row) > 2:
+                        result[(row[0], row[1])] = row[2:]
         return result
 
     def updateByType(self):
@@ -765,6 +783,12 @@ if FreeCAD.GuiUp:
                 editor = QtGui.QComboBox(parent)
             else:  # property value
                 ptype = index.sibling(index.row(), 1).data()
+                values = self.enumValues(index)
+                if values:
+                    editor = QtGui.QComboBox(parent)
+                    editor.addItems(values)
+                    editor.setObjectName("editor_enumeration")
+                    return editor
                 if "Integer" in ptype:
                     editor = QtGui.QSpinBox(parent)
                 elif "Real" in ptype:
@@ -785,8 +809,19 @@ if FreeCAD.GuiUp:
                 editor.setObjectName("editor_" + ptype)
             return editor
 
+        def enumValues(self, index):
+            "returns the allowed values if the property of this row is an enumeration"
+            pset = index.parent().data()
+            pname = index.sibling(index.row(), 0).data()
+            return getattr(self.container, "psetenums", {}).get((pset, pname))
+
         def setEditorData(self, editor, index):
-            if index.column() == 0:
+            if editor.objectName() == "editor_enumeration":
+                value = index.data()
+                if value and editor.findText(value) < 0:
+                    editor.addItem(value)  # keep a value from an existing file
+                editor.setCurrentIndex(max(editor.findText(value or ""), 0))
+            elif index.column() == 0:
                 editor.setText(index.data())
             elif index.column() == 1:
                 editor.addItems(self.plabels)
@@ -846,7 +881,9 @@ if FreeCAD.GuiUp:
                     data = self.plabels[idx]
                     model.setData(index, data)
             else:
-                if ("Integer" in editor.objectName()) or ("Real" in editor.objectName()):
+                if editor.objectName() == "editor_enumeration":
+                    model.setData(index, editor.currentText())
+                elif ("Integer" in editor.objectName()) or ("Real" in editor.objectName()):
                     model.setData(index, str(editor.value()))
                 elif ("Boolean" in editor.objectName()) or ("Logical" in editor.objectName()):
                     model.setData(index, editor.currentText())
