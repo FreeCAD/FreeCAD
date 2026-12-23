@@ -32,6 +32,7 @@
 #include <Base/Exception.h>
 #include <Base/ServiceProvider.h>
 #include <App/Document.h>
+#include <App/Property.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
 #include <Gui/CommandT.h>
@@ -486,6 +487,21 @@ ViewProviderBody* ViewProvider::getBodyViewProvider()
     }
 
     return nullptr;
+}
+
+App::Material ViewProvider::getOverlayMaterial()
+{
+    if (auto* materialProp = dynamic_cast<App::PropertyMaterial*>(getPropertyByName("Material"))) {
+        return materialProp->getValue();
+    }
+    if (auto* bodyVp = getBodyViewProvider()) {
+        if (auto* materialProp
+            = freecad_cast<App::PropertyMaterial*>(bodyVp->getPropertyByName("Material"))) {
+            return materialProp->getValue();
+        }
+    }
+
+    return App::Material::getDefaultAppearance();
 }
 
 void ViewProvider::toggleVisibility()

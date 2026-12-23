@@ -665,6 +665,16 @@ Hole::Hole()
         App::Prop_None,
         "Face, plane or sketch used as the start reference"
     );
+
+    // Persisted bore axis locations for the cosmetic thread overlay.
+    // Prop_Output keeps the execute()-time write from touching the object.
+    ADD_PROPERTY_TYPE(
+        HoleLocations,
+        (std::vector<Base::Vector3d>()),
+        "Hole",
+        App::PropertyType(App::Prop_ReadOnly | App::Prop_Output | App::Prop_Hidden),
+        "Bore axis locations used to position the cosmetic thread overlay"
+    );
 }
 
 double Hole::getStartOffset() const
@@ -2060,6 +2070,16 @@ App::DocumentObjectExecReturn* Hole::execute()
         }
         std::vector<TopoShape> holes;
         auto compound = findHoles(holes, profileshape, protoHole);
+        // Persist the bore axis locations so the overlay can be rebuilt after reopening
+        // without a recompute.
+        {
+            std::vector<Base::Vector3d> locations;
+            locations.reserve(_holeLocations.size());
+            for (const auto& pnt : _holeLocations) {
+                locations.emplace_back(pnt.X(), pnt.Y(), pnt.Z());
+            }
+            HoleLocations.setValues(locations);
+        }
         if (holes.empty()) {
             return new App::DocumentObjectExecReturn(
                 QT_TRANSLATE_NOOP("Exception", "Hole error: Finding axis failed")
@@ -2317,7 +2337,17 @@ TopoShape Hole::findHoles(
 
 std::vector<gp_Pnt> Hole::getHoleLocations() const
 {
-    return _holeLocations;
+    if (!_holeLocations.empty()) {
+        return _holeLocations;
+    }
+    // Fall back to the persisted locations so the overlay can be rebuilt without a recompute.
+    std::vector<gp_Pnt> locations;
+    const auto& persisted = HoleLocations.getValue();
+    locations.reserve(persisted.size());
+    for (const auto& vec : persisted) {
+        locations.emplace_back(vec.x, vec.y, vec.z);
+    }
+    return locations;
 }
 
 TopoDS_Shape Hole::makeThread(const gp_Vec& xDir, const gp_Vec& zDir, double length)
