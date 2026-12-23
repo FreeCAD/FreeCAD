@@ -115,3 +115,40 @@ TEST_F(PropertyXLinkTest, documentPathFollowsRenamedDocument)
 
     EXPECT_EQ(fs::path(link->getDocumentPath()), _dir / "sub" / "part2.FCStd");
 }
+
+TEST_F(PropertyXLinkTest, linkSurvivesSaveAsToOtherDirectory)
+{
+    save(_part, _dir / "part.FCStd");
+    save(_assembly, _dir / "asm.FCStd");
+    addLink();
+    save(_assembly, _dir / "sub" / "asm.FCStd");
+
+    EXPECT_EQ(linkedFile(_dir / "sub" / "asm.FCStd"), _dir / "part.FCStd");
+}
+
+TEST_F(PropertyXLinkTest, linkSurvivesSaveCopyToOtherDirectory)
+{
+    save(_part, _dir / "part.FCStd");
+    save(_assembly, _dir / "asm.FCStd");
+    addLink();
+    ASSERT_TRUE(_assembly->save());
+    const fs::path copy = _dir / "sub" / "copy.FCStd";
+    ASSERT_TRUE(_assembly->saveCopy(Base::FileInfo::pathToString(copy).c_str()));
+
+    EXPECT_EQ(linkedFile(copy), _dir / "part.FCStd");
+    EXPECT_EQ(linkedFile(_dir / "asm.FCStd"), _dir / "part.FCStd");
+}
+
+// The file must not contain absolute paths
+TEST_F(PropertyXLinkTest, linkSurvivesMovedDirectory)
+{
+    fs::create_directory(_dir / "old");
+    save(_part, _dir / "old" / "part.FCStd");
+    save(_assembly, _dir / "old" / "asm.FCStd");
+    addLink();
+    ASSERT_TRUE(_assembly->save());
+    App::GetApplication().closeAllDocuments();
+    fs::rename(_dir / "old", _dir / "new");
+
+    EXPECT_EQ(linkedFile(_dir / "new" / "asm.FCStd"), _dir / "new" / "part.FCStd");
+}

@@ -80,6 +80,16 @@ public:
     void setForceXML(bool on);
     /// check on state
     bool isForceXML() const;
+    /// Set the name of the document file being written, which relative paths refer to
+    void setDocumentFileName(const std::string& name)
+    {
+        documentFileName = name;
+    }
+    /// Get the name of the document file being written, empty if there is none
+    const std::string& getDocumentFileName() const
+    {
+        return documentFileName;
+    }
     void setFileVersion(int);
     int getFileVersion() const;
 
@@ -193,6 +203,7 @@ protected:
     short indent {0};
     char indBuf[1024] {};
 
+    std::string documentFileName;
     bool forceXML {false};
     int fileVersion {1};
     // NOLINTEND
