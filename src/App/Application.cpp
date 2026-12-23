@@ -2195,7 +2195,6 @@ StartupResult Application::init(const StartupOptions& options, ProcessArguments&
         initCrashReporter(!isPythonModule);
 
         initApplication();
-        initExceptions();
         return {};
     }
     catch (...) {
@@ -2438,41 +2437,6 @@ void Application::initTypes()
     // register transaction type
     new App::TransactionProducer<TransactionDocumentObject>
             (DocumentObject::getClassTypeId());
-
-    // register exception producer types
-    // NOLINTBEGIN
-    new Base::ExceptionProducer<Base::AbortException>;
-    new Base::ExceptionProducer<Base::XMLBaseException>;
-    new Base::ExceptionProducer<Base::XMLParseException>;
-    new Base::ExceptionProducer<Base::XMLAttributeError>;
-    new Base::ExceptionProducer<Base::FileException>;
-    new Base::ExceptionProducer<Base::FileSystemError>;
-    new Base::ExceptionProducer<Base::BadFormatError>;
-    new Base::ExceptionProducer<Base::MemoryException>;
-    new Base::ExceptionProducer<Base::AccessViolation>;
-    new Base::ExceptionProducer<Base::AbnormalProgramTermination>;
-    new Base::ExceptionProducer<Base::UnknownProgramOption>;
-    new Base::ExceptionProducer<Base::TypeError>;
-    new Base::ExceptionProducer<Base::ValueError>;
-    new Base::ExceptionProducer<Base::IndexError>;
-    new Base::ExceptionProducer<Base::NameError>;
-    new Base::ExceptionProducer<Base::ImportError>;
-    new Base::ExceptionProducer<Base::AttributeError>;
-    new Base::ExceptionProducer<Base::RuntimeError>;
-    new Base::ExceptionProducer<Base::BadGraphError>;
-    new Base::ExceptionProducer<Base::NotImplementedError>;
-    new Base::ExceptionProducer<Base::ZeroDivisionError>;
-    new Base::ExceptionProducer<Base::ReferenceError>;
-    new Base::ExceptionProducer<Base::ExpressionError>;
-    new Base::ExceptionProducer<Base::ParserError>;
-    new Base::ExceptionProducer<Base::UnicodeError>;
-    new Base::ExceptionProducer<Base::OverflowError>;
-    new Base::ExceptionProducer<Base::UnderflowError>;
-    new Base::ExceptionProducer<Base::UnitsMismatchError>;
-    new Base::ExceptionProducer<Base::CADKernelError>;
-    new Base::ExceptionProducer<Base::RestoreError>;
-    new Base::ExceptionProducer<Base::PropertyError>;
-    // NOLINTEND
 
     Base::registerServiceImplementation<CenterOfMassProvider>(new NullCenterOfMass);
 }
@@ -2794,6 +2758,9 @@ void Application::initApplication()
     if (mConfig["Verbose"] != "Strict")
         Base::Console().log("Create Application\n");
     Application::_pcSingleton = new Application(mConfig);
+
+    // needs the Python exception types created by the constructor above
+    initExceptions();
 
     // set up Unit system default
     const ParameterGrp::handle hGrp = GetApplication().GetParameterGroupByPath
