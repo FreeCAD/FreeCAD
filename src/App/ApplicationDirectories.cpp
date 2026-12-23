@@ -152,7 +152,8 @@ fs::path ApplicationDirectories::findPath(const fs::path& stdHome, const fs::pat
     }
 
     // To write to our data path, we must create some directories, first.
-    if (create && !fs::exists(appData) && !Py_IsInitialized()) {
+    std::error_code ignored;  // create_directories() reports an inaccessible path
+    if (create && !fs::exists(appData, ignored) && !Py_IsInitialized()) {
         try {
             fs::create_directories(appData);
         } catch (const fs::filesystem_error& e) {
@@ -181,11 +182,9 @@ void ApplicationDirectories::appendVersionIfPossible(const fs::path& basePath,
         auto [major, minor] = _currentVersion;
         auto versionString = versionStringForPath(major, minor);
         subdirs.emplace_back(versionString);
-        auto versionedDir = pathToCheck / versionString;
-        if (!fs::exists(versionedDir)) {
-            fs::create_directories(versionedDir);
-        }
-    } else if (fs::exists(pathToCheck)) {
+        std::error_code ignored;  // findPath() reports a directory that can't be created
+        fs::create_directories(pathToCheck / versionString, ignored);
+    } else if (std::error_code ignored; fs::exists(pathToCheck, ignored)) {
         std::string version = mostRecentAvailableConfigVersion(pathToCheck);
         if (!version.empty()) {
             subdirs.emplace_back(std::move(version));
@@ -242,7 +241,9 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     // User data path
     //
     auto dataSubdirs = subdirs;
-    appendVersionIfPossible(dataHome, dataSubdirs, MissingDirectoryBehavior::doNotAppend);
+    if (customData.empty()) {
+        appendVersionIfPossible(dataHome, dataSubdirs, MissingDirectoryBehavior::doNotAppend);
+    }
     fs::path data = normalizeDirectory(findPath(dataHome, customData, dataSubdirs, true));
     _userAppData = data;
     mConfig["UserAppData"] = Base::FileInfo::directoryToString(data);
@@ -251,7 +252,9 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     // User config path
     //
     auto configSubdirs = subdirs;
-    appendVersionIfPossible(configHome, configSubdirs, MissingDirectoryBehavior::doNotAppend);
+    if (customHome.empty()) {
+        appendVersionIfPossible(configHome, configSubdirs, MissingDirectoryBehavior::doNotAppend);
+    }
     fs::path config = normalizeDirectory(findPath(configHome, customHome, configSubdirs, true));
     _userConfig = config;
     mConfig["UserConfigPath"] = Base::FileInfo::directoryToString(config);
@@ -546,7 +549,7 @@ std::string ApplicationDirectories::mostRecentAvailableConfigVersion(const fs::p
         }
         for (int minor = startingMinor; minor >= 0; --minor) {
             auto version = startingPath / versionStringForPath(major, minor);
-            if (fs::is_directory(version)) {
+            if (std::error_code ignored; fs::is_directory(version, ignored)) {
                 return versionStringForPath(major, minor);
             }
         }
