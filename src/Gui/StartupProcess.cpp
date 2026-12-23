@@ -29,6 +29,7 @@
 #endif
 
 #include <QApplication>
+#include <QDir>
 #include <QImageReader>
 #include <QLabel>
 #include <QOpenGLContext>
@@ -67,6 +68,14 @@ StartupProcess::StartupProcess() = default;
 
 void StartupProcess::setupApplication()
 {
+#ifdef FC_OS_WIN32
+    // Use FreeCAD's Unicode path to find qwindows.dll before QApplication starts.
+    // Conda's Qt can lose non-ASCII characters in argv[0].
+    // Fixed upstream in github.com/conda-forge/qt-main-feedstock/pull/442
+    const QDir home(QString::fromStdString(App::Application::getHomePath()));
+    QCoreApplication::addLibraryPath(home.filePath(QStringLiteral("lib/qt6/plugins")));
+#endif
+
     QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
     QCoreApplication::setAttribute(Qt::AA_UseDesktopOpenGL);
 
