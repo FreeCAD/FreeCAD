@@ -21,6 +21,7 @@
  ******************************************************************************/
 
 #include <array>
+#include <cstdlib>
 #include <format>
 #include <utility>
 #include <boost/version.hpp>
@@ -39,6 +40,7 @@
 
 #include <Base/FileInfo.h>
 #include <Base/Exception.h>
+#include <Base/Tools.h>
 #include "SafeMode.h"
 
 #include <Python.h>
@@ -380,11 +382,17 @@ fs::path ApplicationDirectories::getUserHome()
     constexpr std::size_t bufferLength = 16384;
     std::vector<char> buffer(bufferLength);
     const int error = getpwuid_r(getuid(), &pwd, buffer.data(), buffer.size(), &result);
-    if (!result || error != 0) {
+    const char* home = nullptr;
+    if (result && error == 0) {
+        home = pwd.pw_dir;
+    }
+    else {
+        home = std::getenv("HOME");
+    }
+    if (Base::Tools::isNullOrEmpty(home)) {
         throw Base::RuntimeError("Getting HOME path from system failed!");
     }
-    std::string sanitizedPath = sanitizePath(pwd.pw_dir);
-    path = Base::FileInfo::stringToPath(sanitizedPath);
+    path = sanitizePath(home);
 #else
     path = Base::FileInfo::stringToPath(QStandardPaths::writableLocation(QStandardPaths::HomeLocation).toStdString());
 #endif
