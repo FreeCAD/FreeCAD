@@ -1052,6 +1052,15 @@ TEST_F(ApplicationDirectoriesTest, appendVersionIgnoresInaccessibleDirectory)
     EXPECT_EQ(sub.back(), version);
 }
 
+TEST_F(ApplicationDirectoriesTest, setTempPathIsUsedForTemporaryFiles)
+{
+    auto appDirs = makeAppDirsForVersion(5, 4);
+    appDirs->setTempPath(tempDir() / "");
+
+    EXPECT_EQ(appDirs->getTempPath(), tempDir());
+    EXPECT_EQ(appDirs->getTempFileName("name").parent_path(), tempDir());
+}
+
 TEST_F(ApplicationDirectoriesTest, findExecutablePathIsAbsoluteAndPointsToAFile)
 {
 #ifdef __OpenBSD__

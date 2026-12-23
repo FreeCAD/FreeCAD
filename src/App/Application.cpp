@@ -2642,7 +2642,8 @@ StartupResult Application::initConfig(const StartupOptions& options, ProcessArgu
     std::string tmpPath = _pcUserParamMngr->GetGroup("BaseApp/Preferences/General")->GetASCII("TempPath");
     Base::FileInfo di(tmpPath);
     if (di.exists() && di.isDir()) {
-        mConfig["AppTempPath"] = tmpPath + PATHSEP;
+        _appDirs->setTempPath(Base::FileInfo::stringToPath(tmpPath));
+        mConfig["AppTempPath"] = getTempPath();
     }
 
 
