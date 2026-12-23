@@ -287,6 +287,37 @@ class PartTestBSplineSurface(unittest.TestCase):
         self.assertAlmostEqual(bs.bounds()[3], 1.0)
 
 
+class PartTestToroidRadii(unittest.TestCase):
+    def testMinorRadiusCanReachOrExceedMajorRadius(self):
+        torus = Part.Toroid()
+        for radius in (5.0, 8.0):
+            torus.MinorRadius = radius
+            self.assertAlmostEqual(torus.MinorRadius, radius)
+            self.assertAlmostEqual(torus.MajorRadius, 5.0)
+
+    def testMajorRadiusCanBeSetFirst(self):
+        torus = Part.Toroid()
+        torus.MajorRadius = 0.8
+        torus.MinorRadius = 0.5
+        self.assertAlmostEqual(torus.MajorRadius, 0.8)
+        self.assertAlmostEqual(torus.MinorRadius, 0.5)
+
+    def testPlacementIsKept(self):
+        torus = Part.Toroid()
+        torus.Center = Base.Vector(1, 2, 3)
+        torus.Axis = Base.Vector(1, 0, 0)
+        torus.MinorRadius = 8
+        self.assertEqual(torus.Center, Base.Vector(1, 2, 3))
+        self.assertEqual(torus.Axis, Base.Vector(1, 0, 0))
+
+    def testNegativeRadiusIsRefused(self):
+        torus = Part.Toroid()
+        with self.assertRaises(RuntimeError):
+            torus.MajorRadius = -1
+        with self.assertRaises(RuntimeError):
+            torus.MinorRadius = -1
+
+
 class PartTestNormals(unittest.TestCase):
     def setUp(self):
         self.face = Part.makePlane(1, 1)
