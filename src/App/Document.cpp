@@ -2042,6 +2042,7 @@ bool Document::saveToFile(const char* filename) const
             throw Base::FileException("Failed to open file", tmp);
         }
 
+        writer.setDocumentFileName(filename);
         writer.setComment("FreeCAD Document");
         writer.setLevel(compression);
         writer.putNextEntry("Document.xml");
