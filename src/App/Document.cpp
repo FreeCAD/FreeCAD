@@ -2027,6 +2027,14 @@ bool Document::saveToFile(const char* filename) const
     // open extra scope to close ZipWriter properly
     {
         Base::FileInfo tmp(fn);
+
+        bool saved = false;
+        Base::ScopeGuard removeTemporaryFile([&] {
+            if (policy && !saved) {
+                tmp.deleteFile();
+            }
+        });
+
         Base::ofstream file(tmp, std::ios::out | std::ios::binary);
 
         Base::ZipWriter writer(file);
@@ -2061,6 +2069,13 @@ bool Document::saveToFile(const char* filename) const
             message << writer.getErrors().front();
             throw Base::FileException(message.str().c_str(), tmp);
         }
+
+        writer.close();
+        file.close();
+        if (writer.isBad() || !file) {
+            throw Base::FileException("Failed to write all data to file", tmp);
+        }
+        saved = true;
 
         GetApplication().signalSaveDocument(*this);
     }

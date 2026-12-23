@@ -243,6 +243,7 @@ public:
         ZipStream.setLevel(level);
     }
     void putNextEntry(const char* filename, const char* objName = nullptr) override;
+    void close();
 
     ZipWriter(const ZipWriter&) = delete;
     ZipWriter(ZipWriter&&) = delete;
@@ -250,6 +251,8 @@ public:
     ZipWriter& operator=(ZipWriter&&) = delete;
 
 private:
+    class Output;
+    std::unique_ptr<Output> output;
     zipios::ZipOutputStream ZipStream;
 };
 

@@ -2,7 +2,14 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <filesystem>
+#include <sstream>
+
+#include <FCConfig.h>
+
 #include "Base/Exception.h"
+#include "Base/Uuid.h"
 #include "Base/Writer.h"
 
 // Writer is designed to be a base class, so for testing we actually instantiate a StringWriter,
@@ -128,4 +135,110 @@ TEST_F(WriterTest, charStreamBase64Encoded)
     // Assert
     // Conversion done using https://www.base64encode.org for testing purposes
     EXPECT_EQ(std::string("RnJlZUNBRCByb2NrcyEg8J+qqPCfqqjwn6qo\n"), _writer.getString());
+}
+
+/// A buffer that has no space left after the given number of bytes
+class LimitedBuffer: public std::stringbuf
+{
+public:
+    explicit LimitedBuffer(std::streamsize limit)
+        : _available(limit)
+    {}
+
+protected:
+    std::streamsize xsputn(const char* data, std::streamsize count) override
+    {
+        const std::streamsize written = std::stringbuf::xsputn(data, std::min(count, _available));
+        _available -= written;
+        return written;
+    }
+
+private:
+    std::streamsize _available;
+};
+
+static bool isBadAfterWritingArchive(std::streamsize limit)
+{
+    LimitedBuffer buffer(limit);
+    std::ostream stream(&buffer);
+    Base::ZipWriter writer(stream);
+    writer.putNextEntry("Document.xml");
+    writer.Stream() << "Some content";
+    writer.close();
+    return writer.isBad();
+}
+
+TEST(ZipWriterTest, closeReportsMissingSpace)
+{
+    // The local header takes 42 bytes, so space runs out in the header, in the data and in the
+    // central directory
+    EXPECT_TRUE(isBadAfterWritingArchive(10));
+    EXPECT_TRUE(isBadAfterWritingArchive(45));
+    EXPECT_TRUE(isBadAfterWritingArchive(110));
+}
+
+#if defined(FC_OS_LINUX)
+TEST(ZipWriterTest, closeReportsFullDevice)
+{
+    if (!std::filesystem::exists("/dev/full")) {
+        GTEST_SKIP() << "/dev/full is unavailable";
+    }
+    Base::ZipWriter writer("/dev/full");
+    writer.putNextEntry("Document.xml");
+    writer.Stream() << "Some content";
+    writer.close();
+    EXPECT_TRUE(writer.isBad());
+}
+#endif
+
+TEST(ZipWriterTest, closeReportsFileWhichCannotBeOpened)
+{
+    Base::ZipWriter writer("");
+    writer.putNextEntry("Document.xml");
+    writer.Stream() << "Some content";
+    writer.close();
+    EXPECT_TRUE(writer.isBad());
+}
+
+TEST(ZipWriterTest, closeSucceedsWritingFile)
+{
+    const auto path = std::filesystem::temp_directory_path()
+        / ("ZipWriterTest-" + Base::Uuid::createUuid() + ".zip");
+    {
+        Base::ZipWriter writer(path.string().c_str());
+        writer.putNextEntry("Document.xml");
+        writer.Stream() << "Some content";
+        writer.close();
+        EXPECT_FALSE(writer.isBad());
+    }
+    EXPECT_GT(std::filesystem::file_size(path), 42U);
+    std::filesystem::remove(path);
+}
+
+/// A buffer which fails to go back, as a file does when its buffered data can't be flushed
+class NoWayBackBuffer: public std::stringbuf
+{
+protected:
+    pos_type seekpos(pos_type pos, std::ios_base::openmode which) override
+    {
+        const pos_type current = std::stringbuf::seekoff(0, std::ios_base::cur, which);
+        return pos < current ? pos_type(off_type(-1)) : std::stringbuf::seekpos(pos, which);
+    }
+};
+
+TEST(ZipWriterTest, closeReportsFailedSeek)
+{
+    // zipios seeks back to complete the header of an entry and writes nothing if that fails
+    NoWayBackBuffer buffer;
+    std::ostream stream(&buffer);
+    Base::ZipWriter writer(stream);
+    writer.putNextEntry("Document.xml");
+    writer.Stream() << "Some content";
+    writer.close();
+    EXPECT_TRUE(writer.isBad());
+}
+
+TEST(ZipWriterTest, closeSucceedsWithEnoughSpace)
+{
+    EXPECT_FALSE(isBadAfterWritingArchive(10000));
 }
