@@ -89,12 +89,23 @@ class ObjectDressup:
             "Path",
             QT_TRANSLATE_NOOP("App::Property", "Minimum rotary movement in degrees"),
         )
+        obj.addProperty(
+            "App::PropertyEnumeration",
+            "FeedBehavior",
+            "Path",
+            QT_TRANSLATE_NOOP(
+                "App::Property",
+                "How feedrate is calculated for rotary movements",
+            ),
+        )
 
         obj.AxisMap = ("X->A", "Y->A", "X->B", "Y->B", "X->C", "Y->C")
         obj.AxisMap = "Y->A"
         obj.Radius = 45
         obj.Proxy = self
         obj.MinRotaryMove = 0.05
+        obj.FeedBehavior = ("Rotary Only", "Rotary + Linear", "Inverse Time")
+        obj.FeedBehavior = "Rotary + Linear"
 
         self.defineCylinder(obj)
 
@@ -162,10 +173,26 @@ class ObjectDressup:
             )
             obj.Centre = FreeCAD.Vector(0, 0, 0 - obj.Radius.Value)
 
+        if not hasattr(obj, "FeedBehavior"):
+            obj.addProperty(
+                "App::PropertyEnumeration",
+                "FeedBehavior",
+                "Path",
+                QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "How feedrate is calculated for rotary movements",
+                ),
+            )
+            obj.FeedBehavior = ("Rotary Only", "Rotary + Linear", "Inverse Time")
+            obj.FeedBehavior = "Rotary + Linear"
+
     def execute(self, obj):
 
         inAxis = obj.AxisMap[0]
         outAxis = obj.AxisMap[3]
+
+        feed_behavior = obj.FeedBehavior
+        inverse_time = feed_behavior == "Inverse Time"
 
         if (
             not obj.Base
@@ -187,38 +214,97 @@ class ObjectDressup:
         machinestate = MachineState()
 
         newcommandlist = []
+
+        # Track G93 transitions
+        inverse_time_started = False
+        last_inverse_move_index = None
+
         for cmd in path.Commands:
 
             last_pos = machinestate.getPosition()
             machinestate.addCommand(cmd)
             current_pos = machinestate.getPosition()
+
             length = (current_pos - last_pos).Length
 
             newparams = dict(cmd.Parameters)
             remapvar = newparams.pop(inAxis, None)
 
+            rotary_delta = 0.0
+
+            # Axis remapping
             if remapvar is not None:
-                # Convert the absolute input position to rotary degrees
+
+                # Convert absolute input position to rotary degrees
                 target_rotary = math.degrees(direction * remapvar / obj.Radius.Value)
+
                 rotary_delta = abs(target_rotary - machinestate[outAxis])
 
                 if rotary_delta >= obj.MinRotaryMove.Value:
-                    # Only emit rotary movements above the minimum threshold
+
                     newparams[outAxis] = target_rotary
                     setattr(machinestate, outAxis, target_rotary)
 
-                    if cmd.Name == "G1" and length > Path.Geom.Tolerance and machinestate["F"]:
-                        # Calculate angular feedrate in degrees/second
-                        move_time = length / machinestate["F"]
-                        newparams["F"] = rotary_delta / move_time
 
-                # Create transformed command
+            # Feedrate calculations
+            if cmd.Name == "G1" and length > Path.Geom.Tolerance:
+
+                original_feed = machinestate["F"]
+
+                if original_feed and original_feed > 0:
+
+                    # Original move duration in seconds
+                    move_time = length / original_feed
+
+                    if feed_behavior == "Rotary Only" and remapvar is not None:
+
+                        linear_delta = current_pos - last_pos
+
+                        if inAxis == "X":
+                            rotary_only = (abs(linear_delta.y) < Path.Geom.Tolerance and abs(linear_delta.z) < Path.Geom.Tolerance)
+
+                        elif inAxis == "Y":
+                            rotary_only = (abs(linear_delta.x) < Path.Geom.Tolerance and abs(linear_delta.z) < Path.Geom.Tolerance)
+
+                        else:
+                            rotary_only = (abs(linear_delta.x) < Path.Geom.Tolerance and abs(linear_delta.y) < Path.Geom.Tolerance)
+
+                        if rotary_only and rotary_delta >= obj.MinRotaryMove.Value:
+                            newparams["F"] = rotary_delta / move_time
+
+                    elif feed_behavior == "Rotary + Linear" and remapvar is not None:
+
+                        if rotary_delta >= obj.MinRotaryMove.Value:
+                            newparams["F"] = rotary_delta / move_time
+
+                    elif inverse_time:
+
+                        # Preserve the original CAM move duration
+                        newparams["F"] = 1.0 / move_time
+
+                        if not inverse_time_started:
+                            newcommandlist.append(Path.Command("G93"))
+                            inverse_time_started = True
+
+            # Create transformed command
+            if remapvar is not None or inverse_time:
                 newcommand = Path.Command(cmd.Name, newparams)
                 newcommand.Annotations = cmd.Annotations
-                newcommandlist.append(newcommand)
-
             else:
-                newcommandlist.append(cmd)
+                newcommand = cmd
+
+            newcommandlist.append(newcommand)
+
+            # Remember where the last inverse-time move was added
+            if inverse_time_started and cmd.Name == "G1":
+                last_inverse_move_index = len(newcommandlist) - 1
+
+        # Restore normal feed mode
+        if last_inverse_move_index is not None:
+            newcommandlist.insert(
+                last_inverse_move_index + 1,
+                Path.Command("G94")
+            )
 
         path = Path.Path(newcommandlist)
         path.Center = obj.Centre
