@@ -22,6 +22,8 @@
 #   USA                                                                   *
 # **************************************************************************
 from math import pi
+import os
+import tempfile
 import unittest
 
 import FreeCAD
@@ -111,6 +113,29 @@ class TestHole(unittest.TestCase):
 
         self.assertAlmostEqual(self.Hole.AddSubShape.BoundBox.ZMin, 22)
         self.assertAlmostEqual(self.Hole.AddSubShape.BoundBox.ZMax, 27)
+
+    def testThreadClassUpdatesDiameter(self):
+        self.Hole.ThreadType = "ISOMetricProfile"
+        self.Hole.ThreadSize = "M6x1.0"
+        self.Hole.Threaded = True
+        self.Hole.ModelThread = True
+        self.Hole.Depth = 5
+        for threadClass, diameter in (("6H", 5.0), ("6G", 5.026), ("6H", 5.0)):
+            with self.subTest(threadClass=threadClass, diameter=diameter):
+                self.Hole.ThreadClass = threadClass
+                self.Doc.recompute()
+                self.assertAlmostEqual(self.Hole.Diameter.Value, diameter)
+
+        volume = self.Hole.Shape.Volume
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "PartDesignTestHole.FCStd")
+            self.Doc.saveAs(path)
+            FreeCAD.closeDocument(self.Doc.Name)
+            self.Doc = FreeCAD.openDocument(path)
+        self.Doc.Hole.touch()
+        self.Doc.recompute()
+        self.assertAlmostEqual(self.Doc.Hole.Diameter.Value, 5.0)
+        self.assertAlmostEqual(self.Doc.Hole.Shape.Volume, volume)
 
     def testTaperedHole(self):
         self.Hole.Diameter = 6

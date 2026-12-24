@@ -1533,6 +1533,9 @@ void Hole::onChanged(const App::Property* prop)
         }
         // updateHoleCutParams() will later automatically be called because
     }
+    else if (prop == &ThreadClass) {
+        updateDiameterParam();
+    }
     else if (prop == &ThreadFit) {
         updateDiameterParam();
     }
