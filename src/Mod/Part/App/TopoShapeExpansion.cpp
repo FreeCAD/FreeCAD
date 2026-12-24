@@ -22,6 +22,7 @@
  *                                                                          *
  ***************************************************************************/
 
+#include <cassert>
 #include <cmath>
 #include <cctype>
 #include <limits>
@@ -209,7 +210,6 @@ void TopoShape::flushElementMap() const
                 getHistoryAlgorithm()
             );
             self._cache = _cache;
-            self.setHistoryAlgorithm(parent.getHistoryAlgorithm());
             self.mapSubElement(parent);
             this->_parentCache.reset();
             this->_subLocation.Identity();
@@ -1074,7 +1074,7 @@ void TopoShape::mapSubElement(
 
                     if (historyVersion == App::HistoryAlgorithm::V1) {
                         ensureElementMap()
-                            ->encodeElementName(shapetype[0], name, ss, &sids, Tag, op, Tag);
+                            ->encodeElementName(shapetype[0], name, ss, &sids, Tag, op, other.Tag);
                         ensureElementMap()->setElementName(element, name, Tag, &sids);
                     } else if (historyVersion == App::HistoryAlgorithm::V2) {
                         ensureElementMap()->setElementName(
@@ -4160,6 +4160,8 @@ TopoShape& TopoShape::makeElementWires(
         tol = Precision::Confusion();
     }
 
+    const App::HistoryAlgorithm& historyAlgorithm = getHistoryAlgorithm();
+
     if (policy == ConnectionPolicy::requireSharedVertex) {
         // Can't use ShapeAnalysis_FreeBounds if not shared. It seems the output
         // edges are modified somehow, and it is not obvious how to map the
@@ -4186,7 +4188,7 @@ TopoShape& TopoShape::makeElementWires(
                 wires.emplace_back(wire);
             }
             else {
-                wires.emplace_back(Tag, Hasher, wire);
+                wires.emplace_back(Tag, Hasher, wire, historyAlgorithm);
                 wires.back().mapSubElement(shapes, op);
             }
         }
@@ -4225,7 +4227,7 @@ TopoShape& TopoShape::makeElementWires(
         edgeList.pop_front();
 
         // current new wire
-        TopoShape new_wire {Tag, Hasher, mkWire.Wire(), getHistoryAlgorithm()};
+        TopoShape new_wire {Tag, Hasher, mkWire.Wire(), historyAlgorithm};
 
         // try to connect each edge to the wire, the wire is complete if no more edges are
         // connectible

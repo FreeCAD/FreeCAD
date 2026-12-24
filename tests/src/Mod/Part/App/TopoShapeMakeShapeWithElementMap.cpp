@@ -131,7 +131,7 @@ std::map<IndexedName, MappedName> elementMap(const TopoShape& shape)
 TEST_F(TopoShapeMakeShapeWithElementMapTests, mapCompoundCount)
 {
     // Arrange
-    auto [cube1TS, cube2TS] = PartTestHelpers::CreateTwoTopoShapeCubes();
+    auto [cube1TS, cube2TS] = PartTestHelpers::CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     std::vector<TopoShape> sources {cube1TS, cube2TS};
     TopoShape compound {3L};
     compound.makeElementCompound(sources);

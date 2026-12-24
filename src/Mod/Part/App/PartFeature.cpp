@@ -199,9 +199,9 @@ bool Feature::doNamesMatch(Data::MappedName& name1, Data::MappedName& name2, boo
 
     if (decodedName1.sections.size() && decodedName2.sections.size()) {
         std::vector<std::pair<Data::DecodedMappedSection, std::vector<Data::DecodedMappedSection>>>
-            pairedCheckSections = {};
+            pairedCheckSections;
 
-        pairedCheckSections.push_back({decodedName1.sections.front(), {decodedName2.sections.front()}});
+        pairedCheckSections.emplace_back(decodedName1.sections.front(), std::vector<Data::DecodedMappedSection>{decodedName2.sections.front()});
 
         decodedName1.sections.erase(decodedName1.sections.begin());
         decodedName2.sections.erase(decodedName2.sections.begin());
@@ -215,20 +215,22 @@ bool Feature::doNamesMatch(Data::MappedName& name1, Data::MappedName& name2, boo
             for (const Data::DecodedMappedSection& name2Section : decodedName2.sections) {
                 if ((name1Section.iterationTag != Data::EMPTY_VALUE
                      && name2Section.iterationTag == name1Section.iterationTag)
-                    && (name1Section.opCode == Data::EMPTY_VALUE
-                        && name1Section.opCode == name2Section.opCode)) {
+                    && (name1Section.opCode != Data::EMPTY_VALUE
+                        && name2Section.opCode == name1Section.opCode))
+                {
                     entry.push_back(name2Section);
                 }
             }
 
             if (entry.size()) {
-                pairedCheckSections.push_back({name1Section, entry});
+                pairedCheckSections.emplace_back(name1Section, entry);
             }
         }
 
         if (pairedCheckSections.size()) {
             for (const auto& checkSections : pairedCheckSections) {
                 const Data::DecodedMappedSection& mainCheckSection = checkSections.first;
+
                 bool pass = false;
                 bool hasNonDuplicateFlag = mainCheckSection.hasMapperFlag(Data::MAPPER_FLAG_NON_DUPLICATE);
                 bool hasLowerFlag = mainCheckSection.hasMapperFlag(Data::MAPPER_FLAG_LOWER);
@@ -296,21 +298,24 @@ bool Feature::doNamesMatch(Data::MappedName& name1, Data::MappedName& name2, boo
                     }
 
                     if (linkedNameInterference == mainCheckSection.linkedNames.size()
-                        && linkedNameInterference == loopCheckSection.linkedNames.size()) {
+                        && linkedNameInterference == loopCheckSection.linkedNames.size())
+                    {
                         linkedNamePass = true;
                     }
 
                     if (connectedNameInterference >= 1
                         || (connectedNameInterference == mainCheckSection.connectedElements.size()
                             && connectedNameInterference
-                                == loopCheckSection.connectedElements.size())) {
+                                == loopCheckSection.connectedElements.size()))
+                    {
                         connectedElementPass = true;
                     }
 
                     if (linkedNamePass && connectedElementPass
                         && (refIDInterference >= 2
                             || mainCheckSection.referenceIDs == loopCheckSection.referenceIDs
-                            || (refIDInterference == 1 && mainCheckSection.elementType == 'V'))) {
+                            || (refIDInterference == 1 && mainCheckSection.elementType == 'V')))
+                    {
                         Data::DecodedMappedSection modifiedFirstSection {mainCheckSection};
                         Data::DecodedMappedSection modifiedSecondSection {loopCheckSection};
 
@@ -346,7 +351,7 @@ bool Feature::doNamesMatch(Data::MappedName& name1, Data::MappedName& name2, boo
 
     if (logMatchedElements) {
         Base::Console().log(
-            "Name match resolved name %s as equivelent to %s\n",
+            "Name match resolved name {} as equivelent to {}\n",
             name1.toString(),
             name2.toString()
         );

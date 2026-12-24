@@ -22,6 +22,7 @@
  *                                                                          *
  ****************************************************************************/
 
+#include <atomic>
 #include <cmath>
 #include <cstring>
 #include <unordered_set>
@@ -51,39 +52,46 @@ int MappedName::compare(const MappedName& other) const
     ZoneScoped;
 
     const char* thisArray = data.constData();
+    bool thisArrayIsConst = true;
+
     const char* otherArray = other.data.constData();
+    bool otherArrayIsConst = true;
 
     int thisArraySize = data.size();
     int otherArraySize = other.data.size();
-    int minimumArraySize = std::min(thisArraySize, otherArraySize);
-    int comparisonValue = std::memcmp(thisArray, otherArray, minimumArraySize);
+    int minimumArraySize;
+    int comparisonValue;
 
-    if (comparisonValue != 0) {
-        return comparisonValue;
+    while (thisArraySize && otherArraySize) {
+        minimumArraySize = std::min(thisArraySize, otherArraySize);
+        comparisonValue = std::memcmp(thisArray, otherArray, minimumArraySize);
+
+        if (comparisonValue > 0) {
+            return 1;
+        } else if (comparisonValue < 0) {
+            return -1;
+        }
+
+        thisArray += minimumArraySize;
+        thisArraySize -= minimumArraySize;
+
+        if (!thisArraySize && thisArrayIsConst) {
+            thisArray = postfix.constData();
+            thisArraySize = postfix.size();
+            thisArrayIsConst = false;
+        }
+
+        otherArray += minimumArraySize;
+        otherArraySize -= minimumArraySize;
+
+        if (!otherArraySize && otherArrayIsConst) {
+            otherArray = other.postfix.constData();
+            otherArraySize = other.postfix.size();
+            otherArrayIsConst = false;
+        }
     }
 
-    thisArray += minimumArraySize;
-    thisArraySize -= minimumArraySize;
-
-    if (!thisArraySize) {
-        thisArray = postfix.constData();
-        thisArraySize = postfix.size();
-    }
-
-    otherArray += minimumArraySize;
-    otherArraySize -= minimumArraySize;
-
-    if (!otherArraySize) {
-        otherArray = other.postfix.constData();
-        otherArraySize = other.postfix.size();
-    }
-
-    minimumArraySize = std::min(thisArraySize, otherArraySize);
-    comparisonValue = std::memcmp(thisArray, otherArray, minimumArraySize);
-
-    if (comparisonValue != 0) {
-        return comparisonValue;
-    } else if (thisArraySize < otherArraySize) {
+    if (thisArraySize < otherArraySize) {
         return -1;
     } else if (thisArraySize > otherArraySize) {
         return 1;
