@@ -93,6 +93,15 @@ public:
     {
         return true;
     }
+    /// Whether the first transformation should be overwritten represented by the original support.
+    virtual bool deleteOriginalTransformation() const
+    {
+        return false;
+    }
+    virtual int getOriginalTransformationIndex() const
+    {
+        return hasOriginalTransformation() ? 0 : -1;
+    }
     virtual bool isTransformationSuppressed(int index) const;
     virtual void setTransformationSuppressed(int index, bool suppressed);
     const std::list<gp_Trsf> getFilteredTransformations(

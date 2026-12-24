@@ -58,12 +58,16 @@ class BIM_Reorder_TaskPanel:
         self.obj = obj
         self.form = FreeCADGui.PySideUic.loadUi(":/ui/dialogReorder.ui")
         self.form.setWindowIcon(QtGui.QIcon(":/icons/BIM_Reorder.svg"))
-        self.form.pushButton.clicked.connect(self.form.listWidget.sortItems)
+        # Wrap sortItems to avoid PySide6's addMetaMethod warning on C++ widgets
+        self.form.pushButton.clicked.connect(self.sort_items)
         for child in self.obj.Group:
             i = QtGui.QListWidgetItem(child.Label)
             i.setIcon(child.ViewObject.Icon)
             i.setToolTip(child.Name)
             self.form.listWidget.addItem(i)
+
+    def sort_items(self):
+        self.form.listWidget.sortItems()
 
     def accept(self):
         names = [

@@ -1,26 +1,24 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2004 Werner Mayer
+// SPDX-FileCopyrightText: 2023 FreeCAD Project Association
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/****************************************************************************
- *   Copyright (c) 2004 Werner Mayer <wmayer[at]users.sourceforge.net>     *
- *   Copyright (c) 2023 FreeCAD Project Association                         *
- *                                                                          *
- *   This file is part of FreeCAD.                                          *
- *                                                                          *
- *   FreeCAD is free software: you can redistribute it and/or modify it     *
- *   under the terms of the GNU Lesser General Public License as            *
- *   published by the Free Software Foundation, either version 2.1 of the   *
- *   License, or (at your option) any later version.                        *
- *                                                                          *
- *   FreeCAD is distributed in the hope that it will be useful, but         *
- *   WITHOUT ANY WARRANTY; without even the implied warranty of             *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU       *
- *   Lesser General Public License for more details.                        *
- *                                                                          *
- *   You should have received a copy of the GNU Lesser General Public       *
- *   License along with FreeCAD. If not, see                                *
- *   <https://www.gnu.org/licenses/>.                                       *
- *                                                                          *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 
 #include <cmath>
@@ -35,6 +33,7 @@
 #include <App/Document.h>
 #include <Base/Parameter.h>
 #include <Base/UnitsApi.h>
+#include <Base/Version.h>
 
 #include <Gui/Document.h>
 #include <Gui/Command.h>
@@ -49,6 +48,7 @@
 #include <Gui/OverlayManager.h>
 #include <Gui/ParamHandler.h>
 #include <Gui/PreferencePackManager.h>
+#include <Gui/Utilities.h>
 #include <Gui/View3DInventor.h>
 #include <Gui/View3DInventorViewer.h>
 #include <Gui/Language/Translator.h>
@@ -319,6 +319,11 @@ void DlgSettingsGeneral::loadSettings()
 
     int index = 1;
     TStringMap list = Translator::instance()->supportedLocales();
+    if (!Base::FCVersionInfo::IsDevelopmentVersion()) {
+        // hides it from the setting combobox but allows the user to activate
+        // this even in release builds via python
+        std::erase_if(list, [](const auto& entry) { return entry.second == "en-XA"; });
+    }
     ui->Languages->clear();
     ui->Languages->addItem(QStringLiteral("English"), QByteArray("English"));
     for (auto it = list.begin(); it != list.end(); ++it, index++) {
@@ -333,7 +338,7 @@ void DlgSettingsGeneral::loadSettings()
 
         QLocale locale(QString::fromLatin1(it->second.c_str()));
         QString native = locale.nativeLanguageName();
-        if (!native.isEmpty()) {
+        if (!native.isEmpty() && it->second != "en-XA") {
             if (native[0].isLetter()) {
                 native[0] = native[0].toUpper();
             }
@@ -381,7 +386,16 @@ void DlgSettingsGeneral::resetSettingsToDefaults()
         "User parameter:BaseApp/Preferences/MainWindow"
     );
     // reset "Theme" parameter
-    hGrp->RemoveASCII("Theme");
+    const bool systemDark = Gui::isSystemInDarkMode();
+    const QString systemTheme = systemDark ? QStringLiteral("FreeCAD Dark")
+                                           : QStringLiteral("FreeCAD Light");
+    if (ui->themesCombobox->findText(systemTheme) >= 0) {
+        hGrp->SetASCII("Theme", systemTheme.toStdString());
+    }
+    else {
+        hGrp->RemoveASCII("Theme");
+    }
+
     // reset "TiledBackground" parameter
     hGrp->RemoveBool("TiledBackground");
 
@@ -488,6 +502,14 @@ void DlgSettingsGeneral::loadThemes()
     }
 
     int index = ui->themesCombobox->findText(currentTheme);
+    if (index < 0 && !currentTheme.isEmpty()) {
+        currentTheme = Gui::isSystemInDarkMode() ? QStringLiteral("FreeCAD Dark")
+                                                 : QStringLiteral("FreeCAD Light");
+        index = ui->themesCombobox->findText(currentTheme);
+        if (index >= 0) {
+            hGrp->SetASCII("Theme", currentTheme.toStdString());
+        }
+    }
     if (index >= 0 && index < ui->themesCombobox->count()) {
         ui->themesCombobox->setCurrentIndex(index);
     }

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2014 Dan Falck <ddfalck@gmail.com>
-# SPDX-FileCopyrightText: 2025 Billy Huddleston <billy@ivdc.com>
+# SPDX-FileCopyrightText: 2014 Dan Falck
+# SPDX-FileCopyrightText: 2025 Billy Huddleston
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -32,11 +32,12 @@ import math
 from numpy import linspace
 import tsp_solver
 
-# Path placement lives in Path.Base.Util, so the post can import it without
+# These live in Path.Base.Util, so the post can import them without
 # pulling in the Job (which imports the post). Kept here under the names the
 # legacy post scripts and everything else have always used.
 applyPlacementToPath = PathUtil.applyPlacementToPath
 getPathWithPlacement = PathUtil.getPathWithPlacement
+findParentJob = PathUtil.findParentJob
 
 translate = FreeCAD.Qt.translate
 
@@ -337,7 +338,17 @@ def makeWorkplane(shape):
     Creates a workplane circle at the ZMin level.
     """
     Path.Log.track()
-    loc = Vector(shape.BoundBox.Center.x, shape.BoundBox.Center.y, shape.BoundBox.ZMin)
+
+    # Use shape.optimalBoundingBox instead of shape.BoundingBox.
+    #
+    # shape.BoundBox uses the display triangulation when it is available to produce a precise
+    # bounding box, and can return a looser bounding box otherwise, producing different behavior
+    # when freecad is run in console/gui modes. shape.optimalBoundingBox always produces a tight
+    # bounding box. I am tentatively using parameters useTriangulation=False and
+    # useShapeTolerance=False, but I don't think it's important here.
+    bb = shape.optimalBoundingBox(False, False)
+
+    loc = Vector(bb.Center.x, bb.Center.y, bb.ZMin)
     c = Part.makeCircle(10, loc)
     return c
 
@@ -509,40 +520,6 @@ def findToolController(obj, proxy, name=None):
     return tc
 
 
-def findParentJob(obj):
-    """retrieves a parent job object for an operation or other Path object"""
-    Path.Log.track()
-
-    jobModule = "Path.Main.Job"
-    if getattr(obj, "Proxy", None) and obj.Proxy.__module__ == jobModule:
-        return obj
-
-    # we need to traverse the document tree in reverse order:
-    #
-    #    Job <- Operations <- Dressup <- Operation
-    #        <- Model <- Body
-    #        <- Stock <- Body
-    #        <- SetupSheet
-    #        <- Tools <- ToolController
-
-    for i in obj.InList:
-        if (
-            getattr(i, "Proxy", None)
-            and i.Proxy.__module__ == jobModule
-            and obj in [i.Operations, i.Model, i.Stock, i.SetupSheet, i.Tools]
-        ):
-            return i
-
-        if (i.isDerivedFrom("App::DocumentObjectGroup") and obj in i.Group) or (
-            i.isDerivedFrom("Path::Feature") and obj == getattr(i, "Base", None)
-        ):
-            grandParent = findParentJob(i)
-            if grandParent is not None:
-                return grandParent
-
-    return None
-
-
 def jobInstances():
     """jobInstances() ... Return all Jobs in the current active document."""
     if doc := FreeCAD.ActiveDocument:
@@ -573,7 +550,7 @@ def addToJob(obj, jobname=None):
         if len(jobs) == 1:
             job = jobs[0]
         else:
-            Path.Log.error(translate("Path", "Didn't find job {}".format(jobname)))
+            Path.Log.error(translate("Path", "Didn't find job {0}").format(jobname))
             return None
     else:
         jobs = GetJobs()
@@ -587,6 +564,35 @@ def addToJob(obj, jobname=None):
     if obj and job:
         job.Proxy.addOperation(obj)
     return job
+
+
+def getOperations(obj, addGroups=False):
+    """getOperations() ... returns all operations from job or group, includes sub groups
+    addGroups: returns list with group objects"""
+
+    def getOpsFromGroup(group):
+        operations = []
+        for candidate in group.Group:
+            if hasattr(candidate, "Group"):
+                if addGroups:
+                    operations.append(candidate)
+                operations.extend(getOpsFromGroup(candidate))
+            elif hasattr(candidate, "Path"):
+                operations.append(candidate)
+        return operations
+
+    if "mock" in type(obj).__name__.casefold():
+        return obj.Operations.Group if obj.Operations else None  # workaround for mock
+
+    if not hasattr(obj, "Group"):
+        return []
+
+    if hasattr(obj, "Proxy") and type(obj.Proxy).__name__ == "ObjectJob":
+        group = obj.Operations
+    else:
+        group = obj
+
+    return getOpsFromGroup(group)
 
 
 def sort_locations(locations, keys, attractors=None):

@@ -152,6 +152,11 @@ StdCmdOpen::StdCmdOpen()
 void StdCmdOpen::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    const bool showFCBakExtension = App::GetApplication()
+                                        .GetParameterGroupByPath(
+                                            "User parameter:BaseApp/Preferences/Document"
+                                        )
+                                        ->GetBool("ShowFCBakExtension", true);
 
     // fill the list of registered endings
     FileDialog::FilterList formatList;
@@ -162,7 +167,11 @@ void StdCmdOpen::activated(int iMsg)
     for (const auto& type : filetypes) {
         allSupportedFormats.patterns.append(QStringLiteral("*.") + QString::fromStdString(type));
     }
-    allSupportedFormats.patterns.append("*.FCBak");
+
+    if (showFCBakExtension) {
+        allSupportedFormats.patterns.append("*.FCBak");
+    }
+
     formatList.append(allSupportedFormats);
 
     const auto importFilters = App::GetApplication().getImportFilters();
@@ -172,8 +181,10 @@ void StdCmdOpen::activated(int iMsg)
         if (const auto fc = it->first.find("*.FCStd"); fc != std::string::npos) {
             fcstdIt = it;
             QString fcstdFilter = QString::fromStdString(it->first);
-            if (!fcstdFilter.contains(QStringLiteral("*.FCBak"), Qt::CaseInsensitive)) {
-                fcstdFilter.replace(")", QStringLiteral(" *.FCBak)"));
+            if (showFCBakExtension) {
+                if (!fcstdFilter.contains(QStringLiteral("*.FCBak"), Qt::CaseInsensitive)) {
+                    fcstdFilter.replace(")", QStringLiteral(" *.FCBak)"));
+                }
             }
             formatList.append(FileDialog::Filter::fromFilterString(fcstdFilter));
             break;
@@ -610,7 +621,7 @@ void StdCmdExport::activated(int iMsg)
     );
     if (!filename.isEmpty()) {
         const auto& selectedFilter = filterList[selectedFilterIndex];
-        hPath->SetASCII("FileExportFilter", selectedFilter.name.toLatin1().constData());
+        hPath->SetASCII("FileExportFilter", selectedFilter.name.toUtf8());
 
         SelectModule::Dict dict
             = SelectModule::exportHandler(filename, selectedFilter.toFilterString());
@@ -1678,10 +1689,10 @@ void StdCmdDelete::activated(int iMsg)
                             autoDeletion = false;
                             QString label;
                             if (parent->getDocument() != obj->getDocument()) {
-                                label = QLatin1String(parent->getFullName().c_str());
+                                label = QString::fromUtf8(parent->getFullName().c_str());
                             }
                             else {
-                                label = QLatin1String(parent->getNameInDocument());
+                                label = QString::fromUtf8(parent->getNameInDocument());
                             }
                             if (parent->Label.getStrValue() != parent->getNameInDocument()) {
                                 label += QStringLiteral(" (%1)").arg(
@@ -1765,7 +1776,7 @@ void StdCmdDelete::activated(int iMsg)
         QMessageBox::critical(
             getMainWindow(),
             QObject::tr("Delete Failed"),
-            QString::fromLatin1(e.what())
+            QString::fromUtf8(e.what())
         );
         e.reportException();
         App::GetApplication().abortTransaction(tid);
@@ -2440,7 +2451,7 @@ protected:
             QMessageBox::critical(
                 getMainWindow(),
                 QObject::tr("Failed to paste expressions"),
-                QString::fromLatin1(e.what())
+                QString::fromUtf8(e.what())
             );
             e.reportException();
         }

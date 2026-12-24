@@ -27,6 +27,7 @@ __title__ = "Objects FEM unit tests"
 __author__ = "Bernd Hahnebach"
 __url__ = "https://www.freecad.org"
 
+import importlib.util
 import sys
 import unittest
 from os.path import join
@@ -36,6 +37,13 @@ import FreeCAD
 import ObjectsFem
 from . import support_utils as testtools
 from .support_utils import fcc_print
+
+try:
+    import pyNastran
+except ImportError:
+    pynastran_available = False
+else:
+    pynastran_available = True
 
 
 class TestObjectCreate(unittest.TestCase):
@@ -72,6 +80,8 @@ class TestObjectCreate(unittest.TestCase):
         # if FEM VTK post processing is disabled, we are not able to create VTK post objects
         vtk_objects_used = "BUILD_FEM_VTK" in FreeCAD.__cmake__
         count_defmake = testtools.get_defmake_count(vtk_objects_used)
+        if not pynastran_available:
+            count_defmake -= 1  # Mystran requires pyNastran
 
         # TODO if the children are added to the analysis, they show up twice on Tree
         # thus they are not added to the analysis group ATM
@@ -87,7 +97,10 @@ class TestObjectCreate(unittest.TestCase):
         subtraction = 22
         if vtk_objects_used:
             subtraction += 12
-            if not ("BUILD_FEM_VTK_PYTHON" in FreeCAD.__cmake__):
+            if not (
+                "BUILD_FEM_VTK_PYTHON" in FreeCAD.__cmake__
+                and importlib.util.find_spec("vtkmodules") is not None
+            ):
                 # remove the 3 data visualization objects that would be in the Analysis
                 # if they would be available (Lineplot, histogram, table)
                 subtraction += 3
@@ -97,7 +110,10 @@ class TestObjectCreate(unittest.TestCase):
         # if vtk used, but python API is not available, the vtk python based objects "def make" functions
         # have been counted, but will not be executed to create objects
         failed = 0
-        if vtk_objects_used and not ("BUILD_FEM_VTK_PYTHON" in FreeCAD.__cmake__):
+        if vtk_objects_used and not (
+            "BUILD_FEM_VTK_PYTHON" in FreeCAD.__cmake__
+            and importlib.util.find_spec("vtkmodules") is not None
+        ):
             # the 7 objects also counted in subtraction, +3 additional objects that are
             # added directly to the analysis
             failed += 10
@@ -1280,7 +1296,10 @@ def create_all_fem_objects_doc(doc):
         ObjectsFem.makePostVtkFilterCutFunction(doc, vres)
         ObjectsFem.makePostVtkFilterWarp(doc, vres)
         ObjectsFem.makePostVtkFilterContours(doc, vres)
-        if "BUILD_FEM_VTK_PYTHON" in FreeCAD.__cmake__:
+        if (
+            "BUILD_FEM_VTK_PYTHON" in FreeCAD.__cmake__
+            and importlib.util.find_spec("vtkmodules") is not None
+        ):
             ObjectsFem.makePostFilterGlyph(doc, vres)
 
             # data extraction objects
@@ -1299,7 +1318,8 @@ def create_all_fem_objects_doc(doc):
     analysis.addObject(ObjectsFem.makeSolverCalculiXCcxTools(doc))
     analysis.addObject(ObjectsFem.makeSolverCalculiX(doc))
     sol = analysis.addObject(ObjectsFem.makeSolverElmer(doc))[0]
-    analysis.addObject(ObjectsFem.makeSolverMystran(doc))
+    if pynastran_available:
+        analysis.addObject(ObjectsFem.makeSolverMystran(doc))
     analysis.addObject(ObjectsFem.makeSolverZ88(doc))
 
     ObjectsFem.makeEquationDeformation(doc, sol)

@@ -2618,7 +2618,7 @@ void runEventLoop(GUISingleApplication& mainApp)
 }
 }  // namespace
 
-void Application::runApplication()
+void Application::runApplication(App::ProcessArguments& arguments)
 {
     StartupProcess::setupApplication();
 
@@ -2650,8 +2650,7 @@ void Application::runApplication()
     // A new QApplication
     Base::Console().log("Init: Creating Gui::Application and QApplication\n");
 
-    int argc = App::Application::GetARGC();
-    GUISingleApplication mainApp(argc, App::Application::GetARGV());
+    GUISingleApplication mainApp(arguments.argc(), arguments.argv());
 
 #if (COIN_MAJOR_VERSION * 100 + COIN_MINOR_VERSION * 10 + COIN_MICRO_VERSION < 406) \
     && (defined(FC_OS_LINUX) || defined(FC_OS_BSD))
@@ -2772,6 +2771,9 @@ void Application::setStatus(Status pos, bool on)
 
 void Application::setStyleSheet(const QString& qssFile, bool tiledBackground)
 {
+    // Warning: any use of setStyleSheet will stop propagation of the system palette
+    // Breaking the light/dark switch from the system and themes from it.
+
     Gui::MainWindow* mw = getMainWindow();
     auto mdi = mw->findChild<QMdiArea*>();
     mdi->setProperty("showImage", tiledBackground);
@@ -2854,8 +2856,8 @@ void Application::setStyleSheet(const QString& qssFile, bool tiledBackground)
                 QLabel l1, l2;
                 l2.setProperty("haslink", QByteArray("true"));
 
-                l1.show();
-                l2.show();
+                l1.ensurePolished();
+                l2.ensurePolished();
                 QColor text = l1.palette().color(QPalette::Text);
                 QColor link = l2.palette().color(QPalette::Text);
 
@@ -2869,13 +2871,13 @@ void Application::setStyleSheet(const QString& qssFile, bool tiledBackground)
     }
     else {
         if (tiledBackground) {
-            qApp->setStyleSheet(defaultStyleSheet);
+            qApp->setStyleSheet(QString());
             ActionStyleEvent e(ActionStyleEvent::Restore);
             qApp->sendEvent(getMainWindow(), &e);
             mdi->setBackground(QPixmap(QLatin1String("images:background.png")));
         }
         else {
-            qApp->setStyleSheet(defaultStyleSheet);
+            qApp->setStyleSheet(QString());
             ActionStyleEvent e(ActionStyleEvent::Restore);
             qApp->sendEvent(getMainWindow(), &e);
             mdi->setBackground(QBrush(QColor(160, 160, 160)));

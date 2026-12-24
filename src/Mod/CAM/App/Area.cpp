@@ -1,25 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-/****************************************************************************
- *   Copyright (c) 2017 Zheng Lei (realthunder) <realthunder.dev@gmail.com> *
- *                                                                          *
- *   This file is part of the FreeCAD CAx development system.               *
- *                                                                          *
- *   This library is free software; you can redistribute it and/or          *
- *   modify it under the terms of the GNU Library General Public            *
- *   License as published by the Free Software Foundation; either           *
- *   version 2 of the License, or (at your option) any later version.       *
- *                                                                          *
- *   This library  is distributed in the hope that it will be useful,       *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of         *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the          *
- *   GNU Library General Public License for more details.                   *
- *                                                                          *
- *   You should have received a copy of the GNU Library General Public      *
- *   License along with this library; see the file COPYING.LIB. If not,     *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,          *
- *   Suite 330, Boston, MA  02111-1307, USA                                 *
- *                                                                          *
- ****************************************************************************/
+// SPDX-FileCopyrightText: 2017 Zheng Lei
+// SPDX-FileNotice: Part of the FreeCAD project.
+
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 
 // From Boost 1.75 on the geometry component requires C++14
@@ -427,7 +425,18 @@ void Area::addWire(CArea& area, const TopoDS_Wire& wire, const gp_Trsf* trsf, do
         const TopoDS_Edge& edge = TopoDS::Edge(xp.Current());
         BRepAdaptor_Curve curve(edge);
         bool reversed = (xp.Current().Orientation() == TopAbs_REVERSED);
-        p = curve.Value(reversed ? curve.FirstParameter() : curve.LastParameter());
+
+        // An OCC wire's edges are only guaranteed to meet within the vertex tolerance, but each
+        // CVertex implicitly starts exactly where the previous CVertex ends. Silently adjusting the
+        // start points of edges is often ok, but it has the potential to turn short arcs into
+        // nearly full circles. To avoid this, we check if the vertex is not exactly correct and add
+        // a bridge segment if it is needed.
+        const gp_Pnt pStart = curve.Value(reversed ? curve.LastParameter() : curve.FirstParameter());
+        if (!(ccurve.m_vertices.back().m_p == Point(pStart.X(), pStart.Y()))) {
+            ccurve.append(CVertex(Point(pStart.X(), pStart.Y())));
+        }
+
+        const gp_Pnt pEnd = curve.Value(reversed ? curve.FirstParameter() : curve.LastParameter());
 
         // Helper code for appending a discretized curve
         auto appendDiscretized = [&](const Adaptor3d_Curve& c) {
@@ -468,7 +477,7 @@ void Area::addWire(CArea& area, const TopoDS_Wire& wire, const gp_Trsf* trsf, do
 
         switch (curve.GetType()) {
             case GeomAbs_Line: {
-                ccurve.append(CVertex(Point(p.X(), p.Y())));
+                ccurve.append(CVertex(Point(pEnd.X(), pEnd.Y())));
                 break;
             }
 
@@ -493,7 +502,7 @@ void Area::addWire(CArea& area, const TopoDS_Wire& wire, const gp_Trsf* trsf, do
 
                 // Convert very short curves to single segments
                 if (GCPnts_AbscissaPoint::Length(curve) < Precision::Confusion()) {
-                    ccurve.append(CVertex(Point(p.X(), p.Y())));
+                    ccurve.append(CVertex(Point(pEnd.X(), pEnd.Y())));
                     break;
                 }
 
@@ -545,6 +554,12 @@ void Area::addWire(CArea& area, const TopoDS_Wire& wire, const gp_Trsf* trsf, do
                 break;
             }
         }
+    }
+
+    // If the wire is closed, detect the potential (vertex tolerance) gap between the end point and
+    // the start point and close it.
+    if (BRep_Tool::IsClosed(wire) && !ccurve.IsExactlyClosed()) {
+        ccurve.append(ccurve.m_vertices.front());
     }
 
     if (to_edges) {
@@ -654,6 +669,11 @@ private:
 
     void line(const Base::Vector3d& last, const Base::Vector3d& next)
     {
+        if (last.x == next.x && last.y == next.y) {
+            point(last.z < next.z ? last : next);
+            return;
+        }
+
         if (last.z <= maxZ && next.z <= maxZ) {
             Base::BoundBox2d segBox = {};
             segBox.Add({last.x, last.y});

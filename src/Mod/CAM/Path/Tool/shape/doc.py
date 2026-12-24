@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2025 Samuel Abels
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2025 Samuel Abels <knipknap@gmail.com>                  *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 import Path
@@ -160,6 +158,16 @@ def restore_doc_state(state):
             FreeCADGui.Selection.addSelection(doc_name, sel.Name)
 
 
+def close_temporary_doc(doc, schema):
+    """
+    Closes doc, a document opened for a moment, with the unit schema from
+    before it opened back in effect: opening it switched to its own units, and
+    closing it shows the task panel underneath again in the units in effect.
+    """
+    FreeCAD.Units.setSchema(schema)
+    FreeCAD.closeDocument(doc.Name)
+
+
 class ShapeDocFromBytes:
     """
     Context manager to create and manage a temporary FreeCAD document,
@@ -184,6 +192,7 @@ class ShapeDocFromBytes:
         # is a hidden one.
         # So we need to restore the active document state at the end.
         self._old_state = get_doc_state()
+        self._schema = FreeCAD.Units.getSchema()
 
         # Open the document from the temporary file
         # Use a specific name to avoid clashes if multiple docs are open
@@ -198,7 +207,7 @@ class ShapeDocFromBytes:
         if self._doc:
             # Note that .closeDocument() is extremely slow; it takes
             # almost 400ms per document - much longer than opening!
-            FreeCAD.closeDocument(self._doc.Name)
+            close_temporary_doc(self._doc, self._schema)
             self._doc = None
 
         # Restore the original active document

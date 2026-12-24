@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 #include <gtest/gtest.h>
+#include <Base/CrashReporter/Writer.h>
 #define FC_OS_MACOSX 1
 #include "App/ProgramOptionsUtilities.h"
 
@@ -20,6 +21,11 @@ protected:
         tests::initApplication();
     }
 };
+
+TEST_F(ApplicationTest, crashReporterInstalled)
+{
+    EXPECT_FALSE(Base::CrashReporter::Writer::crashReportFilePath().empty());
+}
 
 TEST_F(ApplicationTest, fCustomSyntaxLookup)
 {
@@ -57,3 +63,18 @@ TEST_F(ApplicationTest, fCustomSyntaxEmptyIn)
     Spr exp {"", ""};
     EXPECT_EQ(res, exp);
 };
+
+TEST_F(ApplicationTest, processCmdLineFilesRunsCodeTooLongForAFileName)
+{
+    auto& config = App::Application::Config();
+    const auto savedConfig = config;
+    config["RunMode"] = "Cmd";
+    config["OpenFileCount"] = "1";
+    config["OpenFile0"] = "# " + std::string(300, 'x') + "\nprint('reached')";
+
+    App::Application::processCmdLineFiles();
+    const std::string runMode = config["RunMode"];
+    config = savedConfig;
+
+    EXPECT_EQ(runMode, "Exit");
+}

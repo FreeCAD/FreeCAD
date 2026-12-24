@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2018 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2018 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 __title__ = "FreeCAD Arch BuildingPart"
 __author__ = "Yorik van Havre"
@@ -928,6 +925,22 @@ class ViewProviderBuildingPart:
         elif prop == "Label":
             self.onChanged(obj.ViewObject, "ShowLabel")
 
+    def canAddToSceneGraph(self):
+        """
+        This function is called whenever a new 3D View is created.
+        We use it the ensure clipping is applied in new views.
+        """
+        self.refreshCutView(self.Object.ViewObject)
+        return True
+
+    def refreshCutView(self, vobj):
+        """
+        Forces a refresh of the SoClipPlane by toggling the CutView property.
+        """
+        if vobj and getattr(vobj, "CutView", False):
+            vobj.CutView = False
+            vobj.CutView = True
+
     def getColors(self, obj):
         "get the colors of objects inside this BuildingPart"
 
@@ -1046,46 +1059,10 @@ class ViewProviderBuildingPart:
                         ):
                             setattr(child.ViewObject, prop[8:], getattr(vobj, prop))
         elif prop in ["CutView", "CutMargin"]:
-            if (
-                hasattr(vobj, "CutView")
-                and FreeCADGui.ActiveDocument.ActiveView
-                and hasattr(FreeCADGui.ActiveDocument.ActiveView, "getSceneGraph")
-            ):
-                sg = FreeCADGui.ActiveDocument.ActiveView.getSceneGraph()
-                if vobj.CutView:
-                    from pivy import coin
+            if hasattr(vobj, "CutView") and hasattr(vobj, "CutMargin"):
+                from ArchSectionPlane import _handle_view_clipping
 
-                    if self.clip:
-                        sg.removeChild(self.clip)
-                        self.clip = None
-                    for o in Draft.get_group_contents(vobj.Object.Group, walls=True):
-                        if hasattr(o.ViewObject, "Lighting"):
-                            o.ViewObject.Lighting = "One side"
-                    self.clip = coin.SoClipPlane()
-                    self.clip.on.setValue(True)
-                    norm = vobj.Object.Placement.multVec(FreeCAD.Vector(0, 0, 1))
-                    mp = vobj.Object.Placement.Base
-                    mp = DraftVecUtils.project(mp, norm)
-                    dist = mp.Length  # - 0.1 # to not clip exactly on the section object
-                    norm = norm.negative()
-                    marg = 1
-                    if hasattr(vobj, "CutMargin"):
-                        marg = vobj.CutMargin.Value
-                    if mp.getAngle(norm) > 1:
-                        dist += marg
-                        dist = -dist
-                    else:
-                        dist -= marg
-                    plane = coin.SbPlane(coin.SbVec3f(norm.x, norm.y, norm.z), dist)
-                    self.clip.plane.setValue(plane)
-                    sg.insertChild(self.clip, 0)
-                else:
-                    if getattr(self, "clip", None):
-                        sg.removeChild(self.clip)
-                        self.clip = None
-                    for o in Draft.get_group_contents(vobj.Object.Group, walls=True):
-                        if hasattr(o.ViewObject, "Lighting"):
-                            o.ViewObject.Lighting = "Two side"
+                _handle_view_clipping(vobj, vobj.Object.Group)
         elif prop == "Visibility":
             # turn clipping off when turning the object off
             if hasattr(vobj, "Visibility") and not (vobj.Visibility) and hasattr(vobj, "CutView"):
@@ -1115,13 +1092,7 @@ class ViewProviderBuildingPart:
 
     def onDelete(self, vobj, subelements):
 
-        if self.clip:
-            sg = FreeCADGui.ActiveDocument.ActiveView.getSceneGraph()
-            sg.removeChild(self.clip)
-            self.clip = None
-        for o in Draft.get_group_contents(vobj.Object.Group, walls=True):
-            if hasattr(o.ViewObject, "Lighting"):
-                o.ViewObject.Lighting = "Two side"
+        vobj.CutView = False
         return True
 
     def setEdit(self, vobj, mode):
@@ -1221,7 +1192,8 @@ class ViewProviderBuildingPart:
         else:
             wp.align_to_selection()
             FreeCAD.Console.PrintMessage(
-                translate("Arch", f"Active working plane set to {self.Object.Label}") + "\n"
+                translate("Arch", "Active working plane set to {0}").format(self.Object.Label)
+                + "\n"
             )
 
     def writeCamera(self):

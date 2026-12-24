@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2014 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2014 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 __title__ = "FreeCAD IFC importer - Enhanced IfcOpenShell-only version"
 __author__ = ("Yorik van Havre", "Jonathan Wiedemann", "Bernd Hahnebach")
@@ -238,14 +235,7 @@ def insert(srcfile, docname, skip=[], only=[], root=None, preferences=None):
     #         ctx.Precision = ctx.Precision/100
 
     # Set default ifcopenshell options to work in brep mode
-    settings = geom.settings()
-    settings.set(settings.USE_BREP_DATA, True)
-    settings.set(settings.SEW_SHELLS, True)
-    settings.set(settings.USE_WORLD_COORDS, True)
-    if preferences["SEPARATE_OPENINGS"]:
-        settings.set(settings.DISABLE_OPENING_SUBTRACTIONS, True)
-    if preferences["SPLIT_LAYERS"] and hasattr(settings, "APPLY_LAYERSETS"):
-        settings.set(settings.APPLY_LAYERSETS, True)
+    settings = importIFCHelper.getGeomSettings(preferences)
 
     # build all needed tables
     if preferences["DEBUG"]:
@@ -874,95 +864,9 @@ def insert(srcfile, docname, skip=[], only=[], root=None, preferences=None):
 
             # handle properties
 
-            if psets:
-
-                if preferences["IMPORT_PROPERTIES"] and hasattr(obj, "IfcProperties"):
-
-                    # treat as spreadsheet (pref option)
-
-                    if isinstance(obj.IfcProperties, dict):
-
-                        # fix property type if needed
-
-                        obj.removeProperty("IfcProperties")
-                        obj.addProperty(
-                            "App::PropertyLink",
-                            "IfcProperties",
-                            "Component",
-                            "Stores IFC properties as a spreadsheet",
-                            locked=True,
-                        )
-
-                    ifc_spreadsheet = Arch.makeIfcSpreadsheet()
-                    n = 2
-                    for c in psets.keys():
-                        o = ifcfile[c]
-                        if preferences["DEBUG"]:
-                            print("propertyset Name", o.Name, type(o.Name))
-                        catname = o.Name
-                        for p in psets[c]:
-                            l = ifcfile[p]
-                            lname = l.Name
-                            if l.is_a("IfcPropertySingleValue"):
-                                if preferences["DEBUG"]:
-                                    print("property name", l.Name, type(l.Name))
-                                ifc_spreadsheet.set(str("A" + str(n)), catname)
-                                ifc_spreadsheet.set(str("B" + str(n)), lname)
-                                if l.NominalValue:
-                                    if preferences["DEBUG"]:
-                                        print(
-                                            "property NominalValue",
-                                            l.NominalValue.is_a(),
-                                            type(l.NominalValue.is_a()),
-                                        )
-                                        print(
-                                            "property NominalValue.wrappedValue",
-                                            l.NominalValue.wrappedValue,
-                                            type(l.NominalValue.wrappedValue),
-                                        )
-                                        # print("l.NominalValue.Unit",l.NominalValue.Unit,type(l.NominalValue.Unit))
-                                    ifc_spreadsheet.set(str("C" + str(n)), l.NominalValue.is_a())
-                                    if l.NominalValue.is_a() in [
-                                        "IfcLabel",
-                                        "IfcText",
-                                        "IfcIdentifier",
-                                        "IfcDescriptiveMeasure",
-                                    ]:
-                                        ifc_spreadsheet.set(
-                                            str("D" + str(n)),
-                                            "'" + str(l.NominalValue.wrappedValue),
-                                        )
-                                    else:
-                                        ifc_spreadsheet.set(
-                                            str("D" + str(n)), str(l.NominalValue.wrappedValue)
-                                        )
-                                    if hasattr(l.NominalValue, "Unit"):
-                                        ifc_spreadsheet.set(
-                                            str("E" + str(n)), str(l.NominalValue.Unit)
-                                        )
-                                n += 1
-                        obj.IfcProperties = ifc_spreadsheet
-
-                elif hasattr(obj, "IfcProperties") and isinstance(obj.IfcProperties, dict):
-
-                    # 0.18 behaviour: properties are saved as pset;;type;;value in IfcProperties
-
-                    d = obj.IfcProperties
-                    obj.IfcProperties = importIFCHelper.getIfcProperties(ifcfile, pid, psets, d)
-
-                elif hasattr(obj, "IfcData"):
-
-                    # 0.17: properties are saved as type(value) in IfcData
-
-                    a = obj.IfcData
-                    for c in psets.keys():
-                        for p in psets[c]:
-                            l = ifcfile[p]
-                            if l.is_a("IfcPropertySingleValue"):
-                                a[l.Name.encode("utf8")] = str(
-                                    l.NominalValue
-                                )  # no py3 support here
-                    obj.IfcData = a
+            if psets and hasattr(obj, "IfcProperties") and isinstance(obj.IfcProperties, dict):
+                d = obj.IfcProperties
+                obj.IfcProperties = importIFCHelper.getIfcProperties(ifcfile, pid, psets, d)
 
             # color
 
@@ -1055,7 +959,7 @@ def insert(srcfile, docname, skip=[], only=[], root=None, preferences=None):
                     obj.Shape = Part.makeCompound(compound)
         if structshapes:  # remaining Structural shapes
             obj = doc.addObject("Part::Feature", "UnclaimedStruct")
-            obj.Shape = Part.makeCompound(structshapes.values())
+            obj.Shape = Part.makeCompound(list(structshapes.values()))
 
         if preferences["DEBUG"]:
             print("done")

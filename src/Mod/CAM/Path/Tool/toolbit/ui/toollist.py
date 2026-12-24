@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2025 Samuel Abels
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2025 Samuel Abels <knipknap@gmail.com>                  *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """Widget for displaying a list of ToolBits using TwoLineTableCell."""
 
@@ -82,7 +80,9 @@ class ToolBitListWidget(QtGui.QListWidget):
         drag.exec_(QtCore.Qt.CopyAction | QtCore.Qt.MoveAction)
         Path.Log.debug("startDrag: Drag executed.")
 
-    def _create_toolbit_item(self, toolbit: ToolBit, tool_no: int | None = None):
+    def _create_toolbit_item(
+        self, toolbit: ToolBit, tool_no: int | None = None, store_badge: str | None = None
+    ):
         """
         Creates a QListWidgetItem and populates it with ToolBit data.
         """
@@ -101,6 +101,7 @@ class ToolBitListWidget(QtGui.QListWidget):
         cell.set_tool_no(final_tool_no)
         cell.set_upper_text(toolbit.label)
         cell.set_lower_text(toolbit.summary)
+        cell.set_store_badge(store_badge)
         cell.set_icon_from_shape(toolbit._tool_bit_shape)
 
         # Set the custom widget for the list item
@@ -112,7 +113,9 @@ class ToolBitListWidget(QtGui.QListWidget):
 
         return item
 
-    def add_toolbit(self, toolbit: ToolBit, tool_no: int | None = None):
+    def add_toolbit(
+        self, toolbit: ToolBit, tool_no: int | None = None, store_badge: str | None = None
+    ):
         """
         Adds a ToolBit to the list.
 
@@ -120,11 +123,19 @@ class ToolBitListWidget(QtGui.QListWidget):
             toolbit (ToolBit): The ToolBit object to add.
             tool_no (int | None): The tool number associated with the ToolBit,
                                   or None if not applicable.
+            store_badge (str | None): Name of the asset store to display as a
+                                      badge, or None for no badge.
         """
-        item = self._create_toolbit_item(toolbit, tool_no)
+        item = self._create_toolbit_item(toolbit, tool_no, store_badge)
         self.addItem(item)
 
-    def insert_toolbit(self, row: int, toolbit: ToolBit, tool_no: int | None = None):
+    def insert_toolbit(
+        self,
+        row: int,
+        toolbit: ToolBit,
+        tool_no: int | None = None,
+        store_badge: str | None = None,
+    ):
         """
         Inserts a ToolBit to the list at the specified row.
 
@@ -133,8 +144,10 @@ class ToolBitListWidget(QtGui.QListWidget):
             toolbit (ToolBit): The ToolBit object to add.
             tool_no (int | None): The tool number associated with the ToolBit,
                                   or None if not applicable.
+            store_badge (str | None): Name of the asset store to display as a
+                                      badge, or None for no badge.
         """
-        item = self._create_toolbit_item(toolbit, tool_no)
+        item = self._create_toolbit_item(toolbit, tool_no, store_badge)
         self.insertItem(row, item)
 
     def clear_list(self):
@@ -204,7 +217,9 @@ class CompactToolBitListWidget(ToolBitListWidget):
     CompactTwoLineTableCell widgets.
     """
 
-    def _create_toolbit_item(self, toolbit: ToolBit, tool_no: int | None = None):
+    def _create_toolbit_item(
+        self, toolbit: ToolBit, tool_no: int | None = None, store_badge: str | None = None
+    ):
         """
         Creates a QListWidgetItem and populates it with ToolBit data
         using CompactTwoLineTableCell.
@@ -223,6 +238,7 @@ class CompactToolBitListWidget(ToolBitListWidget):
         cell.set_tool_no(final_tool_no)
         cell.set_upper_text(toolbit.label)
         cell.set_lower_text(toolbit.summary)
+        cell.set_store_badge(store_badge)
         cell.set_icon_from_shape(toolbit._tool_bit_shape)
 
         # Set the custom widget for the list item

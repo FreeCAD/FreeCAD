@@ -1,25 +1,24 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2025 Samuel Abels
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2025 Samuel Abels <knipknap@gmail.com>                  *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
+
 import re
 from PySide import QtGui, QtCore
 import FreeCAD
@@ -46,6 +45,7 @@ class TwoLineTableCell(QtGui.QWidget):
         self.pocket = ""
         self.upper_text = ""
         self.lower_text = ""
+        self.store_badge = ""
         self.search_highlight = ""
 
         palette = self.palette()
@@ -60,6 +60,7 @@ class TwoLineTableCell(QtGui.QWidget):
         self.label_upper.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents)
 
         color = interpolate_colors(bg_color, fg_color, 0.8)
+        self._muted_color_name = color.name()
         style = "margin-bottom: 8px; color: {};".format(color.name())
         self.label_lower = QtGui.QLabel()
         self.label_lower.setStyleSheet(style)
@@ -112,7 +113,11 @@ class TwoLineTableCell(QtGui.QWidget):
         self.label_right.setText(text)
 
         text = self._highlight(self.upper_text)
-        self.label_upper.setText(f"<b>{text}</b>")
+        if self.store_badge:
+            badge = f' <font color="{self._muted_color_name}">[{self.store_badge}]</font>'
+        else:
+            badge = ""
+        self.label_upper.setText(f"<b>{text}</b>{badge}")
 
         text = self._highlight(self.lower_text)
         self.label_lower.setText(text)
@@ -128,6 +133,11 @@ class TwoLineTableCell(QtGui.QWidget):
 
     def set_upper_text(self, text):
         self.upper_text = text
+        self._update()
+
+    def set_store_badge(self, store_name):
+        """Shows which asset store the item resolves from ("" hides the badge)."""
+        self.store_badge = store_name or ""
         self._update()
 
     def set_lower_text(self, text):

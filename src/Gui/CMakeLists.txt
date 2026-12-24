@@ -117,6 +117,15 @@ else(MSVC)
     )
 endif(MSVC)
 
+if (APPLE)
+    find_library(COREFOUNDATION_LIBRARY CoreFoundation)
+    if (COREFOUNDATION_LIBRARY)
+        list(APPEND FreeCADGui_LIBS ${COREFOUNDATION_LIBRARY})
+    else()
+        message(SEND_ERROR "CoreFoundation not found. Please ensure you're building on macOS.")
+    endif()
+endif()
+
 if(BUILD_TRACY_FRAME_PROFILER)
     list(APPEND FreeCADGui_LIBS TracyClient)
 endif()
@@ -767,6 +776,8 @@ SOURCE_GROUP("Help" FILES ${Help_SRCS})
 
 # The i18n sources
 SET(Language_SRCS
+    Language/PseudoTranslator.cpp
+    Language/PseudoTranslator.h
     Language/Translator.cpp
     Language/Translator.h
 )

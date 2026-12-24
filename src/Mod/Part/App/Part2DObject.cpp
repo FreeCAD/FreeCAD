@@ -46,6 +46,7 @@
 #include "Part2DObject.h"
 #include "Part2DObjectPy.h"
 #include "Geometry.h"
+#include "BaseGeometry.h"
 
 
 using namespace Part;
@@ -115,7 +116,7 @@ bool Part2DObject::seekTrimPoints(
         return false;
     }
 
-    gp_Pln plane(gp_Pnt(0, 0, 0), gp_Dir(0, 0, 1));
+    gp_Pln plane = BaseGeometry::XY_PLANE;
 
     Standard_Boolean periodic = Standard_False;
     double period = 0;
@@ -162,7 +163,7 @@ bool Part2DObject::seekTrimPoints(
                 // #2463 Check for endpoints of secondarycurve on primary curve
                 // If the OCCT Intersector should detect endpoint tangency when trimming, then
                 // this is just a work-around until that bug is fixed.
-                // https://www.freecad.org/tracker/view.php?id=2463
+                // https://tracker.freecad.org/view.php?id=2463
                 // https://tracker.dev.opencascade.org/view.php?id=30217
                 if (geomlist[id]->isDerivedFrom<Part::GeomBoundedCurve>()) {
 

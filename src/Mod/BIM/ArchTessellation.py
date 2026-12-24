@@ -1,9 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-#
-# Copyright (c) 2026 Furgo
-#
-# This file is part of the FreeCAD BIM workbench.
-# You can find the full license text in the LICENSE file in the root directory.
+# SPDX-FileCopyrightText: 2026 Furgo
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 import Part
@@ -306,8 +320,9 @@ class Tessellator(ABC):
         Combines a substrate with an overlay of line geometry (joint centerlines or hatch lines).
 
         If ``thickness`` is positive, the substrate is extruded into a solid and the lines are
-        placed just above its top face. Otherwise the lines float just above the flat substrate.
-        In both cases a small Z offset is added to prevent Z-fighting in the viewport.
+        placed just above its top face and just below its bottom face. Otherwise the lines float
+        just above and below the flat substrate. In both cases a small Z offset is added to prevent
+        Z-fighting in the viewport.
 
         Parameters
         ----------
@@ -323,12 +338,18 @@ class Tessellator(ABC):
         Part.Compound
         """
         local_normal = FreeCAD.Vector(0, 0, 1)
+        lines_top = lines.copy()
+        lines_bottom = lines.copy()
+
         if thickness > 0:
             body = substrate.extrude(local_normal * thickness)
-            lines.translate(local_normal * (thickness + VIEWPORT_Z_OFFSET))
-            return Part.makeCompound([body, lines])
-        lines.translate(local_normal * VIEWPORT_Z_OFFSET)
-        return Part.makeCompound([substrate, lines])
+            lines_top.translate(local_normal * (thickness + VIEWPORT_Z_OFFSET))
+            lines_bottom.translate(local_normal * (-VIEWPORT_Z_OFFSET))
+            return Part.makeCompound([body, lines_top, lines_bottom])
+
+        lines_top.translate(local_normal * VIEWPORT_Z_OFFSET)
+        lines_bottom.translate(local_normal * (-VIEWPORT_Z_OFFSET))
+        return Part.makeCompound([substrate, lines_top, lines_bottom])
 
     @abstractmethod
     def _compute_local(self, substrate):

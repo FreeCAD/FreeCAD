@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2024 Julien Masnada
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2024 Julien Masnada <rostskadat@gmail.com>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """Helper functions that are used by SH3D importer."""
 
@@ -518,13 +515,16 @@ class SH3DImporter:
             if self.preferences["DEBUG_GEOMETRY"]:
                 _log(
                     translate(
-                        "BIM",
-                        f"Merging imported element '{id}' with existing element of type '{type(fc_object)}'",
-                    )
+                        "BIM", "Merging imported element '{0}' with existing element of type '{1}'"
+                    ).format(id, type(fc_object))
                 )
             return fc_object
         if self.preferences["DEBUG_GEOMETRY"]:
-            _log(translate("BIM", f"No element found with id '{id}' and type '{sh_type}'"))
+            _log(
+                translate("BIM", "No element found with id '{0}' and type '{1}'").format(
+                    id, sh_type
+                )
+            )
         return None
 
     def add_floor(self, floor):
@@ -3249,8 +3249,8 @@ class CameraHandler(BaseHandler):
         attribute = elm.get("attribute")
         if attribute != "storedCamera":
             _log(
-                translate(
-                    "BIM", f"Type of <{elm.tag}> #{i} is not supported: '{attribute}'. Skipping!"
+                translate("BIM", "Type of <{0}> #{1} is not supported: '{2}'. Skipping!").format(
+                    elm.tag, i, attribute
                 )
             )
             return

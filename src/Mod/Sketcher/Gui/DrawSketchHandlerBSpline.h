@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2022 Abdullah Tahiri
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2022 Abdullah Tahiri <abdullah.tahiri.yo@gmail.com>     *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #pragma once
 
@@ -255,7 +252,7 @@ private:
                                          .arg(QString::fromLatin1(controlpoints.c_str()))
                                          .arg(QString::fromLatin1(periodic ? "True" : "False"))
                                          .arg(myDegree);
-                    Gui::Command::runCommand(Gui::Command::Gui, cmdstr.toLatin1());
+                    Gui::Command::runCommand(Gui::Command::Gui, cmdstr.toUtf8());
                     // Adjust internal knots here (raise multiplicity)
                     // How this contributes to the final B-spline
                     if (controlpoints == controlpointses.front()) {
@@ -421,17 +418,19 @@ private:
     std::list<Gui::InputHint> getToolHints() const override
     {
         using State = std::pair<ConstructionMethod, SelectMode>;
-        using enum Gui::InputHint::UserInput;
 
         const Gui::InputHint switchModeHint {
             constructionMethod() == ConstructionMethod::ControlPoints
                 ? tr("%1 switch to knots")
                 : tr("%1 switch to control points"),
-            {KeyM}
+            {{Qt::Key_M}}
         };
-        const Gui::InputHint periodicHint {tr("%1 toggle periodic"), {KeyF}};
-        const Gui::InputHint undoHint {tr("%1 undo last point"), {KeyR}};
-        const Gui::InputHint degreeHint {tr("%1/%2 increase/decrease degree"), {KeyU, KeyJ}};
+        const Gui::InputHint periodicHint {tr("%1 toggle periodic"), {{Qt::Key_F}}};
+        const Gui::InputHint undoHint {tr("%1 undo last point"), {{Qt::Key_R}}};
+        const Gui::InputHint degreeHint {
+            tr("%1/%2 increase/decrease degree"),
+            {{Qt::Key_U}, {Qt::Key_J}}
+        };
 
         return Gui::lookupHints<State>(
             {constructionMethod(), state()},
@@ -440,7 +439,7 @@ private:
                 {.state = {ConstructionMethod::ControlPoints, SelectMode::SeekFirst},
                  .hints =
                      {
-                         {tr("%1 pick first control point"), {MouseLeft}},
+                         {tr("%1 pick first control point"), {{Gui::MouseInput::MouseLeft}}},
                          switchModeHint,
                          periodicHint,
                          degreeHint,
@@ -448,8 +447,8 @@ private:
                 {.state = {ConstructionMethod::ControlPoints, SelectMode::SeekSecond},
                  .hints =
                      {
-                         {tr("%1 pick next point"), {MouseLeft}},
-                         {tr("%1 finish"), {MouseRight}},
+                         {tr("%1 pick next point"), {{Gui::MouseInput::MouseLeft}}},
+                         {tr("%1 finish"), {{Gui::MouseInput::MouseRight}}},
                          switchModeHint,
                          periodicHint,
                          undoHint,
@@ -460,15 +459,15 @@ private:
                 {.state = {ConstructionMethod::Knots, SelectMode::SeekFirst},
                  .hints =
                      {
-                         {tr("%1 pick first knot"), {MouseLeft}},
+                         {tr("%1 pick first knot"), {{Gui::MouseInput::MouseLeft}}},
                          switchModeHint,
                          periodicHint,
                      }},
                 {.state = {ConstructionMethod::Knots, SelectMode::SeekSecond},
                  .hints =
                      {
-                         {tr("%1 pick next point"), {MouseLeft}},
-                         {tr("%1 finish"), {MouseRight}},
+                         {tr("%1 pick next point"), {{Gui::MouseInput::MouseLeft}}},
+                         {tr("%1 finish"), {{Gui::MouseInput::MouseRight}}},
                          switchModeHint,
                          periodicHint,
                          undoHint,

@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2011 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2011 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 __title__ = "FreeCAD Arch Component"
 __author__ = "Yorik van Havre"
@@ -1435,7 +1432,9 @@ class AreaCalculator:
                     projectedArea = Part.Face(wires).Area
             except Part.OCCError:
                 FreeCAD.Console.PrintWarning(
-                    translate("Arch", f"Could not project face{face_name} from {self.obj.Label}\n")
+                    translate("Arch", "Could not project face{0} from {1}\n").format(
+                        face_name, self.obj.Label
+                    )
                 )
                 return False
 
@@ -1446,9 +1445,8 @@ class AreaCalculator:
             FreeCAD.Console.PrintWarning(
                 translate(
                     "Arch",
-                    f"Could not determine if face{face_name} from {self.obj.Label}"
-                    " is vertical: normalAt() failed\n",
-                )
+                    "Could not determine if face{0} from {1} is vertical: normalAt() failed\n",
+                ).format(face_name, self.obj.Label)
             )
             return False
 
@@ -1535,9 +1533,9 @@ class AreaCalculator:
                         FreeCAD.Console.PrintWarning(
                             translate(
                                 "Arch",
-                                f"Error computing areas for {self.obj.Label}: unable to project "
+                                "Error computing areas for {0}: unable to project "
                                 "non-planar faces with holes. Area values will be reset to 0.\n",
-                            )
+                            ).format(self.obj.Label)
                         )
                         self.resetAreas()
                         return
@@ -1562,10 +1560,10 @@ class AreaCalculator:
                 FreeCAD.Console.PrintWarning(
                     translate(
                         "Arch",
-                        f"Error computing areas for {self.obj.Label}: unable to project or "
-                        f"make face with normal {face.normalAt(0, 0)}. "
+                        "Error computing areas for {0}: unable to project or "
+                        "make face with normal {1}. "
                         "Area values will be reset to 0.\n",
-                    )
+                    ).format(self.obj.Label, face.normalAt(0, 0))
                 )
                 self.resetAreas()
                 return
@@ -1583,9 +1581,9 @@ class AreaCalculator:
                 FreeCAD.Console.PrintWarning(
                     translate(
                         "Arch",
-                        f"Error computing areas for {self.obj.Label}: unable to combine "
+                        "Error computing areas for {0}: unable to combine "
                         "projected horizontal faces. Area values will be reset to 0.\n",
-                    )
+                    ).format(self.obj.Label)
                 )
                 self.resetAreas()
                 return

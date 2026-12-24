@@ -63,6 +63,7 @@ from Path.Base.Generator import (
     surface_postprocess,
     surface_waterline,
 )
+from Path.Tool.shape import ToolBitShape
 
 Part = LazyLoader("Part", globals(), "Part")
 
@@ -611,16 +612,6 @@ class ObjectSurface(PathOp.ObjectOp):
                     "Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter",
                 ),
             ),
-            (
-                "App::PropertyBool",
-                "EnforceGeofence",
-                "AdaptivePatternSettings",
-                QT_TRANSLATE_NOOP(
-                    "App::Property",
-                    "WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. "
-                    "This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.",
-                ),
-            ),
         ]
 
     @classmethod
@@ -756,7 +747,6 @@ class ObjectSurface(PathOp.ObjectOp):
             "FinishingProfile": True,
             "HelixMaxRampAngle": 3.00,
             "HelixMaxDiameterPercent": 75,
-            "EnforceGeofence": True,
         }
 
         return defaults
@@ -839,7 +829,6 @@ class ObjectSurface(PathOp.ObjectOp):
         obj.setEditorMode("FinishingProfile", C)
         obj.setEditorMode("HelixMaxRampAngle", C)
         obj.setEditorMode("HelixMaxDiameterPercent", C)
-        obj.setEditorMode("EnforceGeofence", C)
 
         # Apply Visibility to Mesh/OCL Group (D)
         obj.setEditorMode("AngularDeflection", D)
@@ -1285,7 +1274,10 @@ class ObjectSurface(PathOp.ObjectOp):
             cutting_faces = [bb_face]
 
         if bb_face is None:
-            Path.Log.error("Could not determine the operation boundary face.")
+            Path.Log.error(
+                "Could not generate the operation boundary. "
+                "Check the Base Geometry selection and the Boundary Adjustment value."
+            )
             return []
 
         # Determine the bounding box
@@ -1416,7 +1408,7 @@ class ObjectSurface(PathOp.ObjectOp):
 
         return cmds
 
-    def _executeZLevelHybrid(self, obj, job, shape, bb_face, tool_params):
+    def _executeZLevelHybrid(self, obj, job, shape, bb_face, tool_params, is_triangulated=False):
         """Execute the Z-Level Hybrid strategy (no OCL required).
 
         A high-precision geometric finishing strategy that operates directly on
@@ -1428,9 +1420,10 @@ class ObjectSurface(PathOp.ObjectOp):
         2. Data preparation
         3. Generate mask for Fill selected holes feature
         4. Generate master boundary (TrimFace) and stable background pool.
-        5. Categorize depths, reconciling standard steps with physical model floors.
-        6. Dispatch to surface_zlevel generator for C++ accelerated geometry stacking.
-        7. Convert the resulting geometry stack into optimized G-code Path commands.
+        5. Generate real stock outline for Adaptive2d.
+        6. Categorize depths, reconciling standard steps with physical model floors.
+        7. Dispatch to surface_zlevel generator for C++ accelerated geometry stacking.
+        8. Convert the resulting geometry stack into optimized G-code Path commands.
         """
         from Path.Base.Generator import surface_zlevel
 
@@ -1439,7 +1432,7 @@ class ObjectSurface(PathOp.ObjectOp):
         radius = tool_diam / 2.0
         shape_type = tool_params.get("tool_type") or ""
         c_rad = tool_params.get("corner_radius", 0.0)
-        is_3d = shape_type in ("ballend", "bullnose")
+        is_3d = shape_type == "bullnose" or ToolBitShape.is_ball_end(shape_type)
 
         if tool_diam == 0.0 or (not is_3d and "endmill" not in shape_type):
             Path.Log.error(
@@ -1453,7 +1446,6 @@ class ObjectSurface(PathOp.ObjectOp):
         fill_holes_masks = []
 
         is_adaptive = getattr(obj, "CutPatternZLevel", "None") == "Adaptive"
-        enforce_goefence = getattr(obj, "EnforceGeofence", True)
         fill_selected_holes = getattr(obj, "FillSelectedHoles", False)
         clear_planar_only = getattr(obj, "ClearPlanarOnly", True)
         ignore_outer = getattr(obj, "IgnoreOuter", False)
@@ -1521,16 +1513,33 @@ class ObjectSurface(PathOp.ObjectOp):
 
         trim_face = surface_zlevel.getTrimFace(border_face, bb_face, wpc)
 
-        # 5. Depth categorization
+        # 5. Real stock outline for Adaptive2d (see _resolve_adaptive_stock).
+        stock_face = None
+        if is_adaptive:
+            try:
+                stock_face = surface_common.create_boundary_face(self.stock.Shape.Faces, -0.02)
+            except Exception as e:
+                Path.Log.warning(f"Adaptive: could not build the stock outline: {e}")
+
+            if stock_face is not None:
+                valid, reason = surface_zlevel.validate_stock_outline(
+                    stock_face, self.stock.Shape.BoundBox, shape.BoundBox
+                )
+                if not valid:
+                    Path.Log.warning(f"Adaptive: stock outline rejected — {reason}.")
+                    stock_face = None
+
+        # 6. Depth categorization
         cat_steps = surface_zlevel.categorize_floor_steps(
             shape_copy,
             obj.StartDepth.Value,
             obj.FinalDepth.Value,
             obj.StepDown.Value,
             clear_planar_only,
+            is_triangulated,
         )
 
-        # 6. Generate Geometry Stack
+        # 7. Generate Geometry Stack
         wl_data = surface_zlevel.zlevel_hybrid_stack(
             shape,
             cat_steps,
@@ -1545,7 +1554,7 @@ class ObjectSurface(PathOp.ObjectOp):
             start_z=obj.StartDepth.Value,
         )
 
-        # 7. Convert to G-Code
+        # 8. Convert to G-Code
         cmds = surface_zlevel.zlevel_hybrid_to_gcode(
             wl_data,
             feed_params,
@@ -1559,29 +1568,38 @@ class ObjectSurface(PathOp.ObjectOp):
             is_adaptive,
             adaptive_params,
             bb_face,
-            enforce_goefence,
+            stock_face,
         )
 
         return cmds
 
-    def _prepare_geometry(self):
+    def _prepare_geometry(self, optimize_stl):
         """
         Resolves the model bodies into one working shape, used
         throughout opExecute for boundary and STL generation.
 
         Multiple bodies are fused into a single continuous solid where
         possible, falling back to a plain Compound if the fuse itself
-        fails. Vertical faces are excluded up front — Surface Scan,
-        Waterline, and Z-Level all treat them as irrelevant for boundary
-        and mesh purposes, so there's no reason to carry them further
-        into the pipeline.
+        fails. Fused results are refined with removeSplitter() to merge
+        the seams left by the fuse.
+
+        Vertical faces are excluded up front — Surface Scan, Waterline,
+        and Z-Level all treat them as irrelevant for boundary and mesh
+        purposes. This filtering is skipped for triangulated (mesh-derived)
+        models, and when STL optimization is off.
+
+        Args:
+            optimize_stl (bool): The requested STL optimization setting.
 
         Returns:
-            tuple: (base_objs, model_shape, model_faces, optimized_shape),
-                or None if there is no valid geometry to machine.
+            tuple: (model_shape, model_faces, optimized_shape,
+                optimize_stl, is_triangulated), or None if there is no
+                valid geometry to machine. For triangulated models and
+                when STL optimization is off, model_faces is None and
+                optimized_shape is model_shape.
         """
 
-        # Self.model / self.stock are provided by the base
+        # self.model / self.stock are provided by the base
         # class and are already in the working frame when a 3+2 workplane
         # rotation is active (see ObjectOp.execute); never read JOB.Model or
         # JOB.Stock directly here or the rotation would be silently bypassed.
@@ -1624,12 +1642,21 @@ class ObjectSurface(PathOp.ObjectOp):
             Path.Log.error("No valid shapes found to machine.")
             return None
 
+        # Mesh-derived shapes are made of thousands of small planar triangles
+        is_triangulated = surface_common._is_triangulated_mesh(model_shape.Faces)
+
+        if is_triangulated or not optimize_stl:
+            # Nothing to filter: meshes have no meaningful vertical faces, and
+            # without STL optimization the full model is meshed
+            return model_shape, None, model_shape, optimize_stl, is_triangulated
+
+        # Drop vertical faces; they don't contribute to the boundary or the STL mesh
         model_faces = surface_common._filter_vertical(model_shape.Faces)
         optimized_shape = (
             model_faces[0] if len(model_faces) == 1 else Part.makeCompound(model_faces)
         )
 
-        return base_objs, model_shape, model_faces, optimized_shape
+        return model_shape, model_faces, optimized_shape, optimize_stl, is_triangulated
 
     def opExecute(self, obj):
         """Main execution method for Planar Surface operation.
@@ -1640,13 +1667,16 @@ class ObjectSurface(PathOp.ObjectOp):
         1.  Universal Setup: Initializes the Job, applies property limits, updates
             depths from the Base geometry, and extracts core parameters like the
             strategy and tool information. This phase runs for all strategies.
-        2.  Data Preparation: Intelligently prepares only the necessary geometric
+        2.  Geometry Preparation: Resolves the model bodies into one working shape
+            (see _prepare_geometry), detects triangulated models and 3+2 operations,
+            and decides whether shape and STL optimization applies.
+        3.  Data Preparation: Intelligently prepares only the necessary geometric
             data (STL meshes, OCL cutters, boundary boxes) based on the specific
             requirements of the selected strategy.
-        3.  Strategy Dispatch: A simple, clean router that calls the appropriate
+        4.  Strategy Dispatch: A simple, clean router that calls the appropriate
             backend execution function (e.g., _executeSurfaceScan, _executeWaterline)
             and passes it the prepared data.
-        4.  G-Code Finalization: Assembles the final command list by prepending
+        5.  G-Code Finalization: Assembles the final command list by prepending
             standard headers and startup moves to the commands returned by the
             strategy function.
         """
@@ -1680,11 +1710,6 @@ class ObjectSurface(PathOp.ObjectOp):
         is_surface_scan = strategy == "SurfaceScan"
         is_waterline = strategy == "Waterline"
         is_zlevel = strategy == "ZLevelHybrid"
-        # NOTE: Temporarily disable optimization and CPP tessellation for 3+2 axis operations
-        # Keyed on the rotation, not on the frame: a work plane that only
-        # moves the origin transforms geometry too, but is not a 3+2 setup.
-        is_three_plus_two = getattr(self, "_geometry_rotation", None)
-        use_cpp = True
 
         # Geometry & Generation Requirements
         needs_face_selection = is_surface_scan
@@ -1699,6 +1724,8 @@ class ObjectSurface(PathOp.ObjectOp):
 
         # STL Mesh optimization
         optimize_stl = getattr(obj, "OptimizeMeshConversion", True)
+        # Disable C++ tessellation for Waterline if Mesh optimization is disabled
+        use_cpp = not is_waterline if not optimize_stl else True
         stl_filter_adj = boundary_adjustment
 
         if needs_stl and getattr(obj, "LeadInOut", False):
@@ -1712,17 +1739,18 @@ class ObjectSurface(PathOp.ObjectOp):
             tool_params["length_offset"] = op_depth + tool_params["edge_height"]
 
         # Geometry preperation
-        geometry = self._prepare_geometry()
+        geometry = self._prepare_geometry(
+            optimize_stl,
+        )
         if geometry is None:
             return
-        base_objs, model_shape, model_faces, optimized_shape = geometry
-
-        # NOTE: Temporarily disable the model optimization on 3+2 axis operations
-        if is_three_plus_two:
-            use_cpp = not is_waterline  # Disable C++ tessellation for Waterline
-            model_faces = None
-            optimized_shape = model_shape
-            optimize_stl = False
+        (
+            model_shape,
+            model_faces,
+            optimized_shape,
+            optimize_stl,
+            is_triangulated,
+        ) = geometry
 
         # Split selected features
         if needs_face_selection:
@@ -1758,8 +1786,9 @@ class ObjectSurface(PathOp.ObjectOp):
                 bb_face = surface_common.create_boundary_face(
                     model_shape.Faces,
                     offset,
-                    avoids=False,
-                    compound=optimized_shape if optimize_stl else False,
+                    outline=True,
+                    compound=optimized_shape,
+                    is_triangulated=is_triangulated,
                 )
 
         # Avoid Faces processing
@@ -1813,7 +1842,7 @@ class ObjectSurface(PathOp.ObjectOp):
             stl, safe_stl = surface_mesh.generate_stl(
                 model_shape=optimized_shape,
                 model_faces=model_faces,
-                base_objs=base_objs,
+                base_objs=self.model,
                 optimize_stl=optimize_stl,
                 strategy=strategy,
                 stl_faces=stl_faces,
@@ -1875,9 +1904,11 @@ class ObjectSurface(PathOp.ObjectOp):
                 obj, JOB, stl, safe_stl, cutter, tool_diam, bb_face, avoid_boundary, cutting_faces
             )
         elif strategy == "Waterline":
-            cmds = self._executeWaterline(obj, JOB, stl, cutter, tool_diam, is_adaptive=is_adaptive)
+            cmds = self._executeWaterline(obj, JOB, stl, cutter, tool_diam, is_adaptive)
         elif strategy == "ZLevelHybrid":
-            cmds = self._executeZLevelHybrid(obj, JOB, model_shape, bb_face, tool_params)
+            cmds = self._executeZLevelHybrid(
+                obj, JOB, model_shape, bb_face, tool_params, is_triangulated
+            )
         self.commandlist.extend(cmds)
 
         elapsed = time.strftime("%Hh:%Mm:%Ss", time.gmtime(time.time() - startTime))
@@ -1938,6 +1969,5 @@ def SetupProperties():
     setup.append("FinishingProfile")
     setup.append("HelixMaxRampAngle")
     setup.append("HelixMaxDiameterPercent")
-    setup.append("EnforceGeofence")
 
     return setup

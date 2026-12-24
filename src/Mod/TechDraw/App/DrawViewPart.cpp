@@ -85,6 +85,7 @@
 #include "DrawViewBalloon.h"
 #include "DrawViewDetail.h"
 #include "DrawViewDimension.h"
+#include <App/FeaturePythonPyImp.h>
 #include "DrawViewPart.h"
 #include "DrawViewPartPy.h"// generated from DrawViewPartPy.xml
 #include "DrawViewSection.h"
@@ -158,10 +159,9 @@ DrawViewPart::DrawViewPart()
 
 DrawViewPart::~DrawViewPart()
 {
-    //don't delete this object while it still has dependent threads running
+    // The HLR worker only uses copies so it reads no properties of this view 
     if (m_hlrFuture.isRunning()) {
-        Base::Console().message("{} is waiting for HLR to finish\n", Label.getValue());
-        m_hlrFuture.waitForFinished();
+        Base::Console().message("{} is abandoning a running HLR\n", Label.getValue());
     }
     if (m_faceFuture.isRunning()) {
         Base::Console().message("{} is waiting for face finding to finish\n", Label.getValue());
@@ -356,6 +356,17 @@ TechDraw::GeometryObjectPtr DrawViewPart::buildGeometryObject(const TopoDS_Shape
     go->setFocus(Focus.getValue());
     go->usePolygonHLR(CoarseView.getValue());
     go->setScrubCount(ScrubCount.getValue());
+
+    // take a snapshot of the edge selection on GUI thread because the HLR worker can outlive this view
+    GeometryObject::EdgeSelection selection;
+    selection.smoothVisible = SmoothVisible.getValue();
+    selection.seamVisible = SeamVisible.getValue();
+    selection.isoVisible = IsoVisible.getValue();
+    selection.hardHidden = HardHidden.getValue();
+    selection.smoothHidden = SmoothHidden.getValue();
+    selection.seamHidden = SeamHidden.getValue();
+    selection.isoHidden = IsoHidden.getValue();
+    go->setEdgeSelection(selection);
 
     if (CoarseView.getValue()) {
         //the polygon approximation HLR process runs quickly, so doesn't need to be in a
@@ -1767,6 +1778,15 @@ PROPERTY_SOURCE_TEMPLATE(TechDraw::DrawViewPartPython, TechDraw::DrawViewPart)
 template<> const char* TechDraw::DrawViewPartPython::getViewProviderName() const
 {
     return "TechDrawGui::ViewProviderViewPart";
+}
+template<>
+PyObject* TechDraw::DrawViewPartPython::getPyObject()
+{
+    if (PythonObject.is(Py::_None())) {
+        // ref counter is set to 1
+        PythonObject = Py::asObject(new FeaturePythonPyT<TechDraw::DrawViewPartPy>(this));
+    }
+    return Py::new_reference_to(PythonObject);
 }
 /// @endcond
 

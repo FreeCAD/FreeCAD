@@ -1,27 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2002 Jürgen Riegel
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2002 Jürgen Riegel <juergen.riegel@web.de>              *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU Library General Public License (LGPL)   *
- *   as published by the Free Software Foundation; either version 2 of     *
- *   the License, or (at your option) any later version.                   *
- *   for detail see the LICENCE text file.                                 *
- *                                                                         *
- *   FreeCAD is distributed in the hope that it will be useful,            *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with FreeCAD; if not, write to the Free Software        *
- *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
- *   USA                                                                   *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <FCConfig.h>
 
@@ -36,16 +32,16 @@
 # endif
 
 # include <boost/algorithm/string.hpp>
-# include <boost/program_options.hpp>
 # include <boost/date_time/posix_time/posix_time.hpp>
-# include <boost/scope_exit.hpp>
 # include <chrono>
+# include <filesystem>
 #include <format>
 # include <optional>
 # include <memory>
 # include <utility>
 # include <set>
 # include <string>
+# include <string_view>
 # include <list>
 # include <algorithm>
 # include <iostream>
@@ -110,6 +106,7 @@
 #include <Base/UnitsApi.h>
 #include <Base/UnitsModulePy.h>
 #include <Base/VectorPy.h>
+#include <Base/XMLTools.h>
 
 #include "Annotation.h"
 #include "Application.h"
@@ -118,6 +115,9 @@
 #include "ApplicationPy.h"
 #include "FreeCADModulePy.h"
 #include "CleanupProcess.h"
+#include "CommandLine.h"
+#include "ProcessArguments.h"
+#include "StartupConfiguration.h"
 #include "ComplexGeoData.h"
 #include "ConsoleQtBridge.h"
 #include "TranslationQtBridge.h"
@@ -149,7 +149,6 @@
 #include "Part.h"
 #include "GeoFeaturePy.h"
 #include "Placement.h"
-#include "ProgramOptionsUtilities.h"
 #include "Property.h"
 #include "PropertyContainer.h"
 #include "PropertyExpressionEngine.h"
@@ -624,6 +623,7 @@ Document* Application::newDocument(const char * proposedName, const char * propo
     // create the FreeCAD document
     auto doc = new Document(name.c_str());
     doc->setStatus(Document::TempDoc, CreateFlags.temporary);
+    doc->setStatus(Document::HiddenDoc, !CreateFlags.createView);
 
     // add the document to the internal list
     DocMap[name] = doc;
@@ -1361,6 +1361,11 @@ std::string Application::getHomePath()
     return Base::FileInfo::pathToString(Application::directories()->getHomePath()) + PATHSEP;
 }
 
+std::string Application::getExecutablePath()
+{
+    return Base::FileInfo::pathToString(ApplicationDirectories::findExecutablePath());
+}
+
 std::string Application::getExecutableName()
 {
     return mConfig["ExeName"];
@@ -1501,7 +1506,7 @@ ParameterManager * Application::GetParameterSet(const char* sName) const
     return it != mpcPramManager.end() ? it->second : nullptr;
 }
 
-const std::map<std::string,Base::Reference<ParameterManager>> &
+const std::map<std::string,Base::Reference<ParameterManager>,std::less<>> &
 Application::GetParameterSetList() const
 {
     return mpcPramManager;
@@ -1526,24 +1531,28 @@ void Application::RemoveParameterSet(const char* sName)
 
 Base::Reference<ParameterGrp>  Application::GetParameterGroupByPath(const char* sName)
 {
-    std::string cName = sName, cTemp;
+    if (!sName) {
+        throw Base::ValueError("Application::GetParameterGroupByPath() called with null parameter name");
+    }
 
-    const std::string::size_type pos = cName.find(':');
+    const std::string_view cName = sName;
+
+    const std::string_view::size_type pos = cName.find(':');
 
     // is there a path separator ?
     if (pos == std::string::npos) {
         throw Base::ValueError("Application::GetParameterGroupByPath() no parameter set name specified");
     }
     // assigning the parameter set name
-    cTemp.assign(cName,0,pos);
-    cName.erase(0,pos+1);
+    const std::string_view cTemp = cName.substr(0, pos);
 
     // test if name is valid
     const auto It = mpcPramManager.find(cTemp);
     if (It == mpcPramManager.end())
         throw Base::ValueError("Application::GetParameterGroupByPath() unknown parameter set name specified");
 
-    return It->second->GetGroup(cName.c_str());
+    const std::string cPath(cName.substr(pos + 1));
+    return It->second->GetGroup(cPath.c_str());
 }
 
 void Application::addImportType(const char* filter, const char* moduleName)
@@ -1696,10 +1705,17 @@ namespace {
     // entries so that their addition can be "replayed" when the language changes (after removing
     // the originals).
 
+    // Given a description string and a list of extensions, construct a type string that Qt's file
+    // dialogs will recognize
+    void appendTypeString(std::string &description, const std::vector<std::string> &extensions) {
+        description = std::format("{} (*.{})", description, Base::Tools::joinFormatted(extensions, " *."));
+    }
+
     struct TranslatableTypeCacheEntry {
         std::string description;
         const std::vector<std::string> extensions;
         std::string moduleName;
+        std::string filter;  // the translated filter as it was registered
     };
 
     class TranslatableTypeCache {
@@ -1715,17 +1731,29 @@ namespace {
         {
             _cache.clear();
         }
+        // Change the module of the entry with the given filter, which may be either translated or
+        // untranslated, so that replaying the entry keeps the change. Returns the translated filter
+        // of the changed entry, or an empty string if there is no such entry.
+        std::string changeModule(const std::string &filter,
+                                 const std::string &oldModuleName,
+                                 const std::string &newModuleName)
+        {
+            for (auto &entry : _cache) {
+                std::string untranslatedFilter = entry.description;
+                appendTypeString(untranslatedFilter, entry.extensions);
+                if ((entry.filter == filter || untranslatedFilter == filter)
+                    && entry.moduleName == oldModuleName) {
+                    entry.moduleName = newModuleName;
+                    return entry.filter;
+                }
+            }
+            return {};
+        }
     private:
         std::vector<TranslatableTypeCacheEntry> _cache;
     };
 
     TranslatableTypeCache translatableExportTypeCache;
-
-    // Given a description string and a list of extensions, construct a type string that Qt's file
-    // dialogs will recognize
-    void appendTypeString(std::string &description, const std::vector<std::string> &extensions) {
-        description = std::format("{} (*.{})", description, Base::Tools::joinFormatted(extensions, " *."));
-    }
 }
 
 void Application::addTranslatableExportType(const std::string &description,
@@ -1746,10 +1774,10 @@ void Application::addTranslatableExportType(const std::string &description,
         return false;  // Did NOT contain the app name
     };
 
-    translatableExportTypeCache.addCacheEntry({description, extensions, moduleName});
     auto translatedDescription = QCoreApplication::translate("FileFormat", description.c_str()).toStdString();
     bool containsAppName = replaceFreeCAD(translatedDescription);  // Run *AFTER* translation
     appendTypeString(translatedDescription, extensions);
+    translatableExportTypeCache.addCacheEntry({description, extensions, moduleName, translatedDescription});
 
     FileTypeItem item;
     item.filter = translatedDescription;
@@ -1780,8 +1808,13 @@ void Application::retranslateExportTypes()
 
 void Application::changeExportModule(const char* filter, const char* oldModuleName, const char* newModuleName)
 {
+    // A translatable type is re-added from the cache when the language changes, so change the
+    // module there as well. This also finds the type by its untranslated filter, which callers pass
+    // regardless of the current language.
+    std::string translatedFilter = translatableExportTypeCache.changeModule(filter, oldModuleName, newModuleName);
     for (auto& it : _mExportTypes) {
-        if (it.filter == filter && it.module == oldModuleName) {
+        if ((it.filter == filter || (!translatedFilter.empty() && it.filter == translatedFilter))
+            && it.module == oldModuleName) {
             it.module = newModuleName;
             break;
         }
@@ -1970,8 +2003,10 @@ void Application::slotChangePropertyEditor(const Document& doc, const Property& 
 
 Application * Application::_pcSingleton = nullptr;
 
-int Application::_argc;
-char ** Application::_argv;
+bool Application::isInitialized()
+{
+    return _pcSingleton != nullptr;
+}
 
 
 void Application::cleanupUnits()
@@ -2016,7 +2051,7 @@ void Application::destruct()
     auto& paramMgr = _pcSingleton->mpcPramManager;
     for (const auto &it : paramMgr) {
         if ((it.second != _pcSysParamMngr) && (it.second != _pcUserParamMngr)) {
-            if (it.second->HasSerializer() && !it.second->IgnoreSave()) {
+            if (it.second->HasFileName() && !it.second->IgnoreSave()) {
                 Base::Console().log("Saving {}...\n", it.first);
                 it.second->SaveDocument();
                 Base::Console().log("Saving {}...done\n", it.first);
@@ -2047,7 +2082,7 @@ void Application::destruct()
     Base::ScriptFactorySingleton::Destruct();
     Base::InterpreterSingleton::Destruct();
     Base::Type::destruct();
-    ParameterManager::Terminate();
+    XMLTools::terminate();
     SafeMode::Destruct();
 }
 
@@ -2082,7 +2117,6 @@ void initExceptions()
     new Base::ExceptionProducer<Base::AccessViolation>;
     new Base::ExceptionProducer<Base::AbnormalProgramTermination>;
     new Base::ExceptionProducer<Base::UnknownProgramOption>;
-    new Base::ExceptionProducer<Base::ProgramInformation>;
     new Base::ExceptionProducer<Base::TypeError>;
     new Base::ExceptionProducer<Base::ValueError>;
     new Base::ExceptionProducer<Base::IndexError>;
@@ -2107,8 +2141,13 @@ void initExceptions()
 }
 }
 
-void Application::init(int argc, char ** argv)
+StartupResult Application::init(const StartupOptions& options, ProcessArguments& arguments)
 {
+    if (arguments.count() == 0) {
+        throw Base::ValueError("Application initialization requires argv[0]");
+    }
+
+    const bool isPythonModule = Py_IsInitialized() != 0;
     try {
         // Establish the initial Base snapshot before application or GUI preferences can override it.
         Base::publishNumericLocaleContext(
@@ -2116,18 +2155,48 @@ void Application::init(int argc, char ** argv)
         );
 
         Base::SystemHandler::installNewHandler();
-        Base::SystemHandler::installSegfaultHandler();
+        if (!isPythonModule) {
+            Base::SystemHandler::installSegfaultHandler();
+        }
+        else {
+            Base::SystemHandler::installExceptionTranslator();
+        }
+
+        initStartupConfig(arguments);
+        // Branding is loaded by initStartupConfig and may define these values. The explicit CLI
+        // choice remains authoritative, including for early help/version presentation.
+        if (options.console) {
+            mConfig["Console"] = "1";
+            mConfig["RunMode"] = "Cmd";
+        }
+        if (options.request == StartupRequest::Help) {
+            return {StartupRequest::Help, formatCommandLineHelp(mConfig["ExeName"])};
+        }
+        if (options.request == StartupRequest::Version) {
+            std::stringstream message;
+            message << mConfig["ExeName"] << " " << mConfig["ExeVersion"]
+                    << " Revision: " << mConfig["BuildRevision"] << '\n';
+            return {StartupRequest::Version, message.str()};
+        }
 
         initTypes();
 
-        initConfig(argc,argv);
+        XMLTools::initialize();
+
+        StartupResult result = initConfig(options, arguments);
+        if (result.shouldExit()) {
+            return result;
+        }
 
         // Set up our crash reporting AFTER the call to initConfig, but BEFORE we start doing
         // things that might crash...
-        initCrashReporter();
+        // An external Python interpreter owns its process-wide signal handlers,
+        // but can still inspect reports from previous runs.
+        initCrashReporter(!isPythonModule);
 
         initApplication();
         initExceptions();
+        return {};
     }
     catch (...) {
         // force the log to flush
@@ -2383,7 +2452,6 @@ void Application::initTypes()
     new Base::ExceptionProducer<Base::AccessViolation>;
     new Base::ExceptionProducer<Base::AbnormalProgramTermination>;
     new Base::ExceptionProducer<Base::UnknownProgramOption>;
-    new Base::ExceptionProducer<Base::ProgramInformation>;
     new Base::ExceptionProducer<Base::TypeError>;
     new Base::ExceptionProducer<Base::ValueError>;
     new Base::ExceptionProducer<Base::IndexError>;
@@ -2409,340 +2477,13 @@ void Application::initTypes()
     Base::registerServiceImplementation<CenterOfMassProvider>(new NullCenterOfMass);
 }
 
-namespace {
-
-void parseProgramOptions(int ac, char ** av, const std::string& exe, boost::program_options::variables_map& vm)
-{
-    // Declare a group of options that will be
-    // allowed only on the command line
-    boost::program_options::options_description generic("Generic options");
-    generic.add_options()
-    ("version,v", "Prints version string")
-    ("verbose", "Prints verbose version string")
-    ("help,h", "Prints help message")
-    ("console,c", "Starts in console mode")
-    ("response-file", boost::program_options::value<std::string>(),"Can be specified with '@name', too")
-    ("dump-config", "Dumps configuration")
-    ("get-config", boost::program_options::value<std::string>(), "Prints the value of the requested configuration key")
-    ("set-config", boost::program_options::value< std::vector<std::string> >()->multitoken(), "Sets the value of a configuration key")
-    ("keep-deprecated-paths", "If set then config files are kept on the old location")
-    ;
-
-    // Declare a group of options that will be
-    // allowed both on the command line and in
-    // the config file
-    std::stringstream descr;
-    descr << "Writes " << exe << ".log to the user directory.";
-    boost::program_options::options_description config("Configuration");
-    config.add_options()
-    ("write-log,l", descr.str().c_str())
-    ("log-file", boost::program_options::value<std::string>(), "Unlike --write-log this allows logging to an arbitrary file")
-    ("user-cfg,u", boost::program_options::value<std::string>(),"User config file to load/save user settings")
-    ("system-cfg,s", boost::program_options::value<std::string>(),"System config file to load/save system settings")
-    ("run-test,t", boost::program_options::value<std::vector<std::string>>()->composing()->implicit_value(std::vector<std::string>{""}, ""),"Run one or more test cases (repeat -t for multiple). Use 0 (zero) to run all tests. If no argument is provided then return list of all available tests.")
-    ("run-open,r", boost::program_options::value<std::vector<std::string>>()->composing()->implicit_value(std::vector<std::string>{""}, ""),"Run one or more test cases (repeat -r for multiple). Use 0 (zero) to run all tests. If no argument is provided then return list of all available tests.  Keeps UI open after test(s) complete.")
-    ("module-path,M", boost::program_options::value< std::vector<std::string> >()->composing(),"Additional module paths")
-    ("macro-path,E", boost::program_options::value< std::vector<std::string> >()->composing(),"Additional macro paths")
-    ("python-path,P", boost::program_options::value< std::vector<std::string> >()->composing(),"Additional python paths")
-    ("disable-addon", boost::program_options::value< std::vector<std::string> >()->composing(),"Disable a given addon.")
-    ("single-instance", "Allow to run a single instance of the application")
-    ("safe-mode", "Force enable safe mode")
-    ("pass", boost::program_options::value< std::vector<std::string> >()->multitoken(), "Ignores the following arguments and pass them through to be used by a script")
-    ;
-
-
-    // Hidden options, will be allowed both on the command line and
-    // in the config file, but will not be shown to the user.
-    boost::program_options::options_description hidden("Hidden options");
-    hidden.add_options()
-    ("input-file", boost::program_options::value< std::vector<std::string> >(), "input file")
-    ("output",     boost::program_options::value<std::string>(),"output file")
-    ("hidden",                                             "don't show the main window")
-    // this are to ignore for the window system (QApplication)
-    ("style",      boost::program_options::value< std::string >(), "set the application GUI style")
-    ("stylesheet", boost::program_options::value< std::string >(), "set the application stylesheet")
-    ("session",    boost::program_options::value< std::string >(), "restore the application from an earlier session")
-    ("reverse",                                               "set the application's layout direction from right to left")
-    ("widgetcount",                                           "print debug messages about widgets")
-    ("graphicssystem", boost::program_options::value< std::string >(), "backend to be used for on-screen widgets and pixmaps")
-    ("display",    boost::program_options::value< std::string >(), "set the X-Server")
-    ("geometry ",  boost::program_options::value< std::string >(), "set the X-Window geometry")
-    ("font",       boost::program_options::value< std::string >(), "set the X-Window font")
-    ("fn",         boost::program_options::value< std::string >(), "set the X-Window font")
-    ("background", boost::program_options::value< std::string >(), "set the X-Window background color")
-    ("bg",         boost::program_options::value< std::string >(), "set the X-Window background color")
-    ("foreground", boost::program_options::value< std::string >(), "set the X-Window foreground color")
-    ("fg",         boost::program_options::value< std::string >(), "set the X-Window foreground color")
-    ("button",     boost::program_options::value< std::string >(), "set the X-Window button color")
-    ("btn",        boost::program_options::value< std::string >(), "set the X-Window button color")
-    ("name",       boost::program_options::value< std::string >(), "set the X-Window name")
-    ("title",      boost::program_options::value< std::string >(), "set the X-Window title")
-    ("visual",     boost::program_options::value< std::string >(), "set the X-Window to color scheme")
-    ("ncols",      boost::program_options::value< int    >(), "set the X-Window to color scheme")
-    ("cmap",                                                  "set the X-Window to color scheme")
-#if defined(FC_OS_MACOSX)
-    ("psn",        boost::program_options::value< std::string >(), "process serial number")
-#endif
-    ;
-
-
-    //0000723: improper handling of qt specific command line arguments
-    std::vector<std::string> args;
-    bool merge=false;
-    for (int i=1; i<ac; i++) {
-        if (merge) {
-            merge = false;
-            args.back() += "=";
-            args.back() += av[i];
-        }
-        else {
-            args.emplace_back(av[i]);
-        }
-        if (strcmp(av[i],"-style") == 0) {
-            merge = true;
-        }
-        else if (strcmp(av[i],"-stylesheet") == 0) {
-            merge = true;
-        }
-        else if (strcmp(av[i],"-session") == 0) {
-            merge = true;
-        }
-        else if (strcmp(av[i],"-graphicssystem") == 0) {
-            merge = true;
-        }
-    }
-
-    // 0000659: SIGABRT on startup in boost::program_options (Boost 1.49)
-    // Add some text to the constructor
-    boost::program_options::options_description cmdline_options("Command-line options");
-    cmdline_options.add(generic).add(config).add(hidden);
-
-    boost::program_options::options_description config_file_options("Config");
-    config_file_options.add(config).add(hidden);
-
-    boost::program_options::options_description visible("Allowed options");
-    visible.add(generic).add(config);
-
-    boost::program_options::positional_options_description p;
-    p.add("input-file", -1);
-
-    try {
-        store( boost::program_options::command_line_parser(args).
-               options(cmdline_options).positional(p).extra_parser(Util::customSyntax).run(), vm);
-
-        std::ifstream ifs("FreeCAD.cfg");
-        if (ifs)
-            store(parse_config_file(ifs, config_file_options), vm);
-        notify(vm);
-    }
-    catch (const std::exception& e) {
-        std::stringstream str;
-        str << e.what() << '\n' << '\n' << visible << '\n';
-        throw Base::UnknownProgramOption(str.str());
-    }
-    catch (...) {
-        std::stringstream str;
-        str << "Wrong or unknown option, bailing out!" << '\n' << '\n' << visible << '\n';
-        throw Base::UnknownProgramOption(str.str());
-    }
-
-    if (vm.contains("help")) {
-        std::stringstream str;
-        str << exe << '\n' << '\n';
-        str << "For a detailed description see https://www.freecad.org/wiki/Start_up_and_Configuration" << '\n'<<'\n';
-        str << "Usage: " << exe << " [options] File1 File2 ..." << '\n' << '\n';
-        str << visible << '\n';
-        throw Base::ProgramInformation(str.str());
-    }
-
-    if (vm.contains("response-file")) {
-        // Load the file and tokenize it
-        std::ifstream ifs(vm["response-file"].as<std::string>().c_str());
-        if (!ifs) {
-            Base::Console().error("Could no open the response file\n");
-            std::stringstream str;
-            str << "Could no open the response file: '"
-                << vm["response-file"].as<std::string>() << "'" << '\n';
-            throw Base::UnknownProgramOption(str.str());
-        }
-        // Read the whole file into a string
-        std::stringstream ss;
-        ss << ifs.rdbuf();
-        // Split the file content
-        boost::char_separator<char> sep(" \n\r");
-        boost::tokenizer<boost::char_separator<char> > tok(ss.str(), sep);
-        std::vector<std::string> args2;
-        copy(tok.begin(), tok.end(), back_inserter(args2));
-        // Parse the file and store the options
-        store( boost::program_options::command_line_parser(args2).
-               options(cmdline_options).positional(p).extra_parser(Util::customSyntax).run(), vm);
-    }
-}
-
-void processProgramOptions(const boost::program_options::variables_map& vm, std::map<std::string,std::string>& mConfig)
-{
-    if (vm.contains("version") && !vm.contains("verbose")) {
-        std::stringstream str;
-        str << mConfig["ExeName"] << " " << mConfig["ExeVersion"]
-            << " Revision: " << mConfig["BuildRevision"] << '\n';
-        if (vm.count("verbose")) {
-            App::ProgramInformation::getVerboseCommonInfo(str, mConfig);
-        }
-        throw Base::ProgramInformation(str.str());
-    }
-
-    if (vm.contains("module-path")) {
-        auto  Mods = vm["module-path"].as< std::vector<std::string> >();
-        std::string temp;
-        for (const auto & It : Mods)
-            temp += It + ";";
-        temp.erase(temp.end()-1);
-        mConfig["AdditionalModulePaths"] = temp;
-    }
-
-    if (vm.contains("macro-path")) {
-        std::vector<std::string> Macros = vm["macro-path"].as< std::vector<std::string> >();
-        std::string temp;
-        for (const auto & It : Macros)
-            temp += It + ";";
-        temp.erase(temp.end()-1);
-        mConfig["AdditionalMacroPaths"] = std::move(temp);
-    }
-
-    if (vm.contains("python-path")) {
-        auto  Paths = vm["python-path"].as< std::vector<std::string> >();
-        for (const auto & It : Paths)
-            Base::Interpreter().addPythonPath(It.c_str());
-    }
-
-    if (vm.contains("disable-addon")) {
-        auto Addons = vm["disable-addon"].as< std::vector<std::string> >();
-        std::string temp;
-        for (const auto & It : Addons) {
-            temp += It + ";";
-        }
-        temp.erase(temp.end()-1);
-        mConfig["DisabledAddons"] = temp;
-    }
-
-    if (vm.contains("input-file")) {
-        auto  files(vm["input-file"].as< std::vector<std::string> >());
-        int OpenFileCount=0;
-        for (const auto & It : files) {
-
-            std::ostringstream temp;
-            temp << "OpenFile" << OpenFileCount;
-            mConfig[temp.str()] = It;
-            OpenFileCount++;
-        }
-        std::ostringstream buffer;
-        buffer << OpenFileCount;
-        mConfig["OpenFileCount"] = buffer.str();
-    }
-
-    if (vm.contains("output")) {
-        mConfig["SaveFile"] = vm["output"].as<std::string>();
-    }
-
-    if (vm.contains("hidden")) {
-        mConfig["StartHidden"] = "1";
-    }
-
-    if (vm.contains("write-log")) {
-        mConfig["LoggingFile"] = "1";
-        mConfig["LoggingFileName"] = mConfig["UserAppData"] + mConfig["ExeName"] + ".log";
-    }
-
-    if (vm.contains("log-file")) {
-        mConfig["LoggingFile"] = "1";
-        mConfig["LoggingFileName"] = vm["log-file"].as<std::string>();
-    }
-
-    if (vm.contains("user-cfg")) {
-        mConfig["UserParameter"] = vm["user-cfg"].as<std::string>();
-    }
-
-    if (vm.contains("system-cfg")) {
-        mConfig["SystemParameter"] = vm["system-cfg"].as<std::string>();
-    }
-
-    if (vm.contains("run-test") || vm.contains("run-open")) {
-        std::vector<std::string> testCases;
-        bool runAll = false;
-        bool printAll = false;
-        for (const char* key : {"run-open", "run-test"}) {
-            if (vm.contains(key)) {
-                auto v = vm[key].as<std::vector<std::string>>();
-                for (const auto& s : v) {
-                    if (s == "0") {
-                        runAll = true;
-                    }
-                    else if (s.empty()) {
-                        printAll = true;
-                    }
-                }
-                testCases.insert(testCases.end(), v.begin(), v.end());
-            }
-        }
-
-        if (printAll) {
-            testCases = {"TestApp.PrintAll"};
-        }
-        else if (runAll) {
-            testCases = {"TestApp.All"};
-        }
-
-        mConfig["TestCase"] = boost::join(testCases, ",");
-        mConfig["RunMode"] = "Internal";
-        mConfig["ScriptFileName"] = "FreeCADTest";
-        mConfig["ExitTests"] = vm.contains("run-open") ? "no" : "yes";
-    }
-
-    if (vm.contains("single-instance")) {
-        mConfig["SingleInstance"] = "1";
-    }
-
-    if (vm.contains("dump-config")) {
-        std::stringstream str;
-        for (const auto & it : mConfig) {
-            str << it.first << "=" << it.second << '\n';
-        }
-        throw Base::ProgramInformation(str.str());
-    }
-
-    if (vm.contains("get-config")) {
-        auto configKey = vm["get-config"].as<std::string>();
-        std::stringstream str;
-        std::map<std::string,std::string>::iterator pos;
-        pos = mConfig.find(configKey);
-        if (pos != mConfig.end()) {
-            str << pos->second;
-        }
-        str << '\n';
-        throw Base::ProgramInformation(str.str());
-    }
-
-    if (vm.contains("set-config")) {
-        auto  configKeyValue = vm["set-config"].as< std::vector<std::string> >();
-        for (const auto& it : configKeyValue) {
-            auto pos = it.find('=');
-            if (pos != std::string::npos) {
-                std::string key = it.substr(0, pos);
-                std::string val = it.substr(pos + 1);
-                mConfig[key] = std::move(val);
-            }
-        }
-    }
-}
-
-}
 // clang-format on
 
-void Application::initConfig(int argc, char ** argv)
+void Application::initStartupConfig(const ProcessArguments& arguments)
 {
     // find the home path....
     mConfig["AppHomePath"] = Base::FileInfo::pathToString(
-        ApplicationDirectories::findHomePath(argv[0])
+        ApplicationDirectories::findHomePath(arguments[0].data())
     );
 
     // Version of the application extracted from SubWCRef into src/Build/Version.h
@@ -2772,9 +2513,6 @@ void Application::initConfig(int argc, char ** argv)
         }
     }
 
-    _argc = argc;
-    _argv = argv;
-
     // Now it's time to read-in the file branding.xml if it exists
     Branding brand;
     QString binDir = QString::fromUtf8((mConfig["AppHomePath"] + "bin").c_str());
@@ -2785,29 +2523,20 @@ void Application::initConfig(int argc, char ** argv)
             Application::Config()[it.key()] = it.value();
         }
     }
+}
 
-    boost::program_options::variables_map vm;
-    {
-        BOOST_SCOPE_EXIT_ALL(&) {
-            // console-mode needs to be set (if possible) also in case parseProgramOptions
-            // throws, as it's needed when reporting such exceptions
-            if (vm.contains("console")) {
-                mConfig["Console"] = "1";
-                mConfig["RunMode"] = "Cmd";
-            }
-        };
-        parseProgramOptions(argc, argv, mConfig["ExeName"], vm);
-    }
+StartupResult Application::initConfig(const StartupOptions& options, ProcessArguments& arguments)
+{
+    const int argc = arguments.count();
+    char** argv = arguments.argv();
 
-    if (vm.contains("keep-deprecated-paths")) {
+    if (options.keepDeprecatedPaths) {
         mConfig["KeepDeprecatedPaths"] = "1";
     }
-
-    if (vm.contains("safe-mode")) {
+    if (options.safeMode) {
         mConfig["SafeMode"] = "1";
     }
 
-    // extract home paths
     _appDirs = std::make_unique<ApplicationDirectories>(mConfig);
 
 #   ifdef FC_DEBUG
@@ -2820,6 +2549,19 @@ void Application::initConfig(int argc, char ** argv)
         // init python
         PyImport_AppendInittab ("FreeCAD", init_freecad_module);
         PyImport_AppendInittab ("__FreeCADBase__", init_freecad_base_module);
+
+        // Keep bytecode out of the installation, it breaks the signature of a macOS app bundle
+        const auto pycachePrefix = _appDirs->getUserCachePath() / "pycache";
+#   ifdef FC_OS_WIN32
+        if (!_wgetenv(L"PYTHONPYCACHEPREFIX")) {
+            _wputenv_s(L"PYTHONPYCACHEPREFIX", pycachePrefix.c_str());
+        }
+#   else
+        // An AppImage is mounted at a new path on every start, so its cache would never be reused
+        if (!getenv("APPIMAGE")) {
+            setenv("PYTHONPYCACHEPREFIX", pycachePrefix.c_str(), 0);
+        }
+#   endif
     }
     else {
         // "import FreeCAD" in a normal Python 3.12 interpreter would raise
@@ -2849,8 +2591,17 @@ void Application::initConfig(int argc, char ** argv)
     else
         Base::Console().warning("Encoding of Python paths failed\n");
 
-    // Handle the options that have impact on the init process
-    processProgramOptions(vm, mConfig);
+    // Runtime-only option effects stay outside the pure typed-to-configuration adapter.
+    if (options.pythonPaths) {
+        for (const auto& path : *options.pythonPaths) {
+            Base::Interpreter().addPythonPath(path.c_str());
+        }
+    }
+
+    StartupResult optionResult = applyStartupOptionsToConfig(options, mConfig);
+    if (optionResult.shouldExit()) {
+        return optionResult;
+    }
 
     // Init console ===========================================================
     Base::PyGILStateLocker lock;
@@ -2875,7 +2626,7 @@ void Application::initConfig(int argc, char ** argv)
     App::installTranslationQtBridge();
 
     // Banner ===========================================================
-    if (mConfig["RunMode"] != "Cmd" && !(vm.contains("verbose") && vm.contains("version"))) {
+    if (mConfig["RunMode"] != "Cmd" && options.request != StartupRequest::VerboseVersion) {
         // Remove banner if FreeCAD is invoked via the -c command as regular
         // Python interpreter
         if (mConfig["Verbose"] != "Strict")
@@ -2992,10 +2743,14 @@ void Application::initConfig(int argc, char ** argv)
 
     logStatus();
 
-    if (vm.contains("verbose") && vm.contains("version")) {
-        Application::_pcSingleton = new Application(mConfig);
-        throw Base::ProgramInformation(ProgramInformation::verboseVersionEmitMessage);
+    if (options.request == StartupRequest::VerboseVersion) {
+        std::stringstream message;
+        ProgramInformation::getVerboseCommonInfo(message, mConfig);
+        ProgramInformation::getVerboseAddOnsInfo(message, mConfig);
+        return {StartupRequest::VerboseVersion, message.str()};
     }
+
+    return {};
 }
 
 void Application::SaveEnv(const char* s)
@@ -3005,13 +2760,15 @@ void Application::SaveEnv(const char* s)
     }
 }
 
-void Application::initCrashReporter()
+void Application::initCrashReporter(bool installHandlers)
 {
     // Make sure anything that escapes doesn't abort startup: this is non-fatal
     try {
         const std::string crashReportsDirectory {getUserAppDataDir() + "CrashReports"};
-        Base::CrashReporter::Writer::prewarm();
-        Base::CrashReporter::Writer::install(crashReportsDirectory);
+        if (installHandlers) {
+            Base::CrashReporter::Writer::prewarm();
+            Base::CrashReporter::Writer::install(crashReportsDirectory);
+        }
         Base::CrashReporter::Manager::scan(
             crashReportsDirectory,
             {},
@@ -3082,11 +2839,24 @@ std::list<std::string> Application::getCmdLineFiles()
     return files;
 }
 
+namespace {
+bool isPathName(const std::string& str)
+{
+    std::error_code ec;
+    std::ignore = std::filesystem::status(Base::FileInfo::stringToPath(str), ec);
+    return ec != std::errc::filename_too_long;
+}
+}
+
 std::list<std::string> Application::processFiles(const std::list<std::string>& files)
 {
     std::list<std::string> processed;
     Base::Console().log("Init: Processing command line files\n");
     for (const auto & it : files) {
+        if (!isPathName(it)) {
+            continue;
+        }
+
         Base::FileInfo file(it);
         // Can we safely remove the isSymlink check and directly query the canonical
         // path for every string? The reason for avoiding it currently is that
@@ -3168,9 +2938,9 @@ void Application::processCmdLineFiles()
     else if (processed.empty() && files.size() == 1 && mConfig["RunMode"] == "Cmd") {
         // In case we are in console mode and the argument is not a file but Python code
         // then execute it. This is to behave like the standard Python executable.
-        const Base::FileInfo file(files.front());
-        if (!file.exists()) {
-            Base::Interpreter().runString(files.front().c_str());
+        const auto& arg = files.front();
+        if (!isPathName(arg) || !Base::FileInfo(arg).exists()) {
+            Base::Interpreter().runString(arg.c_str());
             mConfig["RunMode"] = "Exit";
         }
     }
@@ -3290,10 +3060,10 @@ void Application::LoadParameters()
 
     // create standard parameter sets
     _pcSysParamMngr = ParameterManager::Create();
-    _pcSysParamMngr->SetSerializer(new ParameterSerializer(mConfig["SystemParameter"]));
+    _pcSysParamMngr->SetFileName(mConfig["SystemParameter"]);
 
     _pcUserParamMngr = ParameterManager::Create();
-    _pcUserParamMngr->SetSerializer(new ParameterSerializer(mConfig["UserParameter"]));
+    _pcUserParamMngr->SetFileName(mConfig["UserParameter"]);
 
     try {
         if (_pcSysParamMngr->LoadOrCreateDocument() && mConfig["Verbose"] != "Strict") {
@@ -3318,9 +3088,9 @@ void Application::LoadParameters()
         if (_pcUserParamMngr->LoadOrCreateDocument() && mConfig["Verbose"] != "Strict") {
             // The user parameter file doesn't exist. When an alternative parameter file is offered
             // this will be used.
-            const char* userParamPath = getUserParameterTemplatePath();
-            if (userParamPath) {
-                _pcUserParamMngr->LoadDocument(userParamPath);
+            const std::string userParamPath = getUserParameterTemplatePath();
+            if (!userParamPath.empty()) {
+                _pcUserParamMngr->LoadDocument(userParamPath.c_str());
             }
 
             // Configuration file optional when using as Python module
@@ -3341,7 +3111,7 @@ void Application::LoadParameters()
     }
 }
 
-const char* Application::getUserParameterTemplatePath()
+std::string Application::getUserParameterTemplatePath()
 {
     const auto it = mConfig.find("UserParameterTemplate");
     if (it != mConfig.end()) {
@@ -3352,21 +3122,11 @@ const char* Application::getUserParameterTemplatePath()
         }
         const QFileInfo fi(path);
         if (fi.exists()) {
-            const char* templatePath = path.toUtf8().constData();
-            return templatePath;
+            return path.toStdString();
         }
     }
-    return nullptr;
+    return {};
 }
-
-#if defined(_MSC_VER) && BOOST_VERSION < 108200
-    // fix weird error while linking boost (all versions of VC)
-    // VS2010: https://forum.freecad.org/viewtopic.php?f=4&t=1886&p=12553&hilit=boost%3A%3Afilesystem%3A%3Aget#p12553
-    namespace boost { namespace program_options { std::string arg="arg"; } }
-    namespace boost { namespace program_options {
-    const unsigned options_description::m_default_line_length = 80;
-    } }
-#endif
 
 // A helper function to simplify the main part.
 template<class T>

@@ -148,24 +148,11 @@ void CrossSection::sliceSolid(double d, const TopoDS_Shape& shape, std::list<Top
     FCBRepAlgoAPI_Cut mkCut(shape, solid);
 
     if (mkCut.IsDone()) {
-        Standard_Real fuzzyTol = mkCut.FuzzyValue();
-        TopTools_IndexedMapOfShape mapOfFaces;
-        TopExp::MapShapes(mkCut.Shape(), TopAbs_FACE, mapOfFaces);
-        for (int i = 1; i <= mapOfFaces.Extent(); i++) {
-            const TopoDS_Face& face = TopoDS::Face(mapOfFaces.FindKey(i));
-            BRepAdaptor_Surface adapt(face);
-            if (adapt.GetType() == GeomAbs_Plane) {
-                gp_Pln plane = adapt.Plane();
-                Standard_Real faceTol = BRep_Tool::Tolerance(face);
-                Standard_Real tol = faceTol + fuzzyTol;
-                if (plane.Axis().IsParallel(slicePlane.Axis(), Precision::Confusion())
-                    && plane.Distance(slicePlane.Location()) < tol) {
-                    // sort and repair the wires
-                    TopTools_IndexedMapOfShape mapOfWires;
-                    TopExp::MapShapes(face, TopAbs_WIRE, mapOfWires);
-                    connectWires(mapOfWires, wires);
-                }
-            }
+        // sort and repair the wires
+        for (const TopoDS_Shape& sliceFace : mkCut.Modified(face)) {
+            TopTools_IndexedMapOfShape mapOfWires;
+            TopExp::MapShapes(sliceFace, TopAbs_WIRE, mapOfWires);
+            connectWires(mapOfWires, wires);
         }
     }
 }

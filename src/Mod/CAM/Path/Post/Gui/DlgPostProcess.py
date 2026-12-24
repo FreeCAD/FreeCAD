@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2026 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2026 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
 #                                                                              #
@@ -35,6 +36,7 @@ import Path.Preferences as PathPref
 from Path.Main.Gui.Editor import CodeEditor
 from PySide import QtCore, QtGui
 import os
+from datetime import datetime
 
 translate = FreeCAD.Qt.translate
 
@@ -247,7 +249,7 @@ class PostProcessDialog:
         container_layout = QtGui.QVBoxLayout(container)
         container_layout.setContentsMargins(0, 0, 0, 0)
 
-        section_widgets = build_output_options(machine, container_layout, context="CAM_Post")
+        section_widgets = build_output_options(machine, container_layout)
 
         # Flatten section_widgets into _machine_output_field_widgets
         self._machine_output_field_widgets = dict(section_widgets)
@@ -765,16 +767,11 @@ class PostProcessDialog:
     # ------------------------------------------------------------------
     # Operations helpers
     # ------------------------------------------------------------------
-
-    def _get_operations(self):
-        ops = getattr(self.job, "Operations", None)
-        if ops and hasattr(ops, "Group"):
-            return ops.Group
-        return []
-
     def _get_active_operations(self):
+        from PathScripts.PathUtils import getOperations
+
         """Return only active operations, matching what the tree widget displays."""
-        return [op for op in self._get_operations() if getattr(op, "Active", True)]
+        return [op for op in getOperations(self.job) if getattr(op, "Active", True)]
 
     def _on_ops_changed(self, _item, _col=None):
         self._update_ops_tab_label()
@@ -823,7 +820,9 @@ class PostProcessDialog:
         text_edit = QtGui.QTextEdit()
         text_edit.setPlainText(workplan_text)
         text_edit.setReadOnly(True)
-        text_edit.setFont(QtGui.QFont("Courier", 9))
+        font = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.FixedFont)
+        font.setPointSize(9)
+        text_edit.setFont(font)
         layout.addWidget(text_edit)
 
         # Add close button
@@ -1111,9 +1110,8 @@ class PostProcessDialog:
                 QtGui.QMessageBox.warning(
                     self.dialog,
                     translate("CAM_Post", "Generate Output"),
-                    translate(
-                        "CAM_Post",
-                        "Could not load post-processor '{}'.".format(postprocessor_name),
+                    translate("CAM_Post", "Could not load post-processor '{0}'.").format(
+                        postprocessor_name
                     ),
                 )
                 return
@@ -1365,6 +1363,8 @@ class PostProcessDialog:
                 with open(save_path, "w", encoding="utf-8") as f:
                     f.write(gcode)
                 written.append(save_path)
+                self.job.LastPostProcessOutput = save_path
+                self.job.LastPostProcessDate = datetime.now().strftime("%X %x")
                 FreeCAD.Console.PrintMessage(f"File written to {save_path}\n")
             except Exception as e:
                 errors.append(f"{os.path.basename(fname)}: {e}")

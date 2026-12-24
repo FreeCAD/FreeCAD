@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2022 Abdullah Tahiri
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2022 Abdullah Tahiri <abdullah.tahiri.yo@gmail.com>     *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 
 #pragma once
@@ -288,9 +285,8 @@ private:
     std::list<Gui::InputHint> getToolHints() const override
     {
         using State = std::pair<ConstructionMethod, SelectMode>;
-        using enum Gui::InputHint::UserInput;
 
-        const Gui::InputHint switchModeHint {tr("%1 switch mode"), {KeyM}};
+        const Gui::InputHint switchModeHint {tr("%1 switch mode"), {{Qt::Key_M}}};
 
         return Gui::lookupHints<State>(
             {constructionMethod(), state()},
@@ -299,13 +295,13 @@ private:
                 {.state = {ConstructionMethod::OnePointLengthAngle, SelectMode::SeekFirst},
                  .hints =
                      {
-                         {tr("%1 pick first point"), {MouseLeft}},
+                         {tr("%1 pick first point"), {{Gui::MouseInput::MouseLeft}}},
                          switchModeHint,
                      }},
                 {.state = {ConstructionMethod::OnePointLengthAngle, SelectMode::SeekSecond},
                  .hints =
                      {
-                         {tr("%1 pick second point"), {MouseLeft}},
+                         {tr("%1 pick second point"), {{Gui::MouseInput::MouseLeft}}},
                          switchModeHint,
                      }},
 
@@ -313,13 +309,13 @@ private:
                 {.state = {ConstructionMethod::OnePointWidthHeight, SelectMode::SeekFirst},
                  .hints =
                      {
-                         {tr("%1 pick first point"), {MouseLeft}},
+                         {tr("%1 pick first point"), {{Gui::MouseInput::MouseLeft}}},
                          switchModeHint,
                      }},
                 {.state = {ConstructionMethod::OnePointWidthHeight, SelectMode::SeekSecond},
                  .hints =
                      {
-                         {tr("%1 pick second point"), {MouseLeft}},
+                         {tr("%1 pick second point"), {{Gui::MouseInput::MouseLeft}}},
                          switchModeHint,
                      }},
 
@@ -327,13 +323,13 @@ private:
                 {.state = {ConstructionMethod::TwoPoints, SelectMode::SeekFirst},
                  .hints =
                      {
-                         {tr("%1 pick first point"), {MouseLeft}},
+                         {tr("%1 pick first point"), {{Gui::MouseInput::MouseLeft}}},
                          switchModeHint,
                      }},
                 {.state = {ConstructionMethod::TwoPoints, SelectMode::SeekSecond},
                  .hints =
                      {
-                         {tr("%1 pick second point"), {MouseLeft}},
+                         {tr("%1 pick second point"), {{Gui::MouseInput::MouseLeft}}},
                          switchModeHint,
                      }},
             });

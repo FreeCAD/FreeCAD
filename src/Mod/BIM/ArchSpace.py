@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2013 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2013 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 __title__ = "FreeCAD Arch Space"
 __author__ = "Yorik van Havre"
@@ -409,12 +406,20 @@ class _Space(ArchComponent.Component):
         obj.Boundaries = bounds
 
     def addObject(self, obj, child):
-        "Adds an object to this Space"
+        "adds an object to the space group"
+        grp = obj.Group
+        if child in grp:
+            return
+        grp.append(child)
+        obj.Group = grp
 
-        if not child in obj.Group:
-            g = obj.Group
-            g.append(child)
-            obj.Group = g
+    def removeObject(self, obj, child):
+        "removes an object from the space group"
+        grp = obj.Group
+        if not child in grp:
+            return
+        grp.remove(child)
+        obj.Group = grp
 
     def getShape(self, obj):
         "computes a shape from a base shape and/or boundary faces"
@@ -721,6 +726,12 @@ class _ViewProviderSpace(ArchComponent.ViewProviderComponent):
         sep.addChild(self.fset)
         vobj.RootNode.addChild(sep)
 
+    def claimChildren(self):
+
+        if hasattr(self, "Object") and hasattr(self.Object, "Group"):
+            return self.Object.Group
+        return []
+
     def updateData(self, obj, prop):
 
         if prop in ["Shape", "Label", "Tag", "Area"]:
@@ -909,6 +920,28 @@ class _ViewProviderSpace(ArchComponent.ViewProviderComponent):
                     self.fset.coordIndex.setValues(0, len(fdata), fdata)
             return "Points"
         return ArchComponent.ViewProviderComponent.setDisplayMode(self, mode)
+
+    def canDragObject(self, child):
+        return True
+
+    def canDragObjects(self):
+        return True
+
+    def canDropObject(self, child):
+        return True
+
+    def canDropObjects(self):
+        return True
+
+    def dragObject(self, vobj, child):
+        "remove a dragged object from the space group"
+        obj = vobj.Object
+        obj.Proxy.removeObject(obj, child)
+
+    def dropObject(self, vobj, child):
+        "add a dropped object to the space group"
+        obj = vobj.Object
+        obj.Proxy.addObject(obj, child)
 
 
 class SpaceTaskPanel(ArchComponent.ComponentOptionsTaskPanel):

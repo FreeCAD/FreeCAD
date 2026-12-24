@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2008 Jürgen Riegel
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/****************************************************************************
- *                                                                          *
- *   Copyright (c) 2008 Jürgen Riegel <juergen.riegel@web.de>               *
- *                                                                          *
- *   This file is part of FreeCAD.                                          *
- *                                                                          *
- *   FreeCAD is free software: you can redistribute it and/or modify it     *
- *   under the terms of the GNU Lesser General Public License as            *
- *   published by the Free Software Foundation, either version 2.1 of the   *
- *   License, or (at your option) any later version.                        *
- *                                                                          *
- *   FreeCAD is distributed in the hope that it will be useful, but         *
- *   WITHOUT ANY WARRANTY; without even the implied warranty of             *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU       *
- *   Lesser General Public License for more details.                        *
- *                                                                          *
- *   You should have received a copy of the GNU Lesser General Public       *
- *   License along with FreeCAD. If not, see                                *
- *   <https://www.gnu.org/licenses/>.                                       *
- *                                                                          *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <algorithm>
 #include <cmath>
@@ -271,12 +268,10 @@ int SketchObject::fillet(int GeoId1, int GeoId2, const Base::Vector3d& refPnt1,
         return -1;
     }
 
-    // two geometries can only get filleted if they have a coincident point
-    std::vector<int> GeoIdList;
-    std::vector<PointPos> PosIdList;
-    getDirectlyCoincidentPoints(GeoId1, GeoId2, GeoIdList, PosIdList);
-
-    if (GeoIdList.size() < 1) {
+    const auto sharesPoint = [GeoId1, GeoId2](const auto& group) {
+        return group.contains(GeoId1) && group.contains(GeoId2);
+    };
+    if (std::ranges::none_of(getCoincidenceGroups(), sharesPoint)) {
         return -1;
     }
 
@@ -331,53 +326,26 @@ int SketchObject::fillet(int GeoId1, int GeoId2, const Base::Vector3d& refPnt1,
         // [GeoId1, GeoId2, ..., arc, newId1, newId2]
 
         if (createCorner) {
-            // If the lines don't intersect, there's no original corner to work with so
-            // don't try to transfer the constraints. But we should delete line length and equal
-            // constraints and constraints on the affected endpoints because they're about
-            // to move unpredictably.
-            if (!arePointsCoincident(GeoId1, PosId1, GeoId2, PosId2)) {
-                // Delete constraints on the endpoints
-                delConstraintOnPoint(GeoId1, PosId1, false);
-                delConstraintOnPoint(GeoId2, PosId2, false);
+            // Add construction geometry
+            auto splitCornerPiece = [&](int& geoId, PointPos pos, const Base::Vector3d& point) -> std::pair<int, bool>
+            {
+                int highest = getHighestCurveIndex();
 
-                // Delete line length and equal constraints
-                const std::vector<Constraint*>& constraints = this->Constraints.getValues();
-                std::vector<int> deleteme;
-                for (int i = 0; i < int(constraints.size()); i++) {
-                    const Constraint* c = constraints[i];
-                    if (c->Type == Sketcher::Distance || c->Type == Sketcher::Equal) {
-                        bool line1 = c->First == GeoId1 && c->FirstPos == PointPos::none;
-                        bool line2 = c->First == GeoId2 && c->FirstPos == PointPos::none;
-                        if (line1 || line2) {
-                            deleteme.push_back(i);
-                        }
-                    }
+                split(geoId, point);
+                int newId = highest + 1;
+
+                const bool needsSwap = pos == PointPos::start;
+                if(needsSwap) {
+                    std::swap(newId, geoId);
                 }
-                delConstraints(std::move(deleteme), DeleteOption::NoSolve);
-            }
-            else {
-                // Add construction geometry
 
-                auto splitCornerPiece = [&](int& geoId, PointPos pos, const Base::Vector3d& point) -> std::pair<int, bool>
-                {
-                    int highest = getHighestCurveIndex();
+                setConstruction(newId, true);
 
-                    split(geoId, point);
-                    int newId = highest + 1;
+                return {newId, needsSwap};
+            };
 
-                    const bool needsSwap = pos == PointPos::start;
-                    if(needsSwap) {
-                        std::swap(newId, geoId);
-                    }
-
-                    setConstruction(newId, true);
-
-                    return {newId, needsSwap};
-                };
-
-                std::tie(newId1, swapped1) = splitCornerPiece(GeoId1, PosId1, p1);
-                std::tie(newId2, swapped2) = splitCornerPiece(GeoId2, PosId2, p2);
-            }
+            std::tie(newId1, swapped1) = splitCornerPiece(GeoId1, PosId1, p1);
+            std::tie(newId2, swapped2) = splitCornerPiece(GeoId2, PosId2, p2);
         }
         else {
             delConstraintOnPoint(GeoId1, PosId1, false);
@@ -1206,8 +1174,17 @@ int SketchObject::split(int GeoId, const Base::Vector3d& point)
         transferConstraints(GeoId, PointPos::start, newIds.front(), PointPos::start, true);
         transferConstraints(GeoId, PointPos::end, newIds.back(), PointPos::end, true);
     }
+    const bool isConic = geoAsCurve->isDerivedFrom<Part::GeomConic>()
+        || geoAsCurve->isDerivedFrom<Part::GeomArcOfConic>();
     for (const auto& oldConstrId : idsOfOldConstraints) {
         Constraint* con = allConstraints[oldConstrId];
+        // Internal geometry stays with the first piece, as in trim
+        if (con->Type == InternalAlignment && isConic) {
+            auto* newCon = con->copy();
+            newCon->Second = newIds.front();
+            newConstraints.push_back(newCon);
+            continue;
+        }
         deriveConstraintsForPieces(GeoId, newIds, newGeosConst, con, newConstraints, true);
     }
 
@@ -1237,6 +1214,14 @@ int SketchObject::split(int GeoId, const Base::Vector3d& point)
         midJoint->Second = newIds.back();
         midJoint->SecondPos = PointPos::mid;
         newConstraints.push_back(midJoint);
+        // Center and end point fix a circle but not the other conics
+        if (!geoAsCurve->is<Part::GeomArcOfCircle>()) {
+            auto* equal = new Constraint();
+            equal->Type = Equal;
+            equal->First = newIds.front();
+            equal->Second = newIds.back();
+            newConstraints.push_back(equal);
+        }
     }
     // for lines, we add a tangent constraint instead of coincident
     // TODO: this shouldn't be only for lines & bsplines, but for any geometry that isn't
@@ -2788,6 +2773,13 @@ int SketchObject::addCopy(
 
     return Geometry.getSize() - 1;
 }
+
+bool SketchObject::isExemptFromNURBSConversion(int GeoId) const
+{
+    const Part::Geometry* geo = getGeometry(GeoId);
+    return GeoId >= 0 && geo
+        && (geo->is<Part::GeomBSplineCurve>() || GeometryFacade::isInternalAligned(geo));
+}
 // clang-format off
 
 bool SketchObject::convertToNURBS(int GeoId)
@@ -2795,22 +2787,25 @@ bool SketchObject::convertToNURBS(int GeoId)
     // no need to check input data validity as this is an sketchobject managed operation.
     Base::StateLocker lock(managedoperation, true);
 
-    if (GeoId > getHighestCurveIndex()
-        || (GeoId < 0 && -GeoId > static_cast<int>(ExternalGeo.getSize())) || GeoId == -1
-        || GeoId == -2)
+    const Part::Geometry* geo = getGeometry(GeoId);
+    if (!geo || GeoId == -1 || GeoId == -2)
         return false;
 
-    const Part::Geometry* geo = getGeometry(GeoId);
+    if (isExemptFromNURBSConversion(GeoId))
+        return true;
 
     if (geo->is<Part::GeomPoint>())
         return false;
 
     const auto* geo1 = static_cast<const Part::GeomCurve*>(geo);
 
-    Part::GeomBSplineCurve* bspline;
+    std::unique_ptr<Part::GeomBSplineCurve> bspline;
 
     try {
-        bspline = geo1->toNurbs(geo1->getFirstParameter(), geo1->getLastParameter());
+        bspline.reset(geo1->toNurbs(geo1->getFirstParameter(), geo1->getLastParameter()));
+
+        if (geo->is<Part::GeomCircle>() || geo->is<Part::GeomEllipse>())
+            bspline->setPeriodic();
 
         if (geo1->isDerivedFrom<Part::GeomArcOfConic>()) {
             const auto* geoaoc = static_cast<const Part::GeomArcOfConic*>(geo1);
@@ -2829,18 +2824,35 @@ bool SketchObject::convertToNURBS(int GeoId)
 
     std::vector<Part::Geometry*> newVals(vals);
 
+    // Like deletion, hand the axes/foci over to a sibling arc of the trimmed conic if there is one.
+    int siblingGeoId = GeoId >= 0 ? findInternalAlignmentSibling(GeoId) : GeoEnum::GeoUndef;
+
+    std::set<int> internalGeometry;
+    if (GeoId >= 0 && siblingGeoId == GeoEnum::GeoUndef) {
+        for (const auto* constraint : Constraints.getValues()) {
+            if (constraint->Type == InternalAlignment && constraint->Second == GeoId
+                && constraint->First >= 0 && constraint->First != GeoId)
+                internalGeometry.insert(constraint->First);
+        }
+        // Shared internal geometry still belongs to the other conic.
+        for (const auto* constraint : Constraints.getValues()) {
+            if (constraint->Type == InternalAlignment && constraint->Second != GeoId)
+                internalGeometry.erase(constraint->First);
+        }
+    }
+
     // Block checks and updates in OnChanged to avoid unnecessary checks and updates
     {
         Base::StateLocker preventUpdate(internaltransaction, true);
 
         if (GeoId < 0) {// external geometry
-            newVals.push_back(bspline);
-            generateId(bspline);
+            generateId(bspline.get());
+            newVals.push_back(bspline.release());
         }
         else {// normal geometry
 
-            newVals[GeoId] = bspline;
-            GeometryFacade::copyId(geo, bspline);
+            GeometryFacade::copyId(geo, bspline.get());
+            newVals[GeoId] = bspline.release();
 
             const std::vector<Sketcher::Constraint*>& cvals = Constraints.getValues();
 
@@ -2851,6 +2863,14 @@ bool SketchObject::convertToNURBS(int GeoId)
             // not support them currently), except for coincidents on mid point of the
             // to-be-converted curve.
             for (; index >= 0; index--) {
+                if (siblingGeoId != GeoEnum::GeoUndef && cvals[index]->Type == InternalAlignment
+                    && cvals[index]->Second == GeoId) {
+                    Constraint* transferred = cvals[index]->clone();
+                    transferred->Second = siblingGeoId;
+                    newcVals[index] = transferred;
+                    continue;
+                }
+
                 auto otherthancoincident = cvals[index]->Type != Sketcher::Coincident
                     && cvals[index]->involvesGeoId(GeoId);
 
@@ -2865,6 +2885,13 @@ bool SketchObject::convertToNURBS(int GeoId)
         }
 
         Geometry.setValues(std::move(newVals));
+
+        // Remove obsolete axes/foci along with their constraints, and remap surviving geometry.
+        if (!internalGeometry.empty()) {
+            delGeometriesExclusiveList(
+                std::vector<int>(internalGeometry.begin(), internalGeometry.end()),
+                DeleteOption::NoSolve);
+        }
     }
 
     // trigger update now

@@ -36,7 +36,8 @@ import Path
 from Path.Post.Processor import PostProcessor, SCOPE_JOB, SCOPE_MACHINE, _tool_axis_tilted
 from Path.Post.TiltedWorkPlane import PlaneCommand
 import Constants
-from Machine.models.machine import OutputUnits
+from Machine.models.machine import OutputUnits, RotationStrategy
+from PathScripts.PathUtils import getOperations
 
 DEBUG = False
 if DEBUG:
@@ -70,11 +71,17 @@ class Linuxcnc(PostProcessor):
     tool along the plane's normal, with `P` choosing between the two poses
     and `Q` letting the table take part; `G69` to cancel. The control
     refuses a change of coordinate system while a plane is active, so the
-    plane is cancelled before every fixture and tool change. LinuxCNC has no
-    dynamic work offset, so this post emits TWP only.
+    plane is cancelled before every fixture and tool change.
+
+    LinuxCNC has no dynamic work offset word (G254, G54.2). Under DWO the
+    machine's Post-Rotary Move holds the call to a remap or O-word macro that
+    recomputes the work offset for the table's angle. Under post transform
+    nothing follows the table: the path is rotated about the work offset's
+    zero, which has to lie on the rotary axes, the way a 4th axis is run on
+    PathPilot. The sanity check says so.
     """
 
-    ROTATION_STRATEGIES = ("twp",)
+    ROTATION_STRATEGIES = ("dwo", "post_transform", "twp")
     PLANE_COMMAND = PlaneCommand.G68_2
 
     @classmethod
@@ -104,6 +111,14 @@ class Linuxcnc(PostProcessor):
                     "G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, "
                     "nothing clears the part before the table turns, and the sanity check "
                     "says so.",
+                )
+            elif prop["name"] == "post_rotary_move":
+                prop["help"] = translate(
+                    "CAM",
+                    "G-code inserted after the rotary axes have moved. Under the DWO rotation "
+                    "strategy this is where the work offset is recomputed for the new table "
+                    "angle: the call to the remap or O-word macro that does it. Under TWP and "
+                    "post transform it is usually empty.",
                 )
             elif prop["name"] == "twp_align":
                 prop["help"] = translate(
@@ -214,7 +229,8 @@ class Linuxcnc(PostProcessor):
         preamble += blend
 
         select = (self.values.get("TWP_KINEMATICS_SELECT") or "").strip()
-        if select and self._job_has_tilted_operation():
+        twp = self._rotation_strategy() == RotationStrategy.TWP
+        if select and twp and self._job_has_tilted_operation():
             preamble += "\n" + select
         self.values["PREAMBLE"] = preamble
 
@@ -223,7 +239,7 @@ class Linuxcnc(PostProcessor):
     def _job_has_tilted_operation(self):
         import Path.Dressup.Utils as PathDressup
 
-        for op in self._job.Operations.Group:
+        for op in getOperations(self._job):
             placement = getattr(PathDressup.baseOp(op), "Placement", None)
             if placement is not None and _tool_axis_tilted(placement):
                 return True
@@ -399,7 +415,7 @@ class Linuxcnc(PostProcessor):
         Path.Log.track(f"supported_commands: {supported_commands}")
 
         # Check operations for potentially problematic commands
-        operations = getattr(job.Operations, "Group", [])
+        operations = getOperations(job)
         Path.Log.track(f"Found {len(operations)} operations to check")
         for i, op in enumerate(operations):
             Path.Log.track(f"Checking operation {i}: {getattr(op, 'Label', 'unnamed')}")

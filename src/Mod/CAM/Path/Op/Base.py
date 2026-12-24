@@ -45,6 +45,49 @@ else:
 translate = FreeCAD.Qt.translate
 
 
+class DeprecationStage:
+    """The stages a deprecated operation passes through, one release each.
+
+    Warning ... still in the menus and fully working; it is hidden in the next release.
+    Hidden  ... command removed from the menus, existing operations still work; it is
+                deleted in the next release.
+    Deleted ... the implementation is gone. A RemovedOp stands in for it so a document
+                that still contains one loads with a notice instead of an import error."""
+
+    Warning = "Warning"
+    Hidden = "Hidden"
+    Deleted = "Deleted"
+
+
+def deprecationNotice(subject, replacement, stage=DeprecationStage.Warning):
+    """deprecationNotice(subject, replacement, stage=DeprecationStage.Warning) ... standard
+    wording for a deprecated operation or configuration.
+
+    subject is what is deprecated ("The Tapping operation", "The Rotational scan type"),
+    replacement is what supersedes it ("the Mill Facing operation"). stage is the
+    DeprecationStage the subject is in for this release, and decides what the notice
+    announces for the next one. Ops return this from opDeprecationNotice()."""
+    if stage == DeprecationStage.Deleted:
+        msg = translate(
+            "PathOp",
+            "{} has been deleted and no longer generates a toolpath. It is replaced by {}.",
+        )
+    elif stage == DeprecationStage.Hidden:
+        msg = translate(
+            "PathOp",
+            "{} is deprecated and will be deleted in the next release. It is replaced by {}. "
+            "Existing operations still work, but new ones cannot be created.",
+        )
+    elif stage == DeprecationStage.Warning:
+        msg = translate(
+            "PathOp",
+            "{} is deprecated and will be hidden in the next release. It is replaced by {}.",
+        )
+    else:
+        raise ValueError(f"Unknown deprecation stage: {stage}")
+    return msg.format(subject, replacement)
+
+
 FeatureTool = 0x0001  # ToolController
 FeatureDepths = 0x0002  # FinalDepth, StartDepth
 FeatureHeights = 0x0004  # ClearanceHeight, SafeHeight
@@ -515,11 +558,13 @@ class ObjectOp:
             # A prototype recorded the solved rotary positions on the
             # operation. The post solves them from the Placement now.
             obj.removeProperty("RotaryPositions")
-        if hasattr(obj, "Workplane"):
-            if "App::PropertyLink" == obj.getTypeIdOfProperty("Workplane"):
-                if hasattr(obj, "WorkplaneLink"):
-                    obj.removeProperty("WorkplaneLink")
-                return
+        if (
+            hasattr(obj, "Workplane")
+            and obj.getTypeIdOfProperty("Workplane") == "App::PropertyLink"
+        ):
+            if hasattr(obj, "WorkplaneLink"):
+                obj.removeProperty("WorkplaneLink")
+            return
 
         linked = None
         placement = None
@@ -638,6 +683,14 @@ class ObjectOp:
                 ),
             )
 
+        if FeatureFinishDepth & features and not hasattr(obj, "FinishDepth"):
+            obj.addProperty(
+                "App::PropertyDistance",
+                "FinishDepth",
+                "Depth",
+                QT_TRANSLATE_NOOP("App::Property", "Maximum material removed on final pass."),
+            )
+
         if FeatureStepDown & features and not hasattr(obj, "StepDown"):
             obj.addProperty(
                 "App::PropertyDistance",
@@ -659,6 +712,10 @@ class ObjectOp:
 
         self.setEditorModes(obj, features)
         self.opOnDocumentRestored(obj)
+
+        notice = self.opDeprecationNotice(obj)
+        if notice:
+            Path.Log.warning(f"{obj.Label}: {notice}")
 
     def dumps(self):
         """__getstat__(self) ... called when receiver is saved.
@@ -697,6 +754,15 @@ class ObjectOp:
         """opOnDocumentRestored(obj) ... implement if an op needs special handling like migrating the data model.
         Should be overwritten by subclasses."""
 
+    def opDeprecationNotice(self, obj):
+        """opDeprecationNotice(obj) ... return a message if the operation, or its current
+        configuration, is deprecated; None otherwise.
+        The base class logs the message when a document is restored and the task panel
+        shows it as a banner, refreshed whenever a property changes, so a notice may
+        depend on property values. Build the text with deprecationNotice(), passing the
+        DeprecationStage the op is in for this release.
+        Can safely be overwritten by subclasses."""
+
     def opOnChanged(self, obj, prop):
         """opOnChanged(obj, prop) ... overwrite to process property changes.
         This is a callback function that is invoked each time a property of the
@@ -717,7 +783,16 @@ class ObjectOp:
     def opExecute(self, obj):
         """opExecute(obj) ... called whenever the receiver needs to be recalculated.
         See documentation of execute() for a list of base functionality provided.
-        Should be overwritten by subclasses."""
+        Should be overwritten by subclasses.
+
+        Append the commands of the toolpath to self.commandlist.
+
+        To record information about the toolpath as a whole, add items to the
+        dictionary self.annotations (string keys; string or number values).
+        execute() empties it before each call and stores it in
+        obj.Path.Annotations, where a post-processor, a dressup or a report can
+        read it. Define each key in Constants.py. Use Path.Command.Annotations
+        for information about one command."""
 
     def baseShapes(self, obj):
         """baseShapes(obj) ... yield (base, subs) tuples for the operation's
@@ -817,7 +892,7 @@ class ObjectOp:
         features = self.opFeatures(obj)
 
         if FeatureTool & features:
-            for op in job.Operations.Group[-2::-1]:
+            for op in PathUtils.getOperations(job)[-2::-1]:
                 obj.ToolController = PathUtil.toolControllerForOp(op)
                 if obj.ToolController:
                     break
@@ -836,7 +911,7 @@ class ObjectOp:
         # it adopts that operation's tool controller. A job machining one
         # tilted face should not need the frame assigned per operation.
         if hasattr(obj, "Workplane"):
-            for op in job.Operations.Group[-2::-1]:
+            for op in PathUtils.getOperations(job)[-2::-1]:
                 previous = getattr(op, "Workplane", None)
                 if previous is not None:
                     obj.Workplane = previous
@@ -917,9 +992,10 @@ class ObjectOp:
         if FeatureDepths & features:
             if not self.applyExpression(obj, "StartDepth", setup.StartDepthExpression):
                 obj.StartDepth = obj.OpStartDepth.Value
-            if not FeatureNoFinalDepth & features:
-                if not self.applyExpression(obj, "FinalDepth", setup.FinalDepthExpression):
-                    obj.FinalDepth = obj.OpFinalDepth.Value
+            if not FeatureNoFinalDepth & features and not self.applyExpression(
+                obj, "FinalDepth", setup.FinalDepthExpression
+            ):
+                obj.FinalDepth = obj.OpFinalDepth.Value
 
         if FeatureStepDown & features:
             self.applyExpression(obj, "StepDown", setup.StepDownExpression)
@@ -942,7 +1018,7 @@ class ObjectOp:
         work plane is assigned they can name a depth that is nowhere near the
         stock. Without this the operation fails somewhere deep in a generator,
         or worse succeeds and cuts in the wrong place."""
-        if getattr(self, "_geom_transform_matrix", None) is None:
+        if PathUtil.workplaneObjectForOp(obj) is None:
             return True
         if not (FeatureDepths & self.opFeatures(obj)):
             return True
@@ -1138,6 +1214,15 @@ class ObjectOp:
         ):
             Path.Log.error(
                 translate("CAM_Operation", "%s: Safe height is above clearance height") % obj.Label
+            )
+            isValid = False
+        if (
+            FeatureFinishDepth & features
+            and FeatureStepDown & features
+            and Path.Geom.isStrictlyGreater(obj.FinishDepth.Value, obj.StepDown.Value)
+        ):
+            Path.Log.error(
+                translate("CAM_Operation", "%s: Finish depth is greater than step down") % obj.Label
             )
             isValid = False
         return isValid
@@ -1354,6 +1439,9 @@ class ObjectOp:
             return
 
         self.commandlist = []
+        # Operation-level annotations: opExecute() can add items to this dictionary.
+        # execute() assigns them to obj.Path.Annotations.
+        self.annotations = {}
         self.commandlist.append(Path.Command(f"({obj.Label})"))
         if obj.Comment:
             self.commandlist.append(Path.Command(f"({obj.Comment})"))
@@ -1431,6 +1519,8 @@ class ObjectOp:
             self.commandlist.append(Path.Command("G0", {"Z": obj.ClearanceHeight.Value}))
 
         path = Path.Path(self.commandlist)
+        if self.annotations:
+            path.Annotations = self.annotations
 
         # The path is in the work plane's frame; Placement positions it. That
         # is the convention the rest of the pipeline already honours -
@@ -1487,6 +1577,42 @@ class ObjectOp:
         This function can safely be overwritten by subclasses."""
 
         return True
+
+
+class RemovedOp:
+    """Proxy for an operation in DeprecationStage.Deleted.
+
+    When an op's implementation is deleted, its module stays and keeps the proxy class
+    name as a subclass of RemovedOp whose opDeprecationNotice() names the replacement.
+    A document that still contains the op then restores onto this class: the object
+    keeps its properties, so its settings can be read when it is recreated, but it
+    generates no toolpath. The notice is logged as an error on restore, the Sanity
+    Check reports it as a CAUTION and the op cannot be edited."""
+
+    def onDocumentRestored(self, obj):
+        obj.Path = Path.Path()
+        Path.Log.error(f"{obj.Label}: {self.opDeprecationNotice(obj)}")
+
+    def execute(self, obj):
+        obj.Path = Path.Path()
+
+    def dumps(self):
+        return None
+
+    def loads(self, state):
+        return None
+
+    def getJob(self, obj):
+        """getJob(obj) ... return the job this operation is part of."""
+        return PathUtils.findParentJob(obj)
+
+    def opDeprecationNotice(self, obj):
+        """opDeprecationNotice(obj) ... the notice for the deleted operation.
+        Should be overwritten by subclasses with deprecationNotice() and
+        DeprecationStage.Deleted so the notice names the replacement."""
+        return translate(
+            "PathOp", "This operation has been deleted and no longer generates a toolpath."
+        )
 
 
 class Compass:

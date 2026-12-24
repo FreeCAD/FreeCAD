@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2011 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2011 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 __title__ = "FreeCAD Wall"
 __author__ = "Yorik van Havre"
@@ -637,8 +634,8 @@ class _Wall(ArchComponent.Component):
             FreeCAD.Console.PrintWarning(
                 translate(
                     "Arch",
-                    f"Cannot create or update {obj.Label} as its length, height or width is zero, and there are no solids in its additions",
-                )
+                    "Cannot create or update {0} as its length, height or width is zero, and there are no solids in its additions",
+                ).format(obj.Label)
                 + "\n"
             )
 
@@ -1400,7 +1397,7 @@ class _Wall(ArchComponent.Component):
 
                                     # "Bug #2408: [PartDesign] .fuse is splitting edges it should not"
                                     # - https://forum.freecad.org/viewtopic.php?f=10&t=20349&p=346237#p346237
-                                    # - bugtracker - https://freecad.org/tracker/view.php?id=2408
+                                    # - bugtracker - https://tracker.freecad.org/view.php?id=2408
 
                                     # Try Part.Shell before removeSplitter
                                     # - https://forum.freecad.org/viewtopic.php?f=10&t=20349&start=10
@@ -1423,8 +1420,8 @@ class _Wall(ArchComponent.Component):
                         FreeCAD.Console.PrintWarning(
                             translate(
                                 "Arch",
-                                f"No supported edges in Base object of {obj.Label} (line, circle, arc, ellipse)",
-                            )
+                                "No supported edges in Base object of {0} (line, circle, arc, ellipse)",
+                            ).format(obj.Label)
                             + "\n"
                         )
 

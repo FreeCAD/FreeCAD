@@ -1,26 +1,24 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2022 Zheng Lei
+// SPDX-FileCopyrightText: 2023 FreeCAD Project Association
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/****************************************************************************
- *   Copyright (c) 2022 Zheng, Lei (realthunder) <realthunder.dev@gmail.com>*
- *   Copyright (c) 2023 FreeCAD Project Association                         *
- *                                                                          *
- *   This file is part of FreeCAD.                                          *
- *                                                                          *
- *   FreeCAD is free software: you can redistribute it and/or modify it     *
- *   under the terms of the GNU Lesser General Public License as            *
- *   published by the Free Software Foundation, either version 2.1 of the   *
- *   License, or (at your option) any later version.                        *
- *                                                                          *
- *   FreeCAD is distributed in the hope that it will be useful, but         *
- *   WITHOUT ANY WARRANTY; without even the implied warranty of             *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU       *
- *   Lesser General Public License for more details.                        *
- *                                                                          *
- *   You should have received a copy of the GNU Lesser General Public       *
- *   License along with FreeCAD. If not, see                                *
- *   <https://www.gnu.org/licenses/>.                                       *
- *                                                                          *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #pragma once
 
@@ -30,9 +28,9 @@
 #include <string>
 #include <vector>
 
-#include "FCGlobal.h"
+#include <Base/BytesView.h>
 
-class QByteArray;
+#include "FCGlobal.h"
 
 namespace Data
 {
@@ -84,7 +82,8 @@ public:
         }
         else {
             set(name);
-            if (_index > 0) {
+            // A rejected name stays null, without the index
+            if (_index > 0 && !isNull()) {
                 this->index = _index;
             }
         }
@@ -125,15 +124,20 @@ public:
     }
 
     /**
-     * @brief Construct a mapped name from a QByteArray.
+     * @brief Construct a mapped name from byte view data.
      *
-     * Construct from a QByteArray, but explicitly making a copy of the name on
-     * its first occurrence. If this is a name that has already been stored
+     * Construct from byte view data, but explicitly making a copy of the name
+     * on its first occurrence. If this is a name that has already been stored
      * internally, no additional copy is made.
      *
-     * @param[in] data The QByteArray to copy the data from.
+     * @param[in] data The byte view to copy the data from.
      */
-    explicit IndexedName(const QByteArray& data);
+    explicit IndexedName(Base::BytesView data)
+        : type("")
+        , index(0)
+    {
+        set(reinterpret_cast<const char*>(data.data()), static_cast<int>(data.size()));
+    }
 
     /**
      * @brief Create an indexed name from a string and index.

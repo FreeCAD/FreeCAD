@@ -1609,7 +1609,7 @@ class ObjectFlute(PathOp.ObjectOp):
         z_max = None
         z_min = None
 
-        for base, sub_list in obj.Base:
+        for base, sub_list in self.baseShapes(obj):
             for sub in sub_list:
                 try:
                     bb = base.Shape.getElement(sub).BoundBox
@@ -2016,7 +2016,7 @@ class ObjectFlute(PathOp.ObjectOp):
         flipped_keys = set(getattr(obj, "FlippedSegments", None) or [])
         face_tuples = []
         edge_tuples = []
-        for base, sub_list in obj.Base:
+        for base, sub_list in self.baseShapes(obj):
             for sub in sub_list:
                 try:
                     elem = base.Shape.getElement(sub)
@@ -2051,7 +2051,9 @@ class ObjectFlute(PathOp.ObjectOp):
 
         solids = []
         if getattr(self, "job", None) and hasattr(self.job, "Model"):
-            solids = [b.Shape for b in self.job.Model.Group if hasattr(b, "Shape")]
+            # self.model: the model in the frame the path is made in, its work plane's
+            model = getattr(self, "model", None) or self.job.Model.Group
+            solids = [b.Shape for b in model if hasattr(b, "Shape")]
 
         linking_kwargs = {
             "start_position": None,

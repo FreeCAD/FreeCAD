@@ -22,6 +22,7 @@ import Constants
 import FreeCAD
 import FreeCADGui
 import Path
+import Path.Base.Util as PathUtil
 import Path.Dressup.Utils as PathDressup
 from PathScripts import PathUtils
 
@@ -166,13 +167,15 @@ class ObjectDressup:
         offsetY = obj.Offset.y
         offsetZ = obj.Offset.z
         if bb:
+            # in the base operation's frame, as the path is
+            center = PathUtil.workplaneForOp(obj).inverse().multVec(bb.Center)
             if obj.MirrorAxis == "Y":
-                offsetX += 2 * bb.Center.x
+                offsetX += 2 * center.x
             elif obj.MirrorAxis == "X":
-                offsetY += 2 * bb.Center.y
+                offsetY += 2 * center.y
             else:
-                offsetX += 2 * bb.Center.x
-                offsetY += 2 * bb.Center.y
+                offsetX += 2 * center.x
+                offsetY += 2 * center.y
 
         commands = obj.Base.Path.Commands
         for cmd in commands:
@@ -245,13 +248,15 @@ class ViewProviderDressup:
     def unsetEdit(self, vobj, mode=0):
         pass
 
-    def onDelete(self, arg1=None, arg2=None):
-        if arg1.Object and arg1.Object.Base:
-            FreeCADGui.ActiveDocument.getObject(arg1.Object.Base.Name).Visibility = True
-            job = PathUtils.findParentJob(self.obj)
-            if job:
-                job.Proxy.addOperation(arg1.Object.Base, arg1.Object)
-            arg1.Object.Base = None
+    def onDelete(self, vobj=None, args=None):
+        """this makes sure that the base operation is added back to the project and visible"""
+        Path.Log.debug("Deleting Dressup")
+        if base := getattr(vobj.Object, "Base", None):
+            base.Visibility = True
+            if job := PathUtils.findParentJob(self.obj):
+                before = None if "group_recursive_deletion" in args else vobj.Object
+                job.Proxy.addOperation(base, before=before)
+            vobj.Object.Base = None
         return True
 
     def dumps(self):

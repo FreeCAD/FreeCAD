@@ -103,9 +103,71 @@ permissions:
 
 jobs:
 
+  SPDX:
+    name: Check SPDX headers
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2 # v2.22.2
+        with:
+          egress-policy: audit
+
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check SPDX headers in modules supporting it
+        run: |
+          python3 tools/lint/check_spdx.py \
+            src/App \
+            src/Base \
+            src/Doc \
+            src/Ext \
+            src/Gui/DAGView \
+            src/Gui/Dialogs \
+            src/Gui/Inventor \
+            src/Gui/Language \
+            src/Gui/Navigation \
+            src/Gui/PreferencePages \
+            src/Gui/QSint \
+            src/Gui/Selection \
+            src/Gui/StyleParameters \
+            src/Gui/TaskView \
+            src/Gui/propertyeditor \
+            src/MacAppBundle \
+            src/Main \
+            src/Mod/Assembly \
+            src/Mod/BIM \
+            src/Mod/CAM \
+            src/Mod/Draft \
+            src/Mod/Fem \
+            src/Mod/Help \
+            src/Mod/Import \
+            src/Mod/Inspection \
+            src/Mod/JtReader \
+            src/Mod/Material \
+            src/Mod/Measure \
+            src/Mod/Mesh \
+            src/Mod/MeshPart \
+            src/Mod/OpenSCAD \
+            src/Mod/Part \
+            src/Mod/PartDesign \
+            src/Mod/Plot \
+            src/Mod/Points \
+            src/Mod/ReverseEngineering \
+            src/Mod/Robot \
+            src/Mod/Show \
+            src/Mod/Sketcher \
+            src/Mod/Spreadsheet \
+            src/Mod/Start \
+            src/Mod/Surface \
+            src/Mod/TechDraw \
+            src/Mod/TemplatePyMod \
+            src/Mod/Tux \
+            src/Mod/Web
+
   Lint:
     if: inputs.changedFiles != ''
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       logdir: /tmp/logs/
       fixesdir: /tmp/fixes/
@@ -119,7 +181,7 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: audit
 
@@ -149,7 +211,7 @@ jobs:
 
       - name: Set up pixi for stub smoke checks
         if: always()
-        uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
+        uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
         with:
           locked: true
 
@@ -222,7 +284,7 @@ jobs:
 
       - name: Upload logs and fixes
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ inputs.artifactBasename }}-Logs
           path: |
@@ -231,7 +293,7 @@ jobs:
 
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ env.reportfilename }}
           path: |

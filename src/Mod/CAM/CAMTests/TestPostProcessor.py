@@ -1,26 +1,24 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2016 sliptonic
+# SPDX-FileCopyrightText: 2022 Larry Woestman
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2016 sliptonic <shopinthewoods@gmail.com>               *
-# *   Copyright (c) 2022 Larry Woestman <LarryWoestman2@gmail.com>          *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import json
 
@@ -386,13 +384,11 @@ class TestPostProcessorClassification(unittest.TestCase):
         machine_posts = [
             "generic",
             "linuxcnc",
-            # "grbl", # FIXME: why does this fail?
             "centroid",
             "mach3_mach4",
             "opensbp",
             "generic_sheet_cutting",
             "smoothie",
-            # "masso_g3", # FIXME: why does this fail?
         ]
         for post in machine_posts:
             result = Path.Preferences.classifyPostProcessor(post)
@@ -424,9 +420,6 @@ class TestPostProcessorClassification(unittest.TestCase):
         # Machine posts should not appear in legacy list
         for post in ["generic", "linuxcnc"]:
             self.assertNotIn(post, legacy, f"Machine post '{post}' found in legacy list")
-
-        self.skipTest("FIXME: should grbl fail here?")
-        self.assertNotIn(post, "grbl", f"Machine post '{post}' found in legacy list")
 
     def test050_machine_list_excludes_legacy(self):
         """allAvailableMachinePostProcessors excludes legacy-type posts."""
@@ -1376,10 +1369,10 @@ class TestAddSpindleHelper(unittest.TestCase):
         self.assertIsNone(toolhead.laser_wavelength)
         self.assertEqual(toolhead.plasma_amperage, 45)
 
-    def test220_add_spindle_sets_named_fields(self):
+    def test220_add_toolhead_sets_named_fields(self):
         machine = Machine.create_3axis_config()
         machine.toolheads = []
-        machine.add_spindle("Spindle", id="th1", max_power_kw=3.0, max_rpm=24000, min_rpm=6000)
+        machine.add_toolhead("Spindle", id="th1", max_power_kw=3.0, max_rpm=24000, min_rpm=6000)
 
         toolhead = machine.toolheads[0]
         self.assertEqual(toolhead.name, "Spindle")
@@ -1388,3 +1381,50 @@ class TestAddSpindleHelper(unittest.TestCase):
         self.assertEqual(toolhead.max_power_kw, 3.0)
         self.assertEqual(toolhead.max_rpm, 24000)
         self.assertEqual(toolhead.min_rpm, 6000)
+
+
+class TestTrimTrailingZeros(unittest.TestCase):
+    """Tests for optional trimming of trailing zeros in formatted values."""
+
+    def _make_postprocessor(self, trim=True):
+        pp = object.__new__(PostProcessor)
+        pp.values = {
+            "OUTPUT_UNITS": OutputUnits.METRIC,
+            "AXIS_PRECISION": 3,
+            "FEED_PRECISION": 3,
+            "SPINDLE_DECIMALS": 0,
+            "TRIM_TRAILING_ZEROS": trim,
+        }
+        return pp
+
+    def test_preference_is_disabled_by_default(self):
+        schema = PostProcessor.get_common_property_schema()
+        prop = next(item for item in schema if item["name"] == "trim_trailing_zeros")
+
+        self.assertFalse(prop["default"])
+
+    def test_axis_formatting_unchanged_when_disabled(self):
+        pp = self._make_postprocessor(trim=False)
+
+        self.assertEqual(pp.format_parameter("X", 10.0), "10.000")
+        self.assertEqual(pp.format_parameter("Y", 0.0), "0.000")
+
+    def test_axis_formatting_trims_trailing_zeros_when_enabled(self):
+        pp = self._make_postprocessor(trim=True)
+
+        self.assertEqual(pp.format_parameter("X", 10.0), "10.0")
+        self.assertEqual(pp.format_parameter("Y", 0.0), "0.0")
+        self.assertEqual(pp.format_parameter("Z", -7.945), "-7.945")
+        self.assertEqual(pp.format_parameter("X", 12.340), "12.34")
+
+    def test_angle_formatting_trims_trailing_zeros_when_enabled(self):
+        pp = self._make_postprocessor(trim=True)
+
+        self.assertEqual(pp.format_parameter("A", 10.0), "10.0")
+        self.assertEqual(pp.format_parameter("B", 0.0), "0.0")
+        self.assertEqual(pp.format_parameter("C", -7.945), "-7.945")
+
+    def test_feed_formatting_is_not_affected(self):
+        pp = self._make_postprocessor(trim=True)
+
+        self.assertEqual(pp.format_parameter("F", 10.0), "600.000")

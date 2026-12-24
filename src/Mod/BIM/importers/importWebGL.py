@@ -1,28 +1,25 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2013 Yorik van Havre
+# SPDX-FileCopyrightText: 2020 Travis Apple
+# SPDX-FileCopyrightText: 2025 baidakovil
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2013 Yorik van Havre <yorik@uncreated.net>              *
-# *   Copyright (c) 2020 Travis Apple <travisapple@gmail.com>               *
-# *   Copyright (c) 2025 baidakovil <baidakovil@icloud.com>                 *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 # REFS:
 # https://github.com/mrdoob/three.js/blob/master/examples/webgl_interactive_buffergeometry.html
@@ -214,6 +211,8 @@ def export(
         color, opacity = get_view_properties(obj, label, colors)
 
         objShape = None
+        mesh = None
+        colorOverridden = False
         if obj.isDerivedFrom("Mesh::Feature"):
             mesh = obj.Mesh
         elif obj.isDerivedFrom("Part::Feature"):
@@ -229,6 +228,7 @@ def export(
                         color = Draft.getrgb(
                             obj.ViewObject.ShapeAppearance[0].DiffuseColor, testbw=False
                         )
+                        colorOverridden = True
                     obj = obj.LinkedObject
                     if hasattr(obj, "__len__"):
                         FreeCAD.Console.PrintMessage(f"{label}: Sub-Links are Unsupported.\n")
@@ -245,7 +245,15 @@ def export(
                     if hasattr(obj, "Shape") and not obj.Shape.isNull():
                         objShape = obj.Shape.copy(False)
                         objShape.Placement = linkPlacement
-                        break
+                    break
+                else:
+                    FreeCAD.Console.PrintMessage(
+                        f"{label}: Links to {obj.TypeId} are Unsupported.\n"
+                    )
+                    break
+
+        if objShape is None and mesh is None:
+            continue
 
         objdata = {
             "name": label,
@@ -265,62 +273,31 @@ def export(
                 deviation = obj.ViewObject.Deviation
 
                 # obj.ViewObject.DiffuseColor is length=1 when all faces are the same color, length=len(faces) for when they're not
-                if len(obj.ViewObject.DiffuseColor) == len(objShape.Faces):
+                if not colorOverridden and len(obj.ViewObject.DiffuseColor) == len(objShape.Faces):
                     for fc in obj.ViewObject.DiffuseColor:
                         objdata["faceColors"].append(Draft.getrgb(fc, testbw=False))
 
-            # get verts and facets for ENTIRE object
-            shapeData = objShape.tessellate(deviation)
-            mesh = Mesh.Mesh(shapeData)
+            # mesh the whole object first so that neighboring faces share their edge points
+            objShape.tessellate(deviation)
+            faces = objShape.Faces
+            vIndex = {}
+            facets = []
+            for f in faces:
+                faceData = f.tessellate(deviation)
+                firstFacet = len(facets) // 3
+                indices = []
+                for p in faceData[0]:
+                    point = (f"{p.x:.5f}", f"{p.y:.5f}", f"{p.z:.5f}")
+                    indices.append(vIndex.setdefault(point, len(vIndex)))
+                facets.extend(indices[i] for facet in faceData[1] for i in facet)
 
-            if len(objShape.Faces) > 1:
-                # Map each Facet created by tessellate() to a Face so that it can be colored correctly using faceColors
-                # This is done by matching the results of a tessellate() on EACH FACE to the overall tessellate stored in shapeData
-                # if there is any error in matching these two then we display the whole object as one face and forgo the face colors
-                for f in objShape.Faces:
-                    faceData = f.tessellate(deviation)
-                    found = True
-                    # face verts. List of type Vector()
-                    for fv in range(len(faceData[0])):
-                        found = False
-                        for sv in range(len(shapeData[0])):  # shape verts
-                            # do not use isEqual() here
-                            if faceData[0][fv] == shapeData[0][sv]:
-                                # replace with the index of shapeData[0]
-                                faceData[0][fv] = sv
-                                found = True
-                                break
-                        if not found:
-                            break
-                    if not found:
-                        FreeCAD.Console.PrintMessage("Facet to Face Mismatch.\n")
-                        objdata["facesToFacets"] = []
-                        break
-
-                    # map each of the face facets to the shape facets and make a list of shape facet indices that belong to this face
-                    facetList = []
-                    for ff in faceData[1]:  # face facets
-                        found = False
-                        for sf in range(len(shapeData[1])):  # shape facets
-                            if (
-                                faceData[0][ff[0]] in shapeData[1][sf]
-                                and faceData[0][ff[1]] in shapeData[1][sf]
-                                and faceData[0][ff[2]] in shapeData[1][sf]
-                            ):
-                                facetList.append(sf)
-                                found = True
-                                break
-                        if not found:
-                            break
-                    if not found:
-                        FreeCAD.Console.PrintMessage("Facet List Mismatch.\n")
-                        objdata["facesToFacets"] = []
-                        break
-
+                if len(faces) > 1:
+                    # list the facets of each face so that it can be colored using faceColors
+                    facetList = list(range(firstFacet, len(facets) // 3))
                     if not disableCompression:
                         facetList = baseEncode(facetList)
-
                     objdata["facesToFacets"].append(facetList)
+            verts = [coord for point in vIndex for coord in point]
 
             wires = []  # Add wires
             for f in objShape.Faces:
@@ -335,14 +312,11 @@ def export(
             if not disableCompression:
                 wires, objdata["floats"] = compress_wires(wires, objdata["floats"])
             objdata["wires"] = wires
-
-        vIndex = {}
-        verts = []
-        for p in mesh.Points:
-            vIndex[p.Index] = p.Index
-            verts.extend([f"{p.Vector.x:.5f}", f"{p.Vector.y:.5f}", f"{p.Vector.z:.5f}"])
-
-        facets = [vIndex[i] for f in mesh.Facets for i in f.PointIndices]
+        else:
+            verts = []
+            for p in mesh.Points:
+                verts.extend([f"{p.Vector.x:.5f}", f"{p.Vector.y:.5f}", f"{p.Vector.z:.5f}"])
+            facets = [i for f in mesh.Facets for i in f.PointIndices]
 
         if not disableCompression:
             verts, objdata["floats"] = compress_verts(verts, objdata["floats"])

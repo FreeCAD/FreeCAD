@@ -610,7 +610,7 @@ TreeWidget::TreeWidget(const char* name, QWidget* parent)
     connect(this->createGroupAction, &QAction::triggered, this, &TreeWidget::onCreateGroup);
 
     this->relabelObjectAction = new QAction(this);
-#ifndef Q_OS_MAC
+#ifndef Q_OS_MACOS
     this->relabelObjectAction->setShortcut(Qt::Key_F2);
 #else
     this->relabelObjectAction->setShortcut(QKeySequence(Qt::Key_Return));
@@ -3396,7 +3396,7 @@ void TreeWidget::onOpenFileLocation()
     const QString filePath = fileInfo.canonicalPath();
     bool success = false;
 
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
     success = QProcess::startDetached(QStringLiteral("open"), {filePath});
 #elif defined(Q_OS_WIN)
     QStringList param;
@@ -3919,7 +3919,7 @@ void TreeWidget::setupText()
     this->closeDocAction->setStatusTip(tr("Closes the document"));
     this->closeDocAction->setIcon(BitmapFactory().iconFromTheme("Std_CloseActiveWindow"));
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     this->openFileLocationAction->setText(tr("Reveal in Finder"));
     this->openFileLocationAction->setStatusTip(tr("Reveals the current file location in Finder"));
 #else
@@ -5498,7 +5498,6 @@ void DocumentItem::clearSelection(DocumentObjectItem* exclude)
     // Block signals here otherwise we get a recursion and quadratic runtime
     bool ok = treeWidget()->blockSignals(true);
     FOREACH_ITEM_ALL(item);
-    _v.second->dirtyFlag = false;
     if (item == exclude) {
         if (item->selected > 0) {
             item->selected = -1;
@@ -5506,6 +5505,7 @@ void DocumentItem::clearSelection(DocumentObjectItem* exclude)
         else {
             item->selected = 0;
         }
+        _v.second->dirtyFlag = false;
         updateItemSelection(item);
         // The set has been changed while calling updateItemSelection
         // so that the iterator has become invalid -> Abort
@@ -6593,7 +6593,7 @@ void DocumentObjectItem::displayStatusInfo()
     }
 
     QString status = TreeWidget::tr("%1, Internal name: %2")
-                         .arg(info, QString::fromLatin1(Obj->getNameInDocument()));
+                         .arg(info, QString::fromUtf8(Obj->getNameInDocument()));
 
     if (!Obj->isError()) {
         getMainWindow()->showMessage(status);

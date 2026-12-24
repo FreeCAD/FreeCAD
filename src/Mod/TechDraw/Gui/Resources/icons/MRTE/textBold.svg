@@ -604,15 +604,9 @@
      id="layer4"
      style="display:inline"
      transform="translate(0,16)" />
-  <text
-     xml:space="preserve"
-     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:74.6667px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="8.1380215"
-     y="52.380207"
-     id="text1334"><tspan
-       sodipodi:role="line"
-       id="tspan1332"
-       x="8.1380215"
-       y="52.380207"
-       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:74.6667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start">a</tspan></text>
+  <path
+     d="m 32.71095,34.005198 q -4.083335,0 -6.161461,1.385418 -2.041668,1.385417 -2.041668,4.083335 0,2.479168 1.640626,3.901043 1.677084,1.385418 4.63021,1.385418 3.682294,0 6.19792,-2.625001 2.515626,-2.66146 2.515626,-6.63542 V 34.005198 Z M 52.653668,29.083321 V 52.380207 H 39.492203 v -6.052086 q -2.625001,3.718752 -5.906253,5.432294 -3.281251,1.677084 -7.984379,1.677084 -6.343753,0 -10.317713,-3.682293 -3.937502,-3.718752 -3.937502,-9.625005 0,-7.182295 4.921878,-10.536463 4.958335,-3.354168 15.531257,-3.354168 h 7.692712 v -1.020834 q 0,-3.09896 -2.442709,-4.520836 -2.44271,-1.458334 -7.619796,-1.458334 -4.19271,0 -7.802087,0.838542 -3.609376,0.838542 -6.708336,2.515627 v -9.95313 q 4.19271,-1.020834 8.421879,-1.531251 4.229168,-0.546875 8.458337,-0.546875 11.04688,0 15.932299,4.375002 4.921878,4.338544 4.921878,14.14584 z"
+     id="text1334"
+     style="stroke-width:1px"
+     aria-label="a" />
 </svg>

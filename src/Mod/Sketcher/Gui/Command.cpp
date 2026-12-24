@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2008 Jürgen Riegel
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2008 Jürgen Riegel <juergen.riegel@web.de>              *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <QApplication>
 #include <QCheckBox>
@@ -240,6 +237,39 @@ void CmdSketcherNewSketch::activated(int iMsg)
         std::vector<Gui::SelectionObject> objects = Gui::Selection().getSelectionEx();
         App::PropertyLinkSubList support;
         Gui::Selection().getAsPropertyLinkSubList(support);
+
+        if(!objects.empty() && objects[0].getObject() && support.getValue() != nullptr) {
+            // check if selected object is attached under any Link object
+            // if yes, then set support of created Sketch to this Link object
+            if (const auto linkParentName = objects[0].getLinkParent(); linkParentName && !linkParentName.value().empty()) {
+                const auto linkParentObj = objects[0].getObject()->getDocument()->getObject(linkParentName.value().c_str());
+                if(!linkParentObj)
+                    return;
+
+                const auto prependDot = [](std::vector<std::string>& values, const std::string& prefix) {
+                    const std::string fullPrefix = prefix + ".";
+                    std::transform(values.begin(), values.end(), values.begin(), [&fullPrefix](const std::string& val) {
+                        return fullPrefix + val;
+                    });
+                };
+
+                std::vector<std::string> subValues;
+                if(const auto linkParentSelection = Gui::Selection().getSelectionIn(linkParentObj); !linkParentSelection.empty()) {
+                    subValues = linkParentSelection[0].getSubNames();
+                    if(const std::string featName = linkParentSelection[0].getFeatName(); !featName.empty()) {
+                        prependDot(subValues, featName);
+                    }
+                } else {
+                    subValues = support.getSubValues();
+                    if(const std::string linkedObjName = support.getValue()->getNameInDocument(); linkedObjName != linkParentName) {
+                        prependDot(subValues, linkedObjName);
+                    }
+                }
+
+                support.setValue(linkParentObj, subValues);
+            }
+        }
+
         std::string supportString = support.getPyReprString();
 
         // create Sketch on Face
@@ -1447,7 +1477,7 @@ void CmdSketcherViewSection::activated(int iMsg)
     QLatin1String revert = vp->getViewOrientationFactor() < 0 ? QLatin1String("True") : QLatin1String("False");
 
     cmdStr = cmdStr.arg(doc->getDocument()->getName(), vp->getSketchObject()->getNameInDocument(), revert);
-    doCommand(Doc, cmdStr.toLatin1());
+    doCommand(Doc, cmdStr.toUtf8());
 }
 
 bool CmdSketcherViewSection::isActive()
@@ -1462,130 +1492,123 @@ GridSpaceAction::GridSpaceAction(QObject* parent)
     setEnabled(false);
 }
 
-void GridSpaceAction::updateWidget()
+class GridSpaceAction::Widget: public QWidget
+{
+public:
+    explicit Widget(QWidget* parent);
+    void updateState();
+    void retranslate();
+
+private:
+    QCheckBox gridShow {this};
+    QCheckBox gridAutoSpacing {this};
+    QCheckBox snapToGrid {this};
+    QLabel sizeLabel {this};
+    Gui::QuantitySpinBox gridSizeBox {this};
+};
+
+void GridSpaceAction::Widget::updateState()
 {
     auto* sketchView = getView();
+    if (!sketchView) {
+        return;
+    }
 
-    if (sketchView) {
+    auto updateCheckBox = [](QCheckBox& checkbox, bool value) {
+        if (checkbox.isChecked() != value) {
+            const QSignalBlocker blocker(&checkbox);
+            checkbox.setChecked(value);
+        }
+    };
 
-        auto updateCheckBox = [](QCheckBox* checkbox, bool value) {
-            auto checked = checkbox->checkState() == Qt::Checked;
+    updateCheckBox(gridShow, sketchView->ShowGrid.getValue());
+    updateCheckBox(gridAutoSpacing, sketchView->GridAuto.getValue());
+    updateCheckBox(snapToGrid, getParameterPath()->GetBool("SnapToGrid", false));
 
-            if (value != checked) {
-                const QSignalBlocker blocker(checkbox);
-                checkbox->setChecked(value);
+    const QSignalBlocker blocker(&gridSizeBox);
+    gridSizeBox.setValue(sketchView->GridSize.getValue());
+}
+
+void GridSpaceAction::Widget::retranslate()
+{
+    gridShow.setText(GridSpaceAction::tr("Display grid"));
+    gridShow.setToolTip(
+        GridSpaceAction::tr("Toggles the visibility of the grid in the active sketch"));
+    gridShow.setStatusTip(gridAutoSpacing.toolTip());
+
+    gridAutoSpacing.setText(GridSpaceAction::tr("Grid auto-spacing"));
+    gridAutoSpacing.setToolTip(
+        GridSpaceAction::tr("Automatically adjusts the grid spacing based on the zoom level"));
+    gridAutoSpacing.setStatusTip(gridAutoSpacing.toolTip());
+
+    sizeLabel.setText(GridSpaceAction::tr("Spacing"));
+    gridSizeBox.setToolTip(GridSpaceAction::tr("Distance between two subsequent grid lines"));
+
+    snapToGrid.setText(GridSpaceAction::tr("Snap to grid"));
+    snapToGrid.setToolTip(
+        GridSpaceAction::tr("New points will snap to the nearest grid line.\nPoints must be set closer than a "
+                            "fifth of the grid spacing to snap."));
+    snapToGrid.setStatusTip(snapToGrid.toolTip());
+}
+
+GridSpaceAction::Widget::Widget(QWidget* parent)
+    : QWidget(parent)
+{
+    gridSizeBox.setProperty("unit", QVariant(QStringLiteral("mm")));
+    gridSizeBox.setObjectName(QStringLiteral("gridSize"));
+    gridSizeBox.setMaximum(99999999.0);
+    gridSizeBox.setMinimum(0.001);
+
+    auto* layout = new QGridLayout(this);
+    layout->addWidget(&gridShow, 0, 0, 1, 2);
+    layout->addWidget(&gridAutoSpacing, 1, 0, 1, 2);
+    layout->addWidget(&snapToGrid, 2, 0, 1, 2);
+    layout->addWidget(&sizeLabel, 3, 0);
+    layout->addWidget(&gridSizeBox, 3, 1);
+
+    retranslate();
+
+    QObject::connect(&gridShow, &QCheckBox::toggled, this, [](bool checked) {
+        if (auto* sketchView = getView()) {
+            sketchView->ShowGrid.setValue(checked);
+        }
+    });
+
+    QObject::connect(&gridAutoSpacing, &QCheckBox::toggled, this, [](bool checked) {
+        if (auto* sketchView = getView()) {
+            sketchView->GridAuto.setValue(checked);
+        }
+    });
+
+    QObject::connect(&snapToGrid, &QCheckBox::toggled, this, [](bool checked) {
+        getParameterPath()->SetBool("SnapToGrid", checked);
+    });
+
+    QObject::connect(
+        &gridSizeBox, qOverload<double>(&Gui::QuantitySpinBox::valueChanged), this, [](double val) {
+            if (auto* sketchView = getView()) {
+                sketchView->GridSize.setValue(val);
             }
-        };
+        });
+}
 
-        auto updateCheckBoxFromProperty = [updateCheckBox](QCheckBox* checkbox,
-                                                            App::PropertyBool& property) {
-            auto propvalue = property.getValue();
-
-            updateCheckBox(checkbox, propvalue);
-        };
-
-        updateCheckBoxFromProperty(gridShow, sketchView->ShowGrid);
-
-        updateCheckBoxFromProperty(gridAutoSpacing, sketchView->GridAuto);
-
-        ParameterGrp::handle hGrp = getParameterPath();
-        updateCheckBox(snapToGrid, hGrp->GetBool("SnapToGrid", false));
-
-        gridSizeBox->setValue(sketchView->GridSize.getValue());
+void GridSpaceAction::updateWidget()
+{
+    for (auto* widget : createdWidgets()) {
+        static_cast<Widget*>(widget)->updateState();
     }
 }
 
 void GridSpaceAction::languageChange()
 {
-    gridShow->setText(tr("Display grid"));
-    gridShow->setToolTip(tr("Toggles the visibility of the grid in the active sketch"));
-    gridShow->setStatusTip(gridAutoSpacing->toolTip());
-
-    gridAutoSpacing->setText(tr("Grid auto-spacing"));
-    gridAutoSpacing->setToolTip(tr("Automatically adjusts the grid spacing based on the zoom level"));
-    gridAutoSpacing->setStatusTip(gridAutoSpacing->toolTip());
-
-    sizeLabel->setText(tr("Spacing"));
-    gridSizeBox->setToolTip(tr("Distance between two subsequent grid lines"));
-
-    snapToGrid->setText(tr("Snap to grid"));
-    snapToGrid->setToolTip(
-        tr("New points will snap to the nearest grid line.\nPoints must be set closer than a "
-            "fifth of the grid spacing to a grid line to snap."));
-    snapToGrid->setStatusTip(snapToGrid->toolTip());
+    for (auto* widget : createdWidgets()) {
+        static_cast<Widget*>(widget)->retranslate();
+    }
 }
 
 QWidget* GridSpaceAction::createWidget(QWidget* parent)
 {
-    gridShow = new QCheckBox();
-
-    gridAutoSpacing = new QCheckBox();
-
-    snapToGrid = new QCheckBox();
-
-    sizeLabel = new QLabel();
-
-    gridSizeBox = new Gui::QuantitySpinBox();
-    gridSizeBox->setProperty("unit", QVariant(QStringLiteral("mm")));
-    gridSizeBox->setObjectName(QStringLiteral("gridSize"));
-    gridSizeBox->setMaximum(99999999.0);
-    gridSizeBox->setMinimum(0.001);
-
-    QWidget* gridSizeW = new QWidget(parent);
-    auto* layout = new QGridLayout(gridSizeW);
-    layout->addWidget(gridShow, 0, 0, 1, 2);
-    layout->addWidget(gridAutoSpacing, 1, 0, 1, 2);
-    layout->addWidget(snapToGrid, 2, 0, 1, 2);
-    layout->addWidget(sizeLabel, 3, 0);
-    layout->addWidget(gridSizeBox, 3, 1);
-
-    languageChange();
-
-#if QT_VERSION >= QT_VERSION_CHECK(6,7,0)
-    QObject::connect(gridShow, &QCheckBox::checkStateChanged, [this](int state) {
-#else
-    QObject::connect(gridShow, &QCheckBox::stateChanged, [this](int state) {
-#endif
-        auto* sketchView = getView();
-
-        if (sketchView) {
-            auto enable = (state == Qt::Checked);
-            sketchView->ShowGrid.setValue(enable);
-        }
-    });
-
-#if QT_VERSION >= QT_VERSION_CHECK(6,7,0)
-    QObject::connect(gridAutoSpacing, &QCheckBox::checkStateChanged, [this](int state) {
-#else
-    QObject::connect(gridAutoSpacing, &QCheckBox::stateChanged, [this](int state) {
-#endif
-        auto* sketchView = getView();
-
-        if (sketchView) {
-            auto enable = (state == Qt::Checked);
-            sketchView->GridAuto.setValue(enable);
-        }
-    });
-
-#if QT_VERSION >= QT_VERSION_CHECK(6,7,0)
-    QObject::connect(snapToGrid, &QCheckBox::checkStateChanged, [this](int state) {
-#else
-    QObject::connect(snapToGrid, &QCheckBox::stateChanged, [this](int state) {
-#endif
-        ParameterGrp::handle hGrp = this->getParameterPath();
-        hGrp->SetBool("SnapToGrid", state == Qt::Checked);
-    });
-
-    QObject::connect(gridSizeBox,
-                        qOverload<double>(&Gui::QuantitySpinBox::valueChanged),
-                        [this](double val) {
-                            auto* sketchView = getView();
-                            if (sketchView) {
-                                sketchView->GridSize.setValue(val);
-                            }
-                        });
-
-    return gridSizeW;
+    return new Widget(parent);
 }
 
 ViewProviderSketch* GridSpaceAction::getView()
@@ -1702,93 +1725,105 @@ bool CmdSketcherGrid::isActive()
 }
 
 /* Snap tool */
-SnapSpaceAction::SnapSpaceAction(QObject* parent)
-        : QWidgetAction(parent)
-    {
-        setEnabled(false);
+class SnapSpaceAction::Widget: public QWidget
+{
+public:
+    enum class State { Disabled, Enabled };
+
+    explicit Widget(QWidget* parent);
+    void updateState(State state);
+    void retranslate();
+
+private:
+    QCheckBox snapToObjects {this};
+    QLabel angleLabel {this};
+    Gui::QuantitySpinBox snapAngle {this};
+};
+
+SnapSpaceAction::Widget::Widget(QWidget* parent)
+    : QWidget(parent)
+{
+    snapAngle.setProperty("unit", QVariant(QStringLiteral("deg")));
+    snapAngle.setObjectName(QStringLiteral("snapAngle"));
+    snapAngle.setMaximum(99999999.0);
+    snapAngle.setMinimum(0);
+
+    auto* layout = new QGridLayout(this);
+    layout->addWidget(&snapToObjects, 0, 0, 1, 2);
+    layout->addWidget(&angleLabel, 1, 0);
+    layout->addWidget(&snapAngle, 1, 1);
+
+    retranslate();
+    updateState(State::Enabled);
+
+    QObject::connect(&snapToObjects, &QCheckBox::toggled, this, [](bool checked) {
+        getParameterPath()->SetBool("SnapToObjects", checked);
+    });
+    QObject::connect(
+        &snapAngle, qOverload<double>(&Gui::QuantitySpinBox::valueChanged), this, [](double val) {
+            getParameterPath()->SetFloat("SnapAngle", val);
+        });
+}
+
+void SnapSpaceAction::Widget::updateState(State state)
+{
+    auto prefs = getParameterPath();
+    const bool checked = prefs->GetBool("SnapToObjects", true);
+    const double angle = prefs->GetFloat("SnapAngle", 5.0);
+
+    if (snapToObjects.isChecked() != checked) {
+        const QSignalBlocker blocker(&snapToObjects);
+        snapToObjects.setChecked(checked);
     }
+    if (snapAngle.rawValue() != angle) {
+        const QSignalBlocker blocker(&snapAngle);
+        snapAngle.setValue(angle);
+    }
+
+    const bool enabled = state == State::Enabled;
+    snapToObjects.setEnabled(enabled);
+    angleLabel.setEnabled(enabled);
+    snapAngle.setEnabled(enabled);
+}
+
+void SnapSpaceAction::Widget::retranslate()
+{
+    snapToObjects.setText(SnapSpaceAction::tr("Snap to objects"));
+    snapToObjects.setToolTip(
+        SnapSpaceAction::tr("New points will snap to the currently preselected object. It "
+                            "will also snap to the middle of lines and arcs."));
+    snapToObjects.setStatusTip(snapToObjects.toolTip());
+
+    angleLabel.setText(SnapSpaceAction::tr("Snap angle"));
+    snapAngle.setToolTip(
+        SnapSpaceAction::tr("Angular step for tools that use 'Snap at angle'. Hold Ctrl to "
+                            "enable 'Snap at angle'. The angle starts from the positive X axis of the sketch."));
+}
+
+SnapSpaceAction::SnapSpaceAction(QObject* parent)
+    : QWidgetAction(parent)
+{
+    setEnabled(false);
+}
 
 void SnapSpaceAction::updateWidget(bool snapenabled)
 {
-
-    auto updateCheckBox = [](QCheckBox* checkbox, bool value) {
-        auto checked = checkbox->checkState() == Qt::Checked;
-
-        if (value != checked) {
-            const QSignalBlocker blocker(checkbox);
-            checkbox->setChecked(value);
-        }
-    };
-
-    auto updateSpinBox = [](Gui::QuantitySpinBox* spinbox, double value) {
-        auto currentvalue = spinbox->rawValue();
-
-        if (currentvalue != value) {
-            const QSignalBlocker blocker(spinbox);
-            spinbox->setValue(value);
-        }
-    };
-
-    ParameterGrp::handle hGrp = getParameterPath();
-
-    updateCheckBox(snapToObjects, hGrp->GetBool("SnapToObjects", true));
-
-    updateSpinBox(snapAngle, hGrp->GetFloat("SnapAngle", 5.0));
-
-    snapToObjects->setEnabled(snapenabled);
-    angleLabel->setEnabled(snapenabled);
-    snapAngle->setEnabled(snapenabled);
+    const auto state = snapenabled ? Widget::State::Enabled : Widget::State::Disabled;
+    for (auto* widget : createdWidgets()) {
+        static_cast<Widget*>(widget)->updateState(state);
+    }
 }
 
 void SnapSpaceAction::languageChange()
 {
-    snapToObjects->setText(tr("Snap to objects"));
-    snapToObjects->setToolTip(tr("New points will snap to the currently preselected object. It "
-                                    "will also snap to the middle of lines and arcs."));
-    snapToObjects->setStatusTip(snapToObjects->toolTip());
-
-    angleLabel->setText(tr("Snap angle"));
-    snapAngle->setToolTip(
-        tr("Angular step for tools that use 'Snap at angle'. Hold Ctrl to "
-            "enable 'Snap at angle'. The angle starts from the positive X axis of the sketch."));
+    for (auto* widget : createdWidgets()) {
+        static_cast<Widget*>(widget)->retranslate();
+    }
 }
 
 QWidget* SnapSpaceAction::createWidget(QWidget* parent)
 {
-    snapToObjects = new QCheckBox();
-
-    angleLabel = new QLabel();
-
-    snapAngle = new Gui::QuantitySpinBox();
-    snapAngle->setProperty("unit", QVariant(QStringLiteral("deg")));
-    snapAngle->setObjectName(QStringLiteral("snapAngle"));
-    snapAngle->setMaximum(99999999.0);
-    snapAngle->setMinimum(0);
-
-    QWidget* snapW = new QWidget(parent);
-    auto* layout = new QGridLayout(snapW);
-    layout->addWidget(snapToObjects, 0, 0, 1, 2);
-    layout->addWidget(angleLabel, 1, 0);
-    layout->addWidget(snapAngle, 1, 1);
-
-    languageChange();
-
-#if QT_VERSION >= QT_VERSION_CHECK(6,7,0)
-    QObject::connect(snapToObjects, &QCheckBox::checkStateChanged, [this](int state) {
-#else
-    QObject::connect(snapToObjects, &QCheckBox::stateChanged, [this](int state) {
-#endif
-        ParameterGrp::handle hGrp = this->getParameterPath();
-        hGrp->SetBool("SnapToObjects", state == Qt::Checked);
-    });
-
-    QObject::connect(
-        snapAngle, qOverload<double>(&Gui::QuantitySpinBox::valueChanged), [this](double val) {
-            ParameterGrp::handle hGrp = this->getParameterPath();
-            hGrp->SetFloat("SnapAngle", val);
-        });
-
-    return snapW;
+    return new Widget(parent);
 }
 
 ParameterGrp::handle SnapSpaceAction::getParameterPath()
@@ -1932,7 +1967,17 @@ RenderingOrderAction::RenderingOrderAction(QObject* parent)
     setEnabled(false);
 }
 
-void RenderingOrderAction::updateWidget()
+class RenderingOrderAction::Widget: public QWidget
+{
+public:
+    explicit Widget(QWidget* parent);
+    void updateState();
+
+private:
+    QListWidget list {this};
+};
+
+void RenderingOrderAction::Widget::updateState()
 {
     auto hGrp = getParameterPath();
 
@@ -1944,35 +1989,28 @@ void RenderingOrderAction::updateWidget()
     auto idToText = [](int id) -> QString {
         switch (id) {
         case 1:
-            return tr("Normal geometry");
+            return RenderingOrderAction::tr("Normal geometry");
         case 2:
-            return tr("Construction geometry");
+            return RenderingOrderAction::tr("Construction geometry");
         case 3:
-            return tr("External geometry");
+            return RenderingOrderAction::tr("External geometry");
         default:
-            // Fallback for an unexpected ID
-            return tr("Unknown geometry");
+            return RenderingOrderAction::tr("Unknown geometry");
         }
     };
 
-    {
-        QSignalBlocker block(this);
-        list->clear();
+    list.clear();
+    for (int id : {topid, midid, lowid}) {
+        auto* item = new QListWidgetItem(idToText(id));
+        item->setData(Qt::UserRole, QVariant(id));
+        list.addItem(item);
+    }
+}
 
-        QListWidgetItem* itemTop = new QListWidgetItem;
-        itemTop->setData(Qt::UserRole, QVariant(topid));
-        itemTop->setText(idToText(topid));
-        list->insertItem(0, itemTop);
-
-        QListWidgetItem* itemMid = new QListWidgetItem;
-        itemMid->setData(Qt::UserRole, QVariant(midid));
-        itemMid->setText(idToText(midid));
-        list->insertItem(1, itemMid);
-
-        QListWidgetItem* itemLow = new QListWidgetItem;
-        itemLow->setData(Qt::UserRole, QVariant(lowid));
-        itemLow->setText(idToText(lowid));
-        list->insertItem(2, itemLow);
+void RenderingOrderAction::updateWidget()
+{
+    for (auto* widget : createdWidgets()) {
+        static_cast<Widget*>(widget)->updateState();
     }
 }
 
@@ -1981,50 +2019,37 @@ void RenderingOrderAction::languageChange()
     updateWidget();
 }
 
+RenderingOrderAction::Widget::Widget(QWidget* parent)
+    : QWidget(parent)
+{
+    list.setDragDropMode(QAbstractItemView::InternalMove);
+    list.setDefaultDropAction(Qt::MoveAction);
+    list.setSelectionMode(QAbstractItemView::SingleSelection);
+    list.setDragEnabled(true);
+    list.setFixedSize(200, 50);
+
+    auto* label = new QLabel(RenderingOrderAction::tr("Rendering order"), this);
+    auto* layout = new QVBoxLayout(this);
+    layout->addWidget(label);
+    layout->addWidget(&list);
+
+    updateState();
+
+    QObject::connect(list.model(), &QAbstractItemModel::rowsMoved, this, [this] {
+        int topid = list.item(0)->data(Qt::UserRole).toInt();
+        int midid = list.item(1)->data(Qt::UserRole).toInt();
+        int lowid = list.item(2)->data(Qt::UserRole).toInt();
+
+        auto hGrp = getParameterPath();
+        hGrp->SetInt("TopRenderGeometryId", topid);
+        hGrp->SetInt("MidRenderGeometryId", midid);
+        hGrp->SetInt("LowRenderGeometryId", lowid);
+    });
+}
+
 QWidget* RenderingOrderAction::createWidget(QWidget* parent)
 {
-    list = new QListWidget();
-    list->setDragDropMode(QAbstractItemView::InternalMove);
-    list->setDefaultDropAction(Qt::MoveAction);
-    list->setSelectionMode(QAbstractItemView::SingleSelection);
-    list->setDragEnabled(true);
-    list->setFixedSize(200, 50);
-
-
-    QWidget* renderingWidget = new QWidget(parent);
-    auto* label = new QLabel(tr("Rendering order"), renderingWidget);
-    auto* layout = new QVBoxLayout(renderingWidget);
-    layout->addWidget(label);
-    layout->addWidget(list);
-
-    languageChange();
-
-    // Handle change in the order of the list entries
-    QObject::connect(list->model(),
-                        &QAbstractItemModel::rowsMoved,
-                        [this](const QModelIndex& sourceParent,
-                            int sourceStart,
-                            int sourceEnd,
-                            const QModelIndex& destinationParent,
-                            int destinationRow) {
-                            Q_UNUSED(sourceParent)
-                            Q_UNUSED(sourceStart)
-                            Q_UNUSED(sourceEnd)
-                            Q_UNUSED(destinationParent)
-                            Q_UNUSED(destinationRow)
-
-                            int topid = list->item(0)->data(Qt::UserRole).toInt();
-                            int midid = list->item(1)->data(Qt::UserRole).toInt();
-                            int lowid = list->item(2)->data(Qt::UserRole).toInt();
-
-                            auto hGrp = getParameterPath();
-
-                            hGrp->SetInt("TopRenderGeometryId", topid);
-                            hGrp->SetInt("MidRenderGeometryId", midid);
-                            hGrp->SetInt("LowRenderGeometryId", lowid);
-                        });
-
-    return renderingWidget;
+    return new Widget(parent);
 }
 
 ParameterGrp::handle RenderingOrderAction::getParameterPath()

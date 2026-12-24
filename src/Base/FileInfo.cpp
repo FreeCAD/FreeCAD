@@ -26,10 +26,12 @@
 #include <FCConfig.h>
 
 #include <algorithm>
+#include <cctype>
 #include <codecvt>
 #include <cstring>
 #include <fstream>
 #include <iostream>
+#include <string_view>
 #include <system_error>
 #ifdef FC_OS_WIN32
 # include <Windows.h>
@@ -203,6 +205,73 @@ std::string FileInfo::filePath() const
     return FileName;
 }
 
+namespace
+{
+constexpr std::string_view uncPrefix {"//"};
+
+std::string withForwardSlashes(std::string path)
+{
+    std::ranges::replace(path, '\\', '/');
+    return path;
+}
+
+bool startsWithCaseInsensitive(std::string_view text, std::string_view prefix)
+{
+    return text.size() >= prefix.size()
+        && std::ranges::equal(text.substr(0, prefix.size()), prefix, [](char lhs, char rhs) {
+               return std::tolower(static_cast<unsigned char>(lhs))
+                   == std::tolower(static_cast<unsigned char>(rhs));
+           });
+}
+
+/// Strips a "?/" or "./" device-namespace prefix, returning whether one was present.
+bool removeDeviceNamespacePrefix(std::string_view& path)
+{
+    if (path.starts_with("?/") || path.starts_with("./")) {
+        path.remove_prefix(2);
+        return true;
+    }
+    return false;
+}
+
+bool isDriveRoot(std::string_view path)
+{
+    return path.size() >= 2 && std::isalpha(static_cast<unsigned char>(path[0])) != 0
+        && path[1] == ':' && (path.size() == 2 || path[2] == '/');
+}
+}  // namespace
+
+bool FileInfo::isNetworkPath() const
+{
+    const std::string path = withForwardSlashes(FileName);
+    if (!path.starts_with(uncPrefix)) {
+        return false;
+    }
+    std::string_view rest = std::string_view(path).substr(uncPrefix.size());
+    return !(removeDeviceNamespacePrefix(rest) && isDriveRoot(rest));
+}
+
+std::string FileInfo::networkHost() const
+{
+    const std::string path = withForwardSlashes(FileName);
+    if (!path.starts_with(uncPrefix)) {
+        return {};
+    }
+    std::string_view rest = std::string_view(path).substr(uncPrefix.size());
+    if (removeDeviceNamespacePrefix(rest)) {
+        constexpr std::string_view uncNamespace {"UNC/"};
+        if (!startsWithCaseInsensitive(rest, uncNamespace)) {
+            return {};
+        }
+        rest.remove_prefix(uncNamespace.size());
+    }
+    std::string host {rest.substr(0, rest.find('/'))};
+    std::ranges::transform(host, host.begin(), [](unsigned char character) {
+        return static_cast<char>(std::tolower(character));
+    });
+    return host;
+}
+
 std::string FileInfo::fileName() const
 {
     return FileName.substr(FileName.find_last_of('/') + 1);
@@ -278,19 +347,34 @@ bool FileInfo::hasExtension(std::initializer_list<const char*> Exts) const
     return std::ranges::any_of(Exts, [this](const char* ext) { return hasExtension(ext); });
 }
 
+namespace
+{
+/// Get the status of a path **without throwing**. A missing path is reported as `not_found`. Any
+/// other error means the entry exists but cannot be inspected, e.g. an AF_UNIX socket on Windows.
+fs::file_status statusNoThrow(const fs::path& path) noexcept
+{
+    std::error_code ec;
+    fs::file_status status = fs::status(path, ec);
+    if (status.type() == fs::file_type::none) {
+        return fs::file_status(fs::file_type::unknown);
+    }
+    return status;
+}
+}  // namespace
+
 bool FileInfo::exists() const
 {
     fs::path path(stringToPath(FileName));
-    return fs::exists(path);
+    return fs::exists(statusNoThrow(path));
 }
 
 bool FileInfo::isReadable() const
 {
     fs::path path = stringToPath(FileName);
-    if (!fs::exists(path)) {
+    fs::file_status stat = statusNoThrow(path);
+    if (!fs::exists(stat) || stat.permissions() == fs::perms::unknown) {
         return false;
     }
-    fs::file_status stat = fs::status(path);
     fs::perms perms = stat.permissions();
     return (perms & fs::perms::owner_read) == fs::perms::owner_read;
 }
@@ -320,10 +404,11 @@ bool directoryIsWritable(const fs::path& dir)
 bool FileInfo::isWritable() const
 {
     fs::path path = stringToPath(FileName);
-    if (!fs::exists(path)) {
+    fs::file_status stat = statusNoThrow(path);
+    if (!fs::exists(stat) || stat.permissions() == fs::perms::unknown) {
         return false;
     }
-    if (fs::is_directory(path)) {
+    if (fs::is_directory(stat)) {
         return directoryIsWritable(path);
     }
 #ifdef FC_OS_WIN32
@@ -365,7 +450,6 @@ bool FileInfo::isWritable() const
                   << " while checking for write access." << '\n';
     }
 #endif
-    fs::file_status stat = fs::status(path);
     fs::perms perms = stat.permissions();
     return (perms & fs::perms::owner_write) == fs::perms::owner_write;
 }
@@ -386,20 +470,23 @@ bool FileInfo::setPermissions(Permissions perms)
     }
 
     fs::path file_path = stringToPath(FileName);
-    if (!fs::exists(file_path)) {
+    if (!fs::exists(statusNoThrow(file_path))) {
         return false;
     }
 
-    fs::permissions(file_path, mode);
-    fs::file_status stat = fs::status(file_path);
-    return stat.permissions() == mode;
+    std::error_code ec;
+    fs::permissions(file_path, mode, ec);
+    if (ec) {
+        return false;
+    }
+    return statusNoThrow(file_path).permissions() == mode;
 }
 
 bool FileInfo::isFile() const
 {
-    fs::path path = stringToPath(FileName);
-    if (fs::exists(path)) {
-        return fs::is_regular_file(path);
+    fs::file_status stat = statusNoThrow(stringToPath(FileName));
+    if (fs::exists(stat)) {
+        return fs::is_regular_file(stat);
     }
 
     // TODO: Check for valid file name
@@ -408,19 +495,16 @@ bool FileInfo::isFile() const
 
 bool FileInfo::isDir() const
 {
-    fs::path path = stringToPath(FileName);
-    if (fs::exists(path)) {
-        return fs::is_directory(path);
-    }
-
-    return false;
+    fs::file_status stat = statusNoThrow(stringToPath(FileName));
+    return fs::is_directory(stat);
 }
 
 bool FileInfo::isSymlink() const
 {
     fs::path path = stringToPath(FileName);
-    if (fs::exists(path)) {
-        return fs::is_symlink(path);
+    if (fs::exists(statusNoThrow(path))) {
+        std::error_code ec;
+        return fs::is_symlink(fs::symlink_status(path, ec));
     }
 
     return false;
@@ -428,13 +512,13 @@ bool FileInfo::isSymlink() const
 
 unsigned int FileInfo::size() const
 {
-    unsigned int bytes {};
-    fs::path path = stringToPath(FileName);
-    if (fs::exists(path)) {
-        bytes = fs::file_size(path);
+    std::error_code ec;
+    auto bytes = fs::file_size(stringToPath(FileName), ec);
+    if (ec) {
+        return 0;
     }
 
-    return bytes;
+    return static_cast<unsigned int>(bytes);
 }
 
 template<typename TP>
@@ -449,9 +533,10 @@ TimeInfo FileInfo::lastModified() const
 {
     TimeInfo ti = TimeInfo::null();
 
-    if (exists()) {
-        fs::path path = stringToPath(FileName);
-        ti.setTime_t(to_time_t(fs::last_write_time(path)));
+    std::error_code ec;
+    auto time = fs::last_write_time(stringToPath(FileName), ec);
+    if (!ec) {
+        ti.setTime_t(to_time_t(time));
     }
 
     return ti;
@@ -606,7 +691,11 @@ std::optional<std::string> FileInfo::getSymlinkTarget()
 {
     fs::path path = stringToPath(FileName);
     if (isSymlink()) {
-        return pathToString(fs::read_symlink(path));
+        std::error_code ec;
+        fs::path target = fs::read_symlink(path, ec);
+        if (!ec) {
+            return pathToString(target);
+        }
     }
     return std::nullopt;
 }

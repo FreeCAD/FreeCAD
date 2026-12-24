@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2016 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2016 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -182,25 +182,62 @@ class TestPathGeom(PathTestBase):
         )
 
         # bezier curves
-        # ml: I know nothing about bezier curves, so this might be bollocks
-        # and now I disable the tests because they seem to fail on OCE
-        # bezier = Part.BezierCurve()
-        # bezier.setPoles([Vector(), Vector(1,1,0), Vector(2,1,0), Vector(2,2,0)])
-        # self.assertTrue(Path.Geom.isHorizontal(Part.Edge(bezier)))
-        # self.assertFalse(Path.Geom.isVertical(Part.Edge(bezier)))
-        # bezier.setPoles([Vector(), Vector(1,1,1), Vector(2,1,0), Vector(2,2,0)])
-        # self.assertFalse(Path.Geom.isHorizontal(Part.Edge(bezier)))
-        # self.assertFalse(Path.Geom.isVertical(Part.Edge(bezier)))
-        # bezier.setPoles([Vector(), Vector(1,1,0), Vector(2,1,1), Vector(2,2,0)])
-        # self.assertFalse(Path.Geom.isHorizontal(Part.Edge(bezier)))
-        # self.assertFalse(Path.Geom.isVertical(Part.Edge(bezier)))
-        # bezier.setPoles([Vector(), Vector(1,1,0), Vector(2,1,0), Vector(2,2,1)])
-        # self.assertFalse(Path.Geom.isHorizontal(Part.Edge(bezier)))
-        # self.assertFalse(Path.Geom.isVertical(Part.Edge(bezier)))
-        #
-        # bezier.setPoles([Vector(), Vector(1,1,1), Vector(2,2,2), Vector(0,0,3)])
-        # self.assertFalse(Path.Geom.isHorizontal(Part.Edge(bezier)))
-        # self.assertTrue(Path.Geom.isVertical(Part.Edge(bezier)))
+        bezier = Part.BezierCurve()
+        bezier.setPoles([Vector(), Vector(1, 1, 0), Vector(2, 1, 0), Vector(2, 2, 0)])
+        self.assertTrue(Path.Geom.isHorizontal(Part.Edge(bezier)))
+        self.assertFalse(Path.Geom.isVertical(Part.Edge(bezier)))
+        bezier.setPoles([Vector(), Vector(1, 1, 1), Vector(2, 1, 0), Vector(2, 2, 0)])
+        self.assertFalse(Path.Geom.isHorizontal(Part.Edge(bezier)))
+        self.assertFalse(Path.Geom.isVertical(Part.Edge(bezier)))
+        bezier.setPoles([Vector(), Vector(1, 1, 0), Vector(2, 1, 1), Vector(2, 2, 0)])
+        self.assertFalse(Path.Geom.isHorizontal(Part.Edge(bezier)))
+        self.assertFalse(Path.Geom.isVertical(Part.Edge(bezier)))
+        bezier.setPoles([Vector(), Vector(1, 1, 0), Vector(2, 1, 0), Vector(2, 2, 1)])
+        self.assertFalse(Path.Geom.isHorizontal(Part.Edge(bezier)))
+        self.assertFalse(Path.Geom.isVertical(Part.Edge(bezier)))
+
+        bezier.setPoles([Vector(), Vector(1, 1, 1), Vector(2, 2, 2), Vector(0, 0, 3)])
+        self.assertFalse(Path.Geom.isHorizontal(Part.Edge(bezier)))
+        self.assertTrue(Path.Geom.isVertical(Part.Edge(bezier)))
+
+        # horizontal straight bspline
+        spline = Part.BSplineCurve()
+        spline.interpolate([Vector(10, 0, 0), Vector(20, 0, 0)])
+        edge = Part.Edge(spline)
+        self.assertTrue(Path.Geom.isHorizontal(edge))
+        self.assertFalse(Path.Geom.isVertical(edge))
+
+        # vertical straight bspline
+        spline = Part.BSplineCurve()
+        spline.interpolate([Vector(10, 0, 0), Vector(10, 0, 20)])
+        edge = Part.Edge(spline)
+        self.assertTrue(Path.Geom.isVertical(edge))
+        self.assertFalse(Path.Geom.isHorizontal(edge))
+
+        # inclined straight bspline
+        spline = Part.BSplineCurve()
+        spline.interpolate([Vector(10, 0, 0), Vector(20, 10, 20)])
+        edge = Part.Edge(spline)
+        self.assertFalse(Path.Geom.isVertical(edge))
+        self.assertFalse(Path.Geom.isHorizontal(edge))
+
+        # horizontal bspline (circle)
+        edge_circle = Part.Edge(Part.makeCircle(4, Vector(), Vector(0, 0, 1)))
+        edge_bspline = edge_circle.toNurbs().Edges[0]
+        self.assertTrue(Path.Geom.isHorizontal(edge_bspline))
+        self.assertFalse(Path.Geom.isVertical(edge_bspline))
+
+        # vertical bspline (circle)
+        edge_circle = Part.Edge(Part.makeCircle(4, Vector(), Vector(1, 0, 0)))
+        edge_bspline = edge_circle.toNurbs().Edges[0]
+        self.assertTrue(Path.Geom.isVertical(edge_bspline))
+        self.assertFalse(Path.Geom.isHorizontal(edge_bspline))
+
+        # inclined bspline (circle)
+        edge_circle = Part.Edge(Part.makeCircle(4, Vector(), Vector(1, 1, 1)))
+        edge_bspline = edge_circle.toNurbs().Edges[0]
+        self.assertFalse(Path.Geom.isVertical(edge_bspline))
+        self.assertFalse(Path.Geom.isHorizontal(edge_bspline))
 
     def test04(self):
         """Verify isVertical/isHorizontal for faces"""
@@ -453,6 +490,21 @@ class TestPathGeom(PathTestBase):
             "CCW",
         )
 
+    def test21(self):
+        """Test short arc: issue https://github.com/FreeCAD/FreeCAD/issues/33146"""
+        startPoint = Vector(-195.121182, 57.494287, -5.999999)
+        cmd = Path.Command("G2 I-2.013849 J1.305531 K0.000000 X-195.122314 Y57.492542 Z-5.999999")
+        edge = Path.Geom.edgeForCmd(cmd, startPoint)
+        self.assertRoughly(edge.Length, 0.002, 0.001)
+
+    def test22(self):
+        """Saved half circle: G3 must not become G2"""
+        startPoint = Vector(87.404763, -15.219179, 0)
+        cmd = Path.Command("G3 I2.168309 J-5.816122 K0.000000 X91.741382 Y-26.851423 Z0.000000")
+        edge = Path.Geom.edgeForCmd(cmd, startPoint)
+        mid = edge.valueAt((edge.FirstParameter + edge.LastParameter) / 2)
+        self.assertCoincide(mid, Vector(83.7569, -23.2036, 0), 0.001)
+
     def test30(self):
         """Verify proper geometry for arcs with rising and fall ing Z-axis are created."""
         # print("------ rising helix -------")
@@ -533,11 +585,11 @@ class TestPathGeom(PathTestBase):
         self.assertCommandEqual(cmds(p1, p4, p3, True), cmd("G2", p1, Vector(0, -10, 0)))
 
     def test41(self):
-        """Verify circle results in proper G2/G3 commands."""
+        """Verify full circle results in proper two G2/G3 commands."""
 
         def cmds(center, radius, up=True):
             norm = Vector(0, 0, 1) if up else Vector(0, 0, -1)
-            return Path.Geom.cmdsForEdge(Part.Edge(Part.Circle(center, norm, radius)))[0]
+            return Path.Geom.cmdsForEdge(Part.Edge(Part.Circle(center, norm, radius)))
 
         def cmd(g, end, off):
             return Path.Command(
@@ -555,9 +607,12 @@ class TestPathGeom(PathTestBase):
         center = Vector(10, 10, 0)
         radius = 5
 
-        self.assertCommandEqual(
-            cmds(center, radius), cmd("G3", Vector(15, 10, 0), Vector(-5, 0, 0))
-        )
+        cmd0 = cmd("G3", Vector(center.x - radius, center.y, center.z), Vector(-radius, 0, 0))
+        cmd1 = cmd("G3", Vector(center.x + radius, center.y, center.z), Vector(radius, 0, 0))
+
+        result = cmds(center, radius)
+        self.assertCommandEqual(result[0], cmd0)
+        self.assertCommandEqual(result[1], cmd1)
 
     def test42(self):
         """Verify ellipsis results in a proper segmentation of G1 commands."""
@@ -569,12 +624,26 @@ class TestPathGeom(PathTestBase):
 
     def test43(self):
         """Verify ellipsis results with approximation."""
+        tol = 0.01
         ellipse = Part.Edge(Part.Ellipse())
-        cmds = Path.Geom.cmdsForEdge(ellipse, approximation=True, tol=0.01)
-        # let's make sure all commands are G2 or G3 and there are less than 20 of those
+        cmds = Path.Geom.cmdsForEdge(ellipse, approximation=True, tol=tol)
         self.assertTrue(cmds)
-        self.assertLess(len(cmds), 20)
-        self.assertTrue(all(cmd.Name in Constants.GCODE_MOVE_ARC for cmd in cmds))
+
+        # Assert that there are not needlessly many output commands
+        self.assertLess(len(cmds), 30)
+
+        # Assert that there are output arcs
+        self.assertTrue(any(cmd.Name in Constants.GCODE_MOVE_ARC for cmd in cmds))
+
+        # Assert that straight output segments are short
+        maxStraightLength = 0.5
+        start = None
+        for cmd in cmds:
+            end = Vector(cmd.Parameters["X"], cmd.Parameters["Y"], cmd.Parameters["Z"])
+            if start is not None and cmd.Name not in Constants.GCODE_MOVE_ARC:
+                self.assertIn(cmd.Name, Constants.GCODE_MOVE_STRAIGHT)
+                self.assertLessEqual((end - start).Length, maxStraightLength)
+            start = end
 
     def test44(self):
         """Verify approximation deviation not horizontal arc."""
@@ -889,9 +958,10 @@ class TestPathGeom(PathTestBase):
         face.translate(Vector(0, 0, 10.001))
         faces.append(face)
 
-        # rectangle
+        # rectangle not horizontal
         face = Part.makePlane(100, 100, Vector(50, 50, 0))
         face.translate(Vector(0, 0, -10.001))
+        face.rotate(Vector(), Vector(1, 0, 0), 0.1)
         faces.append(face)
 
         # rectangle with circular island
@@ -945,8 +1015,11 @@ class TestPathGeom(PathTestBase):
         # result shape contains only one face
         self.assertEqual(len(comb[0].Faces), 1)
 
+        # check face horizontal
+        self.assertRoughly(comb[0].Faces[0].BoundBox.ZLength, 0)
+
         # check result face area
-        self.assertRoughly(comb[0].Area, 50166, 1)
+        self.assertRoughly(comb[0].Area, 50160, 10)
 
         # check face z
         self.assertRoughly(comb[0].Faces[0].BoundBox.ZMax, z)

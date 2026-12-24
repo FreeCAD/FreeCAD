@@ -18,7 +18,7 @@ jobs:
     if: github.repository_owner == 'FreeCAD' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: audit
 
@@ -66,8 +66,21 @@ jobs:
         run: |
           git config --global user.name "freecad-gh-actions-translation-bot"
           git config --global user.email "freecad-gh-actions-translation-bot@github.com"
-          git add src
-          git commit -m "Update translations from Crowdin" || echo "No changes to commit"
+          git add -- ':(glob)src/**/*.ts' ':(glob)src/**/*.qm' ':(glob)src/**/*.qrc' package/WindowsInstaller/lang
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Crowdin translation catalogs"
+          fi
+
+          git add -- src/Gui/Language/Translator.cpp
+          if ! git diff --cached --quiet; then
+            git commit -m "Register Crowdin locales"
+          fi
+
+          if [[ -n $(git status --porcelain -- src) ]]; then
+            echo "::error::Crowdin importer changed unexpected files under src"
+            git status --short -- src
+            exit 1
+          fi
 
       - name: Push changes to a new branch
         run: |
@@ -75,7 +88,7 @@ jobs:
           git push origin "$PR_BRANCH" --force
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
+        uses: peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8
         with:
           branch: ${{ env.PR_BRANCH }}
           base: ${{ env.TRANSLATION_REF }}
@@ -86,3 +99,4 @@ jobs:
           delete-branch: true
           add-paths: |
             src
+            package/WindowsInstaller/lang

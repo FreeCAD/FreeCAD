@@ -28,7 +28,9 @@ and geometry are passed in by the operation wrapper.
 
 import Path
 import Part
+import math
 import FreeCAD
+from Path.Tool.shape import ToolBitShape
 
 __title__ = "Surface Common Utilities"
 __author__ = "sliptonic (Brad Collette)"
@@ -47,7 +49,6 @@ else:
 
 
 _ocl = None
-_meshpart = None
 
 
 def _get_ocl():
@@ -73,20 +74,6 @@ def _get_ocl():
     return _ocl
 
 
-def _get_meshpart():
-    """Lazily import MeshPart."""
-    global _meshpart
-    if _meshpart is not None:
-        return _meshpart
-    try:
-        import MeshPart as meshpart
-
-        _meshpart = meshpart
-    except ImportError:
-        raise ImportError("MeshPart is required for shape tessellation")
-    return _meshpart
-
-
 # ---------------------------------------------------------------------------
 # OCL Cutter creation
 # ---------------------------------------------------------------------------
@@ -95,9 +82,7 @@ def _get_meshpart():
 # Map of FreeCAD ToolBit shape types to OCL cutter factory names
 _TOOL_TYPE_MAP = {
     "endmill": "CylCutter",
-    "ballend": "BallCutter",
     "bullnose": "BullCutter",
-    "taperedballnose": "BallCutter",
     "drill": "ConeCutter",
     "engraver": "ConeCutter",
     "v_bit": "ConeCutter",
@@ -136,8 +121,10 @@ def make_ocl_cutter(
         supported.
     """
     ocl = _get_ocl()
-    tool_type_lower = tool_type.lower()
-    cutter_name = _TOOL_TYPE_MAP.get(tool_type_lower)
+    if ToolBitShape.is_ball_end(tool_type):
+        cutter_name = "BallCutter"
+    else:
+        cutter_name = _TOOL_TYPE_MAP.get(tool_type.lower())
 
     if cutter_name is None:
         Path.Log.error("Unsupported tool type '{}' for OCL cutter creation.".format(tool_type))
@@ -216,7 +203,7 @@ def make_safe_cutter(
 # ---------------------------------------------------------------------------
 
 
-def create_boundary_face(faces, offset=0.0, tolerance=0.005, avoids=False, compound=None):
+def create_boundary_face(faces, offset=0.0, outline=True, compound=None, is_triangulated=False):
     """
     Creates a flat 2D boundary face from 3D faces using Path.Area's HLR
     projection (Outline mode) as primary method, falling back to
@@ -231,27 +218,25 @@ def create_boundary_face(faces, offset=0.0, tolerance=0.005, avoids=False, compo
             used for mesh detection; pass the real list even when
             `compound` is given too, so mesh detection isn't skipped.
         offset (float): Offset to apply to the resulting boundary.
-        tolerance (float): Tolerance for wire joining.
-        avoids (bool): 'True' only from _preprocess_avoid_faces.
+        outline (bool): Default 'True'. Keep only the outer envelope. 'False'
+            preserves inner wires (holes), on a best-effort basis: the TechDraw
+            fallback and mesh models always return the outline only.
         compound (Part.Shape, optional): A pre-built shape to use directly
             instead of rebuilding one from `faces` — pass this when the
             caller already has a cohesive shape (e.g. a fused multi-body
             model) to avoid reconstructing it from scratch.
+        is_triangulated (bool): Pre-computed result of the mesh detection
+            for `faces`.
 
     Returns:
         Part.Shape: The 2D boundary face, or None on failure.
     """
     if not faces and not compound:
-        Path.Log.warning(
-            "No faces provided. Check that the Base Geometry selection contains valid faces."
-        )
+        Path.Log.warning("No faces provided for boundary generation.")
         return None
 
     if faces and not compound:
         compound = faces[0] if len(faces) == 1 else Part.makeCompound(faces)
-
-    outline = bool(not avoids)
-    is_triangulated = _is_triangulated_mesh(faces)
 
     if not is_triangulated:
         result = _boundary_via_area(compound, offset, outline)
@@ -289,17 +274,14 @@ def _boundary_via_area(compound, offset, outline):
         result = area.getShape()
 
         if not result or result.isNull():
-            Path.Log.warning(
-                "Offsetting the Model faces resulted in an empty shape. "
-                "Extend the boundary if the selected faces are too small."
+            Path.Log.debug(
+                f"Path.Area returned an empty shape (offset={offset}, outline={outline})."
             )
             return None
         return result
 
     except Exception as e:
-        Path.Log.warning(
-            f"Path.Area projection failed: {e} — falling back to TechDraw outline extraction."
-        )
+        Path.Log.debug(f"Path.Area projection failed: {e}")
         return None
 
 
@@ -322,11 +304,6 @@ def _boundary_via_techdraw(compound, offset, outline):
     Returns:
         Part.Shape: The resulting boundary, or None on failure.
     """
-    if not outline:
-        Path.Log.warning(
-            "Falling back to TechDraw outline extraction, which cannot preserve "
-            "inner wires (holes). Any holes in this selection will be lost."
-        )
     try:
         import TechDraw
 
@@ -334,18 +311,12 @@ def _boundary_via_techdraw(compound, offset, outline):
         outline_shape = TechDraw.findShapeOutline(compound, 1.0, direction)
 
         if not outline_shape or outline_shape.isNull() or not outline_shape.Wires:
-            Path.Log.warning(
-                "Offsetting the Model faces resulted in an empty shape. "
-                "Extend the boundary if the selected faces are too small."
-            )
+            Path.Log.debug("TechDraw returned an empty outline.")
             return None
 
         boundary = Part.makeFace(outline_shape.Wires, "Part::FaceMakerBullseye")
         if not boundary or boundary.isNull():
-            Path.Log.error(
-                "Failed to calculate the boundary offset. "
-                "Try adjusting the Boundary Adjustment value or checking the selected faces for geometric errors."
-            )
+            Path.Log.debug("Failed to create a face from the TechDraw outline wires.")
             return None
 
         boundary.translate(FreeCAD.Vector(0, 0, -boundary.BoundBox.ZMin))
@@ -353,10 +324,21 @@ def _boundary_via_techdraw(compound, offset, outline):
         offset_engine = Path.Area()
         offset_engine.add(boundary)
         offset_engine.setParams(Offset=offset)
-        return offset_engine.getShape()
+        result = offset_engine.getShape()
+
+        if not result or result.isNull():
+            Path.Log.debug(f"TechDraw offset produced an empty shape (offset={offset}).")
+            return None
+
+        if not outline:
+            Path.Log.warning(
+                "Inner holes cannot be preserved for this geometry; only the outer outline is used."
+            )
+
+        return result
 
     except Exception as e:
-        Path.Log.error(f"TechDraw fallback failed offsetting the Model faces: {e}")
+        Path.Log.debug(f"TechDraw fallback failed: {e}")
         return None
 
 
@@ -369,7 +351,9 @@ def generate_pattern_mask(
 
     The process follows three main steps:
     1.  It generates the main outer boundary from the 'cutting_faces', shrinking it
-        inwards by the tool radius to ensure the tool stays contained.
+        inwards by the tool radius to ensure the tool stays contained. Inner holes
+        of the selected faces are preserved and expanded outward by the tool
+        radius, so they don't need separate Avoid Faces.
     2.  It takes the pre-built 'avoid_boundary' keep-out zones, which already
         include the tool radius offset.
     3.  It performs a boolean cut, subtracting the keep-out zones from the main
@@ -391,7 +375,7 @@ def generate_pattern_mask(
         Part.Face: The final 2D clipping boundary. Returns None on failure.
     """
     if not cutting_faces:
-        Path.Log.warning("Could not determine geometry for main boundary mask.")
+        Path.Log.warning("No faces available to build the boundary mask.")
         return None
 
     # Create the Main Outer Boundary
@@ -406,10 +390,15 @@ def generate_pattern_mask(
         # by boundary_adj - tool_radius when it was created
         main_boundary = bb_face
     else:
-        main_boundary = build_optimized_boundary([cutting_faces], outer_offset - epsilon, tolerance)
+        main_boundary = build_optimized_boundary(
+            [cutting_faces], outer_offset - epsilon, outline=False
+        )
 
     if not main_boundary:
-        Path.Log.warning("Could not determine geometry for main boundary mask.")
+        Path.Log.warning(
+            "Could not generate the boundary mask. The selected faces may be smaller than "
+            "the tool diameter or contain invalid geometry; check the Boundary Adjustment."
+        )
         return None
 
     # Punch the holes for the pre-built Avoid Faces keep-out zone, if any
@@ -419,15 +408,19 @@ def generate_pattern_mask(
     try:
         final_mask = main_boundary.cut(avoid_boundary)
         if final_mask.isNull():
-            Path.Log.warning("Boolean cut for avoid_faces failed.")
+            Path.Log.warning(
+                "Cutting the Avoid Faces from the boundary mask failed; they will be ignored."
+            )
             return main_boundary
         return final_mask
     except Exception as e:
-        Path.Log.error(f"Failed to cut avoid_faces from boundary mask: {e}")
+        Path.Log.error(
+            f"Failed to cut the Avoid Faces from the boundary mask: {e}; they will be ignored."
+        )
         return main_boundary
 
 
-def build_optimized_boundary(faces, offset, tolerance=0.005, avoids=False):
+def build_optimized_boundary(faces, offset, outline=True):
     """
     Acts as a middleman to optimize boundary creation.
 
@@ -439,8 +432,9 @@ def build_optimized_boundary(faces, offset, tolerance=0.005, avoids=False):
     Args:
         faces (list): List of Part.Face objects or nested list of faces.
         offset (float): Offset to apply to each boundary.
-        tolerance (float): Maximum distance to be considered touching.
-        avoids (bool): Default 'False'. 'True' only from _preprocess_avoid_faces.
+        outline (bool): Default 'True'. Keep only the outer envelope of each
+            boundary. 'False' preserves inner wires (holes), on a best-effort
+            basis (see create_boundary_face).
 
     Returns:
         Part.Shape: The combined boundary shape, or None on failure.
@@ -459,13 +453,13 @@ def build_optimized_boundary(faces, offset, tolerance=0.005, avoids=False):
 
     # Process each connected group as a single batch
     for group in touching_groups:
-        bnd = create_boundary_face(group, offset, tolerance, avoids)
+        bnd = create_boundary_face(group, offset, outline)
         if bnd and not bnd.isNull():
             generated_boundaries.append(bnd)
 
     # Process isolated faces one by one
     for face in isolated_faces:
-        bnd = create_boundary_face([face], offset, tolerance, avoids)
+        bnd = create_boundary_face([face], offset, outline)
         if bnd and not bnd.isNull():
             generated_boundaries.append(bnd)
 
@@ -514,8 +508,6 @@ def _separate_touching_faces(faces, tolerance=0.01):
     """
     if not faces:
         return [], []
-
-    import math
 
     # Flatten input — handles both [Face, Face] and [[Face], [Face]]
     flat_faces = []
@@ -586,7 +578,8 @@ def _separate_touching_faces(faces, tolerance=0.01):
                     union(i, j)
             except Exception as e:
                 Path.Log.debug(
-                    f"_separate_touching_faces: centroid check failed for " f"faces {i},{j}: {e}"
+                    f"_separatecreate_boundary_face_touching_faces: centroid check failed for "
+                    f"faces {i},{j}: {e}"
                 )
 
     # Collect groups by root
@@ -648,44 +641,66 @@ def _is_triangulated_mesh(faces, sample_size=75, threshold=0.50):
     return len(sample) > 0 and (triangle_count / len(sample)) > threshold
 
 
+# ---------------------------------------------------------------------------
+# Filter vertical faces
+# ---------------------------------------------------------------------------
+
+
+def _is_vertical(face, tolerance=0.0005):
+    """True for a face with no XY footprint (a wall parallel to the tool axis).
+
+    Decided from the surface definition, not from one sampled normal: a
+    curved face can have a horizontal normal at its middle (a fillet lying
+    along X) and still have area in XY.
+
+        Plane                       normal horizontal
+        Cylinder                    axis vertical: every ruling runs along Z
+        Extrusion                   extrusion direction vertical
+        B-spline / Bezier           horizontal normals over a 3x3 UV grid
+        Anything else               never a full wall (cone, sphere, torus...)
+    """
+    try:
+        surf = face.Surface
+    except Exception:
+        return False
+    if isinstance(surf, Part.Plane):
+        return abs(surf.Axis.z) < tolerance
+    if isinstance(surf, Part.Cylinder):
+        return math.hypot(*surf.Axis[0:2]) < tolerance
+    if isinstance(surf, Part.SurfaceOfExtrusion):
+        return math.hypot(*surf.Direction[0:2]) < tolerance
+    if isinstance(surf, (Part.BSplineSurface, Part.BezierSurface)):
+        try:
+            u1, u2, v1, v2 = face.ParameterRange
+            for fu in (0.1, 0.5, 0.9):
+                for fv in (0.1, 0.5, 0.9):
+                    n = face.normalAt(u1 + (u2 - u1) * fu, v1 + (v2 - v1) * fv)
+                    if abs(n.z) >= tolerance:
+                        return False
+            return True
+        except Exception:
+            return False
+    return False
+
+
 def _filter_vertical(model_faces, tolerance=0.0005):
-    """Removes vertical faces from a list of Part.Face objects.
-
-    This function is a performance optimization for BaseBoundBox only.
-
-    The "true" outward-pointing normal is calculated by respecting the
-    face's topological orientation.
+    """Removes vertical faces (walls parallel to the tool axis) from a list of
+    Part.Face objects. They have no XY footprint, so they add nothing to the
+    mesh but triangles. See _is_vertical() for how a wall is recognised.
 
     Args:
         model_faces (list): A list of Part.Face objects to be filtered.
-        tolerance (float, optional): The threshold for the normal vector's
-            Z-component. Faces with abs(normal.z) less than this value are
-            considered vertical and will be removed. Defaults to 0.0005.
+        tolerance (float, optional): How far from vertical a wall may be
+            (Z component of its normal / horizontal component of its axis).
+            Defaults to 0.0005.
 
     Returns:
         list: A new list of Part.Face objects with the vertical faces
             excluded. Returns the original list if filtering would result
             in an empty list.
     """
-    filtered = []
-
-    for face in model_faces:
-        u1, u2, v1, v2 = face.ParameterRange
-        norm = face.normalAt((u1 + u2) / 2.0, (v1 + v2) / 2.0)
-        if face.Orientation == "Reversed":
-            norm = norm.multiply(-1)
-
-        normal_z = abs(norm.z)
-
-        # Reject truly vertical faces
-        if normal_z < tolerance:
-            continue
-        filtered.append(face)
-
-    if filtered:
-        return filtered
-
-    return model_faces
+    filtered = [face for face in model_faces if not _is_vertical(face, tolerance)]
+    return filtered if filtered else model_faces
 
 
 # ---------------------------------------------------------------------------
@@ -749,12 +764,15 @@ def build_avoid_boundary(avoid_faces, avoid_overlap, tool_radius, tolerance, nee
     prepared_faces, fallback_faces = _classify_and_cap_faces(avoid_faces)
 
     if fallback_faces:
-        secondary = build_optimized_boundary(fallback_faces, 0.0, 0.001)
+        # Hole walls that couldn't be capped: keep the default outline=True so the
+        # hole interior is filled. Preserving inner wires would leave the hole open.
+        secondary = build_optimized_boundary(fallback_faces, 0.0)
         if secondary is not None:
             prepared_faces.append(secondary)
         else:
             Path.Log.warning(
-                f"Failed to build a fallback boundary for {len(fallback_faces)} unresolved avoid face(s); they will be dropped."
+                f"Failed to build a fallback boundary for {len(fallback_faces)} unresolved "
+                "avoid face(s); they will not be avoided."
             )
 
     if not prepared_faces:
@@ -768,20 +786,21 @@ def build_avoid_boundary(avoid_faces, avoid_overlap, tool_radius, tolerance, nee
     avoid_boundary = build_optimized_boundary(
         prepared_faces,
         avoid_offset + epsilon,
-        tolerance,
-        avoids=True,
+        outline=False,
     )
 
     if not avoid_boundary or avoid_boundary.isNull():
-        Path.Log.warning("Failed to generate boundary for avoid_faces.")
+        Path.Log.error(
+            "Could not build the boundary for the Avoid Faces; they will not be avoided. "
+            "Check the selected faces and the Avoid Faces Overlap value."
+        )
         return None, None
 
     if needs_safe_stl:
         avoid_boundary_stl = build_optimized_boundary(
             prepared_faces,
             -avoid_overlap + epsilon,
-            tolerance,
-            avoids=True,
+            outline=False,
         )
         if avoid_boundary_stl is not None and avoid_boundary_stl.isNull():
             avoid_boundary_stl = None

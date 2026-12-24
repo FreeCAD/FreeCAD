@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2002 Jürgen Riegel
+// SPDX-FileCopyrightText: 2025 The FreeCAD project association AISBL
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************************************
- *                                                                                                 *
- *   Copyright (c) 2002 Jürgen Riegel <juergen.riegel@web.de>                                      *
- *   Copyright (c) 2025 The FreeCAD project association AISBL                                      *
- *                                                                                                 *
- *   This file is part of FreeCAD.                                                                 *
- *                                                                                                 *
- *   FreeCAD is free software: you can redistribute it and/or modify it under the terms of the     *
- *   GNU Lesser General Public License as published by the Free Software Foundation, either        *
- *   version 2.1 of the License, or (at your option) any later version.                            *
- *                                                                                                 *
- *   FreeCAD is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without  *
- *   even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the     *
- *   GNU Lesser General Public License for more details.                                           *
- *                                                                                                 *
- *   You should have received a copy of the GNU Lesser General Public License along with FreeCAD.  *
- *   If not, see <https://www.gnu.org/licenses/>.                                                  *
- *                                                                                                 *
- **************************************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #pragma once
 
@@ -54,6 +54,12 @@ namespace App {
         /// Given argv[0], figure out the home path. Used to initialize the AppHomePath element of
         /// the configuration map prior to instantiating this class.
         static std::filesystem::path findHomePath(const char* sCall);
+
+        /// Absolute path of the running executable, obtained from the operating system. Unlike
+        /// sys.executable or argv[0] it is never affected by how Python was initialized or how
+        /// the program was invoked. Throws Base::FileSystemError when it cannot be determined,
+        /// including on platforms where it is not implemented.
+        static std::filesystem::path findExecutablePath();
 
         /// "Home" here is the parent directory of the actual executable file being run. It is
         /// exposed here primarily for historical compatibility reasons, and new code should almost
