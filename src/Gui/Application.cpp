@@ -2163,6 +2163,7 @@ QStringList Application::workbenches() const
         }
     }
 
+    Base::PyGILStateLocker lock;
     PyObject *key, *value;
     Py_ssize_t pos = 0;
     QStringList wb;
