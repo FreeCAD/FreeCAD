@@ -440,9 +440,11 @@ TEST_F(TopoShapeExpansionTest, resetElementMapTest)
     auto shapeWithoutMapAfterReset {TopoShape(shapeWithoutMap)};
 
     // A TopoShape with a map
-    auto shapeWithMap {
-        TopoShape(App::HistoryAlgorithm::V1, BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, -1.0, 0.0), gp_Pnt(0.0, 1.0, 0.0)).Edge(), 3)
-    };
+    auto shapeWithMap {TopoShape(
+        App::HistoryAlgorithm::V1,
+        BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, -1.0, 0.0), gp_Pnt(0.0, 1.0, 0.0)).Edge(),
+        3
+    )};
     shapeWithMap.makeShapeWithElementMap(shapeWithMap.getShape(), TopoShape::Mapper(), {shapeWithMap});
 
     // A TopoShape with a map that will be replaced by another map
@@ -493,9 +495,11 @@ TEST_F(TopoShapeExpansionTest, flushElementMapTest)
     // Creating various TopoShapes to check different conditions
 
     // A TopoShape with a map that won't be flushed
-    auto shapeWithMapNotFlushed {
-        TopoShape(App::HistoryAlgorithm::V1, BRepBuilderAPI_MakeEdge(gp_Pnt(-1.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge(), 1)
-    };
+    auto shapeWithMapNotFlushed {TopoShape(
+        App::HistoryAlgorithm::V1,
+        BRepBuilderAPI_MakeEdge(gp_Pnt(-1.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge(),
+        1
+    )};
     shapeWithMapNotFlushed.makeShapeWithElementMap(
         shapeWithMapNotFlushed.getShape(),
         TopoShape::Mapper(),
@@ -503,9 +507,11 @@ TEST_F(TopoShapeExpansionTest, flushElementMapTest)
     );
 
     // A TopoShape with a map that will be reset and then flushed
-    auto shapeWithMapFlushed {
-        TopoShape(App::HistoryAlgorithm::V1, BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, -1.0, 0.0), gp_Pnt(0.0, 1.0, 0.0)).Edge(), 2)
-    };
+    auto shapeWithMapFlushed {TopoShape(
+        App::HistoryAlgorithm::V1,
+        BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, -1.0, 0.0), gp_Pnt(0.0, 1.0, 0.0)).Edge(),
+        2
+    )};
     shapeWithMapFlushed.makeShapeWithElementMap(
         shapeWithMapFlushed.getShape(),
         TopoShape::Mapper(),
@@ -1776,7 +1782,14 @@ TEST_F(TopoShapeExpansionTest, makeElementDraftV2)
     EXPECT_NEAR(getVolume(result.getShape()), 4.3333333333, 1e-06);  // Truncated pyramid
     // Assert elementMap is correct
     EXPECT_EQ(elements.size(), 26);  // Cubes have 6 Faces, 12 Edges, 8 Vertexes
-    EXPECT_EQ(elements[IndexedName("Edge", 1)], MappedName("_:_;_^:_^;1^^:Face1^^;_^^;1^^;DFT^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;1^;DFT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Face3^^;_^^;1^^;DFT^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;1^;DFT^;0^;F^;0^;GEN^;_;1;DFT;0;E;0;UPP;_"));
+    EXPECT_EQ(
+        elements[IndexedName("Edge", 1)],
+        MappedName(
+            "_:_;_^:_^;1^^:Face1^^;_^^;1^^;DFT^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;1^;DFT^;0^;F^;0^;GEN^;_"
+            ",_^:_^;1^^:Face3^^;_^^;1^^;DFT^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;1^;DFT^;0^;F^;0^;GEN^;_;1;"
+            "DFT;0;E;0;UPP;_"
+        )
+    );
 }
 
 TEST_F(TopoShapeExpansionTest, makeElementDraftTopoShapes)
@@ -2064,7 +2077,8 @@ TEST_F(TopoShapeExpansionTest, makeElementPipeShellV1)
     TopoShape edge5ts {App::HistoryAlgorithm::V1, edge5, 2L};
     std::vector<TopoShape> shapes = {face1ts, edge5ts};
     // Act
-    auto& topoShape = (new TopoShape(App::HistoryAlgorithm::V1))->makeElementPipeShell(shapes, MakeSolid::noSolid, false);
+    auto& topoShape = (new TopoShape(App::HistoryAlgorithm::V1))
+                          ->makeElementPipeShell(shapes, MakeSolid::noSolid, false);
     auto elements = elementMap((topoShape));
     // Assert that we haven't broken the basic Loft functionality
     EXPECT_EQ(topoShape.countSubElements("Wire"), 4);
@@ -2610,8 +2624,9 @@ TEST_F(TopoShapeExpansionTest, makeElementFilletV1)
 TEST_F(TopoShapeExpansionTest, makeElementSliceV1)
 {
     // Arrange
-    auto [cube1, cube2] = CreateTwoCubes();  // TopoShape version works too
-    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1};               // Adding a tag here only adds text in each mapped name
+    auto [cube1, cube2] = CreateTwoCubes();                // TopoShape version works too
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1};  // Adding a tag here only adds text in
+                                                           // each mapped name
     auto faces = cube1TS.getSubShapes(TopAbs_FACE);
     TopoShape slicer {App::HistoryAlgorithm::V1, faces[0]};
     Base::Vector3d direction {1.0, 0.0, 0.0};
