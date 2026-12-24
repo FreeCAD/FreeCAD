@@ -735,8 +735,28 @@ public:
     /** Initialize from options parsed by the process entry point.
      *
      * The caller keeps the argument buffers alive through startup.
+     *
+     * This is the same as calling initConfiguration() followed by initModules(),
+     * unless the former asks to exit.
      */
     static StartupResult init(const StartupOptions& options, ProcessArguments& arguments);
+
+    /**
+     * @brief Initialize the configuration, parameters and the application.
+     *
+     * The first stage of init(). It leaves the Python interpreter and the module init scripts
+     * to initModules(), so the caller may do some work in between, e.g. show a splash screen.
+     * Program information requests start the interpreter here, as they need it.
+     * When the result asks to exit, initModules() must not be called.
+     */
+    static StartupResult initConfiguration(const StartupOptions& options, ProcessArguments& arguments);
+
+    /**
+     * @brief Initialize the Python interpreter and run the init scripts of all modules.
+     *
+     * The second stage of init(), with the same arguments as initConfiguration().
+     */
+    static void initModules(const StartupOptions& options, ProcessArguments& arguments);
 
     /// Initialize FreeCAD's type system for objects, properties, etc.
     static void initTypes();
@@ -999,6 +1019,7 @@ private:
     static void initStartupConfig(const ProcessArguments& arguments);
     static void initCrashReporter(bool installHandlers);
     static void initApplication();
+    static void initPython(const StartupOptions& options, ProcessArguments& arguments);
     static void logStatus();
     // the one and only pointer to the application object
     static Application *_pcSingleton;
