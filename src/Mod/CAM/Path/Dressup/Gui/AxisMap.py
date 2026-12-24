@@ -245,7 +245,6 @@ class ObjectDressup:
                     newparams[outAxis] = target_rotary
                     setattr(machinestate, outAxis, target_rotary)
 
-
             # Feedrate calculations
             if cmd.Name == "G1" and length > Path.Geom.Tolerance:
 
@@ -261,13 +260,22 @@ class ObjectDressup:
                         linear_delta = current_pos - last_pos
 
                         if inAxis == "X":
-                            rotary_only = (abs(linear_delta.y) < Path.Geom.Tolerance and abs(linear_delta.z) < Path.Geom.Tolerance)
+                            rotary_only = (
+                                abs(linear_delta.y) < Path.Geom.Tolerance
+                                and abs(linear_delta.z) < Path.Geom.Tolerance
+                            )
 
                         elif inAxis == "Y":
-                            rotary_only = (abs(linear_delta.x) < Path.Geom.Tolerance and abs(linear_delta.z) < Path.Geom.Tolerance)
+                            rotary_only = (
+                                abs(linear_delta.x) < Path.Geom.Tolerance
+                                and abs(linear_delta.z) < Path.Geom.Tolerance
+                            )
 
                         else:
-                            rotary_only = (abs(linear_delta.x) < Path.Geom.Tolerance and abs(linear_delta.y) < Path.Geom.Tolerance)
+                            rotary_only = (
+                                abs(linear_delta.x) < Path.Geom.Tolerance
+                                and abs(linear_delta.y) < Path.Geom.Tolerance
+                            )
 
                         if rotary_only and rotary_delta >= obj.MinRotaryMove.Value:
                             newparams["F"] = rotary_delta / move_time
@@ -301,10 +309,7 @@ class ObjectDressup:
 
         # Restore normal feed mode
         if last_inverse_move_index is not None:
-            newcommandlist.insert(
-                last_inverse_move_index + 1,
-                Path.Command("G94")
-            )
+            newcommandlist.insert(last_inverse_move_index + 1, Path.Command("G94"))
 
         path = Path.Path(newcommandlist)
         path.Center = obj.Centre
