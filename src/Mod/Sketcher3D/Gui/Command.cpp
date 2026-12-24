@@ -49,6 +49,7 @@
 #include "DlgEditConstraintValue.h"
 #include "DrawSketchHandlerArc3D.h"
 #include "DrawSketchHandlerCircle3D.h"
+#include "DrawSketchHandlerDimension3D.h"
 #include "DrawSketchHandlerLine3D.h"
 #include "DrawSketchHandlerMirror3D.h"
 #include "DrawSketchHandlerPoint3D.h"
@@ -736,6 +737,20 @@ bool CmdSketcher3DMirror::isActive()
 // Constraints
 // ---------------------------------------------------------------------------
 
+void activateDimensionTool(Sketcher3D::Constraint3D::Constraint3DType type)
+{
+    ViewProviderSketch3D* vp = getActiveSketch3DVP();
+    if (!vp) {
+        return;
+    }
+    auto sel = collectSketch3DSelection(vp->getSketch3DObject(), true, true);
+    std::vector<Sketcher3D::GeoElementId3D> preselection = std::move(sel.points);
+    preselection.insert(preselection.end(), sel.lines.begin(), sel.lines.end());
+
+    Gui::Selection().clearSelection();
+    vp->activateHandler(std::make_unique<DrawSketchHandlerDimension3D>(type, std::move(preselection)));
+}
+
 DEF_STD_CMD_A(CmdSketcher3DConstrainDistance)
 
 CmdSketcher3DConstrainDistance::CmdSketcher3DConstrainDistance()
@@ -754,189 +769,12 @@ CmdSketcher3DConstrainDistance::CmdSketcher3DConstrainDistance()
 void CmdSketcher3DConstrainDistance::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-
-    Sketcher3D::Sketch3DObject* sketch = activeSketch3D();
-    if (!sketch) {
-        return;
-    }
-
-    auto sel = collectSketch3DSelection(sketch, true, true);
-
-    std::vector<Sketcher3D::GeoElementId3D> refs;
-    double seedValue = 0.0;
-    auto& lines = sel.lines;
-
-    if (sel.points.size() == 2 && lines.empty()) {
-        // P2P
-        if (sel.points[0] == sel.points[1]) {
-            Base::Console().warning("Sketcher3D: Distance needs two distinct points.\n");
-            return;
-        }
-        refs.push_back(sel.points[0]);
-        refs.push_back(sel.points[1]);
-        Base::Vector3d p1, p2;
-        sketch->getPointAt(refs[0], p1);
-        sketch->getPointAt(refs[1], p2);
-        seedValue = (p2 - p1).Length();
-    }
-    else if (sel.points.size() == 0 && lines.size() == 1) {
-        // Line
-        refs.emplace_back(lines[0].GeoId, Sketcher3D::PointPos::start, Sketcher3D::GeoKind::Line);
-        refs.emplace_back(lines[0].GeoId, Sketcher3D::PointPos::end, Sketcher3D::GeoKind::Line);
-        Base::Vector3d p1, p2;
-        sketch->getPointAt(refs[0], p1);
-        sketch->getPointAt(refs[1], p2);
-        seedValue = (p2 - p1).Length();
-    }
-    else if (sel.points.size() == 1 && lines.size() == 1) {
-        // P2L
-        refs.push_back(sel.points[0]);
-        refs.push_back(lines[0]);
-
-        Base::Vector3d pt, pStart, pEnd;
-        sketch->getPointAt(sel.points[0], pt);
-
-        Sketcher3D::GeoElementId3D lStart(
-            lines[0].GeoId,
-            Sketcher3D::PointPos::start,
-            Sketcher3D::GeoKind::Line
-        );
-        Sketcher3D::GeoElementId3D lEnd(
-            lines[0].GeoId,
-            Sketcher3D::PointPos::end,
-            Sketcher3D::GeoKind::Line
-        );
-        sketch->getPointAt(lStart, pStart);
-        sketch->getPointAt(lEnd, pEnd);
-
-        Base::Vector3d dir = pEnd - pStart;
-        double lineLen = dir.Length();
-        Base::Vector3d cross = dir.Cross(pt - pStart);
-        seedValue = cross.Length() / lineLen;
-    }
-    else {
-        Base::Console().warning(
-            "Sketcher3D: select one 3D sketch line, exactly two 3D sketch points, or one point and "
-            "one line for Distance.\n"
-        );
-        return;
-    }
-
-    DlgEditConstraintValue dlg(
-        QObject::tr("Constrain distance"),
-        QObject::tr("Distance:"),
-        seedValue,
-        Base::Unit::Length,
-        Gui::getMainWindow()
-    );
-    if (dlg.exec() != QDialog::Accepted) {
-        return;
-    }
-    double finalValue = dlg.value();
-
-    openCommand(QT_TRANSLATE_NOOP("Command", "Constrain distance"));
-    Sketcher3D::Constraint3D c;
-    c.Type = Sketcher3D::Constraint3D::Distance3D;
-    c.Value = finalValue;
-    c.setElements(refs);
-    sketch->addConstraint(c);
-    sketch->recomputeFeature();
-    commitCommand();
-
-    Gui::Selection().clearSelection();
+    activateDimensionTool(Sketcher3D::Constraint3D::Distance3D);
 }
 
 bool CmdSketcher3DConstrainDistance::isActive()
 {
     return isSketch3DInEdit();
-}
-
-// helper for axisdistanceConstraint
-void addAxisDistanceConstraint(
-    Gui::Command* command,
-    Sketcher3D::Constraint3D::Constraint3DType type,
-    char axis,
-    const QString& dialogTitle,
-    const char* commandText
-)
-{
-    if (!command) {
-        return;
-    }
-    ViewProviderSketch3D* vp = getActiveSketch3DVP();
-    if (!vp) {
-        return;
-    }
-    Sketcher3D::Sketch3DObject* sketch = vp->getSketch3DObject();
-    if (!sketch) {
-        return;
-    }
-
-    auto refs = collectSelectedPointRefs(sketch);
-
-    if (refs.empty() || refs.size() > 2) {
-        Base::Console().warning("Sketcher3D: select one or two 3D sketch points for Distance%c.\n", axis);
-        return;
-    }
-    if (refs.size() == 2 && refs[0] == refs[1]) {
-        Base::Console().warning("Sketcher3D: Distance%c needs two distinct points.\n", axis);
-        return;
-    }
-
-    std::vector<Base::Vector3d> positions;
-    positions.reserve(refs.size());
-    for (const auto& ref : refs) {
-        Base::Vector3d point;
-        if (!sketch->getPointAt(ref, point)) {
-            return;
-        }
-        positions.push_back(point);
-    }
-
-    // One point: seed from the absolute coordinate (distance to the corresponding global plane).
-    // Two points: seed from the signed component-wise delta.
-    Base::Vector3d ref = refs.size() == 2 ? (positions[1] - positions[0]) : positions[0];
-    double seedValue = 0.0;
-    switch (axis) {
-        case 'X':
-            seedValue = ref.x;
-            break;
-        case 'Y':
-            seedValue = ref.y;
-            break;
-        case 'Z':
-            seedValue = ref.z;
-            break;
-    }
-
-    DlgEditConstraintValue dlg(
-        dialogTitle,
-        QObject::tr("Distance:"),
-        seedValue,
-        Base::Unit::Length,
-        Gui::getMainWindow(),
-        true
-    );
-    if (dlg.exec() != QDialog::Accepted) {
-        return;
-    }
-    double finalValue = dlg.value();
-
-    command->openCommand(commandText);
-    Sketcher3D::Constraint3D c;
-    c.Type = type;
-    c.Value = finalValue;
-    if (refs.size() == 2) {
-        c.setElements({refs[0], refs[1]});
-    }
-    else {
-        c.setElements({refs[0]});
-    }
-    sketch->addConstraint(c);
-    sketch->recomputeFeature();
-    command->commitCommand();
-
-    Gui::Selection().clearSelection();
 }
 
 DEF_STD_CMD_A(CmdSketcher3DConstrainDistanceX)
@@ -960,13 +798,7 @@ CmdSketcher3DConstrainDistanceX::CmdSketcher3DConstrainDistanceX()
 void CmdSketcher3DConstrainDistanceX::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    addAxisDistanceConstraint(
-        this,
-        Sketcher3D::Constraint3D::DistanceX3D,
-        'X',
-        QObject::tr("Constrain distance X"),
-        QT_TRANSLATE_NOOP("Command", "Constrain distance X")
-    );
+    activateDimensionTool(Sketcher3D::Constraint3D::DistanceX3D);
 }
 
 bool CmdSketcher3DConstrainDistanceX::isActive()
@@ -995,13 +827,7 @@ CmdSketcher3DConstrainDistanceY::CmdSketcher3DConstrainDistanceY()
 void CmdSketcher3DConstrainDistanceY::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    addAxisDistanceConstraint(
-        this,
-        Sketcher3D::Constraint3D::DistanceY3D,
-        'Y',
-        QObject::tr("Constrain distance Y"),
-        QT_TRANSLATE_NOOP("Command", "Constrain distance Y")
-    );
+    activateDimensionTool(Sketcher3D::Constraint3D::DistanceY3D);
 }
 
 bool CmdSketcher3DConstrainDistanceY::isActive()
@@ -1030,13 +856,7 @@ CmdSketcher3DConstrainDistanceZ::CmdSketcher3DConstrainDistanceZ()
 void CmdSketcher3DConstrainDistanceZ::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    addAxisDistanceConstraint(
-        this,
-        Sketcher3D::Constraint3D::DistanceZ3D,
-        'Z',
-        QObject::tr("Constrain distance Z"),
-        QT_TRANSLATE_NOOP("Command", "Constrain distance Z")
-    );
+    activateDimensionTool(Sketcher3D::Constraint3D::DistanceZ3D);
 }
 
 bool CmdSketcher3DConstrainDistanceZ::isActive()

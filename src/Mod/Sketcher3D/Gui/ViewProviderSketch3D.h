@@ -26,17 +26,20 @@
 #pragma once
 
 #include <QCoreApplication>
+#include <QElapsedTimer>
 
 #include <Base/Vector3D.h>
 #include <fastsignals/signal.h>
 #include <Mod/Part/App/TopoShape.h>
 #include <Mod/Part/Gui/ViewProvider.h>
 #include <Mod/Part/Gui/ViewProviderAttachExtension.h>
+#include <Mod/Sketcher3D/App/Constraint3D.h>
 #include <Mod/Sketcher3D/App/GeoEnum3D.h>
 #include <Mod/Sketcher3D/Sketcher3DGlobal.h>
 
 class QMenu;
 class SbVec2s;
+class SbVec3f;
 class SoCoordinate3;
 class SoMaterial;
 class SoNormal;
@@ -68,6 +71,7 @@ namespace Sketcher3DGui
 {
 
 class DrawSketchHandler3D;
+class EditModeConstraintCoinManager3D;
 class SnapManager3D;
 class Sketcher3DToolWidget;
 class TaskSketcher3DTool;
@@ -90,15 +94,6 @@ class Sketcher3DGuiExport ViewProviderSketch3D: public PartGui::ViewProviderPart
     PROPERTY_HEADER_WITH_OVERRIDE(Sketcher3DGui::ViewProviderSketch3D);
 
 public:
-    /// Cardinal workplane. UI aid only, geometry
-    /// is always stored and solved in full 3D.
-    enum class ActivePlane : int
-    {
-        XY = 0,
-        YZ = 1,
-        ZX = 2,
-    };
-
     ViewProviderSketch3D();
     ~ViewProviderSketch3D() override;
 
@@ -112,14 +107,6 @@ public:
         int geoId = -1;
     };
 
-    ActivePlane getActivePlane() const
-    {
-        return activeBasePlane;
-    }
-    const Base::Vector3d& getPlaneBase() const
-    {
-        return activeFrame.origin;
-    }
     const ActivePlaneFrame& getActivePlaneFrame() const
     {
         return activeFrame;
@@ -127,19 +114,8 @@ public:
 
     /// move the workplane anchor point.
     void setPlaneBase(const Base::Vector3d& base);
-    /// Switch to the next plane (XY ->YZ -> ZX -> XY).
-    void cyclePlane();
-
-    void setActiveBasePlane(ActivePlane p);
-    void setActiveUserPlane(int geoId);
-    int getActiveUserPlaneGeoId() const
-    {
-        return activeUserPlaneGeoId;
-    }
-    bool isUserPlaneActive() const
-    {
-        return activeFrame.isUserPlane;
-    }
+    /// Cardinal label plane for new dimensions.
+    Sketcher3D::CardinalPlane activeLabelPlane() const;
 
     /// when Constraints changes.
     fastsignals::signal<void()> signalConstraintsChanged;
@@ -153,6 +129,17 @@ public:
     Sketcher3D::Sketch3DObject* getSketch3DObject() const;
     void setupContextMenu(QMenu* menu, QObject* receiver, const char* member) override;
 
+    void editConstraintDatum(int index);
+    void setPreviewConstraint(const Sketcher3D::Constraint3D* preview);
+    bool placeLabelAtCursor(
+        Sketcher3D::Constraint3D& c,
+        const SbVec2s& cursorPos,
+        const Gui::View3DInventorViewer* viewer
+    ) const;
+
+    static std::string constraintSubName(int index);
+    static int constraintIndexFromSubName(const std::string& subname);
+
     bool onDelete(const std::vector<std::string>& subList) override;
     const char* getTransactionText() const override
     {
@@ -163,10 +150,6 @@ public:
     void activateHandler(std::unique_ptr<DrawSketchHandler3D> handler);
     /// Tear down the active handler.
     void purgeHandler();
-    DrawSketchHandler3D* getHandler() const
-    {
-        return handler.get();
-    }
 
     void setToolPanel(TaskSketcher3DTool* panel)
     {
@@ -195,12 +178,23 @@ protected:
     bool setEdit(int ModNum) override;
     void unsetEdit(int ModNum) override;
     void setEditViewer(Gui::View3DInventorViewer* viewer, int ModNum) override;
+    void unsetEditViewer(Gui::View3DInventorViewer* viewer) override;
 
 private:
     // ---------------Workplane overlay----------------------------------------
 
+    void cyclePlane();
+    void setActiveBasePlane(Sketcher3D::CardinalPlane p);
+    void setActiveUserPlane(int geoId);
+
+    /// Project the cursor onto a sketch local plane.
+    Base::Vector3d projectToPlane(
+        const SbVec2s& cursorPx,
+        const Gui::View3DInventorViewer* viewer,
+        const Base::Vector3d& origin,
+        const Base::Vector3d& normal
+    ) const;
     /// Project screen space cursor onto the active sketch workplane.
-    /// Falls back to the focal plane if the camera ray is parallel to the workplane.
     Base::Vector3d projectToSketchPlane(
         const SbVec2s& cursorPx,
         const Gui::View3DInventorViewer* viewer
@@ -215,10 +209,20 @@ private:
 
     // ---------------Snap overlay----------------------------------------------
 
-    std::string getPickedSubName(const SbVec2s& cursorPx, const Gui::View3DInventorViewer* viewer) const;
+    std::string getPickedSubName(
+        const SbVec2s& cursorPx,
+        const Gui::View3DInventorViewer* viewer,
+        SbVec3f* pickedPoint = nullptr
+    ) const;
 
     void updatePreselection(const SbVec2s& cursorPos, const Gui::View3DInventorViewer* viewer);
+    void selectPicked(const SbVec2s& cursorPos, const Gui::View3DInventorViewer* viewer);
 
+    bool isLabelDoubleClick(int index);
+    void beginLabelDrag();
+    void endLabelDrag();
+    void commitLabelDrag();
+    void resetLabelInteraction();
     Base::Vector3d snapPosition(const Base::Vector3d& raw);
 
     void ensureSnapMarker();
@@ -235,7 +239,7 @@ private:
 
     // Workplane overlay nodes
     ActivePlaneFrame activeFrame;
-    ActivePlane activeBasePlane {ActivePlane::XY};
+    Sketcher3D::CardinalPlane activeBasePlane {Sketcher3D::CardinalPlane::XY};
     int activeUserPlaneGeoId {-1};
     Base::Vector3d planeBase {0.0, 0.0, 0.0};
     SoSeparator* planeOverlay {nullptr};
@@ -268,6 +272,21 @@ private:
 
     std::unique_ptr<DrawSketchHandler3D> handler;
     TaskSketcher3DTool* toolPanel {nullptr};
+
+    /// Constraint overlay (edit mode only).
+    std::unique_ptr<EditModeConstraintCoinManager3D> constraintCoinManager;
+
+    /// for double clicl ,sadly needed timer.
+    QElapsedTimer labelClickTimer;
+    int lastClickedLabel {-1};
+    struct LabelDrag
+    {
+        int index {-1};
+        bool active {false};
+        SbVec2s start;
+        Sketcher3D::Constraint3D moved;
+    };
+    LabelDrag labelDrag;
 
     /// Workbench name from before setEdit.same as partdesign
     std::string oldWb;

@@ -51,6 +51,14 @@ enum class PointPos : int
     mid = 3
 };
 
+/// Global axis plane, used for the workplane and dimension labels.
+enum class CardinalPlane : int
+{
+    XY = 0,
+    YZ = 1,
+    ZX = 2,
+};
+
 /// geometry element a GeoElementId3D can refer to.
 enum class GeoKind
 {

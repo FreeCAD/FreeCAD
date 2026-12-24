@@ -25,15 +25,20 @@
 
 #include "PreCompiled.h"
 
+#include <QDialog>
+#include <QMessageBox>
+
 #include <Inventor/nodes/SoMaterial.h>
 
 #include <Gui/Application.h>
 #include <Gui/Command.h>
 #include <Gui/Document.h>
+#include <Gui/MainWindow.h>
 #include <Gui/ViewProviderDocumentObject.h>
 
 #include <Mod/Sketcher3D/App/Sketch3DObject.h>
 
+#include "DlgEditConstraintValue.h"
 #include "Utils.h"
 #include "ViewProviderSketch3D.h"
 
@@ -107,4 +112,75 @@ Sketcher3D::Sketch3DObject* Sketcher3DGui::activeSketch3D()
 {
     ViewProviderSketch3D* vp = getActiveSketch3DVP();
     return vp ? vp->getSketch3DObject() : nullptr;
+}
+
+bool Sketcher3DGui::promptDimensionValue(Sketcher3D::Constraint3D& constraint)
+{
+    using Sketcher3D::Constraint3D;
+    QString label;
+    switch (constraint.Type) {
+        case Constraint3D::DistanceX3D:
+            label = QObject::tr("X distance:");
+            break;
+        case Constraint3D::DistanceY3D:
+            label = QObject::tr("Y distance:");
+            break;
+        case Constraint3D::DistanceZ3D:
+            label = QObject::tr("Z distance:");
+            break;
+        default:
+            label = QObject::tr("Distance:");
+            break;
+    }
+
+    const bool signedValue = constraint.Type != Constraint3D::Distance3D;
+    DlgEditConstraintValue dlg(
+        QObject::tr("Constrain distance"),
+        label,
+        constraint.Value,
+        Base::Unit::Length,
+        Gui::getMainWindow(),
+        signedValue
+    );
+    if (dlg.exec() != QDialog::Accepted) {
+        return false;
+    }
+    if (!signedValue && dlg.value() <= 0.0) {
+        QMessageBox::warning(
+            Gui::getMainWindow(),
+            QObject::tr("Invalid distance"),
+            QObject::tr("A distance must be greater than zero.")
+        );
+        return false;
+    }
+    constraint.Value = dlg.value();
+    return true;
+}
+
+void Sketcher3DGui::commitDimension(
+    Sketcher3D::Sketch3DObject* sketch,
+    const Sketcher3D::Constraint3D& constraint,
+    int index,
+    const char* transactionName
+)
+{
+    if (!transactionName) {
+        transactionName = index < 0 ? QT_TRANSLATE_NOOP("Command", "Constrain distance")
+                                    : QT_TRANSLATE_NOOP("Command", "Edit 3D sketch datum");
+    }
+    int tid = Gui::Command::openActiveDocumentCommand(transactionName);
+    sketch->Constraints.setConstraintAt(index, constraint);
+    sketch->recomputeFeature();
+    if (sketch->isValid()) {
+        Gui::Command::commitCommand(tid);
+        return;
+    }
+
+    Gui::Command::abortCommand(tid);
+    sketch->recomputeFeature();
+    QMessageBox::warning(
+        Gui::getMainWindow(),
+        QObject::tr("Invalid dimension"),
+        QObject::tr("The 3D sketch could not be solved with this dimension.")
+    );
 }

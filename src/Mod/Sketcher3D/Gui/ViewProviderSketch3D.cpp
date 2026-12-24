@@ -24,11 +24,11 @@
 
 #include "PreCompiled.h"
 
-#include <QMenu>
 
+#include <QApplication>
+#include <QMenu>
 #include <Inventor/SbLine.h>
 #include <Inventor/SbPlane.h>
-#include <Inventor/SbVec2s.h>
 #include <Inventor/SbVec3f.h>
 #include <Inventor/details/SoFaceDetail.h>
 #include <Inventor/details/SoLineDetail.h>
@@ -41,14 +41,12 @@
 #include <Inventor/nodes/SoSphere.h>
 #include <Inventor/nodes/SoTransform.h>
 
-#include <Precision.hxx>
-
+#include <App/Document.h>
 #include <Base/Console.h>
 #include <Base/Rotation.h>
 #include <Gui/Command.h>
 #include <Gui/Control.h>
 #include <Gui/Inventor/SoFCPlacementIndicatorKit.h>
-#include <Gui/Selection/Selection.h>
 #include <Gui/ToolBarManager.h>
 #include <Gui/Utilities.h>
 #include <Gui/View3DInventorViewer.h>
@@ -56,11 +54,12 @@
 #include <Mod/Part/Gui/SoBrepEdgeSet.h>
 #include <Mod/Part/Gui/SoBrepFaceSet.h>
 #include <Mod/Part/Gui/SoBrepPointSet.h>
-#include <Mod/Part/Gui/ViewProviderExt.h>
 #include <Mod/Sketcher3D/App/GeomReferencePlane3D.h>
+#include <Mod/Sketcher/App/PropertyConstraintList.h>
 #include <Mod/Sketcher3D/App/Sketch3DObject.h>
 
 #include "DrawSketchHandler3D.h"
+#include "EditModeConstraintCoinManager3D.h"
 #include "SnapManager3D.h"
 #include "TaskDlgEditSketch3D.h"
 #include "TaskSketcher3DTool.h"
@@ -106,15 +105,15 @@ float planeSizeFromFrame(const ViewProviderSketch3D::ActivePlaneFrame& frame, co
     return static_cast<float>(std::max(alongU, alongV));
 }
 
-int spaceHandleTriadAxesForPlane(ViewProviderSketch3D::ActivePlane plane)
+int spaceHandleTriadAxesForPlane(Sketcher3D::CardinalPlane plane)
 {
     using Axis = Gui::SoFCPlacementIndicatorKit::Axis;
     switch (plane) {
-        case ViewProviderSketch3D::ActivePlane::YZ:
+        case Sketcher3D::CardinalPlane::YZ:
             return Axis::Y | Axis::Z;
-        case ViewProviderSketch3D::ActivePlane::ZX:
+        case Sketcher3D::CardinalPlane::ZX:
             return Axis::X | Axis::Z;
-        case ViewProviderSketch3D::ActivePlane::XY:
+        case Sketcher3D::CardinalPlane::XY:
         default:
             return Axis::X | Axis::Y;
     }
@@ -249,23 +248,16 @@ void ViewProviderSketch3D::updateReferenceGeometry()
 
         auto* scratchFaceset = new PartGui::SoBrepFaceSet();
         scratchFaceset->ref();
-        if (!shape.isNull()) {
-            PartGui::ViewProviderPartExt::setupCoinGeometry(
-                shape.getShape(),
-                referenceCoords,
-                scratchFaceset,
-                referenceNormals,
-                referenceLineset,
-                referencePointset,
-                Deviation.getValue(),
-                AngularDeflection.getValue()
-            );
-        }
-        else {
-            referenceCoords->point.setNum(0);
-            referenceLineset->coordIndex.setNum(0);
-            referencePointset->startIndex.setValue(0);
-        }
+        PartGui::ViewProviderPartExt::setupCoinGeometry(
+            shape.getShape(),
+            referenceCoords,
+            scratchFaceset,
+            referenceNormals,
+            referenceLineset,
+            referencePointset,
+            Deviation.getValue(),
+            AngularDeflection.getValue()
+        );
         scratchFaceset->unref();
     }
 
@@ -318,8 +310,29 @@ void ViewProviderSketch3D::updateReferencePlanes()
     tempPointset->unref();
 }
 
+std::string ViewProviderSketch3D::constraintSubName(int index)
+{
+    return Sketcher::PropertyConstraintList::getConstraintName(index);
+}
+
+int ViewProviderSketch3D::constraintIndexFromSubName(const std::string& subname)
+{
+    if (!subname.starts_with("Constraint")) {
+        return -1;
+    }
+    return Sketcher::PropertyConstraintList::getIndexFromConstraintName(subname);
+}
+
 bool ViewProviderSketch3D::getElementPicked(const SoPickedPoint* pp, std::string& subname) const
 {
+    if (constraintCoinManager) {
+        const int index = constraintCoinManager->getConstraintIndex(pp->getPath());
+        if (index >= 0) {
+            subname = constraintSubName(index);
+            return true;
+        }
+    }
+
     const SoDetail* detail = pp->getDetail();
     if (!detail) {
         return false;
@@ -368,6 +381,18 @@ bool ViewProviderSketch3D::getDetailPath(
     SoDetail*& det
 ) const
 {
+    if (subname && constraintCoinManager) {
+        const int constraintIndex = constraintIndexFromSubName(subname);
+        if (constraintIndex >= 0) {
+            det = nullptr;
+            if (!append) {
+                return constraintCoinManager->hasConstraintVisual(constraintIndex);
+            }
+            pPath->append(pcRoot);
+            return constraintCoinManager->appendDetailPath(constraintIndex, pPath);
+        }
+    }
+
     const auto& prefix = Sketcher3D::Sketch3DObject::referencePrefix();
     if (!subname || !std::string_view(subname).starts_with(prefix)) {
         return PartGui::ViewProviderPart::getDetailPath(subname, pPath, append, det);
@@ -375,20 +400,23 @@ bool ViewProviderSketch3D::getDetailPath(
 
     auto [element, occIndex] = Part::TopoShape::getElementTypeAndIndex(subname + prefix.size());
     int index = static_cast<int>(occIndex) - 1;
+    if (index < 0 || !referenceGeometryRoot) {
+        return false;
+    }
 
     std::unique_ptr<SoDetail> detail;
 
-    if (index >= 0 && element == "Edge" && referenceLineset) {
+    if (element == "Edge") {
         auto* lineDetail = new SoLineDetail();
         lineDetail->setLineIndex(index);
         detail.reset(lineDetail);
     }
-    else if (index >= 0 && element == "Vertex" && referencePointset) {
+    else if (element == "Vertex") {
         auto* pointDetail = new SoPointDetail();
         pointDetail->setCoordinateIndex(index + referencePointset->startIndex.getValue());
         detail.reset(pointDetail);
     }
-    else if (index >= 0 && element == "Face" && referenceFaceset) {
+    else if (element == "Face") {
         auto it = std::find(planeGeoIds.begin(), planeGeoIds.end(), index);
         if (it != planeGeoIds.end()) {
             auto* faceDetail = new SoFaceDetail();
@@ -420,12 +448,22 @@ void ViewProviderSketch3D::updateData(const App::Property* prop)
     PartGui::ViewProviderPart::updateData(prop);
     auto* sketch = getSketch3DObject();
     if (prop == &sketch->ReferenceShape) {
-        if (activeUserPlaneGeoId >= 0 && !getActiveReferencePlane()) {
+        if (!getActiveReferencePlane()) {
             activeUserPlaneGeoId = -1;
         }
         updateReferenceGeometry();
     }
 
+    if (prop == &sketch->Geometry || prop == &sketch->Constraints) {
+        if (handler) {
+            handler->clearCurrentPick();
+        }
+        resetLabelInteraction();
+    }
+    if (constraintCoinManager
+        && (prop == &sketch->Constraints || prop == &sketch->Geometry || prop == &sketch->Placement)) {
+        constraintCoinManager->redraw();
+    }
     if (prop == &sketch->Constraints) {
         signalConstraintsChanged();
     }
@@ -449,18 +487,26 @@ bool ViewProviderSketch3D::onDelete(const std::vector<std::string>& subList)
 
     auto* sketch = getSketch3DObject();
     std::vector<int> geoIds;
+    std::vector<int> constraintIds;
     for (const auto& sub : subList) {
+        const int constraintIndex = constraintIndexFromSubName(sub);
+        if (constraintIndex >= 0) {
+            constraintIds.push_back(constraintIndex);
+            continue;
+        }
         int geoId = sketch->resolveSubName(sub).GeoId;
         if (geoId >= 0) {
             geoIds.push_back(geoId);
         }
     }
-    if (geoIds.empty()) {
+    if (geoIds.empty() && constraintIds.empty()) {
         return false;
     }
 
     Gui::Selection().clearSelection();
+    sketch->delConstraints(std::move(constraintIds));
     sketch->delGeometries(std::move(geoIds));
+    sketch->recomputeFeature();
     return false;
 }
 
@@ -498,9 +544,11 @@ bool ViewProviderSketch3D::setEdit(int ModNum)
 
     ensurePlaneOverlay();
     ensureSnapMarker();
-    ensureReferenceGeometry();
     updateReferenceGeometry();
     snapManager = std::make_unique<SnapManager3D>(*this);
+
+    constraintCoinManager = std::make_unique<EditModeConstraintCoinManager3D>(*this, *pcRoot);
+    constraintCoinManager->redraw();
 
     auto* dlg = new TaskDlgEditSketch3D(this);
     Gui::Control().showDialog(dlg);
@@ -512,7 +560,15 @@ bool ViewProviderSketch3D::setEdit(int ModNum)
 void ViewProviderSketch3D::setEditViewer(Gui::View3DInventorViewer* viewer, int ModNum)
 {
     PartGui::ViewProviderPart::setEditViewer(viewer, ModNum);
+    // TODO: own selection drops box selection, need to work around or introduce oour own.
+    viewer->setSelectionEnabled(false);
     updateReferenceGeometry();
+}
+
+void ViewProviderSketch3D::unsetEditViewer(Gui::View3DInventorViewer* viewer)
+{
+    viewer->setSelectionEnabled(true);
+    PartGui::ViewProviderPart::unsetEditViewer(viewer);
 }
 
 void ViewProviderSketch3D::unsetEdit(int ModNum)
@@ -525,6 +581,9 @@ void ViewProviderSketch3D::unsetEdit(int ModNum)
     purgeHandler();
     setToolPanel(nullptr);
     snapManager.reset();
+    resetLabelInteraction();
+    constraintCoinManager.reset();
+    Gui::Selection().rmvPreselect();
     lastRenderedRefShape = Part::TopoShape();
     updateReferenceGeometry();
 
@@ -567,6 +626,7 @@ void ViewProviderSketch3D::unsetEdit(int ModNum)
 void ViewProviderSketch3D::activateHandler(std::unique_ptr<DrawSketchHandler3D> h)
 {
     purgeHandler();
+    constraintCoinManager->setLabelsPickable(false);
     handler = std::move(h);
     handler->activate(this);
 }
@@ -574,9 +634,11 @@ void ViewProviderSketch3D::activateHandler(std::unique_ptr<DrawSketchHandler3D> 
 void ViewProviderSketch3D::purgeHandler()
 {
     if (handler) {
+        hideSnapMarker();
         handler->quit();
         handler.reset();
     }
+    constraintCoinManager->setLabelsPickable(true);
 }
 
 void ViewProviderSketch3D::setHandlerToolWidget(std::unique_ptr<Sketcher3DToolWidget> widget)
@@ -598,10 +660,6 @@ bool ViewProviderSketch3D::tryActivatePickedPlane(const std::string& subName)
 {
     auto* sketch = getSketch3DObject();
     Sketcher3D::GeoElementId3D id = sketch->resolveSubName(subName);
-    if (!id.isValid()) {
-        return false;
-    }
-
     if (!sketch->getGeometry<Sketcher3D::GeomReferencePlane3D>(id.GeoId)) {
         return false;
     }
@@ -617,39 +675,78 @@ bool ViewProviderSketch3D::mouseButtonPressed(
     const Gui::View3DInventorViewer* viewer
 )
 {
-    if (button != SoMouseButtonEvent::BUTTON1 || !pressed) {
-        return false;
-    }
-
-    // try reference plane picking
-    if (!handler) {
-        std::unique_ptr<SoPickedPoint> pp(getPointOnRay(cursorPos, viewer));
-        if (pp) {
-            std::string subName;
-            if (getElementPicked(pp.get(), subName)) {
-                return tryActivatePickedPlane(subName);
-            }
+    if (labelDrag.active) {
+        if (button == SoMouseButtonEvent::BUTTON1 && !pressed) {
+            commitLabelDrag();
         }
-        return false;
+        else if (button == SoMouseButtonEvent::BUTTON2 && pressed) {
+            endLabelDrag();
+        }
+        return true;
     }
 
-    Base::Vector3d raw = projectToSketchPlane(cursorPos, viewer);
+    if (button != SoMouseButtonEvent::BUTTON1) {
+        return false;
+    }
+    if (!pressed) {
+        labelDrag.index = -1;
+        if (handler) {
+            updatePreselection(cursorPos, viewer);
+            return handler->releaseButton();
+        }
+        selectPicked(cursorPos, viewer);
+        return true;
+    }
+
+    // try dimension label / reference plane picking
+    if (!handler) {
+        std::string subName = getPickedSubName(cursorPos, viewer);
+        int constraintIndex = constraintIndexFromSubName(subName);
+        if (constraintIndex >= 0) {
+            if (isLabelDoubleClick(constraintIndex)) {
+                editConstraintDatum(constraintIndex);
+                return true;
+            }
+            labelDrag.index = constraintIndex;
+            labelDrag.start = cursorPos;
+            return false;
+        }
+        return tryActivatePickedPlane(subName);
+    }
+
     updatePreselection(cursorPos, viewer);
-    Base::Vector3d p = snapPosition(raw);
+    Base::Vector3d p = snapPosition(projectToSketchPlane(cursorPos, viewer));
     hideSnapMarker();
     return handler->pressButton(p);
 }
 
 bool ViewProviderSketch3D::mouseMove(const SbVec2s& cursorPos, Gui::View3DInventorViewer* viewer)
 {
+    if (!handler && labelDrag.index >= 0) {
+        if (!labelDrag.active) {
+            if (SbVec2f(cursorPos - labelDrag.start).length()
+                < static_cast<float>(QApplication::startDragDistance())) {
+                return true;
+            }
+            beginLabelDrag();
+        }
+        if (placeLabelAtCursor(labelDrag.moved, cursorPos, viewer)) {
+            constraintCoinManager->drawTemporary(labelDrag.index, labelDrag.moved);
+        }
+        return true;
+    }
 
+    updatePreselection(cursorPos, viewer);
     if (!handler) {
         return false;
     }
 
+    if (handler->mouseMoveRaw(cursorPos, viewer)) {
+        return true;
+    }
+
     Base::Vector3d raw = projectToSketchPlane(cursorPos, viewer);
     updatePlaneOverlaySize(raw);
-    updatePreselection(cursorPos, viewer);
     Base::Vector3d p = snapPosition(raw);
     if (snapManager->isSnapped()) {
         showSnapMarker(p);
@@ -663,6 +760,12 @@ bool ViewProviderSketch3D::mouseMove(const SbVec2s& cursorPos, Gui::View3DInvent
 bool ViewProviderSketch3D::keyPressed(bool pressed, int key)
 {
     if (key == SoKeyboardEvent::ESCAPE) {
+        if (labelDrag.active) {
+            if (!pressed) {
+                endLabelDrag();
+            }
+            return true;
+        }
         if (handler) {
             return !pressed ? handler->keyPressed(key) : true;
         }
@@ -679,9 +782,94 @@ bool ViewProviderSketch3D::keyPressed(bool pressed, int key)
     }
     if (key == SoKeyboardEvent::TAB) {
         cyclePlane();
+        if (labelDrag.active) {
+            labelDrag.moved.labelPlane = activeLabelPlane();
+            constraintCoinManager->drawTemporary(labelDrag.index, labelDrag.moved);
+        }
+        else if (handler) {
+            handler->keyPressed(key);
+        }
         return true;
     }
     return handler && handler->keyPressed(key);
+}
+
+void ViewProviderSketch3D::setPreviewConstraint(const Sketcher3D::Constraint3D* preview)
+{
+    constraintCoinManager->setPreviewConstraint(preview);
+}
+
+bool ViewProviderSketch3D::placeLabelAtCursor(
+    Sketcher3D::Constraint3D& c,
+    const SbVec2s& cursorPos,
+    const Gui::View3DInventorViewer* viewer
+) const
+{
+    EditModeConstraintCoinManager3D::AnnotationFrame frame;
+    if (!EditModeConstraintCoinManager3D::resolveAnnotationFrame(*getSketch3DObject(), c, frame)) {
+        return false;
+    }
+    Base::Vector3d normal = frame.placement.getRotation().multVec(Base::Vector3d::UnitZ);
+    Base::Vector3d hit = projectToPlane(cursorPos, viewer, frame.placement.getPosition(), normal);
+    Base::Vector3d local;
+    frame.placement.inverse().multVec(hit, local);
+    c.LabelDistance = static_cast<float>(local.y);
+    c.LabelPosition = static_cast<float>(local.x);
+    return true;
+}
+
+void ViewProviderSketch3D::beginLabelDrag()
+{
+    labelDrag.moved = getSketch3DObject()->Constraints.getConstraints()[labelDrag.index];
+    labelDrag.active = true;
+    lastClickedLabel = -1;
+}
+
+void ViewProviderSketch3D::endLabelDrag()
+{
+    if (labelDrag.active) {
+        constraintCoinManager->redraw();
+    }
+    labelDrag = {};
+}
+
+void ViewProviderSketch3D::resetLabelInteraction()
+{
+    endLabelDrag();
+    lastClickedLabel = -1;
+}
+
+void ViewProviderSketch3D::commitLabelDrag()
+{
+    const int index = labelDrag.index;
+    const Sketcher3D::Constraint3D moved = std::move(labelDrag.moved);
+    labelDrag = {};
+
+    commitDimension(
+        getSketch3DObject(),
+        moved,
+        index,
+        QT_TRANSLATE_NOOP("Command", "Move dimension label")
+    );
+}
+
+bool ViewProviderSketch3D::isLabelDoubleClick(int index)
+{
+    const bool isDoubleClick = index == lastClickedLabel
+        && labelClickTimer.elapsed() <= QApplication::doubleClickInterval();
+    lastClickedLabel = isDoubleClick ? -1 : index;
+    labelClickTimer.start();
+    return isDoubleClick;
+}
+
+void ViewProviderSketch3D::editConstraintDatum(int index)
+{
+    Sketcher3D::Constraint3D constraint = getSketch3DObject()->Constraints.getConstraints()[index];
+    if (!promptDimensionValue(constraint)) {
+        return;
+    }
+
+    commitDimension(getSketch3DObject(), constraint, index);
 }
 
 const Sketcher3D::GeomReferencePlane3D* ViewProviderSketch3D::getActiveReferencePlane() const
@@ -692,12 +880,27 @@ const Sketcher3D::GeomReferencePlane3D* ViewProviderSketch3D::getActiveReference
     return getSketch3DObject()->getGeometry<Sketcher3D::GeomReferencePlane3D>(activeUserPlaneGeoId);
 }
 
-void ViewProviderSketch3D::cyclePlane()
+Sketcher3D::CardinalPlane ViewProviderSketch3D::activeLabelPlane() const
 {
-    setActiveBasePlane(static_cast<ActivePlane>((static_cast<int>(activeBasePlane) + 1) % 3));
+    if (!activeFrame.isUserPlane) {
+        return activeBasePlane;
+    }
+    double x = std::abs(activeFrame.normal.x);
+    double y = std::abs(activeFrame.normal.y);
+    double z = std::abs(activeFrame.normal.z);
+    if (z >= x && z >= y) {
+        return Sketcher3D::CardinalPlane::XY;
+    }
+    return x >= y ? Sketcher3D::CardinalPlane::YZ : Sketcher3D::CardinalPlane::ZX;
 }
 
-void ViewProviderSketch3D::setActiveBasePlane(ActivePlane p)
+void ViewProviderSketch3D::cyclePlane()
+{
+    const int next = (static_cast<int>(activeBasePlane) + 1) % 3;
+    setActiveBasePlane(static_cast<Sketcher3D::CardinalPlane>(next));
+}
+
+void ViewProviderSketch3D::setActiveBasePlane(Sketcher3D::CardinalPlane p)
 {
     activeBasePlane = p;
     activeUserPlaneGeoId = -1;
@@ -721,26 +924,26 @@ void ViewProviderSketch3D::updateActivePlaneFrame()
         activeFrame.origin = plane->getLocation();
         activeFrame.xAxis = plane->getXDir();
         activeFrame.normal = plane->getDir();
-        activeFrame.yAxis = activeFrame.normal.Cross(activeFrame.xAxis);
+        activeFrame.yAxis = plane->getYDir();
         return;
     }
 
     activeFrame.origin = planeBase;
     switch (activeBasePlane) {
-        case ActivePlane::XY:
-            activeFrame.xAxis = Base::Vector3d(1, 0, 0);
-            activeFrame.yAxis = Base::Vector3d(0, 1, 0);
-            activeFrame.normal = Base::Vector3d(0, 0, 1);
+        case Sketcher3D::CardinalPlane::XY:
+            activeFrame.xAxis = Base::Vector3d::UnitX;
+            activeFrame.yAxis = Base::Vector3d::UnitY;
+            activeFrame.normal = Base::Vector3d::UnitZ;
             break;
-        case ActivePlane::YZ:
-            activeFrame.xAxis = Base::Vector3d(0, 1, 0);
-            activeFrame.yAxis = Base::Vector3d(0, 0, 1);
-            activeFrame.normal = Base::Vector3d(1, 0, 0);
+        case Sketcher3D::CardinalPlane::YZ:
+            activeFrame.xAxis = Base::Vector3d::UnitY;
+            activeFrame.yAxis = Base::Vector3d::UnitZ;
+            activeFrame.normal = Base::Vector3d::UnitX;
             break;
-        case ActivePlane::ZX:
-            activeFrame.xAxis = Base::Vector3d(0, 0, 1);
-            activeFrame.yAxis = Base::Vector3d(1, 0, 0);
-            activeFrame.normal = Base::Vector3d(0, 1, 0);
+        case Sketcher3D::CardinalPlane::ZX:
+            activeFrame.xAxis = Base::Vector3d::UnitZ;
+            activeFrame.yAxis = Base::Vector3d::UnitX;
+            activeFrame.normal = Base::Vector3d::UnitY;
             break;
     }
 }
@@ -750,8 +953,7 @@ void ViewProviderSketch3D::updatePlaneOverlayTransform()
     const auto& frame = getActivePlaneFrame();
     planeOverlayOrigin->translation.setValue(frame.origin.x, frame.origin.y, frame.origin.z);
 
-    auto rot
-        = Base::Rotation::makeRotationByAxes(frame.xAxis, Base::Vector3d(0, 0, 0), frame.normal, "ZXY");
+    auto rot = Base::Rotation::makeRotationByAxes(frame.xAxis, Base::Vector3d(), frame.normal, "ZXY");
     planeOverlayTransform->rotation.setValue(Base::convertTo<SbRotation>(rot));
 
     spaceHandleTriad->axes.setValue(spaceHandleTriadAxesForPlane(activeBasePlane));
@@ -763,8 +965,7 @@ void ViewProviderSketch3D::setPlaneBase(const Base::Vector3d& base)
         return;
     }
     planeBase = base;
-    updateActivePlaneFrame();
-    updatePlaneOverlayTransform();
+    updatePlaneOverlay();
 }
 
 void ViewProviderSketch3D::ensurePlaneOverlay()
@@ -851,6 +1052,17 @@ Base::Vector3d ViewProviderSketch3D::projectToSketchPlane(
     const Gui::View3DInventorViewer* viewer
 ) const
 {
+    const auto& frame = getActivePlaneFrame();
+    return projectToPlane(cursorPx, viewer, frame.origin, frame.normal);
+}
+
+Base::Vector3d ViewProviderSketch3D::projectToPlane(
+    const SbVec2s& cursorPx,
+    const Gui::View3DInventorViewer* viewer,
+    const Base::Vector3d& origin,
+    const Base::Vector3d& normal
+) const
+{
     SbVec3f rayStart;
     SbVec3f rayEnd;
     viewer->projectPointToLine(cursorPx, rayStart, rayEnd);
@@ -861,10 +1073,7 @@ Base::Vector3d ViewProviderSketch3D::projectToSketchPlane(
     invPlm.multVec(Base::Vector3d(rayStart[0], rayStart[1], rayStart[2]), localStart);
     invPlm.multVec(Base::Vector3d(rayEnd[0], rayEnd[1], rayEnd[2]), localEnd);
 
-    SbPlane plane(
-        Base::convertTo<SbVec3f>(getActivePlaneFrame().normal),
-        Base::convertTo<SbVec3f>(getActivePlaneFrame().origin)
-    );
+    SbPlane plane(Base::convertTo<SbVec3f>(normal), Base::convertTo<SbVec3f>(origin));
 
     SbVec3f hit;
     if (!plane.intersect(
@@ -884,7 +1093,23 @@ void ViewProviderSketch3D::updatePreselection(
     const Gui::View3DInventorViewer* viewer
 )
 {
-    preselection = getSketch3DObject()->resolveSubName(getPickedSubName(cursorPos, viewer));
+    auto* sketch = getSketch3DObject();
+    SbVec3f pt;
+    const std::string subName = getPickedSubName(cursorPos, viewer, &pt);
+    preselection = sketch->resolveSubName(subName);
+
+    if (subName.empty()) {
+        Gui::Selection().rmvPreselect();
+        return;
+    }
+    Gui::Selection().setPreselect(
+        sketch->getDocument()->getName(),
+        sketch->getNameInDocument(),
+        subName.c_str(),
+        pt[0],
+        pt[1],
+        pt[2]
+    );
 }
 
 Base::Vector3d ViewProviderSketch3D::snapPosition(const Base::Vector3d& raw)
@@ -895,7 +1120,8 @@ Base::Vector3d ViewProviderSketch3D::snapPosition(const Base::Vector3d& raw)
 
 std::string ViewProviderSketch3D::getPickedSubName(
     const SbVec2s& cursorPx,
-    const Gui::View3DInventorViewer* viewer
+    const Gui::View3DInventorViewer* viewer,
+    SbVec3f* pickedPoint
 ) const
 {
     std::unique_ptr<SoPickedPoint> point(getPointOnRay(cursorPx, viewer));
@@ -907,7 +1133,32 @@ std::string ViewProviderSketch3D::getPickedSubName(
     if (!getElementPicked(point.get(), subName)) {
         return {};
     }
+    if (pickedPoint) {
+        *pickedPoint = point->getPoint();
+    }
     return subName;
+}
+
+void ViewProviderSketch3D::selectPicked(const SbVec2s& cursorPos, const Gui::View3DInventorViewer* viewer)
+{
+    auto* sketch = getSketch3DObject();
+    const char* docName = sketch->getDocument()->getName();
+    const char* objName = sketch->getNameInDocument();
+    bool ctrl = QApplication::keyboardModifiers() & Qt::ControlModifier;
+
+    SbVec3f pt;
+    std::string subName = getPickedSubName(cursorPos, viewer, &pt);
+    if (!ctrl) {
+        Gui::Selection().clearSelection();
+    }
+    if (subName.empty()) {
+        return;
+    }
+    if (ctrl && Gui::Selection().isSelected(sketch, subName.c_str())) {
+        Gui::Selection().rmvSelection(docName, objName, subName.c_str());
+        return;
+    }
+    Gui::Selection().addSelection(docName, objName, subName.c_str(), pt[0], pt[1], pt[2]);
 }
 
 void ViewProviderSketch3D::ensureSnapMarker()

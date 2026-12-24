@@ -67,6 +67,12 @@ TaskSketcher3DConstraints::TaskSketcher3DConstraints(ViewProviderSketch3D* view)
     deleteAction->setShortcutContext(Qt::WidgetWithChildrenShortcut);
     constraintsList->addAction(deleteAction);
     connect(deleteAction, &QAction::triggered, this, &TaskSketcher3DConstraints::onDeleteTriggered);
+    connect(
+        constraintsList,
+        &QListWidget::itemDoubleClicked,
+        this,
+        &TaskSketcher3DConstraints::onItemDoubleClicked
+    );
 
     root->addWidget(constraintsList);
     addWidget(body, true, false);
@@ -121,6 +127,14 @@ void TaskSketcher3DConstraints::refresh()
     }
 
     setHeaderText(tr("Constraints (%1)").arg(constraintsList->count()));
+}
+
+void TaskSketcher3DConstraints::onItemDoubleClicked(QListWidgetItem* item)
+{
+    if (!item || !sketchView) {
+        return;
+    }
+    sketchView->editConstraintDatum(item->data(Qt::UserRole).toInt());
 }
 
 void TaskSketcher3DConstraints::onDeleteTriggered()

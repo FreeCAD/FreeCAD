@@ -70,7 +70,10 @@ void Constraint3D::Save(Base::Writer& writer) const
     writer.Stream() << writer.ind() << "<Constraint3D"
                     << " Type=\"" << static_cast<int>(Type) << "\""
                     << " Value=\"" << Value << "\""
-                    << " IsDriving=\"" << static_cast<int>(isDriving) << "\" ";
+                    << " IsDriving=\"" << static_cast<int>(isDriving) << "\""
+                    << " LabelDistance=\"" << LabelDistance << "\""
+                    << " LabelPosition=\"" << LabelPosition << "\""
+                    << " LabelPlane=\"" << static_cast<int>(labelPlane) << "\" ";
 
     if (!elements.empty()) {
 
@@ -103,6 +106,9 @@ void Constraint3D::Restore(Base::XMLReader& xmlReader)
     Type = xmlReader.getAttribute<Constraint3DType>("Type");
     Value = xmlReader.getAttribute<double>("Value");
     isDriving = xmlReader.getAttribute<bool>("IsDriving", true);
+    LabelDistance = static_cast<float>(xmlReader.getAttribute<double>("LabelDistance", 10.0));
+    LabelPosition = static_cast<float>(xmlReader.getAttribute<double>("LabelPosition", 0.0));
+    labelPlane = xmlReader.getAttribute<CardinalPlane>("LabelPlane", CardinalPlane::XY);
 
     elements.clear();
 

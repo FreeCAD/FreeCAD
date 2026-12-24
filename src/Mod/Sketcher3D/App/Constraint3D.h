@@ -78,6 +78,12 @@ public:
 
     bool isDriving = true;
 
+    float LabelDistance {10.F};
+    float LabelPosition {0.F};
+    /// TODO: labels only lie in a cardinal plane for now, consider free placement like the
+    /// Measure workbench.
+    CardinalPlane labelPlane {CardinalPlane::XY};
+
     /// Return the string name for a constraint type.
     static const char* typeToString(Constraint3DType t);
 

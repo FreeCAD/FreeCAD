@@ -57,6 +57,7 @@ void DrawSketchHandler3D::activate(ViewProviderSketch3D* v)
 
 void DrawSketchHandler3D::quit()
 {
+    clearCurrentPick();
     clearToolWidget();
     if (preview && vp) {
         vp->getRoot()->removeChild(preview);

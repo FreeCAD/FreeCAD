@@ -27,6 +27,8 @@
 
 #include <vector>
 
+#include <Inventor/SbVec2s.h>
+
 #include <Base/Vector3D.h>
 #include <Mod/Sketcher3D/Sketcher3DGlobal.h>
 
@@ -36,6 +38,11 @@ class SoCoordinate3;
 class SoMaterial;
 class SoSeparator;
 class SoSwitch;
+
+namespace Gui
+{
+class View3DInventorViewer;
+}
 
 namespace Sketcher3D
 {
@@ -65,12 +72,26 @@ public:
     /// true if the handler consumed the event.
     virtual bool pressButton(const Base::Vector3d& pos) = 0;
 
+    virtual bool releaseButton()
+    {
+        return false;
+    }
+
     virtual bool mouseMove(const Base::Vector3d& /*pos*/)
     {
         return false;
     }
 
+    /// Raw cursor for off placement, false for projected workplan
+    virtual bool mouseMoveRaw(const SbVec2s& /*cursorPos*/, const Gui::View3DInventorViewer* /*viewer*/)
+    {
+        return false;
+    }
     virtual bool keyPressed(int key);
+
+    /// discard picks when the tool exits or the sketch changes
+    virtual void clearCurrentPick()
+    {}
 
 protected:
     virtual void onActivated()

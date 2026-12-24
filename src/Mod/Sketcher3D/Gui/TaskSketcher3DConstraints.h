@@ -49,6 +49,7 @@ public:
 
 private Q_SLOTS:
     void onDeleteTriggered();
+    void onItemDoubleClicked(QListWidgetItem* item);
 
 private:
     ViewProviderSketch3D* sketchView {nullptr};

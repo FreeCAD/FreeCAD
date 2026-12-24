@@ -21,6 +21,8 @@ SET(Sketcher3DGui_SRCS
     DrawSketchHandlerArc3D.h
     DrawSketchHandlerCircle3D.cpp
     DrawSketchHandlerCircle3D.h
+    DrawSketchHandlerDimension3D.cpp
+    DrawSketchHandlerDimension3D.h
     DrawSketchHandlerPoint3D.cpp
     DrawSketchHandlerPoint3D.h
     DrawSketchHandlerPolyline3D.cpp
@@ -29,6 +31,8 @@ SET(Sketcher3DGui_SRCS
     DrawSketchHandlerReferencePlane3D.h
     DrawSketchHandlerMirror3D.cpp
     DrawSketchHandlerMirror3D.h
+    EditModeConstraintCoinManager3D.cpp
+    EditModeConstraintCoinManager3D.h
     PreCompiled.h
     Sketcher3DToolWidget.h
     SnapManager3D.cpp
