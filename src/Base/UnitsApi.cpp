@@ -106,10 +106,13 @@ std::unique_ptr<UnitsSchema> UnitsApi::createSchema(const std::size_t num)
     return std::make_unique<UnitsSchema>(schemas->spec(num));
 }
 
-std::unique_ptr<UnitsSchema> UnitsApi::createOverrideSchema(const std::string_view& overrideSchemaDescription)
+std::unique_ptr<UnitsSchema> UnitsApi::createOverrideSchema(
+    const std::string_view& overrideSchemaDescription
+)
 {
     return std::make_unique<UnitsSchema>(schemas->specFromDescription(
-        overrideSchemaDescription.empty() ? schemas->currentSchema()->getDescription() : overrideSchemaDescription
+        overrideSchemaDescription.empty() ? schemas->currentSchema()->getDescription()
+                                          : overrideSchemaDescription
     ));
 }
 

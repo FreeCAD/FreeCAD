@@ -140,7 +140,9 @@ UnitsSchemaSpec UnitsSchemas::spec(const std::string_view& name)
 
 UnitsSchemaSpec UnitsSchemas::specFromDescription(const std::string_view& description)
 {
-    return findSpec([&description](const UnitsSchemaSpec& spec) { return spec.description == description; });
+    return findSpec([&description](const UnitsSchemaSpec& spec) {
+        return spec.description == description;
+    });
 }
 
 UnitsSchemaSpec UnitsSchemas::spec(const std::size_t num)
