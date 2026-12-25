@@ -450,7 +450,7 @@ public:
                               const ElementIDRefs* sid = nullptr,
                               bool overwrite = false)
     {
-        return _elementMap->setElementName(element, name, masterTag, sid, overwrite);
+        return ensureElementMap()->setElementName(element, name, masterTag, sid, overwrite);
     }
 
     /// Check if there is an element map.
@@ -559,12 +559,6 @@ public:
      */
     virtual std::vector<IndexedName> getHigherElements(const char* name, bool silent = false) const;
 
-    /// Get the current element map version.
-    virtual std::string getElementMapVersion() const;
-
-    /// Check the element map version.
-    virtual bool checkElementMapVersion(const char* ver) const;
-
     /// Check if the given sub-name only contains an element name.
     static bool isElementName(const char* subName)
     {
@@ -640,6 +634,20 @@ public:
      * @return The string with the element map.
      */
     const std::string dumpElementMap() const;
+
+    const App::HistoryAlgorithm& getHistoryAlgorithm() const {
+        return selectedHistoryAlgorithm;
+    };
+
+    void setHistoryAlgorithm(const App::HistoryAlgorithm& newAlgorithm) {
+        selectedHistoryAlgorithm = newAlgorithm;
+    };
+
+    bool hasUniqueElementMap() const {
+        return _elementMap && _elementMap.use_count() == 1; // maybe use `shared_ptr::unique()`?
+    };
+
+    void makeElementMapUnique();
 
 protected:
     /// Transform the point from local to outside.
@@ -752,6 +760,7 @@ protected:
 
 private:
     ElementMapPtr _elementMap;
+    App::HistoryAlgorithm selectedHistoryAlgorithm = App::HistoryAlgorithm::V2;
 
 protected:
     /// The persistence file name.

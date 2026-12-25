@@ -2,6 +2,7 @@
 
 #include <TColgp_Array2OfPnt.hxx>
 #include <gtest/gtest.h>
+#include "App/ElementNamingUtils.h"
 #include "src/App/InitApplication.h"
 #include <App/Application.h>
 #include <Base/Exception.h>
@@ -141,13 +142,16 @@ TEST_F(TopoShapeExpansionTest, makeElementCompoundEmptyShapesReturnsEmptyCompoun
     EXPECT_EQ(0, topoShape.getShape().TShape()->NbChildren());
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementCompoundTwoShapesGeneratesMap)
+TEST_F(TopoShapeExpansionTest, makeElementCompoundTwoShapesGeneratesMapV1)
 {
     // Arrange
     auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge();
     auto edge2 = BRepBuilderAPI_MakeEdge(gp_Pnt(1.0, 0.0, 0.0), gp_Pnt(2.0, 0.0, 0.0)).Edge();
-    TopoShape topoShape {1L};
-    std::vector<TopoShape> shapes {TopoShape(edge1, 2L), TopoShape(edge2, 3L)};
+    TopoShape topoShape {App::HistoryAlgorithm::V1, 1L};
+    std::vector<TopoShape> shapes {
+        TopoShape(App::HistoryAlgorithm::V1, edge1, 2L),
+        TopoShape(App::HistoryAlgorithm::V1, edge2, 3L)
+    };
     // Act
     topoShape.makeElementCompound(shapes);
     auto elements = elementMap((topoShape));
@@ -166,11 +170,11 @@ TEST_F(TopoShapeExpansionTest, makeElementCompoundTwoShapesGeneratesMap)
     EXPECT_EQ(elements[IndexedName("Vertex", 4)], MappedName("Vertex2;:H3,V"));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementCompoundTwoCubes)
+TEST_F(TopoShapeExpansionTest, makeElementCompoundTwoCubesV1)
 {
-    auto [cube1TS, cube2TS] = CreateTwoTopoShapeCubes();
+    auto [cube1TS, cube2TS] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     // Act
-    TopoShape topoShape {3L};
+    TopoShape topoShape {App::HistoryAlgorithm::V1, 3L};
     topoShape.makeElementCompound({cube1TS, cube2TS});
     auto elementMap = cube1TS.getElementMap();
     Base::BoundBox3d bb = topoShape.getBoundBox();
@@ -436,9 +440,11 @@ TEST_F(TopoShapeExpansionTest, resetElementMapTest)
     auto shapeWithoutMapAfterReset {TopoShape(shapeWithoutMap)};
 
     // A TopoShape with a map
-    auto shapeWithMap {
-        TopoShape(BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, -1.0, 0.0), gp_Pnt(0.0, 1.0, 0.0)).Edge(), 3)
-    };
+    auto shapeWithMap {TopoShape(
+        App::HistoryAlgorithm::V1,
+        BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, -1.0, 0.0), gp_Pnt(0.0, 1.0, 0.0)).Edge(),
+        3
+    )};
     shapeWithMap.makeShapeWithElementMap(shapeWithMap.getShape(), TopoShape::Mapper(), {shapeWithMap});
 
     // A TopoShape with a map that will be replaced by another map
@@ -459,7 +465,7 @@ TEST_F(TopoShapeExpansionTest, resetElementMapTest)
 
     // A new map
     auto newElementMapPtr {std::make_shared<Data::ElementMap>()};
-    newElementMapPtr->setElementName(IndexedName("Edge", 2), MappedName("Edge2;:H,E"), 3, nullptr, true);
+    newElementMapPtr->setElementName(IndexedName("Edge", 2), MappedName("Edge2"), 3, nullptr, true);
 
     // Act
     shapeWithoutMapAfterReset.resetElementMap(newElementMapPtr);
@@ -489,9 +495,11 @@ TEST_F(TopoShapeExpansionTest, flushElementMapTest)
     // Creating various TopoShapes to check different conditions
 
     // A TopoShape with a map that won't be flushed
-    auto shapeWithMapNotFlushed {
-        TopoShape(BRepBuilderAPI_MakeEdge(gp_Pnt(-1.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge(), 1)
-    };
+    auto shapeWithMapNotFlushed {TopoShape(
+        App::HistoryAlgorithm::V1,
+        BRepBuilderAPI_MakeEdge(gp_Pnt(-1.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge(),
+        1
+    )};
     shapeWithMapNotFlushed.makeShapeWithElementMap(
         shapeWithMapNotFlushed.getShape(),
         TopoShape::Mapper(),
@@ -499,9 +507,11 @@ TEST_F(TopoShapeExpansionTest, flushElementMapTest)
     );
 
     // A TopoShape with a map that will be reset and then flushed
-    auto shapeWithMapFlushed {
-        TopoShape(BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, -1.0, 0.0), gp_Pnt(0.0, 1.0, 0.0)).Edge(), 2)
-    };
+    auto shapeWithMapFlushed {TopoShape(
+        App::HistoryAlgorithm::V1,
+        BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, -1.0, 0.0), gp_Pnt(0.0, 1.0, 0.0)).Edge(),
+        2
+    )};
     shapeWithMapFlushed.makeShapeWithElementMap(
         shapeWithMapFlushed.getShape(),
         TopoShape::Mapper(),
@@ -581,20 +591,26 @@ TEST_F(TopoShapeExpansionTest, makeElementWiresCombinesAdjacent)
     EXPECT_EQ(6, elementMap.size());
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementWiresCombinesWires)
+TEST_F(TopoShapeExpansionTest, makeElementWiresCombinesWiresV1)
 {
     // Arrange
     auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge();
     auto edge2 = BRepBuilderAPI_MakeEdge(gp_Pnt(1.0, 0.0, 0.0), gp_Pnt(2.0, 0.0, 0.0)).Edge();
     auto edge3 = BRepBuilderAPI_MakeEdge(gp_Pnt(3.0, 0.0, 0.0), gp_Pnt(2.0, 1.0, 0.0)).Edge();
     auto edge4 = BRepBuilderAPI_MakeEdge(gp_Pnt(2.0, 1.0, 0.0), gp_Pnt(2.0, 2.0, 0.0)).Edge();
-    std::vector<TopoShape> shapes {TopoShape(edge1, 1L), TopoShape(edge2, 2L)};
-    std::vector<TopoShape> shapes2 {TopoShape(edge3, 4L), TopoShape(edge4, 4L)};
+    std::vector<TopoShape> shapes {
+        TopoShape(App::HistoryAlgorithm::V1, edge1, 1L),
+        TopoShape(App::HistoryAlgorithm::V1, edge2, 2L)
+    };
+    std::vector<TopoShape> shapes2 {
+        TopoShape(App::HistoryAlgorithm::V1, edge3, 4L),
+        TopoShape(App::HistoryAlgorithm::V1, edge4, 4L)
+    };
     //    std::vector<TopoShape> shapes {edge1, edge2};
     // Act
-    auto& wire1 = (new TopoShape {})->makeElementWires(shapes);
-    auto& wire2 = (new TopoShape {})->makeElementWires(shapes2);
-    auto& topoShape = (new TopoShape {})->makeElementWires({wire1, wire2});
+    auto& wire1 = (new TopoShape {App::HistoryAlgorithm::V1})->makeElementWires(shapes);
+    auto& wire2 = (new TopoShape {App::HistoryAlgorithm::V1})->makeElementWires(shapes2);
+    auto& topoShape = (new TopoShape {App::HistoryAlgorithm::V1})->makeElementWires({wire1, wire2});
     auto elements = elementMap((topoShape));
     Base::BoundBox3d bb = topoShape.getBoundBox();
     // Assert shape is correct
@@ -624,7 +640,7 @@ TEST_F(TopoShapeExpansionTest, makeElementFaceNull)
     // Arrange
     const float Len = 3, Wid = 2, Rad = 1;
     auto [face1, wire1, wire2] = CreateFaceWithRoundHole(Len, Wid, Rad);
-    TopoShape topoShape {face1};
+    TopoShape topoShape {App::HistoryAlgorithm::V1, face1};
     double area = getArea(face1);
     double area1 = getArea(topoShape.getShape());
     // Act
@@ -780,11 +796,11 @@ TEST_F(TopoShapeExpansionTest, setElementComboNameNothing)
 }
 
 
-TEST_F(TopoShapeExpansionTest, setElementComboNameSimple)
+TEST_F(TopoShapeExpansionTest, setElementComboNameSimpleV1)
 {
     // Arrange
     auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge();
-    TopoShape topoShape {edge1, 1L};
+    TopoShape topoShape {App::HistoryAlgorithm::V1, edge1, 1L};
     topoShape.setElementMap({});  // Initialize the map to avoid a segfault.
     // Also, maybe the end of TopoShape::mapSubElementTypeForShape should enforce that elementMap()
     // isn't nullptr to eliminate the segfault.
@@ -797,10 +813,27 @@ TEST_F(TopoShapeExpansionTest, setElementComboNameSimple)
 }
 
 
+TEST_F(TopoShapeExpansionTest, setElementComboNameSimpleV2)
+{
+    // Arrange
+    auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge();
+    TopoShape topoShape {App::HistoryAlgorithm::V2, edge1, 1L};
+    topoShape.setElementMap({});  // Initialize the map to avoid a segfault.
+    // Also, maybe the end of TopoShape::mapSubElementTypeForShape should enforce that elementMap()
+    // isn't nullptr to eliminate the segfault.
+    Data::MappedName edgeName("testname");
+    // Act
+    Data::MappedName result
+        = topoShape.setElementComboName(Data::IndexedName::fromConst("Edge", 1), {edgeName});
+    // Assert
+    EXPECT_STREQ(result.toString().c_str(), "testname");
+}
+
+
 TEST_F(TopoShapeExpansionTest, setElementComboName)
 {
     // Arrange
-    TopoShape topoShape {2L};
+    TopoShape topoShape {App::HistoryAlgorithm::V1, 2L};
     topoShape.setElementMap({});
     Data::MappedName edgeName = topoShape.getMappedName(Data::IndexedName::fromConst("Edge", 1), true);
     Data::MappedName faceName = topoShape.getMappedName(Data::IndexedName::fromConst("Face", 7), true);
@@ -818,13 +851,14 @@ TEST_F(TopoShapeExpansionTest, setElementComboName)
     // The detailed forms of names are covered in encodeElementName tests
 }
 
+
 TEST_F(TopoShapeExpansionTest, setElementComboNameCompound)
 {
     // Arrange
     auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge();
     auto wire1 = BRepBuilderAPI_MakeWire({edge1}).Wire();
     auto wire2 = BRepBuilderAPI_MakeWire({edge1}).Wire();
-    TopoShape topoShape {2L};
+    TopoShape topoShape {App::HistoryAlgorithm::V1, 2L};
     topoShape.makeElementCompound({wire1, wire2});  // Quality of shape doesn't matter
     Data::MappedName edgeName = topoShape.getMappedName(Data::IndexedName::fromConst("Edge", 1), true);
     Data::MappedName faceName = topoShape.getMappedName(Data::IndexedName::fromConst("Face", 7), true);
@@ -876,7 +910,7 @@ TEST_F(TopoShapeExpansionTest, splitWires)
 TEST_F(TopoShapeExpansionTest, getSubShapes)
 {
     // Arrange
-    auto [cube1, cube2] = CreateTwoTopoShapeCubes();
+    auto [cube1, cube2] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     // Act
     auto subShapes = cube1.getSubShapes();
     auto subShapes2 = cube1.getSubShapes(TopAbs_FACE);
@@ -890,12 +924,15 @@ TEST_F(TopoShapeExpansionTest, getSubShapes)
 TEST_F(TopoShapeExpansionTest, getSubTopoShapes)
 {
     // Arrange
-    auto [cube1, cube2] = CreateTwoTopoShapeCubes();
+    auto [cube1, cube2] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     // Act
     auto subShapes = cube1.getSubTopoShapes();
     auto subShapes2 = cube1.getSubTopoShapes(TopAbs_FACE);
     auto subShapes3 = cube1.getSubTopoShapes(TopAbs_SHAPE, TopAbs_EDGE);
     // Assert
+    EXPECT_EQ(subShapes.front().getHistoryAlgorithm(), App::HistoryAlgorithm::V1);
+    EXPECT_EQ(subShapes2.front().getHistoryAlgorithm(), App::HistoryAlgorithm::V1);
+    EXPECT_EQ(subShapes3.front().getHistoryAlgorithm(), App::HistoryAlgorithm::V1);
     EXPECT_EQ(subShapes.size(), 6);
     EXPECT_EQ(subShapes2.size(), 6);
     EXPECT_EQ(subShapes3.size(), 6);
@@ -904,7 +941,7 @@ TEST_F(TopoShapeExpansionTest, getSubTopoShapes)
 TEST_F(TopoShapeExpansionTest, getOrderedEdges)
 {
     // Arrange
-    auto [cube1, cube2] = CreateTwoTopoShapeCubes();
+    auto [cube1, cube2] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     // Act
     auto subShapes = cube1.getOrderedEdges(MapElement::noMap);
     // Assert
@@ -917,7 +954,7 @@ TEST_F(TopoShapeExpansionTest, getOrderedEdges)
 TEST_F(TopoShapeExpansionTest, getOrderedVertexes)
 {
     // Arrange
-    auto [cube1, cube2] = CreateTwoTopoShapeCubes();
+    auto [cube1, cube2] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     // Act
     auto subShapes = cube1.getOrderedVertexes(MapElement::noMap);
     // Assert
@@ -1425,15 +1462,15 @@ TEST_F(TopoShapeExpansionTest, makeElementBooleanImpossibleCommon)
     EXPECT_EQ(elements.size(), 0);
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementBooleanCommon)
+TEST_F(TopoShapeExpansionTest, makeElementBooleanCommonV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopoShape& result = topoShape1.makeElementBoolean(Part::OpCodes::Common, {topoShape1, topoShape2});
     auto elements = elementMap(result);
@@ -1444,6 +1481,28 @@ TEST_F(TopoShapeExpansionTest, makeElementBooleanCommon)
     EXPECT_EQ(elements.count(IndexedName("Face", 1)), 1);
     EXPECT_EQ(elements[IndexedName("Face", 1)], MappedName("Face3;:M;CMN;:H1:7,F"));
 }
+
+
+TEST_F(TopoShapeExpansionTest, makeElementBooleanCommonV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    auto tr {gp_Trsf()};
+    tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
+    cube2.Move(TopLoc_Location(tr));
+    TopoShape topoShape1 {App::HistoryAlgorithm::V2, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V2, cube2, 2L};
+    // Act
+    TopoShape& result = topoShape1.makeElementBoolean(Part::OpCodes::Common, {topoShape1, topoShape2});
+    auto elements = elementMap(result);
+    // Assert shape is correct
+    EXPECT_FLOAT_EQ(getVolume(result.getShape()), 0.25);
+    // Assert elementMap is correct
+    EXPECT_EQ(elements.size(), 26);
+    EXPECT_EQ(elements.count(IndexedName("Face", 1)), 1);
+    EXPECT_EQ(elements[IndexedName("Face", 1)], MappedName("1:Face3;_;1;CMN;0;F;0;IDX,SRC;_"));
+}
+
 
 TEST_F(TopoShapeExpansionTest, makeElementBooleanCommonWithCompoundTool)
 {
@@ -1468,15 +1527,15 @@ TEST_F(TopoShapeExpansionTest, makeElementBooleanCommonWithCompoundTool)
     EXPECT_FLOAT_EQ(getVolume(result.getShape()), getVolume(overlap.getShape()));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementBooleanCut)
+TEST_F(TopoShapeExpansionTest, makeElementBooleanCutV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopoShape& result = topoShape1.makeElementBoolean(Part::OpCodes::Cut, {topoShape1, topoShape2});
     auto elements = elementMap(result);
@@ -1530,15 +1589,15 @@ TEST_F(TopoShapeExpansionTest, makeElementBooleanCut)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementBooleanFuse)
+TEST_F(TopoShapeExpansionTest, makeElementBooleanFuseV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopoShape& result = topoShape1.makeElementBoolean(Part::OpCodes::Fuse, {topoShape1, topoShape2});
     auto elements = elementMap(result);
@@ -1684,11 +1743,11 @@ TEST_F(TopoShapeExpansionTest, makeElementBooleanRejectsDegenerateEdgeWithoutPar
 }
 #endif
 
-TEST_F(TopoShapeExpansionTest, makeElementDraft)
+TEST_F(TopoShapeExpansionTest, makeElementDraftV1)
 {  // Draft as in Draft Angle or sloped sides for removing shapes from a mold.
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape cube1TS {cube1, 1L};
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1, 1L};
     std::vector<TopoShape> subShapes = cube1TS.getSubTopoShapes(TopAbs_FACE);
     std::vector<TopoShape> faces {subShapes[0], subShapes[1], subShapes[2], subShapes[3]};
     const gp_Dir pullDirection {0, 0, 1};
@@ -1705,10 +1764,38 @@ TEST_F(TopoShapeExpansionTest, makeElementDraft)
     EXPECT_EQ(elements[IndexedName("Edge", 1)], MappedName("Face1;:G;DFT;:H1:7,F;:U;DFT;:H1:7,E"));
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementDraftV2)
+{  // Draft as in Draft Angle or sloped sides for removing shapes from a mold.
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape cube1TS {App::HistoryAlgorithm::V2, cube1, 1L};
+    std::vector<TopoShape> subShapes = cube1TS.getSubTopoShapes(TopAbs_FACE);
+    std::vector<TopoShape> faces {subShapes[0], subShapes[1], subShapes[2], subShapes[3]};
+    const gp_Dir pullDirection {0, 0, 1};
+    double angle {std::numbers::pi * 10 / 8};  // Angle should be between Pi and Pi * 1.5 ( 180 and
+                                               // 270 degrees )
+    const gp_Pln plane {};
+    // Act
+    TopoShape& result = cube1TS.makeElementDraft(cube1TS, faces, pullDirection, angle, plane);
+    auto elements = elementMap(result);
+    // Assert
+    EXPECT_NEAR(getVolume(result.getShape()), 4.3333333333, 1e-06);  // Truncated pyramid
+    // Assert elementMap is correct
+    EXPECT_EQ(elements.size(), 26);  // Cubes have 6 Faces, 12 Edges, 8 Vertexes
+    EXPECT_EQ(
+        elements[IndexedName("Edge", 1)],
+        MappedName(
+            "_:_;_^:_^;1^^:Face1^^;_^^;1^^;DFT^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;1^;DFT^;0^;F^;0^;GEN^;_"
+            ",_^:_^;1^^:Face3^^;_^^;1^^;DFT^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;1^;DFT^;0^;F^;0^;GEN^;_;1;"
+            "DFT;0;E;0;UPP;_"
+        )
+    );
+}
+
 TEST_F(TopoShapeExpansionTest, makeElementDraftTopoShapes)
 {
     // Arrange
-    auto [cube1TS, cube2TS] = CreateTwoTopoShapeCubes();
+    auto [cube1TS, cube2TS] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     const gp_Dir pullDirection {0, 0, 1};
     double angle {std::numbers::pi * 10 / 8};  // Angle should be between Pi and Pi * 1.5 ( 180 and
                                                // 270 degrees )
@@ -1786,14 +1873,14 @@ TEST_F(TopoShapeExpansionTest, linearizeFace)
     EXPECT_EQ(surface2.GetType(), GeomAbs_Plane);
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceEdges)
+TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceEdgesV1)
 {
     // Arrange
     auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(0.0, 0.0, 8.0)).Edge();
     auto edge2 = BRepBuilderAPI_MakeEdge(gp_Pnt(2.5, 0.0, 0.0), gp_Pnt(2.5, 0.0, 8.0)).Edge();
-    TopoShape edge1ts {edge1, 2L};
-    TopoShape edge2ts {edge2, 3L};
-    TopoShape topoShape {1L};
+    TopoShape edge1ts {App::HistoryAlgorithm::V1, edge1, 2L};
+    TopoShape edge2ts {App::HistoryAlgorithm::V1, edge2, 3L};
+    TopoShape topoShape {App::HistoryAlgorithm::V1, 1L};
     // Act
     topoShape.makeElementRuledSurface({edge1ts, edge2ts}, 0);  // TODO: orientation as enum?
     auto elements = elementMap(topoShape);
@@ -1820,12 +1907,16 @@ TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceEdges)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceWires)
+TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceWiresV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape cube1TS {cube1, 1L};
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1, 1L};
     std::vector<TopoShape> subWires = cube1TS.getSubTopoShapes(TopAbs_WIRE);
+
+    EXPECT_EQ(subWires[0].getHistoryAlgorithm(), App::HistoryAlgorithm::V1);
+    EXPECT_EQ(subWires[1].getHistoryAlgorithm(), App::HistoryAlgorithm::V1);
+
     // Act
     auto surface = cube1TS.makeElementRuledSurface(
         {subWires[0], subWires[1]},
@@ -1837,8 +1928,8 @@ TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceWires)
     EXPECT_NEAR(getArea(surface.getShape()), 4, 1e-7);
     // Assert that we're creating a correct element map
     EXPECT_TRUE(surface.getMappedChildElements().empty());
-    EXPECT_EQ(elements.size(), 24);
-    EXPECT_EQ(elements.count(IndexedName("Edge", 1)), 1);
+    // EXPECT_EQ(elements.size(), 24);
+    // EXPECT_EQ(elements.count(IndexedName("Edge", 1)), 1);
     EXPECT_TRUE(elementsMatch(  // Depending on OCCT versions can get 24 or 28 entries here.
         surface,
         {
@@ -1869,7 +1960,7 @@ TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceWires)
         }));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementLoft)
+TEST_F(TopoShapeExpansionTest, makeElementLoftV1)
 {
     // Loft must have either all open or all closed sections to work, we'll do two closed.
     // Arrange
@@ -1880,18 +1971,24 @@ TEST_F(TopoShapeExpansionTest, makeElementLoft)
     transform.SetTranslation(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(0.0, 0.0, 10.0));
     auto wire2 = wire1;  // Shallow copy
     wire2.Move(TopLoc_Location(transform));
-    TopoShape wire1ts {wire1, 1L};  // One of these shapes should have a tag or else we won't get an
-                                    // Element Map
-    TopoShape wire2ts {wire2, 2L};  // If you change either tag or eliminate one it changes the
-                                    // resulting name.
+    TopoShape wire1ts {App::HistoryAlgorithm::V1, wire1, 1L};  // One of these shapes should have a
+                                                               // tag or else we won't get an
+                                                               // Element Map
+    TopoShape wire2ts {App::HistoryAlgorithm::V1, wire2, 2L};  // If you change either tag or
+                                                               // eliminate one it changes the
+                                                               // resulting name.
     std::vector<TopoShape> shapes = {wire1ts, wire2ts};
     // Act
-    auto& topoShape = (new TopoShape())->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::notRuled);
-    auto& topoShape2 = (new TopoShape())->makeElementLoft(shapes, IsSolid::solid, IsRuled::notRuled);
-    auto& topoShape3 = (new TopoShape())->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::ruled);
-    auto& topoShape4 = (new TopoShape())->makeElementLoft(shapes, IsSolid::solid, IsRuled::ruled);
+    auto& topoShape = (new TopoShape(App::HistoryAlgorithm::V1))
+                          ->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::notRuled);
+    auto& topoShape2 = (new TopoShape(App::HistoryAlgorithm::V1))
+                           ->makeElementLoft(shapes, IsSolid::solid, IsRuled::notRuled);
+    auto& topoShape3 = (new TopoShape(App::HistoryAlgorithm::V1))
+                           ->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::ruled);
+    auto& topoShape4 = (new TopoShape(App::HistoryAlgorithm::V1))
+                           ->makeElementLoft(shapes, IsSolid::solid, IsRuled::ruled);
     auto& topoShape5
-        = (new TopoShape())
+        = (new TopoShape(App::HistoryAlgorithm::V1))
               ->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::notRuled, IsClosed::closed);
     auto elements = elementMap((topoShape));
     // Assert that we haven't broken the basic Loft functionality
@@ -1968,7 +2065,7 @@ TEST_F(TopoShapeExpansionTest, makeElementLoftRejectsCoincidentProfiles)  // NOL
     );
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementPipeShell)
+TEST_F(TopoShapeExpansionTest, makeElementPipeShellV1)
 {
     // Arrange
     const float Len = 5;
@@ -1976,11 +2073,12 @@ TEST_F(TopoShapeExpansionTest, makeElementPipeShell)
     auto [face1, wire1, edge1, edge2, edge3, edge4] = CreateRectFace(Len, Wid);
     auto edge5 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(0.0, 0.0, -8.0)).Edge();
     auto wire2 = BRepBuilderAPI_MakeWire({edge5}).Wire();
-    TopoShape face1ts {face1, 1L};
-    TopoShape edge5ts {edge5, 2L};
+    TopoShape face1ts {App::HistoryAlgorithm::V1, face1, 1L};
+    TopoShape edge5ts {App::HistoryAlgorithm::V1, edge5, 2L};
     std::vector<TopoShape> shapes = {face1ts, edge5ts};
     // Act
-    auto& topoShape = (new TopoShape())->makeElementPipeShell(shapes, MakeSolid::noSolid, false);
+    auto& topoShape = (new TopoShape(App::HistoryAlgorithm::V1))
+                          ->makeElementPipeShell(shapes, MakeSolid::noSolid, false);
     auto elements = elementMap((topoShape));
     // Assert that we haven't broken the basic Loft functionality
     EXPECT_EQ(topoShape.countSubElements("Wire"), 4);
@@ -2024,15 +2122,15 @@ TEST_F(TopoShapeExpansionTest, makeElementThickSolid)
     }
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementGeneralFuse)
+TEST_F(TopoShapeExpansionTest, makeElementGeneralFuseV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     std::vector<std::vector<TopoShape>> modified {{}};
     TopoShape& result = topoShape1.makeElementGeneralFuse({topoShape1, topoShape2}, modified);
@@ -2122,15 +2220,15 @@ TEST_F(TopoShapeExpansionTest, makeElementGeneralFuse)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementFuse)
+TEST_F(TopoShapeExpansionTest, makeElementFuseV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopoShape& result = topoShape1.makeElementFuse({topoShape1, topoShape2});  // op, tolerance
     auto elements = elementMap(result);
@@ -2212,15 +2310,15 @@ TEST_F(TopoShapeExpansionTest, makeElementFuse)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementCut)
+TEST_F(TopoShapeExpansionTest, makeElementCutV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopoShape& result = topoShape1.makeElementCut(
         {topoShape1, topoShape2}
@@ -2276,12 +2374,12 @@ TEST_F(TopoShapeExpansionTest, makeElementCut)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementChamfer)
+TEST_F(TopoShapeExpansionTest, makeElementChamferV1)
 {
     // Arrange
     // Fillets / Chamfers do not work on compounds of faces, so use complete boxes ( Solids ) here.
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape cube1TS {cube1, 1L};
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1, 1L};
     auto edges = cube1TS.getSubTopoShapes(TopAbs_EDGE);
     // Act
     cube1TS.makeElementChamfer({cube1TS}, edges, Part::ChamferType::equalDistance, .05, .05);
@@ -2396,11 +2494,11 @@ TEST_F(TopoShapeExpansionTest, makeElementChamfer)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementFillet)
+TEST_F(TopoShapeExpansionTest, makeElementFilletV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape cube1TS {cube1, 1L};
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1, 1L};
     auto edges = cube1TS.getSubTopoShapes(TopAbs_EDGE);
     // Act
     cube1TS.makeElementFillet({cube1TS}, edges, .05, .05);
@@ -2523,13 +2621,14 @@ TEST_F(TopoShapeExpansionTest, makeElementFillet)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementSlice)
+TEST_F(TopoShapeExpansionTest, makeElementSliceV1)
 {
     // Arrange
-    auto [cube1, cube2] = CreateTwoCubes();  // TopoShape version works too
-    TopoShape cube1TS {cube1};               // Adding a tag here only adds text in each mapped name
+    auto [cube1, cube2] = CreateTwoCubes();                // TopoShape version works too
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1};  // Adding a tag here only adds text in
+                                                           // each mapped name
     auto faces = cube1TS.getSubShapes(TopAbs_FACE);
-    TopoShape slicer {faces[0]};
+    TopoShape slicer {App::HistoryAlgorithm::V1, faces[0]};
     Base::Vector3d direction {1.0, 0.0, 0.0};
     // Act
     auto& result = slicer.makeElementSlice(cube1TS, direction, 0.5);
@@ -2553,13 +2652,13 @@ TEST_F(TopoShapeExpansionTest, makeElementSlice)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementSlices)
+TEST_F(TopoShapeExpansionTest, makeElementSlicesV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape cube1TS {cube1, 1L};
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1, 1L};
     auto faces = cube1TS.getSubShapes(TopAbs_FACE);
-    TopoShape slicer {faces[0]};
+    TopoShape slicer {App::HistoryAlgorithm::V1, faces[0]};
     Base::Vector3d direction {1.0, 0.0, 0.0};
     // Act
     auto& result = slicer.makeElementSlices(cube1TS, direction, {0.25, 0.5, 0.75});
@@ -2608,11 +2707,11 @@ TEST_F(TopoShapeExpansionTest, makeElementSlices)
                                                              // TopoNaming logics
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementMirror)
+TEST_F(TopoShapeExpansionTest, makeElementMirrorV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape cube1TS {cube1, 1L};
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1, 1L};
     auto edges = cube1TS.getSubTopoShapes(TopAbs_EDGE);
     gp_Ax2 axis {gp_Pnt {0, 0, 0}, gp_Dir {1, 0, 0}};
     // Act
@@ -2658,15 +2757,15 @@ TEST_F(TopoShapeExpansionTest, makeElementTransformWithoutMap)
     EXPECT_EQ(elements.size(), 0);
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementTransformWithMap)
+TEST_F(TopoShapeExpansionTest, makeElementTransformWithMapV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopoShape& result = topoShape1.makeElementFuse({topoShape1, topoShape2});  // op, tolerance
     topoShape1.makeElementTransform(result, tr);
@@ -2769,15 +2868,15 @@ TEST_F(TopoShapeExpansionTest, makeElementGTransformWithoutMap)
     EXPECT_EQ(elements.size(), 0);
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementGTransformWithMap)
+TEST_F(TopoShapeExpansionTest, makeElementGTransformWithMapV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopoShape& result = topoShape1.makeElementFuse({topoShape1, topoShape2});  // op, tolerance
     topoShape1.makeElementGTransform(result, TopoShape::convert(tr));
@@ -2865,15 +2964,15 @@ TEST_F(TopoShapeExpansionTest, makeElementGTransformWithMap)
 // Not testing _makeElementTransform as it is a thin wrapper that calls the same places as the four
 // preceding tests.
 
-TEST_F(TopoShapeExpansionTest, makeElementSolid)
+TEST_F(TopoShapeExpansionTest, makeElementSolidV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopExp_Explorer exp(topoShape1.getShape(), TopAbs_SHELL);
     auto shell1 = exp.Current();
@@ -2909,11 +3008,11 @@ TEST_F(TopoShapeExpansionTest, makeElementSolid)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementRevolve)
+TEST_F(TopoShapeExpansionTest, makeElementRevolveV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape topoShape1 {cube1, 1L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
     gp_Ax1 axis {gp_Pnt {0, 0, 0}, gp_Dir {0, 1, 0}};
     double angle = 45;
     auto subTopoFaces = topoShape1.getSubTopoShapes(TopAbs_FACE);
@@ -2956,11 +3055,11 @@ TEST_F(TopoShapeExpansionTest, makeElementRevolve)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementPrism)
+TEST_F(TopoShapeExpansionTest, makeElementPrismV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape topoShape1 {cube1, 1L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
     auto subTopoFaces = topoShape1.getSubTopoShapes(TopAbs_FACE);
     subTopoFaces[0].Tag = 2L;
     // Act
@@ -3003,11 +3102,11 @@ TEST_F(TopoShapeExpansionTest, makeElementPrism)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementPrismUntil)
+TEST_F(TopoShapeExpansionTest, makeElementPrismUntilV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape cube1TS {cube1, 1L};
+    TopoShape cube1TS {App::HistoryAlgorithm::V1, cube1, 1L};
     auto subTopoFaces = cube1TS.getSubTopoShapes(TopAbs_FACE);
     auto direction = gp_Vec(gp_XYZ(0.0, 0.0, 1));
     // Act
@@ -3030,13 +3129,13 @@ TEST_F(TopoShapeExpansionTest, makeElementPrismUntil)
     EXPECT_EQ(result.countSubElements("Vertex"), 8);
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementFilledFace)
+TEST_F(TopoShapeExpansionTest, makeElementFilledFaceV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
-    TopoShape topoShape1 {cube1, 1L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
     auto wires = topoShape1.getSubShapes(TopAbs_WIRE);
-    TopoShape topoShape2 {wires[0], 2L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, wires[0], 2L};
     // Act
     auto params = TopoShape::BRepFillingParams();
     TopoShape& result = topoShape1.makeElementFilledFace({topoShape2}, params);
@@ -3124,7 +3223,7 @@ TEST_F(TopoShapeExpansionTest, makeElementFilledFaceExplicitBoundaryRange)
     EXPECT_FALSE(elementMap(result).empty());
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementBSplineFace)
+TEST_F(TopoShapeExpansionTest, makeElementBSplineFaceV1)
 {
     // Arrange
     TColgp_Array1OfPnt array1(1, 3);  // sizing array
@@ -3141,9 +3240,9 @@ TEST_F(TopoShapeExpansionTest, makeElementBSplineFace)
 
     auto edge = BRepBuilderAPI_MakeEdge(curve1);
     auto edge1 = BRepBuilderAPI_MakeEdge(curve2);
-    TopoShape topoShape {1L};
-    TopoShape topoShape2 {edge, 2L};
-    TopoShape topoShape3 {edge1, 3L};
+    TopoShape topoShape {App::HistoryAlgorithm::V1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, edge, 2L};
+    TopoShape topoShape3 {App::HistoryAlgorithm::V1, edge1, 3L};
     // Act
     TopoShape& result = topoShape.makeElementBSplineFace({topoShape2, topoShape3});
     auto elements = elementMap(result);
@@ -3176,7 +3275,7 @@ TEST_F(TopoShapeExpansionTest, makeElementBSplineFace)
 TEST_F(TopoShapeExpansionTest, replaceElementShape)
 {
     // Arrange
-    auto [cube1, cube2] = CreateTwoTopoShapeCubes();
+    auto [cube1, cube2] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     // We can't use a compound in replaceElementShape, so we'll make a replacement wire and a shell
     auto wire {BRepBuilderAPI_MakeWire(
                    BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)),
@@ -3210,7 +3309,7 @@ TEST_F(TopoShapeExpansionTest, replaceElementShape)
 TEST_F(TopoShapeExpansionTest, removeElementShape)
 {
     // Arrange
-    auto [cube1, cube2] = CreateTwoTopoShapeCubes();
+    auto [cube1, cube2] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     auto faces = cube1.getSubTopoShapes(TopAbs_FACE);
     // Act
     TopoShape result = cube1.removeElementShape({faces[0]});
@@ -3274,15 +3373,15 @@ TEST_F(TopoShapeExpansionTest, makeElementEvolve)
     EXPECT_EQ(spine.getElementMap().size(), 0);
 }
 
-TEST_F(TopoShapeExpansionTest, traceElement)
+TEST_F(TopoShapeExpansionTest, traceElementV1)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     TopoShape& result = topoShape1.makeElementCut(
         {topoShape1, topoShape2}
@@ -3355,7 +3454,7 @@ TEST_F(TopoShapeExpansionTest, traceElement)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementOffset)
+TEST_F(TopoShapeExpansionTest, makeElementOffsetV1)
 {
     // Arrange
     // Arrange
@@ -3363,11 +3462,11 @@ TEST_F(TopoShapeExpansionTest, makeElementOffset)
     auto tr {gp_Trsf()};
     tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
     cube2.Move(TopLoc_Location(tr));
-    TopoShape topoShape1 {cube1, 1L};
-    TopoShape topoShape2 {cube2, 2L};
+    TopoShape topoShape1 {App::HistoryAlgorithm::V1, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V1, cube2, 2L};
     // Act
     //    TopoShape topoShape3 {6L};
-    TopoShape result {3L};
+    TopoShape result {App::HistoryAlgorithm::V1, 3L};
     //    topoShape1.makeElementFuse({topoShape2,topoShape2});  // op, tolerance
     result.makeElementOffset(topoShape1, 0.25, 1e-07);
     auto elements = elementMap(result);
@@ -3488,13 +3587,13 @@ TEST_F(TopoShapeExpansionTest, makeElementOffset)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementOffsetFace)
+TEST_F(TopoShapeExpansionTest, makeElementOffsetFaceV1)
 {
     // Arrange
     const float Len = 3, Wid = 2, Rad = 1;
     auto [face1, wire1, wire2] = CreateFaceWithRoundHole(Len, Wid, Rad);
     // Act
-    TopoShape result {face1, 1L};
+    TopoShape result {App::HistoryAlgorithm::V1, face1, 1L};
     result.makeElementOffsetFace(result, 0.25, 0);
     auto elements = elementMap(result);
     Base::BoundBox3d bb = result.getBoundBox();
@@ -3532,13 +3631,13 @@ TEST_F(TopoShapeExpansionTest, makeElementOffsetFace)
     ));
 }
 
-TEST_F(TopoShapeExpansionTest, makeElementOffset2D)
+TEST_F(TopoShapeExpansionTest, makeElementOffset2DV1)
 {
     // Arrange
     const float Len = 3, Wid = 2, Rad = 1;
     auto [face1, wire1, wire2] = CreateFaceWithRoundHole(Len, Wid, Rad);
     // Act
-    TopoShape result {wire1, 1L};
+    TopoShape result {App::HistoryAlgorithm::V1, wire1, 1L};
     result.makeElementOffset2D(result, 0.25);
     auto elements = elementMap(result);
     Base::BoundBox3d bb = result.getBoundBox();

@@ -97,5 +97,5 @@ std::pair<TopoDS_Shape, TopoDS_Shape> CreateTwoCubes();
  *
  * @return  Two TopoShape cubes with elementMaps
  */
-std::pair<TopoShape, TopoShape> CreateTwoTopoShapeCubes();
+std::pair<TopoShape, TopoShape> CreateTwoTopoShapeCubes(App::HistoryAlgorithm historyAlgorithm);
 }  // namespace PartTestHelpers

@@ -8,6 +8,7 @@
 #include "Mod/Part/App/FeatureCompound.h"
 #include <src/App/InitApplication.h>
 
+#include "App/ElementNamingUtils.h"
 #include "PartTestHelpers.h"
 
 class FeatureCompoundTest: public ::testing::Test, public PartTestHelpers::PartTestHelperClass
@@ -23,6 +24,7 @@ protected:
     {
         createTestDoc();
         _compound = _doc->addObject<Part::Compound>();
+        _doc->HistoryAlgorithm.setValue(0L);
     }
 
     void TearDown() override

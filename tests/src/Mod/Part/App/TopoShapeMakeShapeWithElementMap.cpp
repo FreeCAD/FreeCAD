@@ -4,6 +4,7 @@
 // due to length and complexity.
 
 #include <gtest/gtest.h>
+#include "App/ElementNamingUtils.h"
 #include "src/App/InitApplication.h"
 #include "PartTestHelpers.h"
 #include <Mod/Part/App/TopoShape.h>
@@ -130,9 +131,9 @@ std::map<IndexedName, MappedName> elementMap(const TopoShape& shape)
 TEST_F(TopoShapeMakeShapeWithElementMapTests, mapCompoundCount)
 {
     // Arrange
-    auto [cube1TS, cube2TS] = PartTestHelpers::CreateTwoTopoShapeCubes();
+    auto [cube1TS, cube2TS] = PartTestHelpers::CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     std::vector<TopoShape> sources {cube1TS, cube2TS};
-    TopoShape compound {3L};
+    TopoShape compound {App::HistoryAlgorithm::V1, 3L};
     compound.makeElementCompound(sources);
     auto preElements = elementMap(compound);  // Map before mapping.
     // Act
@@ -298,7 +299,7 @@ void TopoShapeMakeShapeWithElementMapTests::testFindSourceSubShapesInElementMapF
     const TopoShape& source
 )
 {
-    TopoShape tmpShape {source.getShape()};
+    TopoShape tmpShape {App::HistoryAlgorithm::V1, source.getShape()};
     tmpShape.makeShapeWithElementMap(source.getShape(), *Mapper(), sources);
 
     // First we create a map with the IndexedNames and MappedNames
@@ -318,8 +319,10 @@ TEST_F(TopoShapeMakeShapeWithElementMapTests, findSourceSubShapesInElementMap)
     // Arrange
     auto [cube1, cube2] = PartTestHelpers::CreateTwoCubes();
     std::vector<TopoShape> sources {cube1, cube2};
+    sources[0].setHistoryAlgorithm(App::HistoryAlgorithm::V1);
     sources[0].Tag = 1;  // setting Tag explicitly otherwise it is likely that this test will be
                          // more or less the same of nonMappableSources
+    sources[1].setHistoryAlgorithm(App::HistoryAlgorithm::V1);
     sources[1].Tag = 2;  // setting Tag explicitly otherwise it is likely that this test will be
                          // more or less the same of nonMappableSources
 
@@ -335,15 +338,17 @@ TEST_F(TopoShapeMakeShapeWithElementMapTests, findMakerOpInElementMap)
     // Arrange
     auto [cube1, cube2] = PartTestHelpers::CreateTwoCubes();
     std::vector<TopoShape> sources {cube1, cube2};
+    sources[0].setHistoryAlgorithm(App::HistoryAlgorithm::V1);
     sources[0].Tag = 1;  // setting Tag explicitly otherwise it is likely that this test will be
                          // more or less the same of nonMappableSources
+    sources[1].setHistoryAlgorithm(App::HistoryAlgorithm::V1);
     sources[1].Tag = 2;  // setting Tag explicitly otherwise it is likely that this test will be
                          // more or less the same of nonMappableSources
 
     // Act and assert
     // Testing with all the source TopoShapes
     for (const auto& source : sources) {
-        TopoShape tmpShape {source.getShape()};
+        TopoShape tmpShape {App::HistoryAlgorithm::V1, source.getShape()};
         tmpShape.makeShapeWithElementMap(source.getShape(), *Mapper(), sources);
         EXPECT_EQ(tmpShape.getElementMapSize(), 26);
 

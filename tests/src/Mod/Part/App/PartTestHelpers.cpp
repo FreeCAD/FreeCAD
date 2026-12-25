@@ -230,22 +230,22 @@ std::pair<TopoDS_Shape, TopoDS_Shape> CreateTwoCubes()
     return {box1, box2};
 }
 
-std::pair<TopoShape, TopoShape> CreateTwoTopoShapeCubes()
+std::pair<TopoShape, TopoShape> CreateTwoTopoShapeCubes(App::HistoryAlgorithm historyAlgorithm)
 {
     auto [box1, box2] = CreateTwoCubes();
     std::vector<TopoShape> vec;
     long tag = 1L;
     for (TopExp_Explorer exp(box1, TopAbs_FACE); exp.More(); exp.Next()) {
-        vec.emplace_back(TopoShape(exp.Current(), tag++));
+        vec.emplace_back(TopoShape(historyAlgorithm, exp.Current(), tag++));
     }
-    TopoShape box1ts;
+    TopoShape box1ts {historyAlgorithm};
     box1ts.makeElementCompound(vec);
     box1ts.Tag = tag++;
     vec.clear();
     for (TopExp_Explorer exp(box2, TopAbs_FACE); exp.More(); exp.Next()) {
-        vec.emplace_back(TopoShape(exp.Current(), tag++));
+        vec.emplace_back(TopoShape(historyAlgorithm, exp.Current(), tag++));
     }
-    TopoShape box2ts;
+    TopoShape box2ts {historyAlgorithm};
     box2ts.Tag = tag++;
     box2ts.makeElementCompound(vec);
 
