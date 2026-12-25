@@ -265,6 +265,9 @@ void YamlParameterSource::changeFilePath(const std::string& path)
 
 void YamlParameterSource::reload()
 {
+    // an unreadable file must leave the source empty, not the previous file's parameters
+    parameters.clear();
+
     QFile file(QString::fromStdString(filePath));
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -280,7 +283,6 @@ void YamlParameterSource::reload()
     std::string content = in.readAll().toStdString();
 
     YAML::Node root = YAML::Load(content);
-    parameters.clear();
     for (auto it = root.begin(); it != root.end(); ++it) {
         const auto key = it->first.as<std::string>();
         const auto value = yamlNodeToExpression(it->second);

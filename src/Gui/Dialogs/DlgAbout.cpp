@@ -199,9 +199,11 @@ void AboutDialog::setupLabels()
 #endif
     // avoid overriding user set style sheet
     if (qApp->styleSheet().isEmpty()) {
-        setStyleSheet(
-            QStringLiteral("Gui--Dialog--AboutDialog QLabel {font-size: %1pt;}").arg(fontSize)
-        );
+        for (auto* label : findChildren<QLabel*>()) {
+            QFont font = label->font();
+            font.setPointSize(fontSize);
+            label->setFont(font);
+        }
     }
 
     QString exeName = qApp->applicationName();
@@ -225,12 +227,6 @@ void AboutDialog::setupLabels()
     author.replace(QStringLiteral("(c) Unknown Author"), banner);
     ui->labelAuthor->setText(author);
     ui->labelAuthor->setUrl(mturl);
-
-    if (qApp->styleSheet().isEmpty()) {
-        ui->labelAuthor->setStyleSheet(QStringLiteral(
-            "Gui--UrlLabel {color: #0000FF;text-decoration: underline;font-weight: 600;}"
-        ));
-    }
 
     QString version = ui->labelBuildVersion->text();
     version.replace(

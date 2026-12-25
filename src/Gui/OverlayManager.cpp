@@ -53,6 +53,7 @@
 #include "Application.h"
 #include "BitmapFactory.h"
 #include "Control.h"
+#include "GuiApplication.h"
 #include "MainWindow.h"
 #include "MDIView.h"
 #include "NaviCube.h"
@@ -153,14 +154,7 @@ private:
 
         if (overlayStyleSheet.isEmpty()) {
             // User did not choose any stylesheet, we need to choose one based on main stylesheet
-            if (mainStyleSheet.contains(QStringLiteral("light"), Qt::CaseInsensitive)) {
-                overlayStyleSheet = QStringLiteral("overlay:Light Theme + Dark Background.qss");
-            }
-            else {
-                // by default FreeCAD uses somewhat dark background for 3D View.
-                // if user has not explicitly selected light theme, the "Dark Outline" looks best
-                overlayStyleSheet = QStringLiteral("overlay:Dark Theme + Dark Background.qss");
-            }
+            overlayStyleSheet = QStringLiteral("overlay:Freecad Overlay.qss");
         }
         else if (!overlayStyleSheet.isEmpty() && !QFile::exists(overlayStyleSheet)) {
             // User did choose one of predefined stylesheets, we need to qualify it with namespace
@@ -186,7 +180,7 @@ private:
     static const QString _default;
 };
 
-const QString OverlayStyleSheet::_default = QStringLiteral("overlay:Light Theme + Dark Background.qss");
+const QString OverlayStyleSheet::_default = QStringLiteral("overlay:Freecad Overlay.qss");
 
 // -----------------------------------------------------------
 
@@ -422,6 +416,11 @@ public:
 
         connect(qApp, &QApplication::focusChanged, host, &OverlayManager::onFocusChanged);
 
+        // Refresh icons when the theme palette changes
+        if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+            connect(app, &GUIApplication::applicationPaletteChanged, host, &OverlayManager::refreshIcons);
+        }
+
         connActivateView = Application::Instance->signalActivateView.connect([this](const MDIView*) {
             refresh();
         });
@@ -491,9 +490,22 @@ public:
 
     void refreshIcons()
     {
-        _actFloat.setIcon(BitmapFactory().pixmap("qss:overlay/icons/float.svg"));
-        _actOverlay.setIcon(BitmapFactory().pixmap("qss:overlay/icons/overlay.svg"));
-        _actClose.setIcon(BitmapFactory().pixmap("qss:overlay/icons/close.svg"));
+        // Use light icon variants on dark themes for contrast
+        bool dark = false;
+        if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+            constexpr int midLightness = 128;
+            dark = app->themePalette().color(QPalette::Window).lightness() < midLightness;
+        }
+        if (dark) {
+            _actFloat.setIcon(BitmapFactory().pixmap("qss:overlay/icons/float_light.svg"));
+            _actOverlay.setIcon(BitmapFactory().pixmap("qss:overlay/icons/overlay_light.svg"));
+            _actClose.setIcon(BitmapFactory().pixmap("qss:overlay/icons/close_light.svg"));
+        }
+        else {
+            _actFloat.setIcon(BitmapFactory().pixmap("qss:overlay/icons/float.svg"));
+            _actOverlay.setIcon(BitmapFactory().pixmap("qss:overlay/icons/overlay.svg"));
+            _actClose.setIcon(BitmapFactory().pixmap("qss:overlay/icons/close.svg"));
+        }
         for (OverlayTabWidget* tabWidget : overlayTabWidgets()) {
             if (!tabWidget) {
                 continue;
@@ -594,6 +606,12 @@ public:
         if (refreshStyle) {
             OverlayStyleSheet::instance()->update();
             updateStyle = true;
+            // setOverlayMode() skips hidden or collapsed tab widgets; refresh them directly
+            for (auto o : _overlayInfos) {
+                o->tabWidget->refreshStyleSheet();
+            }
+            // Icons follow the reloaded theme
+            refreshIcons();
         }
 
         if (widget) {

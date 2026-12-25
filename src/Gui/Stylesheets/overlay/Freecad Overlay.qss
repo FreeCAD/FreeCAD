@@ -111,7 +111,6 @@ Gui--OverlayTabWidget::tab-bar:right {
 
 Gui--OverlayProxyWidget {
   qproperty-hintColor: rgba(250, 250, 250, 0.6);
-  background-color: red;
 }
 
 Gui--OverlayToolButton {

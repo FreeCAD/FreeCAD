@@ -107,11 +107,6 @@ PropertyEditor::PropertyEditor(QWidget* parent)
     setRootIsDecorated(false);
     setExpandsOnDoubleClick(false);
 
-    QStyleOptionViewItem opt;
-    initViewItemOption(&opt);
-    this->background = opt.palette.dark();
-    this->groupColor = opt.palette.color(QPalette::BrightText);
-
     this->_itemBackground.setColor(QColor(0, 0, 0, 0));
 
     this->setSelectionMode(QAbstractItemView::ExtendedSelection);
@@ -178,6 +173,10 @@ bool PropertyEditor::isAutomaticDocumentUpdate(bool) const
 
 QBrush PropertyEditor::groupBackground() const
 {
+    // unset (Classic): follow the system palette
+    if (this->background.style() == Qt::NoBrush) {
+        return QBrush(palette().color(QPalette::Dark));
+    }
     return this->background;
 }
 
@@ -188,6 +187,10 @@ void PropertyEditor::setGroupBackground(const QBrush& c)
 
 QColor PropertyEditor::groupTextColor() const
 {
+    // unset (Classic): follow the system palette
+    if (!this->groupColor.isValid()) {
+        return palette().color(QPalette::BrightText);
+    }
     return this->groupColor;
 }
 
@@ -612,7 +615,7 @@ void PropertyEditor::drawBranches(QPainter* painter, const QRect& rect, const QM
     auto property = static_cast<PropertyItem*>(index.internalPointer());
 
     if (property && property->isSeparator()) {
-        painter->fillRect(rect, this->background);
+        painter->fillRect(rect, groupBackground());
     }
 }
 
@@ -623,7 +626,12 @@ void Gui::PropertyEditor::PropertyEditor::drawRow(
 ) const
 {
     // render background also for non alternate rows based on the `itemBackground` property.
-    painter->fillRect(options.rect, itemBackground());
+    QBrush background = itemBackground();
+    if (background.color().alpha() == 0) {
+        // Classic resolves the overlay token to empty; keep rows opaque via the palette
+        background = QBrush(palette().color(QPalette::Base));
+    }
+    painter->fillRect(options.rect, background);
 
     QTreeView::drawRow(painter, options, index);
 }

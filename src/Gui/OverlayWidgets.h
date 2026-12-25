@@ -32,6 +32,7 @@
 #include <QDockWidget>
 #include <QSplitter>
 #include <QMenu>
+#include <QPalette>
 
 #include <Base/Parameter.h>
 
@@ -89,6 +90,12 @@ public:
      */
     OverlayTabWidget(QWidget* parent, Qt::DockWidgetArea pos);
     ~OverlayTabWidget() override;
+
+    void updateColors(const QPalette& palette);
+    void refreshStyleSheet();
+    void clearStyleSheet();
+    void resetStyledProperties();
+
 
     /// Enable/disable overlay mode for this tab widget
     void setOverlayMode(bool enable);
@@ -703,6 +710,12 @@ public:
     inline qreal blurRadius() const
     {
         return _blurRadius;
+    }
+
+    /// color the effect is initialized with, before any stylesheet override
+    static inline QColor defaultColor()
+    {
+        return QColor(0, 0, 0, 80);
     }
 
     inline void setColor(const QColor& color)
