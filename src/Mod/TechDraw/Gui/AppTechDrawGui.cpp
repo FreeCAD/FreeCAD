@@ -151,6 +151,7 @@ PyMOD_INIT_FUNC(TechDrawGui)
     TechDrawGui::ViewProviderViewClip::init();
     TechDrawGui::ViewProviderAnnotation::init();
     TechDrawGui::ViewProviderSymbol::init();
+    TechDrawGui::ViewProviderSymbolPython::init();
     TechDrawGui::ViewProviderDraft::init();
     TechDrawGui::ViewProviderArch::init();
     TechDrawGui::ViewProviderHatch::init();
