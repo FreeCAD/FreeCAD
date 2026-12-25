@@ -29,6 +29,7 @@
 #include <TopoDS_CompSolid.hxx>
 
 #include <App/Document.h>
+#include <App/Application.h>
 
 #include "OCCError.h"
 #include "PartPyCXX.h"

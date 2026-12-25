@@ -19,6 +19,7 @@ void SketchObjectTest::SetUp()
 {
     _docName = App::GetApplication().getUniqueDocumentName("test");
     auto _doc = App::GetApplication().newDocument(_docName.c_str(), "testUser");
+    _doc->HistoryAlgorithm.setValue(0L); // TODO: make V2 tests aswell
     // TODO: Do we add a body newName, or is just adding sketch sufficient for this test?
     _sketchobj = static_cast<Sketcher::SketchObject*>(_doc->addObject("Sketcher::SketchObject"));
 }

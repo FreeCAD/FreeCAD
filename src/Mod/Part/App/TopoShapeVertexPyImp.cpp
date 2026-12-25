@@ -33,6 +33,7 @@
 #include <TopoDS_Vertex.hxx>
 
 #include <App/Document.h>
+#include <App/Application.h>
 #include <Base/Vector3D.h>
 #include <Base/VectorPy.h>
 

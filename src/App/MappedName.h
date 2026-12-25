@@ -23,7 +23,9 @@
 #pragma once
 
 #include <algorithm>
+#include <cstddef>
 #include <cstring>
+#include <functional>
 #include <memory>
 #include <ranges>
 #include <string>
@@ -36,6 +38,7 @@
 #include <boost/algorithm/string/predicate.hpp>
 #include <Base/Profiler.h>
 
+#include "Base/Tools.h"
 #include "ElementNamingUtils.h"
 #include "IndexedName.h"
 #include "StringHasher.h"
@@ -300,13 +303,7 @@ public:
     }
 
     /// Share data with another MappedName.
-    MappedName& operator=(const MappedName& other) {
-        data = other.data;
-        postfix = other.postfix;
-        raw = other.raw;
-
-        return *this;
-    };
+    MappedName& operator=(const MappedName& other) = default;
 
     /// Create a new MappedName from text: the character data is copied.
     MappedName& operator=(std::string_view other)
@@ -1194,6 +1191,7 @@ private:
             && Base::startsWithBytes(postfixView, text.subspan(inData));
     }
 
+public:
     // we use a static here for caching reasons.
     static DecodedMappedName& getDecodedMappedName(const std::string& mappedNameString);
 
@@ -1210,7 +1208,7 @@ private:
         const char& elementType = 'E',
         const std::string& duplicateCount = "0",
         const std::vector<std::string>& mapperFlags = {},
-    const std::vector<std::string>& connectedElements = {}
+        const std::vector<std::string>& connectedElements = {}
     );
 
     static DecodedMappedSection makeDecodedSection(
@@ -1307,11 +1305,11 @@ private:
     void spliceNameBySubSections(
         int sectionIndex,
         int subSectionIndex,
-        QByteArray* dataBeforeSubSectionString,
-        QByteArray* postfixBeforeSubSectionString,
-        QByteArray* subSectionString,
-        QByteArray* dataAfterSubSectionString,
-        QByteArray* postfixAfterSubSectionString
+        Base::BytesView* dataBeforeSubSectionString,
+        Base::BytesView* postfixBeforeSubSectionString,
+        Base::BytesView* subSectionString,
+        Base::BytesView* dataAfterSubSectionString,
+        Base::BytesView* postfixAfterSubSectionString
     ) const;
 
     /// This method sets the data of a sub-section. Only use this with V2 names.
@@ -1333,11 +1331,11 @@ private:
     std::string getOwnerTag() const;
 
     void setNameBySplicedData(
-        const QByteArray& dataBeforeSubSectionString,
-        const QByteArray& postfixBeforeSubSectionString,
-        const QByteArray& subSectionString,
-        const QByteArray& dataAfterSubSectionString,
-        const QByteArray& postfixAfterSubSectionString
+        const Base::BytesView& dataBeforeSubSectionString,
+        const Base::BytesView& postfixBeforeSubSectionString,
+        const Base::BytesView& subSectionString,
+        const Base::BytesView& dataAfterSubSectionString,
+        const Base::BytesView& postfixAfterSubSectionString
     );
     
 private:
@@ -1346,20 +1344,31 @@ private:
 };
 
 class AppExport MappedNameHasher {
-    public:
-        std::size_t operator()(const MappedName& name) const {
-            return name.hash();
-        };
+public:
+    std::size_t operator()(const MappedName& name) const {
+        // not performant :/ ?
+        std::size_t seed = 2;
 
-        std::size_t operator()(const std::vector<MappedName>& names) const {
-            std::size_t seed = names.size();
+        Base::hash_combine(seed, hashByteBuffer(name.dataBuffer()));
+        Base::hash_combine(seed, hashByteBuffer(name.postfixBuffer()));
 
-            for (const MappedName& name : names) {
-                seed ^= name.hash() + 0x9e3779b9 + (seed << 6) + (seed >> 2);
-            }
+        return seed;
+    };
 
-            return seed;
-        };
+    std::size_t operator()(const std::vector<MappedName>& names) const {
+        std::size_t seed = names.size();
+
+        for (const MappedName& name : names) {
+            Base::hash_combine(seed, this->operator()(name));
+        }
+
+        return seed;
+    };
+private:
+    static std::size_t hashByteBuffer(const Base::ByteBuffer& buffer) {
+        // don't want to use `Base::asStringView(buffer.view())` to avoid unnecessary construction
+        return std::hash<std::string_view>{}({reinterpret_cast<const char*>(buffer.data()), buffer.size()});
+    }
 };
 
 using ElementIDRefs = std::vector<::App::StringIDRef>;

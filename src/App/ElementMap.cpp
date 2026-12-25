@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 // SPDX-FileNotice: Part of the FreeCAD project.
 
+#include "Base/ByteBuffer.h"
 #include <algorithm>
 #include <unordered_map>
 #include <vector>
@@ -583,11 +584,12 @@ MappedName ElementMap::setElementName(const IndexedName& element,
         return {};
     }
 
-    for (const QByteArray& nameArray : {name.dataBytes(), name.postfixBytes()}) {
+    for (const Base::BytesView& nameArray : {name.dataBytes(), name.postfixBytes()}) {
+        const char* nameString = reinterpret_cast<const char*>(nameArray.data());
         int count = nameArray.size();
 
         for (int i = 0; i < count; ++i) {
-            char check = nameArray[i];
+            char check = nameString[i];
             if (check == '.' || std::isspace((int)check)) {
                 FC_THROWM(Base::RuntimeError, "Illegal character in mapped name: " << name);  // NOLINT
             }
@@ -706,9 +708,10 @@ void ElementMap::encodeElementName(char element_type,
 {
     ZoneScoped;
 
-    if (getHistoryAlgorithm() != App::HistoryAlgorithm::V1)
+    if (getHistoryAlgorithm() != App::HistoryAlgorithm::V1) {
         return;
-  
+    }
+    
     if (!postfix.empty()) {
         if (!Base::startsWithBytes(postfix, Base::asBytes(ELEMENT_MAP_PREFIX))) {
             ss << ELEMENT_MAP_PREFIX;
@@ -1364,7 +1367,7 @@ void ElementMap::addChildElements(long masterTag, const std::vector<MappedChildE
                                       ss,
                                       &sids,
                                       masterTag,
-                                      child.postfix.constData(),
+                                      child.postfix.view(),
                                       child.tag);
                     setElementName(idx, name, masterTag, &sids);
                 } else if (selectedHistoryVersion == App::HistoryAlgorithm::V2 && child.elementMap) {
@@ -1377,16 +1380,6 @@ void ElementMap::addChildElements(long masterTag, const std::vector<MappedChildE
                         setElementName(idx, name.first, masterTag);
                     }
                 }
-
-                ss.str("");
-                encodeElementName(idx[0],
-                                  name,
-                                  ss,
-                                  &sids,
-                                  masterTag,
-                                  child.postfix.view(),
-                                  child.tag);
-                setElementName(idx, name, masterTag, &sids);
             }
             continue;
         }
@@ -1645,11 +1638,11 @@ void ElementMap::retagElementMap(long newTag) {
 
     for (auto& indexedNameEntry : indexedNames) {
         for (MappedNameRef& foundNameRef : indexedNameEntry.second.names) {
-            QByteArray dataBeforeSubSectionString;
-            QByteArray postfixBeforeSubSectionString;
-            QByteArray subSectionString;
-            QByteArray dataAfterSubSectionString;
-            QByteArray postfixAfterSubSectionString;
+            Base::BytesView dataBeforeSubSectionString;
+            Base::BytesView postfixBeforeSubSectionString;
+            Base::BytesView subSectionString;
+            Base::BytesView dataAfterSubSectionString;
+            Base::BytesView postfixAfterSubSectionString;
 
             foundNameRef.name.spliceNameBySubSections(
                 -1,
@@ -1662,14 +1655,18 @@ void ElementMap::retagElementMap(long newTag) {
             );
 
             if (subSectionString.size()
-                && (strcmp(subSectionString.constData(), Data::EMPTY_VALUE) == 0
-                    || strcmp(subSectionString.constData(), "0") == 0))
+                && (strncmp(reinterpret_cast<const char*>(subSectionString.data()), Data::EMPTY_VALUE, 1) == 0
+                    || strncmp(reinterpret_cast<const char*>(subSectionString.data()), "0", 1) == 0))
             {
                 auto it = mappedNames.find(foundNameRef.name);
 
-
                 if (it != mappedNames.end()) {
-                    subSectionString = std::to_string(newTag).c_str();
+                    std::string tagString = std::to_string(newTag);
+
+                    subSectionString = {
+                        reinterpret_cast<const std::byte*>(tagString.c_str()),
+                        tagString.size()
+                    };
 
                     foundNameRef.name.setNameBySplicedData(
                         dataBeforeSubSectionString,

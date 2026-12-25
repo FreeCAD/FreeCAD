@@ -34,6 +34,7 @@
 #include <ShapeUpgrade_ShellSewing.hxx>
 
 #include <App/Document.h>
+#include <App/Application.h>
 #include <Base/GeometryPyCXX.h>
 #include <Base/VectorPy.h>
 

@@ -510,7 +510,7 @@ void SketchObject::buildShape()
         Shape.setValue(makeTopoShape());
         return;
     }
-    Part::TopoShape result = makeTopoShape();
+    Part::TopoShape result = makeTopoShape(0, true);
     if (vertices.empty()) {
         // Notice here we supply op code Part::OpCodes::Sketch to makeElementWires().
         result.makeElementWires(shapes, Part::OpCodes::Sketch);

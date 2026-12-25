@@ -32,6 +32,7 @@
 #include <Base/Reader.h>
 #include <Base/Writer.h>
 #include <Base/Tools.h>
+#include <string_view>
 
 #include "PropertyLinks.h"
 #include "Application.h"
@@ -526,7 +527,7 @@ bool PropertyLinkBase::_updateElementReference(DocumentObject* feature,
                 const char* dot = strchr(mappedNameString, '.');
 
                 if (dot) {
-                    searchName = Data::MappedName(mappedNameString, static_cast<int>(dot - mappedNameString));
+                    searchName = Data::MappedName(std::string_view{mappedNameString, static_cast<size_t>(dot - mappedNameString)});
                 } else {
                     searchName = mappedNameString;
                 }

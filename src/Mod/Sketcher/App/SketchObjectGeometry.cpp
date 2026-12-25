@@ -1693,7 +1693,7 @@ int SketchObject::getVertexIndexGeoPos(int GeoId, PointPos PosId) const
 Part::TopoShape SketchObject::getEdge(const Part::Geometry *geo, const char *name) const
 {
     const App::HistoryAlgorithm& selectedHistoryVersion = getSelectedHistoryAlgorithm();
-    Part::TopoShape shape = makeTopoShape(geo->toShape());
+    Part::TopoShape shape = makeTopoShape(geo->toShape(), 0, false);
     Data::MappedName builtName = Data::MappedName();
     Data::MappedName builtVertexName = Data::MappedName();
 

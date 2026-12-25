@@ -307,7 +307,7 @@ TopoShape::TopoShape(
     : _Shape(*this, shape)
 {
     Tag = tag;
-    Hasher = hasher;
+    Hasher = App::StringHasherRef();
     setHistoryAlgorithm(historyAlgorithm);
 }
 
@@ -321,6 +321,7 @@ TopoShape::TopoShape(const App::HistoryAlgorithm& historyAlgorithm, const TopoDS
     : _Shape(*this, shape)
 {
     Tag = tag;
+    Hasher = nullptr;
     setHistoryAlgorithm(historyAlgorithm);
 }
 

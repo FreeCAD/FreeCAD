@@ -50,6 +50,7 @@
 #include <Mod/Part/App/FaceMakerCheese.h>
 
 #include "FeaturePipe.h"
+#include "App/ElementNamingUtils.h"
 #include "Mod/Part/App/TopoShapeOpCode.h"
 #include "Mod/Part/App/TopoShapeMapper.h"
 #include "FeatureLoft.h"
@@ -125,6 +126,9 @@ App::DocumentObjectExecReturn* Pipe::execute()
     if (onlyHaveRefined()) {
         return App::DocumentObject::StdReturn;
     }
+
+    App::HistoryAlgorithm historyAlgorithm = getSelectedHistoryAlgorithm();
+    long tag = getID();
 
     auto getSectionShape =
         [this](App::DocumentObject* feature, const std::vector<std::string>& subs) -> Part::TopoShape {

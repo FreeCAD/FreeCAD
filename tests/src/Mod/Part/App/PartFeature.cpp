@@ -32,6 +32,7 @@ protected:
     void SetUp() override
     {
         createTestDoc();
+        _doc->HistoryAlgorithm.setValue(0L);
         _common = _doc->addObject<Common>();
     }
 

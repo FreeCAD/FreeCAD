@@ -1026,37 +1026,35 @@ void TopoShape::mapSubElement(
                 }
             }
 
-            if (mappedNames.size()) {
-                for (auto& v : mappedNames) {
-                    auto& name = v.first;
-                    auto& sids = v.second;
-                    if (sids.size()) {
-                        if (!Hasher) {
-                            Hasher = sids[0].getHasher();
-                        }
-                        else if (!sids[0].isFromSameHasher(Hasher)) {
-                            if (!warned) {
-                                warned = true;
-                                FC_WARN("hasher mismatch");
-                            }
-                            sids.clear();
-                        }
+            for (auto& v : mappedNames) {
+                auto& name = v.first;
+                auto& sids = v.second;
+                if (sids.size()) {
+                    if (!Hasher) {
+                        Hasher = sids[0].getHasher();
                     }
-                    ss.str("");
-
-                    if (historyVersion == App::HistoryAlgorithm::V1) {
-                        ensureElementMap()
-                            ->encodeElementName(shapetype[0], name, ss, &sids, Tag, op, other.Tag);
-                        ensureElementMap()->setElementName(element, name, Tag, &sids);
-                    }
-                    else if (historyVersion == App::HistoryAlgorithm::V2) {
-                        ensureElementMap()->setElementName(element, name, Tag, &sids);
+                    else if (!sids[0].isFromSameHasher(Hasher)) {
+                        if (!warned) {
+                            warned = true;
+                            FC_WARN("hasher mismatch");
+                        }
+                        sids.clear();
                     }
                 }
+                ss.str("");
 
-                if (nameMap) {
-                    (*nameMap)[mappedShape] = {&other, otherElement, mappedNames.front().first};
+                if (historyVersion == App::HistoryAlgorithm::V1) {
+                    ensureElementMap()
+                        ->encodeElementName(shapetype[0], name, ss, &sids, Tag, op, other.Tag);
+                    ensureElementMap()->setElementName(element, name, Tag, &sids);
                 }
+                else if (historyVersion == App::HistoryAlgorithm::V2) {
+                    ensureElementMap()->setElementName(element, name, Tag, &sids);
+                }
+            }
+
+            if (nameMap) {
+                (*nameMap)[mappedShape] = {&other, otherElement, mappedNames.front().first};
             }
         }
     }
@@ -4215,7 +4213,8 @@ TopoShape& TopoShape::makeElementWires(
         edgeList.pop_front();
 
         // current new wire
-        TopoShape new_wire {Tag, Hasher, mkWire.Wire(), historyAlgorithm};
+        TopoShape new_wire {historyAlgorithm, mkWire.Wire(), Tag};
+        new_wire.Hasher = App::StringHasherRef();
 
         // try to connect each edge to the wire, the wire is complete if no more edges are
         // connectible
@@ -7648,8 +7647,8 @@ void TopoShape::reTagElementMap(long tag, App::StringHasherRef hasher, const cha
         resetElementMap();
         copyElementMap(tmp, postfix);
     }
-    else if (selectedHistoryAlgorithm == App::HistoryAlgorithm::V2) {
-        ensureElementMap()->retagElementMap(tag);
+    else if (selectedHistoryAlgorithm == App::HistoryAlgorithm::V2 && elementMap()) {
+        elementMap()->retagElementMap(tag);
     }
 }
 

@@ -65,6 +65,7 @@
 #include <BRepOffsetAPI_MakeEvolved.hxx>
 
 #include <App/Document.h>
+#include <App/Application.h>
 #include <Base/GeometryPyCXX.h>
 #include <Base/PyWrapParseTupleAndKeywords.h>
 #include <Base/VectorPy.h>

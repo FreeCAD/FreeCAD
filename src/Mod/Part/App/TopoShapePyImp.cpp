@@ -71,6 +71,7 @@
 #include <App/PropertyStandard.h>
 #include <App/StringHasherPy.h>
 #include <App/Document.h>
+#include <App/Application.h>
 #include <Base/FileInfo.h>
 #include <Base/GeometryPyCXX.h>
 #include <Base/MatrixPy.h>

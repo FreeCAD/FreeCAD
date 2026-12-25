@@ -37,6 +37,7 @@
 
 #include "OCCError.h"
 #include <App/Document.h>
+#include <App/Application.h>
 #include "ShapeAnalysis_FreeBoundsFix.h"
 #include <Base/GeometryPyCXX.h>
 

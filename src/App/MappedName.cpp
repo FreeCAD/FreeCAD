@@ -19,12 +19,15 @@
  *                                                                            *
  ******************************************************************************/
 
+#include <cmath>
+#include <cstddef>
 #include <string_view>
 #include <unordered_set>
 
 #include "MappedName.h"
 
-
+#include <Base/BytesView.h>
+#include "Base/ByteBuffer.h"
 #include "Base/Console.h"
 #include "ElementNamingUtils.h"
 #include "IndexedName.h"
@@ -44,10 +47,10 @@ int MappedName::compare(const MappedName& other) const
 {
     ZoneScoped;
 
-    const char* thisArray = data.constData();
+    const std::byte* thisArray = data.data();
     bool thisArrayIsConst = true;
 
-    const char* otherArray = other.data.constData();
+    const std::byte* otherArray = other.data.data();
     bool otherArrayIsConst = true;
 
     int thisArraySize = data.size();
@@ -69,7 +72,7 @@ int MappedName::compare(const MappedName& other) const
         thisArraySize -= minimumArraySize;
 
         if (!thisArraySize && thisArrayIsConst) {
-            thisArray = postfix.constData();
+            thisArray = postfix.data();
             thisArraySize = postfix.size();
             thisArrayIsConst = false;
         }
@@ -78,7 +81,7 @@ int MappedName::compare(const MappedName& other) const
         otherArraySize -= minimumArraySize;
 
         if (!otherArraySize && otherArrayIsConst) {
-            otherArray = other.postfix.constData();
+            otherArray = other.postfix.data();
             otherArraySize = other.postfix.size();
             otherArrayIsConst = false;
         }
@@ -91,67 +94,6 @@ int MappedName::compare(const MappedName& other) const
     }
 
     return 0;
-}
-
-void MappedName::append(const MappedName& other, int startPosition, int size)
-{
-    // enforce 0 <= startPosition <= other.size
-    if (startPosition < 0) {
-        startPosition = 0;
-    }
-    else if (startPosition > other.size()) {
-        return;
-    }
-
-    // enforce 0 <= size <= other.size - startPosition
-    if (size < 0 || size > other.size() - startPosition) {
-        size = other.size() - startPosition;
-    }
-
-
-    if (startPosition < other.data.size())  // if starting inside data
-    {
-        int count = size;
-        // make sure count doesn't exceed data size and end up in postfix
-        if (count > other.data.size() - startPosition) {
-            count = other.data.size() - startPosition;
-        }
-
-        // if this is empty append in data else append in postfix
-        if (startPosition == 0 && count == other.data.size() && this->empty()) {
-            this->data = other.data;
-            this->raw = other.raw;
-        }
-        else {
-            append(other.data.constData() + startPosition, count);
-        }
-
-        // setup startPosition and count to continue appending the remainder to postfix
-        startPosition = 0;
-        size -= count;
-    }
-    else  // else starting inside postfix
-    {
-        startPosition -= other.data.size();
-    }
-
-    // if there is still data to be added to postfix
-    if (size != 0) {
-        if (startPosition == 0 && size == other.postfix.size()) {
-            if (this->empty()) {
-                this->data = other.postfix;
-            }
-            else if (this->postfix.isEmpty()) {
-                this->postfix = other.postfix;
-            }
-            else {
-                this->postfix += other.postfix;
-            }
-        }
-        else {
-            append(other.postfix.constData() + startPosition, size);
-        }
-    }
 }
 
 void MappedName::compact() const
@@ -683,11 +625,11 @@ void MappedName::spliceNameBySubSections(
         return;
     }
 
-    QByteArray dataBeforeSubSectionStringArray;
-    QByteArray postfixBeforeSubSectionStringArray;
-    QByteArray subSectionStringArray;
-    QByteArray dataAfterSubSectionStringArray;
-    QByteArray postfixAfterSubSectionStringArray;
+    Base::BytesView dataBeforeSubSectionStringArray;
+    Base::BytesView postfixBeforeSubSectionStringArray;
+    Base::BytesView subSectionStringArray;
+    Base::BytesView dataAfterSubSectionStringArray;
+    Base::BytesView postfixAfterSubSectionStringArray;
 
     spliceNameBySubSections(
         sectionIndex,
@@ -699,146 +641,201 @@ void MappedName::spliceNameBySubSections(
         &postfixAfterSubSectionStringArray
     );
 
-    int dataBeforeSubSectionStringArraySize = dataBeforeSubSectionStringArray.size();
-    int postfixBeforeSubSectionStringArraySize = postfixBeforeSubSectionStringArray.size();
-    int subSectionStringArraySize = subSectionStringArray.size();
-    int dataAfterSubSectionStringArraySize = dataAfterSubSectionStringArray.size();
-    int postfixAfterSubSectionStringArraySize = postfixAfterSubSectionStringArray.size();
+    size_t dataBeforeSubSectionStringArraySize = dataBeforeSubSectionStringArray.size();
+    size_t postfixBeforeSubSectionStringArraySize = postfixBeforeSubSectionStringArray.size();
+    size_t subSectionStringArraySize = subSectionStringArray.size();
+    size_t dataAfterSubSectionStringArraySize = dataAfterSubSectionStringArray.size();
+    size_t postfixAfterSubSectionStringArraySize = postfixAfterSubSectionStringArray.size();
 
     if (dataBeforeSubSectionStringArraySize) {
-        beforeSubSectionString->append(
-            dataBeforeSubSectionStringArray.constData(),
-            static_cast<size_t>(dataBeforeSubSectionStringArraySize)
-        );
+        *beforeSubSectionString = std::string_view{
+            reinterpret_cast<const char*>(dataBeforeSubSectionStringArray.data()),
+            dataBeforeSubSectionStringArraySize
+        };
     }
 
     if (postfixBeforeSubSectionStringArraySize) {
-        beforeSubSectionString->append(
-            postfixBeforeSubSectionStringArray.constData(),
-            static_cast<size_t>(postfixBeforeSubSectionStringArraySize)
-        );
+        *beforeSubSectionString = std::string_view{
+            reinterpret_cast<const char*>(postfixBeforeSubSectionStringArray.data()),
+            postfixBeforeSubSectionStringArraySize
+        };
     }
 
     if (subSectionString != nullptr && subSectionStringArraySize) {
-        subSectionString->append(
-            subSectionStringArray.constData(),
-            static_cast<size_t>(subSectionStringArraySize)
-        );
+        *subSectionString = std::string_view{
+            reinterpret_cast<const char*>(subSectionStringArray.data()),
+            subSectionStringArraySize
+        };
     }
     
     if (dataAfterSubSectionStringArraySize) {
-        afterSubSectionString->append(
-            dataAfterSubSectionStringArray.constData(),
-            static_cast<size_t>(dataAfterSubSectionStringArraySize)
-        );
+        *afterSubSectionString = std::string_view{
+            reinterpret_cast<const char*>(dataAfterSubSectionStringArray.data()),
+            dataAfterSubSectionStringArraySize
+        };
     }
 
     if (postfixAfterSubSectionStringArraySize) {
-        afterSubSectionString->append(
-            postfixAfterSubSectionStringArray.constData(),
-            static_cast<size_t>(postfixAfterSubSectionStringArraySize)
-        );
+        *afterSubSectionString = std::string_view{
+            reinterpret_cast<const char*>(postfixAfterSubSectionStringArray.data()),
+            postfixAfterSubSectionStringArraySize
+        };
     }
 }
 
 void MappedName::spliceNameBySubSections(
     int sectionIndex,
     int subSectionIndex,
-    QByteArray* dataBeforeSubSectionString,
-    QByteArray* postfixBeforeSubSectionString,
-    QByteArray* subSectionString,
-    QByteArray* dataAfterSubSectionString,
-    QByteArray* postfixAfterSubSectionString
+    Base::BytesView* dataBeforeSubSectionString,
+    Base::BytesView* postfixBeforeSubSectionString,
+    Base::BytesView* subSectionString,
+    Base::BytesView* dataAfterSubSectionString,
+    Base::BytesView* postfixAfterSubSectionString
 ) const
 {
     ZoneScoped;
     
     // subSectionString can safely be `nullptr`.
-    if (dataBeforeSubSectionString == nullptr 
-        || postfixBeforeSubSectionString == nullptr
-        || dataAfterSubSectionString == nullptr
-        || postfixAfterSubSectionString == nullptr)
+    if (!dataBeforeSubSectionString 
+        || !postfixBeforeSubSectionString
+        || !dataAfterSubSectionString
+        || !postfixAfterSubSectionString)
     {
         return;
     }
 
-    *dataBeforeSubSectionString = data;
-    *postfixBeforeSubSectionString = postfix;
+    const std::byte* dataBeforeSubSectionBytes = data.data();
+    const std::byte* postfixBeforeSubSectionBytes = postfix.data();
 
-    int dataSize = data.size();
-    int postfixSize = postfix.size();
-    int subSectionReverseIndex = 0;
+    size_t dataBeforeSubSectionSize = data.size();
+    size_t postfixBeforeSubSectionSize = postfix.size();
+    int subSectionReverseIndex;
 
     if (sectionIndex < 0) {
-        subSectionReverseIndex += (std::fabs(sectionIndex) - 1) * Data::SECTION_SIZE;
+        subSectionReverseIndex = (-sectionIndex - 1) * Data::SECTION_SIZE;
     } else {
-        const char* currentArray = data.constData();
-        int numberOfSections = 1;
-        int combinedSize = dataSize + postfixSize;
+        const char* currentArray = reinterpret_cast<const char*>(data.data());
+        size_t numberOfSections = 1;
+        size_t combinedSize = dataBeforeSubSectionSize + postfixBeforeSubSectionSize;
+        bool isEscaped = false;
 
-        for (int characterIdx = 0; characterIdx < combinedSize; characterIdx++) {
-            if (characterIdx == dataSize) {
-                currentArray = postfix.constData();
+        for (size_t characterIdx = 0; characterIdx < combinedSize; characterIdx++) {
+            if (characterIdx == dataBeforeSubSectionSize) {
+                currentArray = reinterpret_cast<const char*>(postfix.data());
             }
 
-            if (*(currentArray++) == Data::NAME_SECTION_DELIMINATOR[0]) {
+            if (!isEscaped && currentArray[0] == Data::NAME_SECTION_DELIMINATOR[0]) {
                 numberOfSections++;
             }
+
+            isEscaped = currentArray[0] == Data::SUB_SECTION_ESCAPE_CHAR[0];
+            currentArray++;
         }
 
-        subSectionReverseIndex += (numberOfSections - sectionIndex - 1) * Data::SECTION_SIZE;
+        subSectionReverseIndex = (numberOfSections - sectionIndex - 1) * Data::SECTION_SIZE;
     }
 
     subSectionReverseIndex += Data::SECTION_SIZE - subSectionIndex - 1;
     int currentSubSectionIndex = 0;
 
-    QByteArray* currentBeforeSubSectionString = postfixBeforeSubSectionString;
-    QByteArray* currentAfterSubSectionString = postfixAfterSubSectionString;
+    const char* currentBeforeSubSectionBytes = reinterpret_cast<const char*>(postfixBeforeSubSectionBytes);
     bool usingPostfix = true;
+    size_t subSectionSize = 0;
+    size_t currentSize = postfixBeforeSubSectionSize;
 
     // stop the loop before reaching the very first character of the name
-    for (int characterIdx = (dataSize + postfixSize); characterIdx-- > 1;) {
-        if (usingPostfix && characterIdx == (dataSize - 1)) {
+    for (int characterIdx = (dataBeforeSubSectionSize + postfixBeforeSubSectionSize); characterIdx-- > 1;) {
+        if (usingPostfix && currentSize == 0) {
             usingPostfix = false;
-            currentBeforeSubSectionString = dataBeforeSubSectionString;
-            currentAfterSubSectionString = dataAfterSubSectionString;
+            currentSize = dataBeforeSubSectionSize;
+            currentBeforeSubSectionBytes = reinterpret_cast<const char*>(dataBeforeSubSectionBytes);
         }
 
-        char currentCharacter = currentBeforeSubSectionString->back();
-
-        if (currentSubSectionIndex < subSectionReverseIndex) {
-            currentAfterSubSectionString->insert(0, currentCharacter);
-        } else if (subSectionString != nullptr && currentCharacter != Data::SECTION_SUB_DELIMINATOR[0]) {
-            subSectionString->insert(0, currentCharacter);
-        }
+        char currentCharacter = currentBeforeSubSectionBytes[currentSize];
 
         if ((currentCharacter == Data::SECTION_SUB_DELIMINATOR[0] || currentCharacter == Data::NAME_SECTION_DELIMINATOR[0])
-            && currentBeforeSubSectionString->at(currentBeforeSubSectionString->size() - 2) != Data::SUB_SECTION_ESCAPE_CHAR[0]
-            && currentSubSectionIndex++ == subSectionReverseIndex)
+            && currentBeforeSubSectionBytes[currentSize - 1] != Data::SUB_SECTION_ESCAPE_CHAR[0])
         {
-            break;
+            if (currentSubSectionIndex++ == subSectionReverseIndex) {
+                if (subSectionString) {
+                    *subSectionString = {
+                        reinterpret_cast<const std::byte*>(currentBeforeSubSectionBytes + currentSize + 1),
+                        subSectionSize
+                    };
+                }
+
+                if (usingPostfix) {
+                    *dataBeforeSubSectionString = {
+                        dataBeforeSubSectionBytes,
+                        dataBeforeSubSectionSize
+                    };
+
+                    *postfixBeforeSubSectionString = {
+                        reinterpret_cast<const std::byte*>(currentBeforeSubSectionBytes),
+                        currentSize + 1
+                    };
+                } else {
+                    *dataBeforeSubSectionString = {
+                        reinterpret_cast<const std::byte*>(currentBeforeSubSectionBytes),
+                        currentSize + 1
+                    };
+
+                    *postfixBeforeSubSectionString = {};
+                }
+
+                break;
+            } else if (currentSubSectionIndex == subSectionReverseIndex) {
+                if (usingPostfix) {
+                    *dataAfterSubSectionString = {};
+
+                    *postfixAfterSubSectionString = {
+                        reinterpret_cast<const std::byte*>(currentBeforeSubSectionBytes + currentSize),
+                        postfixBeforeSubSectionSize - currentSize
+                    };
+                } else {
+                    *dataAfterSubSectionString = {
+                        reinterpret_cast<const std::byte*>(currentBeforeSubSectionBytes + currentSize),
+                        dataBeforeSubSectionSize - currentSize
+                    };
+
+                    *postfixAfterSubSectionString = {
+                        postfixBeforeSubSectionBytes,
+                        postfixBeforeSubSectionSize
+                    };
+                }
+
+                continue;
+            }
         }
 
-        currentBeforeSubSectionString->resize(
-            currentBeforeSubSectionString->size() - 1
-        );
+        if (currentSubSectionIndex == subSectionReverseIndex) {
+            subSectionSize++;
+        }
+
+        currentSize--;
     }
 }
 
 void MappedName::setNameBySplicedData(
-    const QByteArray& dataBeforeSubSectionString,
-    const QByteArray& postfixBeforeSubSectionString,
-    const QByteArray& subSectionString,
-    const QByteArray& dataAfterSubSectionString,
-    const QByteArray& postfixAfterSubSectionString
+    const Base::BytesView& dataBeforeSubSectionString,
+    const Base::BytesView& postfixBeforeSubSectionString,
+    const Base::BytesView& subSectionString,
+    const Base::BytesView& dataAfterSubSectionString,
+    const Base::BytesView& postfixAfterSubSectionString
 )
 {
-    if (dataBeforeSubSectionString.size() != data.size()) {
-        data = dataBeforeSubSectionString;
-        data += (subSectionString + dataAfterSubSectionString);
-    } else if (postfixBeforeSubSectionString.size() != postfix.size()) {
-        postfix = postfixBeforeSubSectionString;
-        postfix += (subSectionString + postfixAfterSubSectionString);
+    data = Base::ByteBuffer::borrow(dataBeforeSubSectionString);
+
+    if (dataAfterSubSectionString.size()) {
+        data.append(subSectionString);
+        data.append(dataAfterSubSectionString);
+        postfix = Base::ByteBuffer::borrow(postfixAfterSubSectionString);
+    } else {
+        postfix = Base::ByteBuffer::borrow(postfixBeforeSubSectionString);
+        if (postfixBeforeSubSectionString.size()) {
+            postfix.append(subSectionString);
+            postfix.append(postfixAfterSubSectionString);
+        }
     }
 }
 
@@ -848,28 +845,25 @@ void MappedName::setSubSectionData(
     const std::string& newData
 )
 {
-    QByteArray dataBeforeSubSectionString;
-    QByteArray postfixBeforeSubSectionString;
-    QByteArray subSectionString;
-    QByteArray dataAfterSubSectionString;
-    QByteArray postfixAfterSubSectionString;
+    Base::BytesView dataBeforeSubSectionString;
+    Base::BytesView postfixBeforeSubSectionString;
+    Base::BytesView dataAfterSubSectionString;
+    Base::BytesView postfixAfterSubSectionString;
 
     spliceNameBySubSections(
         sectionIndex,
         subSectionIndex,
         &dataBeforeSubSectionString,
         &postfixBeforeSubSectionString,
-        &subSectionString,
+        nullptr,
         &dataAfterSubSectionString,
         &postfixAfterSubSectionString
     );
 
-    subSectionString.setRawData(newData.c_str(), newData.size());
-
     setNameBySplicedData(
         dataBeforeSubSectionString,
         postfixBeforeSubSectionString,
-        subSectionString,
+        {reinterpret_cast<const std::byte*>(newData.c_str()), newData.size()},
         dataAfterSubSectionString,
         postfixAfterSubSectionString
     );
@@ -878,38 +872,41 @@ void MappedName::setSubSectionData(
 /// This method sets the owner tag of a V2 name.
 void MappedName::setOwnerTag(const std::string& newTag)
 {
-    const char* dataConstString = data.constData();
-    int dataSize = data.size();
+    const char* dataConstString = reinterpret_cast<const char*>(data.data());
+    std::string newDataString {newTag};
+    size_t dataSize = data.size();
 
     while (dataSize) {
         const char& character = *dataConstString;
 
         if (character == Data::NAME_DATA_DELIMINATOR[0]) {
-            data.setRawData(newTag.c_str(), newTag.size());
-            data.append(dataConstString, dataSize);
+            newDataString.append(dataConstString, dataSize);
 
             break;
         } else if (character == Data::SECTION_SUB_DELIMINATOR[0]) {
-            data.insert(0, Data::NAME_DATA_DELIMINATOR);
-            data.insert(0, newTag.c_str(), newTag.size());
+            newDataString.append(Data::NAME_DATA_DELIMINATOR, 1);
+            newDataString.append(dataConstString, dataSize);
 
             break;
         } else if (character == SUB_SECTION_ESCAPE_CHAR[0]) {
-            break;
+            return;;
         }
 
         dataSize--;
         dataConstString++;
     }
+
+    data = Base::ByteBuffer::copy(Base::asBytes(newDataString));
 }
 
 /// This method gets the owner tag of a V2 name.
 std::string MappedName::getOwnerTag() const
 {
     std::string ownerTag;
+    const char* dataString = reinterpret_cast<const char*>(data.data());
 
-    for (int characterIdx = 0; characterIdx < data.size(); characterIdx++) {
-        const char& character = data[characterIdx];
+    for (size_t characterIdx = 0; characterIdx < data.size(); characterIdx++) {
+        const char character = dataString[characterIdx];
 
         if (character == Data::NAME_DATA_DELIMINATOR[0]) {
             break;

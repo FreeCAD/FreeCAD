@@ -4,6 +4,7 @@
 // due to length and complexity.
 
 #include <gtest/gtest.h>
+#include "App/ElementNamingUtils.h"
 #include "src/App/InitApplication.h"
 #include "PartTestHelpers.h"
 #include <Mod/Part/App/TopoShape.h>
@@ -66,7 +67,7 @@ TEST_F(TopoShapeMakeShapeTests, shapeVertex)
 {
     // Arrange
     BRepBuilderAPI_MakeVertex vertexMaker = BRepBuilderAPI_MakeVertex(gp_Pnt(10, 10, 10));
-    TopoShape topoShape(vertexMaker.Vertex(), 1L);
+    TopoShape topoShape(App::HistoryAlgorithm::V1, vertexMaker.Vertex(), 1L);
     // Act
     TopoShape& result = topoShape.makeElementShape(vertexMaker, topoShape);
     // Assert
@@ -76,7 +77,7 @@ TEST_F(TopoShapeMakeShapeTests, shapeVertex)
     EXPECT_EQ(result.countSubShapes("Vertex"), 1);
 }
 
-TEST_F(TopoShapeMakeShapeTests, thruSections)
+TEST_F(TopoShapeMakeShapeTests, thruSectionsV1)
 {
     // Arrange
     auto [face1, wire1, edge1, edge2, edge3, edge4] = CreateRectFace();
@@ -84,12 +85,12 @@ TEST_F(TopoShapeMakeShapeTests, thruSections)
     auto transform {gp_Trsf()};
     transform.SetTranslation(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(0.0, 0.5, 1.0));
     wire2.Move(TopLoc_Location(transform));
-    TopoShape wire1ts {wire1, 1L};
-    TopoShape wire2ts {wire2, 2L};
+    TopoShape wire1ts {App::HistoryAlgorithm::V1, wire1, 1L};
+    TopoShape wire2ts {App::HistoryAlgorithm::V1, wire2, 2L};
     BRepOffsetAPI_ThruSections thruMaker;
     thruMaker.AddWire(wire1);
     thruMaker.AddWire(wire2);
-    TopoShape topoShape {};
+    TopoShape topoShape {App::HistoryAlgorithm::V1};
     // Act
     TopoShape& result
         = topoShape.makeElementShape(thruMaker, {wire1ts, wire2ts}, OpCodes::ThruSections);
@@ -113,7 +114,7 @@ TEST_F(TopoShapeMakeShapeTests, thruSections)
     ));
 }
 
-TEST_F(TopoShapeMakeShapeTests, sewing)
+TEST_F(TopoShapeMakeShapeTests, sewingV1)
 {
     // Arrange
     auto [face1, wire1, edge1, edge2, edge3, edge4] = CreateRectFace();
@@ -125,8 +126,8 @@ TEST_F(TopoShapeMakeShapeTests, sewing)
     sewer.Add(face1);
     sewer.Add(face2);
     sewer.Perform();
-    std::vector<TopoShape> sources {{face1, 1L}, {face2, 2L}};
-    TopoShape topoShape {};
+    std::vector<TopoShape> sources {{App::HistoryAlgorithm::V1, face1, 1L}, {App::HistoryAlgorithm::V1, face2, 2L}};
+    TopoShape topoShape {App::HistoryAlgorithm::V1};
     // Act
     TopoShape& result = topoShape.makeShapeWithElementMap(
         sewer.SewedShape(),
