@@ -126,7 +126,10 @@ TEST_F(TopoShapeMakeShapeTests, sewingV1)
     sewer.Add(face1);
     sewer.Add(face2);
     sewer.Perform();
-    std::vector<TopoShape> sources {{App::HistoryAlgorithm::V1, face1, 1L}, {App::HistoryAlgorithm::V1, face2, 2L}};
+    std::vector<TopoShape> sources {
+        {App::HistoryAlgorithm::V1, face1, 1L},
+        {App::HistoryAlgorithm::V1, face2, 2L}
+    };
     TopoShape topoShape {App::HistoryAlgorithm::V1};
     // Act
     TopoShape& result = topoShape.makeShapeWithElementMap(

@@ -27,7 +27,12 @@ static Base::ByteBuffer bb(const char* s)
 class LessComplexPart
 {
 public:
-    LessComplexPart(long tag, const std::string& nameStr, App::StringHasherRef hasher, App::HistoryAlgorithm historyAlgorithm)
+    LessComplexPart(
+        long tag,
+        const std::string& nameStr,
+        App::StringHasherRef hasher,
+        App::HistoryAlgorithm historyAlgorithm
+    )
         : elementMapPtr(std::make_shared<Data::ElementMap>())
         , Tag(tag)
         , name(nameStr)
