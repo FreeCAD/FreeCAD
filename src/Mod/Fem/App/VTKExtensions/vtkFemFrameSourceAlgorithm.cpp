@@ -27,6 +27,7 @@
 #include <vector>
 #include <vtkUnstructuredGrid.h>
 #include <vtkMultiBlockDataSet.h>
+#include <vtkNew.h>
 #include <vtkFieldData.h>
 #include <vtkStreamingDemandDrivenPipeline.h>
 #include <vtkFloatArray.h>
@@ -52,6 +53,7 @@ vtkFemFrameSourceAlgorithm::~vtkFemFrameSourceAlgorithm() = default;
 void vtkFemFrameSourceAlgorithm::setDataObject(vtkSmartPointer<vtkDataObject> data)
 {
     m_data = data;
+    RequestDataObject(nullptr, nullptr, GetExecutive()->GetOutputInformation());
     Modified();
     Update();
 }
@@ -93,6 +95,45 @@ std::vector<double> vtkFemFrameSourceAlgorithm::getFrameValues()
     }
 
     return tFrames;
+}
+
+int vtkFemFrameSourceAlgorithm::FillOutputPortInformation(int, vtkInformation* info)
+{
+    info->Set(vtkDataObject::DATA_TYPE_NAME(), "vtkDataObject");
+    return 1;
+}
+
+int vtkFemFrameSourceAlgorithm::RequestDataObject(
+    vtkInformation*,
+    vtkInformationVector**,
+    vtkInformationVector* outVector
+)
+{
+    vtkInformation* outInfo = outVector->GetInformationObject(0);
+    vtkDataObject* target = nullptr;
+    if (m_data) {
+        if (auto* multiblock = vtkMultiBlockDataSet::SafeDownCast(m_data)) {
+            target = multiblock->GetNumberOfBlocks() > 0 ? multiblock->GetBlock(0) : nullptr;
+        }
+        else {
+            target = m_data;
+        }
+    }
+
+    vtkDataObject* output = outInfo->Get(vtkDataObject::DATA_OBJECT());
+    if (target) {
+        if (!output || output->GetDataObjectType() != target->GetDataObjectType()) {
+            vtkSmartPointer<vtkDataObject> newOutput;
+            newOutput.TakeReference(target->NewInstance());
+            outInfo->Set(vtkDataObject::DATA_OBJECT(), newOutput);
+        }
+    }
+    else if (!output || !output->IsA("vtkUnstructuredGrid")) {
+        vtkNew<vtkUnstructuredGrid> emptyOutput;
+        outInfo->Set(vtkDataObject::DATA_OBJECT(), emptyOutput);
+    }
+
+    return 1;
 }
 
 int vtkFemFrameSourceAlgorithm::RequestInformation(
@@ -137,22 +178,20 @@ int vtkFemFrameSourceAlgorithm::RequestData(
 )
 {
     vtkInformation* outInfo = outVector->GetInformationObject(0);
-    vtkUnstructuredGrid* output = vtkUnstructuredGrid::SafeDownCast(
-        outInfo->Get(vtkDataObject::DATA_OBJECT())
-    );
+    vtkDataObject* output = outInfo->Get(vtkDataObject::DATA_OBJECT());
 
     if (!output) {
         return 0;
     }
 
     if (!m_data) {
-        outInfo->Set(vtkDataObject::DATA_OBJECT(), vtkUnstructuredGrid::New());
+        output->Initialize();
         return 1;
     }
 
     if (!m_data->IsA("vtkMultiBlockDataSet")) {
-        // no multi frame data, return directly
-        outInfo->Set(vtkDataObject::DATA_OBJECT(), m_data);
+        // no multi frame data, copy into the pipeline-owned output object
+        output->ShallowCopy(m_data);
         return 1;
     }
 
@@ -174,6 +213,11 @@ int vtkFemFrameSourceAlgorithm::RequestData(
     }
 
     auto block = multiblock->GetBlock(idx);
-    output->ShallowCopy(block);
+    if (block) {
+        output->ShallowCopy(block);
+    }
+    else {
+        output->Initialize();
+    }
     return 1;
 }
