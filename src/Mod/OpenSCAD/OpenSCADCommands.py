@@ -393,7 +393,7 @@ class AddSCADTask:
 
     def addelement(self):
         scadstr=self.form.textEdit.toPlainText()
-        asmesh=self.form.checkboxmesh.checkState()
+        asmesh=self.form.checkboxmesh.isChecked()
         import OpenSCADUtils
         import os
         extension= 'stl' if asmesh else 'csg'
@@ -406,6 +406,7 @@ class AddSCADTask:
             else:
                 import importCSG
                 importCSG.insert(tmpfilename,doc.Name)
+            doc.recompute()
             try:
                 os.unlink(tmpfilename)
             except OSError:
