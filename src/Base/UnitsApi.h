@@ -40,6 +40,9 @@ class BaseExport UnitsApi
 
 public:
     static std::unique_ptr<UnitsSchema> createSchema(std::size_t num);
+    static std::unique_ptr<UnitsSchema> createOverrideSchema(
+        const std::string_view& overrideSchemaDescription
+    );
     static void setSchema(const std::string& name);
     static void setSchema(std::size_t num);
 
@@ -67,6 +70,7 @@ public:
     static int getDenominator();
 
     static std::vector<std::string> getDescriptions();
+    static std::vector<std::string> getDefaultDescriptions();
     static std::vector<std::string> getNames();
 
     static std::size_t count();
