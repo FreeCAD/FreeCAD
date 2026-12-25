@@ -235,7 +235,7 @@ namespace App
 PROPERTY_SOURCE_TEMPLATE(TechDraw::DrawViewSymbolPython, TechDraw::DrawViewSymbol)
 template<> const char* TechDraw::DrawViewSymbolPython::getViewProviderName() const
 {
-    return "TechDrawGui::ViewProviderSymbol";
+    return "TechDrawGui::ViewProviderSymbolPython";
 }
 template<>
 PyObject* TechDraw::DrawViewSymbolPython::getPyObject()

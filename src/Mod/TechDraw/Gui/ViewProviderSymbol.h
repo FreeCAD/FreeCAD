@@ -25,6 +25,7 @@
 
 #pragma once
 
+#include <Gui/ViewProviderFeaturePython.h>
 #include <Mod/TechDraw/TechDrawGlobal.h>
 
 #include <Mod/TechDraw/App/DrawViewSymbol.h>
@@ -81,5 +82,7 @@ public:
     /// destructor
     ~ViewProviderArch() override  = default ;
 };
+
+using ViewProviderSymbolPython = Gui::ViewProviderFeaturePythonT<ViewProviderSymbol>;
 
 } // namespace TechDrawGui
