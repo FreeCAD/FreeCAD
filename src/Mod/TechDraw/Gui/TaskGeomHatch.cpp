@@ -73,6 +73,7 @@ void TaskGeomHatch::initUi()
     }
     connect(ui->cbName, qOverload<int>(&QComboBox::currentIndexChanged), this, &TaskGeomHatch::onNameChanged);
 
+    ui->sbScale->setMinimum(m_hatch->ScalePattern.getMinimum());
     ui->sbScale->setValue(m_scale);
     ui->sbScale->setSingleStep(0.1);
     connect(ui->sbScale, qOverload<double>(&QuantitySpinBox::valueChanged), this, &TaskGeomHatch::onScaleChanged);
