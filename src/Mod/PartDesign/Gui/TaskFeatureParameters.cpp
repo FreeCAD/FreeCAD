@@ -214,12 +214,13 @@ bool TaskDlgFeatureParameters::accept()
             Gui::cmdAppDocument(feature, "recompute()");
         }
         else {
-            // object was already computed, nothing more to do with it...
-            Gui::cmdAppDocument(feature, "purgeTouched()");
-
             if (!feature->isValid()) {
                 throw Base::RuntimeError(getObject()->getStatusString());
             }
+
+            // object was already computed, nothing more to do with it. Other objects may still
+            // have pending changes, so don't purge the whole document...
+            Gui::cmdAppObject(feature, "purgeTouched()");
 
             // ...but touch parents to signal the change...
             for (auto obj : feature->getInList()) {
