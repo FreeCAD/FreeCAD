@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+#include <fastsignals/connection.h>
+
 #include <src/App/InitApplication.h>
 
 #include <App/Application.h>
@@ -108,6 +110,74 @@ TEST_F(SelectionTest, testSelectionUsesActiveGateWithoutKeepingRejectionReason)
     EXPECT_EQ(gate->notAllowedReason, "existing reason");
     EXPECT_FALSE(Gui::Selection().hasPreselection());
     EXPECT_FALSE(Gui::Selection().hasSelection(_docName.c_str(), Gui::ResolveMode::NoResolve));
+}
+
+TEST_F(SelectionTest, addingGateSignalsNewGate)
+{
+    std::vector<const Gui::SelectionGate*> signaled;
+    fastsignals::scoped_connection conn = Gui::Selection().signalSelectionGateChanged.connect(
+        [&signaled](const Gui::SelectionGate* gate) { signaled.push_back(gate); }
+    );
+
+    auto* gate = new ObjectNameGate(_allowedObject->getNameInDocument());
+    Gui::Selection().addSelectionGate(gate, Gui::ResolveMode::NoResolve);
+
+    ASSERT_EQ(signaled.size(), 1U);
+    EXPECT_EQ(signaled.front(), gate);
+}
+
+TEST_F(SelectionTest, replacingGateSignalsOnlyOnce)
+{
+    Gui::Selection().addSelectionGate(
+        new ObjectNameGate(_allowedObject->getNameInDocument()),
+        Gui::ResolveMode::NoResolve
+    );
+
+    std::vector<const Gui::SelectionGate*> signaled;
+    fastsignals::scoped_connection conn = Gui::Selection().signalSelectionGateChanged.connect(
+        [&signaled](const Gui::SelectionGate* gate) { signaled.push_back(gate); }
+    );
+
+    auto* replacement = new ObjectNameGate(_rejectedObject->getNameInDocument());
+    Gui::Selection().addSelectionGate(replacement, Gui::ResolveMode::NoResolve);
+
+    // No intermediate nullptr notification for the replaced gate
+    ASSERT_EQ(signaled.size(), 1U);
+    EXPECT_EQ(signaled.front(), replacement);
+    EXPECT_EQ(Gui::Selection().getSelectionGate(nullptr), replacement);
+}
+
+TEST_F(SelectionTest, removingGateSignalsNullptr)
+{
+    Gui::Selection().addSelectionGate(
+        new ObjectNameGate(_allowedObject->getNameInDocument()),
+        Gui::ResolveMode::NoResolve
+    );
+
+    std::vector<const Gui::SelectionGate*> signaled;
+    fastsignals::scoped_connection conn = Gui::Selection().signalSelectionGateChanged.connect(
+        [&signaled](const Gui::SelectionGate* gate) { signaled.push_back(gate); }
+    );
+
+    Gui::Selection().rmvSelectionGate();
+
+    ASSERT_EQ(signaled.size(), 1U);
+    EXPECT_EQ(signaled.front(), nullptr);
+    EXPECT_FALSE(Gui::Selection().hasSelectionGate(_doc));
+}
+
+TEST_F(SelectionTest, removingWithoutGateDoesNotSignal)
+{
+    ASSERT_FALSE(Gui::Selection().hasSelectionGate(_doc));
+
+    int signalCount = 0;
+    fastsignals::scoped_connection conn = Gui::Selection().signalSelectionGateChanged.connect(
+        [&signalCount](const Gui::SelectionGate*) { ++signalCount; }
+    );
+
+    Gui::Selection().rmvSelectionGate();
+
+    EXPECT_EQ(signalCount, 0);
 }
 
 TEST(SelectionPickPolicyTest, canFinalizeSinglePickWhenNoGateIsInstalled)
