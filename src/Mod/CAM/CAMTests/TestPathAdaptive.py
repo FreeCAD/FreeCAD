@@ -471,6 +471,51 @@ class TestPathAdaptive(PathTestBase):
 
         self.assertGreater(total_cleared, 0.0)
 
+    def test_stock_of_separate_pieces(self):
+        """A stock of separate pieces, such as a pair of soft jaws: each piece is stock, so a face
+        on each is cleared, not only on the piece whose outline was taken."""
+        doc = FreeCAD.newDocument("TestAdaptivePieces")
+        try:
+            gap = FreeCAD.Vector(0, 40, 0)
+            pieces = doc.addObject("Part::Feature", "Pieces")
+            pieces.Shape = Part.makeCompound(
+                [Part.makeBox(20, 10, 10), Part.makeBox(20, 10, 10, gap)]
+            )
+            doc.recompute()
+            job = PathJob.Create("Job", [pieces], None)
+            adaptive = PathAdaptive.Create("Adaptive", parentJob=job)
+            tc = PathToolController.Create(name="TC: 3mm Endmill")
+            job.Proxy.addToolController(tc)
+            tc.Tool.Diameter = 3.0
+            adaptive.ToolController = tc
+            model = job.Model.Group[0]
+            tops = [
+                "Face%d" % (i + 1)
+                for i, face in enumerate(model.Shape.Faces)
+                if abs(face.BoundBox.ZMin - 10) < 1e-6 and abs(face.BoundBox.ZMax - 10) < 1e-6
+            ]
+            self.assertEqual(len(tops), 2)
+            adaptive.Base = [(model, tops)]
+            adaptive.FinishingProfile = False
+            setDepthsAndHeights(adaptive, 12, 10)
+            corner = FreeCAD.Vector(-2, -2, 0)
+            job.Stock.Shape = Part.makeCompound(
+                [Part.makeBox(24, 14, 12, corner), Part.makeBox(24, 14, 12, corner + gap)]
+            )
+            _addViewProvider(adaptive)
+            # NOTE: Do NOT recompute entire doc, which will undo our stock change!
+            adaptive.recompute()
+
+            ys = [
+                c.Parameters["Y"]
+                for c in adaptive.Path.Commands
+                if c.Name in Constants.GCODE_MOVE_STRAIGHT and "Y" in c.Parameters
+            ]
+            self.assertTrue([y for y in ys if y < 20], "Nothing cut on the first piece")
+            self.assertTrue([y for y in ys if y > 30], "Nothing cut on the second piece")
+        finally:
+            FreeCAD.closeDocument(doc.Name)
+
     def testProfilingInside(self):
         """testProfilingInside() Test C++ Adaptive2d profiling inside a rectangle."""
         # Create geometry
