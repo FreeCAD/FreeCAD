@@ -909,13 +909,13 @@ class ObjectOp:
 
         # A new operation adopts the work plane of the one before it, the way
         # it adopts that operation's tool controller. A job machining one
-        # tilted face should not need the frame assigned per operation.
-        if hasattr(obj, "Workplane"):
-            for op in PathUtils.getOperations(job)[-2::-1]:
-                previous = getattr(op, "Workplane", None)
-                if previous is not None:
-                    obj.Workplane = previous
-                    break
+        # tilted face should not need the frame assigned per operation. That
+        # is the operation just before it, a dressup's own: one in the Job's
+        # frame, or with no plane at all, leaves the new one in the Job's frame,
+        # not reaching back past it for a plane further up the list.
+        group = PathUtils.getOperations(job)
+        if hasattr(obj, "Workplane") and len(group) > 1:
+            obj.Workplane = PathUtil.workplaneObjectForOp(group[-2])
 
         if FeatureDepths & features:
             if self.applyExpression(obj, "StartDepth", job.SetupSheet.StartDepthExpression):

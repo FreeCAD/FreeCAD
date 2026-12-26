@@ -23,6 +23,7 @@ operations' base geometry and the work planes keep to the part."""
 
 import FreeCAD
 
+import Path.Dressup.Boundary as PathDressupBoundary
 import Path.Main.Job as PathJob
 import Path.Main.Workplane as PathWorkplane
 import Path.Op.Custom as PathCustom
@@ -117,6 +118,24 @@ class TestPathJobModelLinks(PathTestUtils.PathTestBase):
         self.assertIn(text, carried)
         self.assertNotIn(attached, carried)
         self.assertNotIn(self._model(), carried)
+
+    def test04_new_op_takes_the_plane_of_the_one_before(self):
+        """A new operation takes the work plane of the one just before it, a dressup's own, none
+        if it has none."""
+        plane = PathWorkplane.createWorkplane(self.job, placement=FreeCAD.Placement())
+        first = self._op("First")
+        first.Workplane = plane
+        second = self._op("Second")
+        self.assertIs(second.Workplane, plane)
+        # a Custom op has no heights, and the dressup reads them
+        for height in ("SafeHeight", "ClearanceHeight"):
+            second.addProperty("App::PropertyDistance", height, "Test", "")
+        PathDressupBoundary.Create(second)
+        third = self._op("Third")
+        self.assertIs(third.Workplane, plane)
+        self.job.Proxy.addOperation(self.doc.addObject("Path::Feature", "Stop"))
+        fourth = self._op("Fourth")
+        self.assertIsNone(fourth.Workplane)
 
     def test05_scaled_model_keeps_what_is_made_from_it(self):
         """The model scaled: what is attached to it, by its own frame or a face, and what is set
