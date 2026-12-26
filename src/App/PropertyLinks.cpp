@@ -3830,8 +3830,20 @@ void PropertyLinkBase::breakLinks(App::DocumentObject* link,
                                   const std::vector<App::DocumentObject*>& objs,
                                   bool clear)
 {
+    // breakLinks can delete objects, iterate by ID so we know what is deleted.
+    std::vector<long> ids;
+    ids.reserve(objs.size());
+    for (auto* obj : objs) {
+        ids.push_back(obj->getID());
+    }
+
+    auto* doc = link->getDocument();
     std::vector<Property*> props;
-    for (auto obj : objs) {
+    for (auto id : ids) {
+        auto* obj = doc->getObjectByID(id);
+        if (!obj) {
+            continue;
+        }
         props.clear();
         obj->getPropertyList(props);
         for (auto prop : props) {
