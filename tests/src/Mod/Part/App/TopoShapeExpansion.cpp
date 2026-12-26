@@ -36,6 +36,8 @@
 #include <Geom_BezierSurface.hxx>
 #include <Geom_BSplineCurve.hxx>
 #include <gp_Pln.hxx>
+#include <gp.hxx>
+#include <gp_Circ.hxx>
 #include <ShapeFix_Wireframe.hxx>
 #include <ShapeBuild_ReShape.hxx>
 #include <TopExp_Explorer.hxx>
@@ -1966,6 +1968,66 @@ TEST_F(TopoShapeExpansionTest, makeElementLoftRejectsCoincidentProfiles)  // NOL
         (new TopoShape())->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::notRuled),
         Base::CADKernelError
     );
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementLoftOpenProfiles)
+{
+    // Arrange
+    auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(5.0, 0.0, 0.0)).Edge();
+    auto edge2 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 10.0), gp_Pnt(5.0, 0.0, 10.0)).Edge();
+    std::vector<TopoShape> shapes = {TopoShape {edge1, 1L}, TopoShape {edge2, 2L}};
+    TopoShape loft;
+
+    // Act
+    loft.makeElementLoft(shapes, IsSolid::notSolid, IsRuled::ruled);
+
+    // Assert
+    EXPECT_NEAR(getArea(loft.getShape()), 50.0, 1e-6);
+}
+
+TEST_F(TopoShapeExpansionTest, classifyProfileVertex)
+{
+    TopoShape vertex {BRepBuilderAPI_MakeVertex(gp_Pnt(1.0, 2.0, 3.0)).Vertex()};
+
+    EXPECT_EQ(classifyProfile(vertex), ProfileKind::Vertex);
+}
+
+TEST_F(TopoShapeExpansionTest, classifyProfileOpenEdgeAndWire)
+{
+    auto edge = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge();
+    auto wire = BRepBuilderAPI_MakeWire(edge).Wire();
+
+    EXPECT_EQ(classifyProfile(TopoShape {edge}), ProfileKind::OpenWire);
+    EXPECT_EQ(classifyProfile(TopoShape {wire}), ProfileKind::OpenWire);
+}
+
+TEST_F(TopoShapeExpansionTest, classifyProfileClosedEdgeAndWire)
+{
+    auto circle = BRepBuilderAPI_MakeEdge(gp_Circ(gp::XOY(), 1.0)).Edge();
+    auto [face, wire, edge1, edge2, edge3, edge4] = CreateRectFace();
+
+    EXPECT_EQ(classifyProfile(TopoShape {circle}), ProfileKind::ClosedWire);
+    EXPECT_EQ(classifyProfile(TopoShape {wire}), ProfileKind::ClosedWire);
+}
+
+TEST_F(TopoShapeExpansionTest, classifyProfileFaceUsesOuterWire)
+{
+    auto [face, outerWire, innerWire] = CreateFaceWithRoundHole(4.0F, 4.0F, 1.0F);
+
+    EXPECT_EQ(classifyProfile(TopoShape {face}), ProfileKind::ClosedWire);
+}
+
+TEST_F(TopoShapeExpansionTest, classifyProfileUnusableShapes)
+{
+    auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(1.0, 0.0, 0.0)).Edge();
+    auto edge2 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 5.0, 0.0), gp_Pnt(1.0, 5.0, 0.0)).Edge();
+    TopoShape disconnectedEdges;
+    disconnectedEdges.makeElementCompound({TopoShape {edge1}, TopoShape {edge2}});
+    TopoShape box {BRepPrimAPI_MakeBox(1.0, 1.0, 1.0).Shape()};
+
+    EXPECT_EQ(classifyProfile(TopoShape {}), ProfileKind::Unusable);
+    EXPECT_EQ(classifyProfile(disconnectedEdges), ProfileKind::Unusable);
+    EXPECT_EQ(classifyProfile(box), ProfileKind::Unusable);
 }
 
 TEST_F(TopoShapeExpansionTest, makeElementPipeShell)
