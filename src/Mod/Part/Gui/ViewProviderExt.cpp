@@ -559,10 +559,10 @@ std::vector<std::string> ViewProviderPartExt::getDisplayModes() const
     std::vector<std::string> StrList = ViewProviderGeometryObject::getDisplayModes();
 
     // add your own modes
-    StrList.emplace_back("Flat Lines");
-    StrList.emplace_back("Shaded");
-    StrList.emplace_back("Wireframe");
-    StrList.emplace_back("Points");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Flat Lines"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Shaded"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Wireframe"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Points"));
 
     return StrList;
 }
