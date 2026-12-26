@@ -93,6 +93,7 @@ public:
     void drawBackground(QPainter* painter, const QRectF& rect) override;
 
     QGSPage* getScene() { return m_scene; }
+    void detachPreferences();
 
     void startBalloonPlacing(TechDraw::DrawView* parent);
     void cancelBalloonPlacing();
