@@ -31,6 +31,7 @@
 #include <Mod/Part/App/TopoShapePy.h>
 
 #include "DocumentPy.h"
+#include "SimUnits.h"
 // inclusion of the generated files (generated out of CAMSimPy.xml)
 #include "CAMSimPy.h"
 #include "CAMSimPy.cpp"
@@ -73,23 +74,25 @@ PyObject* CAMSimPy::ResetSimulation(PyObject* args)
 
 PyObject* CAMSimPy::BeginSimulation(PyObject* args, PyObject* kwds)
 {
-    static const std::array<const char*, 3> kwlist {"stock", "resolution", nullptr};
+    static const std::array<const char*, 4> kwlist {"stock", "resolution", "detail", nullptr};
     PyObject* pObjStock;
     float resolution;
+    float detail = 0;
     if (!Base::Wrapped_ParseTupleAndKeywords(
             args,
             kwds,
-            "O!f",
+            "O!f|f",
             kwlist,
             &(Part::TopoShapePy::Type),
             &pObjStock,
-            &resolution
+            &resolution,
+            &detail
         )) {
         return nullptr;
     }
     CAMSim* sim = getCAMSimPtr();
     const Part::TopoShape& stock = *static_cast<Part::TopoShapePy*>(pObjStock)->getTopoShapePtr();
-    sim->BeginSimulation(stock, resolution);
+    sim->BeginSimulation(stock, resolution, detail);
     Py_IncRef(Py_None);
     return Py_None;
 }
@@ -135,21 +138,27 @@ bool ParseFloatList(PyObject* obj, const char* what, std::vector<float>& out)
 
 PyObject* CAMSimPy::AddTool(PyObject* args, PyObject* kwds)
 {
-    static const std::array<const char*, 5>
-        kwlist {"shape", "toolnumber", "diameter", "resolution", nullptr};
+    static const std::array<const char*, 8>
+        kwlist {"shape", "toolnumber", "diameter", "resolution", "name", "spins", "toothed", nullptr};
     PyObject* pObjToolShape;
     int toolNumber;
     float resolution;
     float diameter;
+    const char* name = "";
+    int spins = 1;
+    int toothed = 0;
     if (!Base::Wrapped_ParseTupleAndKeywords(
             args,
             kwds,
-            "Oiff",
+            "Oiff|spp",
             kwlist,
             &pObjToolShape,
             &toolNumber,
             &diameter,
-            &resolution
+            &resolution,
+            &name,
+            &spins,
+            &toothed
         )) {
         return nullptr;
     }
@@ -162,10 +171,8 @@ PyObject* CAMSimPy::AddTool(PyObject* args, PyObject* kwds)
     }
 
     CAMSim* sim = getCAMSimPtr();
-    sim->addTool(toolProfile, toolNumber, diameter, resolution);
-
-    Py_INCREF(Py_None);
-    return Py_None;
+    sim->addTool(toolProfile, toolNumber, diameter, resolution, name, spins != 0, toothed != 0);
+    Py_Return;
 }
 
 PyObject* CAMSimPy::SetBaseShape(PyObject* args, PyObject* kwds)
@@ -196,15 +203,78 @@ PyObject* CAMSimPy::SetBaseShape(PyObject* args, PyObject* kwds)
     return Py_None;
 }
 
+PyObject* CAMSimPy::SetUnits(PyObject* args)
+{
+    const char* units = "";
+    if (!PyArg_ParseTuple(args, "s", &units)) {
+        return nullptr;
+    }
+    const std::string name = units;
+    if (name == "metric") {
+        simUnits() = SimUnits::Metric;
+    }
+    else if (name == "imperial") {
+        simUnits() = SimUnits::Imperial;
+    }
+    else if (name.empty()) {
+        simUnits() = SimUnits::Schema;
+    }
+    else {
+        PyErr_SetString(PyExc_ValueError, "units are \"metric\", \"imperial\" or \"\"");
+        return nullptr;
+    }
+    Py_Return;
+}
+
+PyObject* CAMSimPy::SetMachineRates(PyObject* args)
+{
+    float feed = 0;
+    float rpm = 0;
+    if (!PyArg_ParseTuple(args, "ff", &feed, &rpm)) {
+        return nullptr;
+    }
+    DlgCAMSimulator::instance()->setMachineRates(feed, rpm);
+    Py_Return;
+}
+
+PyObject* CAMSimPy::PlannedRays(PyObject* args)
+{
+    if (!PyArg_ParseTuple(args, "")) {
+        return nullptr;
+    }
+    float spacing = 0;
+    float closest = 0;
+    int coarsened = 0;
+    if (!DlgCAMSimulator::instance()->plannedRays(spacing, closest, coarsened)) {
+        Py_Return;
+    }
+    return Py_BuildValue("(ffi)", spacing, closest, coarsened);
+}
+
 PyObject* CAMSimPy::AddCommand(PyObject* args)
 {
     PyObject* pObjCmd;
-    if (!PyArg_ParseTuple(args, "O!", &(Path::CommandPy::Type), &pObjCmd)) {
+    // false: not listed at all, as the simulator's own feed lines
+    int listed = 1;
+    // the command as the program writes it, from the Job's zero
+    PyObject* pObjProgram = nullptr;
+    if (!PyArg_ParseTuple(
+            args,
+            "O!|pO!",
+            &(Path::CommandPy::Type),
+            &pObjCmd,
+            &listed,
+            &(Path::CommandPy::Type),
+            &pObjProgram
+        )) {
         return nullptr;
     }
     CAMSim* sim = getCAMSimPtr();
     Path::Command* cmd = static_cast<Path::CommandPy*>(pObjCmd)->getCommandPtr();
-    sim->AddCommand(cmd);
+    Path::Command* program = pObjProgram != nullptr
+        ? static_cast<Path::CommandPy*>(pObjProgram)->getCommandPtr()
+        : nullptr;
+    sim->AddCommand(cmd, listed != 0, program);
 
     Py_INCREF(Py_None);
     return Py_None;
@@ -213,13 +283,13 @@ PyObject* CAMSimPy::AddCommand(PyObject* args)
 PyObject* CAMSimPy::BeginOperation(PyObject* args)
 {
     const char* name;
-    if (!PyArg_ParseTuple(args, "s", &name)) {
+    int next = 0;
+    int roughing = 0;
+    if (!PyArg_ParseTuple(args, "s|ip", &name, &next, &roughing)) {
         return nullptr;
     }
-    getCAMSimPtr()->BeginOperation(name);
-
-    Py_INCREF(Py_None);
-    return Py_None;
+    DlgCAMSimulator::instance()->beginOperation(name, next, roughing != 0);
+    Py_Return;
 }
 
 PyObject* CAMSimPy::SetFrame(PyObject* args)
@@ -228,15 +298,19 @@ PyObject* CAMSimPy::SetFrame(PyObject* args)
     PyObject* pObjPose = nullptr;
     float indexRate = 0;
     PyObject* pObjAngles = nullptr;
+    // the frame as the program writes it, measured from the Job's zero
+    PyObject* pObjProgram = nullptr;
     if (!PyArg_ParseTuple(
             args,
-            "O!|O!fO",
+            "O!|O!fOO!",
             &(Base::PlacementPy::Type),
             &pObjPlacement,
             &(Base::RotationPy::Type),
             &pObjPose,
             &indexRate,
-            &pObjAngles
+            &pObjAngles,
+            &(Base::PlacementPy::Type),
+            &pObjProgram
         )) {
         return nullptr;
     }
@@ -252,11 +326,23 @@ PyObject* CAMSimPy::SetFrame(PyObject* args)
         *static_cast<Base::PlacementPy*>(pObjPlacement)->getPlacementPtr(),
         pose,
         indexRate,
-        angles
+        angles,
+        pObjProgram != nullptr ? *static_cast<Base::PlacementPy*>(pObjProgram)->getPlacementPtr()
+                               : Base::Placement()
     );
+    Py_Return;
+}
 
-    Py_INCREF(Py_None);
-    return Py_None;
+PyObject* CAMSimPy::SetWorkZero(PyObject* args)
+{
+    PyObject* pObjPlacement;
+    if (!PyArg_ParseTuple(args, "O!", &(Base::PlacementPy::Type), &pObjPlacement)) {
+        return nullptr;
+    }
+    DlgCAMSimulator::instance()->setWorkZero(
+        *static_cast<Base::PlacementPy*>(pObjPlacement)->getPlacementPtr()
+    );
+    Py_Return;
 }
 
 PyObject* CAMSimPy::SetRotaryAxes(PyObject* args)
