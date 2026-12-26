@@ -678,6 +678,30 @@ class PartTestRuledSurface(unittest.TestCase):
         # each face stands on its own edge: 10 x 5 and 20 x 5
         self.assertEqual(sorted(round(f.Area) for f in ruled.Shape.Faces), [50, 100])
 
+    def testRuledSurfaceFromClosedArcChains(self):
+        def arcs(z):
+            circle = Part.Circle(FreeCAD.Vector(0, 0, z), FreeCAD.Vector(0, 0, 1), 10)
+            return [
+                Part.ArcOfCircle(circle, 0, math.pi).toShape(),
+                Part.ArcOfCircle(circle, math.pi, 2 * math.pi).toShape(),
+            ]
+
+        # the circles run in opposite directions and one is stored out of walking order
+        lower = arcs(0)
+        upper = [e.reversed() for e in arcs(5)]
+        fea1 = self.Doc.addObject("Part::Feature")
+        fea2 = self.Doc.addObject("Part::Feature")
+        fea1.Shape = Part.Compound(lower)
+        fea2.Shape = Part.Compound(upper)
+        ruled = self.Doc.addObject("Part::RuledSurface")
+        ruled.Curve1 = (fea1, ["Edge1", "Edge2"])
+        ruled.Curve2 = (fea2, ["Edge1", "Edge2"])
+        self.Doc.recompute()
+
+        self.assertTrue(ruled.Shape.isValid())
+        self.assertEqual(len(ruled.Shape.Faces), 2)
+        self.assertAlmostEqual(ruled.Shape.Area, 2 * math.pi * 10 * 5, places=5)
+
     def testRuledSurfaceStoredEdgePairing(self):
         def chain(z):
             pts = [FreeCAD.Vector(0, 0, z), FreeCAD.Vector(10, 0, z), FreeCAD.Vector(10, 20, z)]
