@@ -92,6 +92,18 @@ LoftWidget::~LoftWidget()
     delete d;
 }
 
+#include <TopoDS_Edge.hxx>
+
+bool EdgeClosed(const TopoDS_Edge& edge)
+{
+    if (edge.IsNull()) {
+        return false;
+    }
+    TopoDS_Vertex vFirst = TopExp::FirstVertex(edge);
+    TopoDS_Vertex vLast = TopExp::LastVertex(edge);
+    return !vFirst.IsNull() && !vLast.IsNull() && vFirst.IsSame(vLast);
+}
+
 void LoftWidget::findShapes()
 {
     App::Document* activeDoc = App::GetApplication().getActiveDocument();
@@ -123,13 +135,14 @@ void LoftWidget::findShapes()
         for (; xp.More() && wireCount <= 1; xp.Next(), wireCount++) {
             if (!BRep_Tool::IsClosed(TopoDS::Wire(xp.Current()))) {
                 allClosed = false;
-                break;
             }
         }
-        if (wireCount == 1 && allClosed) {
+        //        if (wireCount == 1 && allClosed) {
+        if (wireCount == 1) {
             viable = true;
         }
-        else if (!wireCount) {
+
+        if (!viable) {
             int vertexCount = 0;
             TopExp_Explorer xp(shape, TopAbs_VERTEX);
             for (; xp.More() && vertexCount <= 1; xp.Next(), vertexCount++)
@@ -139,13 +152,34 @@ void LoftWidget::findShapes()
             }
         }
 
+        if (!viable) {
+            TopExp_Explorer xp2(shape, TopAbs_EDGE);
+            allClosed = true;
+            for (; xp2.More() && wireCount <= 1; xp2.Next(), wireCount++) {
+                if (!EdgeClosed(TopoDS::Edge(xp2.Current()))) {
+                    //                if (!BRep_Tool::IsClosed(TopoDS::Edge(xp2.Current()))) {
+                    allClosed = false;
+                }
+            }
+            if (wireCount == 1) {
+                viable = true;
+            }
+        }
+
+
         if (viable) {
+            int tpe = 0;
+            if (wireCount) {
+                tpe = (allClosed) ? 2 : 1;
+            }
+
             QString label = QString::fromUtf8(obj->Label.getValue());
             QString name = QString::fromUtf8(obj->getNameInDocument());
             QTreeWidgetItem* child = new QTreeWidgetItem();
             child->setText(0, label);
             child->setToolTip(0, label);
             child->setData(0, Qt::UserRole, name);
+            child->setData(1, Qt::UserRole, tpe);
             Gui::ViewProvider* vp = activeGui->getViewProvider(obj);
             if (vp) {
                 child->setIcon(0, vp->getIcon());
@@ -252,6 +286,50 @@ void LoftWidget::onCurrentItemChanged(QTreeWidgetItem* current, QTreeWidgetItem*
             d->document.c_str(),
             (const char*)current->data(0, Qt::UserRole).toByteArray()
         );
+    }
+    setEnable();
+}
+
+int LoftWidget::selectType()
+{
+    int count = d->ui.selector->selectedTreeWidget()->topLevelItemCount();
+
+    if (!count) {
+        return 0;
+    }
+
+    for (int i = 0; i < count; i++) {
+        QTreeWidgetItem* child = d->ui.selector->selectedTreeWidget()->topLevelItem(i);
+        int tpe = child->data(1, Qt::UserRole).toInt();
+        if (tpe) {
+            return tpe;
+        }
+    }
+    return 0;
+}
+
+void LoftWidget::setEnable()
+{
+    int tpe = selectType();
+    int count = d->ui.selector->availableTreeWidget()->topLevelItemCount();
+
+    if (!tpe) {
+        for (int i = 0; i < count; i++) {
+            QTreeWidgetItem* child = d->ui.selector->availableTreeWidget()->topLevelItem(i);
+            child->setDisabled(false);
+        }
+    }
+    else {
+        for (int i = 0; i < count; i++) {
+            QTreeWidgetItem* child = d->ui.selector->availableTreeWidget()->topLevelItem(i);
+            int ctpe = child->data(1, Qt::UserRole).toInt();
+            if (!ctpe || ctpe == tpe) {
+                child->setDisabled(false);
+            }
+            else {
+                child->setDisabled(true);
+            }
+        }
     }
 }
 
