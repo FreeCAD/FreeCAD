@@ -420,6 +420,41 @@ class CreateBody(unittest.TestCase):
 #       FreeCAD.closeDocument("SketchGuiTest")
 
 
+class TestDatumAttachedToOtherBody(unittest.TestCase):
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("PartDesignTestDatumAttachedToOtherBody")
+
+    def tearDown(self):
+        FreeCAD.closeDocument(self.Doc.Name)
+
+    def testDependentCopyOfFaceInOtherBody(self):
+        other = self.Doc.addObject("PartDesign::Body", "Other")
+        box = other.newObject("PartDesign::AdditiveBox", "Box")
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        datum = body.newObject("PartDesign::Plane", "DatumPlane")
+        datum.AttachmentSupport = [(other, "Box.Face6")]
+        datum.MapMode = "FlatFace"
+        self.Doc.recompute()
+
+        def chooseDependentCopy():
+            dialog = QApplication.activeModalWidget()
+            if dialog is None:
+                QtCore.QTimer.singleShot(0, chooseDependentCopy)
+                return
+            dialog.findChild(QtGui.QRadioButton, "radioDependent").setChecked(True)
+            dialog.accept()
+
+        Gui.getDocument(self.Doc.Name).setEdit(datum.Name)
+        QtCore.QTimer.singleShot(0, chooseDependentCopy)
+        QtCore.QTimer.singleShot(500, CallableRecordDialog())
+        Gui.Control.activeTaskDialog().accept()
+
+        copy = datum.AttachmentSupport[0][0]
+        self.assertIn(copy, body.Group)
+        self.assertEqual(copy.Support, [(box, ("Face6",))])
+        self.assertAlmostEqual(datum.Placement.Base.z, 10)
+
+
 class TestShapeBinder(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignTestShapeBinder")
