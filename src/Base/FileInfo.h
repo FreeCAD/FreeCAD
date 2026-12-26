@@ -189,6 +189,9 @@ public:
     static const std::string& getTempPath();
     /// Convert from filesystem path to string
     static std::string pathToString(const std::filesystem::path& path);
+    /// Convert a directory to a string ending with a separator, so callers may append file names
+    /// to it directly. A separator is added only where missing, an empty path stays empty.
+    static std::string directoryToString(const std::filesystem::path& path);
     /// Convert from string to filesystem path
     static std::filesystem::path stringToPath(const std::string& str);
     /** Reduce an archive entry name to a path that cannot escape the extraction directory.
