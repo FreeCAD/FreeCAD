@@ -41,8 +41,6 @@ import Part
 
 from draftutils import params
 
-MAXLOOP = 10  # the max number of loop before abort
-
 # WARNING: in this module, faces are lists whose first item is the actual OCC face, the
 # other items being additional information such as color, etc.
 
@@ -564,9 +562,10 @@ class Renderer:
             self.reorient()
             if DEBUG:
                 print("Done reorientation")
-        faces = self.faces[:]
+        faces = [f for f in self.faces if f]
         if DEBUG:
             print("sorting ", len(self.faces), " faces")
+        done = []
         sfaces = []
         loopcount = 0
         notfoundstack = 0
@@ -590,6 +589,8 @@ class Renderer:
                     notfoundstack = 0
             else:
                 # either there is no stack, or no more face can be compared
+                done.extend(sfaces)
+                sfaces = []
                 # find a root, 2 faces that can be compared
                 if DEBUG:
                     print("using unordered stack, notfound = ", notfoundstack)
@@ -625,16 +626,13 @@ class Renderer:
                         if f2 in faces:
                             faces.remove(f2)
                 else:
-                    # nothing found, move the face to the end of the pile
+                    # nothing found, its position doesn't matter
                     if f1 in faces:
                         faces.remove(f1)
-                        faces.append(f1)
+                        sfaces.append(f1)
             loopcount += 1
-            if loopcount == MAXLOOP * len(self.faces):
-                if DEBUG:
-                    print("Too many loops, aborting.")
-                break
 
+        sfaces = done + sfaces
         if DEBUG:
             print(
                 "done Z sorting. ",
