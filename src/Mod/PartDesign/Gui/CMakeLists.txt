@@ -1,10 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
-include_directories(
-    SYSTEM
-    ${nlohmann_json_INCLUDE_DIRS}
-)
-
 generate_from_py(ViewProvider)
 
 
@@ -272,7 +267,7 @@ target_include_directories(
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_CURRENT_BINARY_DIR}
 )
-target_link_libraries(PartDesignGui ${PartDesignGui_LIBS})
+target_link_libraries(PartDesignGui PUBLIC ${PartDesignGui_LIBS} PRIVATE nlohmann_json::nlohmann_json)
 target_compile_warn_error(PartDesignGui)
 
 SET_BIN_DIR(PartDesignGui)
