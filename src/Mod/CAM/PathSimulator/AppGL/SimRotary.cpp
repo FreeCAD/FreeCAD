@@ -540,19 +540,29 @@ float SimRotary::IndexAngles(const MillPathSegment* p, float s, std::vector<floa
 
 bool SimRotary::IndexAnglesAtStep(const MillPathSegment* p, int step, std::vector<float>& angles) const
 {
-    if (!HasAxisAngles(p) || p->rotaryTime <= 0) {
-        return false;
-    }
-    const float t = StepFraction(p, step);
-    IndexAngles(p, t * p->duration, &angles);
-    return true;
+    return HasAxisAngles(p) && p->rotaryTime > 0 && AnglesAt(p, StepFraction(p, step), angles);
 }
 
-void SimRotary::AxesRotation(quat rot, const std::vector<float>& angles, bool head) const
+bool SimRotary::AnglesAt(const MillPathSegment* p, float t, std::vector<float>& angles) const
+{
+    const size_t n = mAxes.size();
+    if (HasAxisAngles(p)) {
+        IndexAngles(p, t * p->duration, &angles);
+        return angles.size() == n;
+    }
+    if (p->angFrom.size() == n && p->angTo.size() == n) {
+        angles = InterpolateAngles(p, t);
+        return true;
+    }
+    angles = mFrames[p->frameTo].angles;
+    return angles.size() == n;
+}
+
+void SimRotary::AxesRotation(quat rot, const std::vector<float>& angles, bool head, size_t firstAxis) const
 {
     // The first axis is applied first, as the post processor composes them.
     quat_identity(rot);
-    for (size_t k = 0; k < mAxes.size() && k < angles.size(); k++) {
+    for (size_t k = firstAxis; k < mAxes.size() && k < angles.size(); k++) {
         if (mAxes[k].head != head) {
             continue;
         }

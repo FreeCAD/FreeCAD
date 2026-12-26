@@ -191,6 +191,7 @@
         <file>gl_simulator/TablePose.png</file>
         <file>gl_simulator/NextOperation.png</file>
         <file>gl_simulator/PreviousOperation.png</file>
+        <file>gl_simulator/Axes.png</file>
         <file>preferences/Advanced.ui</file>
         <file>preferences/PathDressupHoldingTags.ui</file>
         <file>preferences/PathJob.ui</file>

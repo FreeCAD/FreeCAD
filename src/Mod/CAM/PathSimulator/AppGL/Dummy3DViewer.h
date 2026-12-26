@@ -23,6 +23,8 @@
 
 #include "TopoShapeViewProvider.h"
 #include <Gui/View3DInventorViewer.h>
+#include <Inventor/SbLinear.h>
+#include <Inventor/actions/SoGLRenderAction.h>
 
 namespace CAMSimulator
 {
@@ -39,6 +41,11 @@ public:
     void setBaseShape(const Part::TopoShape& shape);
     void setBaseVisible(bool b);
 
+    // FreeCAD's NaviCube: this viewer under the simulation handles its mouse events, and the
+    // simulation draws it with drawNaviCube() in its own GL context, which must be current
+    bool naviCubeShown() const;
+    void drawNaviCube();
+
 protected:
     void paintEvent(QPaintEvent* event) override;
 
@@ -48,6 +55,9 @@ public:
 private:
     TopoShapeViewProvider stockViewProvider;
     TopoShapeViewProvider baseViewProvider;
+
+    // draws the NaviCube in the simulation's GL context
+    SoGLRenderAction naviAction {SbViewportRegion()};
 };
 
 }  // namespace CAMSimulator
