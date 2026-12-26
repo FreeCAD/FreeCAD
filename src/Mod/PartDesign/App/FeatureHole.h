@@ -26,6 +26,7 @@
 #pragma once
 
 #include <optional>
+#include <App/PropertyGeo.h>
 #include <App/PropertyUnits.h>
 #include "nlohmann/json_fwd.hpp"
 #include "FeatureSketchBased.h"
@@ -81,6 +82,8 @@ public:
     App::PropertyEnumeration StartType;
     App::PropertyLength StartOffset;
     App::PropertyLinkSub StartReference;
+    // Persisted bore axis locations for the cosmetic thread overlay.
+    App::PropertyVectorList HoleLocations;
 
     enum BaseProfileTypeOptions
     {
@@ -201,8 +204,7 @@ private:
     static const char* ThreadClass_BSF_Enums[];
 
     static const double ThreadRunout[ThreadRunout_size][2];
-    // Populated during findHoles() and consumed by
-    // ViewProviderHole for cosmetic thread matching.
+    // Runtime cache of the bore axis locations, persisted via the HoleLocations property.
     mutable std::vector<gp_Pnt> _holeLocations;
 
     /* Counter-xxx */
