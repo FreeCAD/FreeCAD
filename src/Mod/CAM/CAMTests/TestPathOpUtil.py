@@ -26,7 +26,7 @@ import Path.Main.Workplane as PathWorkplane
 import Path.Op.Util as PathOpUtil
 import Path.Op.Custom as PathCustom
 import Path.Main.Job as PathJob
-import CAMTests.PathTestUtils as PathTestUtils
+from CAMTests import PathTestUtils
 import math
 import area
 
@@ -142,7 +142,7 @@ class TestPathOpUtil(PathTestUtils.PathTestBase):
     def _offsetWire(self, wire, base, offset, pos_compat, compat_flipped, tolerance=None):
         tolerance = tolerance if tolerance is not None else self.tolerance
         compat_wires = PathOpUtil.offsetWireCompat(wire, base, offset, None, tolerance)
-        pos_wires, neg_wires = PathOpUtil.offsetWire(wire, base, offset, tolerance)
+        pos_wires, neg_wires = PathOpUtil.offsetWire(wire, None, offset, tolerance)
 
         if compat_flipped:
             pos_wires = [Path.Geom.flipWire(w) for w in pos_wires]
@@ -437,7 +437,7 @@ class TestPathOpUtil(PathTestUtils.PathTestBase):
                     if lastAngle:
                         self.assertRoughly(+refAngle, lastAngle)
                 else:
-                    self.assertIsNone("%s: angle=%s" % (type(e.Curve), angle))
+                    self.assertIsNone(f"{type(e.Curve)}: angle={angle}")
                 lastAngle = angle
         self.assertTrue(PathOpUtil.isWireClockwise(wire))
 
