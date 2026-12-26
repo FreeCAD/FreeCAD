@@ -27,13 +27,7 @@
 
 import FreeCAD
 
-
-def _is_appimage() -> bool:
-    """Heuristic: AppImages run from a temporary mount."""
-    try:
-        return FreeCAD.getFreeCADExecutable().startswith("/tmp/")
-    except OSError:
-        return False
+import os
 
 
 class OpenSCADWorkbench(Workbench):
@@ -139,7 +133,7 @@ class OpenSCADWorkbench(Workbench):
                     )
                     + "\n"
                 )
-            elif _is_appimage():  # Heuristic for AppImages
+            elif os.environ.get("APPIMAGE"):
                 FreeCAD.Console.PrintMessage(
                     translate(
                         "OpenSCAD",
