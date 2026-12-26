@@ -535,6 +535,68 @@ class TestMeshGroups(unittest.TestCase):
             msg=f"expected: {expected_dict}\n\nresult: {result_dict}\n\n differ",
         )
 
+    def _material_mesh(self, groups):
+        from types import SimpleNamespace
+
+        # Some SMESH versions only keep one element type in an All group.
+        return SimpleNamespace(
+            Volumes=(11, 22, 33),
+            VolumeCount=3,
+            Groups=range(len(groups)),
+            GroupCount=len(groups),
+            getGroupName=lambda i: groups[i][0],
+            getGroupElementType=lambda i: groups[i][1],
+            getGroupElements=lambda i: groups[i][2],
+        )
+
+    def test_material_group_lookup(self):
+        import ObjectsFem
+        from femmesh import meshtools
+
+        a = ObjectsFem.makeMaterialSolid(self.document, "MatA")
+        b = ObjectsFem.makeMaterialSolid(self.document, "MatB")
+        materials = [{"Object": a}, {"Object": b}]
+        mesh = self._material_mesh(
+            [
+                (a.Name, "All", (11, 33)),
+                (b.Name, "All", (5, 22, 33)),
+                (a.Name + "_Volumes", "Volume", (11,)),
+                (a.Name + "_Nodes", "Node", (5, 6)),
+            ]
+        )
+        self.assertTrue(meshtools.get_femelement_sets_from_group_data(mesh, materials))
+        self.assertEqual(materials[0]["FEMElements"], (11,))
+        self.assertEqual(materials[1]["FEMElements"], (22, 33))
+        lookup = meshtools.get_femmesh_groupdata_sets_by_name
+        self.assertEqual(lookup(mesh, materials[0], "Node"), (5, 6))
+        self.assertEqual(lookup(mesh, materials[1], "Node"), ())
+
+        with self.subTest("ambiguous bare groups"):
+            groups = [(a.Name, "All", (11,)), (a.Name, "All", (22,))]
+            self.assertEqual(lookup(self._material_mesh(groups), materials[0], "Volume"), ())
+            groups.append((a.Name + "_Volumes", "Volume", (33,)))
+            self.assertEqual(lookup(self._material_mesh(groups), materials[0], "Volume"), (33,))
+
+    def test_invalid_material_groups_require_geometry_search(self):
+        import ObjectsFem
+        from femmesh import meshtools
+
+        a = ObjectsFem.makeMaterialSolid(self.document, "MatA")
+        b = ObjectsFem.makeMaterialSolid(self.document, "MatB")
+        # A repeated ID can hide a missing volume in the total element count.
+        for second in [(22,), (11, 22), (11, 22, 33), (22, 44)]:
+            with self.subTest(second=second):
+                mesh = self._material_mesh(
+                    [
+                        (a.Name + "_Volumes", "Volume", (11,)),
+                        (b.Name + "_Volumes", "Volume", second),
+                    ]
+                )
+                materials = [{"Object": a}, {"Object": b}]
+                self.assertFalse(meshtools.get_femelement_sets_from_group_data(mesh, materials))
+                for material in materials:
+                    self.assertNotIn("FEMElements", material)
+
     def test_delete_groups(self):
         """
         Adds a number of groups to FemMesh and deletes them
