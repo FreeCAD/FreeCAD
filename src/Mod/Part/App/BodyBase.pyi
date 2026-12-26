@@ -3,14 +3,7 @@
 from Base.Metadata import export
 from PartFeature import PartFeature
 
-@export(
-    Twin="BodyBase",
-    TwinPointer="BodyBase",
-    Include="Mod/Part/App/BodyBase.h",
-    Namespace="Part",
-    FatherInclude="Mod/Part/App/PartFeaturePy.h",
-    FatherNamespace="Part",
-)
+@export()
 class BodyBase(PartFeature):
     """
     Base class of all Body objects

@@ -7,12 +7,7 @@ from Base.Vector import Vector
 from TechDraw.DrawProjGroupItem import DrawProjGroupItem
 from TechDraw.DrawViewCollection import DrawViewCollection
 
-
-@export(
-    Include="Mod/TechDraw/App/DrawProjGroup.h",
-    Namespace="TechDraw",
-    FatherInclude="Mod/TechDraw/App/DrawViewCollectionPy.h",
-)
+@export()
 class DrawProjGroup(DrawViewCollection):
     """
     Feature for creating and manipulating Technical Drawing Projection Groups

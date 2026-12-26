@@ -3,12 +3,7 @@
 from Base.Metadata import export
 from DrawTemplate import DrawTemplate
 
-
-@export(
-    Include="Mod/TechDraw/App/DrawSVGTemplate.h",
-    Namespace="TechDraw",
-    FatherInclude="DrawTemplatePy.h",
-)
+@export()
 class DrawSVGTemplate(DrawTemplate):
     """
     Feature for creating and manipulating Technical Drawing SVG Templates

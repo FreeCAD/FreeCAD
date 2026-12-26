@@ -4,19 +4,12 @@ from typing import Any, Final, Sequence
 
 from Base.Metadata import constmethod, export
 from Base.Vector import Vector
-from Data import object
+from App.ComplexGeoData import ComplexGeoData
 
 @export(
-    Father="ComplexGeoDataPy",
     Twin="PointKernel",
-    TwinPointer="PointKernel",
-    Include="Mod/Points/App/Points.h",
-    Namespace="Points",
-    FatherInclude="App/ComplexGeoDataPy.h",
-    FatherNamespace="Data",
-    Constructor=True,
 )
-class Points(object):
+class Points(ComplexGeoData):
     """
     Points() -- Create an empty points object.
 
@@ -27,6 +20,7 @@ class Points(object):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     @constmethod
     def copy(self) -> Any:
         """Create a copy of this points object"""

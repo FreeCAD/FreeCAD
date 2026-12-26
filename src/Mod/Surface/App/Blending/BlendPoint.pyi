@@ -8,9 +8,6 @@ from Base.Metadata import constmethod, export
 from Base.Vector import Vector
 
 @export(
-    Include="Mod/Surface/App/Blending/BlendPoint.h",
-    Namespace="Surface",
-    Constructor=True,
     Delete=True,
 )
 class BlendPoint(PyObjectBase):
@@ -24,6 +21,7 @@ class BlendPoint(PyObjectBase):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     @constmethod
     def getSize(self) -> Any:
         """Return BlendPoint first derivative length."""

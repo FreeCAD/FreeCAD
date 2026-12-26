@@ -8,7 +8,6 @@ from typing import Final, overload
 @export(
     NumberProtocol=True,
     RichCompare=True,
-    Constructor=True,
     Delete=True,
 )
 class Unit(PyObjectBase):

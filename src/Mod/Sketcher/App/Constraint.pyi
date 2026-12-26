@@ -7,8 +7,6 @@ from Base.Persistence import Persistence
 from typing import Final, overload
 
 @export(
-    Include="Mod/Sketcher/App/Constraint.h",
-    Constructor=True,
     Delete=True,
 )
 class Constraint(Persistence):

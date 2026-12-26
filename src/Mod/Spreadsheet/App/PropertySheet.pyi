@@ -6,11 +6,7 @@ from typing import Any
 from Base.Metadata import constmethod, export, sequence_protocol
 from Base.Persistence import Persistence
 
-@export(
-    Include="Mod/Spreadsheet/App/PropertySheet.h",
-    Namespace="Spreadsheet",
-    Constructor=True,
-)
+@export()
 @sequence_protocol(
     mp_subscript="true",
 )
@@ -22,6 +18,7 @@ class PropertySheet(Persistence):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     @constmethod
     def keys(self) -> Any:
         """Get all cell names"""

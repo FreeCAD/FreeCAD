@@ -9,8 +9,6 @@ from Base.Placement import Placement
 from typing import Final, List, Union
 
 @export(
-    Include="Mod/Part/App/Geometry.h",
-    Constructor=True,
     Delete=True,
 )
 class Geometry(Persistence):
@@ -20,6 +18,8 @@ class Geometry(Persistence):
     - applying geometric transformations to objects, and
     - constructing objects by geometric transformation (including copying).
     """
+
+    def __init__(self) -> None: ...
 
     Tag: Final[str]
     """Gives the tag of the geometry as string."""

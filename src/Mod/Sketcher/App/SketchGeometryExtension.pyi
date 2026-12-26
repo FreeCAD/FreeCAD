@@ -4,13 +4,7 @@
 from Base.Metadata import export, constmethod
 from Part.App.GeometryExtension import GeometryExtension
 
-@export(
-    Name="SketchGeometryExtensionPy",
-    PythonName="Sketcher.SketchGeometryExtension",
-    Include="Mod/Sketcher/App/SketchGeometryExtension.h",
-    FatherInclude="Mod/Part/App/GeometryExtensionPy.h",
-    Constructor=True,
-)
+@export()
 class SketchGeometryExtension(GeometryExtension):
     """
     Describes a SketchGeometryExtension
@@ -18,6 +12,8 @@ class SketchGeometryExtension(GeometryExtension):
     Author: Abdullah Tahiri (abdullah.tahiri.yo@gmail.com)
     Licence: LGPL
     """
+
+    def __init__(self) -> None: ...
 
     Id: int = 0
     """Returns the Id of the SketchGeometryExtension."""

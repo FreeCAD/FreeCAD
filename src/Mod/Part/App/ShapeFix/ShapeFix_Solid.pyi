@@ -9,11 +9,7 @@ from Part.TopoShapeSolid import TopoShapeSolid
 
 @export(
     PythonName="Part.ShapeFix.Solid",
-    Twin="ShapeFix_Solid",
-    TwinPointer="ShapeFix_Solid",
     Include="ShapeFix_Solid.hxx",
-    FatherInclude="Mod/Part/App/ShapeFix/ShapeFix_RootPy.h",
-    Constructor=True,
 )
 class ShapeFix_Solid(ShapeFix_Root):
     """
@@ -22,6 +18,8 @@ class ShapeFix_Solid(ShapeFix_Root):
     Author: Werner Mayer (wmayer@users.sourceforge.net)
     Licence: LGPL
     """
+
+    def __init__(self) -> None: ...
 
     FixShellMode: bool = ...
     """Mode for applying fixes of ShapeFix_Shell"""

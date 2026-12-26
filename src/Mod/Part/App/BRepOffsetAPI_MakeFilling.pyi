@@ -9,9 +9,7 @@ from Part.App.TopoShapeFace import TopoShapeFace
 from typing import overload
 
 @export(
-    PythonName="Part.BRepOffsetAPI_MakeFilling",
     Include="BRepOffsetAPI_MakeFilling.hxx",
-    Constructor=True,
     Delete=True,
 )
 class BRepOffsetAPI_MakeFilling(PyObjectBase):
@@ -22,6 +20,7 @@ class BRepOffsetAPI_MakeFilling(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def setConstrParam(
         self,
         *,

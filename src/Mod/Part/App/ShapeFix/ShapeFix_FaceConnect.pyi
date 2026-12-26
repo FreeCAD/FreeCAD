@@ -9,7 +9,6 @@ from Part.TopoShapeShell import TopoShapeShell
 @export(
     PythonName="Part.ShapeFix.FaceConnect",
     Include="ShapeFix_FaceConnect.hxx",
-    Constructor=True,
     Delete=True,
 )
 class ShapeFix_FaceConnect(PyObjectBase):
@@ -20,6 +19,7 @@ class ShapeFix_FaceConnect(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def add(self, face1: TopoShapeFace, face2: TopoShapeFace, /) -> None:
         """
         add(face1, face2)
