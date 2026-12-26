@@ -336,6 +336,232 @@ class TestTransformOutsideBody(unittest.TestCase):
         self.assertEqual(guiDoc.getInEdit().Object, self.Body)
 
 
+class TestDressUpOutsideBody(unittest.TestCase):
+    def setUp(self):
+        self.Param = App.ParamGet("User parameter:BaseApp/Preferences/Mod/PartDesign/Preview")
+        self.ShowFinal = self.Param.GetBool("ShowFinal", False)
+        self.Param.SetBool("ShowFinal", False)
+        self.Doc = App.newDocument("TestDressUpOutsideBody")
+        self.Box = self.Doc.addObject("PartDesign::AdditiveBox", "Box")
+        self.Fillet = self.Doc.addObject("PartDesign::Fillet", "Fillet")
+        self.Fillet.Base = (self.Box, ["Edge1"])
+        self.Doc.recompute()
+        self.Box.ViewObject.Visibility = False
+        self.GuiDoc = Gui.getDocument(self.Doc.Name)
+
+    def tearDown(self):
+        self.GuiDoc.resetEdit()
+        App.closeDocument(self.Doc.Name)
+        self.Param.SetBool("ShowFinal", self.ShowFinal)
+
+    def openEdit(self):
+        self.assertTrue(self.GuiDoc.setEdit(self.Fillet.Name))
+        self.Button = Gui.getMainWindow().findChild(QtGui.QToolButton, "buttonRefSel")
+        self.assertIsNotNone(self.Button)
+
+    def visibility(self, *objects):
+        return [obj.ViewObject.Visibility for obj in objects]
+
+    def testToggleSelectionModeOutsideBody(self):
+        # Regression for issue #34989: toggling reference selection crashed without a Body
+        self.openEdit()
+        before = self.visibility(self.Fillet, self.Box)
+        self.Button.click()
+        self.assertTrue(self.Button.isChecked())
+        self.Button.click()
+        self.assertFalse(self.Button.isChecked())
+        self.assertEqual(self.visibility(self.Fillet, self.Box), before)
+
+    def testSelectionModeShowsBaseWithShowFinal(self):
+        # Without a BaseFeature, selection mode must show Base to pick from and then undo it
+        self.Param.SetBool("ShowFinal", True)
+        self.openEdit()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [True, False])
+        self.Button.click()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [False, True])
+        self.Button.click()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [True, False])
+
+    def testPreviewShowsBaseOutsideBody(self):
+        self.openEdit()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [False, True])
+
+    def testCloseRestoresVisibilityOutsideBody(self):
+        self.openEdit()
+        self.GuiDoc.resetEdit()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [True, False])
+
+    def testCloseInSelectionModeRestoresVisibilityOutsideBody(self):
+        self.openEdit()
+        self.Button.click()
+        self.GuiDoc.resetEdit()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [True, False])
+
+    def testCloseKeepsVisibleBaseVisible(self):
+        self.Box.ViewObject.Visibility = True
+        self.openEdit()
+        self.GuiDoc.resetEdit()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [True, True])
+
+    def testOkHidesBaseOutsideBody(self):
+        # OK keeps the PartDesign convention: the result is shown and its base is hidden
+        self.Box.ViewObject.Visibility = True
+        self.openEdit()
+        Gui.Control.activeTaskDialog().accept()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [True, False])
+
+    def testOkShowsHiddenResultOutsideBody(self):
+        self.Fillet.ViewObject.Visibility = False
+        self.Box.ViewObject.Visibility = True
+        self.openEdit()
+        Gui.Control.activeTaskDialog().accept()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [True, False])
+
+    def testPickReferenceOutsideBody(self):
+        self.openEdit()
+        self.Button.click()
+        Gui.Selection.addSelection(self.Doc.Name, self.Box.Name, "Edge2")
+        self.assertIn("Edge2", self.Fillet.Base[1])
+
+    def testCloseKeepsHiddenTipOfBaseBody(self):
+        # ViewProviderBody::show() reveals the Tip when no feature is visible
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        first = body.newObject("PartDesign::AdditiveBox", "First")
+        tip = body.newObject("PartDesign::AdditiveCylinder", "Tip")
+        self.Fillet.Base = (first, ["Edge1"])
+        self.Doc.recompute()
+        first.ViewObject.Visibility = False
+        tip.ViewObject.Visibility = False
+        objects = [self.Fillet, body, first, tip]
+        before = self.visibility(*objects)
+        self.openEdit()
+        Gui.Control.activeTaskDialog().reject()
+        self.assertEqual(self.visibility(*objects), before)
+
+    def testCancelKeepsVisibleBaseVisible(self):
+        self.Box.ViewObject.Visibility = True
+        self.openEdit()
+        Gui.Control.activeTaskDialog().reject()
+        self.assertEqual(self.visibility(self.Fillet, self.Box), [True, True])
+
+    def testCloseRestoresBodyOfBase(self):
+        # A fillet pasted without its dependencies can keep Base inside a Body
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        first = body.newObject("PartDesign::AdditiveBox", "First")
+        tip = body.newObject("PartDesign::AdditiveCylinder", "Tip")
+        self.Fillet.Base = (first, ["Edge1"])
+        self.Doc.recompute()
+        before = self.visibility(self.Fillet, first, tip)
+        self.openEdit()
+        self.Button.click()
+        self.GuiDoc.resetEdit()
+        self.assertEqual(self.visibility(self.Fillet, first, tip), before)
+
+    def testBaseInHiddenBodyIsShownOutsideBody(self):
+        # A Base inside a hidden Body is not drawn unless the Body is shown too
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        first = body.newObject("PartDesign::AdditiveBox", "First")
+        tip = body.newObject("PartDesign::AdditiveCylinder", "Tip")
+        self.Fillet.Base = (first, ["Edge1"])
+        self.Doc.recompute()
+        body.ViewObject.Visibility = False
+        objects = [self.Fillet, body, first, tip]
+        before = self.visibility(*objects)
+        self.openEdit()
+        self.assertEqual(self.visibility(body, first), [True, True])
+        Gui.Control.activeTaskDialog().reject()
+        self.assertEqual(self.visibility(*objects), before)
+
+
+class TestDressUpInsideBody(unittest.TestCase):
+    def setUp(self):
+        self.Doc = App.newDocument("TestDressUpInsideBody")
+        self.Body = self.Doc.addObject("PartDesign::Body", "Body")
+        self.Box = self.Body.newObject("PartDesign::AdditiveBox", "Box")
+        self.Fillet = self.Body.newObject("PartDesign::Fillet", "Fillet")
+        self.Fillet.Base = (self.Box, ["Edge1"])
+        self.Doc.recompute()
+        self.GuiDoc = Gui.getDocument(self.Doc.Name)
+
+    def tearDown(self):
+        self.GuiDoc.resetEdit()
+        App.closeDocument(self.Doc.Name)
+
+    def testToggleSelectionModeRestoresShownFeature(self):
+        self.assertTrue(self.GuiDoc.setEdit(self.Fillet.Name))
+        button = Gui.getMainWindow().findChild(QtGui.QToolButton, "buttonRefSel")
+        self.assertIsNotNone(button)
+        before = [self.Fillet.ViewObject.Visibility, self.Box.ViewObject.Visibility]
+        button.click()
+        self.assertTrue(self.Box.ViewObject.Visibility)
+        button.click()
+        self.assertEqual(
+            [self.Fillet.ViewObject.Visibility, self.Box.ViewObject.Visibility], before
+        )
+
+
+class TestEditOutsideBody(unittest.TestCase):
+    """Opening and closing a feature outside a Body must not change what is visible."""
+
+    def setUp(self):
+        self.Param = App.ParamGet("User parameter:BaseApp/Preferences/Mod/PartDesign/Preview")
+        self.ShowFinal = self.Param.GetBool("ShowFinal", False)
+        self.Param.SetBool("ShowFinal", False)
+        self.Doc = App.newDocument("TestEditOutsideBody")
+        self.GuiDoc = Gui.getDocument(self.Doc.Name)
+
+    def tearDown(self):
+        self.GuiDoc.resetEdit()
+        App.closeDocument(self.Doc.Name)
+        self.Param.SetBool("ShowFinal", self.ShowFinal)
+
+    def visibility(self, objects):
+        return [obj.ViewObject.Visibility for obj in objects]
+
+    def checkCancelRestores(self, feature, objects, action=None):
+        self.Doc.recompute()
+        before = self.visibility(objects)
+        self.assertTrue(self.GuiDoc.setEdit(feature.Name))
+        if action:
+            action()
+        Gui.Control.activeTaskDialog().reject()
+        self.assertEqual(self.visibility(objects), before)
+
+    def testDraftPlaneShowsBaseOutsideBody(self):
+        box = self.Doc.addObject("PartDesign::AdditiveBox", "Box")
+        draft = self.Doc.addObject("PartDesign::Draft", "Draft")
+        draft.Base = (box, ["Face1"])
+        self.Doc.recompute()
+        box.ViewObject.Visibility = False
+
+        def selectPlane():
+            button = Gui.getMainWindow().findChild(QtGui.QToolButton, "buttonPlane")
+            self.assertIsNotNone(button)
+            button.click()
+            self.assertTrue(box.ViewObject.Visibility)
+
+        self.checkCancelRestores(draft, [draft, box], selectPlane)
+
+    def testPadOutsideBody(self):
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        points = [App.Vector(0, 0, 0), App.Vector(10, 0, 0), App.Vector(10, 10, 0)]
+        for start, end in zip(points, points[1:] + points[:1]):
+            sketch.addGeometry(Part.LineSegment(start, end))
+        pad = self.Doc.addObject("PartDesign::Pad", "Pad")
+        pad.Profile = sketch
+        self.Doc.recompute()
+        sketch.ViewObject.Visibility = False
+        self.checkCancelRestores(pad, [pad, sketch])
+
+    def testPatternOutsideBodyRestoresBodyOfOriginal(self):
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        first = body.newObject("PartDesign::AdditiveBox", "First")
+        tip = body.newObject("PartDesign::AdditiveCylinder", "Tip")
+        pattern = self.Doc.addObject("PartDesign::LinearPattern", "Pattern")
+        pattern.Originals = [first]
+        self.checkCancelRestores(pattern, [pattern, first, tip])
+
+
 class CreateSketch(unittest.TestCase):
 
     def testPDCreateSketch(self):
