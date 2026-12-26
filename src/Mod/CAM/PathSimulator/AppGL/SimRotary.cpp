@@ -151,9 +151,9 @@ SimRotary::SimRotary(const std::vector<MillFrame>& frames)
     : mFrames(frames)
 {}
 
-float SimRotary::StepFraction(const MillPathSegment* p, int step)
+float SimRotary::StepFraction(const MillPathSegment* p, float step)
 {
-    return std::clamp((float)step / (float)p->numSimSteps, 0.f, 1.f);
+    return std::clamp(step / (float)p->numSimSteps, 0.f, 1.f);
 }
 
 std::vector<float> SimRotary::MotionAngles(const MillMotion& m) const
@@ -272,6 +272,7 @@ MillPathSegment* SimRotary::MakeSegment(
     segment->turn = turn;
     segment->axisTurn = axisTurn;
     segment->feed = to.feed;
+    segment->spindle = to.spindle;
     segment->isRapid = to.rapid;
     return segment;
 }
@@ -417,6 +418,7 @@ std::vector<MillPathSegment*> SimRotary::MakeContinuousSegments(
         segment->rotaryTravel = maxTurn / (float)pieces;
         segment->op = to.op;
         segment->feed = to.feed;
+        segment->spindle = to.spindle;
         segment->isRapid = to.rapid;
         segments.push_back(segment);
     }
@@ -538,21 +540,31 @@ float SimRotary::IndexAngles(const MillPathSegment* p, float s, std::vector<floa
     return total;
 }
 
-bool SimRotary::IndexAnglesAtStep(const MillPathSegment* p, int step, std::vector<float>& angles) const
+bool SimRotary::IndexAnglesAtStep(const MillPathSegment* p, float step, std::vector<float>& angles) const
 {
-    if (!HasAxisAngles(p) || p->rotaryTime <= 0) {
-        return false;
-    }
-    const float t = StepFraction(p, step);
-    IndexAngles(p, t * p->duration, &angles);
-    return true;
+    return HasAxisAngles(p) && p->rotaryTime > 0 && AnglesAt(p, StepFraction(p, step), angles);
 }
 
-void SimRotary::AxesRotation(quat rot, const std::vector<float>& angles, bool head) const
+bool SimRotary::AnglesAt(const MillPathSegment* p, float t, std::vector<float>& angles) const
+{
+    const size_t n = mAxes.size();
+    if (HasAxisAngles(p)) {
+        IndexAngles(p, t * p->duration, &angles);
+        return angles.size() == n;
+    }
+    if (p->angFrom.size() == n && p->angTo.size() == n) {
+        angles = InterpolateAngles(p, t);
+        return true;
+    }
+    angles = mFrames[p->frameTo].angles;
+    return angles.size() == n;
+}
+
+void SimRotary::AxesRotation(quat rot, const std::vector<float>& angles, bool head, size_t firstAxis) const
 {
     // The first axis is applied first, as the post processor composes them.
     quat_identity(rot);
-    for (size_t k = 0; k < mAxes.size() && k < angles.size(); k++) {
+    for (size_t k = firstAxis; k < mAxes.size() && k < angles.size(); k++) {
         if (mAxes[k].head != head) {
             continue;
         }
@@ -587,7 +599,7 @@ void SimRotary::FramePose(quat pose, const MillFrame& frame) const
     }
 }
 
-void SimRotary::ScenePose(quat pose, const MillPathSegment* p, int step) const
+void SimRotary::ScenePose(quat pose, const MillPathSegment* p, float step) const
 {
     // the table turns during a move between frames, and holds its pose otherwise
     quat_identity(pose);
@@ -617,7 +629,7 @@ void SimRotary::ScenePose(quat pose, const MillPathSegment* p, int step) const
     QuatSlerp(pose, from, to, t);
 }
 
-void SimRotary::ToolPose(MillPathSegment* p, int step, vec3 toolPos, mat4x4 rmat, const quat scenePose) const
+void SimRotary::ToolPose(MillPathSegment* p, float step, vec3 toolPos, mat4x4 rmat, const quat scenePose) const
 {
     p->SetStepNumber(step);
     p->GetHeadPosition(toolPos);
