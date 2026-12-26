@@ -1,33 +1,33 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2022 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2022 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
-from PySide.QtCore import QT_TRANSLATE_NOOP
+import math
+
 import FreeCAD
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 import Path
-import Path.Base.Generator.dogboneII as dogboneII
 import Path.Base.Language as PathLanguage
 import Path.Dressup.Utils as PathDressup
-import math
+from Path.Base.Generator import dogboneII
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -101,7 +101,7 @@ def calc_length_custom(kink, angle, nominal_length, custom_length):
     return custom_length
 
 
-class Style(object):
+class Style:
     """Style - enumeration class for the supported bone styles"""
 
     Dogbone = "Dogbone"
@@ -120,7 +120,7 @@ class Style(object):
     }
 
 
-class Side(object):
+class Side:
     """Side - enumeration class for the side of the path to attach bones"""
 
     Left = "Left"
@@ -136,7 +136,7 @@ class Side(object):
         return None
 
 
-class Incision(object):
+class Incision:
     """Incision - enumeration class for the different depths of bone incision"""
 
     Fixed = "fixed"
@@ -164,7 +164,7 @@ def insertBone(obj, kink):
     return True
 
 
-class BoneState(object):
+class BoneState:
     def __init__(self, bone, nr, enabled=True):
         self.bone = bone
         self.bones = {nr: bone}
@@ -194,7 +194,7 @@ class BoneState(object):
         return self.bone.length
 
 
-class Proxy(object):
+class Proxy:
     def __init__(self, obj, base):
         obj.addProperty(
             "App::PropertyLink",
@@ -208,7 +208,12 @@ class Proxy(object):
             "App::PropertyEnumeration",
             "Side",
             "Dressup",
-            QT_TRANSLATE_NOOP("App::Property", "The side of path to insert bones"),
+            QT_TRANSLATE_NOOP(
+                "App::Property",
+                "On which side of the profile bones are inserted."
+                "\nThis also determines which corners are dressed up."
+                "\nThe default value is determined based on the profile being dressed up.",
+            ),
         )
         obj.Side = Side.All
         if hasattr(base, "BoneBlacklist"):
@@ -225,7 +230,12 @@ class Proxy(object):
             "App::PropertyEnumeration",
             "Style",
             "Dressup",
-            QT_TRANSLATE_NOOP("App::Property", "The style of bones"),
+            QT_TRANSLATE_NOOP(
+                "App::Property",
+                "The style of bones."
+                "\n\nDogbone: take the shortest path to cover the corner."
+                "\n\nT-bone: extend a certain direction until corner is covered.",
+            ),
         )
         obj.Style = Style.All
         obj.Style = Style.Dogbone
@@ -236,10 +246,12 @@ class Proxy(object):
             "Dressup",
             QT_TRANSLATE_NOOP(
                 "App::Property",
-                "The algorithm to determine the bone length\n\n"
-                "Adaptive: length depend from shape\n"
-                "Fixed: length equal tool radius\n"
-                "Custom: length from Custom property",
+                "Determines the incision length of the bone to be inserted into the profile."
+                "\n\nAdaptive: the length is adapted to cover the corner based on the angle of its edges,"
+                "\ntaking the current tool radius into account."
+                "\n\nFixed: is the same as adaptive for straight angles."
+                "\nFor T-bones it's the radius of the tool (R) and for dogbones it's R * (2/√2 - 1)."
+                "\n\nCustom: lets you specify a custom (fixed) length below.",
             ),
         )
         obj.Incision = Incision.All
@@ -251,8 +263,8 @@ class Proxy(object):
             "Dressup",
             QT_TRANSLATE_NOOP(
                 "App::Property",
-                "Dressup length if incision is set to 'custom'"
-                "\nAlso non zero value limit max 'adaptive' length",
+                "Dressup length if incision is set to 'custom'."
+                "\nAlso non zero value limit max 'adaptive' length.",
             ),
         )
         obj.Custom = 0.0
@@ -322,19 +334,10 @@ class Proxy(object):
 
     # Compare two boundboxes
     def isEquelBoundboxes(self, bb1, bb2):
-        if not Path.Geom.isRoughly(bb1.XMin, bb2.XMin):
-            return False
-        if not Path.Geom.isRoughly(bb1.XMax, bb2.XMax):
-            return False
-        if not Path.Geom.isRoughly(bb1.YMin, bb2.YMin):
-            return False
-        if not Path.Geom.isRoughly(bb1.YMax, bb2.YMax):
-            return False
-        if not Path.Geom.isRoughly(bb1.ZMin, bb2.ZMin):
-            return False
-        if not Path.Geom.isRoughly(bb1.ZMax, bb2.ZMax):
-            return False
-        return True
+        return Path.Geom.pointsCoincide(
+            (bb1.XMin, bb1.XMax, bb1.YMin, bb1.YMax, bb1.ZMin, bb1.ZMax),
+            (bb2.XMin, bb2.XMax, bb2.YMin, bb2.YMax, bb2.ZMin, bb2.ZMax),
+        )
 
     # Search inner profiles which should be excluded
     def getIndexInnerProfiles(self, source, indexList):
@@ -406,13 +409,7 @@ class Proxy(object):
 
         excludeList = self.getIndexInnerProfiles(source, closedProfilesIndex)
 
-        outerClosedProfilesIndex = []
-        for i, area in enumerate(closedProfilesIndex):
-            if i not in excludeList:
-                for j in area:
-                    outerClosedProfilesIndex.append(j)
-
-        return outerClosedProfilesIndex
+        return [j for i, a in enumerate(closedProfilesIndex) if i not in excludeList for j in a]
 
     def execute(self, obj):
         Path.Log.track(obj.Label)

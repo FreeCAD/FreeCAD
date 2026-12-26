@@ -23,26 +23,20 @@
    </item>
    <item row="0" column="2" colspan="2">
     <widget class="Gui::QuantitySpinBox" name="filterAngle">
-     <property name="toolTip">
-      <string>Angles less than filter angle will not receive corner actions</string>
-     </property>
      <property name="unit" stdset="0">
       <string notr="true">deg</string>
      </property>
     </widget>
    </item>
   <item row="1" column="0">
-    <widget class="QLabel" name="lblOffSetDistance">
+    <widget class="QLabel" name="lblOffSet">
      <property name="text">
       <string>Offset distance</string>
      </property>
     </widget>
    </item>
    <item row="1" column="2" colspan="2">
-    <widget class="Gui::QuantitySpinBox" name="offsetDistance">
-     <property name="toolTip">
-      <string>Distance the point trails behind the spindle</string>
-     </property>
+    <widget class="Gui::QuantitySpinBox" name="offset">
      <property name="unit" stdset="0">
       <string notr="true">mm</string>
      </property>
@@ -66,9 +60,6 @@
    </item>
    <item row="2" column="2" colspan="2">
     <widget class="Gui::QuantitySpinBox" name="pivotHeight">
-     <property name="toolTip">
-      <string>Height to raise during corner action</string>
-     </property>
      <property name="unit" stdset="0">
       <string notr="true">mm</string>
      </property>

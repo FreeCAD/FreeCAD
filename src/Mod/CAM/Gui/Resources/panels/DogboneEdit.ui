@@ -43,36 +43,7 @@
         </widget>
        </item>
        <item row="0" column="1">
-        <widget class="QComboBox" name="styleCombo">
-         <property name="toolTip">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select desired style of the bone dressup:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;Dogbone&lt;/span&gt; … take the shortest path to cover the corner,&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;T-bone&lt;/span&gt; … extend a certain direction until corner is covered&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-         </property>
-         <item>
-          <property name="text">
-           <string>Dogbone</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>T-bone horizontal</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>T-bone vertical</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>T-bone long edge</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>T-bone short edge</string>
-          </property>
-         </item>
-        </widget>
+        <widget class="QComboBox" name="styleCombo"/>
        </item>
        <item row="1" column="0">
         <widget class="QLabel" name="sideLabel">
@@ -82,24 +53,7 @@
         </widget>
        </item>
        <item row="1" column="1">
-        <widget class="QComboBox" name="sideCombo">
-         <property name="toolTip">
-          <string>On which side of the profile bones are inserted - this also determines which corners are dressed up. The default value is determined based on the profile being dressed up.</string>
-         </property>
-         <property name="currentIndex">
-          <number>1</number>
-         </property>
-         <item>
-          <property name="text">
-           <string>Left</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>Right</string>
-          </property>
-         </item>
-        </widget>
+        <widget class="QComboBox" name="sideCombo"/>
        </item>
        <item row="2" column="0">
         <widget class="QLabel" name="incisionLabel">
@@ -109,37 +63,12 @@
         </widget>
        </item>
        <item row="2" column="1">
-        <widget class="QComboBox" name="incisionCombo">
-         <property name="toolTip">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Determines the incision length of the bone to be inserted into the profile.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;adaptive&lt;/span&gt; … the length is adapted to cover the corner based on the angle of its edges, taking the current tool radius into account (default)&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;fixed&lt;/span&gt; … is the same as adaptive for straight angles. For T-bones it's the radius of the tool (R) and for dogbones it's R * (2/√2 - 1).&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;custom&lt;/span&gt; … lets you specify a custom (fixed) length below&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-         </property>
-         <property name="currentIndex">
-          <number>2</number>
-         </property>
-         <item>
-          <property name="text">
-           <string>Adaptive</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>Custom</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>Fixed</string>
-          </property>
-         </item>
-        </widget>
+        <widget class="QComboBox" name="incisionCombo"/>
        </item>
        <item row="3" column="1">
-        <widget class="QDoubleSpinBox" name="custom">
+        <widget class="Gui::QuantitySpinBox" name="custom">
          <property name="enabled">
           <bool>false</bool>
-         </property>
-         <property name="toolTip">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter length for each bone if &lt;span style=" font-weight:600;"&gt;Incision&lt;/span&gt; is set to &lt;span style=" font-weight:600;"&gt;custom&lt;/span&gt;, ignored otherwise.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
         </widget>
        </item>
@@ -172,6 +101,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Gui::QuantitySpinBox</class>
+   <extends>QWidget</extends>
+   <header>Gui/QuantitySpinBox.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
