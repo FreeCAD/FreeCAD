@@ -295,11 +295,16 @@ class GenericMultiAxisIndustrial(PostProcessor):
                     if cmd.Name in Constants.MCODE_SPINDLE_ON and "S" in cmd.Parameters:
                         spindle_speed = float(cmd.Parameters["S"])
                     if cmd.Name in cycles:
-                        cmd = Path.Command(
-                            cmd.Name,
-                            cmd.Parameters,
-                            {**cmd.Annotations, Constants.ANNOT_MODAL_BARRIER: True},
-                        )
+                        annotations = {
+                            **cmd.Annotations,
+                            "PARAMETER_MODAL": True,
+                        }
+                        modal_cycles = self.values.get("MODAL_CANNED_CYCLES", False)
+                        if not modal_cycles:
+                            annotations[Constants.ANNOT_MODAL_BARRIER] = True
+                        else:
+                            annotations.pop(Constants.ANNOT_MODAL_BARRIER, None)
+                        cmd = Path.Command(cmd.Name, cmd.Parameters, annotations)
                         changed = True
                     if rigid and cmd.Name in Constants.GCODE_MOVE_TAP:
                         speed = float(cmd.Parameters.get("S", 0) or 0) or spindle_speed
@@ -416,14 +421,13 @@ class GenericMultiAxisIndustrial(PostProcessor):
             and "S" in command.Parameters
         ):
             params = {k: v for k, v in command.Parameters.items() if k != "S"}
-            command = Path.Command(command.Name, params, command.Annotations)
+            command = Path.Command(
+                command.Name,
+                params,
+                command.Annotations,
+            )
 
-        doubles = self.values["OUTPUT_DOUBLES"]
-        self.values["OUTPUT_DOUBLES"] = True
-        try:
-            return self._convert_move(command)
-        finally:
-            self.values["OUTPUT_DOUBLES"] = doubles
+        return self._convert_move(command)
 
     def _convert_generic_command(self, command: Path.Command) -> str:
         """Rigid tapping S<rpm>: the S must be written even when it repeats the spindle's."""
