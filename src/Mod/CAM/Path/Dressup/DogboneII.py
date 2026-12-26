@@ -27,6 +27,7 @@ import Path
 import Path.Base.Generator.dogboneII as dogboneII
 import Path.Base.Language as PathLanguage
 import Path.Dressup.Utils as PathDressup
+import PathScripts.PathUtils as PathUtils
 import math
 
 if False:
@@ -505,5 +506,8 @@ def Create(base, name="DressupDogbone"):
     pxy = Proxy(obj, base)
 
     obj.Proxy = pxy
+    job = PathUtils.findParentJob(base)
+    if job:
+        job.Proxy.addOperation(obj, base, True)
 
     return obj
