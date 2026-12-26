@@ -111,11 +111,6 @@ App::DocumentObjectExecReturn* Fillet::execute()
     try {
         TopoShape shape(0);  //,getDocument()->getStringHasher());
 
-        // Add signal handler for segfault protection
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
-        Base::SignalException se;
-#endif
-
         shape.makeElementFillet(baseShape, edges, Radius.getValue(), Radius.getValue());
         if (shape.isNull()) {
             return new App::DocumentObjectExecReturn(

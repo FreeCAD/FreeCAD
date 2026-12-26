@@ -44,6 +44,7 @@
 #include <Mod/Part/App/FCBRepAlgoAPI_Cut.h>
 #include <Mod/Part/App/FCBRepAlgoAPI_Fuse.h>
 #include <Mod/Part/App/FCBRepAlgoAPI_Section.h>
+#include <Mod/Part/App/OcctFaultHandler.h>
 #include <BRepBndLib.hxx>
 #include <BRepBuilderAPI_Copy.hxx>
 #include <BRepBuilderAPI_FaceError.hxx>
@@ -2945,10 +2946,7 @@ TopoDS_Shape TopoShape::makeOffset2D(
 
         if (fabs(offset) > Precision::Confusion()) {
             try {
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
-                Base::SignalException se;
-#endif
-                mkOffset.Perform(offset);
+                Part::catchOcctFaults([&] { mkOffset.Perform(offset); });
             }
             catch (Standard_Failure&) {
                 throw;
