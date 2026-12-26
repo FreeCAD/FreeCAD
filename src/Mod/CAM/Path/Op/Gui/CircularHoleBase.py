@@ -510,8 +510,7 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
         self.obj.Base = []
         self.obj.Disabled = []
         self.form.baseList.horizontalHeader().setSortIndicator(-1, QtCore.Qt.AscendingOrder)
-        self.obj.Proxy.execute(self.obj)
-        FreeCAD.ActiveDocument.recompute()
+        self.setDirty()
 
     def updateData(self, obj, prop):
         """updateData(obj, prop) ... callback whenever a property of the model changed"""

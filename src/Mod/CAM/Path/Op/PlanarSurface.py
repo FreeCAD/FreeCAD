@@ -372,15 +372,6 @@ class ObjectSurface(PathOp.ObjectOp):
                 ),
             ),
             (
-                "App::PropertyEnumeration",
-                "LayerMode",
-                "Clearing Options",
-                QT_TRANSLATE_NOOP(
-                    "App::Property",
-                    "Complete the operation in a single pass at depth, or multiple passes to final depth.",
-                ),
-            ),
-            (
                 "App::PropertyFloat",
                 "StepOver",
                 "Clearing Options",
@@ -659,10 +650,6 @@ class ObjectSurface(PathOp.ObjectOp):
                 (translate("CAM_PlanarSurface", "Adaptive"), "Adaptive"),
                 (translate("CAM_PlanarSurface", "Grid"), "Grid"),
             ],
-            "LayerMode": [
-                (translate("CAM_PlanarSurface", "Single-pass"), "Single-pass"),
-                (translate("CAM_PlanarSurface", "Multi-pass"), "Multi-pass"),
-            ],
             "SamplingAccuracy": [
                 (translate("CAM_PlanarSurface", "Standard"), "4"),
                 (translate("CAM_PlanarSurface", "High"), "8"),
@@ -712,7 +699,6 @@ class ObjectSurface(PathOp.ObjectOp):
             "UseStartPoint": False,
             "StartPoint": FreeCAD.Vector(0.0, 0.0, obj.ClearanceHeight.Value),
             "CutPatternReversed": False,
-            "LayerMode": "Single-pass",
             "CutMode": "Conventional",
             "CutPattern": "Line",
             "CutPatternZLevel": "None",
@@ -778,7 +764,6 @@ class ObjectSurface(PathOp.ObjectOp):
         obj.setEditorMode("AvoidFacesOverlap", A)
         obj.setEditorMode("HandleMultipleFeatures", A)
         obj.setEditorMode("CutPattern", A)
-        obj.setEditorMode("LayerMode", A)
         obj.setEditorMode("ProfileEdges", A)
         obj.setEditorMode("LeadInOut", A)
         obj.setEditorMode("LeadFeed", A)
@@ -899,6 +884,7 @@ class ObjectSurface(PathOp.ObjectOp):
         job = PathUtils.findParentJob(obj)
 
         self.opApplyPropertyDefaults(obj, job, self.addNewProps)
+        obj.StepDownMode = "Single pass"
 
         # need to overwrite the default depth calculations for facing
         d = None
@@ -1251,6 +1237,9 @@ class ObjectSurface(PathOp.ObjectOp):
         is_whole_model_job = not cutting_faces
         sample_interval = obj.SampleInterval.Value
         force_keep_down = obj.CutPattern in ("ZigZag", "CircularZigZag")
+        step_down = PathUtils.evalStepDown(
+            obj.StartDepth.Value, obj.FinalDepth.Value, obj.StepDown.Value, obj.StepDownMode
+        )
 
         options = {
             "depth_offset": obj.DepthOffset.Value,
@@ -1263,7 +1252,7 @@ class ObjectSurface(PathOp.ObjectOp):
             "lead_feed_percent": obj.LeadFeed,
             "lift_lead_z": obj.LeadLiftDistance.Value,
             "volumetric_percent": obj.VolumetricFeedPercent,
-            "is_multipass": getattr(obj, "LayerMode", "Single-pass") == "Multi-pass",
+            "is_multipass": obj.StepDownMode.startswith("Multi"),
         }
 
         # Ensure we have cutting faces (Fallback to whole model if none selected)
@@ -1315,9 +1304,9 @@ class ObjectSurface(PathOp.ObjectOp):
                 )
 
             # D. Multi-pass operation
-            if getattr(obj, "LayerMode", "Single-pass") == "Multi-pass":
+            if obj.StepDownMode.startswith("Multi"):
                 scan_lines = surface_postprocess.apply_multipass(
-                    scan_lines, obj.StartDepth.Value, obj.FinalDepth.Value, obj.StepDown.Value
+                    scan_lines, obj.StartDepth.Value, obj.FinalDepth.Value, step_down
                 )
 
             # E. Post-process and generate G-code for this group
@@ -1338,7 +1327,7 @@ class ObjectSurface(PathOp.ObjectOp):
                 clearance_z=obj.ClearanceHeight.Value,
                 start_z=obj.StartDepth.Value,
                 final_z=obj.FinalDepth.Value,
-                step_down=obj.StepDown.Value,
+                step_down=step_down,
                 options=options,
             )
             all_final_cmds.extend(group_cmds)
@@ -1358,7 +1347,7 @@ class ObjectSurface(PathOp.ObjectOp):
         min_z = obj.FinalDepth.Value
         max_z = obj.StartDepth.Value
         depth_offset = obj.DepthOffset.Value
-        step_down = obj.StepDown.Value
+        step_down = PathUtils.evalStepDown(max_z, min_z, obj.StepDown.Value, obj.StepDownMode)
         cut_climb = obj.CutMode == "Climb"
 
         # If SampleInterval is already this fine, standard dropcutter is faster
@@ -1454,6 +1443,9 @@ class ObjectSurface(PathOp.ObjectOp):
         step_over = (obj.StepOver / 100.0) * tool_diam
         stock_to_leave = obj.StockToLeave.Value
         depth_offset = obj.DepthOffset.Value
+        step_down = PathUtils.evalStepDown(
+            obj.StartDepth.Value, obj.FinalDepth.Value, obj.StepDown.Value, obj.StepDownMode
+        )
 
         # Start Point handling
         start_point = self.startPoint(obj) if getattr(obj, "UseStartPoint", False) else None
@@ -1534,7 +1526,7 @@ class ObjectSurface(PathOp.ObjectOp):
             shape_copy,
             obj.StartDepth.Value,
             obj.FinalDepth.Value,
-            obj.StepDown.Value,
+            step_down,
             clear_planar_only,
             is_triangulated,
         )
@@ -1932,7 +1924,6 @@ def SetupProperties():
     setup.append("CutPatternAngle")
     setup.append("CutPatternReversed")
     setup.append("DepthOffset")
-    setup.append("LayerMode")
     setup.append("StepOver")
     setup.append("CutPatternZLevel")
     setup.append("SamplingAccuracy")

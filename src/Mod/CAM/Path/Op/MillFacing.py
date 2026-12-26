@@ -316,6 +316,8 @@ class ObjectMillFacing(PathOp.ObjectOp):
             z_finish_step=finish_step,
             final_depth=final_depth,
             user_depths=None,
+            equalstep=obj.StepDownMode == "Multi pass with equal steps",
+            single_pass=obj.StepDownMode == "Single pass",
         )
         Path.Log.debug(f"Depth params object: {depthparams}")
 
