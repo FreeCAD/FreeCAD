@@ -22,9 +22,6 @@
  *                                                                         *
  ***************************************************************************/
 
-#include <QFontDatabase>
-
-
 #include <Base/Console.h>
 #include <Base/Interpreter.h>
 #include <Gui/Application.h>
@@ -39,6 +36,7 @@
 #include "DlgPrefsTechDrawHLRImp.h"
 #include "DlgPrefsTechDrawScaleImp.h"
 #include "MDIViewPage.h"
+#include "TemplateTranslationService.h"
 #include "ViewProviderAnnotation.h"
 #include "ViewProviderBalloon.h"
 #include "ViewProviderCosmeticExtension.h"
@@ -82,21 +80,6 @@ void loadTechDrawResource()
     Q_INIT_RESOURCE(TechDraw);
     Q_INIT_RESOURCE(TechDraw_translation);
     Gui::Translator::instance()->refresh();
-
-    // add fonts
-    std::string fontDir = App::Application::getResourceDir() + "Mod/TechDraw/Resources/fonts/";
-
-    std::vector<std::string> fontsAll(
-        {"osifont-lgpl3fe.ttf", "osifont-italic.ttf", "Y14.5-2018.ttf", "Y14.5-FreeCAD.ttf"});
-
-    for (auto& font : fontsAll) {
-        QString fontFile = QString::fromStdString(fontDir + font);
-        int rc = QFontDatabase::addApplicationFont(fontFile);
-        if (rc < 0) {
-            Base::Console().warning(
-                "TechDraw failed to load font file: {} from: {}\n", rc, qPrintable(fontFile));
-        }
-    }
 }
 
 namespace TechDrawGui
@@ -178,6 +161,7 @@ PyMOD_INIT_FUNC(TechDrawGui)
 
     // add resources and reloads the translators
     loadTechDrawResource();
+    TechDrawGui::registerTemplateTranslationService();
 
     PyMOD_Return(mod);
 }

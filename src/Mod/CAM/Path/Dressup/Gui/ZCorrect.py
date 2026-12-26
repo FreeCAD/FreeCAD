@@ -22,8 +22,10 @@
 import FreeCAD
 import FreeCADGui
 import Path
+import Path.Base.Util as PathUtil
 import PathScripts.PathUtils as PathUtils
 import Path.Dressup.Utils as PathDressup
+from Path.Main.Workplane import toProgram
 
 from PySide import QtGui
 from PySide.QtCore import QT_TRANSLATE_NOOP
@@ -188,9 +190,27 @@ class ObjectDressup:
             obj.Path = Path.Path()
             return
 
-        path = PathUtils.getPathWithPlacement(obj.Base)
+        path = obj.Base.Path
         if not path.Commands:
             obj.Path = Path.Path()
+            return
+
+        PathDressup.placeWithBase(obj)
+        # The probe map is in the program's coordinates, as the machine
+        # measured it, and the path is in the base operation's frame. On a
+        # plane parallel to the table a frame point maps to its program X, Y
+        # for the lookup, and the correction is along the tool axis either
+        # way. A tilted plane has no such lookup.
+        frame = toProgram(PathUtils.findParentJob(obj), PathUtil.workplaneForOp(obj))
+        z_up = FreeCAD.Vector(0, 0, 1)
+        if not frame.Rotation.multVec(z_up).isEqual(z_up, 1e-6):
+            Path.Log.warning(
+                translate(
+                    "CAM_DressupZCorrect",
+                    "Z correction needs a work plane parallel to the table; path left unchanged",
+                )
+            )
+            obj.Path = path
             return
 
         self._getinterpSurface(obj)
@@ -231,9 +251,10 @@ class ObjectDressup:
                         pointlist = [v.Point for v in edge.Vertexes]
 
                 for point in pointlist:
-                    if not bb.isInside(FreeCAD.Vector(point.x, point.y, 0)):
+                    at = frame.multVec(point)
+                    if not bb.isInside(FreeCAD.Vector(at.x, at.y, 0)):
                         obj.Path = path
-                        pointStr = f"({round(point.x, 3)}, {round(point.y, 3)})"
+                        pointStr = f"({round(at.x, 3)}, {round(at.y, 3)})"
                         bbMin = f"XMin={round(bb.XMin, 3)}, YMin={round(bb.YMin, 3)}"
                         bbMax = f"XMax={round(bb.XMax, 3)}, YMax={round(bb.YMax, 3)}"
                         Path.Log.warning(
@@ -245,11 +266,12 @@ class ObjectDressup:
                         )
                         return
 
-                    offset = self._bilinearInterpolate(surface, point.x, point.y)
+                    offset = self._bilinearInterpolate(surface, at.x, at.y)
                     commandparams = {"X": point.x, "Y": point.y, "Z": point.z + offset}
                     if "F" in newparams.keys():
                         commandparams["F"] = newparams["F"]
                     newcommand = Path.Command("G1", commandparams)
+                    newcommand.Annotations = cmd.Annotations
                     newcommandlist.append(newcommand)
                     currLocation.update(newcommand.Parameters)
                     currLocation["Z"] = zval
@@ -371,12 +393,15 @@ class ViewProviderDressup:
     def loads(self, state):
         return None
 
-    def onDelete(self, arg1=None, arg2=None):
+    def onDelete(self, vobj=None, args=None):
         """this makes sure that the base operation is added back to the project and visible"""
-        FreeCADGui.ActiveDocument.getObject(arg1.Object.Base.Name).Visibility = True
-        job = PathUtils.findParentJob(arg1.Object)
-        job.Proxy.addOperation(arg1.Object.Base)
-        arg1.Object.Base = None
+        Path.Log.debug("Deleting Dressup")
+        if base := getattr(vobj.Object, "Base", None):
+            base.Visibility = True
+            if job := PathUtils.findParentJob(self.obj):
+                before = None if "group_recursive_deletion" in args else vobj.Object
+                job.Proxy.addOperation(base, before=before)
+            vobj.Object.Base = None
         return True
 
     def getIcon(self):

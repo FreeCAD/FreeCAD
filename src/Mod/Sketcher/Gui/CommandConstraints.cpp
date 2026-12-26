@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2010 Jürgen Riegel
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2010 Jürgen Riegel <juergen.riegel@web.de>              *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <array>
 #include <limits>
@@ -1597,12 +1594,12 @@ public:
     // Special case for Sketcher_ConstrainPointOnObject to generate dynamic step hint
     if (commandName == "Sketcher_ConstrainPointOnObject") {
         if (selectionStep == 0) {
-            return {{QObject::tr(PICK_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+            return {{QObject::tr(PICK_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}};
         } else if (selectionStep == 1 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
-                return {{QObject::tr(PICK_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             } else {
-                return {{QObject::tr(PICK_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_POINT), {{Gui::MouseInput::MouseLeft}}}};
             }
         }
     }
@@ -1610,23 +1607,23 @@ public:
     // Special case for Sketcher_ConstrainAngle to generate context-aware hints
     if (commandName == "Sketcher_ConstrainAngle") {
         if (selectionStep == 0) {
-            return {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+            return {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {{Gui::MouseInput::MouseLeft}}}};
         } else if (selectionStep == 1 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Edge + Edge workflow
-                return {{QObject::tr(PICK_FIRST_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_FIRST_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             } else {
                 // Could be Line + Line or Edge + Point + Edge workflow
                 // Tell user what they can actually pick next
-                return {{QObject::tr(PICK_SECOND_LINE_OR_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_LINE_OR_POINT), {{Gui::MouseInput::MouseLeft}}}};
             }
         } else if (selectionStep == 2 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Edge + Edge workflow
-                return {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             } else if (isVertex(selSeq[1].GeoId, selSeq[1].PosId)) {
                 // Edge + Point + Edge workflow
-                return {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             }
         }
     }
@@ -1634,22 +1631,22 @@ public:
     // Special case for Sketcher_ConstrainPerpendicular to generate context-aware hints
     if (commandName == "Sketcher_ConstrainPerpendicular") {
         if (selectionStep == 0) {
-            return {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+            return {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {{Gui::MouseInput::MouseLeft}}}};
         } else if (selectionStep == 1 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Edge + Edge workflow
-                return {{QObject::tr(PICK_FIRST_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_FIRST_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             } else {
                 // Edge + Edge or Edge + Point + Edge workflow
-                return {{QObject::tr(PICK_SECOND_EDGE_OR_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_EDGE_OR_POINT), {{Gui::MouseInput::MouseLeft}}}};
             }
         } else if (selectionStep == 2 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Edge + Edge workflow
-                return {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             } else if (isVertex(selSeq[1].GeoId, selSeq[1].PosId)) {
                 // Edge + Point + Edge workflow
-                return {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             }
         }
     }
@@ -1657,22 +1654,22 @@ public:
     // Special case for Sketcher_ConstrainTangent to generate context-aware hints
     if (commandName == "Sketcher_ConstrainTangent") {
         if (selectionStep == 0) {
-            return {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+            return {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {{Gui::MouseInput::MouseLeft}}}};
         } else if (selectionStep == 1 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Edge + Edge workflow
-                return {{QObject::tr(PICK_FIRST_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_FIRST_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             } else {
                 // Could be Edge + Edge or Edge + Point + Edge workflow
-                return {{QObject::tr(PICK_SECOND_EDGE_OR_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_EDGE_OR_POINT), {{Gui::MouseInput::MouseLeft}}}};
             }
         } else if (selectionStep == 2 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Edge + Edge workflow
-                return {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             } else if (isVertex(selSeq[1].GeoId, selSeq[1].PosId)) {
                 // Edge + Point + Edge workflow
-                return {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}};
             }
         }
     }
@@ -1680,14 +1677,14 @@ public:
     // Special case for Sketcher_ConstrainDistanceX to generate context-aware hints
     if (commandName == "Sketcher_ConstrainDistanceX") {
         if (selectionStep == 0) {
-            return {{QObject::tr(PICK_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+            return {{QObject::tr(PICK_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}};
         } else if (selectionStep == 1 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Point workflow
-                return {{QObject::tr(PICK_SECOND_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_POINT), {{Gui::MouseInput::MouseLeft}}}};
             } else {
                 // Edge workflow - no second selection needed
-                return {{QObject::tr(PLACE_DIMENSION), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PLACE_DIMENSION), {{Gui::MouseInput::MouseLeft}}}};
             }
         }
     }
@@ -1695,14 +1692,14 @@ public:
     // Special case for Sketcher_ConstrainDistanceY to generate context-aware hints
     if (commandName == "Sketcher_ConstrainDistanceY") {
         if (selectionStep == 0) {
-            return {{QObject::tr(PICK_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}};
+            return {{QObject::tr(PICK_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}};
         } else if (selectionStep == 1 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Point workflow
-                return {{QObject::tr(PICK_SECOND_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SECOND_POINT), {{Gui::MouseInput::MouseLeft}}}};
             } else {
                 // Edge workflow - no second selection needed
-                return {{QObject::tr(PLACE_DIMENSION), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PLACE_DIMENSION), {{Gui::MouseInput::MouseLeft}}}};
             }
         }
     }
@@ -1710,22 +1707,22 @@ public:
     // Special case for Sketcher_ConstrainSymmetric to generate context-aware hints
     if (commandName == "Sketcher_ConstrainSymmetric") {
         if (selectionStep == 0) {
-            return {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+            return {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {{Gui::MouseInput::MouseLeft}}}};
         } else if (selectionStep == 1 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId)) {
                 // Point + Edge + Point or Point + Point + Edge/Point workflow
-                return {{QObject::tr(PICK_EDGE_OR_SECOND_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_EDGE_OR_SECOND_POINT), {{Gui::MouseInput::MouseLeft}}}};
             } else {
                 // Edge + Point workflow
-                return {{QObject::tr(PICK_SYMMETRY_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SYMMETRY_POINT), {{Gui::MouseInput::MouseLeft}}}};
             }
         } else if (selectionStep == 2 && !selSeq.empty()) {
             if (isVertex(selSeq[0].GeoId, selSeq[0].PosId) && isVertex(selSeq[1].GeoId, selSeq[1].PosId)) {
                 // Point + Point + Edge workflow
-                return {{QObject::tr(PICK_SYMMETRY_LINE_OR_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_SYMMETRY_LINE_OR_POINT), {{Gui::MouseInput::MouseLeft}}}};
             } else if (isVertex(selSeq[0].GeoId, selSeq[0].PosId) && !isVertex(selSeq[1].GeoId, selSeq[1].PosId)) {
                 // Point + Edge + Point workflow
-                return {{QObject::tr(PICK_POINT), {Gui::InputHint::UserInput::MouseLeft}}};
+                return {{QObject::tr(PICK_POINT), {{Gui::MouseInput::MouseLeft}}}};
             }
         }
     }
@@ -1752,162 +1749,162 @@ private:
             // Coincident
             {.commandName = "Sketcher_ConstrainCoincidentUnified",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainCoincidentUnified",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Distance X/Y
             {.commandName = "Sketcher_ConstrainDistanceX",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainDistanceX",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainDistanceY",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainDistanceY",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Horizontal/Vertical
             {.commandName = "Sketcher_ConstrainHorizontal",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainHorizontal",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainVertical",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainVertical",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainHorVer",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainHorVer",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Block/Lock
             {.commandName = "Sketcher_ConstrainBlock",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_EDGE_TO_BLOCK), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_EDGE_TO_BLOCK), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainLock",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_POINT_TO_LOCK), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_POINT_TO_LOCK), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Coincident (individual)
             {.commandName = "Sketcher_ConstrainCoincident",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_POINT_OR_CURVE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_POINT_OR_CURVE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainCoincident",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_CURVE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_CURVE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainEqual",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainEqual",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Radius/Diameter
             {.commandName = "Sketcher_ConstrainRadius",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_CIRCLE_OR_ARC), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_CIRCLE_OR_ARC), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainDiameter",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_CIRCLE_OR_ARC), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_CIRCLE_OR_ARC), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainRadiam",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_CIRCLE_OR_ARC), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_CIRCLE_OR_ARC), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Angle
             {.commandName = "Sketcher_ConstrainAngle",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_EDGE_OR_FIRST_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainAngle",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainAngle",
             .selectionStep = 2,
-            .hints = {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Symmetry
             {.commandName = "Sketcher_ConstrainSymmetric",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainSymmetric",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainSymmetric",
             .selectionStep = 2,
-            .hints = {{QObject::tr(PICK_SYMMETRY_LINE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SYMMETRY_LINE), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Tangent
             {.commandName = "Sketcher_ConstrainTangent",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainTangent",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainTangent",
             .selectionStep = 2,
-            .hints = {{QObject::tr(PICK_OPTIONAL_TANGENT_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_OPTIONAL_TANGENT_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Perpendicular
             {.commandName = "Sketcher_ConstrainPerpendicular",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainPerpendicular",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainPerpendicular",
             .selectionStep = 2,
-            .hints = {{QObject::tr(PICK_OPTIONAL_PERPENDICULAR_POINT), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_OPTIONAL_PERPENDICULAR_POINT), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Parallel
             {.commandName = "Sketcher_ConstrainParallel",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_LINE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_LINE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainParallel",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_LINE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_LINE), {{Gui::MouseInput::MouseLeft}}}}},
 
             // Distance
             {.commandName = "Sketcher_ConstrainDistance",
             .selectionStep = 0,
-            .hints = {{QObject::tr(PICK_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
 
             {.commandName = "Sketcher_ConstrainDistance",
             .selectionStep = 1,
-            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_EDGE), {Gui::InputHint::UserInput::MouseLeft}}}},
+            .hints = {{QObject::tr(PICK_SECOND_POINT_OR_EDGE), {{Gui::MouseInput::MouseLeft}}}}},
         };
     }
 
@@ -2593,14 +2590,14 @@ public:
         const Gui::InputHint pickHint {
             QObject::tr(selectionEmpty() ? PICK_POINT_OR_EDGE
                                          : PICK_SECOND_POINT_OR_EDGE_OR_CLICK_TO_FINISH),
-            {Gui::InputHint::UserInput::MouseLeft}
+            {{Gui::MouseInput::MouseLeft}}
         };
         const QString modeHint = getNextModeHint();
         if (modeHint.isEmpty()) {
             return {pickHint};
         }
 
-        return {pickHint, {modeHint, {Gui::InputHint::UserInput::KeyM}}};
+        return {pickHint, {modeHint, {{Qt::Key_M}}}};
     }
 
 protected:
@@ -3866,8 +3863,10 @@ protected:
             pnt2 = Obj->getPoint(selPoints[1].GeoId, selPoints[1].PosId);
         }
 
-        bool isHorizontal = std::abs(pnt1.y - pnt2.y) < Precision::Confusion();
-        bool isVertical = std::abs(pnt1.x - pnt2.x) < Precision::Confusion();
+        // Coincident points have no axis to prefer.
+        bool isCoincident = (pnt1 - pnt2).Length() < Precision::Confusion();
+        bool isHorizontal = !isCoincident && std::abs(pnt1.y - pnt2.y) < Precision::Confusion();
+        bool isVertical = !isCoincident && std::abs(pnt1.x - pnt2.x) < Precision::Confusion();
 
         double minX, minY, maxX, maxY;
         minX = min(pnt1.x, pnt2.x);
@@ -5016,7 +5015,6 @@ protected:
 
     struct CoincidentSolveStatus {
         SketchSolveStatus status {SketchSolveStatus::Success};
-        std::vector<ConstraintDiagnosticIdentity> redundantIdentities;
         std::vector<ConstraintDiagnosticIdentity> conflictingIdentities;
         std::vector<ConstraintDiagnosticIdentity> malformedIdentities;
     };
@@ -5586,13 +5584,6 @@ void CmdSketcherConstrainCoincidentUnified::showCoincidentSolveWarning(SketchObj
                                                                        SketchSolveStatus result)
 {
     switch (result) {
-        case SketchSolveStatus::RedundantConstraints:
-            Gui::TranslatedUserWarning(
-                obj,
-                QObject::tr("Coincident constraint not added"),
-                QObject::tr("Cannot add the coincident constraint because it would create redundant "
-                            "constraints."));
-            break;
         case SketchSolveStatus::ConflictingConstraints:
             Gui::TranslatedUserWarning(
                 obj,
@@ -5628,6 +5619,7 @@ void CmdSketcherConstrainCoincidentUnified::showCoincidentSolveWarning(SketchObj
                 QObject::tr("Cannot add the coincident constraint because the sketch contains "
                             "constraints that refer to invalid geometry."));
             break;
+        case SketchSolveStatus::RedundantConstraints:
         case SketchSolveStatus::Success:
             break;
     }
@@ -5741,7 +5733,6 @@ CmdSketcherConstrainCoincidentUnified::getCoincidentSolveStatus(SketchObject* ob
     }
 
     return {status,
-            getConstraintDiagnosticIdentities(obj, obj->getLastRedundant()),
             getConstraintDiagnosticIdentities(obj, obj->getLastConflicting()),
             getConstraintDiagnosticIdentities(obj, obj->getLastMalformedConstraints())};
 }
@@ -5750,7 +5741,9 @@ bool CmdSketcherConstrainCoincidentUnified::shouldRejectCoincidentSolve(
     const CoincidentSolveStatus& before,
     const CoincidentSolveStatus& after)
 {
-    if (after.status == SketchSolveStatus::Success) {
+    // Redundancy is left to the user or to AutoRemoveRedundants, which runs after the commit.
+    if (after.status == SketchSolveStatus::Success
+        || after.status == SketchSolveStatus::RedundantConstraints) {
         return false;
     }
 
@@ -5776,8 +5769,7 @@ bool CmdSketcherConstrainCoincidentUnified::shouldRejectCoincidentSolve(
         return false;
     };
 
-    return introducesDiagnostic(before.redundantIdentities, after.redundantIdentities)
-        || introducesDiagnostic(before.conflictingIdentities, after.conflictingIdentities)
+    return introducesDiagnostic(before.conflictingIdentities, after.conflictingIdentities)
         || introducesDiagnostic(before.malformedIdentities, after.malformedIdentities);
 }
 
@@ -7157,25 +7149,61 @@ void CmdSketcherConstrainPerpendicular::activated(int iMsg)
                 return;
             }
 
-            if (! isLineSegment(*geo1) && ! isLineSegment(*geo2)) {
-                Gui::TranslatedUserWarning(
-                    Obj,
-                    QObject::tr("Wrong selection"),
-                    QObject::tr("One of the selected edges should be a line."));
-                return;
-            }
-
-            // if (isBSplineCurve(*geo1) || isBSplineCurve(*geo2)) {
-            //     // unsupported until tangent to B-spline at any point implemented.
-            //     Gui::TranslatedUserWarning(
-            //         Obj,
-            //         QObject::tr("Wrong selection"),
-            //         QObject::tr("Perpendicular to B-spline edge currently unsupported."));
-            //     return;
-            // }
-
             if (isLineSegment(*geo1)) {
                 std::swap(GeoId1, GeoId2);
+            }
+
+            if (!isLineSegment(*geo1) && !isLineSegment(*geo2)) {
+                std::vector<int> nGeoId3;
+                std::vector<PointPos> nPosId3;
+                const int found = Obj->getDirectlyCoincidentPoints(GeoId1, GeoId2, nGeoId3, nPosId3, true, true, true);
+
+                if (found > 1) {  // too many intersection points
+                    Gui::TranslatedUserWarning(
+                        Obj,
+                        QObject::tr("Wrong selection"),
+                        QObject::tr("Too many intersection points found.")
+                    );
+                    return;
+                }
+                if (found == 0) {  // no intersection points
+                    // check if they are joined by midpoint
+                    if (Obj->getDirectlyCoincidentPoints(GeoId1, GeoId2, nGeoId3, nPosId3, true, true, false) > 0) {
+                        Gui::TranslatedUserWarning(
+                            Obj,
+                            QObject::tr("Wrong selection"),
+                            QObject::tr("Edges are joined by midpoint.")
+                        );
+                        return;
+                    }
+
+                    Gui::TranslatedUserWarning(
+                        Obj,
+                        QObject::tr("Wrong selection"),
+                        QObject::tr("No intersection points found.")
+                    );
+                    return;
+                }
+
+                GeoId3 = nGeoId3[0];
+                PosId3 = nPosId3[0];
+
+                // edge, edge, vertex perpendicularity
+                openCommand(QT_TRANSLATE_NOOP("Command", "Add perpendicular constraint"));
+                Gui::cmdAppObjectArgs(
+                    selection->getObject(),
+                    "addConstraint(Sketcher.Constraint('PerpendicularViaPoint',%d,%d,%d,%d))",
+                    GeoId1,
+                    GeoId2,
+                    GeoId3,
+                    static_cast<int>(PosId3)
+                );
+
+                removeRedundantPointOnObject(Obj, GeoId1, GeoId2, GeoId3);
+                commitCommand();
+                tryAutoRecompute(Obj);
+                getSelection().clearSelection();
+                return;
             }
 
             if (isBsplinePole(Obj, GeoId1)) {
@@ -7351,25 +7379,46 @@ void CmdSketcherConstrainPerpendicular::applyConstraint(std::vector<SelIdPair>& 
                 return;
             }
 
-            if (! isLineSegment(*geo1) && ! isLineSegment(*geo2)) {
-                Gui::TranslatedUserWarning(
-                    Obj,
-                    QObject::tr("Wrong selection"),
-                    QObject::tr("One of the selected edges should be a line."));
-                return;
-            }
-
-            // if (isBSplineCurve(*geo1) || isBSplineCurve(*geo2)) {
-            //     // unsupported until tangent to B-spline at any point implemented.
-            //     Gui::TranslatedUserWarning(
-            //         Obj,
-            //         QObject::tr("Wrong selection"),
-            //         QObject::tr("Perpendicular to B-spline edge currently unsupported."));
-            //     return;
-            // }
-
             if (isLineSegment(*geo1)) {
                 std::swap(GeoId1, GeoId2);
+            }
+
+            if (!isLineSegment(*geo1) && !isLineSegment(*geo2)) {
+                std::vector<int> nGeoId3;
+                std::vector<PointPos> nPosId3;
+                const int found = Obj->getDirectlyCoincidentPoints(GeoId1, GeoId2, nGeoId3, nPosId3, true, true, true);
+
+                if (found > 1) {  // too many intersection points
+                    Gui::TranslatedUserWarning(
+                        Obj,
+                        QObject::tr("Wrong selection"),
+                        QObject::tr("Too many intersection points found.")
+                    );
+                    return;
+                }
+                if (found == 0) {  // no intersection points
+                    // check if they are joined by midpoint
+                    if (Obj->getDirectlyCoincidentPoints(GeoId1, GeoId2, nGeoId3, nPosId3, true, true, false) > 0) {
+                        Gui::TranslatedUserWarning(
+                            Obj,
+                            QObject::tr("Wrong selection"),
+                            QObject::tr("Edges are joined by midpoint.")
+                        );
+                        return;
+                    }
+
+                    Gui::TranslatedUserWarning(
+                        Obj,
+                        QObject::tr("Wrong selection"),
+                        QObject::tr("No intersection points found.")
+                    );
+                    return;
+                }
+
+                GeoId3 = nGeoId3[0];
+                PosId3 = nPosId3[0];
+
+                break;
             }
 
             if (isBsplinePole(Obj, GeoId1)) {

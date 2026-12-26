@@ -125,11 +125,7 @@ const Part::TopoShape& Part::FaceMaker::getTopoShape() const
     return this->myTopoShape;
 }
 
-#if OCC_VERSION_HEX >= 0x070600
 void Part::FaceMaker::Build(const Message_ProgressRange&)
-#else
-void Part::FaceMaker::Build()
-#endif
 {
     this->NotDone();
     this->myShapesToReturn = this->myInputFaces;
@@ -276,7 +272,7 @@ void Part::FaceMaker::postBuild()
         int nameCount = 0;
         for (const auto& e : edgeNames) {
             names.push_back(e.name);
-            sids += e.sids;
+            sids.insert(sids.end(), e.sids.begin(), e.sids.end());
             if (namesUsed.insert(e.name).second) {
                 if (++nameCount >= minElementNames) {
                     break;

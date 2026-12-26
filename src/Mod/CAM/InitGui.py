@@ -1,27 +1,24 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2014 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2014 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of the FreeCAD CAx development system.              *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful,            *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Lesser General Public License for more details.                   *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with FreeCAD; if not, write to the Free Software        *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
+
 import FreeCAD
 
 if FreeCAD.GuiUp:
@@ -106,8 +103,6 @@ class CAMWorkbench(Workbench):
         from PySide.QtCore import QT_TRANSLATE_NOOP
 
         import PathCommands
-        import subprocess
-        from packaging.version import Version, parse
 
         FreeCADGui.addPreferencePage(
             AssetPreferences.AssetPreferencesPage,
@@ -125,7 +120,8 @@ class CAMWorkbench(Workbench):
         Path.GuiInit.Startup()
 
         # build commands list
-        projcmdlist = ["CAM_Job", "CAM_Workplane", "CAM_Sanity"]
+        projcmdlist = ["CAM_Job", "CAM_Workplane"]
+        sanitycmdlist = ["CAM_Sanity", "CAM_QuickValidate"]
         postcmdlist = ["CAM_Post", "CAM_PostSelected"]
         toolcmdlist = ["CAM_Inspect", "CAM_SelectLoop", "CAM_OpActiveToggle"]
 
@@ -157,6 +153,7 @@ class CAMWorkbench(Workbench):
             "CAM_DressupArray",
             "CAM_DressupAxisMap",
             "CAM_DressupPathBoundary",
+            "CAM_DressupPathBoundary2",
             "CAM_DressupDogbone",
             "CAM_DressupDragKnife",
             "CAM_DressupLeadInOut",
@@ -172,6 +169,14 @@ class CAMWorkbench(Workbench):
         toolcmdlist.extend(PathToolBitLibraryCmd.BarList)
         toolbitcmdlist = PathToolBitLibraryCmd.MenuList
 
+        sanitycmdgroup = ["CAM_SanityTools"]
+        FreeCADGui.addCommand(
+            "CAM_SanityTools",
+            PathCommandGroup(
+                sanitycmdlist,
+                QT_TRANSLATE_NOOP("CAM_SanityTools", "Sanity check"),
+            ),
+        )
         postcmdgroup = ["CAM_PostTools"]
         FreeCADGui.addCommand(
             "CAM_PostTools",
@@ -224,39 +229,18 @@ class CAMWorkbench(Workbench):
 
         if Path.Preferences.advancedOCLFeaturesEnabled():
             try:
-                r = subprocess.run(
-                    ["camotics", "--version"], capture_output=True, text=True
-                ).stderr.strip()
-                v = parse(r)
-
-                if v >= Version("1.2.2"):
-                    toolcmdlist.append("CAM_Camotics")
-            except (FileNotFoundError, ModuleNotFoundError):
-                pass
-            except subprocess.CalledProcessError as e:
-                print(f"Failed to execute camotics command: {e}")
-            except ValueError as ve:
-                print(f"Version error: {ve}")
-            except Exception as ex:
-                print(f"An unexpected error occurred: {ex}")
-
-            try:
                 try:
                     import ocl  # pylint: disable=unused-variable
                 except ImportError:
                     import opencamlib as ocl
                 from Path.Op.Gui import Surface
                 from Path.Op.Gui import Waterline
+                from Path.Op.Gui import PlanarSurface  # noqa: F401
+                from Path.Op.Gui import RotarySurface  # noqa: F401
 
-                threedopcmdlist.extend(["CAM_Surface", "CAM_Waterline"])
-
-                if Path.Preferences.experimentalFeaturesEnabled():
-                    # Planar Surface and Rotary Surface are companion operations
-                    # and ship together behind the experimental-features flag.
-                    from Path.Op.Gui import PlanarSurface  # noqa: F401
-                    from Path.Op.Gui import RotarySurface  # noqa: F401
-
-                    threedopcmdlist.extend(["CAM_PlanarSurface", "CAM_RotarySurface"])
+                threedopcmdlist.extend(
+                    ["CAM_Surface", "CAM_Waterline", "CAM_PlanarSurface", "CAM_RotarySurface"]
+                )
                 threedcmdgroup = ["CAM_3dTools"]
                 FreeCADGui.addCommand(
                     "CAM_3dTools",
@@ -271,7 +255,7 @@ class CAMWorkbench(Workbench):
 
         self.appendToolbar(
             QT_TRANSLATE_NOOP("Workbench", "Project Setup"),
-            projcmdlist + postcmdgroup,
+            projcmdlist + sanitycmdgroup + postcmdgroup,
         )
         self.appendToolbar(
             QT_TRANSLATE_NOOP("Workbench", "Tool Commands"),
@@ -290,6 +274,7 @@ class CAMWorkbench(Workbench):
         self.appendMenu(
             [QT_TRANSLATE_NOOP("Workbench", "&CAM")],
             projcmdlist
+            + sanitycmdlist
             + postcmdlist
             + ["CAM_ExportTemplate", "Separator"]
             + simcmdlist

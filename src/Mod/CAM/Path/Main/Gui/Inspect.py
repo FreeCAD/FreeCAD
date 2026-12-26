@@ -44,7 +44,29 @@ class GCodeEditorDialog(QtGui.QDialog):
 
     def __init__(self, PathObj, parent=None, readOnly=True, raw=None, toolVisibility=None):
         self.pathObj = PathObj
+        # The placed path, in job coordinates: what the tool position in the
+        # 3D view and the formatted listing use. The stored path is kept
+        # separately for Raw, which shows the commands exactly as the
+        # operation wrote them - for an operation on a work plane, that is in
+        # the plane's own frame, before Placement moves it onto the part.
         self.commands = PathUtils.getPathWithPlacement(PathObj).Commands
+        self.rawCommands = list(PathObj.Path.Commands) if PathObj.Path else []
+        # The listing, as the program has it: measured from the Job's zero, as the post-processor
+        # places it; with the zero at the document's origin, the placed path itself.
+        self.listedCommands = self.commands
+        self.zero = None
+        job = PathUtils.findParentJob(PathObj)
+        if job is not None and PathObj.Path:
+            import Path.Main.Workplane as PathWorkplane
+            from Path.Post.Processor import _program_placement
+
+            zero = PathWorkplane.zeroPlacement(job)
+            if not zero.isIdentity(1e-9):
+                self.zero = zero.Base
+                placement = _program_placement(job, PathObj)
+                self.listedCommands = PathUtils.applyPlacementToPath(
+                    placement, PathObj.Path
+                ).Commands
         self.tc = toolControllerForOp(PathObj)
         self.tool = getattr(self.tc, "Tool", None)
         self.toolInitVisibility = getattr(self.tool, "Visibility", False)  # keep tool visibility
@@ -69,7 +91,7 @@ class GCodeEditorDialog(QtGui.QDialog):
             self.decFeed = precision["feed"]
 
         QtGui.QDialog.__init__(self, parent)
-        self.setWindowTitle(translate("CAM_Inspect", "CAM Inspect - %s" % PathObj.Label))
+        self.setWindowTitle(translate("CAM_Inspect", "CAM Inspect - {0}").format(PathObj.Label))
         layout = QtGui.QVBoxLayout(self)
 
         p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/CAM")
@@ -82,7 +104,13 @@ class GCodeEditorDialog(QtGui.QDialog):
             Q.alpha() / 255.0,
         )
 
+        # The highlight is drawn exactly as the operation is: the stored
+        # commands, in the operation's own frame, under the operation's
+        # Placement. Drawing placed commands at identity instead would put
+        # every arc on a turned-over plane on the wrong side, since a G2/G3
+        # with I/J cannot carry a rotation out of the XY plane.
         self.selectionobj = FreeCAD.ActiveDocument.addObject("Path::Feature", "selection")
+        self.selectionobj.Placement = FreeCAD.Placement(PathObj.Placement)
         self.selectionobj.ViewObject.LineWidth = 4
         self.selectionobj.ViewObject.NormalColor = highlightcolor
 
@@ -92,9 +120,6 @@ class GCodeEditorDialog(QtGui.QDialog):
                 QtGui.Qt.TextInteractionFlag.TextSelectableByMouse
                 | QtGui.Qt.TextInteractionFlag.TextSelectableByKeyboard
             )  #  make a QPlainTextEdit read-only while keeping the text cursor visible
-        family = self.editor.font().family()
-        size = self.editor.font().pointSize()
-        self.editor.setStyleSheet(f"QToolTip {{ font-family: {family}; font-size: {size}; }}")
         layout.addWidget(self.editor)
 
         self.lab = QtGui.QLabel()  # Note
@@ -110,12 +135,17 @@ class GCodeEditorDialog(QtGui.QDialog):
             self.chkRaw.setChecked(raw)
         self.chkRaw.setToolTip(
             translate(
-                "CAM_Inspect", "Raw shows original values without rounds and units conversion"
+                "CAM_Inspect",
+                "Raw shows the commands exactly as the operation stored them: no rounding, "
+                "no unit conversion, and no Placement applied. An operation on a work plane "
+                "stores its path in the plane's own frame.",
             )
         )
         bottomFrame.layout().addWidget(self.chkRaw)
 
         self.chkTool = QtGui.QCheckBox("Show tool")
+        self.chkTool.setSizePolicy(QtGui.QSizePolicy.Ignored, QtGui.QSizePolicy.Preferred)
+        self.chkTool.setMinimumSize(200, 0)
         if self.tool is not None:
             self.chkTool.setText(translate("CAM_Inspect", "Show tool: %s") % self.tool.Label)
             self.chkTool.setToolTip(
@@ -129,6 +159,8 @@ class GCodeEditorDialog(QtGui.QDialog):
             else:
                 self.chkTool.setChecked(self.tool.Visibility)
             bottomFrame.layout().addWidget(self.chkTool)
+
+        bottomFrame.layout().setStretchFactor(self.chkTool, 1)
 
         self.buttons = QtGui.QDialogButtonBox(
             QtGui.QDialogButtonBox.Close,
@@ -144,6 +176,8 @@ class GCodeEditorDialog(QtGui.QDialog):
         self.chkRaw.checkStateChanged.connect(self.updateText)
         self.chkTool.checkStateChanged.connect(self.toolVisibility)
 
+        self.show()  # needed here to get correct widget size and elide label of chkTool
+
         prefs = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/CAM")
         Xpos = int(prefs.GetString("inspecteditorX", "0"))
         Ypos = int(prefs.GetString("inspecteditorY", "0"))
@@ -153,6 +187,25 @@ class GCodeEditorDialog(QtGui.QDialog):
         self.resize(width, height)
 
         self.updateText()
+
+    def resizeEvent(self, event):
+        """Change widgets width with a dialog window"""
+        super().resizeEvent(event)
+        if self.tool is None:
+            return
+
+        text = translate("CAM_Inspect", "Show tool: %s") % self.tool.Label
+        opt = QtGui.QStyleOptionButton()
+        self.chkTool.initStyleOption(opt)
+        indent = (
+            self.chkTool.style()
+            .subElementRect(QtGui.QStyle.SE_CheckBoxContents, opt, self.chkTool)
+            .x()
+        )
+        width = self.chkTool.width() - indent
+        fm = self.chkTool.fontMetrics()
+        elided_text = fm.elidedText(text, QtCore.Qt.ElideMiddle, width)
+        self.chkTool.setText(elided_text)
 
     def cleanup(self):
         """Prepare for exit from Inspect"""
@@ -178,11 +231,13 @@ class GCodeEditorDialog(QtGui.QDialog):
         cursor.setPosition(ep)
         endrow = cursor.blockNumber()
 
-        # Derive the starting position for the first selected command
-        x, y, z = self.getPosition(self.commands[max(0, startrow - 1) :: -1])
+        # Derive the starting position for the first selected command. The
+        # rows of the listing and of the stored path correspond one to one;
+        # the highlight takes the stored commands, in the operation's frame.
+        x, y, z = self.getPosition(self.rawCommands[max(0, startrow - 1) :: -1])
         selCommands = self.commands[startrow : endrow + 1]
         firstrapid = Path.Command("G0", {"X": x, "Y": y, "Z": z})
-        selectionCommands = [firstrapid] + selCommands
+        selectionCommands = [firstrapid] + self.rawCommands[startrow : endrow + 1]
         self.selectionobj.Path = Path.Path()
         if len(selectionCommands) > 1:
             self.selectionobj.Path = Path.Path(selectionCommands)
@@ -227,10 +282,19 @@ class GCodeEditorDialog(QtGui.QDialog):
         self.editor.setToolTip(toolTipStr.strip())
 
     def toolPlacement(self):
-        """Set tool placement"""
+        """Set tool placement: at the selected line's position, along the
+        operation's tool axis.
+
+        The position comes from the placed path, so it is where the tool
+        really is on the part. The orientation is the operation's Placement
+        rotation: an operation on a tilted work plane cuts with the tool along
+        that plane's +Z, and a tool drawn vertical would stand off the face at
+        the plane's angle."""
         if self.tool is not None and self.tool.Visibility:
             line_number = self.editor.textCursor().blockNumber()
-            self.tool.Placement.Base = self.getPosition(self.commands[line_number::-1])
+            # getPosition() returns an (x, y, z) tuple
+            position = FreeCAD.Vector(*self.getPosition(self.commands[line_number::-1]))
+            self.tool.Placement = FreeCAD.Placement(position, self.pathObj.Placement.Rotation)
 
     def toolVisibility(self):
         """Update tool visibility"""
@@ -274,13 +338,39 @@ class GCodeEditorDialog(QtGui.QDialog):
             )
             % (unitsStr, unitLength, unitLength, unitTime)
         )
+        if self.zero is not None and not self.chkRaw.isChecked():
+            # in the listing's units
+            x, y, z = (
+                FreeCAD.Units.Quantity(v, FreeCAD.Units.Length).getValueAs(unitLength).Value
+                for v in self.zero
+            )
+            self.lab.setText(
+                self.lab.text()
+                + translate(
+                    "CAM_Inspect",
+                    "<br><b>Job's zero in the document</b>: X %.3f, Y %.3f, Z %.3f %s",
+                )
+                % (x, y, z, unitLength)
+            )
         if self.chkRaw.isChecked():
-            self.editor.setPlainText(Path.Path(self.commands).toGCode())
+            placement = self.pathObj.Placement
+            if not placement.isIdentity(1e-9):
+                origin = placement.Base
+                self.lab.setText(
+                    self.lab.text()
+                    + translate(
+                        "CAM_Inspect",
+                        "<br><b>Raw</b>: as stored, in the operation's own frame; "
+                        "the frame's origin (%.3f, %.3f, %.3f) and rotation are not applied.",
+                    )
+                    % (origin.x, origin.y, origin.z)
+                )
+            self.editor.setPlainText(Path.Path(self.rawCommands).toGCode())
             self.editor.verticalScrollBar().setValue(scrolBarValue)
             return
 
         text = ""
-        for cmd in self.commands:
+        for cmd in self.listedCommands:
             text += cmd.Name
             for key, value in cmd.Parameters.items():
                 if self.units == "imperial" and key in list("FXYZIJK"):

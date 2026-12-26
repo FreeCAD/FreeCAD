@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# /**************************************************************************
-#                                                                           *
-#    Copyright (c) 2023 Ondsel <development@ondsel.com>                     *
-#                                                                           *
-#    This file is part of FreeCAD.                                          *
-#                                                                           *
-#    FreeCAD is free software: you can redistribute it and/or modify it     *
-#    under the terms of the GNU Lesser General Public License as            *
-#    published by the Free Software Foundation, either version 2.1 of the   *
-#    License, or (at your option) any later version.                        *
-#                                                                           *
-#    FreeCAD is distributed in the hope that it will be useful, but         *
-#    WITHOUT ANY WARRANTY; without even the implied warranty of             *
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU       *
-#    Lesser General Public License for more details.                        *
-#                                                                           *
-#    You should have received a copy of the GNU Lesser General Public       *
-#    License along with FreeCAD. If not, see                                *
-#    <https://www.gnu.org/licenses/>.                                       *
-#                                                                           *
-# **************************************************************************/
+# SPDX-FileCopyrightText: 2023 Ondsel
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import math
 
@@ -513,7 +511,13 @@ class Joint:
                         "App::PropertyXLinkSubHidden",
                         reference_attr,
                         connector_label,
-                        QT_TRANSLATE_NOOP("App::Property", f"The {order} reference of the joint"),
+                        (
+                            QT_TRANSLATE_NOOP("App::Property", "The first reference of the joint")
+                            if order == "first"
+                            else QT_TRANSLATE_NOOP(
+                                "App::Property", "The second reference of the joint"
+                            )
+                        ),
                         locked=True,
                     )
 
@@ -799,9 +803,10 @@ class Joint:
 
             presolved = joint.JointType in JointUsingPreSolve and self.preSolve(joint, False)
 
-            isAssembly = self.getAssembly(joint).Type == "Assembly"
+            assembly = self.getAssembly(joint)
+            isAssembly = assembly is not None and assembly.Type == "Assembly"
             if isAssembly and not presolved:
-                solveIfAllowed(self.getAssembly(joint))
+                solveIfAllowed(assembly)
             else:
                 self.updateJCSPlacements(joint)
 
@@ -838,7 +843,7 @@ class Joint:
     def setJointConnectors(self, joint, refs):
         # current selection is a vector of strings like "Assembly.Assembly1.Assembly2.Body.Pad.Edge16" including both what selection return as obj_name and obj_sub
         assembly = self.getAssembly(joint)
-        isAssembly = assembly.Type == "Assembly"
+        isAssembly = assembly is not None and assembly.Type == "Assembly"
 
         if len(refs) >= 1:
             joint.Reference1 = refs[0]
@@ -928,7 +933,7 @@ class Joint:
         if not part1 or not part2:
             return False
 
-        isAssembly = assembly.Type == "Assembly"
+        isAssembly = assembly is not None and assembly.Type == "Assembly"
         if isAssembly:
             joint.Suppressed = True
             part1Connected = assembly.isPartConnected(part1)
@@ -1001,7 +1006,7 @@ class Joint:
         part1 = UtilsAssembly.getMovingPart(joint.Reference1)
         part2 = UtilsAssembly.getMovingPart(joint.Reference2)
 
-        isAssembly = assembly.Type == "Assembly"
+        isAssembly = assembly is not None and assembly.Type == "Assembly"
         if isAssembly:
             part1ConnectedByJoint = assembly.isJointConnectingPartToGround(joint, "Reference1")
             part2ConnectedByJoint = assembly.isJointConnectingPartToGround(joint, "Reference2")
@@ -1228,7 +1233,7 @@ class ViewProviderJoint:
         # Assuming Reference1 corresponds to the first part link
         if hasattr(self.app_obj, "Reference1"):
             part = UtilsAssembly.getMovingPart(self.app_obj.Reference1)
-            if part is not None and not assembly.isPartConnected(part):
+            if part is not None and assembly is not None and not assembly.isPartConnected(part):
                 overlays[Gui.IconPosition.BottomLeft] = "Part_Detached"
 
         return overlays
@@ -1293,7 +1298,6 @@ class RigidGroupJoint:
             "RigidGroup",
             QT_TRANSLATE_NOOP("App::Property", "List of references to compnents to group together"),
         )
-        joint.ObjectsToRigidGroup = objects_to_rigid_group
 
         joint.addProperty(
             "App::PropertyPlacementList",
@@ -1301,6 +1305,9 @@ class RigidGroupJoint:
             "RigidGroup",
             "Relative placements for restore",
         )
+
+        joint.ObjectsToRigidGroup = objects_to_rigid_group
+
         joint.setPropertyStatus("RigidPlacements", "Hidden")
         joint.setPropertyStatus("RigidPlacements", "ReadOnly")
 

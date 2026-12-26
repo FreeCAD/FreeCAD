@@ -604,15 +604,9 @@
      id="layer4"
      style="display:inline"
      transform="translate(0,16)" />
-  <text
-     xml:space="preserve"
-     style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:74.6667px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Italic';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="10.052084"
-     y="52.380207"
-     id="text1334"><tspan
-       sodipodi:role="line"
-       id="tspan1332"
-       x="10.052084"
-       y="52.380207"
-       style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:74.6667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Italic';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start">a</tspan></text>
+  <path
+     d="m 50.15627,29.083321 -4.557294,23.296886 h -6.708337 l 1.239584,-6.19792 q -2.953126,3.645836 -6.744795,5.468753 -3.75521,1.786459 -8.38542,1.786459 -5.213544,0 -8.567713,-3.171876 -3.31771,-3.208335 -3.31771,-8.203129 0,-7.145837 5.687503,-11.302089 5.723961,-4.156252 15.750008,-4.156252 h 9.333337 l 0.364584,-1.786459 q 0.07292,-0.291667 0.109375,-0.619792 0.03646,-0.364584 0.03646,-1.093751 0,-3.244793 -2.661459,-5.031252 -2.625002,-1.822917 -7.401045,-1.822917 -3.281252,0 -6.744795,0.838542 -3.427085,0.838542 -7.07292,2.515626 l 1.166667,-6.19792 q 3.791668,-1.421876 7.401045,-2.114584 3.645835,-0.729167 7.036462,-0.729167 7.218753,0 10.973963,3.135418 3.791669,3.135418 3.791669,9.114588 0,1.203125 -0.182292,2.843751 -0.182292,1.604167 -0.546875,3.427085 z m -7.255212,2.770835 h -6.708337 q -8.239587,0 -12.213547,2.223959 -3.937502,2.187501 -3.937502,6.817712 0,3.208334 2.005209,5.031252 2.041668,1.822918 5.614586,1.822918 5.468753,0 9.552088,-3.901044 4.083336,-3.937502 5.395836,-10.500005 z"
+     id="text1334"
+     style="stroke-width:1px"
+     aria-label="a" />
 </svg>

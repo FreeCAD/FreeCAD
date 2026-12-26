@@ -1,26 +1,24 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2022 sliptonic
+# SPDX-FileCopyrightText: 2022 Larry Woestman
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2022 sliptonic <shopinthewoods@gmail.com>               *
-# *   Copyright (c) 2022 - 2025 Larry Woestman <LarryWoestman2@gmail.com>   *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 
 import Path
@@ -475,6 +473,60 @@ class TestLinuxCNCPost(PathTestUtils.PathTestBase):
         # Verify - converted values (mm to inches)
         self.assertIn("Z-0.3937", result)  # -10mm / 25.4
         self.assertIn("K0.0591", result)  # 1.5mm / 25.4
+
+    def test_rotary_words_are_not_unit_converted(self):
+        """
+        A, B and C are angles. Imperial output converts X, Y, Z to inches but
+        must leave the rotary words in degrees.
+
+        Expected behavior:
+            BEFORE: G0 X10 A20 C-90 in imperial units
+
+            AFTER:  X0.3937, A20.000, C-90.000
+        """
+        self.post._machine.output.units = OutputUnits.IMPERIAL
+        self.post.apply_configuration_bundle()
+        precision = self.post.values["AXIS_PRECISION"]
+
+        self.assertEqual(self.post.format_parameter("X", 10.0, "G0"), f"{10 / 25.4:.{precision}f}")
+        self.assertEqual(self.post.format_parameter("A", 20.0, "G0"), f"{20.0:.{precision}f}")
+        self.assertEqual(self.post.format_parameter("C", -90.0, "G0"), f"{-90.0:.{precision}f}")
+
+    def test_arc_in_xy_plane_has_no_k_word(self):
+        """
+        LinuxCNC refuses a K word on an arc in the XY plane.
+
+        Expected behavior:
+            BEFORE: G2 X10 Y0 Z-1 I5 J0 K0
+
+            AFTER:  G2 X10.000 Y0.000 Z-1.000 I5.000 J0.000
+        """
+        self.post.apply_configuration_bundle()
+        command = Path.Command("G2", {"X": 10, "Y": 0, "Z": -1, "I": 5, "J": 0, "K": 0})
+        result = self.post.convert_command_to_gcode(command)
+
+        self.assertIn("I5.000", result)
+        self.assertIn("J0.000", result)
+        self.assertNotIn("K", result)
+
+    def test_arc_in_xz_plane_keeps_k_word(self):
+        """
+        A G18 arc gives its center with I and K; J is the word LinuxCNC refuses there.
+
+        Expected behavior:
+            BEFORE: G18, G2 X0 Y0 Z-10 I0 J0 K-5
+
+            AFTER:  G2 X0.000 Y0.000 Z-10.000 I0.000 K-5.000
+        """
+        self.post.apply_configuration_bundle()
+        with self.post.use_machine_state():
+            self.post.machine_state.addCommand(Path.Command("G18"))
+            command = Path.Command("G2", {"X": 0, "Y": 0, "Z": -10, "I": 0, "J": 0, "K": -5})
+            result = self.post.convert_command_to_gcode(command)
+
+        self.assertIn("I0.000", result)
+        self.assertIn("K-5.000", result)
+        self.assertNotIn("J", result)
 
     def test_rigid_tapping_block_delete(self):
         """

@@ -1,28 +1,26 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2002 Jürgen Riegel
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2002 Jürgen Riegel <juergen.riegel@web.de>              *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <algorithm>
+#include <set>
 
 #include <QDir>
 #include <QFileInfo>
@@ -30,6 +28,7 @@
 
 #include <Base/Console.h>
 #include <Base/Exception.h>
+#include <Base/FileInfo.h>
 #include <Base/Reader.h>
 #include <Base/Writer.h>
 #include <Base/Tools.h>
@@ -272,6 +271,13 @@ PropertyLinkBase::getElementReferences(DocumentObject* feature)
     return it->second;
 }
 
+// Given a feature and a property, see if the feature contains a reference to the property.
+static bool propertyIsRegistered(DocumentObject* feature, PropertyLinkBase* property)
+{
+    const auto it = _ElementRefMap.find(feature);
+    return it != _ElementRefMap.end() && it->second.contains(property);
+}
+
 void PropertyLinkBase::updateElementReferences(DocumentObject* feature, bool reverse)
 {
     if (!feature || !feature->getNameInDocument()) {
@@ -281,10 +287,11 @@ void PropertyLinkBase::updateElementReferences(DocumentObject* feature, bool rev
     if (it == _ElementRefMap.end()) {
         return;
     }
-    std::vector<PropertyLinkBase*> props;
-    props.reserve(it->second.size());
-    props.insert(props.end(), it->second.begin(), it->second.end());
+    std::vector<PropertyLinkBase*> props(it->second.begin(), it->second.end());
     for (auto prop : props) {
+        if (!propertyIsRegistered(feature, prop)) {
+            continue;
+        }
         if (prop->getContainer()) {
             try {
                 prop->updateElementReference(feature, reverse, true);
@@ -301,13 +308,31 @@ void PropertyLinkBase::updateElementReferences(DocumentObject* feature, bool rev
     }
 }
 
-void PropertyLinkBase::updateAllElementReferences(bool reverse)
+void PropertyLinkBase::updateAllElementReferences(const std::vector<App::DocumentT>& newDocs, bool reverse)
 {
-    for (auto reference : _ElementRefMap) {
-        for (auto prop : reference.second) {
+    std::set<App::Document*> newDocSet;
+    for (const auto& doc : newDocs) {
+        if (auto* d = doc.getDocument()) {
+            newDocSet.insert(d);
+        }
+    }
+
+    auto const mapSnapshot = _ElementRefMap;
+    for (const auto& [feature, props] : mapSnapshot) {
+        const bool targetIsNew = newDocSet.contains(feature->getDocument());
+        for (auto prop : props) {
+            // Check to see if the property is no longer registered (because the code below can
+            // remove them and we're working off a snapshot from before that). See #29673.
+            if (!propertyIsRegistered(feature, prop) || !prop->getContainer()) {
+                continue;
+            }
             if (prop->getContainer()) {
+                const auto docObj = freecad_cast<App::DocumentObject*>(prop->getContainer());
+                if (!docObj || (!targetIsNew && !newDocSet.contains(docObj->getDocument()))) {
+                    continue;
+                }
                 try {
-                    prop->updateElementReference(reference.first, reverse, true);
+                    prop->updateElementReference(feature, reverse, true);
                 }
                 catch (Base::Exception& e) {
                     e.reportException();
@@ -1485,8 +1510,8 @@ PyObject* PropertyLinkSub::getPyObject()
 {
     Py::Tuple tup(2);
     Py::List list(static_cast<int>(_cSubList.size()));
-    if (_pcLinkSub) {
-        tup[0] = Py::asObject(_pcLinkSub->getPyObject());
+    if (_pcLinkSub || !_cSubList.empty()) {
+        tup[0] = _pcLinkSub ? Py::asObject(_pcLinkSub->getPyObject()) : Py::None();
         int i = 0;
         for (auto& sub : getSubValues(testFlag(LinkNewElement))) {
             list[i++] = Py::String(sub);
@@ -1511,16 +1536,20 @@ void PropertyLinkSub::setPyObject(PyObject* value)
         else if (seq.size() != 2) {
             throw Base::ValueError("Expect input sequence of size 2");
         }
-        else if (PyObject_TypeCheck(seq[0].ptr(), &(DocumentObjectPy::Type))) {
-            DocumentObjectPy* pcObj = static_cast<DocumentObjectPy*>(seq[0].ptr());
-            static const char* errMsg =
-                "type of second element in tuple must be str or sequence of str";
+        else if (
+            (seq[0].ptr() == Py_None) || PyObject_TypeCheck(seq[0].ptr(), &(DocumentObjectPy::Type))
+        ) {
+            auto* object = (seq[0].ptr() == Py_None)
+                ? nullptr
+                : static_cast<DocumentObjectPy*>(seq[0].ptr())->getDocumentObjectPtr();
+            static const char* errMsg
+                = "type of second element in tuple must be str or sequence of str";
             PropertyString propString;
             if (seq[1].isString()) {
                 std::vector<std::string> vals;
                 propString.setPyObject(seq[1].ptr());
                 vals.emplace_back(propString.getValue());
-                setValue(pcObj->getDocumentObjectPtr(), std::move(vals));
+                setValue(object, std::move(vals));
             }
             else if (seq[1].isSequence()) {
                 Py::Sequence list(seq[1]);
@@ -1533,15 +1562,15 @@ void PropertyLinkSub::setPyObject(PyObject* value)
                     propString.setPyObject((*it).ptr());
                     vals[i] = propString.getValue();
                 }
-                setValue(pcObj->getDocumentObjectPtr(), std::move(vals));
+                setValue(object, std::move(vals));
             }
             else {
                 throw Base::TypeError(errMsg);
             }
         }
         else {
-            std::string error =
-                std::string("type of first element in tuple must be 'DocumentObject', not ");
+            std::string error
+                = "type of first element in tuple must be 'DocumentObject' or 'NoneType', not ";
             error += seq[0].ptr()->ob_type->tp_name;
             throw Base::TypeError(error);
         }
@@ -1986,7 +2015,9 @@ void PropertyLinkSub::Restore(Base::XMLReader& reader)
 
     reader.readEndElement("LinkSub");
 
-    if (pcObject) {
+    // A deliberately null link can carry a local reference, such as an object axis.
+    // Discard subnames only when a named linked object could not be restored.
+    if (pcObject || name.empty()) {
         setValue(pcObject, std::move(values), std::move(shadows));
         _mapped = std::move(mapped);
     }
@@ -3355,6 +3386,7 @@ public:
     std::string myPath;
     App::Document* pcDoc {nullptr};
     std::set<PropertyXLink*> links;
+    bool remoteOpenRefused {false};
 
     static std::string getDocPath(const char* filename,
                                   App::Document* pDoc,
@@ -3418,12 +3450,7 @@ public:
             info = it->second;
             if (!info->pcDoc) {
                 QString fullpath(info->getFullPath());
-                if (fullpath.size()
-                    && App::GetApplication().addPendingDocument(
-                           fullpath.toUtf8().constData(),
-                           objName,
-                           l->testFlag(PropertyLinkBase::LinkAllowPartial))
-                        == 0) {
+                if (fullpath.size() && info->addPendingDocument(pDoc, objName, l) == 0) {
                     for (App::Document* doc : App::GetApplication().getDocuments()) {
                         if (getFullPath(doc->getFileName()) == fullpath) {
                             info->attach(doc);
@@ -3436,7 +3463,7 @@ public:
         else {
             info = std::make_shared<DocInfo>();
             auto ret = _DocInfoMap.insert(std::make_pair(path, info));
-            info->init(ret.first, objName, l);
+            info->init(ret.first, pDoc, objName, l);
         }
 
         if (info->pcDoc) {
@@ -3495,7 +3522,7 @@ public:
         pcDoc = nullptr;
     }
 
-    void init(DocInfoMap::iterator pos, const char* objName, PropertyXLink* l)
+    void init(DocInfoMap::iterator pos, const App::Document* owner, const char* objName, PropertyXLink* l)
     {
         myPos = pos;
         myPath = myPos->first.toUtf8().constData();
@@ -3526,10 +3553,48 @@ public:
                 }
             }
             FC_LOG("document pending " << filePath());
-            app.addPendingDocument(fullpath.toUtf8().constData(),
-                                   objName,
-                                   l->testFlag(PropertyLinkBase::LinkAllowPartial));
+            addPendingDocument(owner, objName, l);
         }
+    }
+
+    /**
+     * @brief Queues the linked document for opening while the owner document is restored.
+     *
+     * A document on a network host other than the owner's is never opened automatically, because
+     * merely checking for its existence may send the user's credentials to that host.
+     *
+     * @return The result of App::Application::addPendingDocument(), or 0 if nothing was queued.
+     */
+    int addPendingDocument(const App::Document* owner, const char* objName, const PropertyXLink* l)
+    {
+        const QString fullpath(getFullPath());
+        if (!isOnPermittedHost(fullpath, owner)) {
+            if (!remoteOpenRefused && App::GetApplication().isRestoring()) {
+                remoteOpenRefused = true;
+                FC_WARN(
+                    "Not automatically opening linked document '"
+                    << fullpath.toUtf8().constData()
+                    << "' on a different network host; open it manually to restore its links"
+                );
+            }
+            return 0;
+        }
+        return App::GetApplication().addPendingDocument(
+            fullpath.toUtf8().constData(),
+            objName,
+            l->testFlag(PropertyLinkBase::LinkAllowPartial)
+        );
+    }
+
+    static bool isOnPermittedHost(const QString& fullpath, const App::Document* owner)
+    {
+        const Base::FileInfo target(fullpath.toUtf8().constData());
+        if (!target.isNetworkPath()) {
+            return true;
+        }
+        const std::string targetHost = target.networkHost();
+        return !targetHost.empty() && owner
+            && targetHost == Base::FileInfo(owner->getFileName()).networkHost();
     }
 
     void attach(Document* doc)
@@ -5775,6 +5840,7 @@ void PropertyXLinkContainer::breakLink(App::DocumentObject* obj, bool clear)
             obj->_removeBackLinkProp(getName(), owner);
         }
         _Deps.erase(it);
+        removePropDeps(obj, owner);
         onRemoveDep(obj);
         hasSetValue();
         return;
@@ -5792,6 +5858,7 @@ void PropertyXLinkContainer::breakLink(App::DocumentObject* obj, bool clear)
             key->_removeBackLink(owner);
         }
     }
+    removePropDeps(nullptr, owner);
     _XLinks.clear();
     _Deps.clear();
 }
@@ -5917,6 +5984,7 @@ void PropertyXLinkContainer::aboutToSetChildValue(App::Property& prop)
             _onBreakLink(xlink->getValue());
             onRemoveDep(obj);
         }
+        removePropDeps(obj, nullptr);
     }
 }
 
@@ -6113,9 +6181,25 @@ void PropertyXLinkContainer::clearDeps()
         }
     }
 
+    removePropDeps(nullptr, owner->testStatus(ObjectStatus::Destroy) ? nullptr : owner);
     _Deps.clear();
     _XLinks.clear();
     _LinkRestored = false;
+}
+
+void PropertyXLinkContainer::removePropDeps(DocumentObject* obj, DocumentObject* owner)
+{
+    std::erase_if(_PropDeps, [name = getName(), obj, owner](auto const& kv) {
+        auto const& [pair, hidden] = kv;
+        DocumentObject* dep = pair.second;
+        if (obj && dep != obj) {
+            return false;
+        }
+        if (owner && !hidden && dep && dep->isAttachedToDocument()) {
+            dep->_removeBackLinkProp(name, owner, pair.first.c_str());
+        }
+        return true;
+    });
 }
 
 void PropertyXLinkContainer::getLinks(std::vector<App::DocumentObject*>& objs,

@@ -50,7 +50,7 @@
 #include <Base/BoundBox.h>
 #include <Base/Console.h>
 
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 #include <QCoreApplication>
 #include <libproc.h>
 #include <objc/message.h>
@@ -190,7 +190,7 @@ void NavlibInterface::onViewChanged(const Gui::MDIView* view)
     }
 }
 
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 // Navlib appears to require two things to recognize an application:
 //
 // 1. The process's executable path (as resolved by the kernel) must be
@@ -260,7 +260,7 @@ static bool NavlibCanRecognizeApp()
 
 void NavlibInterface::enableNavigation()
 {
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
     if (!NavlibCanRecognizeApp()) {
         // As of 3DxWare version 10.8.11, EnableNavigation will silently fail if these
         // tests fail. This primarily happens when executing the binary directly rather

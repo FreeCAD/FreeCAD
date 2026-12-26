@@ -1,24 +1,24 @@
-# ***************************************************************************
-# *   Copyright (c) 2022 sliptonic <shopinthewoods@gmail.com>               *
-# *   Copyright (c) 2023 Larry Woestman <LarryWoestman2@gmail.com>          *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2022 sliptonic
+# SPDX-FileCopyrightText: 2023 Larry Woestman
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 
@@ -442,7 +442,9 @@ M2
         args = "--no-header --no-comments --no-show-editor"
         gcode = postprocessor.export(postables, "-", args)
         lines = gcode.splitlines()
-        self.assertEqual(lines[2], "G84 F100.000 X0.000 Y0.000 Z0.000 R10.000 ")
+        self.assertEqual(lines[2], "G98 ")
+        self.assertEqual(lines[3], "G84 F100.000 X0.000 Y0.000 Z0.000 R10.000 ")
+        self.assertEqual(lines[4], "G80 ")
 
     def test_thread_tapping_links(self):
         """Test thread tapping."""
@@ -465,7 +467,9 @@ M2
         args = "--no-header --no-comments --no-show-editor"
         gcode = postprocessor.export(postables, "-", args)
         lines = gcode.splitlines()
-        self.assertEqual(lines[2], "G74 F100.000 X0.000 Y0.000 Z0.000 R10.000 ")
+        self.assertEqual(lines[2], "G98 ")
+        self.assertEqual(lines[3], "G74 F100.000 X0.000 Y0.000 Z0.000 R10.000 ")
+        self.assertEqual(lines[4], "G80 ")
 
     def test_thread_rigid_tapping(self):
         """Test rigid thread tapping."""
@@ -492,6 +496,9 @@ M2
         self.assertEqual(lines[3], "M4")
         self.assertEqual(lines[4], "G33.1 K100.000 Z10.000")
         self.assertEqual(lines[5], "M3")
+        # Rigid tapping suppresses the terminator's G98/G80
+        self.assertNotIn("G98 ", lines)
+        self.assertNotIn("G80 ", lines)
 
     def test_thread_rigid_tapping_links(self):
         """Test rigid thread tapping."""
@@ -518,3 +525,6 @@ M2
         self.assertEqual(lines[3], "M3")
         self.assertEqual(lines[4], "G33.1 K100.000 Z10.000")
         self.assertEqual(lines[5], "M4")
+        # Rigid tapping suppresses the terminator's G98/G80
+        self.assertNotIn("G98 ", lines)
+        self.assertNotIn("G80 ", lines)

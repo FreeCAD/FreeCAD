@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
-
-// Area.cpp
-
-// Copyright 2011, Dan Heeks
-// This program is released under the BSD license. See the file COPYING for details.
+// SPDX-FileCopyrightText: 2011 Dan Heeks
+// SPDX-FileNotice: Part of the FreeCAD project.
 
 #include "Area.h"
 #include "AreaOrderer.h"
@@ -48,6 +45,7 @@ _CAREA_PARAM_DEFINE(Point, double, tolerance)
 CAREA_PARAM_DEFINE(bool, fit_arcs)
 CAREA_PARAM_DEFINE(double, accuracy)
 CAREA_PARAM_DEFINE(double, clipper_scale)
+CAREA_PARAM_DEFINE(Clipper2Lib::FillRule, subject_fill)
 
 void CArea::append(const CCurve& curve)
 {

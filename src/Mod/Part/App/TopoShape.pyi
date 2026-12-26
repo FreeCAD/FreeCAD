@@ -1,7 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
-from __future__ import annotations
-
 from Base.Metadata import deprecated, export, constmethod
 from Base.Vector import Vector
 from Base.Matrix import Matrix
@@ -76,20 +74,17 @@ class TopoShape(ComplexGeoData):
         """
         Serialize the content of this shape to a string in BREP format.
         """
-        ...
 
     def loads(self, brep_str: str, /) -> None:
         """
         Deserialize the content of this shape from a string in BREP format.
         """
-        ...
 
     def read(self, filename: str, /) -> None:
         """
         Read in an IGES, STEP or BREP file.
         read(filename)
         """
-        ...
 
     @constmethod
     def writeInventor(
@@ -104,7 +99,6 @@ class TopoShape(ComplexGeoData):
         Write the mesh in OpenInventor format to a string.
         writeInventor() -> string
         """
-        ...
 
     @constmethod
     def exportIges(self, filename: str, /) -> None:
@@ -112,7 +106,6 @@ class TopoShape(ComplexGeoData):
         Export the content of this shape to an IGES file.
         exportIges(filename)
         """
-        ...
 
     @constmethod
     def exportStep(self, filename: str, /) -> None:
@@ -120,7 +113,6 @@ class TopoShape(ComplexGeoData):
         Export the content of this shape to an STEP file.
         exportStep(filename)
         """
-        ...
 
     @overload
     @constmethod
@@ -136,7 +128,6 @@ class TopoShape(ComplexGeoData):
         --
         BREP is an OpenCasCade native format.
         """
-        ...
 
     @constmethod
     def exportBinary(self, filename: str, /) -> None:
@@ -144,7 +135,6 @@ class TopoShape(ComplexGeoData):
         Export the content of this shape in binary format to a file.
         exportBinary(filename)
         """
-        ...
 
     @constmethod
     def exportBrepToString(self) -> str:
@@ -154,7 +144,6 @@ class TopoShape(ComplexGeoData):
         --
         BREP is an OpenCasCade native format.
         """
-        ...
 
     @constmethod
     def dumpToString(self) -> str:
@@ -162,7 +151,6 @@ class TopoShape(ComplexGeoData):
         Dump information about the shape to a string.
         dumpToString() -> string
         """
-        ...
 
     @constmethod
     def exportStl(self, filename: str, deflection: float = 0.01, /) -> None:
@@ -170,7 +158,6 @@ class TopoShape(ComplexGeoData):
         Export the content of this shape to an STL mesh file.
         exportStl(filename, deflection=0.01)
         """
-        ...
 
     @overload
     def importBrep(self, filename: str, /) -> None: ...
@@ -181,14 +168,12 @@ class TopoShape(ComplexGeoData):
         Load the shape from a file in BREP format.
         importBrep(filename)
         """
-        ...
 
     def importBinary(self, filename: str, /) -> None:
         """
         Import the content to this shape of a string in BREP format.
         importBinary(filename)
         """
-        ...
 
     def importBrepFromString(self, s: str, displayProgressBar: bool = True, /) -> None:
         """
@@ -197,7 +182,6 @@ class TopoShape(ComplexGeoData):
         --
         importBrepFromString(str, False) to not display a progress bar.
         """
-        ...
 
     @constmethod
     def extrude(self, vector: Vector, /) -> TopoShape:
@@ -207,7 +191,6 @@ class TopoShape(ComplexGeoData):
         --
         Shp2 = Shp1.extrude(App.Vector(0,0,10)) - extrude the shape 10 mm in the +Z direction.
         """
-        ...
 
     @constmethod
     def revolve(self, base: Vector, direction: Vector, angle: float = ..., /) -> TopoShape:
@@ -249,7 +232,6 @@ class TopoShape(ComplexGeoData):
         r=s.revolve(V(0,0,0),V(0,1,0), 360)
         Part.show(r)
         """
-        ...
 
     @constmethod
     def check(self, runBopCheck: bool = False, /) -> bool:
@@ -260,7 +242,6 @@ class TopoShape(ComplexGeoData):
         This is a more detailed check as done in isValid().
         if runBopCheck is True, a BOPCheck analysis is also performed.
         """
-        ...
 
     @constmethod
     def fuse(
@@ -287,7 +268,6 @@ class TopoShape(ComplexGeoData):
         Set noElementMap=True for transient analysis geometry where stable
         element naming is not needed.
         """
-        ...
 
     @deprecated(deprecated_in="26.3", removed_in="27.2", replacement="fuse")
     @constmethod
@@ -312,7 +292,6 @@ class TopoShape(ComplexGeoData):
         element naming is not needed.
         Deprecated: use fuse() instead.
         """
-        ...
 
     @constmethod
     def common(self, tools: Tuple[TopoShape, ...], tolerance: float = 0.0, /) -> TopoShape:
@@ -329,7 +308,6 @@ class TopoShape(ComplexGeoData):
 
         OCC 6.9.0 or later is required.
         """
-        ...
 
     @constmethod
     def section(
@@ -350,7 +328,6 @@ class TopoShape(ComplexGeoData):
 
         OCC 6.9.0 or later is required.
         """
-        ...
 
     @constmethod
     def slices(self, direction: Vector, distancesList: List[float], /) -> List:
@@ -358,7 +335,6 @@ class TopoShape(ComplexGeoData):
         Make slices of this shape.
         slices(direction, distancesList) --> Wires
         """
-        ...
 
     @constmethod
     def slice(self, direction: Vector, distance: float, /) -> List:
@@ -366,7 +342,6 @@ class TopoShape(ComplexGeoData):
         Make single slice of this shape.
         slice(direction, distance) --> Wires
         """
-        ...
 
     @constmethod
     def cut(self, tool: Tuple[TopoShape, ...], tolerance: float = 0.0, /) -> TopoShape:
@@ -383,7 +358,6 @@ class TopoShape(ComplexGeoData):
 
         OCC 6.9.0 or later is required.
         """
-        ...
 
     @constmethod
     def generalFuse(
@@ -416,14 +390,12 @@ class TopoShape(ComplexGeoData):
 
         OCC 6.9.0 or later is required.
         """
-        ...
 
     def sewShape(self, tolerance: float = 1e-06, /) -> None:
         """
         Sew the shape if there is a gap.
         sewShape(tolerance=1e-06)
         """
-        ...
 
     @constmethod
     def childShapes(self, cumOri: bool = True, cumLoc: bool = True, /) -> List:
@@ -437,7 +409,6 @@ class TopoShape(ComplexGeoData):
           sub-shapes by the location of this shape, i.e. it applies to
           each sub-shape the transformation that is associated with this shape.
         """
-        ...
 
     @constmethod
     def ancestorsOfType(self, shape: TopoShape, shape_type: str, /) -> List:
@@ -445,14 +416,12 @@ class TopoShape(ComplexGeoData):
         For a sub-shape of this shape get its ancestors of a type.
         ancestorsOfType(shape, shape type) -> list
         """
-        ...
 
     def removeInternalWires(self, minimalArea: float, /) -> bool:
         """
         Removes internal wires (also holes) from the shape.
         removeInternalWires(minimalArea) -> bool
         """
-        ...
 
     @constmethod
     def mirror(self, base: Vector, norm: Vector, /) -> TopoShape:
@@ -462,7 +431,6 @@ class TopoShape(ComplexGeoData):
         --
         The plane is given with its base point and its normal direction.
         """
-        ...
 
     @constmethod
     def transformGeometry(
@@ -492,7 +460,6 @@ class TopoShape(ComplexGeoData):
         Note: If you want to transform a shape without changing the
         underlying geometry then use the methods translate or rotate.
         """
-        ...
 
     def transformShape(
         self, matrix: Matrix, copy: bool = False, checkScale: bool = False, /
@@ -507,7 +474,6 @@ class TopoShape(ComplexGeoData):
         transformGeometry is used when non-uniform scaling is detected. To obtain a transformed copy
         while leaving this shape untouched, use transformed() instead.
         """
-        ...
 
     @constmethod
     def transformed(
@@ -519,14 +485,12 @@ class TopoShape(ComplexGeoData):
         The copy and checkScale arguments have the same meaning as in transformShape(). op is
         unused.
         """
-        ...
 
     def translate(self, vector: Vector | tuple[float, float, float], /) -> TopoShape:
         """
         Apply the translation to the current location of this shape.
         translate(vector)
         """
-        ...
 
     @constmethod
     def translated(self, vector: Vector, /) -> TopoShape:
@@ -534,7 +498,6 @@ class TopoShape(ComplexGeoData):
         Create a new shape with translation
         translated(vector) -> shape
         """
-        ...
 
     def rotate(
         self,
@@ -549,7 +512,6 @@ class TopoShape(ComplexGeoData):
         --
         Shp.rotate(App.Vector(0,0,0), App.Vector(0,0,1), 180) - rotate the shape around the Z Axis 180 degrees.
         """
-        ...
 
     @constmethod
     def rotated(self, base: Vector, dir: Vector, degree: float, /) -> TopoShape:
@@ -557,14 +519,12 @@ class TopoShape(ComplexGeoData):
         Create a new shape with rotation.
         rotated(base, dir, degree) -> shape
         """
-        ...
 
     def scale(self, factor: float, base: Vector = None, /) -> TopoShape:
         """
         Apply scaling with point and factor to this shape.
         scale(factor, [base=App.Vector(0,0,0)])
         """
-        ...
 
     @constmethod
     def scaled(self, factor: float, base: Vector = None, /) -> TopoShape:
@@ -572,7 +532,6 @@ class TopoShape(ComplexGeoData):
         Create a new shape with scale.
         scaled(factor, [base=App.Vector(0,0,0)]) -> shape
         """
-        ...
 
     @overload
     @constmethod
@@ -588,7 +547,6 @@ class TopoShape(ComplexGeoData):
         or
         makeFillet(radius1, radius2, edgeList) -> Shape
         """
-        ...
 
     @overload
     @constmethod
@@ -604,7 +562,6 @@ class TopoShape(ComplexGeoData):
         or
         makeChamfer(radius1, radius2, edgeList) -> Shape
         """
-        ...
 
     @constmethod
     def makeThickness(
@@ -627,7 +584,6 @@ class TopoShape(ComplexGeoData):
         which are to be removed. The remaining faces of the solid become the walls of
         the hollowed solid, their thickness defined at the time of construction.
         """
-        ...
 
     @constmethod
     def makeOffsetShape(
@@ -664,7 +620,6 @@ class TopoShape(ComplexGeoData):
 
         Returns: result of offsetting.
         """
-        ...
 
     @constmethod
     def makeOffset2D(
@@ -703,7 +658,6 @@ class TopoShape(ComplexGeoData):
         Returns: result of offsetting (wire or face or compound of those). Compounding
         structure follows that of source shape.
         """
-        ...
 
     @constmethod
     def makeEvolved(
@@ -719,7 +673,6 @@ class TopoShape(ComplexGeoData):
         """
         Profile along the spine
         """
-        ...
 
     @constmethod
     def makeWires(self, op: str, /) -> TopoShape:
@@ -737,14 +690,12 @@ class TopoShape(ComplexGeoData):
 
         op: an optional string to be appended when auto generates element mapping.
         """
-        ...
 
     def reverse(self) -> None:
         """
         Reverses the orientation of this shape.
         reverse()
         """
-        ...
 
     @constmethod
     def reversed(self) -> TopoShape:
@@ -752,7 +703,6 @@ class TopoShape(ComplexGeoData):
         Reverses the orientation of a copy of this shape.
         reversed() -> Shape
         """
-        ...
 
     def complement(self) -> None:
         """
@@ -760,7 +710,6 @@ class TopoShape(ComplexGeoData):
         i.e. reverses the interior/exterior status of boundaries of this shape.
         complement()
         """
-        ...
 
     def nullify(self) -> None:
         """
@@ -768,7 +717,6 @@ class TopoShape(ComplexGeoData):
         As a result, this shape becomes null.
         nullify()
         """
-        ...
 
     @constmethod
     def isClosed(self) -> bool:
@@ -781,7 +729,6 @@ class TopoShape(ComplexGeoData):
         (Internal and External sub-shapes are ignored in these checks)
         If the shape is an edge it returns True if its vertices are the same.
         """
-        ...
 
     @constmethod
     def isPartner(self, shape: TopoShape, /) -> bool:
@@ -790,7 +737,6 @@ class TopoShape(ComplexGeoData):
         Placement and orientation may differ.
         isPartner(shape) -> bool
         """
-        ...
 
     @constmethod
     def isSame(self, shape: TopoShape, /) -> bool:
@@ -799,7 +745,6 @@ class TopoShape(ComplexGeoData):
         and placement. Orientation may differ.
         isSame(shape) -> bool
         """
-        ...
 
     @constmethod
     def isEqual(self, shape: TopoShape, /) -> bool:
@@ -808,7 +753,6 @@ class TopoShape(ComplexGeoData):
         This means geometry, placement and orientation are equal.
         isEqual(shape) -> bool
         """
-        ...
 
     @constmethod
     def isNull(self) -> bool:
@@ -816,7 +760,6 @@ class TopoShape(ComplexGeoData):
         Checks if the shape is null.
         isNull() -> bool
         """
-        ...
 
     @constmethod
     def isValid(self) -> bool:
@@ -824,7 +767,6 @@ class TopoShape(ComplexGeoData):
         Checks if the shape is valid, i.e. neither null, nor empty nor corrupted.
         isValid() -> bool
         """
-        ...
 
     @constmethod
     def isCoplanar(self, shape: TopoShape, tol: float = None, /) -> bool:
@@ -832,7 +774,6 @@ class TopoShape(ComplexGeoData):
         Checks if this shape is coplanar with the given shape.
         isCoplanar(shape,tol=None) -> bool
         """
-        ...
 
     @constmethod
     def isInfinite(self) -> bool:
@@ -840,7 +781,6 @@ class TopoShape(ComplexGeoData):
         Checks if this shape has an infinite expansion.
         isInfinite() -> bool
         """
-        ...
 
     @constmethod
     def findPlane(self, tol: float = None, /) -> Plane | None:
@@ -848,7 +788,6 @@ class TopoShape(ComplexGeoData):
         Returns a plane if the shape is planar
         findPlane(tol=None) -> Shape
         """
-        ...
 
     def fix(
         self, working_precision: float, minimum_precision: float, maximum_precision: float, /
@@ -859,7 +798,6 @@ class TopoShape(ComplexGeoData):
         --
         True is returned if the operation succeeded, False otherwise.
         """
-        ...
 
     @constmethod
     def hashCode(self, upper: int = ..., /) -> int:
@@ -869,7 +807,6 @@ class TopoShape(ComplexGeoData):
         --
         Orientation is not taken into account.
         """
-        ...
 
     @constmethod
     def tessellate(self, tolerance: float, ok: bool = ..., /) -> Tuple[List[Vector], List]:
@@ -877,7 +814,6 @@ class TopoShape(ComplexGeoData):
         Tessellate the shape and return a list of vertices and face indices
         tessellate(tolerance[, ok]) -> (vertex, facets)
         """
-        ...
 
     @constmethod
     def project(self, shapeList: List[TopoShape], /) -> TopoShape:
@@ -885,7 +821,6 @@ class TopoShape(ComplexGeoData):
         Project a list of shapes on this shape
         project(shapeList) -> Shape
         """
-        ...
 
     @constmethod
     def makeParallelProjection(self, shape: TopoShape, dir: Vector, /) -> TopoShape:
@@ -893,7 +828,6 @@ class TopoShape(ComplexGeoData):
         Parallel projection of an edge or wire on this shape
         makeParallelProjection(shape, dir) -> Shape
         """
-        ...
 
     @constmethod
     def makePerspectiveProjection(self, shape: TopoShape, pnt: Vector, /) -> TopoShape:
@@ -901,7 +835,6 @@ class TopoShape(ComplexGeoData):
         Perspective projection of an edge or wire on this shape
         makePerspectiveProjection(shape, pnt) -> Shape
         """
-        ...
 
     @constmethod
     def reflectLines(
@@ -931,7 +864,6 @@ class TopoShape(ComplexGeoData):
         If Visible is True (default), only visible edges are returned.
         If Visible is False, only invisible edges are returned.
         """
-        ...
 
     def makeShapeFromMesh(
         self,
@@ -946,7 +878,6 @@ class TopoShape(ComplexGeoData):
         --
         Note: This should be used for rather small meshes only.
         """
-        ...
 
     @constmethod
     def toNurbs(self) -> TopoShape:
@@ -958,7 +889,6 @@ class TopoShape(ComplexGeoData):
         into B-spline curves, and all surfaces supporting its faces are converted
         into B-spline surfaces.
         """
-        ...
 
     @overload
     @constmethod
@@ -998,7 +928,6 @@ class TopoShape(ComplexGeoData):
         Set noElementMap=True for transient geometry where stable element
         naming is not needed.
         """
-        ...
 
     @constmethod
     def cleaned(self) -> TopoShape:
@@ -1010,7 +939,6 @@ class TopoShape(ComplexGeoData):
         Warning: Use the cleaned shape with care because certain algorithms may work incorrectly
         if the shape has no internal triangulation any more.
         """
-        ...
 
     @constmethod
     def replaceShape(self, tupleList: List[Tuple[TopoShape, TopoShape]], /) -> TopoShape:
@@ -1020,7 +948,6 @@ class TopoShape(ComplexGeoData):
         --
         The parameter is in the form list of tuples with the two shapes.
         """
-        ...
 
     @constmethod
     def removeShape(self, shapeList: List[TopoShape], /) -> TopoShape:
@@ -1030,7 +957,6 @@ class TopoShape(ComplexGeoData):
         --
         The parameter is a list of shapes.
         """
-        ...
 
     @constmethod
     def defeaturing(self, shapeList: List[TopoShape], /) -> TopoShape:
@@ -1040,7 +966,6 @@ class TopoShape(ComplexGeoData):
         --
         The parameter is a list of faces.
         """
-        ...
 
     @constmethod
     def isInside(self, point: Vector, tolerance: float, checkFace: bool, /) -> bool:
@@ -1050,7 +975,6 @@ class TopoShape(ComplexGeoData):
         --
         checkFace indicates if the point lying directly on a face is considered to be inside or not
         """
-        ...
 
     @constmethod
     def removeSplitter(self) -> TopoShape:
@@ -1058,7 +982,6 @@ class TopoShape(ComplexGeoData):
         Removes redundant edges from the B-REP model
         removeSplitter() -> Shape
         """
-        ...
 
     @constmethod
     def proximity(
@@ -1068,7 +991,6 @@ class TopoShape(ComplexGeoData):
         Returns two lists of Face indexes for the Faces involved in the intersection.
         proximity(shape,[tolerance]) -> (selfFaces, shapeFaces)
         """
-        ...
 
     @constmethod
     def distToShape(
@@ -1097,7 +1019,6 @@ class TopoShape(ComplexGeoData):
             vertices, params is None. For edges, params is one float, u. For faces,
             params is a tuple (u,v).
         """
-        ...
 
     @constmethod
     def getElement(self, elementName: str, silent: bool = False, /) -> TopoShape | None:
@@ -1108,7 +1029,6 @@ class TopoShape(ComplexGeoData):
                       Accepts TNP mitigation mapped names as well
         silent:  True to suppress the exception throw if the shape isn't found.
         """
-        ...
 
     @constmethod
     def countElement(self, type: str, /) -> int:
@@ -1116,7 +1036,6 @@ class TopoShape(ComplexGeoData):
         Returns the count of a type of element
         countElement(type) -> int
         """
-        ...
 
     def mapSubElement(
         self, shape: Union[TopoShape, Tuple[TopoShape, ...]], op: str = "", /
@@ -1127,7 +1046,6 @@ class TopoShape(ComplexGeoData):
         shape:  other shape or sequence of shapes to map the sub-elements
         op:     optional string prefix to append before the mapped sub element names
         """
-        ...
 
     def mapShapes(
         self,
@@ -1149,7 +1067,6 @@ class TopoShape(ComplexGeoData):
         shapes must be sub-shapes of this shape.
         op: optional string prefix to append before the mapped sub element names
         """
-        ...
 
     @constmethod
     def getElementHistory(self, name: str, /) -> Union[Tuple[str, str, List[str]], None]:
@@ -1161,7 +1078,6 @@ class TopoShape(ComplexGeoData):
         Returns tuple(sourceShapeTag, sourceName, [intermediateNames...]),
         or None if no history.
         """
-        ...
 
     @constmethod
     def getTolerance(self, mode: int, ShapeType: str = "Shape", /) -> float:
@@ -1180,7 +1096,6 @@ class TopoShape(ComplexGeoData):
         Shell  : combined Shell + Face, for each face (and containing
                  shell), also checks edge and Vertex
         """
-        ...
 
     @constmethod
     def overTolerance(self, value: float, ShapeType: str = "Shape", /) -> List[TopoShape]:
@@ -1190,7 +1105,6 @@ class TopoShape(ComplexGeoData):
         --
         ShapeType is interpreted as in the method getTolerance
         """
-        ...
 
     @constmethod
     def inTolerance(
@@ -1202,7 +1116,6 @@ class TopoShape(ComplexGeoData):
         --
         ShapeType is interpreted as in the method getTolerance
         """
-        ...
 
     @constmethod
     def globalTolerance(self, mode: int, /) -> float:
@@ -1214,7 +1127,6 @@ class TopoShape(ComplexGeoData):
         mode > 0 : maximal
         mode < 0 : minimal
         """
-        ...
 
     @constmethod
     def fixTolerance(self, value: float, ShapeType: str = "Shape", /) -> None:
@@ -1228,7 +1140,6 @@ class TopoShape(ComplexGeoData):
         ShapeType = Wire   : to have edges and their vertices set
         ShapeType = other value : all (vertices,edges,faces) are set
         """
-        ...
 
     @constmethod
     def limitTolerance(self, tmin: float, tmax: float = 0, ShapeType: str = "Shape", /) -> bool:
@@ -1248,7 +1159,6 @@ class TopoShape(ComplexGeoData):
         ShapeType = other value : all (vertices,edges,faces) are set
         Returns True if at least one tolerance of the sub-shape has been modified
         """
-        ...
 
     @constmethod
     def optimalBoundingBox(
@@ -1258,13 +1168,11 @@ class TopoShape(ComplexGeoData):
         Get the optimal bounding box
         optimalBoundingBox([useTriangulation = True, useShapeTolerance = False]) -> bound box
         """
-        ...
 
     def clearCache(self) -> TopoShape:
         """
         Clear internal sub-shape cache
         """
-        ...
 
     @constmethod
     def findSubShape(self, shape: TopoShape, /) -> Tuple[Union[str, None], int]:
@@ -1274,7 +1182,6 @@ class TopoShape(ComplexGeoData):
         Find sub shape and return the shape type name and index. If not found,
         then return (None, 0)
         """
-        ...
 
     @constmethod
     def findSubShapesWithSharedVertex(
@@ -1305,7 +1212,6 @@ class TopoShape(ComplexGeoData):
         geometries, This can find shapes that are copied. It currently only works with
         elementary shapes, Face, Edge, Vertex.
         """
-        ...
 
     @constmethod
     def getChildShapes(self, shapetype: str, avoidtype: str = "", /) -> List[TopoShape]:
@@ -1317,4 +1223,3 @@ class TopoShape(ComplexGeoData):
         shapetype: the type of requesting sub shapes
         avoidtype: optional shape type to skip when exploring
         """
-        ...

@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     add_definitions(-fext-numeric-literals) #fix for gcc and qt5
@@ -21,6 +22,7 @@ generate_from_py(VoronoiEdge)
 generate_from_py(VoronoiVertex)
 
 SET(Python_SRCS
+    AnnotationPy.h
     Command.pyi
     CommandPyImp.cpp
     Path.pyi
@@ -68,6 +70,8 @@ SET(Path_SRCS
     FeatureArea.h
     PathSegmentWalker.h
     PathSegmentWalker.cpp
+    ToolpathStore.h
+    ToolpathStore.cpp
     Voronoi.cpp
     Voronoi.h
     VoronoiCell.cpp

@@ -405,6 +405,22 @@ QString Action::createToolTip(
     return tooltip + cmdName;
 }
 
+QString Action::createToolTip(const QAction* action, const Command* command)
+{
+    if (!action || !command) {
+        return {};
+    }
+
+    // Use the same translation context as Command::applyCommandData()
+    const char* context = command->className();
+    if (dynamic_cast<const PythonCommand*>(command)
+        || dynamic_cast<const PythonGroupCommand*>(command)) {
+        context = command->getName();
+    }
+    QString helpText = QApplication::translate(context, command->getToolTipText());
+    return createToolTip(helpText, action->text(), action->font(), command->getShortcut(), command);
+}
+
 QString Action::toolTip() const
 {
     return _tooltip;
@@ -933,6 +949,21 @@ void RecentFilesAction::appendFile(const QString& filename)
     _pimpl->trySaveUserParameter();
 
     clearRecentFilesListAction.setEnabled(true);
+
+    Q_EMIT recentFilesListModified();
+}
+
+/** Removes a file from the recent files list. Does nothing if the file is not present. */
+void RecentFilesAction::removeFile(const QString& filename)
+{
+    QStringList current = this->files();
+    if (!current.removeAll(filename)) {
+        return;
+    }
+    setFiles(current);
+    save();
+
+    _pimpl->trySaveUserParameter();
 
     Q_EMIT recentFilesListModified();
 }

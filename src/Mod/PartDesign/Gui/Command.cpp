@@ -33,6 +33,7 @@
 #include <TopoDS_Face.hxx>
 
 
+#include <App/DocumentObserver.h>
 #include <App/Expression.h>
 #include <App/ObjectIdentifier.h>
 #include <App/Origin.h>
@@ -46,7 +47,6 @@
 #include <Gui/MainWindow.h>
 #include <Gui/Selection/Selection.h>
 #include <Gui/Selection/SelectionObject.h>
-#include <Mod/Sketcher/App/SketchObject.h>
 #include <Mod/PartDesign/App/Body.h>
 #include <Mod/PartDesign/App/FeatureBoolean.h>
 #include <Mod/PartDesign/App/FeatureGroove.h>
@@ -200,7 +200,7 @@ void UnifiedDatumCommand(Gui::Command& cmd, Base::Type type, std::string name)
         QMessageBox::warning(
             Gui::getMainWindow(),
             QObject::tr("Error"),
-            QString::fromLatin1(e.GetMessageString())
+            QString::fromUtf8(e.GetMessageString())
         );
     }
 }
@@ -1122,7 +1122,16 @@ void prepareProfileBased(
         return true;
     };
 
-    auto sketch_worker = [&, base_worker](std::vector<App::DocumentObject*> features) {
+    // The pick dialog runs this after it closes, by which time the body may have been deleted.
+    // The workers keep using pcActiveBody, so look it up by its ID, which unlike its name is
+    // never reused for another object.
+    auto sketch_worker = [doc = App::DocumentT(pcActiveBody->getDocument()),
+                          bodyId = pcActiveBody->getID(),
+                          base_worker](std::vector<App::DocumentObject*> features) {
+        App::Document* bodyDoc = doc.getDocument();
+        if (features.empty() || !bodyDoc || !bodyDoc->getObjectByID(bodyId)) {
+            return;
+        }
         base_worker(features.front(), {});
     };
 
@@ -1403,7 +1412,7 @@ void CmdPartDesignRevolution::activated(int iMsg)
     }
 
     Gui::Command* cmd = this;
-    auto worker = [cmd, &pcActiveBody](Part::Feature* sketch, App::DocumentObject* Feat) {
+    auto worker = [cmd, pcActiveBody](Part::Feature* sketch, App::DocumentObject* Feat) {
         if (!Feat) {
             return;
         }
@@ -1465,7 +1474,7 @@ void CmdPartDesignGroove::activated(int iMsg)
     }
 
     Gui::Command* cmd = this;
-    auto worker = [cmd, &pcActiveBody](Part::Feature* sketch, App::DocumentObject* Feat) {
+    auto worker = [cmd, pcActiveBody](Part::Feature* sketch, App::DocumentObject* Feat) {
         if (!Feat) {
             return;
         }
@@ -1733,7 +1742,7 @@ void CmdPartDesignAdditiveHelix::activated(int iMsg)
     }
 
     Gui::Command* cmd = this;
-    auto worker = [cmd, &pcActiveBody](Part::Feature* sketch, App::DocumentObject* Feat) {
+    auto worker = [cmd, pcActiveBody](Part::Feature* sketch, App::DocumentObject* Feat) {
         if (!Feat) {
             return;
         }
@@ -1817,7 +1826,7 @@ void CmdPartDesignSubtractiveHelix::activated(int iMsg)
     }
 
     Gui::Command* cmd = this;
-    auto worker = [cmd, &pcActiveBody](Part::Feature* sketch, App::DocumentObject* Feat) {
+    auto worker = [cmd, pcActiveBody](Part::Feature* sketch, App::DocumentObject* Feat) {
         if (!Feat) {
             return;
         }
@@ -2478,6 +2487,153 @@ bool CmdPartDesignLinearPattern::isActive()
 }
 
 //===========================================================================
+// PartDesign_CircularPattern
+//===========================================================================
+DEF_STD_CMD_A(CmdPartDesignCircularPattern)
+
+CmdPartDesignCircularPattern::CmdPartDesignCircularPattern()
+    : Command("PartDesign_CircularPattern")
+{
+    sAppModule = "PartDesign";
+    sGroup = QT_TR_NOOP("PartDesign");
+    sMenuText = QT_TR_NOOP("Circular Pattern");
+    sToolTipText = QT_TR_NOOP(
+        "Duplicates the selected features or the active body in concentric circular patterns"
+    );
+    sWhatsThis = "PartDesign_CircularPattern";
+    sStatusTip = sToolTipText;
+    sPixmap = "PartDesign_CircularPattern";
+}
+
+void CmdPartDesignCircularPattern::activated(int iMsg)
+{
+    Q_UNUSED(iMsg);
+
+    PartDesign::Body* pcActiveBody = PartDesignGui::getBody(true);
+    if (!pcActiveBody) {
+        return;
+    }
+
+    auto worker = [cmd = this,
+                   pcActiveBody](App::DocumentObject* feat, std::vector<App::DocumentObject*> features) {
+        bool hasDirection = false;
+        auto* profile = features.empty() ? nullptr
+                                         : freecad_cast<PartDesign::ProfileBased*>(features.front());
+        if (profile) {
+            if (auto* sketch = profile->getVerifiedSketch(/* silent =*/true)) {
+                FCMD_OBJ_CMD(feat, "Axis = (" << Gui::Command::getObjectCmd(sketch) << ",['N_Axis'])");
+                FCMD_OBJ_CMD(
+                    feat,
+                    "BinormalAxis = (" << Gui::Command::getObjectCmd(sketch) << ",['H_Axis'])"
+                );
+                hasDirection = true;
+            }
+        }
+        FCMD_OBJ_CMD(feat, "StartAtShape = True");
+        if (!hasDirection) {
+            FCMD_OBJ_CMD(
+                feat,
+                "Axis = (" << Gui::Command::getObjectCmd(pcActiveBody->getOrigin()->getZ()) << ",[''])"
+            );
+            FCMD_OBJ_CMD(
+                feat,
+                "BinormalAxis = (" << Gui::Command::getObjectCmd(pcActiveBody->getOrigin()->getX())
+                                   << ",[''])"
+            );
+        }
+
+        finishTransformed(cmd, feat);
+    };
+
+    prepareTransformed(pcActiveBody, this, "CircularPattern", worker);
+}
+
+bool CmdPartDesignCircularPattern::isActive()
+{
+    return hasActiveDocument();
+}
+
+//===========================================================================
+// PartDesign_PathPattern
+//===========================================================================
+DEF_STD_CMD_A(CmdPartDesignPathPattern)
+
+CmdPartDesignPathPattern::CmdPartDesignPathPattern()
+    : Command("PartDesign_PathPattern")
+{
+    sAppModule = "PartDesign";
+    sGroup = QT_TR_NOOP("PartDesign");
+    sMenuText = QT_TR_NOOP("Path Pattern");
+    sToolTipText = QT_TR_NOOP("Duplicates the selected features or the active body along a path");
+    sWhatsThis = "PartDesign_PathPattern";
+    sStatusTip = sToolTipText;
+    sPixmap = "PartDesign_PathPattern";
+}
+
+void CmdPartDesignPathPattern::activated(int iMsg)
+{
+    Q_UNUSED(iMsg);
+
+    PartDesign::Body* pcActiveBody = PartDesignGui::getBody(true);
+    if (!pcActiveBody) {
+        return;
+    }
+
+    auto worker =
+        [cmd = this](App::DocumentObject* feat, std::vector<App::DocumentObject*> /*features*/) {
+            FCMD_OBJ_CMD(feat, "RelativeToFirst = True");
+
+            finishTransformed(cmd, feat);
+        };
+    prepareTransformed(pcActiveBody, this, "PathPattern", worker);
+}
+
+bool CmdPartDesignPathPattern::isActive()
+{
+    return hasActiveDocument();
+}
+
+//===========================================================================
+// PartDesign_PointPattern
+//===========================================================================
+DEF_STD_CMD_A(CmdPartDesignPointPattern)
+
+CmdPartDesignPointPattern::CmdPartDesignPointPattern()
+    : Command("PartDesign_PointPattern")
+{
+    sAppModule = "PartDesign";
+    sGroup = QT_TR_NOOP("PartDesign");
+    sMenuText = QT_TR_NOOP("Point Pattern");
+    sToolTipText = QT_TR_NOOP(
+        "Duplicates the selected features or the active body at points from a shape"
+    );
+    sWhatsThis = "PartDesign_PointPattern";
+    sStatusTip = sToolTipText;
+    sPixmap = "PartDesign_PointPattern";
+}
+
+void CmdPartDesignPointPattern::activated(int iMsg)
+{
+    Q_UNUSED(iMsg);
+
+    PartDesign::Body* pcActiveBody = PartDesignGui::getBody(true);
+    if (!pcActiveBody) {
+        return;
+    }
+
+    auto worker =
+        [cmd = this](App::DocumentObject* feat, std::vector<App::DocumentObject*> /*features*/) {
+            finishTransformed(cmd, feat);
+        };
+    prepareTransformed(pcActiveBody, this, "PointPattern", worker);
+}
+
+bool CmdPartDesignPointPattern::isActive()
+{
+    return hasActiveDocument();
+}
+
+//===========================================================================
 // PartDesign_PolarPattern
 //===========================================================================
 DEF_STD_CMD_A(CmdPartDesignPolarPattern)
@@ -2888,6 +3044,9 @@ void CreatePartDesignCommands()
 
     rcCmdMgr.addCommand(new CmdPartDesignMirrored());
     rcCmdMgr.addCommand(new CmdPartDesignLinearPattern());
+    rcCmdMgr.addCommand(new CmdPartDesignCircularPattern());
+    rcCmdMgr.addCommand(new CmdPartDesignPathPattern());
+    rcCmdMgr.addCommand(new CmdPartDesignPointPattern());
     rcCmdMgr.addCommand(new CmdPartDesignPolarPattern());
     // rcCmdMgr.addCommand(new CmdPartDesignScaled());
     rcCmdMgr.addCommand(new CmdPartDesignMultiTransform());

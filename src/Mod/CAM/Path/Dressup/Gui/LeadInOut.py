@@ -26,6 +26,7 @@ import FreeCADGui
 import Part
 import Path
 from Path.Base.Generator import leadinout
+from Path.Base.Generator import linking
 from Path.Base.Gui.Util import QuantitySpinBox
 from Path.Base.Util import toolControllerForOp
 from Path.Dressup import Utils as PathDressup
@@ -505,8 +506,10 @@ class ObjectDressup:
             obj.Path = Path.Path("(inactive operation)")
             return
 
+        PathDressup.placeWithBase(obj)
+
         if not obj.LeadIn and not obj.LeadOut:
-            obj.Path = PathUtils.getPathWithPlacement(obj.Base)
+            obj.Path = obj.Base.Path
 
         if obj.RadiusIn <= 0:
             obj.RadiusIn = 1
@@ -554,7 +557,7 @@ class ObjectDressup:
             return
 
         args = {
-            "path": PathUtils.getPathWithPlacement(obj.Base),
+            "path": obj.Base.Path,
             "side": self.side,
             "direction": self.direction,
             "leadIn": obj.LeadIn,
@@ -583,6 +586,7 @@ class ObjectDressup:
             "safeHeight": self.safeHeight,
             "startDepth": self.startDepth,
             "tolerance": job.GeometryTolerance.Value if job else 0.01,
+            "linkingArgs": linking.get_linking_args(PathDressup.baseOp(obj.Base), job),
         }
 
         obj.Path = leadinout.LeadInOut(**args).generate()
@@ -793,15 +797,15 @@ class ViewProviderDressup:
         if mode == 0 and self.panel:
             self.panel.abort()
 
-    def onDelete(self, arg1=None, arg2=None):
+    def onDelete(self, vobj=None, args=None):
         """this makes sure that the base operation is added back to the project and visible"""
         Path.Log.debug("Deleting Dressup")
-        if arg1.Object and arg1.Object.Base:
-            FreeCADGui.ActiveDocument.getObject(arg1.Object.Base.Name).Visibility = True
-            job = PathUtils.findParentJob(self.obj)
-            if job:
-                job.Proxy.addOperation(arg1.Object.Base, arg1.Object)
-            arg1.Object.Base = None
+        if base := getattr(vobj.Object, "Base", None):
+            base.Visibility = True
+            if job := PathUtils.findParentJob(self.obj):
+                before = None if "group_recursive_deletion" in args else vobj.Object
+                job.Proxy.addOperation(base, before=before)
+            vobj.Object.Base = None
         return True
 
     def dumps(self):

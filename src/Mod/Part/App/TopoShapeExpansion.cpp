@@ -23,6 +23,7 @@
  ***************************************************************************/
 
 #include <cmath>
+#include <cstring>
 #include <limits>
 #include <sstream>
 
@@ -32,10 +33,6 @@
 
 #include <BRepAdaptor_Curve.hxx>
 #include <BRepAdaptor_CompCurve.hxx>
-#if OCC_VERSION_HEX < 0x070600
-# include <BRepAdaptor_HCurve.hxx>
-# include <BRepAdaptor_HCompCurve.hxx>
-#endif
 
 #include <BRepAlgoAPI_Defeaturing.hxx>
 #include <BRepBndLib.hxx>
@@ -107,6 +104,7 @@
 #include <App/ElementMap.h>
 #include <App/ElementNamingUtils.h>
 #include <Base/BoundBox.h>
+#include <Base/Console.h>
 #include <Base/Exception.h>
 #include <Base/Sequencer.h>
 #include <Base/Tools.h>
@@ -117,12 +115,6 @@
 #include "Tools.h"
 
 FC_LOG_LEVEL_INIT("TopoShape", true, true)  // NOLINT
-
-#if OCC_VERSION_HEX >= 0x070600
-using Adaptor3d_HCurve = Adaptor3d_Curve;
-using BRepAdaptor_HCurve = BRepAdaptor_Curve;
-using BRepAdaptor_HCompCurve = BRepAdaptor_CompCurve;
-#endif
 
 namespace Part
 {
@@ -154,12 +146,7 @@ void TopoShape::initCache(int reset) const
 
 Data::ElementMapPtr TopoShape::resetElementMap(Data::ElementMapPtr elementMap)
 {
-    if (_cache && elementMap != this->elementMap(false)) {
-        for (auto& info : _cache->shapeAncestryCache) {
-            info.clear();
-        }
-    }
-    else {
+    if (!_cache || elementMap == this->elementMap(false)) {
         initCache();
     }
     if (elementMap) {
@@ -223,32 +210,18 @@ void TopoShape::setShape(const TopoDS_Shape& shape, bool resetElementMap)
 
 TopoDS_Shape& TopoShape::move(TopoDS_Shape& tds, const TopLoc_Location& location)
 {
-#if OCC_VERSION_HEX < 0x070600
-    tds.Move(location);
-#else
     tds.Move(location, false);
-#endif
     return tds;
 }
 
 TopoDS_Shape TopoShape::moved(const TopoDS_Shape& tds, const TopLoc_Location& location)
 {
-#if OCC_VERSION_HEX < 0x070600
-    return tds.Moved(location);
-#else
     return tds.Moved(location, false);
-#endif
 }
 
 TopoDS_Shape& TopoShape::move(TopoDS_Shape& tds, const gp_Trsf& transfer)
 {
-#if OCC_VERSION_HEX < 0x070600
-    static constexpr double scalePrecision {1e-14};
-    if (std::abs(transfer.ScaleFactor()) > scalePrecision)
-#else
-    if (std::abs(transfer.ScaleFactor()) > TopLoc_Location::ScalePrec())
-#endif
-    {
+    if (std::abs(transfer.ScaleFactor()) > TopLoc_Location::ScalePrec()) {
         auto transferCopy(transfer);
         transferCopy.SetScaleFactor(1.0);
         tds.Move(transferCopy);
@@ -797,7 +770,7 @@ void TopoShape::setupChild(
         child.tag = 0;
     }
     if (op) {
-        child.postfix = op;
+        child.postfix = Base::ByteBuffer::copy(Base::asBytes(op, std::strlen(op)));
     }
 }
 
@@ -1047,7 +1020,7 @@ std::vector<Data::ElementMap::MappedChildElements> TopoShape::createChildMap(
             child.elementMap = topoShape.elementMap();
             child.tag = topoShape.Tag;
             if (op) {
-                child.postfix = op;
+                child.postfix = Base::ByteBuffer::copy(Base::asBytes(op, std::strlen(op)));
             }
         }
     }
@@ -1111,7 +1084,7 @@ void TopoShape::mapSubElement(const std::vector<TopoShape>& shapes, const char* 
                     child.elementMap = s.elementMap();
                     child.tag = s.Tag;
                     if (op) {
-                        child.postfix = op;
+                        child.postfix = Base::ByteBuffer::copy(Base::asBytes(op, std::strlen(op)));
                     }
                 }
             }
@@ -1769,7 +1742,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                         }
                         name_type = 0;
                     }
-                    sids += other_info.sids;
+                    sids.insert(sids.end(), other_info.sids.begin(), other_info.sids.end());
                     // To avoid the name becoming to long, just put some limit here
                     if (++count == 4) {
                         break;
@@ -1945,7 +1918,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                     }
                     auto res = names.emplace(name, prevElement);
                     if (res.second) {
-                        sids += sid;
+                        sids.insert(sids.end(), sid.begin(), sid.end());
                     }
                     else if (prevElement != res.first->second) {
                         // The seam edge will appear twice, which is normal. We
@@ -2286,19 +2259,19 @@ TopoShape& TopoShape::makeElementRuledSurface(
 
     if (orientation == 0) {
         // Automatic
-        Handle(Adaptor3d_HCurve) a1;
-        Handle(Adaptor3d_HCurve) a2;
+        Handle(Adaptor3d_Curve) a1;
+        Handle(Adaptor3d_Curve) a2;
         if (!isWire) {
-            BRepAdaptor_HCurve adapt1(TopoDS::Edge(S1.getShape()));
-            BRepAdaptor_HCurve adapt2(TopoDS::Edge(S2.getShape()));
-            a1 = new BRepAdaptor_HCurve(adapt1);
-            a2 = new BRepAdaptor_HCurve(adapt2);
+            BRepAdaptor_Curve adapt1(TopoDS::Edge(S1.getShape()));
+            BRepAdaptor_Curve adapt2(TopoDS::Edge(S2.getShape()));
+            a1 = new BRepAdaptor_Curve(adapt1);
+            a2 = new BRepAdaptor_Curve(adapt2);
         }
         else {
-            BRepAdaptor_HCompCurve adapt1(TopoDS::Wire(S1.getShape()));
-            BRepAdaptor_HCompCurve adapt2(TopoDS::Wire(S2.getShape()));
-            a1 = new BRepAdaptor_HCompCurve(adapt1);
-            a2 = new BRepAdaptor_HCompCurve(adapt2);
+            BRepAdaptor_CompCurve adapt1(TopoDS::Wire(S1.getShape()));
+            BRepAdaptor_CompCurve adapt2(TopoDS::Wire(S2.getShape()));
+            a1 = new BRepAdaptor_CompCurve(adapt1);
+            a2 = new BRepAdaptor_CompCurve(adapt2);
         }
 
         if (!a1.IsNull() && !a2.IsNull()) {
@@ -2499,11 +2472,7 @@ TopoShape& TopoShape::makeElementPipeShell(
         FC_THROWM(Base::CADKernelError, "shape is not ready to build");
     }
     else {
-#if OCC_VERSION_HEX >= 0x070600
         mkPipeShell.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-        mkPipeShell.Build();
-#endif
     }
 
     if (make_solid == MakeSolid::makeSolid) {
@@ -2611,11 +2580,7 @@ TopoShape& TopoShape::makeElementOffset(
         BRepOffsetAPI_ThruSections aGenerator;
         aGenerator.AddWire(TopoDS::Wire(originalWire.getShape()));
         aGenerator.AddWire(offsetWire);
-#if OCC_VERSION_HEX >= 0x070600
         aGenerator.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-        aGenerator.Build();
-#endif
         if (!aGenerator.IsDone()) {
             FC_THROWM(Base::CADKernelError, "ThruSections failed");
         }
@@ -2887,7 +2852,7 @@ TopoShape& TopoShape::makeElementOffset2D(
             }
 
             // Copying shape to fix strange orientation behavior, OCC7.0.0. See bug #2699
-            //  http://www.freecad.org/tracker/view.php?id=2699
+            //  https://tracker.freecad.org/view.php?id=2699
             offsetShape = shape.makeElementShape(mkOffset, op).makeElementCopy();
         }
         else {
@@ -3048,11 +3013,7 @@ TopoShape& TopoShape::makeElementOffset2D(
                 }
                 // add final joining edge
                 mkWire.Add(BRepBuilderAPI_MakeEdge(v3, v1).Edge());
-#if OCC_VERSION_HEX >= 0x070600
                 mkWire.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-                mkWire.Build();
-#endif
                 wiresForMakingFaces.push_back(
                     TopoShape(Tag, Hasher).makeElementShape(mkWire, openWires, op)
                 );
@@ -3972,11 +3933,7 @@ TopoShape& TopoShape::makeElementFilledFace(
         }
     }
 
-#if OCC_VERSION_HEX >= 0x070600
     maker.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-    maker.Build();
-#endif
     if (!maker.IsDone()) {
         FC_THROWM(Base::CADKernelError, "Failed to created face by filling edges");
     }
@@ -4275,11 +4232,7 @@ TopoShape& TopoShape::makeElementDefeaturing(
         mkDefeaturing.AddFaceToRemove(faceShape);
     }
 
-#if OCC_VERSION_HEX >= 0x070600
     mkDefeaturing.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-    mkDefeaturing.Build();
-#endif
     if (!mkDefeaturing.IsDone()) {
         Standard_SStream ss;
         mkDefeaturing.DumpErrors(ss);
@@ -4326,11 +4279,7 @@ TopoShape& TopoShape::makeElementGeneralFuse(
         FCBRepAlgoAPIHelper::setAutoFuzzy(&mkGFA);
     }
     mkGFA.SetNonDestructive(Standard_True);
-#if OCC_VERSION_HEX >= 0x070600
     mkGFA.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-    mkGFA.Build();
-#endif
     if (!mkGFA.IsDone()) {
         FC_THROWM(Base::CADKernelError, "GeneralFuse failed");
     }
@@ -4628,11 +4577,7 @@ TopoShape& TopoShape::makeElementLoft(
     aGenerator.CheckCompatibility(anIsCheck);  // use BRepFill_CompatibleWires on profiles. force
                                                // #edges, orientation, "origin" to match.
 
-#if OCC_VERSION_HEX >= 0x070600
     aGenerator.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-    aGenerator.Build();
-#endif
     return makeShapeWithElementMap(
         aGenerator.Shape(),
         MapperThruSections(aGenerator, profiles),
@@ -4968,11 +4913,7 @@ TopoShape& TopoShape::makeElementDraft(
         }
     } while (retry && !done);
 
-#if OCC_VERSION_HEX >= 0x070600
     mkDraft.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-    mkDraft.Build();
-#endif
     return makeElementShape(mkDraft, shape, op);
 }
 
@@ -5024,11 +4965,7 @@ TopoShape& TopoShape::makeElementFace(
             mkFace->addTopoShape(shape);
         }
     }
-#if OCC_VERSION_HEX >= 0x070600
     mkFace->Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-    mkFace->Build();
-#endif
 
     const auto& ret = mkFace->getTopoShape();
     setShape(ret._Shape);
@@ -5512,7 +5449,8 @@ std::vector<Data::MappedName> TopoShape::decodeElementComboName(
     name.appendToBuffer(text, len, pos - len);
 
     if (this->Hasher) {
-        if (auto id = App::StringID::fromString(names.back().toRawBytes())) {
+        const auto rawBytes = names.back().toRawBytes();
+        if (auto id = App::StringID::fromString(rawBytes.view())) {
             if (App::StringIDRef sid = this->Hasher->getID(id)) {
                 names.pop_back();
                 names.emplace_back(sid);
@@ -6315,13 +6253,14 @@ TopoShape& TopoShape::makeElementBoolean(
     else if (tolerance < 0.0) {
         FCBRepAlgoAPIHelper::setAutoFuzzy(mk.get());
     }
-#if OCC_VERSION_HEX >= 0x070600
-    mk->Build(std::make_unique<Part::ProgressIndicator>()->Start());
-#else
-    mk->Build();
-#endif
-    if (Base::Sequencer().wasCanceled()) {
-        FC_THROWM(Base::CADKernelError, "User aborted");
+    {
+        // Without an enclosing operation the indicator's destruction drops the cancel
+        // request, so it has to be read while the indicator is alive.
+        Part::ProgressIndicator progress;
+        mk->Build(progress.Start());
+        if (progress.UserBreak()) {
+            FC_THROWM(Base::CADKernelError, "User aborted");
+        }
     }
     makeElementShape(*mk, inputs, op, elementMapPolicy);
 

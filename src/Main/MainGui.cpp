@@ -24,7 +24,8 @@
 
 #include <FCConfig.h>
 
-#if defined(_MSC_VER)
+#if defined(FC_OS_WIN32)
+# include <io.h>
 # include <windows.h>
 #endif
 
@@ -38,6 +39,7 @@
 #include <format>
 #include <map>
 #include <stdexcept>
+#include <string>
 
 #include <QApplication>
 #include <QLocale>
@@ -46,17 +48,15 @@
 
 // FreeCAD header
 #include <App/Application.h>
-#include <App/ProgramInformation.h>
+#include <App/CommandLine.h>
+#include <App/ProcessArguments.h>
 #include <Base/ConsoleObserver.h>
 #include <Base/CrashReporter/WindowsCrashReporter.h>
 #include <Base/Interpreter.h>
 #include <Base/Parameter.h>
 #include <Base/Exception.h>
 #include <Gui/Application.h>
-#include <Gui/ProgramInformation.h>
 
-
-void PrintInitHelp();
 
 const auto sBanner = std::format(
     "(C) 2001-{} FreeCAD contributors\n"
@@ -115,34 +115,49 @@ static bool desktopFileIsAvailable(const QString&)
 }
 #endif
 
-static void displayInfo(const std::string& msg, bool preformatted = true)
+static void printStartupMessage(FILE* stream, const std::string& msg)
 {
-    if (inGuiMode()) {
-        QString qMsg = QString::fromStdString(msg);
-        QString appName = QString::fromStdString(App::Application::getExecutableName());
-        QMessageBox msgBox;
-        msgBox.setIcon(QMessageBox::Information);
-        msgBox.setWindowTitle(appName);
-        msgBox.setDetailedText(qMsg);
-        msgBox.setText(preformatted ? QStringLiteral("<pre>%1</pre>").arg(qMsg) : qMsg);
-        msgBox.exec();
+#if defined(FC_OS_WIN32)
+    // A Windows GUI executable does not automatically attach to the launching console.
+    if (_fileno(stream) < 0 && (GetConsoleCP() != 0 || AttachConsole(ATTACH_PARENT_PROCESS))) {
+        std::freopen("CONOUT$", "w", stream);
     }
-    else {
-        std::cout << msg;
-    }
+#endif
+    std::fputs(msg.c_str(), stream);
 }
 
-static void displayCritical(const QString& msg, bool preformatted = true)
+static void displayCritical(const QString& msg, App::ProcessArguments arguments)
 {
-    if (inGuiMode()) {
-        QString appName = QString::fromStdString(App::Application::getExecutableName());
-        QString title = QObject::tr("Initialization of %1 failed").arg(appName);
-        QString text = preformatted ? QStringLiteral("<pre>%1</pre>").arg(msg) : msg;
-        QMessageBox::critical(nullptr, title, text);
+    if (!inGuiMode()) {
+        printStartupMessage(stderr, msg.toStdString());
+        return;
     }
-    else {
-        std::cerr << msg.toStdString();
+
+    // Popup an own dialog box instead of that one of Windows
+    QApplication app(arguments.argc(), arguments.argv());
+    const QString appName = QString::fromStdString(App::Application::getExecutableName());
+    const QString title = QObject::tr("Initialization of %1 failed").arg(appName);
+    QMessageBox::critical(nullptr, title, msg);
+}
+
+static App::ProcessArguments captureProcessArguments(int argc, char** argv)
+{
+#if defined(FC_OS_WIN32)
+    // QCoreApplication provides the Unicode Windows command line.  Copy it
+    // while the temporary application is alive; ProcessArguments will keep
+    // an owned UTF-8 argument list for the later startup stages.
+    int qtArgc = argc;
+    QCoreApplication app(qtArgc, argv);
+    std::vector<std::string> arguments;
+    const QStringList qtArguments = app.arguments();
+    arguments.reserve(qtArguments.size());
+    for (const auto& argument : qtArguments) {
+        arguments.push_back(argument.toUtf8().toStdString());
     }
+    return App::ProcessArguments(std::move(arguments));
+#else
+    return App::ProcessArguments(std::vector<std::string>(argv, argv + argc));
+#endif
 }
 
 int main(int argc, char** argv)
@@ -186,21 +201,10 @@ int main(int argc, char** argv)
     // see https://forum.freecad.org/viewtopic.php?p=485142#p485016
     _putenv("COIN_FORCE_FREETYPE_OFF=1");
 
-    int argc_ = argc;
-    QVector<QByteArray> data;
-    QVector<char*> argv_;
-
-    // get the command line arguments as unicode string
-    {
-        QCoreApplication app(argc, argv);
-        QStringList args = app.arguments();
-        for (QStringList::iterator it = args.begin(); it != args.end(); ++it) {
-            data.push_back(it->toUtf8());
-            argv_.push_back(data.back().data());
-        }
-        argv_.push_back(0);  // 0-terminated string
-    }
 #endif
+
+    const App::ProcessArguments processArguments = captureProcessArguments(argc, argv);
+    auto pythonArguments = processArguments;
 
     // Name and Version of the Application
     App::Application::Config()["ExeName"] = "FreeCAD";
@@ -221,6 +225,12 @@ int main(int argc, char** argv)
     App::Application::Config()["SplashInfoPosition"] = "6,75";
     App::Application::Config()["DesktopFileName"] = "org.freecad.FreeCAD";
 
+#if defined(FC_OS_LINUX) || defined(FC_OS_BSD)
+    const QString desktopFileName = qEnvironmentVariable("FREECAD_DESKTOP_FILE");
+    if (!desktopFileName.isEmpty()) {
+        App::Application::Config()["DesktopFileName"] = desktopFileName.toStdString();
+    }
+#endif
     try {
         // Init phase ===========================================================
         // sets the default run mode for FC, starts with gui if not overridden in InitConfig...
@@ -228,17 +238,26 @@ int main(int argc, char** argv)
         App::Application::Config()["Console"] = "0";
         App::Application::Config()["LoggingConsole"] = "1";
 
-        // Inits the Application
+        const auto options
+            = App::parseCommandLine(processArguments, App::Application::Config()["ExeName"]);
+        if (options.console) {
+            App::Application::Config()["Console"] = "1";
+            App::Application::Config()["RunMode"] = "Cmd";
+        }
+
+        // Inits the Application from the already parsed command line.
+        const App::StartupResult startup = App::Application::init(options, pythonArguments);
+        if (startup.shouldExit()) {
+            printStartupMessage(stdout, startup.message);
+            exit(0);
+        }
 #if defined(FC_OS_WIN32)
-        App::Application::init(argc_, argv_.data());
 # ifdef _MSC_VER
         // *Not* installed on mingw, etc.
         Base::CrashReporter::WindowsCrashReporter::install(
             App::Application::getUserAppDataDir() + "CrashReports"
         );
 # endif
-#else
-        App::Application::init(argc, argv);
 #endif
         // To set the window icon on Wayland, the desktop file has to be available to the
         // compositor. Qt also uses the desktop file name to register with the portal registry.
@@ -269,24 +288,10 @@ int main(int argc, char** argv)
         }
     }
     catch (const Base::UnknownProgramOption& e) {
-        QApplication app(argc, argv);
-        QString msg = QString::fromLatin1(e.what());
-        displayCritical(msg);
+        printStartupMessage(stderr, e.what());
         exit(1);
     }
-    catch (const Base::ProgramInformation& e) {
-        QApplication app(argc, argv);
-        if (std::strcmp(e.what(), App::ProgramInformation::verboseVersionEmitMessage) == 0) {
-            displayInfo(Gui::ProgramInformation::collect());
-        }
-        else {
-            displayInfo(e.what());
-        }
-        exit(0);
-    }
     catch (const Base::Exception& e) {
-        // Popup an own dialog box instead of that one of Windows
-        QApplication app(argc, argv);
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr("While initializing %1 the following exception occurred: '%2'\n\n")
                           .arg(appName, QString::fromUtf8(e.what()));
@@ -314,20 +319,18 @@ int main(int argc, char** argv)
             );
         }
 
-        displayCritical(msg, false);
-        exit(100);
+        displayCritical(msg, processArguments);
+        return 100;
     }
     catch (...) {
-        // Popup an own dialog box instead of that one of Windows
-        QApplication app(argc, argv);
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr(
                           "Unknown runtime error occurred while initializing %1.\n\n"
                           "Please contact the application's support team for more information.\n\n"
         )
                           .arg(appName);
-        displayCritical(msg, false);
-        exit(101);
+        displayCritical(msg, processArguments);
+        return 101;
     }
 
     // Run phase ===========================================================
@@ -340,7 +343,8 @@ int main(int argc, char** argv)
 
     try {
         if (inGuiMode()) {
-            Gui::Application::runApplication();
+            auto qtArguments = processArguments;
+            Gui::Application::runApplication(qtArguments);
         }
         else {
             App::Application::runApplication();

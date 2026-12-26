@@ -20,6 +20,8 @@ else()
     target_compile_definitions(FreeCADBase PRIVATE FC_HAS_FLOATING_POINT_FROM_CHARS=0)
 endif()
 
+target_compile_definitions(FreeCADBase PRIVATE FC_BUILD_TYPE="$<CONFIG>")
+
 if(WIN32)
     add_definitions(-DFCBase)
     add_definitions(-DPYCXX_DLL)
@@ -231,6 +233,7 @@ SET(FreeCADBase_CPP_SRCS
     BindingManager.cpp
     BoundBoxPyImp.cpp
     Builder3D.cpp
+    ByteBuffer.cpp
     Console.cpp
     ${Console_MODULE_GENERATED_SRCS}
     ConsoleObserver.cpp
@@ -270,6 +273,7 @@ SET(FreeCADBase_CPP_SRCS
     RotationPyImp.cpp
     Sequencer.cpp
     ServiceProvider.cpp
+    Sha1.cpp
     SmartPtrPy.cpp
     Stream.cpp
     StringUtils.cpp
@@ -310,6 +314,8 @@ SET(FreeCADBase_HPP_SRCS
     Bitmask.h
     BoundBox.h
     Builder3D.h
+    ByteBuffer.h
+    BytesView.h
     Console.h
     ConsoleObserver.h
     Converter.h
@@ -346,6 +352,7 @@ SET(FreeCADBase_HPP_SRCS
     Rotation.h
     ServiceProvider.h
     Sequencer.h
+    Sha1.h
     SmartPtrPy.h
     Stream.h
     StringUtils.h
@@ -392,8 +399,6 @@ SET(FreeCADBase_SRCS
     ${FreeCADBase_Pyi_SRCS}
     ${FreeCADBase_UNITAPI_SRCS}
     ${FreeCADBase_CrashReporter_SRCS}
-    PyTools.c
-    PyTools.h
     PreCompiled.h
 )
 

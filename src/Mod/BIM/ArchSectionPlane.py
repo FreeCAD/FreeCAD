@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2011 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2011 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 ## @package ArchSectionPlane
 #  \ingroup ARCH
@@ -690,11 +687,11 @@ def getSVG(
 
     # add additional edge symbols from windows
     cutwindows = []
-    if cutface and windows and BoundBoxValid(cutface.BoundBox):
+    if cutface and windows and cutface.BoundBox.isValid():
         cutwindows = [
             w.Name
             for w in windows
-            if BoundBoxValid(w.Shape.BoundBox) and w.Shape.BoundBox.intersect(cutface.BoundBox)
+            if w.Shape.BoundBox.isValid() and w.Shape.BoundBox.intersect(cutface.BoundBox)
         ]
     if windows:
         sh = []
@@ -728,11 +725,6 @@ def getSVG(
                 svg += "</g>"
 
     return svg
-
-
-def BoundBoxValid(boundBox) -> bool:
-    """Return true if boundBox has a non-zero volume"""
-    return boundBox.XLength > 0 and boundBox.YLength > 0 and boundBox.ZLength > 0
 
 
 def getDXF(obj):
@@ -1022,6 +1014,45 @@ def closeViewer(name):
             sw.close()
 
 
+def _handle_view_clipping(vobj, group):
+    """
+    Helper function also used for BuildingParts.
+    CutView and CutMargin properties must be available.
+    """
+    views = vobj.Document.mdiViewsOfType("Gui::View3DInventor")
+    if not views:
+        return
+    lighting = "One side" if vobj.CutView else "Two side"
+    for o in Draft.get_group_contents(group, walls=True):
+        if hasattr(o.ViewObject, "Lighting"):
+            o.ViewObject.Lighting = lighting
+    clip_old = vobj.Proxy.clip
+    clip_new = None
+    if vobj.CutView:
+        clip_new = coin.SoClipPlane()
+        clip_new.on.setValue(True)
+        normal = vobj.Object.Placement.Rotation.multVec(FreeCAD.Vector(0, 0, 1))
+        mp = vobj.Object.Placement.Base
+        mp = DraftVecUtils.project(mp, normal)
+        dist = mp.Length  # - 0.1 # to not clip exactly on the section object
+        normal = normal.negative()
+        marg = vobj.CutMargin.Value
+        if mp.getAngle(normal) > 1:
+            dist += marg
+            dist = -dist
+        else:
+            dist -= marg
+        plane = coin.SbPlane(coin.SbVec3f(normal.x, normal.y, normal.z), dist)
+        clip_new.plane.setValue(plane)
+    for view in views:
+        sg = view.getSceneGraph()
+        if clip_old is not None:
+            sg.removeChild(clip_old)
+        if clip_new is not None:
+            sg.insertChild(clip_new, 0)
+    vobj.Proxy.clip = clip_new
+
+
 class _SectionPlane:
     "A section plane object"
 
@@ -1142,10 +1173,6 @@ class _SectionPlane:
         obj.Shape = p
         self.svgcache = None
         self.shapecache = None
-
-    def getNormal(self, obj):
-
-        return obj.Shape.Faces[0].normalAt(0, 0)
 
     def dumps(self):
 
@@ -1436,12 +1463,19 @@ class _ViewProviderSectionPlane:
                 self.txt.string = obj.Label
         return
 
+    def canAddToSceneGraph(self):
+        """
+        This function is called whenever a new 3D View is created.
+        We use it the ensure clipping is applied in new views.
+        """
+        self.refreshCutView(self.Object.ViewObject)
+        return True
+
     def refreshCutView(self, vobj):
         """
         Forces a refresh of the SoClipPlane by toggling the CutView property.
-        This is called with a delay to ensure the object's placement is up-to-date.
         """
-        if vobj and hasattr(vobj, "CutView") and vobj.CutView:
+        if vobj and getattr(vobj, "CutView", False):
             vobj.CutView = False
             vobj.CutView = True
 
@@ -1500,41 +1534,8 @@ class _ViewProviderSectionPlane:
         elif prop == "LineWidth":
             self.drawstyle.lineWidth = vobj.LineWidth
         elif prop in ["CutView", "CutMargin"]:
-            if (
-                hasattr(vobj, "CutView")
-                and FreeCADGui.ActiveDocument.ActiveView
-                and hasattr(FreeCADGui.ActiveDocument.ActiveView, "getSceneGraph")
-            ):
-                sg = FreeCADGui.ActiveDocument.ActiveView.getSceneGraph()
-                if vobj.CutView:
-                    if self.clip:
-                        sg.removeChild(self.clip)
-                        self.clip = None
-                    for o in Draft.get_group_contents(vobj.Object.Objects, walls=True):
-                        if hasattr(o.ViewObject, "Lighting"):
-                            o.ViewObject.Lighting = "One side"
-                    self.clip = coin.SoClipPlane()
-                    self.clip.on.setValue(True)
-                    norm = vobj.Object.Proxy.getNormal(vobj.Object)
-                    mp = vobj.Object.Shape.CenterOfMass
-                    mp = DraftVecUtils.project(mp, norm)
-                    dist = mp.Length  # - 0.1 # to not clip exactly on the section object
-                    norm = norm.negative()
-                    marg = 1
-                    if hasattr(vobj, "CutMargin"):
-                        marg = vobj.CutMargin.Value
-                    if mp.getAngle(norm) > 1:
-                        dist += marg
-                        dist = -dist
-                    else:
-                        dist -= marg
-                    plane = coin.SbPlane(coin.SbVec3f(norm.x, norm.y, norm.z), dist)
-                    self.clip.plane.setValue(plane)
-                    sg.insertChild(self.clip, 0)
-                else:
-                    if self.clip:
-                        sg.removeChild(self.clip)
-                        self.clip = None
+            if hasattr(vobj, "CutView") and hasattr(vobj, "CutMargin"):
+                _handle_view_clipping(vobj, vobj.Object.Objects)
         elif prop == "ShowLabel":
             if vobj.ShowLabel:
                 self.txt.string = vobj.Object.Label or " "

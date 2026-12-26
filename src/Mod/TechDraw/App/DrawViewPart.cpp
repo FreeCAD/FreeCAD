@@ -85,6 +85,7 @@
 #include "DrawViewBalloon.h"
 #include "DrawViewDetail.h"
 #include "DrawViewDimension.h"
+#include <App/FeaturePythonPyImp.h>
 #include "DrawViewPart.h"
 #include "DrawViewPartPy.h"// generated from DrawViewPartPy.xml
 #include "DrawViewSection.h"
@@ -158,10 +159,9 @@ DrawViewPart::DrawViewPart()
 
 DrawViewPart::~DrawViewPart()
 {
-    //don't delete this object while it still has dependent threads running
+    // The HLR worker only uses copies so it reads no properties of this view 
     if (m_hlrFuture.isRunning()) {
-        Base::Console().message("{} is waiting for HLR to finish\n", Label.getValue());
-        m_hlrFuture.waitForFinished();
+        Base::Console().message("{} is abandoning a running HLR\n", Label.getValue());
     }
     if (m_faceFuture.isRunning()) {
         Base::Console().message("{} is waiting for face finding to finish\n", Label.getValue());
@@ -357,6 +357,17 @@ TechDraw::GeometryObjectPtr DrawViewPart::buildGeometryObject(const TopoDS_Shape
     go->usePolygonHLR(CoarseView.getValue());
     go->setScrubCount(ScrubCount.getValue());
 
+    // take a snapshot of the edge selection on GUI thread because the HLR worker can outlive this view
+    GeometryObject::EdgeSelection selection;
+    selection.smoothVisible = SmoothVisible.getValue();
+    selection.seamVisible = SeamVisible.getValue();
+    selection.isoVisible = IsoVisible.getValue();
+    selection.hardHidden = HardHidden.getValue();
+    selection.smoothHidden = SmoothHidden.getValue();
+    selection.seamHidden = SeamHidden.getValue();
+    selection.isoHidden = IsoHidden.getValue();
+    go->setEdgeSelection(selection);
+
     if (CoarseView.getValue()) {
         //the polygon approximation HLR process runs quickly, so doesn't need to be in a
         //separate thread
@@ -528,7 +539,7 @@ void DrawViewPart::extractFaces()
             findFacesV26_3(goEdges);
             break;
         default:
-            Base::Console().warning("DVP::extractFaces - Unsupported algorithm id %d\n",
+            Base::Console().warning("DVP::extractFaces - Unsupported algorithm id {}\n",
                                     static_cast<int>(Preferences::faceFinderVersion()));
             return;
     }
@@ -557,14 +568,14 @@ void DrawViewPart::findFacesV26_3(const std::vector<BaseGeomPtr> &goEdges)
         Standard_SStream errStream;
         builder.DumpErrors(errStream);
         const std::string &errStr = errStream.str();
-        Base::Console().error("FaceFinder v26.3: OCC General Fuse algorithm failed with error(s):\n%s\n", errStr.c_str());
+        Base::Console().error("FaceFinder v26.3: OCC General Fuse algorithm failed with error(s):\n{}\n", errStr);
         return;
     }
     if (builder.HasWarnings()) {
         Standard_SStream warnStream;
         builder.DumpWarnings(warnStream);
         const std::string &warnStr = warnStream.str();
-        Base::Console().warning("FaceFinder v26.3: OCC General Fuse algorithm raised warning(s):\n%s\n", warnStr.c_str());
+        Base::Console().warning("FaceFinder v26.3: OCC General Fuse algorithm raised warning(s):\n{}\n", warnStr);
     }
 
     // Go through the resulting faces while discarding the hole-in-plane face and the really tiny ones
@@ -610,7 +621,7 @@ void DrawViewPart::findFacesV26_3(const std::vector<BaseGeomPtr> &goEdges)
     // Report possible face representation problems, were there any
     for (unsigned int i = 0; i < faceGeoms.size(); ++i) {
         if (faceGeoms[i]->getRepresentation() == FaceRepresentation::Failed) {
-            Base::Console().warning("FaceFinder v26.3: Failed to determine how to display face %s.Face%d\n",
+            Base::Console().warning("FaceFinder v26.3: Failed to determine how to display face {}.Face{}\n",
                                     getNameInDocument(), i);
         }
     }
@@ -916,6 +927,8 @@ std::vector<TechDraw::DrawGeomHatch*> DrawViewPart::getGeomHatches() const
             result.push_back(geom);
         }
     }
+    std::sort(result.begin(), result.end(), std::less<>());
+    result.erase(std::unique(result.begin(), result.end()), result.end());
     return result;
 }
 
@@ -1179,7 +1192,7 @@ double DrawViewPart::getSizeAlongVector(Base::Vector3d alignmentVector)
 Base::Vector3d DrawViewPart::projectPoint(const Base::Vector3d& pt, bool invert) const
 {
     //    Base::Console().message("DVP::projectPoint({}, {}\n",
-    //                            DrawUtil::formatVector(pt).c_str(), invert);
+    //                            DrawUtil::formatVector(pt), invert);
     Base::Vector3d stdOrg(0.0, 0.0, 0.0);
     gp_Ax2 viewAxis = getProjectionCS(stdOrg);
     gp_Pnt gPt(pt.x, pt.y, pt.z);
@@ -1765,6 +1778,15 @@ PROPERTY_SOURCE_TEMPLATE(TechDraw::DrawViewPartPython, TechDraw::DrawViewPart)
 template<> const char* TechDraw::DrawViewPartPython::getViewProviderName() const
 {
     return "TechDrawGui::ViewProviderViewPart";
+}
+template<>
+PyObject* TechDraw::DrawViewPartPython::getPyObject()
+{
+    if (PythonObject.is(Py::_None())) {
+        // ref counter is set to 1
+        PythonObject = Py::asObject(new FeaturePythonPyT<TechDraw::DrawViewPartPy>(this));
+    }
+    return Py::new_reference_to(PythonObject);
 }
 /// @endcond
 

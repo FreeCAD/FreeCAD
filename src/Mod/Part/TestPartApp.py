@@ -287,6 +287,37 @@ class PartTestBSplineSurface(unittest.TestCase):
         self.assertAlmostEqual(bs.bounds()[3], 1.0)
 
 
+class PartTestToroidRadii(unittest.TestCase):
+    def testMinorRadiusCanReachOrExceedMajorRadius(self):
+        torus = Part.Toroid()
+        for radius in (5.0, 8.0):
+            torus.MinorRadius = radius
+            self.assertAlmostEqual(torus.MinorRadius, radius)
+            self.assertAlmostEqual(torus.MajorRadius, 5.0)
+
+    def testMajorRadiusCanBeSetFirst(self):
+        torus = Part.Toroid()
+        torus.MajorRadius = 0.8
+        torus.MinorRadius = 0.5
+        self.assertAlmostEqual(torus.MajorRadius, 0.8)
+        self.assertAlmostEqual(torus.MinorRadius, 0.5)
+
+    def testPlacementIsKept(self):
+        torus = Part.Toroid()
+        torus.Center = Base.Vector(1, 2, 3)
+        torus.Axis = Base.Vector(1, 0, 0)
+        torus.MinorRadius = 8
+        self.assertEqual(torus.Center, Base.Vector(1, 2, 3))
+        self.assertEqual(torus.Axis, Base.Vector(1, 0, 0))
+
+    def testNegativeRadiusIsRefused(self):
+        torus = Part.Toroid()
+        with self.assertRaises(RuntimeError):
+            torus.MajorRadius = -1
+        with self.assertRaises(RuntimeError):
+            torus.MinorRadius = -1
+
+
 class PartTestNormals(unittest.TestCase):
     def setUp(self):
         self.face = Part.makePlane(1, 1)
@@ -1001,6 +1032,56 @@ class PartBOPTestContainer(unittest.TestCase):
         bp = BOPFeatures.BOPFeatures(self.Doc)
         fuse = bp.make_multi_common([cyl.Name, box.Name])
         self.assertEqual(part, fuse.getParent())
+
+    def testMakeCutWithBodyBaseFeature(self):
+        # An object used as a PartDesign Body's BaseFeature reports the Body
+        # as its parent, but the Body neither lists it in Group nor accepts
+        # Part features. The boolean must not try to move anything into it.
+        box = self.Doc.addObject("Part::Box", "Box")
+        cyl = self.Doc.addObject("Part::Cylinder", "Cylinder")
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        body.BaseFeature = box
+        self.Doc.recompute()
+        from BOPTools import BOPFeatures
+
+        bp = BOPFeatures.BOPFeatures(self.Doc)
+        cut = bp.make_cut([cyl.Name, box.Name])
+        self.assertIsNone(cut.getParent())
+        self.assertEqual(box, body.BaseFeature)
+
+    def testMakeCutWithBodyBaseFeatureAndGroup(self):
+        box = self.Doc.addObject("Part::Box", "Box")
+        cyl = self.Doc.addObject("Part::Cylinder", "Cylinder")
+        part = self.Doc.addObject("App::Part", "Part")
+        part.addObject(box)
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        body.BaseFeature = cyl
+        self.Doc.recompute()
+        from BOPTools import BOPFeatures
+
+        bp = BOPFeatures.BOPFeatures(self.Doc)
+        cut = bp.make_cut([box.Name, cyl.Name])
+        self.assertEqual(part, cut.getParent())
+        self.assertEqual(cyl, body.BaseFeature)
+
+    def testMakeCutWithBaseFeatureInPart(self):
+        # The input is held by an App::Part and is also a Body's BaseFeature.
+        # getParent() may return the Body (first in InList), but the result
+        # must go into the Part, the group that actually holds the input.
+        box = self.Doc.addObject("Part::Box", "Box")
+        cyl = self.Doc.addObject("Part::Cylinder", "Cylinder")
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        body.BaseFeature = box
+        self.Doc.recompute()
+        part = self.Doc.addObject("App::Part", "Part")
+        part.addObject(box)
+        self.Doc.recompute()
+        from BOPTools import BOPFeatures
+
+        bp = BOPFeatures.BOPFeatures(self.Doc)
+        cut = bp.make_cut([box.Name, cyl.Name])
+        self.assertEqual(part, cut.getParent())
+        self.assertEqual(box, body.BaseFeature)
 
     def tearDown(self):
         FreeCAD.closeDocument(self.Doc.Name)

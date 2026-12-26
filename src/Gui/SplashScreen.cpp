@@ -237,21 +237,9 @@ QPixmap SplashScreen::defaultSplashImage()
 
 static QFont defaultSplashFont(const QFont& fallback)
 {
-    static const QString fontFamily = []() {
-        const int fontId = QFontDatabase::addApplicationFont(
-            QStringLiteral(":/fonts/URWGothic-Demi.ttf")
-        );
-        if (fontId < 0) {
-            Base::Console().warning("Failed to load the splash screen font\n");
-            return QString();
-        }
-
-        const QStringList families = QFontDatabase::applicationFontFamilies(fontId);
-        return families.isEmpty() ? QString() : families.front();
-    }();
-
+    const auto fontFamily = QStringLiteral("URW Gothic");
     QFont font(fallback);
-    if (!fontFamily.isEmpty()) {
+    if (QFontDatabase::hasFamily(fontFamily)) {
         font.setFamily(fontFamily);
         font.setStyleName(QStringLiteral("Demi"));
     }

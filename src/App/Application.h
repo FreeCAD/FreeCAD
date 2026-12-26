@@ -1,27 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2002 Jürgen Riegel
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2002 Jürgen Riegel <juergen.riegel@web.de>              *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU Library General Public License (LGPL)   *
- *   as published by the Free Software Foundation; either version 2 of     *
- *   the License, or (at your option) any later version.                   *
- *   for detail see the LICENCE text file.                                 *
- *                                                                         *
- *   FreeCAD is distributed in the hope that it will be useful,            *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with FreeCAD; if not, write to the Free Software        *
- *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
- *   USA                                                                   *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #pragma once
 
@@ -48,6 +44,7 @@
 
 #include <Base/Observer.h>
 #include <Base/Parameter.h>
+#include "ProcessArguments.h"
 #include "TransactionDefs.h"
 
 // forward declarations
@@ -62,6 +59,9 @@ class ConsoleObserverFile;
 
 namespace App
 {
+
+struct StartupOptions;
+struct StartupResult;
 
 class Document;
 class DocumentObject;
@@ -582,7 +582,7 @@ public:
     ParameterManager* GetParameterSet(const char* sName) const;
 
     /// Get a list of all parameter sets.
-    const std::map<std::string,Base::Reference<ParameterManager>> &  GetParameterSetList() const;
+    const std::map<std::string,Base::Reference<ParameterManager>,std::less<>> &  GetParameterSetList() const;
 
     /**
      * @brief Add a new parameter set.
@@ -732,13 +732,11 @@ public:
      * @{
      */
 
-    /**
-     * @brief Initialize the application.
+    /** Initialize from options parsed by the process entry point.
      *
-     * @param[in] argc The argument count.
-     * @param[in] argv The argument values.
+     * The caller keeps the argument buffers alive through startup.
      */
-    static void init(int argc, char ** argv);
+    static StartupResult init(const StartupOptions& options, ProcessArguments& arguments);
 
     /// Initialize FreeCAD's type system for objects, properties, etc.
     static void initTypes();
@@ -772,11 +770,8 @@ public:
     /// Get the application configuration map.
     static std::map<std::string, std::string> &Config(){return mConfig;}
 
-    /// Get the argument count that was provided at the start of the application.
-    static int GetARGC(){return _argc;}
-
-    /// Get the argument values that were provided at the start of the application.
-    static char** GetARGV(){return _argv;}
+    /// Whether the application singleton has been created.
+    static bool isInitialized();
 
     /// Get a constant unique ID specific to this application instance.
     static int64_t uniqueInstanceId();
@@ -790,6 +785,9 @@ public:
 
     /// Get the home path of the application.
     static std::string getHomePath();
+
+    /// Get the absolute path of the running executable.
+    static std::string getExecutablePath();
 
     /// Get the exectuable name of the application.
     static std::string getExecutableName();
@@ -897,7 +895,7 @@ public:
     bool hasLinksTo(const DocumentObject *obj) const;
     /// @}
 
-    static const char* getUserParameterTemplatePath();
+    static std::string getUserParameterTemplatePath();
 
     friend class App::Document;
 
@@ -997,8 +995,9 @@ private:
     friend class ApplicationObserver;
 
     /* Private Init, Destruct, and Access methods */
-    static void initConfig(int argc, char ** argv);
-    static void initCrashReporter();
+    static StartupResult initConfig(const StartupOptions& options, ProcessArguments& arguments);
+    static void initStartupConfig(const ProcessArguments& arguments);
+    static void initCrashReporter(bool installHandlers);
     static void initApplication();
     static void logStatus();
     // the one and only pointer to the application object
@@ -1022,8 +1021,6 @@ private:
     static std::map<std::string,std::string> mConfig;
     // Management of and access to applications directories
     static std::unique_ptr<ApplicationDirectories> _appDirs;
-    static int _argc;
-    static char ** _argv;
 
     struct FileTypeItem {
         std::string filter;
@@ -1037,7 +1034,7 @@ private:
     std::vector<FileTypeItem> _mExportTypes;
     std::map<std::string,Document*> DocMap;
     mutable std::map<std::string,Document*> DocFileMap;
-    std::map<std::string,Base::Reference<ParameterManager>> mpcPramManager;
+    std::map<std::string,Base::Reference<ParameterManager>,std::less<>> mpcPramManager;
     std::map<std::string,std::string> &_mConfig;
     App::Document* _pActiveDoc{nullptr};
 

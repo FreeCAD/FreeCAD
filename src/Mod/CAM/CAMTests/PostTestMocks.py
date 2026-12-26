@@ -1,23 +1,23 @@
-# ***************************************************************************
-# *   Copyright (c) 2025 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2025 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """Mock objects for postprocessor testing.
 
@@ -67,6 +67,11 @@ class MockToolController:
         return []
 
 
+class MockDocument:
+    def __init__(self, label):
+        self.Label = label
+
+
 class MockOperation:
     """Mock Operation object for testing postprocessors."""
 
@@ -75,6 +80,7 @@ class MockOperation:
         self.Label = label or name
         self.Active = active
         self.ToolController = tool_controller
+        self.Document = MockDocument(label="mocklabel")
 
         # Create an empty path by default
         self.Path = Path.Path()
@@ -92,20 +98,7 @@ class MockStock:
         self.Shape = type(
             "obj",
             (object,),
-            {
-                "BoundBox": type(
-                    "obj",
-                    (object,),
-                    {
-                        "XMin": xmin,
-                        "XMax": xmax,
-                        "YMin": ymin,
-                        "YMax": ymax,
-                        "ZMin": zmin,
-                        "ZMax": zmax,
-                    },
-                )()
-            },
+            {"BoundBox": FreeCAD.BoundBox(xmin, ymin, zmin, xmax, ymax, zmax)},
         )()
 
 
@@ -118,11 +111,11 @@ class MockSetupSheet:
 
 
 class MockToolhead:
-    """Mock Toolhead/Spindle object."""
+    """Mock Toolhead object."""
 
     def __init__(self, index=0):
         self.index = index
-        self.spindle_wait = 0  # Default to 0 to avoid spindle wait expansion
+        self.toolhead_wait = 0  # Default to 0 to avoid spindle wait expansion
         self.coolant_delay = 0  # Default to 0 to avoid coolant delay expansion
 
 
@@ -137,7 +130,6 @@ class MockMachine:
             "early_tool_prep": False,
             "filter_inefficient_moves": False,
             "split_arcs": False,
-            "tool_change": False,  # Disable tool change to avoid extra M3 commands
             "translate_rapid_moves": False,
             "xy_before_z_after_tool_change": False,
             "spindle": False,  # Disable spindle commands to avoid M3 S1000
@@ -146,12 +138,6 @@ class MockMachine:
         }
         # Make processing properties accessible as attributes
         self.processing = type("Processing", (), processing_config)()
-
-    def get_spindle_by_index(self, index):
-        """Get toolhead by index (legacy compatibility method)."""
-        if 0 <= index < len(self.toolheads):
-            return self.toolheads[index]
-        return None
 
 
 class MockJob:
@@ -187,6 +173,13 @@ class MockJob:
     def InList(self):
         """Mock InList for fixture setup."""
         return []
+
+
+def moveZero(test, job, x, y, z):
+    """Give a mock job a zero at x, y, z for the length of a test."""
+    placement = FreeCAD.Placement(FreeCAD.Vector(x, y, z), FreeCAD.Rotation())
+    job.Zero = type("obj", (object,), {"Placement": placement})()
+    test.addCleanup(delattr, job, "Zero")
 
 
 def create_default_job_with_operation():

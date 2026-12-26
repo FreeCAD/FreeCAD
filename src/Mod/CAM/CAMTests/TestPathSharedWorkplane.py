@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2026 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2026 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -79,13 +79,17 @@ class TestSharedWorkplane(PathTestUtils.PathTestBase):
 
         machine = Machine(name="CA")
         machine.rotary_axes["C"] = RotaryAxis(
-            name="C", rotation_vector=Vector(0, 0, 1), role=AxisRole.TABLE_ROTARY, sequence=0
+            name="C",
+            rotation_vector=Vector(0, 0, 1),
+            role=AxisRole.TABLE_ROTARY,
+            parent="A",
+            sequence=0,
         )
         machine.rotary_axes["A"] = RotaryAxis(
             name="A",
             rotation_vector=Vector(1, 0, 0),
             role=AxisRole.TABLE_ROTARY,
-            parent="C",
+            parent=None,
             sequence=1,
         )
         self.job.Proxy.getMachine = lambda: machine
@@ -105,15 +109,44 @@ class TestSharedWorkplane(PathTestUtils.PathTestBase):
         plane = PathWorkplane.createWorkplane(self.job, placement=turned)
         self.assertIn(plane, PathWorkplane.workplanesOf(self.job))
 
-    def test_threeAxisJobRefusesATiltedFace(self):
+    def test_threeAxisJobAcceptsATiltedFace(self):
+        """Creation is not gated on the machine: whether a tilted plane can
+        be reached is the operation's and the post's question, asked when
+        it matters. Here the operation records no rotary positions."""
         self._threeAxis()
         side = self._faceNamed(self.box, Vector(1, 0, 0))
-        before = len(self.doc.Objects)
-        with self.assertRaises(ValueError) as raised:
-            PathWorkplane.createWorkplane(self.job, self.box, side)
-        self.assertIn("rotary axes", str(raised.exception))
-        self.assertEqual(PathWorkplane.workplanesOf(self.job), [], "nothing left behind")
-        self.assertEqual(len(self.doc.Objects), before, "nothing left behind in the document")
+        plane = PathWorkplane.createWorkplane(self.job, self.box, side)
+        self.assertIn(plane, PathWorkplane.workplanesOf(self.job))
+        op = self._op()
+        op.Workplane = plane
+        self.doc.recompute()
+        z = op.Placement.Rotation.multVec(Vector(0, 0, 1))
+        self.assertTrue(z.isEqual(Vector(1, 0, 0), 1e-6), "the op generates in the plane")
+        self.assertNotIn("unavailable", op.Path.toGCode())
+
+    # --- the plane's fixture ---------------------------------------------
+
+    def test_aNewWorkplaneNamesNoFixture(self):
+        top = self._faceNamed(self.box, Vector(0, 0, 1))
+        plane = PathWorkplane.createWorkplane(self.job, self.box, top)
+        self.assertEqual(plane.Fixture, "")
+        self.assertIsNone(PathWorkplane.fixtureOf(plane))
+
+    def test_fixtureOfIsTheTrimmedWordOrNone(self):
+        plane = PathWorkplane.createWorkplane(self.job)
+        plane.Fixture = "  G55 "
+        self.assertEqual(PathWorkplane.fixtureOf(plane), "G55")
+        plane.Fixture = "   "
+        self.assertIsNone(PathWorkplane.fixtureOf(plane))
+        self.assertIsNone(PathWorkplane.fixtureOf(None))
+
+    def test_aPlaneFromAnOlderDocumentGainsTheFixturePropertyOnRestore(self):
+        older = self.doc.addObject("Part::LocalCoordinateSystem", "Workplane")
+        self.job.Workplanes.addObject(older)
+        self.assertFalse(hasattr(older, "Fixture"))
+        self.job.Proxy.onDocumentRestored(self.job)
+        self.assertTrue(hasattr(older, "Fixture"))
+        self.assertEqual(older.Fixture, "")
 
     def test_rotaryJobAcceptsATiltedFace(self):
         self._rotary()
@@ -138,7 +171,7 @@ class TestSharedWorkplane(PathTestUtils.PathTestBase):
         """Every Job gets somewhere to keep named work planes."""
         self.assertTrue(hasattr(self.job, "Workplanes"))
         self.assertIsNotNone(self.job.Workplanes)
-        self.assertEqual([], self.job.Workplanes.Group)
+        self.assertEqual([self.job.Zero], self.job.Workplanes.Group)
 
     def test_createdWorkplaneIsFiledUnderTheJob(self):
         workplane = PathWorkplane.createWorkplane(self.job)

@@ -3,6 +3,8 @@
 #include "FeaturePointPattern.h"
 
 #include <Mod/Part/App/Tools.h>
+#include <Base/ProgramVersion.h>
+#include <Base/Reader.h>
 
 using namespace PartDesign;
 
@@ -13,30 +15,31 @@ PointPattern::PointPattern()
     Part::PointPatternExtension::initExtension(this);
 }
 
-const std::list<gp_Trsf> PointPattern::getTransformations(const std::vector<App::DocumentObject*>)
+bool PointPattern::deleteOriginalTransformation() const
 {
-    auto transformations = calculateTransformations(true);
-    const gp_Trsf inverse = getLocation().Transformation().Inverted();
-    for (auto& transformation : transformations) {
-        // Point coordinates are in the body's frame; copies are built in the feature's frame.
-        gp_Vec offset(transformation.TranslationPart());
-        offset.Transform(inverse);
-        transformation.SetTranslation(offset);
-    }
-    return transformations;
+    return identityTransformSuppressed();
 }
 
-void PointPattern::positionBySupport()
+const std::list<gp_Trsf> PointPattern::getTransformations(const std::vector<App::DocumentObject*>)
 {
-    Transformed::positionBySupport();
+    return calculateTransformations();
+}
 
-    const auto transformations = calculateTransformations(false);
-    if (transformations.empty()) {
-        return;
+bool PointPattern::hasOriginalTransformation() const
+{
+    return deleteOriginalTransformation() ? false : Transformed::hasOriginalTransformation();
+}
+
+void PointPattern::Restore(Base::XMLReader& reader)
+{
+    DistanceBasedIndex.purgeTouched();
+
+    Transformed::Restore(reader);
+
+    // RelativeToFirst had the opposite meaning in FreeCAD 26.3.0 (#34713)
+    // Method from:
+    // https://github.com/FreeCAD/FreeCAD/blob/8c0b399d7c4402a8be1ea8ddc7258f7874b4b706/src/Mod/Sketcher/Gui/ViewProviderSketch.cpp#L4016
+    if (!DistanceBasedIndex.isTouched()) {
+        RelativeToFirst.setValue(!RelativeToFirst.getValue());
     }
-
-    const gp_XYZ position = transformations.front().TranslationPart();
-    Base::Placement placement = Placement.getValue();
-    placement.setPosition(Base::convertTo<Base::Vector3d>(position));
-    Placement.setValue(placement);
 }

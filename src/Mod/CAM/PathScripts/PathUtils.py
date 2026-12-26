@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2014 Dan Falck <ddfalck@gmail.com>
-# SPDX-FileCopyrightText: 2025 Billy Huddleston <billy@ivdc.com>
+# SPDX-FileCopyrightText: 2014 Dan Falck
+# SPDX-FileCopyrightText: 2025 Billy Huddleston
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -27,10 +27,17 @@ from FreeCAD import Vector
 from PySide import QtCore
 import Part
 import Path
-import Path.Main.Job as PathJob
+import Path.Base.Util as PathUtil
 import math
 from numpy import linspace
 import tsp_solver
+
+# These live in Path.Base.Util, so the post can import them without
+# pulling in the Job (which imports the post). Kept here under the names the
+# legacy post scripts and everything else have always used.
+applyPlacementToPath = PathUtil.applyPlacementToPath
+getPathWithPlacement = PathUtil.getPathWithPlacement
+findParentJob = PathUtil.findParentJob
 
 translate = FreeCAD.Qt.translate
 
@@ -331,7 +338,17 @@ def makeWorkplane(shape):
     Creates a workplane circle at the ZMin level.
     """
     Path.Log.track()
-    loc = Vector(shape.BoundBox.Center.x, shape.BoundBox.Center.y, shape.BoundBox.ZMin)
+
+    # Use shape.optimalBoundingBox instead of shape.BoundingBox.
+    #
+    # shape.BoundBox uses the display triangulation when it is available to produce a precise
+    # bounding box, and can return a looser bounding box otherwise, producing different behavior
+    # when freecad is run in console/gui modes. shape.optimalBoundingBox always produces a tight
+    # bounding box. I am tentatively using parameters useTriangulation=False and
+    # useShapeTolerance=False, but I don't think it's important here.
+    bb = shape.optimalBoundingBox(False, False)
+
+    loc = Vector(bb.Center.x, bb.Center.y, bb.ZMin)
     c = Part.makeCircle(10, loc)
     return c
 
@@ -503,43 +520,22 @@ def findToolController(obj, proxy, name=None):
     return tc
 
 
-def findParentJob(obj):
-    """retrieves a parent job object for an operation or other Path object"""
-    Path.Log.track()
-    if hasattr(obj, "Proxy") and isinstance(obj.Proxy, PathJob.ObjectJob):
-        return obj
-
-    # we need to traverse the document tree in reverse order:
-    #
-    #    Job <- Operations <- Dressup <- Operation
-    #        <- Model <- Body
-    #        <- Stock <- Body
-    #        <- SetupSheet
-    #        <- Tools <- ToolController
-
-    for i in obj.InList:
-        if (
-            hasattr(i, "Proxy")
-            and isinstance(i.Proxy, PathJob.ObjectJob)
-            and obj in [i.Operations, i.Model, i.Stock, i.SetupSheet, i.Tools]
-        ):
-            return i
-
-        if (i.isDerivedFrom("App::DocumentObjectGroup") and obj in i.Group) or (
-            i.isDerivedFrom("Path::Feature") and obj == getattr(i, "Base", None)
-        ):
-            grandParent = findParentJob(i)
-            if grandParent is not None:
-                return grandParent
-
-    return None
+def jobInstances():
+    """jobInstances() ... Return all Jobs in the current active document."""
+    if doc := FreeCAD.ActiveDocument:
+        return [
+            obj
+            for obj in doc.Objects
+            if getattr(obj, "Proxy", None) and obj.Proxy.__module__ == "Path.Main.Job"
+        ]
+    return []
 
 
 def GetJobs(jobname=None):
     """returns all jobs in the current document.  If name is given, returns that job"""
     if jobname:
-        return [job for job in PathJob.Instances() if job.Name == jobname]
-    return PathJob.Instances()
+        return [job for job in jobInstances() if job.Name == jobname]
+    return jobInstances()
 
 
 def addToJob(obj, jobname=None):
@@ -554,7 +550,7 @@ def addToJob(obj, jobname=None):
         if len(jobs) == 1:
             job = jobs[0]
         else:
-            Path.Log.error(translate("Path", "Didn't find job {}".format(jobname)))
+            Path.Log.error(translate("Path", "Didn't find job {0}").format(jobname))
             return None
     else:
         jobs = GetJobs()
@@ -568,6 +564,35 @@ def addToJob(obj, jobname=None):
     if obj and job:
         job.Proxy.addOperation(obj)
     return job
+
+
+def getOperations(obj, addGroups=False):
+    """getOperations() ... returns all operations from job or group, includes sub groups
+    addGroups: returns list with group objects"""
+
+    def getOpsFromGroup(group):
+        operations = []
+        for candidate in group.Group:
+            if hasattr(candidate, "Group"):
+                if addGroups:
+                    operations.append(candidate)
+                operations.extend(getOpsFromGroup(candidate))
+            elif hasattr(candidate, "Path"):
+                operations.append(candidate)
+        return operations
+
+    if "mock" in type(obj).__name__.casefold():
+        return obj.Operations.Group if obj.Operations else None  # workaround for mock
+
+    if not hasattr(obj, "Group"):
+        return []
+
+    if hasattr(obj, "Proxy") and type(obj.Proxy).__name__ == "ObjectJob":
+        group = obj.Operations
+    else:
+        group = obj
+
+    return getOpsFromGroup(group)
 
 
 def sort_locations(locations, keys, attractors=None):
@@ -680,7 +705,7 @@ def guessDepths(objshape, subs=None):
     return depth_params(clearance, safe, start, 1.0, 0.0, final, user_depths=None, equalstep=False)
 
 
-class depth_params(object):
+class depth_params:
     """calculates the intermediate depth values for various operations given the starting, ending, and stepdown parameters
     (self, clearance_height, safe_height, start_depth, step_down, z_finish_depth, final_depth, [user_depths=None], equalstep=False)
 
@@ -948,93 +973,3 @@ def RtoIJ(startpoint, command):
     newcommand.Parameters = params
 
     return newcommand
-
-
-def getPathWithPlacement(pathobj):
-    """
-    Applies the rotation, and then position of the obj's Placement
-    to the obj's path
-    """
-
-    if pathobj.Path is None:
-        return pathobj.Path
-
-    # check for no placement or placement POS=(0,0,0), Yaw-Pitch-Roll=(0,0,0)
-    # isIdentity() returns True if the placement has no displacement and no rotation
-    if not hasattr(pathobj, "Placement") or pathobj.Placement.isIdentity():
-        return pathobj.Path
-
-    return applyPlacementToPath(pathobj.Placement, pathobj.Path)
-
-
-def applyPlacementToPath(placement, path):
-    """
-    Applies the rotation, and then position of the placement to path
-    """
-
-    commands = []
-    currX = 0
-    currY = 0
-    currZ = 0
-
-    # Angles of rotation (on A, B or C) do not need translation but may need a correction on start position, get transformed angles of 0 deg.
-    cmd = Path.Command("G0 A0 B0 C0")
-    t = cmd.transform(placement)
-    tparams = t.Parameters
-    transA0 = tparams.get("A", 0)
-    transB0 = tparams.get("B", 0)
-    transC0 = tparams.get("C", 0)
-
-    for cmd in path.Commands:
-        if cmd.Name in Path.Geom.CmdMoveAll:
-            params = cmd.Parameters
-            currX = x = params.get("X", currX)
-            currY = y = params.get("Y", currY)
-            currZ = z = params.get("Z", currZ)
-
-            x, y, z = placement.Rotation.multVec(FreeCAD.Vector(x, y, z))
-
-            if x != currX:
-                params.update({"X": x})
-            if y != currY:
-                params.update({"Y": y})
-            if z != currZ:
-                params.update({"Z": z})
-
-            # Arcs need to have the I and J params rotated as well
-            if cmd.Name in Path.Geom.CmdMoveArc:
-                currI = i = params.get("I", 0)
-                currJ = j = params.get("J", 0)
-
-                i, j, _ = placement.Rotation.multVec(FreeCAD.Vector(i, j, 0))
-
-                if currI != i:
-                    params.update({"I": i})
-                if currJ != j:
-                    params.update({"J": j})
-
-            cmd.Parameters = params
-
-        # Angles of rotation (on A, B or C) do not need translation, find values before translation.
-        params = cmd.Parameters
-        aVal = params.get("A", None)
-        bVal = params.get("B", None)
-        cVal = params.get("C", None)
-
-        t = cmd.transform(placement)
-
-        # Set angles of rotation on A, B or C corrected for the transformed angle of 0 deg..
-        tparams = t.Parameters
-        if aVal is not None:
-            tparams.update({"A": transA0 + aVal})
-        if bVal is not None:
-            tparams.update({"B": transB0 + bVal})
-        if cVal is not None:
-            tparams.update({"C": transC0 + cVal})
-        if aVal is not None or bVal is not None or cVal is not None:
-            t.Parameters = tparams
-
-        commands.append(t)
-    newPath = Path.Path(commands)
-
-    return newPath

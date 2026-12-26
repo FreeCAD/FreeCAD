@@ -595,7 +595,6 @@ std::list<std::string> Workbench::listCommandbars() const
     qApp->translate("Workbench", "Standard &Views");
     qApp->translate("Workbench", "Individual Views");
     qApp->translate("Workbench", "A&xonometric");
-    qApp->translate("Workbench", "&Stereo");
     qApp->translate("Workbench", "&Zoom");
     qApp->translate("Workbench", "V&isibility");
     qApp->translate("Workbench", "&View");
@@ -609,6 +608,7 @@ std::list<std::string> Workbench::listCommandbars() const
     qApp->translate("Workbench", "Macro");
     qApp->translate("Workbench", "View");
     qApp->translate("Workbench", "Special Ops");
+    qApp->translate("Workbench", "Create");
     // needed for Structure toolbar
     qApp->translate("Workbench", "Link Actions");
 #endif
@@ -640,7 +640,7 @@ void StdWorkbench::setupContextMenu(const char* recipient, MenuItem* item) const
         *item << "Separator";
 
         auto StdViews = new MenuItem;
-        StdViews->setCommand("Standard Views");
+        StdViews->setCommand("Standard &Views");
 
         *StdViews << "Std_ViewIsometric" << "Separator" << "Std_ViewHome" << "Std_ViewFront"
                   << "Std_ViewTop" << "Std_ViewRight"
@@ -720,7 +720,6 @@ MenuItem* StdWorkbench::setupMenuBar() const
             << "Std_Group"
             << "Std_VarSet"
             << "Std_AnnotationLabel"
-            << "Part_Datums"
             << "Std_LinkActions"
             << "Separator"
             << "Std_TextDocument";
@@ -730,7 +729,8 @@ MenuItem* StdWorkbench::setupMenuBar() const
           << "Std_Refresh" << "Std_BoxSelection" << "Std_BoxElementSelection"
           << "Std_SelectAll" << "Separator" << "Std_TransformManip" << "Std_Placement"
           << "Std_Alignment" << "Std_SendToPythonConsole" << "Std_Properties" << "Separator"
-          << "Std_Edit" << "Std_UserEditMode" << "Separator" << "Std_DlgPreferences" << create;
+          << "Std_Edit" << "Std_UserEditMode" << "Separator" << create << "Separator"
+          << "Std_DlgPreferences";
 
     auto axoviews = new MenuItem;
     axoviews->setCommand("A&xonometric");

@@ -217,7 +217,7 @@ This feature may slightly increase recomputation time.</string>
       <string>Storage</string>
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
-      <item row="9" column="0">
+      <item row="10" column="0">
        <widget class="QLabel" name="FormatTimeDocsLabel">
         <property name="font">
          <font>
@@ -565,7 +565,45 @@ get date suffix according to the specified format</string>
         </item>
        </layout>
       </item>
-      <item row="10" column="0">
+      <item row="9" column="0">
+       <layout class="QHBoxLayout">
+        <property name="spacing">
+         <number>6</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="Gui::PrefCheckBox" name="prefOpenBackupExtension">
+          <property name="toolTip">
+           <string>Show backup files in the file dialog</string>
+          </property>
+          <property name="text">
+           <string>Show FCBak extension in file dialog</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+          <property name="prefEntry" stdset="0">
+           <cstring>ShowFCBakExtension</cstring>
+          </property>
+          <property name="prefPath" stdset="0">
+           <cstring>Document</cstring>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="11" column="0">
        <widget class="Gui::PrefCheckBox" name="prefDisableVersionCheckOnSave">
         <property name="toolTip">
          <string>Suppresses the version mismatch warning when saving files created with an older FreeCAD version</string>

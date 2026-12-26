@@ -49,6 +49,7 @@
 #include <QApplication>
 #include <QCursor>
 #include <QElapsedTimer>
+#include <QFontDatabase>
 #include <QImage>
 #include <QMenu>
 #include <QPainterPath>
@@ -714,14 +715,11 @@ int imageVerticalBalance(QImage p, int sizeHint)
 void NaviCubeImplementation::createCubeFaceTextures()
 {
     int texSize = 192;  // Works well for the max cube size 1024
-    QFont font;
-    if (textFont.empty()) {
-        font.fromString(QStringLiteral("Arial"));
+    QFont font = QApplication::font();
+    const auto family = QString::fromStdString(textFont);
+    if (!family.isEmpty() && QFontDatabase::hasFamily(family)) {
+        font.setFamily(family);
     }
-    else {
-        font.fromString(QString::fromStdString(textFont));
-    }
-    font.setStyleHint(QFont::SansSerif);
     if (fontWeight > 0) {
         font.setWeight(convertWeights(fontWeight));
     }
@@ -1079,7 +1077,7 @@ bool NaviCubeImplementation::mouseReleased(short x, short y)
     }
     else {
         PickId pickId = pickFace(x, y);
-        long step = Base::clamp(long(naviStepByTurn), 4L, 36L);
+        long step = std::clamp(long(naviStepByTurn), 4L, 36L);
         float rotStepAngle = (2 * std::numbers::pi) / step;
 
         FaceType faceType = getFaceType(pickId);

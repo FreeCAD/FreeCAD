@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2025 Billy Huddleston <billy@ivdc.com>
+# SPDX-FileCopyrightText: 2025 Billy Huddleston
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -30,6 +30,7 @@ from .machine import (
     OutputUnits,
     OutputOptions,
     ProcessingOptions,
+    RotationStrategy,
 )
 
 # Legacy compatibility aliases
@@ -49,4 +50,5 @@ __all__ = [
     "OutputUnits",
     "OutputOptions",
     "ProcessingOptions",
+    "RotationStrategy",
 ]

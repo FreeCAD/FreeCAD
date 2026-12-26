@@ -1,11 +1,45 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileNotice: Part of the FreeCAD project.
 
+import os
+import tempfile
+
 import FreeCAD as App
 from bimtests.TestArchBaseGui import TestArchBaseGui
 
 
 class TestArchImportersGui(TestArchBaseGui):
+
+    def testImportSHP(self):
+        """Import a shapefile polyline with a record-based elevation."""
+        try:
+            import shapefile
+        except ImportError:
+            self.skipTest("pyshp is not installed")
+        from importers import importSHP
+
+        with tempfile.TemporaryDirectory() as directory:
+            filename = os.path.join(directory, "polyline.shp")
+            with shapefile.Writer(filename, shapeType=shapefile.POLYLINE) as writer:
+                writer.field("height", "N")
+                writer.line([[(1, 2), (11, 2), (11, 22)]])
+                writer.record(7)
+
+            self.assertIn("height", importSHP.getFields(filename))
+            importSHP.insert(filename, self.document.Name, record="height")
+
+        self.assertEqual(len(self.document.Objects), 1)
+        obj = self.document.Objects[0]
+        self.assertEqual(obj.Label, "polyline")
+        self.assertTrue(obj.Shape.isValid())
+        self.assertEqual(len(obj.Shape.Wires), 1)
+        self.assertEqual(len(obj.Shape.Edges), 2)
+        self.assertAlmostEqual(obj.Shape.Length, 30)
+        points = sorted((v.Point.x, v.Point.y, v.Point.z) for v in obj.Shape.Vertexes)
+        self.assertEqual(len(points), 3)
+        for actual, expected in zip(points, [(1, 2, 7), (11, 2, 7), (11, 22, 7)]):
+            for coordinate, expected_coordinate in zip(actual, expected):
+                self.assertAlmostEqual(coordinate, expected_coordinate)
 
     def testImportSH3D(self):
         """Import a SweetHome 3D file"""

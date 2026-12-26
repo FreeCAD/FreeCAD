@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
+
 # ==============================================================================
 # File Management
 # Define the source files and resources of the BIM workbench
@@ -70,7 +73,6 @@ SET(Arch_SRCS
 SET(importers_SRCS
     importers/__init__.py
     importers/importIFC.py
-    importers/importIFClegacy.py
     importers/importIFCHelper.py
     importers/importIFCmulticore.py
     importers/importDAE.py
@@ -216,13 +218,11 @@ SET(nativeifc_SRCS
     nativeifc/ifc_observer.py
     nativeifc/ifc_performance_test.py
     nativeifc/ifc_psets.py
-    nativeifc/ifc_selftest.py
     nativeifc/ifc_status.py
     nativeifc/ifc_tools.py
     nativeifc/ifc_tree.py
     nativeifc/ifc_viewproviders.py
     nativeifc/__init__.py
-    nativeifc/ifc_openshell.py
     nativeifc/ifc_types.py
     nativeifc/ifc_export.py
     nativeifc/ifc_classification.py
@@ -250,6 +250,7 @@ SET(bimtests_SRCS
     bimtests/TestArchStairs.py
     bimtests/TestArchStructure.py
     bimtests/test_structure_column_flip_v1_0_v1_1.FCStd
+    bimtests/TestArchStructureGui.py
     bimtests/TestArchPipe.py
     bimtests/TestArchCurtainWall.py
     bimtests/TestArchProfile.py
@@ -260,17 +261,22 @@ SET(bimtests_SRCS
     bimtests/TestArchFence.py
     bimtests/TestArchEquipment.py
     bimtests/TestArchFrame.py
+    bimtests/TestArchIfc.py
     bimtests/TestArchReference.py
     bimtests/TestArchSchedule.py
     bimtests/TestArchSiteGui.py
     bimtests/TestArchTruss.py
     bimtests/TestWebGLExport.py
     bimtests/TestWebGLExportGui.py
+    bimtests/TestNativeIfc.py
+    bimtests/TestNativeIfcGui.py
     bimtests/TestArchImportersGui.py
     bimtests/TestArchBuildingPartGui.py
     bimtests/TestArchStairsGui.py
     bimtests/TestArchReport.py
     bimtests/TestArchReportGui.py
+    bimtests/TestBimNudgeGui.py
+    bimtests/TestIfcExportImport2D.py
 )
 
 set(bimtests_FIXTURES

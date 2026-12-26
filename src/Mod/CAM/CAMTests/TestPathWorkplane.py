@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2026 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2026 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -34,8 +34,8 @@ things that must not drift:
     in-plane X are recorded, and the frame-equality predicate compares axes
     only. When origins are consumed these expectations change together, which
     is why they are written down;
-  * that an operation's Placement is left alone, because the path viewer
-    already compensates for the rotary words in a rotated path.
+  * that an operation's Placement is its work plane's placement, since its
+    path is stored in that plane's frame.
 """
 
 import math
@@ -124,6 +124,24 @@ class TestWorkplaneOnOperation(PathTestUtils.PathTestBase):
         self.doc.recompute()
         return op
 
+    def test_suggestedLabelIsUnused(self):
+        """The suggested label is the label the new plane gets."""
+        self.assertEqual(PathWorkplane.suggestLabel(self.job), "Workplane")
+        first = PathWorkplane.createWorkplane(self.job, label=PathWorkplane.suggestLabel(self.job))
+        self.assertEqual(first.Label, "Workplane")
+
+        suggested = PathWorkplane.suggestLabel(self.job)
+        self.assertEqual(suggested, "Workplane001")
+        second = PathWorkplane.createWorkplane(self.job, label=suggested)
+        self.assertEqual(second.Label, suggested)
+
+    def test_suggestedLabelNamesTheFace(self):
+        """A plane derived from a face is named after the face."""
+        model = self.job.Model.Group[0]
+        self.assertEqual(
+            PathWorkplane.suggestLabel(self.job, model, "Face6"), "%s.Face6" % model.Label
+        )
+
     def _attachMachine(self):
         """Attach a C-A table-table machine to the job via getMachine."""
         from Machine.models.machine import Machine, RotaryAxis, AxisRole
@@ -135,7 +153,7 @@ class TestWorkplaneOnOperation(PathTestUtils.PathTestBase):
             min_limit=-360,
             max_limit=360,
             role=AxisRole.TABLE_ROTARY,
-            parent=None,
+            parent="A",
             sequence=0,
         )
         machine.rotary_axes["A"] = RotaryAxis(
@@ -144,7 +162,7 @@ class TestWorkplaneOnOperation(PathTestUtils.PathTestBase):
             min_limit=-120,
             max_limit=120,
             role=AxisRole.TABLE_ROTARY,
-            parent="C",
+            parent=None,
             sequence=1,
         )
         self.job.Proxy.getMachine = lambda: machine
@@ -217,7 +235,7 @@ class TestWorkplaneOnOperation(PathTestUtils.PathTestBase):
         op.Proxy.onDocumentRestored(op)
 
         self.assertIsNone(op.Workplane)
-        self.assertEqual([], self.job.Workplanes.Group)
+        self.assertEqual([self.job.Zero], self.job.Workplanes.Group)
 
     def test_migrationFromPrototypeLink(self):
         """A prototype document with placement plus WorkplaneLink keeps the link."""
@@ -260,27 +278,22 @@ class TestWorkplaneOnOperation(PathTestUtils.PathTestBase):
         self.doc.recompute()
         self.assertTrue(op.Placement.isIdentity(1e-9))
 
-    def test_rotatedOpKeepsIdentityPlacement(self):
-        """A rotated operation must not acquire a placement either.
+    def test_rotatedOpPlacementIsItsWorkPlane(self):
+        """A rotated operation's Placement is its work plane's placement.
 
-        A path generated in a rotated workplane carries the rotary A/B/C words
-        that produced it, and Path::PathSegmentWalker applies
-        compensateRotation() to every point when drawing, mapping those
-        rotated-frame coordinates back to world. The toolpath is therefore
-        already drawn on the part. Deriving a Placement from the workplane to
-        "put the path back" applies that compensation a second time and draws
-        the path off the part - so an operation's Placement must stay whatever
-        the user left it, and nothing in execute() may write it."""
+        The path is generated and stored in the plane's own frame, with no
+        rotary words, and Placement positions it - the convention dressups,
+        the simulators and the posts already read through
+        getPathWithPlacement(). The 3D view applies Placement in the scene
+        graph, so the path draws on the part exactly once."""
         self._attachMachine()
         op = self._makeOp("Side")
-        op.Workplane = PathWorkplane.createWorkplaneFromToolAxis(self.job, Vector(0, 1, 0))
+        plane = PathWorkplane.createWorkplaneFromToolAxis(self.job, Vector(0, 1, 0))
+        op.Workplane = plane
         self.doc.recompute()
 
-        self.assertTrue(
-            op.Placement.isIdentity(1e-9),
-            "execute() must not write Placement: the path viewer already "
-            "compensates for the rotary words in the path",
-        )
+        self.assertTrue(op.Placement.isSame(plane.Placement, 1e-9))
+        self.assertIn("ReadOnly", op.getEditorMode("Placement"), "Placement is derived")
 
 
 class TestDepthFromSelection(PathTestUtils.PathTestBase):
@@ -379,7 +392,11 @@ class TestDepthDefaultsAcrossWorkplaneChange(PathTestUtils.PathTestBase):
 
         machine = Machine(name="Test CA Machine")
         machine.rotary_axes["C"] = RotaryAxis(
-            name="C", rotation_vector=Vector(0, 0, 1), role=AxisRole.TABLE_ROTARY, sequence=0
+            name="C",
+            rotation_vector=Vector(0, 0, 1),
+            role=AxisRole.TABLE_ROTARY,
+            parent="A",
+            sequence=0,
         )
         machine.rotary_axes["A"] = RotaryAxis(
             name="A",
@@ -387,7 +404,7 @@ class TestDepthDefaultsAcrossWorkplaneChange(PathTestUtils.PathTestBase):
             min_limit=-120,
             max_limit=120,
             role=AxisRole.TABLE_ROTARY,
-            parent="C",
+            parent=None,
             sequence=1,
         )
         self.job.Proxy.getMachine = lambda: machine

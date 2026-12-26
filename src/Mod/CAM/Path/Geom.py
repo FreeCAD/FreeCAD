@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2016 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2016 sliptonic
 # SPDX-FileCopyrightText: 2021 Schildkroet
 # SPDX-FileNotice: Part of the FreeCAD project.
 
@@ -235,10 +235,15 @@ def isVertical(obj):
             return isVertical(obj.Vertexes[1].Point - obj.Vertexes[0].Point)
         if isinstance(obj.Curve, (Part.Circle, Part.Ellipse)):
             return isHorizontal(obj.Curve.Axis)
-        if isinstance(obj.Curve, (Part.BezierCurve, Part.BSplineCurve)):
-            # the current assumption is that
-            # a curve is vertical if its end points are vertical
-            return isVertical(obj.Curve.EndPoint - obj.Curve.StartPoint)
+        if isinstance(obj.Curve, Part.BezierCurve):
+            return isVertical(obj.Curve.toBSpline(*obj.ParameterRange).toShape())
+        if isinstance(obj.Curve, Part.BSplineCurve):
+            if plane := obj.findPlane():
+                return isHorizontal(plane.Axis)
+            trimmed_curve = obj.Curve.trim(*obj.ParameterRange)
+            tol = min(0.1 * obj.Length, 0.1)
+            curves = trimmed_curve.toBiArcs(tol)
+            return all(isVertical(c.toShape()) for c in curves)
 
         Path.Log.info(
             translate("PathGeom", "edge %s not handled, assuming not vertical") % type(obj.Curve)
@@ -366,6 +371,14 @@ def cmdsForEdge(edge, flip=False, approximation=False, hSpeed=0, vSpeed=0, tol=0
         # use original edge if list is empty
         edges = [edge]
 
+    # split arcs (circles) with angle greater than pi
+    for i in reversed(range(len(edges))):
+        e = edges[i]
+        if isinstance(e.Curve, Part.Circle) and isStrictlyGreater(
+            e.LastParameter - e.FirstParameter, math.pi
+        ):
+            edges[i : i + 1] = splitArcAt(e, e.valueAt((e.FirstParameter + e.LastParameter) / 2))
+
     if flip:
         edges.reverse()
 
@@ -457,7 +470,7 @@ def cmdsForEdge(edge, flip=False, approximation=False, hSpeed=0, vSpeed=0, tol=0
     return commands
 
 
-def edgeForCmd(cmd, startPoint):
+def edgeForCmd(cmd, startPoint, tol=0.01):
     """edgeForCmd(cmd, startPoint).
     Returns an Edge representing the given command, assuming a given startPoint."""
 
@@ -474,52 +487,26 @@ def edgeForCmd(cmd, startPoint):
         center = startPoint + commandEndPoint(cmd, Vector(0, 0, 0), "I", "J", "K")
         A = xy(startPoint - center)
         B = xy(endPoint - center)
-        d = -B.x * A.y + B.y * A.x
-
-        if isRoughly(d, 0, 0.005):
-            # Path.Log.debug(
-            #    "Half circle arc at: (%.2f, %.2f, %.2f)" % (center.x, center.y, center.z)
-            # )
-            # we're dealing with half a circle here
-            angle = getAngle(A) + math.pi / 2
-            if cmd.Name in CmdMoveCW:
-                angle -= math.pi
-        else:
-            C = A + B
-            angle = getAngle(C)
-            # Path.Log.debug(
-            #    "Arc (%8f) at: (%.2f, %.2f, %.2f) -> angle=%f"
-            #    % (d, center.x, center.y, center.z, angle / math.pi)
-            # )
-
         R = A.Length
-        # Path.Log.debug(
-        #    "arc: p1=(%.2f, %.2f) p2=(%.2f, %.2f) -> center=(%.2f, %.2f)"
-        #    % (startPoint.x, startPoint.y, endPoint.x, endPoint.y, center.x, center.y)
-        # )
-        # Path.Log.debug("arc: A=(%.2f, %.2f) B=(%.2f, %.2f) -> d=%.2f" % (A.x, A.y, B.x, B.y, d))
-        # Path.Log.debug("arc: R=%.2f angle=%.2f" % (R, angle / math.pi))
-        if isRoughly(startPoint.z, endPoint.z):
-            midPoint = center + Vector(math.cos(angle), math.sin(angle), 0) * R
-            # Path.Log.debug(
-            #    "arc: (%.2f, %.2f) -> (%.2f, %.2f) -> (%.2f, %.2f)"
-            #    % (
-            #        startPoint.x,
-            #        startPoint.y,
-            #        midPoint.x,
-            #        midPoint.y,
-            #        endPoint.x,
-            #        endPoint.y,
-            #    )
-            # )
-            # Path.Log.debug("StartPoint:{}".format(startPoint))
-            # Path.Log.debug("MidPoint:{}".format(midPoint))
-            # Path.Log.debug("EndPoint:{}".format(endPoint))
 
-            if pointsCoincide(startPoint, endPoint, 0.001):
+        if (
+            isStrictlyLess(R, tol)
+            and not pointsCoincide(startPoint, endPoint)
+            and not pointsCoincide(startPoint, center)
+        ):
+            # Replace too small arc by straight line
+            return Part.Edge(Part.LineSegment(startPoint, endPoint))
+
+        if isRoughly(startPoint.z, endPoint.z):
+            if pointsCoincide(startPoint, endPoint):
                 return Part.makeCircle(R, center, FreeCAD.Vector(0, 0, 1))
+            # midpoint is half the sweep from A, in the G2/G3 direction
+            if cmd.Name in CmdMoveCW:
+                angle = getAngle(A) - diffAngle(getAngle(A), getAngle(B), "CW") / 2
             else:
-                return Part.Edge(Part.Arc(startPoint, midPoint, endPoint))
+                angle = getAngle(A) + diffAngle(getAngle(A), getAngle(B), "CCW") / 2
+            midPoint = center + Vector(math.cos(angle), math.sin(angle), 0) * R
+            return Part.Edge(Part.Arc(startPoint, midPoint, endPoint))
 
         # It's a Helix
         # print('angle: A=%.2f B=%.2f' % (getAngle(A)/math.pi, getAngle(B)/math.pi))
@@ -624,19 +611,23 @@ def arcToHelix(edge, z0, z1):
     """arcToHelix(edge, z0, z1)
     Assuming edge is an arc it'll return a helix matching the arc starting at z0 and rising/falling to z1.
     """
+    if isRoughly(z0, z1):
+        return edge
+    height = z1 - z0
+    arc_angle = edge.LastParameter - edge.FirstParameter
+    pitch = height * math.fabs(math.tau / arc_angle)
+    radius = edge.Curve.Radius
+    cw = edge.Curve.Axis.z < 0
+    helix_wire = Part.makeHelix(pitch, height, radius, 0, cw)
+    helix_edge = helix_wire.Edges[0]
+    start_point = edge.valueAt(edge.FirstParameter)
+    center = edge.Curve.Location
+    rotation_angle = math.degrees(getAngle(xy(start_point - center)))
+    helix_edge.rotate(Vector(), Vector(0, 0, 1), rotation_angle)
+    helix_start_point = helix_edge.valueAt(helix_edge.FirstParameter)
+    v = start_point - helix_start_point + Vector(0, 0, z0 - start_point.z)
 
-    p1 = edge.valueAt(edge.FirstParameter)
-    # p2 = edge.valueAt(edge.LastParameter)
-
-    cmd = cmdsForEdge(edge)[0]
-    params = cmd.Parameters
-    params.update({"Z": z1, "K": (z1 - z0) / 2})
-    command = Path.Command(cmd.Name, params)
-
-    # print("- (%.2f, %.2f, %.2f) - (%.2f, %.2f, %.2f): %.2f:%.2f" % (edge.Vertexes[0].X, edge.Vertexes[0].Y, edge.Vertexes[0].Z, edge.Vertexes[1].X, edge.Vertexes[1].Y, edge.Vertexes[1].Z, z0, z1))
-    # print("- %s -> %s" % (cmd, command))
-
-    return edgeForCmd(command, Vector(p1.x, p1.y, z0))
+    return helix_edge.translated(v)
 
 
 def helixToArc(edge, z=0):
@@ -690,9 +681,8 @@ def splitEdgeAt(edge, pt):
 
 def splitArcEdge(edge, tol=0.1):
     """splitArcEdge(edge) -> List(Part.Edge)
-    Returns a list of arc edges, angle each of them not great than 'maxArcAngle'
-    Useful for approximation not horizontal arcs and circles
-    Return a list with original edge, if arc angle less or equal 'maxArcAngle'"""
+    Returns a list of arc edges, which can be converted to G2/G3 moves with given tolerance
+    Useful for approximation not horizontal arcs and circles"""
 
     def isPrecise(arc):
         # compare z of several points of arc and G2 move
@@ -904,7 +894,7 @@ def makeBoundBoxFace(bBox, offset=0.0, zHeight=0.0):
 
 
 # Method to combine faces if connected
-def combineHorizontalFaces(faces, keepOrder=False):
+def combineHorizontalFaces(faces, keepOrder=False, z=0, tol=0.01):
     """combineHorizontalFaces(faces)...
     This function successfully identifies and combines multiple connected faces and
     works on multiple independent faces with multiple connected faces within the list.
@@ -914,87 +904,36 @@ def combineHorizontalFaces(faces, keepOrder=False):
     Attempts to do the same shape connecting failed with TechDraw.findShapeOutline() and
     Path.Geom.combineConnectedShapes(), so this algorithm was created.
 
-    If keepOrder is True, returns shapes with original order
+    keepOrder: returns shapes with original order
+    z: returns faces at needed height
+    tol: set tolerance for fuzzy boolean operations
     """
     horizontal = []
     offset = 10.0
-    topFace = None
-    innerFaces = []
 
-    # Verify all incoming faces are at Z=0.0
-    for f in faces:
-        if f.BoundBox.ZMin != 0.0:
-            f.translate(FreeCAD.Vector(0.0, 0.0, 0.0 - f.BoundBox.ZMin))
+    # Make faces horizontal and translate to z
+    hor_faces = [makeHorizontal(f, z) for f in faces]
 
-    # Make offset compound boundbox solid and cut incoming face extrusions from it
-    allFaces = Part.makeCompound(faces)
-    if hasattr(allFaces, "Area") and isRoughly(allFaces.Area, 0.0):
-        msg = translate(
-            "PathGeom",
-            "Zero working area to process. Check your selection and settings.",
-        )
+    # Make compound from incoming shapes
+    allFaces = Part.makeCompound(hor_faces)
+
+    # Ckeck if incoming shapes have area
+    if isRoughly(allFaces.Area, 0):
+        msg = translate("PathGeom", "combineHorizontalFaces: Zero working area to process")
         Path.Log.info(msg)
         return horizontal
 
-    afbb = allFaces.BoundBox
-    bboxFace = makeBoundBoxFace(afbb, offset, -5.0)
-    bboxSolid = bboxFace.extrude(FreeCAD.Vector(0.0, 0.0, 10.0))
-    extrudedFaces = []
-    for f in faces:
-        extrudedFaces.append(f.extrude(FreeCAD.Vector(0.0, 0.0, 6.0)))
-
-    # Fuse all extruded faces together
-    allFacesSolid = extrudedFaces.pop()
-    for i in range(len(extrudedFaces)):
-        temp = extrudedFaces.pop().fuse(allFacesSolid)
-        allFacesSolid = temp
-    cut = bboxSolid.cut(allFacesSolid)
-
-    # Debug
-    # Part.show(cut)
-    # FreeCAD.ActiveDocument.ActiveObject.Label = "cut"
-
-    # Identify top face and floating inner faces that are the holes in incoming faces
-    for f in cut.Faces:
-        fbb = f.BoundBox
-        if isRoughly(fbb.ZMin, 5.0) and isRoughly(fbb.ZMax, 5.0):
-            if (
-                isRoughly(afbb.XMin - offset, fbb.XMin)
-                and isRoughly(afbb.XMax + offset, fbb.XMax)
-                and isRoughly(afbb.YMin - offset, fbb.YMin)
-                and isRoughly(afbb.YMax + offset, fbb.YMax)
-            ):
-                topFace = f
-            else:
-                innerFaces.append(f)
-
-    if not topFace:
-        return horizontal
-
-    outer = [Part.Face(w) for w in topFace.Wires[1:] if w.isClosed()]
-
-    if outer:
-        for f in outer:
-            f.translate(FreeCAD.Vector(0.0, 0.0, 0.0 - f.BoundBox.ZMin))
-
-        if innerFaces:
-            # inner = [Part.Face(f.Wire1) for f in innerFaces]
-            inner = innerFaces
-
-            for f in inner:
-                f.translate(FreeCAD.Vector(0.0, 0.0, 0.0 - f.BoundBox.ZMin))
-            innerComp = Part.makeCompound(inner)
-            outerComp = Part.makeCompound(outer)
-            cut = outerComp.cut(innerComp)
-            horizontal = cut.Faces
-        else:
-            horizontal = outer
+    # Make boundbox face with offset and cut incoming faces from it
+    bboxFace = makeBoundBoxFace(allFaces.BoundBox, offset, z)
+    cut = bboxFace.cut(hor_faces, tol)
+    wires = [w for w in cut.Wires[1:] if w.isClosed()]  # exclude open wires from "bad" shape
+    horizontal = Part.makeFace(wires, "Part::FaceMakerBullseye").Faces
 
     # restore order
     if keepOrder and len(horizontal) > 1:
-        ordered = [None] * len(faces)
+        ordered = [None] * len(hor_faces)
         for face in horizontal:
-            for i, f in enumerate(faces):
+            for i, f in enumerate(hor_faces):
                 if face.BoundBox.intersect(f.BoundBox) and face.isInside(
                     f.Vertexes[0].Point, Tolerance, False
                 ):
@@ -1007,3 +946,21 @@ def combineHorizontalFaces(faces, keepOrder=False):
             Path.Log.info(translate("PathGeom", "Can not restore order of faces."))
 
     return horizontal
+
+
+def makeHorizontal(shape, z=0):
+    """makeHorizontal(shape, z) ... returns flat horizontal shape (edge, wire, face) translated to z"""
+    bb = shape.BoundBox
+    if isRoughly(bb.ZLength, 0):  # shape already flat and horizontal
+        hor_shape = shape
+    else:
+        ext = shape.extrude(FreeCAD.Vector(0, 0, 2 + bb.ZLength))
+        wires = ext.slice(FreeCAD.Vector(0, 0, 1), bb.ZMax + 1)
+        if isinstance(shape, Part.Face):  # shape is a Face
+            hor_shape = Part.makeFace(wires, "Part::FaceMakerBullseye").Faces[0]
+        elif isinstance(shape, Part.Wire):  # shape is a Wire
+            hor_shape = wires[0]
+        else:  # shape is a Edge
+            hor_shape = wires[0].Edges[0]
+
+    return hor_shape.translated(FreeCAD.Vector(0, 0, z - hor_shape.BoundBox.ZMax))

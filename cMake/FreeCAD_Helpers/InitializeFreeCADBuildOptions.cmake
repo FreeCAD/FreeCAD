@@ -5,6 +5,7 @@ macro(InitializeFreeCADBuildOptions)
 
     option(BUILD_FORCE_DIRECTORY "The build directory must be different to the source directory." OFF)
     option(BUILD_GUI "Build FreeCAD Gui. Otherwise you have only the command line and the Python import module." ON)
+    option(FREECAD_VERSION_INCLUDE_GIT "Embed git hash & branch to the build. Disable this option for faster incremental builds after a commit." ON)
     option(FREECAD_USE_EXTERNAL_ZIPIOS "Use system installed zipios++ instead of the bundled." OFF)
     option(FREECAD_USE_EXTERNAL_SMESH "Use system installed smesh instead of the bundled." OFF)
     option(FREECAD_USE_EXTERNAL_KDL "Use system installed orocos-kdl instead of the bundled." OFF)
@@ -20,7 +21,12 @@ macro(InitializeFreeCADBuildOptions)
     option(FREECAD_PARALLEL_COMPILE_JOBS "Compilation jobs pool size to fit memory limitations.")
     option(FREECAD_PARALLEL_LINK_JOBS "Linkage jobs pool size to fit memory limitations.")
     option(BUILD_WITH_CONDA "Set ON if you build FreeCAD with conda" OFF)
-    option(BUILD_DYNAMIC_LINK_PYTHON "If OFF extension-modules do not link against python-libraries" ON)
+    # A macOS python with CPython built in crashes if our libraries load a second copy of libpython.
+    if(APPLE)
+        option(BUILD_DYNAMIC_LINK_PYTHON "If OFF extension-modules do not link against python-libraries" OFF)
+    else()
+        option(BUILD_DYNAMIC_LINK_PYTHON "If OFF extension-modules do not link against python-libraries" ON)
+    endif()
     option(BUILD_TRACY_FRAME_PROFILER "If ON then enables support for the Tracy frame profiler" OFF)
 
     option(INSTALL_TO_SITEPACKAGES "If ON the freecad root namespace (python) is installed into python's site-packages" ON)
@@ -120,26 +126,6 @@ macro(InitializeFreeCADBuildOptions)
     option(BUILD_DESIGNER_PLUGIN "Build and install the designer plugin" OFF)
 
     if(APPLE)
-        option(FREECAD_CREATE_MAC_APP "Create app bundle on install" OFF)
-
-        if(FREECAD_CREATE_MAC_APP)
-            install(
-                DIRECTORY ${CMAKE_SOURCE_DIR}/src/MacAppBundle/FreeCAD.app/
-                DESTINATION ${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}.app
-            )
-
-            # It should be safe to assume we've got sed on OSX...
-            install(CODE "
-                execute_process(COMMAND
-                    sed -i \"\" -e s/VERSION_STRING_FROM_CMAKE/${PACKAGE_VERSION}/
-                    -e s/NAME_STRING_FROM_CMAKE/${PROJECT_NAME}/
-                    ${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}.app/Contents/Info.plist)
-                   ")
-
-            set(CMAKE_INSTALL_PREFIX
-                ${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}.app/Contents)
-            set(CMAKE_INSTALL_LIBDIR ${CMAKE_INSTALL_PREFIX}/lib )
-        endif(FREECAD_CREATE_MAC_APP)
         set(CMAKE_MACOSX_RPATH TRUE )
     endif(APPLE)
 

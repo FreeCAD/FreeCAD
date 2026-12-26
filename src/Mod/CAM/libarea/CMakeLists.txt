@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: BSD-3-Clause
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 # Turn compiler warnings on for gcc
 if (CMAKE_BUILD_TOOL MATCHES "make")
@@ -32,7 +33,6 @@ set(AREA_SRC_COMMON
 set(AREA_SRC_CLIPPER
     AreaClipper.cpp
     Adaptive.cpp
-    clipper.cpp
 )
 
 # this defines the additional source-files for python module (wrapper to libarea)

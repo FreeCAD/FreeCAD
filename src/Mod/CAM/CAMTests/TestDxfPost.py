@@ -1,27 +1,28 @@
-# ***************************************************************************
-# *   Copyright (c) 2022 sliptonic <shopinthewoods@gmail.com>               *
-# *   Copyright (c) 2022 Larry Woestman <LarryWoestman2@gmail.com>          *
-# *   Copyright (c) 2026 Petter Reinholdtsen <pere@hungry.com>              *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2022 sliptonic
+# SPDX-FileCopyrightText: 2022 Larry Woestman
+# SPDX-FileCopyrightText: 2026 Petter Reinholdtsen
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import os
+import tempfile
 
 import Path
 from CAMTests import PathTestUtils
@@ -88,13 +89,16 @@ class TestDxfPost(PathTestUtils.PathTestBase):
         self.profile_op.Path = Path.Path([])
         self.job.PostProcessorArgs = ()
 
-        result = self.post.export()[0][1]
-        self.assertEqual(None, result)
-        with open("-", "r") as dxf:
-            lines = dxf.readlines()
-            self.assertEqual("999\n", lines[0])
-            # if "TABLE\n" != lines[3]:
-            #    print("info: Generated DXF file content:")
-            #    print(lines)
-        # Clean up after testing
-        os.remove("-")
+        # The dxf post writes to the file name "-" in the current directory.
+        # Run it in a temporary directory so that nothing is left behind.
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cwd = os.getcwd()
+            os.chdir(tmpdir)
+            try:
+                result = self.post.export()[0][1]
+                self.assertEqual(None, result)
+                with open("-", "r") as dxf:
+                    lines = dxf.readlines()
+            finally:
+                os.chdir(cwd)
+        self.assertEqual("999\n", lines[0])

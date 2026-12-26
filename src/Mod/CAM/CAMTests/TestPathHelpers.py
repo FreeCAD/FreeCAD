@@ -1,25 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2021 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2021 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 import Part
@@ -86,6 +84,21 @@ class TestPathHelpers(PathTestBase):
         self.assertEqual(machine.G0F, 0)
         self.assertEqual(machine.ReturnMode, "Z")
         self.assertEqual(machine.WCS, "G54")
+        self.assertEqual(machine.Plane, "G17")
+
+        # The plane follows G17 G18 G19, in commands and in as-is text, and
+        # survives the resets that a tool change or an opaque block cause.
+        machine.addCommand(Path.Command("G18"))
+        self.assertEqual(machine.Plane, "G18")
+        machine.setState(None)
+        self.assertEqual(machine.Plane, "G18")
+        machine.addGcodeText("G21 G019 G90\nG64 P0.01")
+        self.assertEqual(machine.Plane, "G19")
+        machine.addGcodeText("G1 X10 G190 G1.8")
+        self.assertEqual(machine.Plane, "G19")
+        self.assertEqual(machine.copy().Plane, "G19")
+        machine.addCommand(Path.Command("G17"))
+        self.assertEqual(machine.Plane, "G17")
 
         for c in self.commandlist:
             machine.addCommand(c)

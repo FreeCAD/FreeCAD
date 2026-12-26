@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: BSD-3-Clause
-
-// AreaClipper.cpp
+// SPDX-FileNotice: Part of the FreeCAD project.
 
 // implements CArea methods using Angus Johnson's "Clipper"
 
@@ -10,8 +9,12 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
+#include <cstdlib>
+#include <cstdio>
+#include <format>
 #include <optional>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 using namespace heeks;
@@ -22,7 +25,8 @@ bool CArea::HolesLinked()
     return false;
 }
 
-double CArea::m_clipper_scale = 10000.0;
+double CArea::m_clipper_scale = CArea::default_clipper_scale;
+FillRule CArea::m_subject_fill = FillRule::EvenOdd;
 
 static const int min_arc_points = 4;
 
@@ -56,24 +60,24 @@ static double recenter(double phi, double phi_ref, int type)
     return phi;
 };
 
-void CArea::Subtract(const CArea& a2)
+void CArea::Subtract(const CArea& a2, std::optional<FillRule> fill)
 {
-    Clip(ClipType::Difference, a2);
+    Clip(ClipType::Difference, a2, fill);
 }
 
-void CArea::Intersect(const CArea& a2)
+void CArea::Intersect(const CArea& a2, std::optional<FillRule> fill)
 {
-    Clip(ClipType::Intersection, a2);
+    Clip(ClipType::Intersection, a2, fill);
 }
 
-void CArea::Union(const CArea& a2)
+void CArea::Union(const CArea& a2, std::optional<FillRule> fill)
 {
-    Clip(ClipType::Union, a2);
+    Clip(ClipType::Union, a2, fill);
 }
 
-void CArea::Xor(const CArea& a2)
+void CArea::Xor(const CArea& a2, std::optional<FillRule> fill)
 {
-    Clip(ClipType::Xor, a2);
+    Clip(ClipType::Xor, a2, fill);
 }
 
 void CArea::PopulateClipper(Clipper64& c, bool as_clip, ConversionMetadata& metadata) const
@@ -131,9 +135,45 @@ void CArea::_Clip(
     FillRule fillType,
     bool reverseOpenPathContents,
     bool reverseOpenPathOrder,
-    std::optional<std::reference_wrapper<CArea>> cNeg
+    std::optional<std::reference_wrapper<CArea>> cNeg,
+    bool assertOutputClosed
 )
 {
+    // Regardless of the provided value for assertOutputClosed, assert anyway if every input curve
+    // is exactly closed and all edge tags are the same (i.e. no closed curves will get split up).
+    {
+        bool forceAssertClosed = true;
+        std::optional<int> observedTag;
+        auto checkClosedAndKeepEdges = [&forceAssertClosed, &observedTag](const CArea& a) {
+            for (const CCurve& curve : a.m_curves) {
+                if (!curve.IsExactlyClosed()) {
+                    forceAssertClosed = false;
+                }
+                if (curve.m_edgeTags.empty()) {
+                    int tag = 1;
+                    if (observedTag && *observedTag != tag) {
+                        forceAssertClosed = false;
+                    }
+                    else {
+                        observedTag = tag;
+                    }
+                }
+                for (int tag : curve.m_edgeTags) {
+                    if (observedTag && tag != *observedTag) {
+                        forceAssertClosed = false;
+                    }
+                    else {
+                        observedTag = tag;
+                    }
+                }
+            }
+        };
+
+        checkClosedAndKeepEdges(*this);
+        checkClosedAndKeepEdges(clip_area);
+        assertOutputClosed |= forceAssertClosed;
+    }
+
     // Initialize a clipper object and populate it with subject/clip geometry
     Clipper64 c;
     ConversionMetadata metadata;
@@ -203,13 +243,13 @@ void CArea::_Clip(
     }
 
     m_curves.clear();
-    SetFromResult(closedPaths, /*is_closed=*/true, metadata, cNeg);
-    SetFromResult(openPaths, /*is_closed=*/false, metadata, cNeg);
+    SetFromResult(closedPaths, /*is_closed=*/true, assertOutputClosed, metadata, cNeg);
+    SetFromResult(openPaths, /*is_closed=*/false, /*assertOutputClosed=*/false, metadata, cNeg);
 }
 
-void CArea::Clip(ClipType op, const CArea& clip_area, FillRule fillType)
+void CArea::Clip(ClipType op, const CArea& clip_area, std::optional<FillRule> fillType)
 {
-    _Clip(op, clip_area, fillType);
+    _Clip(op, clip_area, fillType.value_or(m_subject_fill));
 }
 
 void CArea::ClipperNoop()
@@ -230,8 +270,8 @@ void CArea::ClipperNoop()
     }
 
     m_curves.clear();
-    SetFromResult(closed_paths, /*is_closed=*/true, metadata);
-    SetFromResult(open_paths, /*is_closed=*/false, metadata);
+    SetFromResult(closed_paths, /*is_closed=*/true, /*assertOutputClosed=*/true, metadata);
+    SetFromResult(open_paths, /*is_closed=*/false, /*assertOutputClosed=*/false, metadata);
 }
 
 void CArea::Debug_IntersectOpenPathReversal(
@@ -287,28 +327,6 @@ void CArea::NaiveOffset(double offset)
             continue;
         }
 
-        // Handle "curves" of a single point -- positive offset is the circle about that point,
-        // and negative offset is empty.
-        if (curve.m_vertices.size() == 1) {
-            const Point& center = curve.m_vertices.front().m_p;
-            const Point right(center.x + offset, center.y);
-            const Point left(center.x - offset, center.y);
-
-            // Construct output circle
-            CCurve output_curve;
-            output_curve.m_vertices.emplace_back(0, right, heeks::Point {0, 0});
-            output_curve.m_vertices.emplace_back(1, left, center);
-            output_curve.m_vertices.emplace_back(1, right, center);
-            for (auto it = std::next(output_curve.m_vertices.begin());
-                 it != output_curve.m_vertices.end();
-                 ++it) {
-                output_curve.m_edgeTags.push_back(1);
-            }
-            offset_curves.push_back(output_curve);
-
-            continue;
-        }
-
         // Loop over the segments, offsetting and joining
         //
         // cPos is the positive offset; cNeg is the negative offset. Note that both are built
@@ -344,12 +362,15 @@ void CArea::NaiveOffset(double offset)
             const Point64 negBack64 = ToPoint64(
                 PointD(cNeg.m_vertices.back().m_p.x, cNeg.m_vertices.back().m_p.y, 0)
             );
-            if ((posTarget64.x == posBack64.x && posTarget64.y == posBack64.y)
-                || (negTarget64.x == negBack64.x && negTarget64.y == negBack64.y)) {
-                // Skip join. I checked if either point is equal in clipper coordinates rather than
-                // both because, besides for rounding error, they should agree with each other, and
-                // I'm not interested in having single-unit clipper lines anyway. We can round
-                // within that range, and the curve data structure ensures connectivity
+            if ((std::abs(posTarget64.x - posBack64.x) < 2 && std::abs(posTarget64.y - posBack64.y) < 2)
+                || (std::abs(negTarget64.x - negBack64.x) < 2
+                    && std::abs(negTarget64.y - negBack64.y) < 2)) {
+                // Skip the join if the points are already equal, or nearly equal. I chose
+                // `dx > 2 || dy > 2` to be sure that in segments we join, the process of rounding
+                // to integers does't move the points enough to change which side should be joined
+                // by an arc and which should be joined by lines to the center point. Without
+                // allowing this much slack, the decision is sometimes incorrect and the final
+                // output contains spikes to the arc center.
                 return;
             }
 
@@ -404,11 +425,11 @@ void CArea::NaiveOffset(double offset)
             const CVertex& v = *it;
 
             // Compute segment start and end normal and tangent directions. Normalize length to offset
-            double sTanX, sTanY;
-            double sNormX, sNormY;
-            double eTanX, eTanY;
-            double eNormX, eNormY;
-            double radius = 0;  // initialized below
+            double sTanX, sTanY;    // tangent vector at the start point
+            double sNormX, sNormY;  // normal vector at the start point
+            double eTanX, eTanY;    // tangent vector at the end point
+            double eNormX, eNormY;  // normal vector at the end point
+            double sRadius = 0;
             if (v.m_type == 0) {
                 const double dx = v.m_p.x - pPrev.x;
                 const double dy = v.m_p.y - pPrev.y;
@@ -424,20 +445,31 @@ void CArea::NaiveOffset(double offset)
             else {
                 assert(v.m_type == 1 || v.m_type == -1);
 
-                const double sx = v.m_type * (pPrev.x - v.m_c.x);
-                const double sy = v.m_type * (pPrev.y - v.m_c.y);
-                const double ex = v.m_type * (v.m_p.x - v.m_c.x);
-                const double ey = v.m_type * (v.m_p.y - v.m_c.y);
-                radius = std::hypot(sx, sy);
-                if (radius == 0) {
+                // Compute dx and dy at start and end points, p - center
+                const double sdx = v.m_type * (pPrev.x - v.m_c.x);
+                const double sdy = v.m_type * (pPrev.y - v.m_c.y);
+                const double edx = v.m_type * (v.m_p.x - v.m_c.x);
+                const double edy = v.m_type * (v.m_p.y - v.m_c.y);
+
+                // Compute the radius at the start and end points.
+                // These are nominally equal, but they can differ a little due to precision issues,
+                // and it is important to normalize each vector by the appropriate length
+                sRadius = std::hypot(sdx, sdy);
+                const double eRadius = std::hypot(edx, edy);
+                if (sRadius == 0 || eRadius == 0) {
                     continue;
                 }
 
-                std::tie(sNormX, sNormY) = std::make_pair(sx / radius * offset, sy / radius * offset);
-                std::tie(eNormX, eNormY) = std::make_pair(ex / radius * offset, ey / radius * offset);
+                // Rescale the start and end normal vectors to length = offset
+                sNormX = sdx / sRadius * offset;
+                sNormY = sdy / sRadius * offset;
+                eNormX = edx / eRadius * offset;
+                eNormY = edy / eRadius * offset;
 
-                std::tie(sTanX, sTanY) = std::make_pair(-sNormY, sNormX);
-                std::tie(eTanX, eTanY) = std::make_pair(-eNormY, eNormX);
+                sTanX = -sNormY;
+                sTanY = sNormX;
+                eTanX = -eNormY;
+                eTanY = eNormX;
             }
 
             // Compute the start and end points of the offset segment
@@ -448,7 +480,7 @@ void CArea::NaiveOffset(double offset)
 
             // If the output curves are empty, intialize the start point and direction
             const bool hasPrev = !cPos.m_vertices.empty();
-            double exitQ = v.m_type == 0 ? 0 : v.m_type / radius;
+            double exitQ = v.m_type == 0 ? 0 : v.m_type / sRadius;
             if (!hasPrev) {
                 cPos.m_vertices.emplace_back(0, pPosS, Point(0, 0));
                 cNeg.m_vertices.emplace_back(0, pNegS, Point(0, 0));
@@ -460,7 +492,7 @@ void CArea::NaiveOffset(double offset)
             if (hasPrev) {
                 addJoin(pPosS, pNegS, pPrev, prevDirX, prevDirY, sTanX, sTanY, enterQ, exitQ);
             }
-            enterQ = v.m_type == 0 ? 0 : v.m_type / radius;
+            enterQ = v.m_type == 0 ? 0 : v.m_type / sRadius;
 
             // Generate the positive and negative offset segments connecting pPosS to pPosE and
             // pNegS to pNegE
@@ -475,7 +507,7 @@ void CArea::NaiveOffset(double offset)
                 // segments back to the point).
                 assert(v.m_type == 1 || v.m_type == -1);
 
-                const bool posCollapse = radius + (offset * v.m_type) <= 0;
+                const bool posCollapse = sRadius + (offset * v.m_type) <= 0;
                 if (posCollapse) {
                     cPos.m_vertices.emplace_back(0, v.m_c, heeks::Point {0, 0});
                     cPos.m_vertices.emplace_back(0, pPosE, heeks::Point {0, 0});
@@ -484,7 +516,7 @@ void CArea::NaiveOffset(double offset)
                     cPos.m_vertices.emplace_back(v.m_type, pPosE, v.m_c);
                 }
 
-                const bool negCollapse = radius - (offset * v.m_type) <= 0;
+                const bool negCollapse = sRadius - (offset * v.m_type) <= 0;
                 if (negCollapse) {
                     cNeg.m_vertices.emplace_back(0, v.m_c, heeks::Point {0, 0});
                     cNeg.m_vertices.emplace_back(0, pNegE, heeks::Point {0, 0});
@@ -499,12 +531,40 @@ void CArea::NaiveOffset(double offset)
             std::tie(prevDirX, prevDirY) = std::make_pair(eTanX, eTanY);
         }
 
+        // Handle zero-length/single point "curves": positive offset is the circle about that point,
+        // and negative offset is empty.
+        if (cPos.m_vertices.empty()) {
+            const Point& center = curve.m_vertices.front().m_p;
+            const Point right(center.x + offset, center.y);
+            const Point left(center.x - offset, center.y);
+
+            // Construct output circle
+            CCurve output_curve;
+            output_curve.m_vertices.emplace_back(0, right, heeks::Point {0, 0});
+            output_curve.m_vertices.emplace_back(1, left, center);
+            output_curve.m_vertices.emplace_back(1, right, center);
+            for (auto it = std::next(output_curve.m_vertices.begin());
+                 it != output_curve.m_vertices.end();
+                 ++it) {
+                output_curve.m_edgeTags.push_back(1);
+            }
+            offset_curves.push_back(output_curve);
+
+            continue;
+        }
+
         // Post processing
         if (curve.IsClosed()) {
             // Add the final join back to the start
             const heeks::Point pPosStart = cPos.m_vertices.front().m_p;
             const heeks::Point pNegStart = cNeg.m_vertices.front().m_p;
             addJoin(pPosStart, pNegStart, pPrev, prevDirX, prevDirY, startDirX, startDirY, enterQ, startQex);
+
+            // curve.IsClosed() allows for start/end mismatch by some tolerance, but we really want
+            // to produce a curve that is actually closed here. Coerce the start point to match the
+            // end point (moving it by at most that tolerance).
+            cPos.m_vertices.front().m_p = cPos.m_vertices.back().m_p;
+            cNeg.m_vertices.front().m_p = cNeg.m_vertices.back().m_p;
 
             // Reverse the negative path so together cPos and cNeg enclose the area within `offset`
             // of the original curve
@@ -551,6 +611,13 @@ void CArea::NaiveOffset(double offset)
     }
 
     m_curves = std::move(offset_curves);
+
+    // Sanity check output: should be closed
+    for (const CCurve& c : m_curves) {
+        if (!c.IsExactlyClosed()) {
+            throw std::logic_error(std::format("NaiveOffset({}) produced an open curve", offset));
+        }
+    }
 }
 
 // Convert the input CCurve to clipper, populating metadata.
@@ -618,7 +685,7 @@ Path64 CArea::MakePoly(const CCurve& curve, ConversionMetadata& metadata) const
             metadata.edges[newPt.z].push_back(pPrev.z);
             pPrev = newPt;
         }
-        else if (vertex.m_p.x != ptPrev.x || vertex.m_p.y != ptPrev.y) {
+        else if (!vertex.m_p.exactlyEquals(ptPrev)) {
             // The current edge is an arc; interpolate many lines in clipper
             assert(vertex.m_type == 1 || vertex.m_type == -1);
 
@@ -635,11 +702,15 @@ Path64 CArea::MakePoly(const CCurve& curve, ConversionMetadata& metadata) const
                 phi1 += 2 * M_PI;
             }
 
-            // Compute the maximum angular step to achieve the required accuracy
-            const double dx = ptPrev.x - vertex.m_c.x;
-            const double dy = ptPrev.y - vertex.m_c.y;
-            const double radius = sqrt(dx * dx + dy * dy);
-            const double max_dphi = 2 * acos((radius - CArea::m_accuracy) / radius);
+            // The start and end points needn't be exactly the same distance from the center, so
+            // interpolate the radius from the start radius to the end radius along the arc
+            const double rStart = ptPrev.dist(vertex.m_c);
+            const double rEnd = vertex.m_p.dist(vertex.m_c);
+
+            // Compute the maximum angular step to achieve the required accuracy (using the larger
+            // radius, which needs the smaller step)
+            const double rMax = std::max(rStart, rEnd);
+            const double max_dphi = 2 * acos((rMax - CArea::m_accuracy) / rMax);
 
             // Determine the number of segments
             const int num_segments
@@ -661,9 +732,11 @@ Path64 CArea::MakePoly(const CCurve& curve, ConversionMetadata& metadata) const
                     }
                 }
                 else {
-                    // Compute the interpoalted point
-                    const double px = vertex.m_c.x + radius * cos(phi0 + dphi * i);
-                    const double py = vertex.m_c.y + radius * sin(phi0 + dphi * i);
+                    // Compute the interpolated point
+                    const double interp = (double)i / num_segments;
+                    const double r = rStart * (1 - interp) + rEnd * interp;
+                    const double px = vertex.m_c.x + r * cos(phi0 + dphi * i);
+                    const double py = vertex.m_c.y + r * sin(phi0 + dphi * i);
                     newPt = getPoint64(px, py);
                     if (newPt == pPrev) {
                         continue;
@@ -705,6 +778,7 @@ const int tagSentinel = -2;
 void CArea::SetFromResult(
     Paths64& paths,
     bool isClosed,
+    bool assertOutputClosed,
     ConversionMetadata& metadata,
     std::optional<std::reference_wrapper<CArea>> cNeg
 )
@@ -741,8 +815,16 @@ void CArea::SetFromResult(
         // and update firstTag/firstCurve variables
         auto saveCurve = [&]() {
             if (!c.m_vertices.empty()) {
-                CCurve* added = nullptr;
+                if (assertOutputClosed) {
+                    // Sanity check saved curve -- should be closed
+                    if (!c.IsExactlyClosed()) {
+                        throw std::logic_error(
+                            "SetFromResult saved an open curve from a closed clipper path"
+                        );
+                    }
+                }
 
+                CCurve* added = nullptr;
                 if (tag == 1 || tag == tagSentinel) {
                     m_curves.push_back(c);
                     added = &m_curves.back();
@@ -759,12 +841,20 @@ void CArea::SetFromResult(
             }
         };
 
-        // For closed paths, start at the smallest z-value
+        // For closed paths, start at the smallest z-value of a segment that won't be skipped
         size_t startVertex = 0;
+        const int skipDx = 2;
+        const int skipDy = skipDx;
         if (isClosed) {
-            for (size_t i = startVertex + 1; i < path.size(); i++) {
-                if (path[i].z < path[startVertex].z) {
+            bool bestSkip = true;
+            for (size_t i = 0; i < path.size(); i++) {
+                const Point64& v0 = path[i];
+                const Point64& v1 = path[(i + 1) % path.size()];
+
+                bool isSkip = std::abs(v1.x - v0.x) < skipDx && std::abs(v1.y - v0.y) < skipDy;
+                if (isSkip < bestSkip || (isSkip <= bestSkip && path[i].z <= path[startVertex].z)) {
                     startVertex = i;
+                    bestSkip = isSkip;
                 }
             }
         }
@@ -775,6 +865,38 @@ void CArea::SetFromResult(
             const size_t iEdge = (startVertex + edgeNum) % path.size();
             const Point64& v0 = path[iEdge];
             const Point64& v1 = path[(iEdge + 1) % path.size()];
+            const PointD endD = ToPointD(v1);
+            const heeks::Point end = {endD.x, endD.y};
+
+            // If length is tiny, skip the edge. This is important because clipper sometimes
+            // silently merges points that are only 1 unit away from each other (Clipper2 issue
+            // #1111), and this can result in incorrect tags on segments that short. Fortunately, it
+            // is acceptable to skip such short segments because it changes the output very little.
+            //
+            // When skipping the edge, amend the previous vertex to end at the new end location to
+            // keep the curve closed. This process may require extra handling if the adjustment
+            // terminates
+            //  the segment back at its start point.
+            if (std::abs(v1.x - v0.x) < skipDx && std::abs(v1.y - v0.y) < skipDy) {
+                if (c.m_vertices.size()) {
+                    const bool fullLoop = std::prev(c.m_vertices.end(), 2)->m_p.exactlyEquals(end);
+                    if (!fullLoop) {
+                        c.m_vertices.back().m_p = end;
+                    }
+                    else if (c.m_vertices.back().m_type == 0) {
+                        // Collapsed a line to its start point -- delete the vertex
+                        c.m_vertices.pop_back();
+                    }
+                    else {
+                        // Completed an arc -- change the representation to two semi-circles
+                        CVertex& prev = c.m_vertices.back();
+                        const heeks::Point mid {2 * prev.m_c.x - end.x, 2 * prev.m_c.y - end.y};
+                        prev.m_p = mid;
+                        c.m_vertices.emplace_back(prev.m_type, end, prev.m_c);
+                    }
+                }
+                continue;
+            }
 
             // Look up the segment data of the parent edge. Check for and handle the tag sentinel
             // value. The sentinel value is provided only when the parent edge lookup fails.
@@ -803,7 +925,6 @@ void CArea::SetFromResult(
             }
 
             // Construct the edge to be added based on the end point and the parent's type
-            const PointD end = ToPointD(v1);
             CVertex edge(parentData.orig.m_type, {end.x, end.y}, parentData.orig.m_c);
             if (!CArea::m_fit_arcs) {
                 edge.m_type = 0;
@@ -825,7 +946,7 @@ void CArea::SetFromResult(
             if (edge.m_type != 0 && edge.m_type == prev.m_type && edge.m_c == prev.m_c) {
                 // It is. If the edge does not complete a circle, we should extend the existing
                 // CVertex instead of adding a new one.
-                const bool fullLoop = std::prev(c.m_vertices.end(), 2)->m_p == edge.m_p;
+                const bool fullLoop = std::prev(c.m_vertices.end(), 2)->m_p.exactlyEquals(edge.m_p);
                 if (!fullLoop) {
                     prev.m_p = edge.m_p;
                 }
@@ -846,7 +967,9 @@ void CArea::SetFromResult(
 
         // Save the final curve
         if (isClosed && firstCurve && firstTag && tag == *firstTag) {
-            // Save the curve by joining it with the (distinct!) first curve
+            // For open offsets, the input curve is closed but edge tagging will split the curve
+            // into open sections. If the current/last section matches the tag of the first section,
+            // we join them here.
 
             // Remove the first curve's (now redundant) start point
             firstCurve->m_vertices.pop_front();
@@ -857,7 +980,7 @@ void CArea::SetFromResult(
             CVertex& prev = c.m_vertices.back();
             if (edge.m_type != 0 && edge.m_type == prev.m_type && edge.m_c == prev.m_c) {
                 // It is an extension
-                const bool fullLoop = std::prev(c.m_vertices.end(), 2)->m_p == edge.m_p;
+                const bool fullLoop = std::prev(c.m_vertices.end(), 2)->m_p.exactlyEquals(edge.m_p);
                 if (!fullLoop) {
                     prev.m_p = edge.m_p;
                     firstCurve->m_vertices.pop_front();
@@ -869,20 +992,20 @@ void CArea::SetFromResult(
                 }
             }
 
-            // ...and finally concatenate them
+            // Concatenate them
             firstCurve->m_vertices
                 .insert(firstCurve->m_vertices.begin(), c.m_vertices.begin(), c.m_vertices.end());
         }
         else if (!firstTag && isClosed && c.m_vertices.size() >= 3) {
-            // Same as above, but the first curve has not been saved yet because the current curve
-            // *is* the first curve. Merging the curve to itself requires some special handling
+            // Similar to the above, but if the closed input curve has only one tag in it then no
+            // first curve will be saved yet, and the curve's end should be joined to its own beginning
 
             // First check if the first CVertex of the curve can extend the last CVertex
             CVertex& first = *std::next(c.m_vertices.begin());
             CVertex& last = c.m_vertices.back();
             if (last.m_type != 0 && last.m_type == first.m_type && last.m_c == first.m_c) {
                 // It is an extension
-                const bool fullLoop = std::prev(c.m_vertices.end(), 2)->m_p == first.m_p;
+                const bool fullLoop = std::prev(c.m_vertices.end(), 2)->m_p.exactlyEquals(first.m_p);
                 if (!fullLoop) {
                     c.m_vertices.front().m_p = std::prev(c.m_vertices.end(), 2)->m_p;
                     c.m_vertices.pop_back();
@@ -902,7 +1025,7 @@ void CArea::SetFromResult(
             saveCurve();
         }
         else {
-            // Save it as a new curve
+            // None of the above -- the curve does not need to be joined to any curve. Just save it
             saveCurve();
         }
     }
@@ -964,6 +1087,17 @@ void CArea::Offset(double offset)
         return;
     }
 
+    // Sanity check inputs -- should be closed
+    for (const CCurve& c : m_curves) {
+        if (!c.IsClosed()) {
+            std::fprintf(
+                stderr,
+                "WARNING: CArea::Offset input curve is open (%zu vertices)\n",
+                c.m_vertices.size()
+            );
+        }
+    }
+
     // Perform the naive offset, offsetting each edge and joining
     NaiveOffset(std::abs(offset));
 
@@ -976,23 +1110,43 @@ void CArea::Offset(double offset)
         }
     }
 
-    // Union (fill rule positive), keeping positive edges and dropping negative edges
-    _Clip(ClipType::Union, CArea {}, FillRule::Positive);
-
-    // Note that this code currently has no impact because we call Reorder afterwards, but
-    // (to be vetted in a future PR) I think the curves from the previous step have known
-    // orientation and this simpler/lighter loop should replace the Reorder call
+    // Proactively remove curves that have the wrong tag, and fix orientation.
     //
-    // // If negative offset, reverse the curves to put them in the forward direction
-    // if (offset < 0) {
-    //     for (CCurve& c : m_curves) {
-    //         c.Reverse();
-    //     }
-    // }
+    // In principle this will be done by the subsequent union operation, and since the positive-side
+    // and negative-side offsets of a closed shape do not intersect, it should be equivalent to
+    // filter out the unwanted side before or after the union. However, I found a test case where
+    // the positive and negative offsets of a 2-3 clipper unit thick pair of arcs do intersect
+    // because of the error in approximating arcs to segments. Doing the filtering ahead of time
+    // works around this problem. Note that this situation can still be an issue for open offsets.
+    for (auto it = m_curves.begin(); it != m_curves.end();) {
+        if (std::ranges::find(it->m_edgeTags, 1) == it->m_edgeTags.end()) {
+            it = m_curves.erase(it);
+            continue;
+        }
+
+        if (offset < 0) {
+            it->Reverse();
+        }
+        ++it;
+    }
+
+    // Union, keeping positive edges and dropping negative edges
+    _Clip(ClipType::Union, CArea {}, FillRule::Positive, false, false, std::nullopt, true);
 
     // I'm preserving this Reorder() call to preserve old behavior, but imo this should not be part
     // of Offset's spec
+    // Update: also now that I'm reversing the negative offset curves above, this reorder command
+    // should never update curve orientation (just perhaps reorder them). But I don't want to rock
+    // the boat by removing it until all these clipper changes are stable and bugs are no longer
+    // materializing.
     this->Reorder();
+
+    // Sanity check outputs -- should be closed
+    for (const CCurve& c : m_curves) {
+        if (!c.IsExactlyClosed()) {
+            throw std::logic_error(std::format("CArea::Offset({}) produced an open curve", offset));
+        }
+    }
 }
 
 CArea CArea::OpenOffset(double offset)
@@ -1031,8 +1185,15 @@ void CArea::Thicken(double value)
         curve.m_edgeTags.clear();
     }
 
-    // Union (fill rule positive), keeping positive edges and dropping negative edges
-    _Clip(ClipType::Union, CArea {}, FillRule::Positive);
+    // Union (fill rule positive), keeping all edges
+    _Clip(ClipType::Union, CArea {}, FillRule::Positive, false, false, std::nullopt, true);
+
+    // Sanity check outputs -- should be closed
+    for (const CCurve& c : m_curves) {
+        if (!c.IsExactlyClosed()) {
+            throw std::logic_error(std::format("CArea::Thicken({}) produced an open curve", value));
+        }
+    }
 }
 
 SegmentData CArea::getParentMetadataFallback(

@@ -164,9 +164,6 @@ private:
         edit->resize(400, 300);
         Gui::getMainWindow()->addWindow(edit);
 
-        QFont font = editor->font();
-        font.setFamily(QStringLiteral("Arial"));
-
         return Py::None();
     }
 };
