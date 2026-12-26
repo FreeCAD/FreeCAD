@@ -428,6 +428,11 @@ void GroupExtension::extensionOnChanged(const Property* p)
 void GroupExtension::slotChildChanged(const DocumentObject& obj, const Property& prop)
 {
     if (&prop == &obj.Visibility && !_togglingVisibility) {
+        auto* owner = getExtendedObject();
+        if (!owner->isTouched() && !owner->isOutputProperty(&_GroupTouched)
+            && !owner->testStatus(ObjectStatus::NoTouch)) {
+            owner->setStatus(ObjectStatus::VisibilityOnly, true);
+        }
         _GroupTouched.touch();
     }
 }

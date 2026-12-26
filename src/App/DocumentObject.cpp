@@ -212,6 +212,14 @@ void DocumentObject::setTouched(const char* name)
 
 void DocumentObject::touch(bool noRecompute)
 {
+    touchInternal(noRecompute, false);
+}
+
+void DocumentObject::touchInternal(bool noRecompute, bool visibilityOnly)
+{
+    // An explicit touch or any other pending input takes precedence.
+    StatusBits.set(ObjectStatus::VisibilityOnly,
+                   visibilityOnly && (!isTouched() || testStatus(ObjectStatus::VisibilityOnly)));
     if (!noRecompute) {
         StatusBits.set(ObjectStatus::Enforce);
     }
@@ -1182,6 +1190,13 @@ void DocumentObject::onChanged(const Property* prop)
             return edge.toObj == this && edge.toProp == prop->getName();
         });
     };
+
+    if (testStatus(ObjectStatus::VisibilityOnly) && !isOutputProperty(prop)) {
+        auto* group = getExtension<GroupExtension>();
+        if (!group || prop != &group->_GroupTouched) {
+            StatusBits.reset(ObjectStatus::VisibilityOnly);
+        }
+    }
 
     if (fineGrained) {
         // set object touched if it is not an output property unless it has dependencies

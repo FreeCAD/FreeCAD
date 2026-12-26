@@ -266,8 +266,6 @@ AssemblyObject::AssemblyObject()
     , lastSolverStatus(0)
 {
     mbdAssembly->externalSystem->freecadAssemblyObject = this;
-    // Group visibility notifications should not schedule a solver run.
-    _GroupTouched.setStatus(App::Property::Output, true);
 
     lastDoF = numberOfComponents() * 6;
     signalSolverUpdate();
@@ -286,12 +284,14 @@ PyObject* AssemblyObject::getPyObject()
 
 App::DocumentObjectExecReturn* AssemblyObject::execute()
 {
+    // A group's visible shape still needs to be rebuilt for its dependents.
+    const bool visibilityOnly = testStatus(App::VisibilityOnly);
     App::DocumentObjectExecReturn* ret = App::Part::execute();
 
     ParameterGrp::handle hGrp = App::GetApplication().GetParameterGroupByPath(
         "User parameter:BaseApp/Preferences/Mod/Assembly"
     );
-    if (hGrp->GetBool("SolveOnRecompute", true)) {
+    if (!visibilityOnly && hGrp->GetBool("SolveOnRecompute", true)) {
         solve(false);
     }
     return ret;
@@ -313,8 +313,8 @@ void AssemblyObject::onChanged(const App::Property* prop)
 void AssemblyObject::onDocumentRestored()
 {
     App::Part::onDocumentRestored();
-    // Older documents restore the transient property's status without Output.
-    _GroupTouched.setStatus(App::Property::Output, true);
+    // Even a transient property can have a saved Output flag, blocking dependent shapes.
+    _GroupTouched.setStatus(App::Property::Output, false);
 }
 
 int AssemblyObject::solve(bool enableRedo)
