@@ -420,6 +420,42 @@ class CreateBody(unittest.TestCase):
 #       FreeCAD.closeDocument("SketchGuiTest")
 
 
+class CreatePipeAndLoft(unittest.TestCase):
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("CreatePipeAndLoft")
+        self.Body = self.Doc.addObject("PartDesign::Body", "Body")
+        self.Body.newObject("PartDesign::AdditiveBox", "Box")
+        self.Profile = self.Body.newObject("Sketcher::SketchObject", "Profile")
+        self.Profile.addGeometry(Part.Circle(App.Vector(), App.Vector(0, 0, 1), 2))
+        self.Doc.recompute()
+
+    def tearDown(self):
+        Gui.Control.closeDialog()
+        FreeCAD.closeDocument(self.Doc.Name)
+
+    def assertStartsWithoutError(self, name):
+        report = Gui.getMainWindow().findChild(QtGui.QTextEdit, "Report view")
+        Gui.ActiveDocument.ActiveView.setActiveObject("pdbody", self.Body)
+        Gui.Selection.addSelection(self.Profile)
+        report.clear()
+        Gui.runCommand("PartDesign_" + name)
+        QApplication.processEvents()
+        self.assertEqual(self.Body.Tip.TypeId, "PartDesign::" + name)
+        self.assertNotIn(name + ":", report.toPlainText())
+
+    def testAdditivePipeWithoutSpine(self):
+        self.assertStartsWithoutError("AdditivePipe")
+
+    def testSubtractivePipeWithoutSpine(self):
+        self.assertStartsWithoutError("SubtractivePipe")
+
+    def testAdditiveLoftWithoutSection(self):
+        self.assertStartsWithoutError("AdditiveLoft")
+
+    def testSubtractiveLoftWithoutSection(self):
+        self.assertStartsWithoutError("SubtractiveLoft")
+
+
 class TestShapeBinder(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignTestShapeBinder")
