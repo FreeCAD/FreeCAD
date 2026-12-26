@@ -54,6 +54,7 @@ using namespace Part;
 PROPERTY_SOURCE(Part::RuledSurface, Part::Feature)
 
 const char* RuledSurface::OrientationEnums[] = {"Automatic", "Forward", "Reversed", nullptr};
+const char* RuledSurface::EdgePairingEnums[] = {"StoredOrder", "WalkingOrder", nullptr};
 
 RuledSurface::RuledSurface()
 {
@@ -67,6 +68,21 @@ RuledSurface::RuledSurface()
         "Orientation of ruled surface"
     );
     Orientation.setEnums(OrientationEnums);
+    // Default for old documents. See setupObject for default for new ruled surfaces.
+    ADD_PROPERTY_TYPE(
+        EdgePairing,
+        (static_cast<long>(RuledEdgePairing::storedOrder)),
+        "Compatibility",
+        App::Prop_Hidden,
+        "How the edges of two wires are paired"
+    );
+    EdgePairing.setEnums(EdgePairingEnums);
+}
+
+void RuledSurface::setupObject()
+{
+    Part::Feature::setupObject();
+    EdgePairing.setValue(static_cast<long>(RuledEdgePairing::walkingOrder));
 }
 
 short RuledSurface::mustExecute() const
@@ -78,6 +94,9 @@ short RuledSurface::mustExecute() const
         return 1;
     }
     if (Orientation.isTouched()) {
+        return 1;
+    }
+    if (EdgePairing.isTouched()) {
         return 1;
     }
     return 0;
@@ -142,28 +161,45 @@ App::DocumentObjectExecReturn* RuledSurface::execute()
             if (subs.empty()) {
                 shapes.push_back(part);
             }
-            else if (subs.size() != 1) {
-                return new App::DocumentObjectExecReturn("Not exactly one sub-shape linked.");
-            }
             else {
-                shapes.push_back(getTopoShape(
-                    link->getValue(),
-                    ShapeOption::NeedSubElement | ShapeOption::ResolveLink | ShapeOption::Transform,
-                    subs.front().c_str()
-                ));
+                // several edges are joined into one wire by makeElementRuledSurface()
+                std::vector<TopoShape> elements;
+                for (const auto& sub : subs) {
+                    elements.push_back(getTopoShape(
+                        link->getValue(),
+                        ShapeOption::NeedSubElement | ShapeOption::ResolveLink | ShapeOption::Transform,
+                        sub.c_str()
+                    ));
+                    if (elements.back().isNull()) {
+                        return new App::DocumentObjectExecReturn("Invalid link.");
+                    }
+                }
+                shapes.push_back(
+                    elements.size() == 1
+                        ? elements.front()
+                        : TopoShape(0, getDocument()->getStringHasher()).makeElementCompound(elements)
+                );
             }
             if (shapes.back().isNull()) {
                 return new App::DocumentObjectExecReturn("Invalid link.");
             }
         }
         TopoShape res(0, getDocument()->getStringHasher());
-        res.makeElementRuledSurface(shapes, Orientation.getValue());
+        res.makeElementRuledSurface(
+            shapes,
+            Orientation.getValue(),
+            nullptr,
+            static_cast<RuledEdgePairing>(EdgePairing.getValue())
+        );
         this->Shape.setValue(res);
         return Part::Feature::execute();
     }
     catch (Standard_Failure& e) {
 
         return new App::DocumentObjectExecReturn(e.GetMessageString());
+    }
+    catch (const Base::Exception& e) {
+        return new App::DocumentObjectExecReturn(e.what());
     }
     catch (...) {
         return new App::DocumentObjectExecReturn("General error in RuledSurface::execute()");

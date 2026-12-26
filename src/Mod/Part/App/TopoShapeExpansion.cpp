@@ -22,6 +22,7 @@
  *                                                                          *
  ***************************************************************************/
 
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -76,6 +77,7 @@
 #include <ShapeBuild_ReShape.hxx>
 #include <ShapeConstruct_Curve.hxx>
 #include <ShapeUpgrade_ShellSewing.hxx>
+#include <TopExp.hxx>
 #include <TopTools_HSequenceOfShape.hxx>
 #include <ShapeFix_Shape.hxx>
 #include <ShapeFix_ShapeTolerance.hxx>
@@ -2189,10 +2191,58 @@ TopoShape& TopoShape::makeElementEvolve(
     }
 }
 
+// BRepFill::Shell() pairs the edges of two wires in the order they are stored, which
+// can differ from the order they are walked, and ignores the orientation of the wire.
+// Return the edges of the wire along the way it is walked.
+static std::vector<TopoDS_Edge> walkOrderedEdges(const TopoDS_Shape& shape)
+{
+    std::vector<TopoDS_Edge> edges;
+    for (BRepTools_WireExplorer xp(TopoDS::Wire(shape.Oriented(TopAbs_FORWARD))); xp.More();
+         xp.Next()) {
+        edges.push_back(TopoDS::Edge(xp.Current()));
+    }
+    if (shape.Orientation() == TopAbs_REVERSED) {
+        std::ranges::reverse(edges);
+        for (auto& edge : edges) {
+            edge.Reverse();
+        }
+    }
+    return edges;
+}
+
+static gp_Pnt edgeStart(const TopoDS_Edge& edge)
+{
+    return BRep_Tool::Pnt(TopExp::FirstVertex(edge, Standard_True));
+}
+
+// A closed wire can be walked from any of its vertices. Start it from the edge that
+// starts nearest to the given point.
+static void startEdgesNear(std::vector<TopoDS_Edge>& edges, const gp_Pnt& point)
+{
+    auto nearest = std::ranges::min_element(edges, {}, [&point](const TopoDS_Edge& edge) {
+        return edgeStart(edge).SquareDistance(point);
+    });
+    std::ranges::rotate(edges, nearest);
+}
+
+static TopoDS_Wire makeWire(const std::vector<TopoDS_Edge>& edges, bool closed)
+{
+    BRep_Builder builder;
+    TopoDS_Wire wire;
+    builder.MakeWire(wire);
+    for (const auto& edge : edges) {
+        builder.Add(wire, edge);
+    }
+    // BRepFill::Shell() reads the closed flag, which BRep_Builder::MakeWire() clears
+    wire.Closed(closed);
+    return wire;
+}
+
 TopoShape& TopoShape::makeElementRuledSurface(
     const std::vector<TopoShape>& shapes,
     int orientation,
-    const char* op
+    const char* op,
+    RuledEdgePairing pairing
 )
 {
     if (!op) {
@@ -2257,19 +2307,34 @@ TopoShape& TopoShape::makeElementRuledSurface(
     S1.setTransform(S1.getTransform());
     S2.setTransform(S2.getTransform());
 
+    // the curves to orient and fill; S1 and S2 keep the element maps of the inputs
+    TopoDS_Shape shape1 = S1.getShape();
+    TopoDS_Shape shape2 = S2.getShape();
+    if (isWire && pairing == RuledEdgePairing::walkingOrder) {
+        auto edges1 = walkOrderedEdges(shape1);
+        auto edges2 = walkOrderedEdges(shape2);
+        if (shape1.Closed() && shape2.Closed()) {
+            // pair the edges that face each other, wherever each wire starts, before
+            // the automatic orientation compares the points near both starts
+            startEdgesNear(edges2, edgeStart(edges1.front()));
+        }
+        shape1 = makeWire(edges1, shape1.Closed());
+        shape2 = makeWire(edges2, shape2.Closed());
+    }
+
     if (orientation == 0) {
         // Automatic
         Handle(Adaptor3d_Curve) a1;
         Handle(Adaptor3d_Curve) a2;
         if (!isWire) {
-            BRepAdaptor_Curve adapt1(TopoDS::Edge(S1.getShape()));
-            BRepAdaptor_Curve adapt2(TopoDS::Edge(S2.getShape()));
+            BRepAdaptor_Curve adapt1(TopoDS::Edge(shape1));
+            BRepAdaptor_Curve adapt2(TopoDS::Edge(shape2));
             a1 = new BRepAdaptor_Curve(adapt1);
             a2 = new BRepAdaptor_Curve(adapt2);
         }
         else {
-            BRepAdaptor_CompCurve adapt1(TopoDS::Wire(S1.getShape()));
-            BRepAdaptor_CompCurve adapt2(TopoDS::Wire(S2.getShape()));
+            BRepAdaptor_CompCurve adapt1(TopoDS::Wire(shape1));
+            BRepAdaptor_CompCurve adapt2(TopoDS::Wire(shape2));
             a1 = new BRepAdaptor_CompCurve(adapt1);
             a2 = new BRepAdaptor_CompCurve(adapt2);
         }
@@ -2278,14 +2343,14 @@ TopoShape& TopoShape::makeElementRuledSurface(
             // get end points of 1st curve
             gp_Pnt p1 = a1->Value(0.9 * a1->FirstParameter() + 0.1 * a1->LastParameter());
             gp_Pnt p2 = a1->Value(0.1 * a1->FirstParameter() + 0.9 * a1->LastParameter());
-            if (S1.getShape().Orientation() == TopAbs_REVERSED) {
+            if (shape1.Orientation() == TopAbs_REVERSED) {
                 std::swap(p1, p2);
             }
 
             // get end points of 2nd curve
             gp_Pnt p3 = a2->Value(0.9 * a2->FirstParameter() + 0.1 * a2->LastParameter());
             gp_Pnt p4 = a2->Value(0.1 * a2->FirstParameter() + 0.9 * a2->LastParameter());
-            if (S2.getShape().Orientation() == TopAbs_REVERSED) {
+            if (shape2.Orientation() == TopAbs_REVERSED) {
                 std::swap(p3, p4);
             }
 
@@ -2301,21 +2366,28 @@ TopoShape& TopoShape::makeElementRuledSurface(
             gp_Vec n2 = v3.Crossed(v4);
 
             if (n1.Dot(n2) < 0) {
-                S2.setShape(S2.getShape().Reversed(), false);
+                shape2.Reverse();
             }
         }
     }
     else if (orientation == 2) {
         // Reverse
-        S2.setShape(S2.getShape().Reversed(), false);
+        shape2.Reverse();
     }
 
     TopoDS_Shape ruledShape;
     if (!isWire) {
-        ruledShape = BRepFill::Face(TopoDS::Edge(S1.getShape()), TopoDS::Edge(S2.getShape()));
+        ruledShape = BRepFill::Face(TopoDS::Edge(shape1), TopoDS::Edge(shape2));
+    }
+    else if (pairing == RuledEdgePairing::walkingOrder) {
+        // shape2 may have been reversed: walk it again
+        ruledShape = BRepFill::Shell(
+            TopoDS::Wire(shape1),
+            makeWire(walkOrderedEdges(shape2), shape2.Closed())
+        );
     }
     else {
-        ruledShape = BRepFill::Shell(TopoDS::Wire(S1.getShape()), TopoDS::Wire(S2.getShape()));
+        ruledShape = BRepFill::Shell(TopoDS::Wire(shape1), TopoDS::Wire(shape2));
     }
 
     // Both BRepFill::Face() and Shell() modifies the original input edges
