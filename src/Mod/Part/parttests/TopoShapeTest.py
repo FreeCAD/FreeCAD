@@ -1094,3 +1094,11 @@ class TopoShapeTest(unittest.TestCase, TopoShapeAssertions):
         self.assertEqual(d[v], 1)
         self.assertEqual(d[v2], 2)
         self.assertEqual(d[e], 3)
+
+    def testTopoShapesRichCompare(self):
+        v = Part.Vertex(1, 2, 3)
+        v2 = Part.Vertex(3, 2, 1)
+        e = Part.Edge(v, v2)
+
+        o = Part.show(e)
+        self.assertEqual(e, o.Shape.Edges[0])
