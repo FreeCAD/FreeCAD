@@ -30,6 +30,7 @@
 #include <Inventor/nodes/SoSwitch.h>
 #include <Inventor/nodes/SoTransform.h>
 
+#include <App/Document.h>
 #include <App/GeoFeature.h>
 #include <App/DocumentObjectGroup.h>
 #include <Base/Tools.h>
@@ -216,7 +217,16 @@ bool ViewProviderDragger::setEdit(int ModNum)
     transformDragger->addFinishCallback(dragFinishCallback, this);
     transformDragger->addMotionCallback(dragMotionCallback, this);
 
-    Gui::Control().showDialog(getTransformDialog(), getDocument()->getDocument());
+    // a task panel already open owns this edit: the dragger alone, inside it
+    auto doc = getDocument()->getDocument();
+    if (!Gui::Control().activeDialog(doc)) {
+        transformDialog = getTransformDialog();
+        Gui::Control().showDialog(transformDialog, doc);
+    }
+    else if (doc->getBookedTransactionID() == 0) {
+        // that panel has no transaction of its own: the move is its own undo step
+        getDocument()->openCommand(QT_TRANSLATE_NOOP("Command", "Transform"));
+    }
 
     updateDraggerPosition();
 
@@ -229,7 +239,12 @@ void ViewProviderDragger::unsetEdit(int ModNum)
 
     transformDragger.reset();
 
-    Gui::Control().closeDialog(getDocument()->getDocument());
+    // close only the panel this edit opened
+    auto doc = getDocument()->getDocument();
+    if (transformDialog && Gui::Control().activeDialog(doc) == transformDialog) {
+        Gui::Control().closeDialog(doc);
+    }
+    transformDialog = nullptr;
 }
 
 void ViewProviderDragger::setEditViewer(Gui::View3DInventorViewer* viewer, int ModNum)
