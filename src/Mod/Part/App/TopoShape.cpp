@@ -29,6 +29,8 @@
 #include <cmath>
 #include <cstdlib>
 #include <sstream>
+#include <string_view>
+#include <utility>
 #include <boost/regex.hpp>
 
 #include <APIHeaderSection_MakeHeader.hxx>
@@ -322,6 +324,19 @@ unsigned long TopoShape::countSubElements(const char* Type) const
 
 Data::Segment* TopoShape::getSubElement(const char* Type, unsigned long n) const
 {
+    // shapeType() also accepts prefixes. Only bypass name resolution for exact type names.
+    const std::string_view typeName = Type ? Type : "";
+    const auto type = shapeType(Type, true);
+    const bool exactType = type == TopAbs_SHAPE ? typeName == "SubShape"
+                                                : typeName == shapeName(type);
+    if (exactType && n > 0 && std::in_range<int>(n)) {
+        // ShapeSegment only needs the geometry. Avoid building an element map for each subshape.
+        auto shape = findShape(type, static_cast<int>(n));
+        if (!shape.IsNull()) {
+            return new ShapeSegment(std::move(shape));
+        }
+    }
+
     std::stringstream str;
     str << Type << n;
     std::string temp = str.str();
