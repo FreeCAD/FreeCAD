@@ -25,6 +25,8 @@
 # include <cmath>
 
 
+#include <QRegularExpression>
+
 #include <App/DocumentObject.h>
 #include <Gui/BitmapFactory.h>
 #include <Gui/Command.h>
@@ -173,7 +175,13 @@ void TaskCustomizeFormat::onFormatChanged()
     QString formatPreview = ui->leFormat->text();
     if (isDimension)
     {
-        formatPreview = QString::asprintf(formatPreview.toUtf8(), dimRawValue);
+        // The editor can contain incomplete conversions. Only consume one double.
+        static const QRegularExpression singleDouble(QStringLiteral(
+            R"(\A(?:[^%\x00]|%%)*%[-+ #0]*[0-9]{0,3}(?:\.[0-9]{0,3})?[aAeEfFgG](?:[^%\x00]|%%)*\z)"
+        ));
+        if (singleDouble.match(formatPreview).hasMatch()) {
+            formatPreview = QString::asprintf(formatPreview.toUtf8().constData(), dimRawValue);
+        }
     }
     ui->lbShowPreview->setText(formatPreview);
 }
@@ -183,16 +191,17 @@ bool TaskCustomizeFormat::accept()
     // Slot: the OK button has been pressed
     QString formatPreview = ui->leFormat->text();
     std::string formatString = formatPreview.toUtf8().constData();
-    int tid = Gui::Command::openActiveDocumentCommand(QT_TRANSLATE_NOOP("Command", "Customize Format"));
+    auto* dim = dynamic_cast<TechDraw::DrawViewDimension*>(selectedObject);
+    auto* balloon = dynamic_cast<TechDraw::DrawViewBalloon*>(selectedObject);
+    if ((isDimension && !dim) || (!isDimension && !balloon)) {
+        return false;
+    }
 
-    if (isDimension)
-    {
-        auto dim = dynamic_cast<TechDraw::DrawViewDimension*>(selectedObject);
+    int tid = Gui::Command::openActiveDocumentCommand(QT_TRANSLATE_NOOP("Command", "Customize Format"));
+    if (isDimension) {
         dim->FormatSpec.setValue(formatString);
     }
-    else
-    {
-        auto balloon = dynamic_cast<TechDraw::DrawViewBalloon*>(selectedObject);
+    else {
         balloon->Text.setValue(formatString);
     }
     Gui::Command::commitCommand(tid);
@@ -238,8 +247,7 @@ void TaskDlgCustomizeFormat::clicked(int)
 
 bool TaskDlgCustomizeFormat::accept()
 {
-    widget->accept();
-    return true;
+    return widget->accept();
 }
 
 bool TaskDlgCustomizeFormat::reject()
