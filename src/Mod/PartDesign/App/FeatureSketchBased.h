@@ -28,6 +28,7 @@
 #include <Mod/Part/App/Part2DObject.h>
 #include "FeatureAddSub.h"
 
+class gp_Ax1;
 class gp_Dir;
 class gp_Lin;
 class TopoDS_Face;
@@ -177,6 +178,13 @@ protected:
     /// Extract a face from a given LinkSub
     static void getUpToFaceFromLinkSub(TopoShape& upToFace, const App::PropertyLinkSub& refFace);
 
+    double getStartReferenceAngle(
+        const TopoShape& profileShape,
+        const App::PropertyLinkSub& reference,
+        const gp_Ax1& axis,
+        double offset,
+        const TopLoc_Location& invObjLoc
+    ) const;
     double getStartReferenceOffset(
         const TopoShape& profileShape,
         const App::PropertyLinkSub& reference,
@@ -246,6 +254,10 @@ protected:
     ) override;
 
 private:
+    TopoShape getStartReferenceShape(
+        const App::PropertyLinkSub& reference,
+        const TopLoc_Location& invObjLoc
+    ) const;
     bool isParallelPlane(const TopoDS_Shape&, const TopoDS_Shape&) const;
     bool isEqualGeometry(const TopoDS_Shape&, const TopoDS_Shape&) const;
     bool isQuasiEqual(const TopoDS_Shape&, const TopoDS_Shape&) const;
