@@ -142,10 +142,13 @@ public:
         const TopoShape& profileshape,
         const TopoDS_Shape& protohole
     ) const;
+    std::vector<std::pair<TopoShape, gp_Pnt>> findHoleBases(const TopoShape& profileshape) const;
+    gp_Vec locateProfile(TopoShape& profileshape, const TopLoc_Location& invObjLoc) const;
     std::vector<gp_Pnt> getHoleLocations() const;
 
 protected:
     void onChanged(const App::Property* prop) override;
+    void onDocumentRestored() override;
     void setupObject() override;
 
     static const App::PropertyAngle::Constraints floatAngle;
@@ -201,7 +204,7 @@ private:
     static const char* ThreadClass_BSF_Enums[];
 
     static const double ThreadRunout[ThreadRunout_size][2];
-    // Populated during findHoles() and consumed by
+    // Populated during findHoles() and onDocumentRestored() and consumed by
     // ViewProviderHole for cosmetic thread matching.
     mutable std::vector<gp_Pnt> _holeLocations;
 
