@@ -4,7 +4,7 @@
 
 #include <list>
 
-#include <App/DocumentObjectExtension.h>
+#include "PatternReferenceExtension.h"
 #include <App/PropertyLinks.h>
 #include <App/PropertyStandard.h>
 #include <App/PropertyUnits.h>
@@ -21,7 +21,7 @@ std::optional<gp_Ax2> getAxis(
     const App::DocumentObject* extendedObject
 );
 
-class PartExport CircularPatternExtension: public App::DocumentObjectExtension
+class PartExport CircularPatternExtension: public PatternReferenceExtension
 {
     EXTENSION_PROPERTY_HEADER_WITH_OVERRIDE(Part::CircularPatternExtension);
 
@@ -38,6 +38,7 @@ public:
     App::PropertyLinkSub BinormalAxis;
     App::PropertyBool FlipBinormalAxis;
 
+    std::optional<Positions> getReferencePositions() const override;
     std::list<gp_Trsf> calculateTransformations() const;
 
     short extensionMustExecute() override;
@@ -48,6 +49,9 @@ public:
 protected:
     gp_Ax2 getAxis() const;
     virtual std::optional<gp_Ax2> getAxis(const App::PropertyLinkSub& property) const;
+
+private:
+    std::list<gp_Trsf> evaluatePattern(std::optional<Positions>* positions) const;
 };
 
 }  // namespace Part

@@ -8,17 +8,16 @@
 #include <string>
 
 #include <BRepAdaptor_Curve.hxx>
-#include <gp.hxx>
 #include <gp_Ax1.hxx>
 #include <gp_Dir.hxx>
 #include <gp_Vec.hxx>
 #include <Precision.hxx>
 #include <TopoDS.hxx>
 #include <TopoDS_Edge.hxx>
-#include <gp_Quaternion.hxx>
 
 #include <App/Datums.h>
 #include <App/DocumentObject.h>
+#include <App/GeoFeature.h>
 #include <Base/Axis.h>
 #include <Base/Exception.h>
 #include <Base/Placement.h>
@@ -128,7 +127,7 @@ std::optional<gp_Ax2> Part::getAxis(
     return gp_Ax2(base, direction);
 }
 
-EXTENSION_PROPERTY_SOURCE(Part::CircularPatternExtension, App::DocumentObjectExtension)
+EXTENSION_PROPERTY_SOURCE(Part::CircularPatternExtension, Part::PatternReferenceExtension)
 
 const App::PropertyIntegerConstraint::Constraints CircularPatternExtension::intNumberCircles
     = {1, std::numeric_limits<int>::max(), 1};
@@ -181,7 +180,7 @@ CircularPatternExtension::CircularPatternExtension()
         (false),
         "CircularPattern",
         App::Prop_None,
-        "Place the existing shape in the first circle, else use the axis' origin as center."
+        "Use the distance from the reference point to the axis as the first circle's radius."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
         BinormalAxis,
@@ -199,11 +198,23 @@ CircularPatternExtension::CircularPatternExtension()
     );
 }
 
+std::optional<PatternReferenceExtension::Positions> CircularPatternExtension::getReferencePositions() const
+{
+    std::optional<Positions> positions;
+    evaluatePattern(&positions);
+    return positions;
+}
+
 std::list<gp_Trsf> CircularPatternExtension::calculateTransformations() const
+{
+    return evaluatePattern(nullptr);
+}
+
+std::list<gp_Trsf> CircularPatternExtension::evaluatePattern(std::optional<Positions>* positions) const
 {
     const double radialDistance = RadialDistance.getValue();
     const double tangentialDistance = TangentialDistance.getValue();
-    int circleCount = NumberCircles.getValue();
+    const int circleCount = NumberCircles.getValue();
     const int symmetry = std::max(1, static_cast<int>(Symmetry.getValue()));
 
     if (!std::isfinite(radialDistance) || radialDistance <= Precision::Confusion()) {
@@ -244,76 +255,69 @@ std::list<gp_Trsf> CircularPatternExtension::calculateTransformations() const
     }
     radialDirection.Normalize();
 
-    gp_Dir lead = gp::DY();
-    if (std::abs(axis.Direction().X()) <= Precision::Confusion()
-        && std::abs(axis.Direction().Z()) <= Precision::Confusion()) {
-        lead = gp::DX();
+    const auto reference = referencePoint(App::GeoFeature::getGlobalPlacement(getExtendedObject()));
+    const gp_Pnt source = reference.value_or(gp_Pnt());
+    const bool startAtShape = StartAtShape.getValue();
+
+    // Project the source onto the axis so the rings stay in the source's plane.
+    // The first ring rotates the original in place, while later rings start
+    // along the binormal at increasing distances from the axis.
+    gp_Vec offset;
+    double firstRadius = 0.0;
+    if (startAtShape) {
+        const gp_Vec toAxis(source, center);
+        offset = toAxis - axisDirection * toAxis.Dot(axisDirection);
+        firstRadius = offset.Magnitude();
+    }
+    else if (reference) {
+        offset = gp_Vec(source, center);
     }
 
     std::list<gp_Trsf> transformations;
-
-    // If StartAtShape is false, the original object is the center,
-    // and we start creating rings from radius = radialDistance.
-    // If true, the original object is part of the first ring (radius = 0).
-    int startCircle = !StartAtShape.getValue() ? 1 : 0;
-    int endCircle = !StartAtShape.getValue() ? circleCount : circleCount - 1;
-
-    transformations.emplace_back();
+    transformations.emplace_back();  // The original always occupies index zero.
 
     const double fullCircle = 2.0 * std::acos(-1.0);
-
-    for (int circle = startCircle; circle <= endCircle; ++circle) {
-        const double ringRadius = circle * radialDistance;
-
-        int elementCount = 0;
-        if (circle == 0) {
-            // Circle 0 has no circumference. We derive its count from Circle 1
-            // to maintain angular alignment across the whole pattern.
-            double circle1Radius = 1.0 * radialDistance;
-            double circle1Requested = std::floor(fullCircle * circle1Radius / tangentialDistance);
-            elementCount = static_cast<int>(circle1Requested);
-            elementCount = (elementCount / symmetry) * symmetry;
-            if (elementCount == 0) {
-                elementCount = 1;  // Ensure at least the identity exists
-            }
+    const int startCircle = startAtShape ? 0 : 1;
+    for (int circle = startCircle; circle < startCircle + circleCount; ++circle) {
+        const double ringRadius = firstRadius + circle * radialDistance;
+        const double requestedCount = std::floor(fullCircle * ringRadius / tangentialDistance);
+        if (!std::isfinite(requestedCount)) {
+            throw Base::ValueError("Invalid number of occurrences");
         }
-        else {
-            const double requestedCount = std::floor(fullCircle * ringRadius / tangentialDistance);
-            if (!std::isfinite(requestedCount)) {
-                throw Base::ValueError("Invalid number of occurrences");
-            }
-            elementCount = static_cast<int>(requestedCount);
-            elementCount = (elementCount / symmetry) * symmetry;
-        }
-
-        if (elementCount == 0) {
+        const double roundedCount = std::floor(requestedCount / symmetry) * symmetry;
+        const int firstElement = circle == 0 ? 1 : 0;
+        if (roundedCount <= firstElement) {
             continue;
         }
-
-        if (transformations.size() + elementCount > PatternConstants::MaximumOccurrences) {
+        if (transformations.size() + roundedCount - firstElement
+            > PatternConstants::MaximumOccurrences) {
             throw Base::ValueError(
                 "Circular pattern created more than "
-                + std::to_string(PatternConstants::MaximumOccurrences) + " circles"
+                + std::to_string(PatternConstants::MaximumOccurrences) + " occurrences"
             );
         }
 
+        const int elementCount = static_cast<int>(roundedCount);
         const double angularStep = fullCircle / elementCount;
+        gp_Trsf translation;
+        if (circle != 0) {
+            translation.SetTranslation(offset + radialDirection * ringRadius);
+        }
 
-        for (int element = 0; element < elementCount; ++element) {
-            if (circle == 0 && element == 0) {
-                transformations.emplace_back();
-                continue;
-            }
-
-            gp_Trsf translation;
-            translation.SetTranslation(radialDirection * ringRadius);
-
+        for (int element = firstElement; element < elementCount; ++element) {
             gp_Trsf rotation;
             rotation.SetRotation(gp_Ax1(center, axis.Direction()), element * angularStep);
 
             gp_Trsf finalTrsf = rotation;
             finalTrsf.Multiply(translation);
 
+            if (positions) {
+                *positions = Positions {
+                    Base::convertTo<Base::Vector3d>(source),
+                    Base::convertTo<Base::Vector3d>(source.Transformed(finalTrsf))
+                };
+                return {};
+            }
             transformations.push_back(finalTrsf);
         }
     }
@@ -337,5 +341,7 @@ std::optional<gp_Ax2> CircularPatternExtension::getAxis(const App::PropertyLinkS
 short CircularPatternExtension::extensionMustExecute()
 {
     return Axis.isTouched() || RadialDistance.isTouched() || TangentialDistance.isTouched()
-        || NumberCircles.isTouched() || Symmetry.isTouched();
+        || NumberCircles.isTouched() || Symmetry.isTouched() || StartAtShape.isTouched()
+        || BinormalAxis.isTouched() || FlipBinormalAxis.isTouched()
+        || PatternReferenceExtension::extensionMustExecute();
 }

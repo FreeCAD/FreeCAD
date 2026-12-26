@@ -4,7 +4,7 @@
 
 #include <list>
 
-#include <App/DocumentObjectExtension.h>
+#include "PatternReferenceExtension.h"
 #include <App/PropertyGeo.h>
 #include <App/PropertyLinks.h>
 #include <App/PropertyStandard.h>
@@ -24,7 +24,7 @@ enum class PathPatternSpacingMode
     FixedCountAndSpacing
 };
 
-class PartExport PathPatternExtension: public App::DocumentObjectExtension
+class PartExport PathPatternExtension: public PatternReferenceExtension
 {
     EXTENSION_PROPERTY_HEADER_WITH_OVERRIDE(Part::PathPatternExtension);
 
@@ -40,14 +40,14 @@ public:
     App::PropertyLength EndOffset;
     App::PropertyDistance CyclicOffset;
     App::PropertyBool ReversePath;
+    App::PropertyBool ProjectPoint;
     App::PropertyBool Align;
     App::PropertyLinkSub VerticalAxis;
     App::PropertyBool FlipVerticalAxis;
     App::PropertyLinkSub TangentAxis;
     App::PropertyBool FlipTangentAxis;
-    App::PropertyInteger OriginPointIndex;
-    App::PropertyBool RelativeToFirst;
 
+    std::optional<Positions> getReferencePositions() const override;
     std::list<gp_Trsf> calculateTransformations() const;
     bool identityTransformSuppressed() const;
 
@@ -65,6 +65,7 @@ protected:
     Base::Placement parentGlobalPlacement(const App::DocumentObject* object) const;
 
 private:
+    std::list<gp_Trsf> evaluatePattern(Positions* positions) const;
     void updatePropertyStatus();
 };
 

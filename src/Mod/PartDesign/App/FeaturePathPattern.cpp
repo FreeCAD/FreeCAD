@@ -14,12 +14,18 @@ PROPERTY_SOURCE_WITH_EXTENSIONS(PartDesign::PathPattern, PartDesign::Transformed
 
 PathPattern::PathPattern()
 {
+    enableFeatureReferences();
     Part::PathPatternExtension::initExtension(this);
 }
 
 const std::list<gp_Trsf> PathPattern::getTransformations(const std::vector<App::DocumentObject*>)
 {
     return calculateTransformations();
+}
+
+Base::Vector3d PathPattern::featureCenter() const
+{
+    return patternFeatureCenter(*this);
 }
 
 bool PathPattern::deleteOriginalTransformation() const

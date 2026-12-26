@@ -277,6 +277,125 @@ class PartDesignGuiTestCases(unittest.TestCase):
         FreeCAD.closeDocument("SketchGuiTest")
 
 
+class TestPatternReferences(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(Gui.activateWorkbench, Gui.activeWorkbench().name())
+        Gui.activateWorkbench("PartDesignWorkbench")
+        self.doc = App.newDocument("PatternReferences")
+        self.body = self.doc.addObject("PartDesign::Body", "Body")
+        self.box = self.body.newObject("PartDesign::AdditiveBox", "Box")
+        self.doc.recompute()
+        Gui.activeDocument().activeView().setActiveObject("pdbody", self.body)
+        Gui.Selection.clearSelection()
+
+    def tearDown(self):
+        if dialog := Gui.Control.activeTaskDialog():
+            dialog.reject()
+        Gui.Selection.clearSelection()
+        App.closeDocument(self.doc.Name)
+
+    def testWholeBodyCenter(self):
+        Gui.runCommand("PartDesign_PathPattern")
+        Gui.updateGui()
+        self.assertEqual(self.body.Tip.ReferenceMode, "Whole body")
+
+    def testPointPatternShowsOnlySourceReference(self):
+        pattern = self.body.newObject("PartDesign::PointPattern", "PointPattern")
+        pattern.PointObject = self.box
+        self.checkSourceReferenceMarker(pattern)
+
+    def testPathPatternShowsOnlySourceReference(self):
+        pattern = self.body.newObject("PartDesign::PathPattern", "PathPattern")
+        pattern.Path = (self.box, ["Edge1"])
+        pattern.Count = 2
+        self.checkSourceReferenceMarker(pattern)
+
+    def checkSourceReferenceMarker(self, pattern):
+        from pivy import coin
+
+        pattern.Originals = [self.box]
+        pattern.ReferenceMode = "All features"
+        self.doc.recompute()
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        self.assertTrue(Gui.activeDocument().setEdit(pattern.Name))
+        Gui.updateGui()
+
+        viewer = Gui.activeDocument().activeView().getViewer()
+        search = coin.SoSearchAction()
+        search.setType(coin.SoAnnotation.getClassTypeId())
+        search.setInterest(coin.SoSearchAction.ALL)
+        search.apply(viewer.getSoRenderManager().getSceneGraph())
+        scaleType = coin.SoType.fromName("SoShapeScale")
+        markers = [
+            (path.getTail(), child)
+            for path in search.getPaths()
+            for child in path.getTail().getChildren()
+            if child.isOfType(scaleType) or child.isOfType(coin.SoMarkerSet.getClassTypeId())
+        ]
+        self.assertEqual(len(markers), 1)
+        group, scale = markers[0]
+        self.assertTrue(scale.isOfType(scaleType))
+        self.assertTrue(scale.getPart("shape", False).isOfType(coin.SoCube.getClassTypeId()))
+        translation = group.getChild(group.findChild(scale) - 1)
+        point = App.Vector(*translation.translation.getValue().getValue())
+        self.assertLess((point - self.box.Shape.CenterOfMass).Length, 1e-6)
+
+    def testCircularReferenceSelection(self):
+        Gui.Selection.addSelection(self.box)
+        Gui.runCommand("PartDesign_CircularPattern")
+        Gui.updateGui()
+        pattern = self.body.Tip
+        window = Gui.getMainWindow()
+        combo = window.findChild(QtGui.QComboBox, "referenceCombo")
+        start = window.findChild(QtGui.QCheckBox, "centerAroundFeature")
+        self.assertTrue(start.isChecked())
+        self.assertTrue(combo.isEnabled())
+        index = pattern.getEnumerationsOfProperty("ReferenceMode").index("Solid")
+        combo.activated.emit(combo.findData(index))
+        Gui.Selection.addSelection(self.box, "Face1")
+        self.assertEqual(pattern.ReferenceMode, "Solid")
+        start.click()
+        self.assertTrue(combo.isEnabled())
+        start.click()
+        self.assertTrue(combo.isEnabled())
+        self.assertEqual(pattern.ReferenceMode, "Solid")
+        self.assertEqual(pattern.Reference, (self.box, ["Solid1"]))
+
+    def testReferenceSelectionPreview(self):
+        Gui.Selection.addSelection(self.box)
+        Gui.runCommand("PartDesign_PointPattern")
+        Gui.updateGui()
+        pattern = self.body.Tip
+        self.assertEqual(pattern.ReferenceMode, "All features")
+        window = Gui.getMainWindow()
+        window.findChild(QtGui.QRadioButton, "radioTransformBody").click()
+        self.assertEqual(pattern.ReferenceMode, "Whole body")
+        window.findChild(QtGui.QRadioButton, "radioTransformToolShapes").click()
+        self.assertEqual(pattern.ReferenceMode, "All features")
+
+        combo = window.findChild(QtGui.QComboBox, "referenceCombo")
+        modes = pattern.getEnumerationsOfProperty("ReferenceMode")
+        self.assertEqual(combo.currentData(), modes.index("All features"))
+        final = window.findChild(QtGui.QCheckBox, "showFinalCheckBox")
+        for show_final in (False, True):
+            final.setChecked(show_final)
+            for mode in ("Solid", "Reference"):
+                index = combo.findData(modes.index(mode))
+                combo.activated.emit(index)
+                self.assertTrue(self.box.Visibility)
+                Gui.Selection.addSelection(self.box, "Face1")
+                self.assertEqual(pattern.ReferenceMode, mode)
+                self.assertEqual(self.box.Visibility, not show_final)
+                self.assertEqual(pattern.Visibility, show_final)
+                combo.activated.emit(index)
+                combo.activated.emit(combo.count() - 1)  # Cancel selection
+                self.assertEqual(self.box.Visibility, not show_final)
+                self.assertEqual(pattern.Visibility, show_final)
+
+        window.findChild(QtGui.QRadioButton, "radioTransformBody").click()
+        self.assertEqual(pattern.ReferenceMode, "Reference")
+
+
 class PartDesignTransformed(unittest.TestCase):
     def setUp(self):
         self.Doc = App.newDocument("PartDesignTransformed")

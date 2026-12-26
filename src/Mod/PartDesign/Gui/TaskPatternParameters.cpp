@@ -164,10 +164,27 @@ TaskPatternParameters::TaskPatternParameters(
     setupInstanceControls();
 }
 
+bool TaskPatternParameters::patternUsesFeatures() const
+{
+    auto* pattern = getTopTransformedObject();
+    return pattern && pattern->TransformMode.isValue("Features");
+}
+
 void TaskPatternParameters::setupParameterUI(QWidget* widget)
 {
     ui->setupUi(widget);  // Setup the Task's own minimal UI (placeholder)
     QMetaObject::connectSlotsByName(this);
+
+    if (getObject()->getExtension<Part::PatternReferenceExtension>()) {
+        auto* owner = getTopTransformedObject();
+        modeConnection = owner->signalChanged.connect(
+            [this, owner](const App::DocumentObject&, const App::Property& property) {
+                if (&property == &owner->TransformMode) {
+                    updateReferenceCombo();
+                }
+            }
+        );
+    }
 
     if (auto* point = freecad_cast<PartDesign::PointPattern*>(getObject())) {
         ui->parametersWidgetPlaceholder2->hide();
@@ -176,8 +193,6 @@ void TaskPatternParameters::setupParameterUI(QWidget* widget)
             ui->parametersWidgetPlaceholder,
             this,
             &point->PointObject,
-            &point->RelativeToFirst,
-            &point->OriginPointIndex,
             &point->DistanceBasedIndex
         );
     }
@@ -195,13 +210,12 @@ void TaskPatternParameters::setupParameterUI(QWidget* widget)
             &path->EndOffset,
             &path->CyclicOffset,
             &path->ReversePath,
+            &path->ProjectPoint,
             &path->Align,
             &path->TangentAxis,
             &path->FlipTangentAxis,
             &path->VerticalAxis,
-            &path->FlipVerticalAxis,
-            &path->OriginPointIndex,
-            &path->RelativeToFirst
+            &path->FlipVerticalAxis
         );
     }
     else if (auto* circular = freecad_cast<PartDesign::CircularPattern*>(getObject())) {
@@ -359,6 +373,14 @@ void TaskPatternParameters::setupInstanceControls()
 
 void TaskPatternParameters::updateInstanceControls()
 {
+    if (auto* view = getTopTransformedView(); view && getObject()) {
+        auto* doc = Gui::Application::Instance->editDocument([view](Gui::Document* document) {
+            return document->getEditViewProvider() == view;
+        });
+        const auto location = doc ? doc->getEditingTransform()
+                                  : App::GeoFeature::getGlobalPlacement(getObject()).toMatrix();
+        updateReferenceMarkers(view->getViewer(), location, instanceControls.get());
+    }
     if (!instanceControls) {
         return;
     }
@@ -466,10 +488,25 @@ void TaskPatternParameters::enterReferenceSelectionMode()
         return;
     }
 
+    restoreFinalResult = getTopTransformedView()->isVisible();
     hideObject();  // Hide the pattern feature itself
     showBase();    // Show the base features/body
     Gui::Selection().clearSelection();
-    if (getObject()->isDerivedFrom<PartDesign::PointPattern>()) {
+    if (pendingReference == ReferenceType::Solid) {
+        addReferenceSelectionGate(AllowSelection::SOLID);
+        Gui::getMainWindow()->showMessage(tr("Select a face or edge of the reference solid"));
+    }
+    else if (pendingReference == ReferenceType::Feature) {
+        addReferenceSelectionGate(
+            AllowSelection::WHOLE | AllowSelection::FACE | AllowSelection::EDGE | AllowSelection::POINT
+        );
+        Gui::getMainWindow()->showMessage(tr("Select an additive or subtractive feature"));
+    }
+    else if (pendingReference == ReferenceType::Reference) {
+        addReferenceSelectionGate(AllowSelection::POINT | AllowSelection::EDGE | AllowSelection::FACE);
+        Gui::getMainWindow()->showMessage(tr("Select a reference vertex, edge or face"));
+    }
+    else if (getObject()->isDerivedFrom<PartDesign::PointPattern>()) {
         // Clicking visible sketch/shape geometry produces a subelement selection, even though
         // PointObject stores the whole object. Accept every shape subelement here and discard the
         // subelement below when assigning the property.
@@ -497,15 +534,24 @@ void TaskPatternParameters::enterReferenceSelectionMode()
 
 void TaskPatternParameters::exitReferenceSelectionMode()
 {
+    if (selectionMode == SelectionMode::Reference && restoreFinalResult && getTopTransformedView()) {
+        showObject();
+    }
     exitSelectionMode();
 
-    hideBase();
     Gui::getMainWindow()->showMessage(QString());
     clearActiveDirectionWidget();
 }
 
 
 // --- SLOTS ---
+
+void TaskPatternParameters::cancelPatternSelection()
+{
+    if (selectionMode == SelectionMode::Reference) {
+        exitReferenceSelectionMode();
+    }
+}
 
 void TaskPatternParameters::onReferenceSelectionRequested()
 {
@@ -563,6 +609,19 @@ void TaskPatternParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
             return tr("Invalid selection. Select an edge, planar face, or datum line.");
         }();
         Base::Console().warning("{}\n", warning.toUtf8().constData());
+        return;
+    }
+
+    if (pendingReference && selectionMode == SelectionMode::Reference) {
+        if (pendingReference == ReferenceType::Feature
+            && !selObj->isDerivedFrom<PartDesign::FeatureAddSub>()) {
+            return;
+        }
+        if (selectPatternReference(selObj, directions.empty() ? "" : directions.front())) {
+            exitReferenceSelectionMode();
+            recomputePatternFeature();
+            updatePatternParameterUI();
+        }
         return;
     }
 

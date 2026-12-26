@@ -28,6 +28,9 @@
 #include <Mod/Part/App/FCBRepAlgoAPI_Fuse.h>
 #include <BRepBndLib.hxx>
 #include <BRepBuilderAPI_Copy.hxx>
+#include <BRepGProp.hxx>
+#include <GProp_GProps.hxx>
+#include <Mod/Part/App/Converter.h>
 #include <BRepBuilderAPI_Transform.hxx>
 #include <Precision.hxx>
 #include <TopExp_Explorer.hxx>
@@ -248,6 +251,78 @@ bool Transformed::isMultiTransformChild() const
     }
 
     return false;
+}
+
+namespace
+{
+Part::TopoShape featureDelta(
+    FeatureAddSub& feature,
+    const Part::TopoShape& before,
+    const Part::TopoShape& after
+)
+{
+    Part::TopoShape delta;
+    if (feature.getAddSubType() == FeatureAddSub::Type::Additive) {
+        if (before.isNull()) {
+            return after;
+        }
+        delta.makeElementCut({after, before});
+    }
+    else if (!before.isNull()) {
+        delta.makeElementCut({before, after});
+    }
+    return delta;
+}
+}  // namespace
+
+Base::Vector3d Transformed::patternFeatureCenter(const Part::PatternReferenceExtension& reference) const
+{
+    using Type = Part::PatternReferenceExtension::ReferenceType;
+    const auto type = static_cast<Type>(reference.ReferenceMode.getValue());
+    const Transformed* pattern = this;
+    if (isMultiTransformChild()) {
+        for (auto* object : getInList()) {
+            if (auto* multi = freecad_cast<MultiTransform*>(object)) {
+                const auto& children = multi->Transformations.getValues();
+                if (std::ranges::find(children, this) != children.end()) {
+                    pattern = multi;
+                    break;
+                }
+            }
+        }
+    }
+
+    GProp_GProps properties;
+    if (type == Type::WholeBody) {
+        // The support is the body immediately before this transformation.
+        BRepGProp::VolumeProperties(pattern->getBaseTopoShape().getShape(), properties);
+    }
+    else {
+        std::vector<App::DocumentObject*> features;
+        if (type == Type::Feature) {
+            features.push_back(reference.Reference.getValue());
+        }
+        else {
+            features = pattern->getOriginals();
+        }
+        for (auto* object : features) {
+            auto* feature = freecad_cast<FeatureAddSub*>(object);
+            if (!feature || feature->getFeatureBody() != pattern->getFeatureBody()) {
+                throw Base::ValueError("Select an additive or subtractive feature in the same body");
+            }
+            const auto delta
+                = featureDelta(*feature, feature->getBaseTopoShape(true), feature->Shape.getShape());
+            if (!delta.isNull()) {
+                GProp_GProps contribution;
+                BRepGProp::VolumeProperties(delta.getShape(), contribution);
+                properties.Add(contribution);
+            }
+        }
+    }
+    if (properties.Mass() <= 0) {
+        throw Base::ValueError("The pattern reference has no volume");
+    }
+    return Base::convertTo<Base::Vector3d>(properties.CentreOfMass());
 }
 
 void Transformed::handleChangedPropertyType(
@@ -483,20 +558,13 @@ App::DocumentObjectExecReturn* Transformed::execute()
             Part::TopoShape before = transformToSupport(feature->getBaseTopoShape(true));
             Part::TopoShape after = transformToSupport(feature->Shape.getShape());
 
-            Part::TopoShape delta;
+            auto delta = featureDelta(*feature, before, after);
             if (feature->getAddSubType() == FeatureAddSub::Type::Additive) {
-                if (before.isNull()) {
-                    delta = after;
-                }
-                else {
-                    delta.makeElementCut({after, before});
-                }
                 if (!delta.isNull() && !resultShape.isNull()) {
                     resultShape.makeElementCut({resultShape, delta});
                 }
             }
             else if (!before.isNull()) {
-                delta.makeElementCut({before, after});
                 if (!delta.isNull()) {
                     if (resultShape.isNull()) {
                         resultShape = delta;
