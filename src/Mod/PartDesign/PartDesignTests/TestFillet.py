@@ -26,6 +26,7 @@ from math import pi
 import unittest
 
 import FreeCAD
+import Part
 import TestSketcherApp
 
 
@@ -214,6 +215,29 @@ class TestFillet(unittest.TestCase):
         self.assertEqual(fillet.Base[0].Name, restored_pad.Name)
         self.assertTrue(fillet.isValid())
         self.assertAlmostEqual(body.Shape.BoundBox.XMax, 12)
+
+    def testInvalidResultKeepsBaseTolerances(self):
+        points = [(0, 0), (40, -10), (40, 10), (0, 0)]
+        curve = Part.BezierCurve()
+        curve.setPoles([FreeCAD.Vector(x, y, 0) for x, y in points])
+        blade = Part.Face(Part.Wire(curve.toShape())).extrude(FreeCAD.Vector(0, 0, 10))
+        shape = self.Doc.addObject("Part::Feature", "Shape")
+        shape.Shape = Part.makeCylinder(10, 10).fuse(blade).Solids[0]
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        body.BaseFeature = shape
+        self.Doc.recompute()
+        base = body.Group[0]
+        elements = base.Shape.Edges + base.Shape.Vertexes
+        tolerances = [e.Tolerance for e in elements]
+        for name, size in (("Fillet", "Radius"), ("Chamfer", "Size")):
+            with self.subTest(feature=name):
+                feature = body.newObject("PartDesign::" + name, name)
+                feature.Base = (base, ["Edge7"])
+                setattr(feature, size, 1)
+                self.Doc.recompute()
+                self.assertTrue(feature.isValid())
+                elements = base.Shape.Edges + base.Shape.Vertexes
+                self.assertEqual([e.Tolerance for e in elements], tolerances)
 
     def tearDown(self):
         # closing doc
