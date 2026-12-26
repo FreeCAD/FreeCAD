@@ -22,7 +22,9 @@
 import FreeCAD
 import tempfile
 import pathlib
+from unittest import mock
 import CAMTests.PathTestUtils as PathTestUtils
+from Machine.models import library
 from Machine.models.machine import (
     Machine,
     Toolhead,
@@ -683,6 +685,12 @@ class TestMachinesAddonHint(PathTestUtils.PathTestBase):
         from Machine.ui.editor.machine_editor import machines_addon_hint_wanted
 
         self.wanted = machines_addon_hint_wanted
+        # no machine library registered
+        self.registered = mock.patch.object(library.MachineLibrary, "libraries", return_value=[])
+        self.registered.start()
+
+    def tearDown(self):
+        self.registered.stop()
 
     def test_shown_without_addons(self):
         """The hint shows when no addon supplies machines."""
@@ -696,6 +704,11 @@ class TestMachinesAddonHint(PathTestUtils.PathTestBase):
         """The hint hides when the Machines addon is in the addon tree."""
         tree = [("VendorMachines", []), ("Machines", [("file", "Mill", "/m.fcm")])]
         self.assertFalse(self.wanted(tree, True))
+
+    def test_hidden_with_a_library(self):
+        """The hint hides while a machine library is registered, as FreeCAD Commons does."""
+        with mock.patch.object(library.MachineLibrary, "libraries", return_value=[("L", "/lib")]):
+            self.assertFalse(self.wanted([], True))
 
     def test_hidden_when_dismissed(self):
         """The hint stays hidden after the user dismissed it."""
