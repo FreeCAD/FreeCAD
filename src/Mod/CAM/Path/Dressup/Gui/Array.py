@@ -1,96 +1,52 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
-import FreeCADGui
-import Path
-import Path.Dressup.Array as DressupArray
-import Path.Dressup.Utils as PathDressup
-
 from PySide.QtCore import QT_TRANSLATE_NOOP
+
+import Path.Dressup.Gui.Base as PathDressupGui
+import Path.Dressup.Utils as PathDressup
+from Path.Dressup.Array import DressupArray
 
 translate = FreeCAD.Qt.translate
 
 
-class DressupArrayViewProvider(object):
-    def __init__(self, vobj):
-        self.attach(vobj)
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def attach(self, vobj):
-        self.vobj = vobj
-        self.obj = vobj.Object
-        self.panel = None
-
-    def claimChildren(self):
-        return [self.obj.Base]
-
-    def onDelete(self, vobj, args=None):
-        if proxy := getattr(vobj.Object, "Proxy", None):
-            proxy.onDelete(vobj.Object, args)
-        return True
-
-    def setEdit(self, vobj, mode=0):
-        return True
-
-    def unsetEdit(self, vobj, mode=0):
-        pass
-
-    def setupTaskPanel(self, panel):
-        pass
-
-    def clearTaskPanel(self):
-        pass
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+class DressupArrayViewProvider(PathDressupGui.ViewProvider):
+    pass
 
 
-class CommandPathDressupArray:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupArray", "Array"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupArray",
-                "Creates an array from a selected toolpath",
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Path Array Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.Array")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.Array.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
-
-
-def Create(base, name="DressupPathArray"):
-    FreeCAD.ActiveDocument.openTransaction("Create an Array dressup")
-    obj = DressupArray.Create(base, name)
-    obj.ViewObject.Proxy = DressupArrayViewProvider(obj.ViewObject)
-    obj.Base.ViewObject.Visibility = False
-    FreeCAD.ActiveDocument.commitTransaction()
-    return obj
+def Create(base, name="DressupArray", obj=None):
+    """Create(base, [name="DressupArray", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = DressupArray
+    viewProvider = DressupArrayViewProvider if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupArray", CommandPathDressupArray())
+    Command = PathDressupGui.SetupDressup(
+        name="DressupArray",
+        objFactory=Create,
+        setEditMode=None,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupArray", "Array"),
+        toolTip=QT_TRANSLATE_NOOP("CAM_DressupArray", "Creates an array from a selected toolpath"),
+    )

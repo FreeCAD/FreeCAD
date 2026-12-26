@@ -20,14 +20,14 @@
 
 import Constants
 import FreeCAD
-import FreeCADGui
 import Part
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 import Path
+import Path.Dressup.Gui.Base as PathDressupGui
 import Path.Dressup.Utils as PathDressup
 from Path.Base.Generator import drill
 from Path.Base.MachineState import MachineState
-from PathScripts import PathUtils
-from PySide.QtCore import QT_TRANSLATE_NOOP
 
 __doc__ = """Plunge Milling Dressup object"""
 
@@ -217,120 +217,27 @@ class ObjectDressup:
         obj.Path = Path.Path(commands)
 
 
-class ViewProviderDressup:
-    def __init__(self, vobj):
-        self.obj = vobj.Object
-        vobj.Proxy = self
-
-    def attach(self, vobj):
-        self.obj = vobj.Object
-        self.panel = None
-
-        if self.obj and self.obj.Base:
-            for i in self.obj.Base.InList:
-                if hasattr(i, "Group") and self.obj.Base.Name in [o.Name for o in i.Group]:
-                    i.Group = [o for o in i.Group if o.Name != self.obj.Base.Name]
-            if self.obj.Base.ViewObject:
-                self.obj.Base.ViewObject.Visibility = False
-
-    def claimChildren(self):
-        return [self.obj.Base]
-
-    def setEdit(self, vobj, mode=0):
-        if mode == 1:
-            FreeCADGui.runCommand("Std_TransformManip")
-        return True
-
-    def unsetEdit(self, vobj, mode=0):
-        pass
-
-    def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        return True
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def clearTaskPanel(self):
-        pass
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+class ViewProviderDressup(PathDressupGui.ViewProvider):
+    pass
 
 
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupPlungeMilling", "Plunge Milling"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupPlungeMilling",
-                "Creates plunge milling for a selected path",
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create PlungeMilling Dressup")
-        FreeCADGui.addModule("Path.Dressup.Gui.PlungeMilling")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.PlungeMilling.Create(base)")
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCAD.ActiveDocument.recompute()
-
-
-def Create(base, name="DressupPlungeMilling", mode=0):
-    """
-    Create(basePath, name='DressupPlungeMilling') ... create Plunge Milling dressup object for the given base path.
-
-    import Path.Dressup.Gui.PlungeMilling as plunge
-    plunge.Create(basePath)
-    """
-    if not base.isDerivedFrom("Path::Feature"):
-        Path.Log.error(
-            translate("CAM_DressupPlungeMilling", "The selected object is not a path") + "\n"
-        )
-        return None
-
-    if base.isDerivedFrom("Path::FeatureCompoundPython"):
-        Path.Log.error(translate("CAM_DressupPlungeMilling", "Select a profile object"))
-        return None
-
-    FreeCAD.ActiveDocument.openTransaction("Create a DressupPlungeMilling")
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    ObjectDressup(obj, base)
-    job = PathUtils.findParentJob(base)
-    job.Proxy.addOperation(obj, base)
-    ViewProviderDressup(obj.ViewObject)
-    FreeCAD.ActiveDocument.commitTransaction()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
-
-    return obj
+def Create(base, name="DressupPlungeMilling", obj=None):
+    """Create(base, [name="DressupPlungeMilling", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupPlungeMilling", CommandPathDressup())
-
-FreeCAD.Console.PrintLog("Loading PathDressup... done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupPlungeMilling",
+        objFactory=Create,
+        setEditMode=None,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupPlungeMilling", "Plunge Milling"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupPlungeMilling", "Creates plunge milling for a selected path"
+        ),
+    )
