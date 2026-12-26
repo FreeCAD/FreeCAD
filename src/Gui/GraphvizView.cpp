@@ -315,7 +315,9 @@ void GraphvizView::convertDotError()
     if (dotProc->error() == QProcess::FailedToStart) {
         path = QString();
         pathType = (PathType)std::min((int)pathType + 1, (int)PathType::Selection);
-        convertDotStart();
+        // On macOS, retrying via PATH before QProcess finishes cleaning up the failed
+        // launch can hang the GUI while it waits for the new dot process to exit.
+        QMetaObject::invokeMethod(this, &GraphvizView::convertDotStart, Qt::QueuedConnection);
         return;
     }
     disconnectSignals();

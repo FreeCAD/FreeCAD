@@ -59,11 +59,14 @@ cp ${conda_env}/bin_tmp/pyside6-rcc ${conda_env}/bin/
 cp ${conda_env}/bin_tmp/gmsh ${conda_env}/bin/
 cp ${conda_env}/bin_tmp/dot ${conda_env}/bin/
 cp ${conda_env}/bin_tmp/unflatten ${conda_env}/bin/
+if [ -f "${conda_env}/bin_tmp/branding.xml" ]; then
+    mv "${conda_env}/bin_tmp/branding.xml" "${conda_env}/bin/"
+fi
 rm -rf ${conda_env}/bin_tmp
 
 ${conda_env}/bin/dot -c
 
-sed -i '1s|.*|#!/usr/bin/env python|' ${conda_env}/bin/pip
+sed -i '1s|.*|#!/usr/bin/env python|' ${conda_env}/bin/{pip,pyside6-rcc}
 
 # copy resources
 cp resources/* ${conda_env}
@@ -74,16 +77,16 @@ cp resources/* ${conda_env}
 # and https://github.com/FreeCAD/FreeCAD-Bundle/issues/375
 python fix_macos_lib_paths.py ${conda_env} -r --build-prefix ../../../.pixi/envs/default
 
-# build and install the launcher
-cmake -B build launcher
-cmake --build build
+# make FreeCAD the bundle executable so macOS associates the process with the bundle
 mkdir -p FreeCAD.app/Contents/MacOS
-cp build/FreeCAD FreeCAD.app/Contents/MacOS/FreeCAD
+mv ${conda_env}/bin/freecad FreeCAD.app/Contents/MacOS/FreeCAD
+ln -s ../../MacOS/FreeCAD ${conda_env}/bin/freecad
+install_name_tool -add_rpath @executable_path/../Resources/lib FreeCAD.app/Contents/MacOS/FreeCAD
+codesign --force --sign - FreeCAD.app/Contents/MacOS/FreeCAD
 
 # Add deployment target suffix to artifact name (e.g., "-macOS11" or "-macOS15")
 deploy_target="${MACOS_DEPLOYMENT_TARGET:-11.0}"
 version_name="FreeCAD_${BUILD_TAG}-macOS${deploy_target%%.*}-$(uname -m)"
-application_menu_name="FreeCAD_${BUILD_TAG}"
 
 echo -e "\################"
 echo -e "version_name:  ${version_name}"
@@ -105,10 +108,28 @@ print(v)
 
 cp Info.plist.template ${conda_env}/../Info.plist
 sed -i "s/FREECAD_BUNDLE_VERSION/${bundle_version}/" ${conda_env}/../Info.plist
-sed -i "s/APPLICATION_MENU_NAME/${application_menu_name}/" ${conda_env}/../Info.plist
+
+# Match the name Qt uses for branded builds.
+app_name=$("${conda_env}/bin/freecadcmd" --get-config Application)
+if [ -z "$app_name" ]; then
+    app_name=$("${conda_env}/bin/freecadcmd" --get-config ExeName)
+fi
+if [[ -z "$app_name" || "$app_name" == */* || "$app_name" == *:* ]]; then
+    echo "Invalid macOS application name: $app_name" >&2
+    exit 1
+fi
+plutil -insert CFBundleName -string "$app_name" "${conda_env}/../Info.plist"
+plutil -insert CFBundleDisplayName -string "$app_name" "${conda_env}/../Info.plist"
 
 pixi list -e default > FreeCAD.app/Contents/packages.txt
 sed -i '1s/.*/\nLIST OF PACKAGES:/' FreeCAD.app/Contents/packages.txt
+
+echo "Checking the FreeCAD bundle executable..."
+app_home=$(FreeCAD.app/Contents/MacOS/FreeCAD --get-config AppHomePath)
+if [ "$app_home" != "$(cd "$conda_env" && pwd -P)/" ]; then
+    echo "Unexpected FreeCAD home path: $app_home" >&2
+    exit 1
+fi
 
 echo "Running FreeCAD command-line smoke test..."
 if ! "${conda_env}/bin/freecadcmd" --safe-mode --version; then
@@ -136,6 +157,16 @@ if [ -d "${conda_env}/PlugIns" ]; then
     mv ${conda_env}/PlugIns ${conda_env}/..
 fi
 
+# Keep the filename in sync with the display name for Finder and Cmd+Tab.
+bundle="${app_name}.app"
+if [[ "$bundle" != FreeCAD.app ]]; then
+    if [[ -e "$bundle" ]]; then
+        echo "Bundle already exists: $bundle" >&2
+        exit 1
+    fi
+    mv FreeCAD.app "./$bundle"
+fi
+
 if [[ "${MACOS_SIGN_RELEASE}" == "true" ]]; then
     entitlements="entitlements.plist"
     if [[ "${MACOS_ALLOW_DEBUGGER}" == "true" ]]; then
@@ -144,27 +175,29 @@ if [[ "${MACOS_SIGN_RELEASE}" == "true" ]]; then
         /usr/libexec/PlistBuddy -c "Add :com.apple.security.get-task-allow bool true" "${entitlements}"
     fi
     # create the signed dmg
-    ../../scripts/macos_sign_and_notarize.zsh -p "FreeCAD" -k ${MACOS_SIGNING_KEY_ID} -e "${entitlements}" -o "${version_name}.dmg"
+    ../../scripts/macos_sign_and_notarize.zsh -p "FreeCAD" -k ${MACOS_SIGNING_KEY_ID} \
+        -n "$bundle" -v "$app_name" -e "${entitlements}" -o "${version_name}.dmg"
 else
     # Ad-hoc sign for local builds (required for QuickLook extensions to register)
-    if [ -d "FreeCAD.app/Contents/PlugIns" ]; then
+    if [ -d "$bundle/Contents/PlugIns" ]; then
         echo "Ad-hoc signing App Extensions with entitlements..."
         codesign --force --sign - \
             --entitlements ../../../src/MacAppBundle/QuickLook/modern/ThumbnailExtension.entitlements \
-            FreeCAD.app/Contents/PlugIns/FreeCADThumbnailExtension.appex
+            "$bundle/Contents/PlugIns/FreeCADThumbnailExtension.appex"
         codesign --force --sign - \
             --entitlements ../../../src/MacAppBundle/QuickLook/modern/PreviewExtension.entitlements \
-            FreeCAD.app/Contents/PlugIns/FreeCADPreviewExtension.appex
+            "$bundle/Contents/PlugIns/FreeCADPreviewExtension.appex"
     fi
     echo "Ad-hoc signing app bundle..."
-    codesign --force --sign - FreeCAD.app/Contents/packages.txt
-    if [ -f "FreeCAD.app/Contents/Library/QuickLook/QuicklookFCStd.qlgenerator/Contents/MacOS/QuicklookFCStd" ]; then
-        codesign --force --sign - FreeCAD.app/Contents/Library/QuickLook/QuicklookFCStd.qlgenerator/Contents/MacOS/QuicklookFCStd
+    codesign --force --sign - "$bundle/Contents/packages.txt"
+    quicklook="$bundle/Contents/Library/QuickLook/QuicklookFCStd.qlgenerator/Contents/MacOS/QuicklookFCStd"
+    if [ -f "$quicklook" ]; then
+        codesign --force --sign - "$quicklook"
     fi
-    codesign --force --sign - FreeCAD.app
+    codesign --force --sign - "$bundle"
 
     # create the dmg
-    dmgbuild -s dmg_settings.py "FreeCAD" "${version_name}.dmg"
+    dmgbuild -s dmg_settings.py -Dapp_name="$bundle" "$app_name" "${version_name}.dmg"
 fi
 
 if [[ "${UPLOAD_RELEASE}" == "true" ]]; then
