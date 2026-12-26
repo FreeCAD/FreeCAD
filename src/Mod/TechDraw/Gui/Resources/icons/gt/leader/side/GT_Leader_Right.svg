@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Leader right</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="9" width="14.7" height="22" fill="#729fcf" stroke="#3465a4" stroke-width="3"/>
+    <rect x="18.7" y="9" width="20.3" height="22" fill="none" stroke="#3465a4" stroke-width="3"/>
+    <path d="M39,20 L49,20" stroke-width="4"/>
+    <path d="M49,20 L53.32,42.85" stroke="#2e3436" stroke-width="4"/>
+    <path d="M56,57 L45.78,40.61 L59.53,38.01 Z" fill="#2e3436" stroke="#2e3436" stroke-width="1.2"/>
+    <circle cx="39" cy="20" r="5.5" fill="#f57900" stroke="#ce5c00" stroke-width="1.8"/>
+  </g>
+</svg>

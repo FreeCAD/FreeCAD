@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Leader nearest</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="23" y="7" width="10.08" height="18" fill="#729fcf" stroke="#3465a4" stroke-width="3"/>
+    <rect x="33.08" y="7" width="13.92" height="18" fill="none" stroke="#3465a4" stroke-width="3"/>
+    <path d="M47,16 L51,16" stroke="#888a85" stroke-width="3"/>
+    <path d="M54,16 L57,16" stroke="#888a85" stroke-width="3"/>
+    <path d="M57,16 L53.46,19.54" stroke="#888a85" stroke-width="3"/>
+    <path d="M49.22,23.78 L45.69,27.31" stroke="#888a85" stroke-width="3"/>
+    <path d="M41.44,31.56 L37.91,35.09" stroke="#888a85" stroke-width="3"/>
+    <path d="M33.67,39.33 L30.13,42.87" stroke="#888a85" stroke-width="3"/>
+    <path d="M25.89,47.11 L22.35,50.65" stroke="#888a85" stroke-width="3"/>
+    <path d="M23,16 L13,16" stroke-width="4.5"/>
+    <path d="M13,16 L11.27,33.26" stroke="#2e3436" stroke-width="4.5"/>
+    <path d="M10,46 L4.63,29.38 L18.56,30.78 Z" fill="#2e3436" stroke="#2e3436" stroke-width="1.2"/>
+    <circle cx="10" cy="54" r="5.5" fill="#3465a4" stroke="none"/>
+  </g>
+</svg>

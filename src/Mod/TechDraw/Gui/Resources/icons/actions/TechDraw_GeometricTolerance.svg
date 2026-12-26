@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   height="64"
+   width="64"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg" 
+  <defs
+     id="defs1" />
+  <g
+     id="TechDraw_GeometricTolerance">
+    <!-- Left cell: geometric characteristic symbol -->
+    <path
+       id="cell-left"
+       style="fill:#fce94f;fill-opacity:1;stroke:none"
+       d="M 4.5,22.5 H 29 V 42.5 H 4.5 Z" />
+    <!-- Right cell: tolerance value (slightly darker, like the SolidWorks icon) -->
+    <path
+       id="cell-right"
+       style="fill:#edd400;fill-opacity:1;stroke:none"
+       d="M 29,22.5 H 59.5 V 42.5 H 29 Z" />
+    <!-- Inner highlight -->
+    <path
+       id="highlight"
+       style="fill:none;stroke:#ffffff;stroke-opacity:0.55;stroke-width:1;stroke-linejoin:miter"
+       d="M 5.8,41.2 V 23.8 H 27.7 M 30.3,23.8 H 58.2" />
+    <!-- Feature control frame outline -->
+    <rect
+       id="frame"
+       x="3"
+       y="21"
+       width="58"
+       height="22"
+       rx="1"
+       ry="1"
+       style="fill:none;stroke:#302b00;stroke-width:3;stroke-linejoin:round;stroke-opacity:1" />
+    <!-- Cell divider -->
+    <path
+       id="divider"
+       d="M 29,21 V 43"
+       style="fill:none;stroke:#302b00;stroke-width:2.5;stroke-linecap:butt;stroke-opacity:1" />
+    <!-- Symbol (surface profile: smooth arch over a flat base) -->
+    <path
+       id="symbol"
+       d="M 8.5,35.5 A 8,6.2 0 0 1 24.5,35.5 Z"
+       style="fill:none;stroke:#302b00;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-opacity:1" />
+    <!-- Value "0.1" -->
+    <g
+       id="value"
+       style="fill:none;stroke:#302b00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1">
+      <rect
+         id="digit-0"
+         x="37"
+         y="27"
+         width="5.5"
+         height="10"
+         rx="2.5"
+         ry="2.5" />
+      <circle
+         id="point"
+         cx="46.5"
+         cy="36.2"
+         r="0.6"
+         style="fill:#302b00;stroke-width:1.2" />
+      <path
+         id="digit-1"
+         d="M 52.5,27 V 37 M 49.8,29.4 52.5,27" />
+    </g>
+  </g>
+</svg>
