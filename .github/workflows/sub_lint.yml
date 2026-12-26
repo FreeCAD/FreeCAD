@@ -213,6 +213,7 @@ jobs:
         if: always()
         uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
         with:
+          pixi-version: v0.87.0
           locked: true
 
       - name: Install Python stub smoke-check dependencies
