@@ -297,6 +297,67 @@ class TestCcxTools(unittest.TestCase):
         self.input_file_writing_test(get_namefromdef("test_"))
 
     # ********************************************************************************************
+    def test_material_referencing_multiple_solids(self):
+        import Fem
+        import ObjectsFem
+        import Part
+        from femmesh.meshsetsgetter import MeshSetsGetter
+        from femtools.membertools import AnalysisMember
+
+        doc = self.document
+        blocks = doc.addObject("Part::Feature", "Blocks")
+        boxes = [Part.makeBox(1, 1, 1, FreeCAD.Vector(x, 0, 0)) for x in range(3)]
+        blocks.Shape = Part.makeCompound(boxes)
+        outer = doc.addObject("Part::Feature", "Outer")
+        outer.Shape = Part.makeCompound([boxes[0], boxes[2]])
+
+        # One brick per solid. The two outer bricks together touch every middle node.
+        mesh = Fem.FemMesh()
+        for x in range(4):
+            for y, z in [(0, 0), (1, 0), (1, 1), (0, 1)]:
+                mesh.addNode(x, y, z)
+        for i in range(3):
+            mesh.addVolume(list(range(4 * i + 1, 4 * i + 9)), i + 1)
+
+        analysis = ObjectsFem.makeAnalysis(doc)
+        solver = ObjectsFem.makeSolverCalculiXCcxTools(doc)
+        mesh_obj = ObjectsFem.makeMeshGmsh(doc)
+        mesh_obj.Shape = blocks
+        mesh_obj.FemMesh = mesh
+        a = ObjectsFem.makeMaterialSolid(doc, "MatA")
+        b = ObjectsFem.makeMaterialSolid(doc, "MatB")
+        for material in (a, b):
+            material.Material = {"Name": material.Name}
+            analysis.addObject(material)
+
+        first, middle, last = [(blocks, f"Solid{i}") for i in (1, 2, 3)]
+        for case, refs_a, refs_b, expected in [
+            ("adjacent", [first, middle], [last], [1, 2]),
+            ("separated", [first, last], [middle], [1, 3]),
+            ("remainder", [first, middle], [], [1, 2]),
+            ("compound and repeated solid", [(outer, ""), first], [middle], [1, 3]),
+            ("opposite faces", [(blocks, "Face1"), (blocks, "Face2")], [], [1]),
+        ]:
+            with self.subTest(case=case):
+                a.References = refs_a
+                b.References = refs_b
+                doc.recompute()
+                getter = MeshSetsGetter(analysis, solver, mesh_obj, AnalysisMember(analysis))
+                getter.get_element_sets_material_and_femelement_geometry()
+                sets = {s["mat_obj_name"]: s["ccx_elset"] for s in getter.mat_geo_sets}
+                self.assertEqual(sets[a.Name], expected)
+                self.assertEqual(sets[b.Name], sorted(set(mesh.Volumes) - set(expected)))
+                self.assertTrue(getter.femelement_count_test)
+
+        with self.subTest("overlap hides a gap"):
+            a.References = [first]
+            b.References = [first, middle]
+            doc.recompute()
+            getter = MeshSetsGetter(analysis, solver, mesh_obj, AnalysisMember(analysis))
+            getter.get_element_sets_material_and_femelement_geometry()
+            self.assertFalse(getter.femelement_count_test)
+
+    # ********************************************************************************************
     def test_material_multiple_bendingbeam_fivefaces(self):
         from femexamples.material_multiple_bendingbeam_fivefaces import setup
 
