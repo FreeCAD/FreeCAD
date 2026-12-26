@@ -44,6 +44,7 @@
 #include <Gui/ViewProviderCoordinateSystem.h>
 #include <Mod/PartDesign/App/Body.h>
 #include <Mod/PartDesign/App/ShapeBinder.h>
+#include <Mod/PartDesign/App/DatumCS.h>
 #include <Mod/PartDesign/App/DatumLine.h>
 #include <Mod/PartDesign/App/DatumPlane.h>
 #include <Mod/PartDesign/App/DatumPoint.h>
@@ -422,7 +423,7 @@ App::DocumentObject* TaskFeaturePick::makeCopy(App::DocumentObject* obj, std::st
         // TODO Replace it with commands (2015-09-11, Fat-Zer)
         if (obj->isDerivedFrom<Part::Datum>()) {
             auto* doc = App::GetApplication().getActiveDocument();
-            copy = doc->addObject<Part::Datum>(name.c_str());
+            copy = doc->addObject(obj->getTypeId().getName(), name.c_str());
 
             // we need to reference the individual datums and make again datums. This is important
             // as datum adjust their size dependent on the part size, hence simply copying the shape
@@ -431,13 +432,16 @@ App::DocumentObject* TaskFeaturePick::makeCopy(App::DocumentObject* obj, std::st
             Part::Datum* datumCopy = static_cast<Part::Datum*>(copy);
 
             if (obj->is<PartDesign::Point>()) {
-                mode = mm0Vertex;
+                mode = mm0Origin;
             }
             else if (obj->is<PartDesign::Line>()) {
-                mode = mm1TwoPoints;
+                mode = mm1AxisZ;
             }
             else if (obj->is<PartDesign::Plane>()) {
                 mode = mmFlatFace;
+            }
+            else if (obj->is<PartDesign::CoordinateSystem>()) {
+                mode = mmObjectXY;
             }
             else {
                 return copy;
@@ -446,16 +450,13 @@ App::DocumentObject* TaskFeaturePick::makeCopy(App::DocumentObject* obj, std::st
             // TODO Recheck this. This looks strange in case of independent copy (2015-10-31,
             // Fat-Zer)
             if (!independent) {
-                datumCopy->AttachmentSupport.setValue(obj, entity.c_str());
+                datumCopy->AttachmentSupport.setValue(obj, "");
                 datumCopy->MapMode.setValue(mode);
             }
-            else if (!entity.empty()) {
-                datumCopy->Shape.setValue(
-                    static_cast<Part::Datum*>(obj)->Shape.getShape().getSubShape(entity.c_str())
-                );
-            }
             else {
-                datumCopy->Shape.setValue(static_cast<Part::Datum*>(obj)->Shape.getValue());
+                auto* datum = static_cast<Part::Datum*>(obj);
+                datumCopy->Shape.setValue(datum->Shape.getValue());
+                datumCopy->Placement.setValue(datum->Placement.getValue());
             }
         }
         else if (obj->is<PartDesign::ShapeBinder>() || obj->isDerivedFrom<Part::Feature>()) {
