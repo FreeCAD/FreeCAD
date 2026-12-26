@@ -26,6 +26,7 @@
 #pragma once
 
 #include <optional>
+#include <utility>
 #include <App/PropertyUnits.h>
 #include "nlohmann/json_fwd.hpp"
 #include "FeatureSketchBased.h"
@@ -77,6 +78,8 @@ public:
     App::PropertyAngle TaperedAngle;
     App::PropertyBool UseCustomThreadClearance;
     App::PropertyLength CustomThreadClearance;
+    App::PropertyBool UseCustomDrillDiameter;
+    App::PropertyLength CustomDrillDiameter;
     App::PropertyInteger BaseProfileType;
     App::PropertyEnumeration StartType;
     App::PropertyLength StartOffset;
@@ -135,6 +138,7 @@ public:
     bool isDynamicCountersink(const std::string& thread, const std::string& holeCutType);
     double getThreadPitch() const;
     double getStartOffset() const;
+    std::pair<double, double> getCustomDrillDiameterRange() const;
 
     Base::Vector3d guessNormalDirection(const TopoShape& profileshape) const;
     TopoShape findHoles(
@@ -297,6 +301,8 @@ private:
 
     double getCountersinkAngle() const;
     double getThreadClassClearance() const;
+    double getThreadProfileDepth() const;
+    bool isCustomDrillDiameterValid() const;
     double getThreadRunout(int mode = 1) const;
     double getThreadProfileAngle();
     void findClosestDesignation();
