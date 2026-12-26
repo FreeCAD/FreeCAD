@@ -390,7 +390,9 @@ class SketcherGuiTestCases(unittest.TestCase):
             f"midpoint_coin={midpoint_coin}, text_coin={text_coin}"
         )
 
-        self.assertEqual(before_kind, "edge", detail)
+        # Line midpoints are hoverable virtual vertices, so the midpoint is preselected as a
+        # vertex before the datum label takes over.
+        self.assertEqual(before_kind, "vertex", detail)
         self.assertIsNotNone(text_coin, detail)
         self.assertEqual(after_kind, "target_constraint", detail)
 
