@@ -24,6 +24,7 @@
 
 #include "Navigation/NavigationStyle.h"
 #include "View3DInventorViewer.h"
+#include "Inventor/SoMouseWheelEvent.h"
 
 
 using namespace Gui;
@@ -48,7 +49,7 @@ const char* SolidWorksNavigationStyle::mouseButtons(ViewerMode mode)
         case NavigationStyle::PANNING:
             return QT_TR_NOOP("Press Ctrl and middle mouse button");
         case NavigationStyle::DRAGGING:
-            return QT_TR_NOOP("Press middle mouse button");
+            return QT_TR_NOOP("Press middle mouse button to orbit or Alt+MMB to roll");
         case NavigationStyle::ZOOMING:
             return QT_TR_NOOP("Scroll mouse wheel");
         default:
@@ -63,6 +64,11 @@ SbBool SolidWorksNavigationStyle::processSoEvent(const SoEvent* const ev)
     // up the inheritance hierarchy.
     if (this->isSeekMode()) {
         return inherited::processSoEvent(ev);
+    }
+    // Ignore wheel scrolling from accidental tilt wheel clicking during an active roll gesture
+    if (this->rollingWithAlt && this->button3down
+        && ev->isOfType(SoMouseWheelEvent::getClassTypeId())) {
+        return true;
     }
     // Switch off viewing mode (Bug #0000911)
     if (!this->isSeekMode() && !this->isAnimating() && this->isViewing()) {
@@ -188,6 +194,9 @@ SbBool SolidWorksNavigationStyle::processSoEvent(const SoEvent* const ev)
                     }
                 }
                 this->button3down = press;
+                if (!press) {
+                    this->rollingWithAlt = false;
+                }
                 break;
             default:
                 break;
@@ -218,9 +227,23 @@ SbBool SolidWorksNavigationStyle::processSoEvent(const SoEvent* const ev)
             processed = true;
         }
         else if (this->currentmode == NavigationStyle::DRAGGING) {
-            this->addToLog(event->getPosition(), event->getTime());
-            this->spin(posn);
-            moveCursorPosition();
+            if (this->rollingWithAlt) {
+                const SbVec2f center(0.5f, 0.5f);
+                SbVec2f mid = 0.5f * (posn + prevnormalized);
+                SbVec2f r = mid - center;
+                SbVec2f d = posn - prevnormalized;
+
+                float cross = r[0] * d[1] - r[1] * d[0];
+                float r2 = r[0] * r[0] + r[1] * r[1];
+                float angle = 10.0f * cross * (1.0f + 2.0f * r2);
+
+                doRotate(viewer->getSoRenderManager()->getCamera(), angle, center);
+            }
+            else {
+                this->addToLog(event->getPosition(), event->getTime());
+                this->spin(posn);
+                moveCursorPosition();
+            }
             processed = true;
         }
     }
@@ -240,11 +263,13 @@ SbBool SolidWorksNavigationStyle::processSoEvent(const SoEvent* const ev)
         BUTTON3DOWN = 1 << 1,
         CTRLDOWN = 1 << 2,
         SHIFTDOWN = 1 << 3,
-        BUTTON2DOWN = 1 << 4
+        BUTTON2DOWN = 1 << 4,
+        ALTDOWN = 1 << 5
     };
     unsigned int combo = (this->button1down ? BUTTON1DOWN : 0)
         | (this->button2down ? BUTTON2DOWN : 0) | (this->button3down ? BUTTON3DOWN : 0)
-        | (this->ctrldown ? CTRLDOWN : 0) | (this->shiftdown ? SHIFTDOWN : 0);
+        | (this->ctrldown ? CTRLDOWN : 0) | (this->shiftdown ? SHIFTDOWN : 0)
+        | (this->altdown ? ALTDOWN : 0);
 
     switch (combo) {
         case 0:
@@ -277,11 +302,27 @@ SbBool SolidWorksNavigationStyle::processSoEvent(const SoEvent* const ev)
         case SHIFTDOWN | BUTTON3DOWN:
             newmode = NavigationStyle::ZOOMING;
             break;
+        case ALTDOWN | BUTTON3DOWN:
+            if (!this->rollingWithAlt) {
+                if (newmode != NavigationStyle::DRAGGING) {
+                    saveCursorPosition(ev);
+                }
+                const SbVec3f center = viewer->getFocalPoint();
+                setRotationCenter(center);
+            }
+            this->rollingWithAlt = true;
+            newmode = NavigationStyle::DRAGGING;
+            break;
         case BUTTON3DOWN:
             if (newmode != NavigationStyle::DRAGGING) {
                 saveCursorPosition(ev);
             }
             newmode = NavigationStyle::DRAGGING;
+            break;
+        case ALTDOWN:
+            this->rollingWithAlt = false;
+            newmode = NavigationStyle::IDLE;
+            processed = true;
             break;
         case CTRLDOWN | BUTTON3DOWN:
             newmode = NavigationStyle::PANNING;
