@@ -59,7 +59,7 @@ private Q_SLOTS:
             QStringLiteral("notification"),
             Base::LogStyle::Notification
         );
-        
+
         // Wait for the inhibit timer
         constexpr int inhibitWait = 400;
         QTest::qWait(inhibitWait);
