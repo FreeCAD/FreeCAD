@@ -34,10 +34,11 @@ The pipeline is as follows:
 """
 
 import math
+import numpy as np
 import Path
-import time
 
 from Path.Base.Generator.surface_common import _get_ocl
+from Path.Base.Generator.surface_dropcutter import DropProber, refine_steps
 
 __title__ = "Surface Postprocess"
 __author__ = "sliptonic (Brad Collette)"
@@ -53,6 +54,19 @@ else:
 # ---------------------------------------------------------------------------
 # Apply Multi-pass roughing
 # ---------------------------------------------------------------------------
+
+
+# refine_steps() narrows every step between two samples to its 0.005 mm probing
+# tolerance. A point above the layer that is closer than this sideways is the top
+# of such a step: ramping to it would climb the wall, and on a slope the gap it
+# would close is no wider than this.
+_STEP_WIDTH = 0.01
+
+
+def _is_ramp(a, b):
+    """True when the move a -> b is a ramp to blend the layers along, not a
+    refined wall step."""
+    return math.hypot(b[0] - a[0], b[1] - a[1]) > _STEP_WIDTH
 
 
 def apply_multipass(scan_lines, start_depth, final_depth, step_down):
@@ -101,20 +115,23 @@ def apply_multipass(scan_lines, start_depth, final_depth, step_down):
                 if is_above:
                     if current_segment:
                         # We were cutting, and now the tool is moving out of the cutting zone.
-                        # We append the original, unclamped 3D point to the segment.
-                        current_segment.append((x, y, z_original))
+                        # Ramp out to the original, unclamped 3D point; not up a wall.
+                        if _is_ramp(current_segment[-1], pt):
+                            current_segment.append((x, y, z_original))
                         all_multipass_lines.append(current_segment)
                         current_segment = []  # Reset segment safely
                     last_pt_above = (x, y, z_original)
 
                 else:
                     # We are IN the cutting zone (z < prvDep - 1e-4)
-                    if not current_segment and last_pt_above:
-                        # We just dropped into the cutting zone.
-                        # Start with the last point above to ramp in seamlessly
-                        current_segment.append(last_pt_above)
-
                     clamped_z = max(z_original, layDep)
+                    if not current_segment and last_pt_above:
+                        # We just dropped into the cutting zone. Start with the last
+                        # point above to ramp in seamlessly, but not from the top of a
+                        # wall: the leads would attach up there.
+                        if _is_ramp(last_pt_above, (x, y, clamped_z)):
+                            current_segment.append(last_pt_above)
+
                     current_segment.append((x, y, clamped_z))
 
             # End of the line - if we have an active cutting segment, save it
@@ -125,47 +142,65 @@ def apply_multipass(scan_lines, start_depth, final_depth, step_down):
 
 
 # ---------------------------------------------------------------------------
-# CL-point filtering via LineCLFilter
+# CL-point filtering (Douglas-Peucker)
 # ---------------------------------------------------------------------------
 
 
-def filter_cl_points(cl_points, tolerance):
-    """Use OCL LineCLFilter to remove collinear CL-points.
+def _farthest_from_chord(xyz, first, last):
+    """Index and distance of the point between first and last that lies
+    farthest from the straight move xyz[first] -> xyz[last]."""
+    start, chord = xyz[first], xyz[last] - xyz[first]
+    offsets = xyz[first + 1 : last] - start
+    length2 = chord @ chord
 
-    Replaces the manual ``isOnLineSegment`` checks and
-    ``OptimizeLinearPaths`` logic currently in SurfaceSupport.py.
+    if length2 > 0.0:
+        along = np.clip(offsets @ chord / length2, 0.0, 1.0)
+    else:
+        along = np.zeros(len(offsets))
+
+    distance = np.linalg.norm(offsets - along[:, None] * chord, axis=1)
+    i = int(np.argmax(distance))
+
+    return first + 1 + i, distance[i]
+
+
+def filter_cl_points(cl_points, tolerance):
+    """Remove the CL-points that lie within tolerance of a straight move.
+
+    Douglas-Peucker: every removed point is within tolerance of the move that
+    replaces it. (OCL's LineCLFilter checks only the latest point, so after a
+    dense cluster of points it can replace a curve with a chord far off it.)
 
     Args:
         cl_points: List of ``(x, y, z)`` tuples.
-        tolerance: Collinearity tolerance (mm).
+        tolerance: Distance tolerance (mm).
 
     Returns:
         Filtered list of ``(x, y, z)`` tuples.
     """
-    ocl = _get_ocl()
+    points = list(cl_points)
 
-    if len(cl_points) < 3:
-        return list(cl_points)
+    if len(points) < 3:
+        return points
 
-    f = ocl.LineCLFilter()
-    f.setTolerance(tolerance)
+    xyz = np.asarray(points, dtype=float)
+    keep = np.zeros(len(points), dtype=bool)
+    keep[0] = keep[-1] = True
 
-    for pt in cl_points:
-        f.addCLPoint(ocl.CLPoint(pt[0], pt[1], pt[2]))
+    # Keep the farthest point from each straight move while it is out of
+    # tolerance, then look again on both sides of it.
+    moves = [(0, len(points) - 1)]
+    while moves:
+        first, last = moves.pop()
+        if last - first < 2:
+            continue
+        index, distance = _farthest_from_chord(xyz, first, last)
+        if distance > tolerance:
+            keep[index] = True
+            moves.append((first, index))
+            moves.append((index, last))
 
-    filter_start = time.perf_counter()
-    f.run()
-    filter_time = time.perf_counter() - filter_start
-
-    result = [(cl.x, cl.y, cl.z) for cl in f.getCLPoints()]
-
-    Path.Log.debug(
-        "filter_cl_points: {} -> {} points in {:.3f}s".format(
-            len(cl_points), len(result), filter_time
-        )
-    )
-
-    return result
+    return [p for p, k in zip(points, keep) if k]
 
 
 # ---------------------------------------------------------------------------
@@ -188,6 +223,7 @@ def _optimize_travel(
     safe_pdc=None,
     cutter=None,
     force_keep_down=False,
+    safe_prober=None,
 ):
     """Find the shortest safe path between two scan line endpoints.
 
@@ -216,6 +252,8 @@ def _optimize_travel(
             the threshold distance (diameter × optimize_ratio).
         force_keep_down (bool): If True, forces the tool to stay down regardless
             of distance (useful for continuous patterns like ZigZag).
+        safe_prober (DropProber, optional): drops the cutter on the safe mesh, to
+            probe the steps between the safe_pdc's samples.
 
     Returns:
         list: A list of Path.Command objects representing the travel moves.
@@ -241,6 +279,7 @@ def _optimize_travel(
             horiz_feed,
             vert_feed,
             force_keep_down,
+            safe_prober,
         )
         if transition_cmds:
             return transition_cmds
@@ -259,6 +298,7 @@ def _dropcutter_transition(
     horiz_feed,
     vert_feed,
     force_keep_down=False,
+    safe_prober=None,
 ):
     """Probes a transition path and returns surface-following G1 commands.
 
@@ -266,7 +306,9 @@ def _dropcutter_transition(
     the operation's Start Depth, or (unless force_keep_down) it climbs
     anywhere along its length higher than the 'threshold' value.
 
-    Stair drops are plunges and run at vert_feed (horiz_feed when not given).
+    With safe_prober, the steps between the probes are probed too
+    (refine_steps), so the link does not cut a corner. The link is fed like a
+    cutting move without the volumetric boost (vert_feed defaults to horiz_feed).
     """
     ocl = _get_ocl()
     path = ocl.Path()
@@ -278,13 +320,15 @@ def _dropcutter_transition(
     safe_pdc.setPath(path)
     safe_pdc.run()
 
-    cl_points = safe_pdc.getCLPoints()
-    if not cl_points:
+    probed = [(pt.x, pt.y, pt.z) for pt in safe_pdc.getCLPoints()]
+    if not probed:
         return None
+    if safe_prober is not None:
+        probed = refine_steps([probed], safe_prober)[0]
 
     # We only perform the aggressive climb check if we are NOT being forced to stay down.
     if not force_keep_down:
-        climb = max(pt.z for pt in cl_points) - start[2]
+        climb = max(pt[2] for pt in probed) - start[2]
         step_over_transition = abs(start[2] - end[2]) < 1e-3
 
         # Climbing anywhere along the link higher than the 'threshold' value:
@@ -298,44 +342,23 @@ def _dropcutter_transition(
 
     # Use a math-based "z-floor" to prevent the tool from diving into holes or off edges
     z_floor = min(start[2], end[2])
-    commands = []
 
-    # Probed surface, skipping the first and last point to avoid duplicating
-    # moves, then the exact start of the next cutting pass.
-    route = [
-        (pt.x, pt.y, max(pt.z, z_floor) + depth_offset)  # Plus a small buffer for Multi-pass
-        for pt in cl_points[1:-1]
-    ]
-    route.append((end[0], end[1], end[2] + depth_offset))
+    # Probed surface between the current position and the exact start of the
+    # next cutting pass (the probes at both ends would duplicate those moves).
+    route = [(x, y, max(z, z_floor)) for x, y, z in probed[1:-1]]
+    route.append(tuple(end))
+    if any(z > start_z for _, _, z in route):
+        Path.Log.debug("Keep-Tool-Down move aborted: Link above start depth")
+        return None
 
-    # A height change steeper than 45 degrees between two probes is taken as a stair:
-    # climb vertically at the lower point, come down vertically at the lower point.
-    # The probes can fall either side of the obstacle's edge, and  a straight diagonal
-    # between them would cut its corner; the stair always runs at or above that diagonal.
-    # The climb only moves through air (everything above a probe's safe height is
-    # clear) and runs at the horizontal feed. The drop is a plunge, possibly into
-    # stock not cut yet on a multi-pass layer, and runs at the vertical feed.
-    prev = (start[0], start[1], start[2] + depth_offset)
-    for cur in route:
-        if cur[2] > start_z + depth_offset:
-            Path.Log.debug("Keep-Tool-Down move aborted: Link above start depth")
-            return None
-        dz = cur[2] - prev[2]
-        step_sqrd = (cur[0] - prev[0]) ** 2 + (cur[1] - prev[1]) ** 2
-        feed = horiz_feed
-        if dz * dz > step_sqrd:
-            if dz > 0:
-                commands.append(
-                    Path.Command("G1", {"X": prev[0], "Y": prev[1], "Z": cur[2], "F": horiz_feed})
-                )
-            else:
-                commands.append(
-                    Path.Command("G1", {"X": cur[0], "Y": cur[1], "Z": prev[2], "F": horiz_feed})
-                )
-                feed = vert_feed  # the vertical drop below
-        commands.append(Path.Command("G1", {"X": cur[0], "Y": cur[1], "Z": cur[2], "F": feed}))
-        prev = cur
-    return commands
+    # Feed the link like a cutting move without the volumetric boost: moves going
+    # down blend toward the vertical feed, braking ahead of steep drops. The first
+    # command only goes to the current position, so it is left out.
+    moves = [tuple(start)] + route
+    commands = _generate_volumetric_cut_commands(
+        moves, depth_offset, horiz_feed, vert_feed or horiz_feed, start_z, start_z, 0.0
+    )
+    return commands[1:]
 
 
 def _make_safe_pdc(safe_stl, cutter, final_z, sample_interval):
@@ -915,7 +938,7 @@ def scan_lines_to_gcode(
     if not scan_lines:
         return []
 
-    safe_pdc = last_point = None
+    safe_pdc = safe_prober = last_point = None
 
     depth_offset = options["depth_offset"]
     optimize_transitions = options["optimize_transitions"]
@@ -941,6 +964,7 @@ def scan_lines_to_gcode(
 
     if (optimize_transitions or use_smart_leads) and safe_stl is not None and cutter is not None:
         safe_pdc = _make_safe_pdc(safe_stl, cutter, final_z, sample_interval)
+        safe_prober = DropProber(safe_stl, cutter, final_z)  # builds its tree when first used
 
     if volumetric_percent > 0:
         vol_msg = (
@@ -1003,6 +1027,7 @@ def scan_lines_to_gcode(
                     safe_pdc,
                     cutter,
                     force_keep_down,
+                    safe_prober,
                 )
 
             # Fallback Logic

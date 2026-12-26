@@ -21,6 +21,8 @@
 
 import Path
 import Part
+import FreeCAD
+import math
 import unittest
 import CAMTests.PathTestUtils as PathTestUtils
 
@@ -123,6 +125,38 @@ class TestSurfacePostprocess(PathTestUtils.PathTestBase):
             "The final pass did not reach the target final_depth.",
         )
 
+    def test01_apply_multipass_walls_are_not_ramps(self):
+        """
+        A layer's segment ramps in from, and out to, the point just above the
+        layer on a slope, blending the layers, but not up a wall: there that
+        point is the top of the wall (refined to within 0.005 mm of its foot),
+        the segment would climb it and the leads would attach up there.
+
+        INPUT:
+        - A line across a 10 mm deep pocket whose wall steps are refined, 5 mm
+          step down.
+        - A line down a steep (about 80 degree) slope sampled 0.25 mm apart.
+
+        EXPECTED OUTPUT:
+        - Each pocket segment stays at its layer: 5 mm, then the 0 mm floor.
+        - The slope's first segment still starts at the point above the layer.
+        """
+        from Path.Base.Generator.surface_postprocess import apply_multipass
+
+        pocket = [(0, 0, 10), (1, 0, 10), (1.004, 0, 0), (3, 0, 0), (4.996, 0, 0), (5, 0, 10)]
+        lines = apply_multipass([pocket], 10.0, 0.0, 5.0)
+        self.assertEqual(
+            lines,
+            [
+                [(1.004, 0, 5), (3, 0, 5), (4.996, 0, 5)],
+                [(1.004, 0, 0), (3, 0, 0), (4.996, 0, 0)],
+            ],
+        )
+
+        slope = [(0, 0, 10), (0.25, 0, 8.6), (0.5, 0, 7.2)]
+        lines = apply_multipass([slope], 10.0, 7.2, 2.0)
+        self.assertEqual(lines[0][:2], [(0, 0, 10), (0.25, 0, 8.6)])
+
     # -- Path Filtering Tests --
 
     def test10_filter_collinear_points(self):
@@ -166,6 +200,41 @@ class TestSurfacePostprocess(PathTestUtils.PathTestBase):
         self.assertEqual(
             len(filtered), len(points), "Filter should not remove any points from a zig-zag path"
         )
+
+    def test12_filter_keeps_every_point_within_tolerance(self):
+        """
+        Every removed point lies within tolerance of the move that replaces it, also
+        after a dense cluster of points (probes at the foot of a wall).
+
+        INPUT:
+        - Function: filter_cl_points()
+        - Input data: three points 0.008 mm apart, then two samples up a wall
+          (from a real toolpath; a filter checking only the latest point removed
+          one of them 0.079 mm off the remaining move).
+
+        EXPECTED OUTPUT:
+        - Each input point is within the 0.005 mm tolerance of the filtered path.
+        """
+        from Path.Base.Generator.surface_postprocess import filter_cl_points
+
+        def distance(p, a, b):
+            ab = [v - u for u, v in zip(a, b)]
+            ap = [v - u for u, v in zip(a, p)]
+            t = max(0.0, min(1.0, sum(u * v for u, v in zip(ap, ab)) / sum(v * v for v in ab)))
+            return math.dist(p, [u + v * t for u, v in zip(a, ab)])
+
+        points = [
+            (12.5617, 54.4111, 10.2782),
+            (12.5553, 54.4066, 10.3041),
+            (12.549, 54.4021, 10.3299),
+            (10.7696, 53.0259, 17.5125),
+            (10.5784, 52.8649, 18.0264),
+        ]
+        filtered = filter_cl_points(points, tolerance=0.005)
+        for p in points:
+            self.assertLessEqual(
+                min(distance(p, a, b) for a, b in zip(filtered, filtered[1:])), 0.005 + 1e-9
+            )
 
     # -- G-code Generation and Transition Tests --
 
@@ -310,6 +379,47 @@ class TestSurfacePostprocess(PathTestUtils.PathTestBase):
         self.assertTrue(has_retract, "Optimized long transition should fall back to a safe retract")
 
     # -- Smart Lead-In / Lead-Out Tests --
+
+    def test23_keep_tool_down_link_across_a_step(self):
+        """
+        A keep-tool-down link across a step does not cut the step's corner.
+
+        INPUT:
+        - Function: _dropcutter_transition() with a safe_prober.
+        - A link from the top of a 10 mm step down to the floor (6 mm end mill),
+          probed every 0.5 mm.
+
+        EXPECTED OUTPUT:
+        - The drop lies at the cutter radius from the wall, within 0.005 mm
+          sideways, so the link does not run diagonally through the corner.
+        - The drop runs at the vertical feed.
+        """
+        from Path.Base.Generator.surface_mesh import _shape_to_stl
+        from Path.Base.Generator.surface_dropcutter import DropProber
+        from Path.Base.Generator.surface_postprocess import _dropcutter_transition, _make_safe_pdc
+
+        step = Part.makeBox(60, 60, 10).fuse(Part.makeBox(30, 60, 10, FreeCAD.Vector(30, 0, 10)))
+        stl = _shape_to_stl(step, 0.01, 0.5)
+        safe_pdc = _make_safe_pdc(stl, self.cutter, 0.0, 0.5)
+        commands = _dropcutter_transition(
+            (34.0, 30.0, 20.0),
+            (24.0, 30.0, 10.0),
+            safe_pdc,
+            start_z=20.0,
+            depth_offset=0.0,
+            safe_z=25.0,
+            threshold=6.0,
+            horiz_feed=300.0,
+            vert_feed=50.0,
+            safe_prober=DropProber(stl, self.cutter, 0.0),
+        )
+        points = [(34.0, 30.0, 20.0)] + [(c.x, c.y, c.z) for c in commands]
+        drops = [(a, b, c) for a, b, c in zip(points, points[1:], commands) if a[2] - b[2] > 1.0]
+        self.assertEqual(len(drops), 1)
+        a, b, command = drops[0]
+        self.assertLessEqual(math.dist(a[:2], b[:2]), 0.005)
+        self.assertAlmostEqual(b[0], 27.0, delta=0.005)
+        self.assertAlmostEqual(command.Parameters["F"], 50.0, delta=1.0)
 
     def test30_probe_surface_z_valid_point(self):
         """

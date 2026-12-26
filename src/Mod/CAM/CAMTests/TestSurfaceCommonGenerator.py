@@ -129,12 +129,54 @@ class TestSurfaceCommon(PathTestUtils.PathTestBase):
 
         EXPECTED OUTPUT:
         - Returns an OCL ConeCutter object (not None)
-        - V-bit cutters create angled cuts for engraving letters and decorative edges
+        - The cone has the tool's angle: a 90 degree, 10 mm bit is 5 mm tall
+          (OCL takes the half angle in radians, not degrees)
+        - A 120 degree, 10 mm bit is 5 / tan(60) = 2.887 mm tall
         """
+        import math
+
         from Path.Base.Generator.surface_common import make_ocl_cutter
 
         cutter = make_ocl_cutter("v-bit", 10.0, edge_angle=90.0)
         self.assertIsNotNone(cutter)
+        self.assertAlmostEqual(cutter.getLength(), 5.0, places=6)
+        cutter = make_ocl_cutter("v-bit", 10.0, edge_angle=120.0)
+        self.assertAlmostEqual(cutter.getLength(), 5.0 / math.tan(math.radians(60)), places=6)
+
+    def test03a_flat_tip_vbit_and_chamfer(self):
+        """
+        A V-bit or chamfer with a flat tip is modelled with its tip. With the
+        cutter center 3 mm past the edge of a flat triangle, a 60 degree,
+        10 mm bit with a 1 mm tip stops where the cone meets the edge:
+        z = -(3 - 0.5) / tan(30). A sharp cone would reach -3 / tan(30).
+        """
+        import math
+
+        from Path.Base.Generator.surface_common import _get_ocl, make_ocl_cutter
+
+        ocl = _get_ocl()
+        tri = ocl.Triangle(ocl.Point(0, -50, 0), ocl.Point(100, -50, 0), ocl.Point(0, 50, 0))
+        for tool_type in ("VBit", "Chamfer"):
+            cutter = make_ocl_cutter(tool_type, 10.0, edge_angle=60.0, tip_diameter=1.0)
+            self.assertIsNotNone(cutter, tool_type)
+            cl = ocl.CLPoint(-3.0, 0.0, -100.0)
+            cutter.dropCutter(cl, tri)
+            self.assertAlmostEqual(cl.z, -2.5 / math.tan(math.radians(30)), places=4)
+
+    def test03b_create_tapered_ballnose(self):
+        """
+        A tapered ball-nose is modelled with its taper (OCL BallConeCutter),
+        not as a plain ball: next to a steep wall the taper touches first.
+        With an 11 degree included taper a 1.5875 mm tip widens to 6.35 mm.
+        Without a taper angle and top diameter it falls back to a plain ball.
+        """
+        from Path.Base.Generator.surface_common import make_ocl_cutter
+
+        cutter = make_ocl_cutter("TaperedBallNose", 1.5875, taper_angle=11.0, taper_diameter=6.35)
+        self.assertIn("BallConeCutter", type(cutter).__name__)
+        self.assertAlmostEqual(cutter.getDiameter(), 6.35)
+        cutter = make_ocl_cutter("TaperedBallNose", 1.5875)
+        self.assertIn("BallCutter", type(cutter).__name__)
 
     def test04_unsupported_tool_type(self):
         """
