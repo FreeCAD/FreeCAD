@@ -31,7 +31,7 @@ import zipfile
 
 import FreeCAD
 import FreeCADGui
-from PySide6 import QtCore, QtWidgets
+from PySide6 import QtCore, QtGui, QtWidgets
 
 # ---------------------------------------------------------------------------
 # define the functions to test the FreeCAD Gui Document code
@@ -157,6 +157,41 @@ class TestGuiDocument(unittest.TestCase):
         # Check if the new function returns the correct root objects
         expected_root_objects = [group1, group2, obj1, part1]
         self.assertEqual(set(root_objects), set(expected_root_objects))
+
+    def _linkDocumentsInCycle(self, directory):
+        other = FreeCAD.newDocument("TestDocOther")
+        self.addCleanup(FreeCAD.closeDocument, other.Name)
+        for doc in (self.doc, other):
+            doc.saveAs(os.path.join(directory, doc.Name + ".FCStd"))
+            doc.addObject("App::DocumentObjectGroup", "Group")
+        self.doc.addObject("App::Link", "Link").LinkedObject = other.Group
+        other.addObject("App::Link", "Link").LinkedObject = self.doc.Group
+
+    def testTreeContextMenuWithCyclicDocuments(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self._linkDocumentsInCycle(directory)
+            dock = FreeCADGui.getMainWindow().findChild(QtWidgets.QDockWidget, "Model")
+            tree = dock.findChild(QtWidgets.QTreeWidget)
+            item = tree.findItems(self.doc.Label, QtCore.Qt.MatchRecursive)[0]
+            tree.scrollToItem(item)
+            menus = []
+
+            def closeMenu():
+                menus.append(QtWidgets.QApplication.activePopupWidget())
+                menus[0].close()
+
+            QtCore.QTimer.singleShot(200, closeMenu)
+            event = QtGui.QContextMenuEvent(
+                QtGui.QContextMenuEvent.Reason.Keyboard, tree.visualItemRect(item).center()
+            )
+            QtWidgets.QApplication.sendEvent(tree.viewport(), event)
+            self.assertTrue(menus)
+
+    def testReloadWithCyclicDocuments(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self._linkDocumentsInCycle(directory)
+            FreeCADGui.reload(self.doc.Name)
+            self.assertIn(self.doc.Name, FreeCAD.listDocuments())
 
     def testIssue30418(self):
         class ViewProvider:
