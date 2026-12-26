@@ -41,6 +41,13 @@ struct Point3D
     float x, y, z;
 };
 
+// The lights of FreeCAD's 3D views (see Gui::View3DSettings), in view space: each toward the light,
+// its color times its intensity (black when off); the ambient light on a plain material's ambient
+struct ViewLights
+{
+    vec3 headDir, head, backDir, back, fillDir, fill, ambient;
+};
+
 class SimDisplay
 {
 public:
@@ -54,10 +61,26 @@ public:
     void StartCloserGeometryPass(const vec3& objColor);
     void RenderLightObject();
     void ScaleViewToStock(StockObject* obj);
+    // thin dark outlines where surfaces end, drawn in the lighting pass
+    bool edges = true;
+    // lit as the document's 3D views (SetViewLights), else with the simulator's own lights
+    bool viewLights = false;
+    void SetViewLights(const ViewLights& lights)
+    {
+        mViewLights = lights;
+    }
+    // playback is running: the dexel stock is meshed coarser and only where it shows
+    bool playing = false;
+    // smooth the picture's stair-stepped edges (FXAA)
+    bool antialias = true;
+    // the color behind the scene, which the smoothing blends edges against
+    void SetBackground(const vec3 color);
     void RenderResult(bool recalculate, bool ssao);
-    void RenderResultStandard();
     void RenderResultSSAO(bool recalculate);
+    void DrawSmoothed();
     void SetupLinePathPass(int curSegment, bool isHidden);
+    // back to drawing into all the buffers after the path's lines
+    void EndLinePathPass();
     void UpdateWindowScale(int width, int height);
     void UpdateCamera(const SoCamera& camera);
     void SetSceneMatrix(const mat4x4 scene);
@@ -78,6 +101,20 @@ public:
     // the eye and its view direction in the scene's frame; true for a perspective view
     bool EyeInScene(vec3 eye, vec3 dir) const;
 
+    // View and projection matrices for drawing the dexel stock
+    void GetDexelView(mat4x4 view, mat4x4 projection) const;
+    // Overlay matrices: machine to clip (camera only), part to clip (camera and table pose),
+    // the camera rotation, and the table pose.
+    void GetOverlayView(mat4x4 machineClip, mat4x4 partClip, mat4x4 cameraRot, mat4x4 scene) const;
+    int Width() const
+    {
+        return mWidth;
+    }
+    int Height() const
+    {
+        return mHeight;
+    }
+
     void SetPathColor(const vec3& normal, const vec3& rapid);
 
 public:
@@ -87,7 +124,10 @@ public:
 protected:
     void InitShaders();
     void CreateDisplayFbos();
+    // color, position and normal textures plus depth/stencil; false when incomplete
+    bool CreateGBufferFbo(GLuint& fbo, GLuint& col, GLuint& pos, GLuint& norm, GLuint& rbo);
     void CreateSsaoFbos();
+    void CreateAaFbo();
     void CreateFboQuad();
     void SetupVertexAttribs() const;
     void CreateGBufTex(GLenum texUnit, GLint intFormat, GLenum format, GLenum type, GLuint& texid);
@@ -95,6 +135,10 @@ protected:
     void UniformCircle(vec3& randVec);
 
 private:
+    // starts a geometry pass drawn with shader
+    void BeginGeometryShader(Shader& shader, const vec3& objColor, bool invertNormals);
+    // the lighting pass, with the blurred ambient occlusion when ssao is set
+    void RenderLighting(bool ssao);
     void UpdateCameraView(const SoCamera& camera);
     void UpdateCameraProjection(const SoCamera& camera);
 
@@ -108,14 +152,17 @@ protected:
     Shader shaderGeomCloser;
     Shader shaderLinePath;
     Shader shaderClear;
+    Shader shaderFxaa;
 
     vec3 lightColor = {0.5f, 0.6f, 0.7f};
     vec3 lightPos = {20.0f, 20.0f, 10.0f};
     vec3 ambientCol = {0.2f, 0.2f, 0.25f};
+    ViewLights mViewLights {};
     vec4 pathLineColor = {0.0f, 0.9f, 0.0f, 1.0};
     vec3 pathLineColorPassed = {0.9f, 0.3f, 0.3f};
 
     mat4x4 mMatLookAt;
+    mat4x4 mMatProjection = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
     mat4x4 mMatScene = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
     // the scene when mViewVersion last changed for a scene move
     mat4x4 mVersionScene = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
@@ -168,6 +215,12 @@ protected:
     unsigned int mFboSsaoTexture = 0;
     unsigned int mFboSsaoBlurTexture = 0;
     unsigned int mFboRandTexture = 0;
+
+    // the lit picture, smoothed by FXAA on its way to the screen
+    unsigned int mAaFbo = 0;
+    unsigned int mAaTexture = 0;
+    bool mAaFresh = false;  // the smoothing buffer holds the current picture
+    vec3 mBackground = {0, 0, 0};
 };
 
 }  // namespace CAMSimulator
