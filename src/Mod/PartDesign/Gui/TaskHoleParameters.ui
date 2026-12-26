@@ -195,7 +195,7 @@
          </widget>
         </item>
         <item row="1" column="1">
-         <widget class="QComboBox" name="ThreadSize">
+         <widget class="Gui::LargeComboBox" name="ThreadSize">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
             <horstretch>0</horstretch>
@@ -1261,6 +1261,11 @@ Note that the calculation can take some time</string>
    <extends>QWidget</extends>
    <header>Gui/FontScaledSVG.h</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>Gui::LargeComboBox</class>
+   <extends>QComboBox</extends>
+   <header>Gui/LargeComboBox.h</header>
   </customwidget>
  </customwidgets>
  <tabstops>
