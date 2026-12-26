@@ -40,6 +40,10 @@ public:
     ~ViewProviderExtrude() override = default;
 
     void highlightShapeFaces(const std::vector<std::string>& faces);
+
+protected:
+    void updatePreview() override;
+    void updateData(const App::Property* prop) override;
 };
 
 

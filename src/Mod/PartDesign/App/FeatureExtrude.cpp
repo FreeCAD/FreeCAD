@@ -369,6 +369,19 @@ double FeatureExtrude::getStartOffset() const
     );
 }
 
+bool FeatureExtrude::hasZeroLength() const
+{
+    const std::string side = SideType.getValueAsString();
+    const std::string method = Type.getValueAsString();
+    const std::string method2 = Type2.getValueAsString();
+    if (method != "Length" || (side != "One side" && side != "Two sides")
+        || (side == "Two sides" && method2 != "Length")) {
+        return false;
+    }
+    const double length2 = side == "Two sides" ? Length2.getValue() : 0.0;
+    return std::abs(Length.getValue() + length2) < Precision::Confusion();
+}
+
 App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions options)
 {
     if (onlyHaveRefined()) {
@@ -393,20 +406,16 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                                                                     : 0.0
                                           : 0.0;
 
-    if ((Sidemethod == "One side" && method == "Length")
-        || (Sidemethod == "Two sides" && method == "Length" && method2 == "Length")) {
-
-        if (std::abs(L + L2) < Precision::Confusion()) {
-            if (addSubType == Type::Additive) {
-                return new App::DocumentObjectExecReturn(
-                    QT_TRANSLATE_NOOP("Exception", "Cannot create a pad with a total length of zero.")
-                );
-            }
-            else {
-                return new App::DocumentObjectExecReturn(
-                    QT_TRANSLATE_NOOP("Exception", "Cannot create a pocket with a total length of zero.")
-                );
-            }
+    if (hasZeroLength()) {
+        if (addSubType == Type::Additive) {
+            return new App::DocumentObjectExecReturn(
+                QT_TRANSLATE_NOOP("Exception", "Cannot create a pad with a total length of zero.")
+            );
+        }
+        else {
+            return new App::DocumentObjectExecReturn(
+                QT_TRANSLATE_NOOP("Exception", "Cannot create a pocket with a total length of zero.")
+            );
         }
     }
 
