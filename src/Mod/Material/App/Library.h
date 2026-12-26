@@ -21,6 +21,8 @@
 
 #pragma once
 
+#include <optional>
+
 #include <QByteArray>
 #include <QString>
 
@@ -28,8 +30,16 @@
 
 #include <Mod/Material/MaterialGlobal.h>
 
+class ParameterGrp;
+
 namespace Materials
 {
+
+namespace detail
+{
+Q_DECL_HIDDEN std::optional<QString> builtInLibraryDir(const ParameterGrp& resources,
+                                                       const QString& subdir);
+}  // namespace detail
 
 class MaterialsExport Library: public Base::BaseClass
 {
