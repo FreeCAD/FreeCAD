@@ -52,48 +52,12 @@
         <item>
          <widget class="QLabel" name="textLabel1">
           <property name="text">
-           <string>Document window</string>
+           <string>Display mode</string>
           </property>
          </widget>
         </item>
         <item>
          <widget class="QComboBox" name="changeMode"/>
-        </item>
-       </layout>
-      </item>
-      <item row="1" column="0">
-       <layout class="QHBoxLayout">
-        <property name="spacing">
-         <number>6</number>
-        </property>
-        <property name="leftMargin">
-         <number>0</number>
-        </property>
-        <property name="topMargin">
-         <number>0</number>
-        </property>
-        <property name="rightMargin">
-         <number>0</number>
-        </property>
-        <property name="bottomMargin">
-         <number>0</number>
-        </property>
-        <item>
-         <widget class="QLabel" name="textLabel1_3">
-          <property name="enabled">
-           <bool>false</bool>
-          </property>
-          <property name="text">
-           <string>Plot mode</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QComboBox" name="changePlot">
-          <property name="enabled">
-           <bool>false</bool>
-          </property>
-         </widget>
         </item>
        </layout>
       </item>
@@ -393,7 +357,7 @@
         <item row="1" column="1">
          <widget class="QPushButton" name="buttonColorPlot">
           <property name="text">
-           <string notr="true">Color Plot</string>
+           <string>Color Plot</string>
           </property>
          </widget>
         </item>
@@ -403,7 +367,7 @@
         <item row="0" column="1">
          <widget class="QPushButton" name="buttonCustomAppearance">
           <property name="text">
-           <string notr="true">Appearance</string>
+           <string>Appearance</string>
           </property>
          </widget>
         </item>
@@ -433,7 +397,6 @@
  </customwidgets>
  <tabstops>
   <tabstop>changeMode</tabstop>
-  <tabstop>changePlot</tabstop>
   <tabstop>buttonLineColor</tabstop>
   <tabstop>spinPointSize</tabstop>
   <tabstop>spinLineWidth</tabstop>
