@@ -18,6 +18,7 @@ add_executable(Part_tests_run
         FeaturePartCut.cpp
         FeaturePartFuse.cpp
         FeatureRevolution.cpp
+        FeatureSectionAnalysis.cpp
         FuzzyBoolean.cpp
         Geometry.cpp
         LinkArrayPolar.cpp
@@ -39,6 +40,7 @@ add_executable(Part_tests_run
         TopoShapeMapper.cpp
         TopoShapeMakeShape.cpp
         WireJoiner.cpp
+        SectionCap.cpp
 )
 
 set(PartTestData_Files
@@ -46,6 +48,7 @@ set(PartTestData_Files
         brepfiles/cylinder1.brep
         brepfiles/helix1.brep
         brepfiles/unorientableSolid.brep
+        brepfiles/sectioncolumn1.brep
 )
 
 ADD_CUSTOM_TARGET(PartTestData ALL
