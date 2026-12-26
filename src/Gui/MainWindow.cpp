@@ -125,6 +125,10 @@
 #include <Base/Color.h>
 #include "QtWidgets.h"
 
+#if defined(Q_OS_MACOS)
+# include "MacDisplayRecovery.h"
+#endif
+
 FC_LOG_LEVEL_INIT("MainWindow", false, true, true)
 
 #if defined(Q_OS_WIN32)
@@ -331,6 +335,9 @@ struct MainWindowP
     QTimer* actionTimer;
     QTimer* statusTimer;
     QTimer* activityTimer;
+#if defined(Q_OS_MACOS)
+    MacDisplayRecovery displayRecovery;
+#endif
     QTimer saveStateTimer;
     QTimer restoreStateTimer;
     QMdiArea* mdiArea;
@@ -360,6 +367,9 @@ MainWindow::MainWindow(QWidget* parent, Qt::WindowFlags f)
     : QMainWindow(parent, f /*WDestructiveClose*/)
 {
     d = new MainWindowP;
+#if defined(Q_OS_MACOS)
+    d->displayRecovery.observe(*this);
+#endif
     d->splashscreen = nullptr;
     d->activeView = nullptr;
     d->whatsthis = false;
@@ -1310,6 +1320,15 @@ bool MainWindow::event(QEvent* e)
             return true;
         }
     }
+#if defined(Q_OS_MACOS)
+    if (e->type() == QEvent::UpdateRequest || e->type() == QEvent::Show) {
+        const bool handled = QMainWindow::event(e);
+        if (d->displayRecovery.afterEvent(*this, e->type())) {
+            FC_LOG("Reattached the main window OpenGL drawable after display removal");
+        }
+        return handled;
+    }
+#endif
     return QMainWindow::event(e);
 }
 
