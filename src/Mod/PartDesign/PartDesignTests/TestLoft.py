@@ -23,6 +23,7 @@
 
 import unittest
 import math
+from itertools import product
 
 import FreeCAD
 from FreeCAD import Base
@@ -691,6 +692,113 @@ class TestLoft(unittest.TestCase):
         body.Tip = loft
         self.assertGreater(body.Shape.Volume, 9220.0)  # 9221.776241582389 post-Loft
         self.Doc.recompute()
+
+    def _makeFirstFeatureLoft(self, height, profiles, sections):
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        bottom = body.newObject("Sketcher::SketchObject", "Bottom")
+        top = body.newObject("Sketcher::SketchObject", "Top")
+        top.Placement.Base.z = height
+        for rectangle in profiles:
+            self._addRectangle(bottom, *rectangle)
+        for rectangle in sections:
+            self._addRectangle(top, *rectangle)
+        if not sections:
+            top.addGeometry(Part.Point(Base.Vector(0, 0, 0)))
+        loft = body.newObject("PartDesign::AdditiveLoft", "Loft")
+        loft.Profile = bottom
+        loft.Sections = [top]
+        self.Doc.recompute()
+        return body, loft
+
+    def testFilletOnFirstFeatureLoftProfiles(self):
+        def polygon(points):
+            points = [Base.Vector(x, y, 0) for x, y in points]
+            return [Part.LineSegment(*ends) for ends in zip(points, points[1:] + points[:1])]
+
+        def circle(scale):
+            return [Part.Circle(Base.Vector(), Base.Vector(0, 0, 1), 10 * scale)]
+
+        def scaled(*points):
+            return lambda scale: polygon([(x * scale, y * scale) for x, y in points])
+
+        side = 10 * math.sqrt(3) / 2
+        profiles = {
+            "triangle": (scaled((-10, -10), (10, -10), (0, 12)), 220),
+            "square": (scaled((-10, -10), (10, -10), (10, 10), (-10, 10)), 400),
+            "hexagon": (
+                scaled((10, 0), (5, side), (-5, side), (-10, 0), (-5, -side), (5, -side)),
+                150 * math.sqrt(3),
+            ),
+            "circle": (circle, 100 * math.pi),
+        }
+        for name, toPoint, height, ruled in product(
+            profiles, (True, False), (15, -15), (True, False)
+        ):
+            with self.subTest(name, toPoint=toPoint, height=height, ruled=ruled):
+                profile, area = profiles[name]
+                body = self.Doc.addObject("PartDesign::Body", "Body")
+                bottom = body.newObject("Sketcher::SketchObject", "Bottom")
+                bottom.addGeometry(profile(1), False)
+                top = body.newObject("Sketcher::SketchObject", "Top")
+                top.Placement.Base.z = height
+                if toPoint:
+                    top.addGeometry(Part.Point(Base.Vector()))
+                else:
+                    top.addGeometry(profile(0.5), False)
+                loft = body.newObject("PartDesign::AdditiveLoft", "Loft")
+                loft.Profile = bottom
+                loft.Sections = [top]
+                loft.Ruled = ruled
+                self.Doc.recompute()
+
+                volume = area * abs(height) * (1 / 3 if toPoint else 7 / 12)
+                self.assertAlmostEqual(loft.Shape.Volume, volume, places=3)
+                self.assertEqual(loft.Shape.Solids[0].Orientation, "Forward")
+
+                fillet = body.newObject("PartDesign::Fillet", "Fillet")
+                fillet.Base = (
+                    loft,
+                    [
+                        f"Edge{index}"
+                        for index, edge in enumerate(loft.Shape.Edges, 1)
+                        if edge.BoundBox.ZLength < 1e-6 and abs(edge.CenterOfMass.z) < 1e-6
+                    ],
+                )
+                fillet.Radius = 0.5
+                self.Doc.recompute()
+                self.assertTrue(fillet.Shape.isValid())
+                self.assertLess(fillet.Shape.Volume, volume - 1)
+                self.assertGreater(fillet.Shape.Volume, volume * 0.98)
+
+    def testFilletAndChamferOnFirstFeatureLoft(self):
+        cases = {
+            "rectangle": ([(-10, -10, 10, 10)], [(-6, -6, 6, 6)], 3920),
+            "point": ([(-10, -10, 10, 10)], [], 2000),
+            "two solids": (
+                [(-10, -10, 10, 10), (30, -10, 50, 10)],
+                [(-6, -6, 6, 6), (34, -6, 46, 6)],
+                7840,
+            ),
+        }
+        for (name, (profiles, sections, volume)), height in product(cases.items(), (15, -15)):
+            with self.subTest(section=name, height=height):
+                body, loft = self._makeFirstFeatureLoft(height, profiles, sections)
+                self.assertAlmostEqual(loft.Shape.Volume, volume)
+                self.assertEqual({s.Orientation for s in loft.Shape.Solids}, {"Forward"})
+                edges = [
+                    f"Edge{index}"
+                    for index, edge in enumerate(loft.Shape.Edges, 1)
+                    if abs(edge.CenterOfMass.z) < 1e-6
+                ]
+                for feature, size in (("Fillet", "Radius"), ("Chamfer", "Size")):
+                    dressUp = body.newObject(f"PartDesign::{feature}", feature)
+                    dressUp.Base = (loft, edges)
+                    setattr(dressUp, size, 0.5)
+                    self.Doc.recompute()
+                    self.assertTrue(dressUp.Shape.isValid())
+                    self.assertLess(dressUp.Shape.Volume, volume - 1)
+                    self.assertGreater(dressUp.Shape.Volume, volume * 0.98)
+                    self.Doc.removeObject(dressUp.Name)
 
     def tearDown(self):
         # closing doc
