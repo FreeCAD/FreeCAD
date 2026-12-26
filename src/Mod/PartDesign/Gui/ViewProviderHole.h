@@ -70,6 +70,7 @@ public:
     ViewProviderHole();
     /// destructor
     ~ViewProviderHole() override;
+    void setErrorState(bool error);
     bool onDelete(const std::vector<std::string>& arg) override;
 
     /// grouping handling
@@ -81,6 +82,7 @@ public:
 
 protected:
     TaskDlgFeatureParameters* getEditDialog() override;
+    void unsetEdit(int ModNum) override;
     void updateData(const App::Property* prop) override;
 
 private:

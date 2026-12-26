@@ -56,6 +56,7 @@
 #include <Mod/PartDesign/Gui/ViewProviderHole.h>
 
 #include <Base/Placement.h>
+#include <Base/ServiceProvider.h>
 #include <Base/Tools.h>
 #include <App/Property.h>
 #include <Utilities.h>
@@ -76,6 +77,7 @@
 
 #include "ViewProviderHole.h"
 #include "TaskHoleParameters.h"
+#include "StyleParameters.h"
 
 using namespace PartDesignGui;
 
@@ -89,6 +91,33 @@ ViewProviderHole::ViewProviderHole()
 }
 
 ViewProviderHole::~ViewProviderHole() = default;
+
+void ViewProviderHole::setErrorState(bool error)
+{
+    auto* styleParameterManager = Base::provideService<Gui::StyleParameters::ParameterManager>();
+
+    // Keep the error contours visible, with no filled faces on either preview node.
+    const float shapeOpacity = error
+        ? 0.0F
+        : static_cast<float>(
+              styleParameterManager->resolve(StyleParameters::PreviewShapeOpacity).value
+          );
+    const float toolOpacity = error
+        ? 0.0F
+        : static_cast<float>(styleParameterManager->resolve(StyleParameters::PreviewToolOpacity).value);
+
+    pcPreviewShape->transparency = 1.0F - shapeOpacity;
+    setToolPreviewOpacity(toolOpacity);
+    pcPreviewShape->color = error
+        ? styleParameterManager->resolve(StyleParameters::PreviewErrorColor).asValue<SbColor>()
+        : PreviewColor.getValue().asValue<SbColor>();
+}
+
+void ViewProviderHole::unsetEdit(int ModNum)
+{
+    setErrorState(false);
+    ViewProvider::unsetEdit(ModNum);
+}
 
 bool ViewProviderHole::onDelete(const std::vector<std::string>& arg)
 {

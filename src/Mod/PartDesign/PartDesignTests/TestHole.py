@@ -149,6 +149,55 @@ class TestHole(unittest.TestCase):
         self.Doc.recompute()
         self.assertEqual(len(self.Hole.Shape.Faces), 8)
 
+    def testTaperedHoleIntersectsAxis(self):
+        """Recover from a taper crossing the hole axis (#23858)."""
+        self.Hole.Diameter = 10
+        self.Hole.Depth = 5
+        self.Hole.DepthType = 0
+        self.Hole.DrillPoint = 0
+        self.Hole.Tapered = True
+        self.Hole.TaperedAngle = 50
+        self.Doc.recompute()
+        self.assertTrue(self.Hole.isValid())
+        self.assertTrue(self.Hole.Shape.isValid())
+        initialVolume = self.Hole.Shape.Volume
+
+        self.Hole.Depth = 7
+        self.Doc.recompute()
+        self.assertIn("Invalid", self.Hole.State)
+        self.assertIn("Taper intersects the axis", self.Hole.getStatusString())
+
+        self.Hole.Depth = 5
+        self.Doc.recompute()
+        self.assertTrue(self.Hole.isValid())
+        self.assertTrue(self.Hole.Shape.isValid())
+        self.assertAlmostEqual(self.Hole.Shape.Volume, initialVolume)
+
+        self.Hole.Depth = 7
+        self.Doc.recompute()
+        self.assertIn("Invalid", self.Hole.State)
+        self.Hole.Diameter = 14
+        self.Doc.recompute()
+        self.assertTrue(self.Hole.isValid())
+        self.assertTrue(self.Hole.Shape.isValid())
+        self.assertLess(self.Hole.Shape.Volume, initialVolume)
+
+    def testTaperedHoleReachesAxis(self):
+        self.Hole.Diameter = 10
+        self.Hole.Depth = 5
+        self.Hole.DepthType = 0
+        self.Hole.DrillPoint = 0
+        self.Hole.Tapered = True
+        self.Hole.TaperedAngle = 45
+        self.Doc.recompute()
+        self.assertIn("Invalid", self.Hole.State)
+        self.assertIn("Taper reaches the axis", self.Hole.getStatusString())
+
+        self.Hole.TaperedAngle = 45.001
+        self.Doc.recompute()
+        self.assertTrue(self.Hole.isValid())
+        self.assertTrue(self.Hole.Shape.isValid())
+
     def testAngledDrillHole(self):
         self.Hole.Diameter = 6
         self.Hole.Depth = 10

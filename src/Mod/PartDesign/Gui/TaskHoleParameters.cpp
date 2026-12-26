@@ -293,9 +293,22 @@ TaskHoleParameters::TaskHoleParameters(ViewProviderHole* HoleView, QWidget* pare
 
     ui->CustomThreadClearance->setMinimum(pcHole->CustomThreadClearance.getMinimum());
     ui->CustomThreadClearance->setMaximum(pcHole->CustomThreadClearance.getMaximum());
+
+    HoleView->setErrorState(pcHole->isError());
 }
 
 TaskHoleParameters::~TaskHoleParameters() = default;
+
+void TaskHoleParameters::recomputeFeature()
+{
+    TaskFeatureParameters::recomputeFeature();
+
+    auto* hole = getObject<PartDesign::Hole>();
+    auto* holeView = getViewObject<ViewProviderHole>();
+    if (hole && holeView) {
+        holeView->setErrorState(hole->isError());
+    }
+}
 
 void TaskHoleParameters::modelThreadChanged()
 {

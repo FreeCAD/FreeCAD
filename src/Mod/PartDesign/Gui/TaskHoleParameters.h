@@ -60,6 +60,7 @@ public:
     ~TaskHoleParameters() override;
 
     void apply() override;
+    void recomputeFeature();
 
     bool getThreaded() const;
     long getThreadType() const;
