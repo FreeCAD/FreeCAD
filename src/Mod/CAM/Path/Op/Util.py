@@ -590,9 +590,7 @@ def getClearedAreas(currentOp, bbox):
 
         # other frame -> current frame
         toCurrent = currentFrame.inverse().multiply(otherFrame)
-        path = op.Path
-        if not toCurrent.isIdentity(1e-9):
-            path = PathUtil.applyPlacementToPath(toCurrent, path)
+        path = PathUtil.applyPlacementToPath(toCurrent, op.Path)
 
         tool = baseOp.ToolController.Tool
         diameter = tool.Diameter.getValueAs("mm")

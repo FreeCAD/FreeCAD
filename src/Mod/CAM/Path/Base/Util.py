@@ -1,24 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# ***************************************************************************
-# *   Copyright (c) 2017 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+# SPDX-FileCopyrightText: 2017 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """
 The purpose of this file is to collect some handy functions. The reason they
@@ -33,6 +32,7 @@ other than Path.Log, then it probably doesn't belong here.
 import Constants
 import FreeCAD
 import Part
+
 import Path
 import Path.Geom
 
@@ -65,7 +65,7 @@ def _getProperty(obj, prop):
 
 def getProperty(obj, prop):
     """getProperty(obj, prop) ... answer obj's property defined by its canonical name."""
-    o, attr, name = _getProperty(obj, prop)
+    _, attr, _ = _getProperty(obj, prop)
     return attr
 
 
@@ -99,7 +99,7 @@ def isValidBaseObject(obj):
     """isValidBaseObject(obj) ... returns true if the object can be used as a base for a job."""
     if hasattr(obj, "getParentGeoFeatureGroup") and obj.getParentGeoFeatureGroup():
         # Can't link to anything inside a geo feature group anymore
-        Path.Log.debug("%s is inside a geo feature group" % obj.Label)
+        Path.Log.debug(f"{obj.Label} is inside a geo feature group")
         return False
     if hasattr(obj, "BitBody") and hasattr(obj, "ShapeName"):
         # ToolBit's are not valid base objects
@@ -109,10 +109,10 @@ def isValidBaseObject(obj):
     if any(hasattr(ob, "ToolBitID") for ob in getattr(obj, "InListRecursive", [])):
         return False
     if obj.TypeId in NotValidBaseTypeIds:
-        Path.Log.debug("%s is blacklisted (%s)" % (obj.Label, obj.TypeId))
+        Path.Log.debug(f"{obj.Label} is blacklisted ({obj.TypeId})")
         return False
     if hasattr(obj, "Sheets") or hasattr(obj, "TagText"):  # Arch.Panels and Arch.PanelCut
-        Path.Log.debug("%s is not an Arch.Panel" % (obj.Label))
+        Path.Log.debug(f"{obj.Label} is not an Arch.Panel")
         return False
     import Part
 
@@ -447,8 +447,8 @@ def documentUnitSchema(doc):
         current = doc.UnitSystem
         if isinstance(current, str) and names and current in names:
             return list(names).index(current)
-    except Exception:
-        pass
+    except Exception as e:
+        Path.Log.debug(e)
     return None
 
 
@@ -458,12 +458,7 @@ def getPathWithPlacement(pathobj):
     to the obj's path
     """
 
-    if pathobj.Path is None:
-        return pathobj.Path
-
-    # check for no placement or placement POS=(0,0,0), Yaw-Pitch-Roll=(0,0,0)
-    # isIdentity() returns True if the placement has no displacement and no rotation
-    if not hasattr(pathobj, "Placement") or pathobj.Placement.isIdentity():
+    if pathobj.Path is None or not hasattr(pathobj, "Placement"):
         return pathobj.Path
 
     return applyPlacementToPath(pathobj.Placement, pathobj.Path)
@@ -474,6 +469,8 @@ def applyPlacementToPath(placement, path):
     Applies the rotation, and then position of the placement to path. GCODE_NOT_PATH_POINTS are
     left as they are, and in G91 a move's words are distances, which turn but do not shift.
     """
+    if placement.isIdentity(1e-9):
+        return path
 
     commands = []
     currX = 0
