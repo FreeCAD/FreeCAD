@@ -85,7 +85,8 @@ short FeatureExtrude::mustExecute() const
         || ReferenceAxis.isTouched() || AlongSketchNormal.isTouched() || Offset.isTouched()
         || Offset2.isTouched() || StartType.isTouched() || StartOffset.isTouched()
         || StartReference.isTouched() || UpToFace.isTouched() || UpToFace2.isTouched()
-        || UpToShape.isTouched() || UpToShape2.isTouched() || UseLegacyTaperDirection.isTouched()) {
+        || UpToShape.isTouched() || UpToShape2.isTouched() || UseLegacyTaperDirection.isTouched()
+        || CompleteFace.isTouched() || CompleteFace2.isTouched()) {
         return 1;
     }
     return ProfileBased::mustExecute();
@@ -323,6 +324,7 @@ void FeatureExtrude::updateProperties()
     TaperAngle.setReadOnly(!isTaper1Visible);
     UpToFace.setReadOnly(!isUpToFace1Enabled);
     UpToShape.setReadOnly(!isUpToShape1Enabled);
+    CompleteFace.setReadOnly(!isUpToFace1Enabled);
     Offset.setReadOnly(!isOffset1Enabled);
 
     Type2.setReadOnly(!isType2Enabled);
@@ -330,6 +332,7 @@ void FeatureExtrude::updateProperties()
     TaperAngle2.setReadOnly(!isTaper2Visible);
     UpToFace2.setReadOnly(!isUpToFace2Enabled);
     UpToShape2.setReadOnly(!isUpToShape2Enabled);
+    CompleteFace2.setReadOnly(!isUpToFace2Enabled);
     Offset2.setReadOnly(!isOffset2Enabled);
 
     const bool isStartOffsetEnabled = std::strcmp(StartType.getValueAsString(), "Profile plane") != 0;
@@ -556,6 +559,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                 taper1,
                 UpToFace,
                 UpToShape,
+                CompleteFace.getValue(),
                 dir,
                 offset1,
                 makeface,
@@ -580,6 +584,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                         taper1,
                         UpToFace,
                         UpToShape,
+                        CompleteFace.getValue(),
                         dir,
                         offset1,
                         makeface,
@@ -599,6 +604,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                         taper1,
                         UpToFace,
                         UpToShape,
+                        CompleteFace.getValue(),
                         dir2,
                         offset1,
                         makeface,
@@ -626,6 +632,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                         taper1,
                         UpToFace,
                         UpToShape,
+                        CompleteFace.getValue(),
                         dir,
                         offset1,
                         makeface,
@@ -646,6 +653,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                     taper1,
                     UpToFace,
                     UpToShape,
+                    CompleteFace.getValue(),
                     dir,
                     offset1,
                     makeface,
@@ -692,6 +700,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                     0.0,
                     UpToFace2,
                     UpToShape2,
+                    CompleteFace2.getValue(),
                     dir2,
                     offset2,
                     makeface,
@@ -715,6 +724,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                     0.0,
                     UpToFace,
                     UpToShape,
+                    CompleteFace.getValue(),
                     dir,
                     offset1,
                     makeface,
@@ -733,6 +743,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                     taper1,
                     UpToFace,
                     UpToShape,
+                    CompleteFace.getValue(),
                     dir,
                     offset1,
                     makeface,
@@ -751,6 +762,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
                     taper2,
                     UpToFace2,
                     UpToShape2,
+                    CompleteFace2.getValue(),
                     dir2,
                     offset2,
                     makeface,
@@ -899,6 +911,7 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
     double taperAngleDeg,
     App::PropertyLinkSub& upToFacePropHandle,
     App::PropertyLinkSubList& upToShapePropHandle,
+    bool completeFace,
     gp_Dir dir,
     double offsetVal,
     bool makeFace,
@@ -937,6 +950,10 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
         if (faceCount == 1) {
             getUpToFace(upToShape, base, sketchshape, method, dir);
             addOffsetToFace(upToShape, dir, offsetVal);
+            if (method == "UpToFace" && completeFace && !upToShape.isPlanarFace()) {
+                prism.makeElementPrismToCompleteFace(sketchshape, upToShape, dir);
+                return prism;
+            }
         }
         else {
             if (fabs(offsetVal) > Precision::Confusion()) {
