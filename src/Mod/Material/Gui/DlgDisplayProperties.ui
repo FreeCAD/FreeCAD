@@ -52,7 +52,7 @@
         <item>
          <widget class="QLabel" name="textLabel1">
           <property name="text">
-           <string>Document window</string>
+           <string>Display mode</string>
           </property>
          </widget>
         </item>
@@ -357,7 +357,7 @@
         <item row="1" column="1">
          <widget class="QPushButton" name="buttonColorPlot">
           <property name="text">
-            <string>Color Plot</string>
+           <string>Color Plot</string>
           </property>
          </widget>
         </item>
@@ -367,7 +367,7 @@
         <item row="0" column="1">
          <widget class="QPushButton" name="buttonCustomAppearance">
           <property name="text">
-            <string>Appearance</string>
+           <string>Appearance</string>
           </property>
          </widget>
         </item>
