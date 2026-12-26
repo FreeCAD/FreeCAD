@@ -26,6 +26,9 @@ import unittest
 import FreeCAD
 import FreeCADGui
 
+from PySide import QtCore
+from PySide.QtGui import QApplication
+
 """ Test active object list """
 
 
@@ -280,6 +283,39 @@ class TestActiveObject(unittest.TestCase):
         self.assertEqual(boolean.ViewObject.SwitchNode.whichChild.getValue(), booleanMode)
         tools[0].ViewObject.show()
         self.assertEqual(tools[0].ViewObject.SwitchNode.whichChild.getValue(), toolMode)
+
+    def testNewSketchActivatesBodyShownByLinks(self):
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        part = self.doc.addObject("App::Part", "Part")
+        part.addObject(body)
+        link = self.doc.addObject("App::Link", "Link")
+        link.LinkedObject = part
+        group = self.doc.addObject("App::DocumentObjectGroup", "Group")
+        group.addObject(part)
+        groupLink = self.doc.addObject("App::Link", "GroupLink")
+        groupLink.LinkedObject = group
+        self.doc.recompute()
+        FreeCADGui.activateView("Gui::View3DInventor", True)
+        FreeCADGui.Selection.clearSelection()
+
+        dialogs = []
+
+        def reject():
+            dialog = QApplication.activeModalWidget()
+            if dialog is not None:
+                dialogs.append(dialog.windowTitle())
+                dialog.reject()
+
+        timer = QtCore.QTimer()
+        timer.timeout.connect(reject)
+        timer.start(100)
+        FreeCADGui.runCommand("PartDesign_NewSketch")
+        timer.stop()
+        FreeCADGui.Control.closeDialog()
+
+        self.assertEqual(dialogs, [])
+        active = FreeCADGui.activeView().getActiveObject("pdbody", False)
+        self.assertEqual(active, (body, part, "Body."))
 
     def tearDown(self):
         FreeCAD.closeDocument("PartDesignTestSketch")

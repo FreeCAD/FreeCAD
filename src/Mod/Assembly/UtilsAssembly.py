@@ -381,6 +381,24 @@ def getJcsGlobalPlc(jcsPlc, ref):
     return obj_global_plc * jcsPlc
 
 
+def getParentPath(obj):
+    parents = obj.Parents
+    if len(parents) < 2:
+        return parents[0] if parents else None
+
+    # Copies shown by links have more links in their path than the object itself
+    paths = {}
+    for path in parents:
+        objs = path[0].getSubObjectList(path[1])
+        links = sum(getattr(obj, "LinkedObject", None) is not None for obj in objs)
+        sameLinks = paths.setdefault(links, [])
+        if path not in sameLinks:
+            sameLinks.append(path)
+
+    fewest = paths[min(paths)]
+    return fewest[0] if len(fewest) == 1 else None
+
+
 def getGlobalPlacement(ref, targetObj=None):
     if not isRefValid(ref, 1):
         return App.Placement()
@@ -392,10 +410,10 @@ def getGlobalPlacement(ref, targetObj=None):
     # or if he has nested the assembly, we need to adjust it.
     # Example : Part / Assembly / Cylinder / Face1
     # ref is [(Cylinder, 'Face1')]
-    parents = rootObj.Parents  # [(<Part object>, 'Assembly.Cylinder.')]
-    if parents is not None and len(parents) == 1 and len(parents[0]) == 2:
-        rootObj = parents[0][0]
-        subName = parents[0][1] + subName
+    path = getParentPath(rootObj)  # (<Part object>, 'Assembly.Cylinder.')
+    if path is not None:
+        rootObj = path[0]
+        subName = path[1] + subName
 
     return rootObj.getPlacementOf(subName, targetObj)
 
@@ -1037,10 +1055,10 @@ def getReferenceOwnerShape(ref):
     # That object's shape is current; a link array's stored compound is not.
     root = ref[0]
     sub = ref[1][0]
-    parents = root.Parents
-    if parents is not None and len(parents) == 1 and len(parents[0]) == 2:
-        root = parents[0][0]
-        sub = parents[0][1] + sub
+    path = getParentPath(root)
+    if path is not None:
+        root = path[0]
+        sub = path[1] + sub
     dot = sub.rfind(".")
     if root is None or dot <= 0:
         return None

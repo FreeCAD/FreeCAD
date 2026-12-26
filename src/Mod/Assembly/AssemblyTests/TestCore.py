@@ -724,3 +724,29 @@ class TestCore(AssemblyTestBase):
 
     def test_link_array_joint_on_point_pattern(self):
         self._check_pattern_array_joint("Point")
+
+    def test_global_placement_ignores_links_to_the_assembly(self):
+        _msg("  Test 'Global placement ignores links to the assembly'")
+        box = self._box(
+            self.assembly, "Box", 10, 20, 30, App.Placement(App.Vector(1, 2, 3), App.Rotation())
+        )
+        self.assembly.Placement = App.Placement(App.Vector(10, 0, 0), App.Rotation(30, 0, 0))
+        offset = App.Placement(App.Vector(0, 50, 0), App.Rotation(0, 40, 0))
+
+        link = self.doc.addObject("App::Link", "Link")
+        link.LinkedObject = self.assembly
+        group = self.doc.addObject("App::DocumentObjectGroup", "Group")
+        group.addObject(self.assembly)
+        groupLink = self.doc.addObject("App::Link", "GroupLink")
+        groupLink.LinkedObject = group
+        link.Placement = offset
+        groupLink.Placement = offset
+        self.doc.recompute()
+
+        ref = (box, ["Face6", "Vertex7"])
+        expected = box.getGlobalPlacement()
+        self.assertTrue(UtilsAssembly.getGlobalPlacement(ref).isSame(expected, 1e-6))
+        self._assert_marker("Box.Vertex7")
+        shape = UtilsAssembly.getReferenceOwnerShape(ref)
+        point = Part.getShape(self.assembly, "Box.", App.Matrix(), True).Vertexes[6].Point
+        self.assertLess((shape.Vertexes[6].Point - point).Length, 1e-6)

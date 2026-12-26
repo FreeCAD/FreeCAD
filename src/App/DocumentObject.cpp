@@ -1404,6 +1404,28 @@ std::vector<std::string> DocumentObject::getSubObjects(int reason) const
     return ret;
 }
 
+namespace
+{
+// A GeoFeatureGroup, link group or link array shows its members only inside itself
+bool isInSceneRoot(const DocumentObject* obj)
+{
+    if (GeoFeatureGroupExtension::getGroupOfObject(obj)) {
+        return false;
+    }
+    for (auto parent : obj->getInList()) {
+        auto link = parent->getExtensionByType<LinkBaseExtension>(true);
+        if (!link) {
+            continue;
+        }
+        const auto& members = link->getElementListValue();
+        if (std::ranges::find(members, obj) != members.end()) {
+            return false;
+        }
+    }
+    return true;
+}
+}  // namespace
+
 std::vector<std::pair<App::DocumentObject*, std::string>>
 DocumentObject::getParents(int depth) const
 {
@@ -1433,7 +1455,7 @@ DocumentObject::getParents(int depth) const
 
         for (auto parent : links) {
             auto parents = parent->getParents(depth + 1);
-            if (parents.empty()) {
+            if (parents.empty() || isInSceneRoot(parent)) {
                 parents.emplace_back(parent, std::string());
             }
 
