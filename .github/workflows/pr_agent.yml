@@ -1,0 +1,55 @@
+name: PR-Agent review
+
+on:
+  pull_request_target:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+# This job has secrets and runs for PRs from forks. Never check out or execute PR code in it.
+jobs:
+  review:
+    if: >-
+      github.repository == 'FreeCAD/FreeCAD'
+      && github.event.sender.type != 'Bot'
+      && (
+        (
+          github.event_name == 'pull_request_target'
+          && github.event.label.name == 'AI review'
+        )
+        || (
+          github.event_name == 'issue_comment'
+          && github.event.issue.pull_request
+          && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+          && (startsWith(github.event.comment.body, '/review') || startsWith(github.event.comment.body, '/ask'))
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pr-agent-${{ github.event.pull_request.number || github.event.issue.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+
+      - name: Run PR-Agent
+        uses: docker://pragent/pr-agent@sha256:94c7134dc1d6addde4e3d62738d6076996e3cf0ef561fc5e15eb72d46667e2dd # 0.51.0-github_action
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Infomaniak provides an OpenAI-compatible API, so it uses the OpenAI settings.
+          OPENAI_KEY: ${{ secrets.PR_AGENT_LLM_KEY }}
+          OPENAI__API_BASE: https://api.infomaniak.com/2/ai/${{ vars.INFOMANIAK_PRODUCT_ID }}/openai/v1
+          GITHUB_ACTION_CONFIG__PR_ACTIONS: '["labeled"]'
+          GITHUB_ACTION_CONFIG__AUTO_REVIEW: "true"
+          GITHUB_ACTION_CONFIG__AUTO_DESCRIBE: "false"
+          GITHUB_ACTION_CONFIG__AUTO_IMPROVE: "false"

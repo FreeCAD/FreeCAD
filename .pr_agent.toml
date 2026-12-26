@@ -1,0 +1,43 @@
+[config]
+model = "openai/Qwen/Qwen3.8-27B-FP8" # "openai/" selects the API protocol, not the provider
+fallback_models = []
+custom_model_max_tokens = 100000 # Input limit set by Infomaniak
+max_output_tokens = 32000 # Includes the thinking tokens
+temperature = 1.0 # Recommended by Qwen for thinking mode
+ai_timeout = 600
+retry_same_model_on_timeout = false # A second attempt would exceed the job timeout
+repo_context_files = [
+    "contrib/guidelines/reviewing-changes.md",
+    "contrib/guidelines/writing-code.md",
+]
+publish_output_progress = false
+output_run_details = true
+
+[pr_reviewer]
+review_heading = "AI review"
+num_max_findings = 5
+inline_key_issues = false
+require_estimate_effort_to_review = false
+enable_review_labels_effort = false
+enable_review_labels_security = false
+extra_instructions = """
+- Report only defects you can tie to a specific changed line, with the input or state that triggers them.
+- Do not comment on formatting; pre-commit handles it.
+- Code must compile as C++20. Do not suggest C++23-only library features.
+- App code must not depend on Gui or Qt widgets and must work headless.
+- Flag changes that break restoring existing documents or the public Python API.
+"""
+
+[pr_questions]
+ask_heading = "AI answer"
+
+[ignore]
+glob = [
+    "src/3rdParty/**",
+    "**/*.ts", # Qt translations, not TypeScript
+    "**/*.svg",
+    "**/*.lex.c",
+    "**/*.lex.cpp",
+    "**/*.tab.c",
+    "**/*.tab.h",
+]
