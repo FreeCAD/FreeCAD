@@ -1243,6 +1243,7 @@ void NotificationArea::showInNotificationArea()
                 if (!item->isShown()) {
                     QTimer::singleShot(
                         pImp->notificationExpirationTime,
+                        this,
                         [this, item, repetitions = item->getRepetitions()]() {
                             // guard to avoid modifying the notification
                             // start index while creating the tooltip
