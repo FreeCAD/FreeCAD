@@ -138,8 +138,6 @@ DlgDisplayPropertiesImp::DlgDisplayPropertiesImp(QWidget* parent, Qt::WindowFlag
     d->ui.setupUi(this);
     setupConnections();
 
-    d->ui.textLabel1_3->hide();
-    d->ui.changePlot->hide();
     d->ui.buttonLineColor->setModal(false);
     d->ui.buttonPointColor->setModal(false);
 
@@ -199,10 +197,6 @@ void DlgDisplayPropertiesImp::setupConnections()
             &QComboBox::textActivated,
             this,
             &DlgDisplayPropertiesImp::onChangeModeActivated);
-    connect(d->ui.changePlot,
-            &QComboBox::textActivated,
-            this,
-            &DlgDisplayPropertiesImp::onChangePlotActivated);
     connect(d->ui.spinTransparency,
             qOverload<int>(&QSpinBox::valueChanged),
             this,
@@ -413,11 +407,6 @@ void DlgDisplayPropertiesImp::onChangeModeActivated(const QString& s)
             prop->setValue(static_cast<const char*>(s.toUtf8()));
         }
     }
-}
-
-void DlgDisplayPropertiesImp::onChangePlotActivated(const QString& s)
-{
-    Base::Console().log("Plot = {}\n", s.toStdString());
 }
 
 /**

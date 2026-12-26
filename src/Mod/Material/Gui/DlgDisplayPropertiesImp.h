@@ -65,7 +65,6 @@ public:
 
 private Q_SLOTS:
     void onChangeModeActivated(const QString&);
-    void onChangePlotActivated(const QString&);
     void onSpinTransparencyValueChanged(int);
     void onSpinPointSizeValueChanged(int);
     void onButtonLineColorChanged();
