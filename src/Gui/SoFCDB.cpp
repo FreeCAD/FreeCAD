@@ -43,7 +43,7 @@
 
 #include <Base/FileInfo.h>
 #include <Base/Persistence.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Tools.h>
 #include <zipios++/gzipoutputstream.h>
 
@@ -390,7 +390,7 @@ bool Gui::SoFCDB::writeToVRML(SoNode* node, const char* filename, bool binary)
         // returned true and no error message appeared but anyway it didn't work.
         // Strange is that reading GZIPped VRML files works.
         // So, we do the compression on our own.
-        Base::ofstream str(fi, std::ios::out | std::ios::binary);
+        std::ofstream str(fi.path(), std::ios::binary);
         zipios::GZIPOutputStream gzip(str);
 
         if (gzip) {
@@ -400,7 +400,7 @@ bool Gui::SoFCDB::writeToVRML(SoNode* node, const char* filename, bool binary)
         }
     }
     else {
-        Base::ofstream str(fi, std::ios::out);
+        std::ofstream str(fi.path());
 
         if (str) {
             str << buffer;
@@ -419,7 +419,7 @@ bool Gui::SoFCDB::writeToX3D(SoNode* node, const char* filename, bool binary)
 
     Base::FileInfo fi(filename);
     if (binary) {
-        Base::ofstream str(fi, std::ios::out | std::ios::binary);
+        std::ofstream str(fi.path(), std::ios::binary);
         zipios::GZIPOutputStream gzip(str);
 
         if (gzip) {
@@ -429,7 +429,7 @@ bool Gui::SoFCDB::writeToX3D(SoNode* node, const char* filename, bool binary)
         }
     }
     else {
-        Base::ofstream str(fi, std::ios::out);
+        std::ofstream str(fi.path());
 
         if (str) {
             str << buffer;
@@ -754,7 +754,7 @@ bool Gui::SoFCDB::writeToFile(SoNode* node, const char* filename, bool binary)
     else if (fi.hasExtension("xhtml")) {
         std::string buffer;
         if (SoFCDB::writeToX3DOM(node, buffer)) {
-            Base::ofstream str(Base::FileInfo(filename), std::ios::out);
+            std::ofstream str(Base::FileInfo(filename).path());
 
             if (str) {
                 str << buffer;
@@ -766,7 +766,7 @@ bool Gui::SoFCDB::writeToFile(SoNode* node, const char* filename, bool binary)
     else if (fi.hasExtension("iv")) {
         // Write Inventor in ASCII
         std::string buffer = SoFCDB::writeNodesToString(node);
-        Base::ofstream str(Base::FileInfo(filename), std::ios::out);
+        std::ofstream str(Base::FileInfo(filename).path());
 
         if (str) {
             str << buffer;

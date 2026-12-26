@@ -23,7 +23,8 @@
 #include <Base/Console.h>
 #include <Base/PyObjectBase.h>
 #include <Base/Reader.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 #include <Base/Writer.h>
 #include <Base/Uuid.h>
 #include <Base/Tools.h>
@@ -469,7 +470,7 @@ void PropertyFileIncluded::SaveDocFile(Base::Writer& writer) const
         return;
     }
 
-    Base::ifstream from(Base::FileInfo(_cValue), std::ios::in | std::ios::binary);
+    std::ifstream from(Base::FileInfo(_cValue).path(), std::ios::binary);
     if (!from) {
         std::stringstream str;
         str << "PropertyFileIncluded::SaveDocFile(): "
@@ -509,7 +510,7 @@ void PropertyFileIncluded::RestoreDocFile(Base::Reader& reader)
         // same file of another object (e.g. for copy&paste of objects inside the same document).
         return;
     }
-    Base::ofstream to(fi, std::ios::out | std::ios::binary);
+    std::ofstream to(fi.path(), std::ios::binary);
     if (!to) {
         std::stringstream str;
         str << "PropertyFileIncluded::RestoreDocFile(): "

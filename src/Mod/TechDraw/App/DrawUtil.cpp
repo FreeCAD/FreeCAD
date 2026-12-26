@@ -60,7 +60,7 @@
 #include <Base/Converter.h>
 #include <Base/FileInfo.h>
 #include <Base/Parameter.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Tools.h>
 #include <Base/UnitsApi.h>
 #include <Base/Vector3D.h>
@@ -1833,7 +1833,7 @@ void DrawUtil::copyFile(std::string inSpec, std::string outSpec)
     if (inSpec.empty()) {
         // create an empty file
         Base::FileInfo fi(outSpec);
-        Base::ofstream output(fi);
+        std::ofstream output(fi.path());
         return;
     }
     Base::FileInfo fi(inSpec);

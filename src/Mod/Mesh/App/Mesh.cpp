@@ -33,7 +33,7 @@
 #include <Base/Interpreter.h>
 #include <Base/Reader.h>
 #include <Base/Sequencer.h>
-#include <Base/Stream.h>
+#include <Base/FileInfo.h>
 #include <Base/Tools.h>
 #include <Base/ViewProj.h>
 #include <Base/Writer.h>

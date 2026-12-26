@@ -36,7 +36,7 @@
 #include <Base/FileInfo.h>
 #include <Base/Interpreter.h>
 #include <Base/Sequencer.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Tools.h>
 #include <Base/XMLTools.h>
 #include "Core/Iterator.h"
@@ -359,7 +359,7 @@ ExporterAMF::ExporterAMF(std::string fileName, const std::map<std::string, std::
         outputStreamPtr = zipStreamPtr;
     }
     else {
-        outputStreamPtr = new Base::ofstream(fi, std::ios::out | std::ios::binary);
+        outputStreamPtr = new std::ofstream(fi.path(), std::ios::binary);
     }
 
     if (outputStreamPtr) {

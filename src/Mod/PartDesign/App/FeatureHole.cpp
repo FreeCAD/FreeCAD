@@ -56,7 +56,8 @@
 #include <Base/Converter.h>
 #include <Base/Placement.h>
 #include <Base/Reader.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 #include <Base/Tools.h>
 #include <Mod/Part/App/FaceMakerCheese.h>
 #include <Mod/Part/App/TopoShapeMapper.h>
@@ -2725,7 +2726,7 @@ void Hole::readCutDefinitions()
         for (const auto& f : files) {
             if (f.extension() == "json") {
                 try {
-                    Base::ifstream input(f);
+                    std::ifstream input(f.path());
                     nlohmann::json j;
                     input >> j;
                     CutDimensionSet screwtype = j.get<CutDimensionSet>();

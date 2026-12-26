@@ -33,7 +33,7 @@
 #include <App/DocumentObserver.h>
 #include <Base/Console.h>
 #include <Base/FileInfo.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Gui/ReportView.h>
 #include <Mod/Mesh/App/MeshFeature.h>
 
@@ -317,7 +317,7 @@ bool RemeshGmsh::writeProject(QString& inpFile, QString& outFile)
     if (!d->mesh.expired()) {
         Base::FileInfo stl(d->stlFile);
         MeshCore::MeshOutput output(d->copy);
-        Base::ofstream stlOut(stl, std::ios::out | std::ios::binary);
+        std::ofstream stlOut(stl.path(), std::ios::binary);
         output.SaveBinarySTL(stlOut);
         stlOut.close();
 
@@ -334,7 +334,7 @@ bool RemeshGmsh::writeProject(QString& inpFile, QString& outFile)
 
         // Gmsh geo file
         Base::FileInfo geo(d->geoFile);
-        Base::ofstream geoOut(geo, std::ios::out);
+        std::ofstream geoOut(geo.path());
         // Examples on how to use Gmsh: https://sfepy.org/doc-devel/preprocessing.html
         // https://gmsh.info//doc/texinfo/gmsh.html
         // https://docs.salome-platform.org/latest/gui/GMSHPLUGIN/gmsh_2d_3d_hypo_page.html
@@ -389,7 +389,7 @@ bool RemeshGmsh::loadOutput()
 
     Mesh::MeshObject kernel;
     MeshCore::MeshInput input(kernel.getKernel());
-    Base::ifstream stlIn(stl, std::ios::in | std::ios::binary);
+    std::ifstream stlIn(stl.path(), std::ios::binary);
     input.LoadBinarySTL(stlIn);
     stlIn.close();
     kernel.harmonizeNormals();

@@ -44,7 +44,7 @@
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
 #include <Base/Reader.h>
-#include <Base/Stream.h>
+#include <fstream>
 
 #include "Sheet.h"
 #include "SheetObserver.h"
@@ -219,7 +219,7 @@ bool Sheet::getCharsFromPrefs(char& delim, char& quote, char& escape, std::strin
 bool Sheet::importFromFile(const std::string& filename, char delimiter, char quoteChar, char escapeChar)
 {
     Base::FileInfo fi(filename);
-    Base::ifstream file(fi, std::ios::in);
+    std::ifstream file(fi.path());
     int row = 0;
 
     PropertySheet::AtomicPropertyChange signaller(cells);
@@ -309,11 +309,10 @@ static void writeEscaped(std::string const& s, char quoteChar, char escapeChar, 
 
 bool Sheet::exportToFile(const std::string& filename, char delimiter, char quoteChar, char escapeChar) const
 {
-    Base::ofstream file;
     int prevRow = -1, prevCol = -1;
 
     Base::FileInfo fi(filename);
-    file.open(fi, std::ios::out | std::ios::ate | std::ios::binary);
+    std::ofstream file(fi.path(), std::ios::ate | std::ios::binary);
 
     if (!file.is_open()) {
         return false;

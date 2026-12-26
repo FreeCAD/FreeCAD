@@ -29,6 +29,8 @@
 
 
 #include <Base/Matrix.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 #include <Base/Stream.h>
 #include <Base/Writer.h>
 
@@ -241,7 +243,7 @@ void PointKernel::RestoreDocFile(Base::Reader& reader)
 
 void PointKernel::save(const char* file) const
 {
-    Base::ofstream out(Base::FileInfo(file), std::ios::out);
+    std::ofstream out(Base::FileInfo(file).path());
     save(out);
 }
 

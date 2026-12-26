@@ -26,7 +26,7 @@
 #pragma once
 
 #include <Base/Console.h>
-#include <Base/Stream.h>
+#include <fstream>
 
 
 namespace Base
@@ -62,7 +62,7 @@ public:
     ConsoleObserverFile& operator=(ConsoleObserverFile&&) = delete;
 
 private:
-    Base::ofstream cFileStream;
+    std::ofstream cFileStream;
 };
 
 /** The CmdConsoleObserver class

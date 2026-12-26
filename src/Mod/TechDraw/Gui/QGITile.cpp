@@ -29,7 +29,7 @@
 #include <Base/Console.h>
 #include <Base/FileInfo.h>
 #include <Base/Parameter.h>
-#include <Base/Stream.h>
+#include <fstream>
 
 #include <Mod/TechDraw/App/DrawTileWeld.h>
 #include <Mod/TechDraw/App/DrawUtil.h>
@@ -174,7 +174,7 @@ void QGITile::makeText()
 std::string QGITile::getStringFromFile(const std::string& inSpec)
 {
     Base::FileInfo fi(inSpec);
-    Base::ifstream f(fi);
+    std::ifstream f(fi.path());
     std::stringstream ss;
     ss << f.rdbuf();
     return ss.str();

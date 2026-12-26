@@ -21,7 +21,7 @@
 
 #include <Base/FileInfo.h>
 #include <Base/Interpreter.h>
-#include <Base/Stream.h>
+#include <fstream>
 
 #include "Document.h"
 #include "DocumentObject.h"
@@ -317,7 +317,7 @@ PyObject* DocumentPy::mergeProject(PyObject* args)
     PY_TRY
     {
         Base::FileInfo fi(filename);
-        Base::ifstream str(fi, std::ios::in | std::ios::binary);
+        std::ifstream str(fi.path(), std::ios::binary);
         App::Document* doc = getDocumentPtr();
         MergeDocuments md(doc);
         md.importObjects(str);
@@ -334,7 +334,7 @@ PyObject* DocumentPy::exportGraphviz(PyObject* args)
     }
     if (fn) {
         Base::FileInfo fi(fn);
-        Base::ofstream str(fi);
+        std::ofstream str(fi.path());
         getDocumentPtr()->exportGraphviz(str);
         str.close();
         Py_Return;

@@ -27,7 +27,8 @@
 
 
 #include <Base/Exception.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 
 #include "ViewProviderExtern.h"
 #include "SoFCSelection.h"
@@ -56,7 +57,7 @@ void ViewProviderExtern::setModeByString(const char* name, const char* ivFragmen
 void ViewProviderExtern::setModeByFile(const char* name, const char* ivFileName)
 {
     SoInput in;
-    Base::ifstream file(Base::FileInfo(ivFileName), std::ios::in | std::ios::binary);
+    std::ifstream file(Base::FileInfo(ivFileName).path(), std::ios::binary);
     if (file) {
         std::streamoff size = 0;
         std::streambuf* buf = file.rdbuf();
