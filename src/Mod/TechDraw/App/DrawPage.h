@@ -52,6 +52,7 @@ public:
     App::PropertyEnumeration ProjectionType;// First or Third angle
 
     App::PropertyInteger NextBalloonIndex;
+    App::PropertyInteger NextViewIdentifierIndex;
 
     /** @name methods override Feature */
     //@{
@@ -96,6 +97,9 @@ public:
     std::vector<App::DocumentObject*> getAllViews() const;
 
     int getNextBalloonIndex();
+    /// Return the next page-wide identifier for named views (A..Z, AA..) that no section
+    /// or detail on the page uses yet. With advance, the next call proposes a later one.
+    std::string getNextViewIdentifier(bool advance = true);
 
     void updateAllViews();
     static bool GlobalUpdateDrawings();

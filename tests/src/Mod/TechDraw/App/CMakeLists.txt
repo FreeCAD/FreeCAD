@@ -2,5 +2,8 @@
 
 add_executable(TechDraw_tests_run
         CosmeticExtension.cpp
+        DrawPage.cpp
+        DrawViewSection.cpp
         LineFormat.cpp
+        ViewPlacement.cpp
 )
