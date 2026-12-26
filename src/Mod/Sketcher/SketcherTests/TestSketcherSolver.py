@@ -271,6 +271,182 @@ class TestSketcherSolver(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("SketchSolverTest")
 
+    def testPositionDatumAllowsSlidingAlongGuide(self):
+        for subject in ("point", "circle", "circle with coincident point"):
+            with self.subTest(subject=subject):
+                sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+                guide = sketch.addGeometry(Part.LineSegment(vec(0, 0), vec(100, 0)))
+                sketch.addConstraint(Sketcher.Constraint("Horizontal", guide))
+                sketch.addConstraint(Sketcher.Constraint("Distance", guide, 100.0))
+                if subject == "point":
+                    moving = sketch.addGeometry(Part.Point(vec(20, 0)))
+                    pos = 1
+                else:
+                    moving = sketch.addGeometry(Part.Circle(vec(20, 0), App.Vector(0, 0, 1), 3))
+                    pos = 3
+                if subject == "circle with coincident point":
+                    companion = sketch.addGeometry(Part.Point(vec(20, 0)))
+                    sketch.addConstraint(
+                        Sketcher.Constraint("Coincident", moving, pos, companion, 1)
+                    )
+                sketch.addConstraint(Sketcher.Constraint("PointOnObject", moving, pos, guide))
+                x = sketch.addConstraint(Sketcher.Constraint("DistanceX", moving, pos, 20.0))
+                self.Doc.recompute()
+                sketch.setDatum(x, App.Units.Quantity("60 mm"))
+                self.Doc.recompute()
+                self.assertSuccessfulSolve(sketch)
+                self.assertVectorAlmostEqual(sketch.getPoint(moving, pos), vec(60, 0))
+                self.assertVectorAlmostEqual(sketch.getPoint(guide, 1), vec(0, 0))
+                self.assertVectorAlmostEqual(sketch.getPoint(guide, 2), vec(100, 0))
+                if subject == "circle with coincident point":
+                    self.assertVectorAlmostEqual(sketch.getPoint(companion, 1), vec(60, 0))
+
+    def testPositionDatumOnFreeEndpoint(self):
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        line = sketch.addGeometry(Part.LineSegment(vec(0, 0), vec(10, 8)))
+        x = sketch.addConstraint(Sketcher.Constraint("DistanceX", line, 2, 10.0))
+        self.Doc.recompute()
+        sketch.setDatum(x, App.Units.Quantity("20 mm"))
+        self.Doc.recompute()
+        self.assertSuccessfulSolve(sketch)
+        self.assertVectorAlmostEqual(sketch.getPoint(line, 1), vec(0, 0))
+        self.assertVectorAlmostEqual(sketch.getPoint(line, 2), vec(20, 8))
+
+    def testPositionDatumMovesSharedJoint(self):
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        sketch.addGeometry(Part.LineSegment(vec(0, 0), vec(10, 8)))
+        sketch.addGeometry(Part.LineSegment(vec(10, 8), vec(30, 16)))
+        sketch.addConstraint(Sketcher.Constraint("Coincident", 0, 2, 1, 1))
+        x = sketch.addConstraint(Sketcher.Constraint("DistanceX", 0, 2, 10.0))
+        self.Doc.recompute()
+        sketch.setDatum(x, App.Units.Quantity("20 mm"))
+        self.Doc.recompute()
+        self.assertSuccessfulSolve(sketch)
+        self.assertVectorAlmostEqual(sketch.getPoint(0, 1), vec(0, 0))
+        self.assertVectorAlmostEqual(sketch.getPoint(0, 2), vec(20, 8))
+        self.assertVectorAlmostEqual(sketch.getPoint(1, 1), vec(20, 8))
+        self.assertVectorAlmostEqual(sketch.getPoint(1, 2), vec(30, 16))
+
+    def testPolygonHeightPreservesVertices(self):
+        from ProfileLib.RegularPolygon import makeRegularPolygon
+
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        center = vec(0, 100)
+        makeRegularPolygon(sketch, 6, center, vec(5, 100))
+        sketch.addConstraint(Sketcher.Constraint("PointOnObject", 6, 3, -2))
+        height = sketch.addConstraint(Sketcher.Constraint("DistanceY", 6, 3, 100.0))
+        sketch.addConstraint(Sketcher.Constraint("Radius", 6, 5.0))
+        sketch.addConstraint(Sketcher.Constraint("Horizontal", 6, 3, 5, 2))
+        self.Doc.recompute()
+        offsets = [sketch.getPoint(i, 1) - center for i in range(6)]
+        for y in (0, 200, -200):
+            sketch.setDatum(height, App.Units.Quantity(f"{y} mm"))
+            self.Doc.recompute()
+            self.assertEqual(sketch.solve(), 0)
+            for i, offset in enumerate(offsets):
+                self.assertTrue(sketch.getPoint(i, 1).isEqual(vec(0, y) + offset, 1e-6))
+
+    def testRejectCollapsedSegment(self):
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        sketch.addGeometry(Part.LineSegment(vec(0, 0), vec(10, 0)))
+        sketch.addConstraint(Sketcher.Constraint("Coincident", 0, 1, -1, 1))
+        sketch.addConstraint(Sketcher.Constraint("Horizontal", 0))
+        x = sketch.addConstraint(Sketcher.Constraint("DistanceX", 0, 2, 10.0))
+        self.Doc.recompute()
+        with self.assertRaises(ValueError):
+            sketch.setDatum(x, App.Units.Quantity("0 mm"))
+        self.Doc.recompute()
+        self.assertAlmostEqual(sketch.Constraints[x].Value, 10)
+        self.assertTrue(sketch.getPoint(0, 2).isEqual(vec(10, 0), 1e-6))
+        sketch.setDatum(x, App.Units.Quantity("-20 mm"))
+        self.Doc.recompute()
+        self.assertTrue(sketch.getPoint(0, 2).isEqual(vec(-20, 0), 1e-6))
+
+    def testFlatteningClosedAndOpenLineProfiles(self):
+        for closed in (False, True):
+            with self.subTest(closed=closed):
+                sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+                a, b, tip = vec(0, 0), vec(10, 0), vec(5, 8)
+                sketch.addGeometry(Part.LineSegment(a, b))
+                sketch.addGeometry(Part.LineSegment(b, tip))
+                c = Sketcher.Constraint
+                sketch.addConstraint(c("Coincident", 0, 2, 1, 1))
+                if closed:
+                    sketch.addGeometry(Part.LineSegment(tip, a))
+                    sketch.addConstraint([c("Coincident", 1, 2, 2, 1), c("Coincident", 2, 2, 0, 1)])
+                sketch.addConstraint(
+                    [
+                        c("Coincident", 0, 1, -1, 1),
+                        c("Horizontal", 0),
+                        c("Distance", 0, 10.0),
+                        c("DistanceX", 1, 2, 5.0),
+                    ]
+                )
+                height = sketch.addConstraint(c("DistanceY", 1, 2, 8.0))
+                self.Doc.recompute()
+                zero = App.Units.Quantity("0 mm")
+                if closed:
+                    with self.assertRaises(ValueError):
+                        sketch.setDatum(height, zero)
+                else:
+                    sketch.setDatum(height, zero)
+                self.Doc.recompute()
+                self.assertTrue(sketch.getPoint(1, 2).isEqual(tip if closed else vec(5, 0), 1e-6))
+                sketch.setDatum(height, App.Units.Quantity("-8 mm"))
+                self.Doc.recompute()
+                self.assertTrue(sketch.getPoint(1, 2).isEqual(vec(5, -8), 1e-6))
+
+    def testClosedLinkageFoldsFlat(self):
+        from math import atan2, cos, radians, sin
+
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "FourBar")
+        base, arm = vec(10, 0), vec(4.8, 3.6)
+        corners = [vec(0, 0), base, base + arm, arm]
+        sketch.addGeometry(
+            [Part.LineSegment(p, q) for p, q in zip(corners, corners[1:] + corners[:1])]
+        )
+        center = sketch.addGeometry(Part.Point((base + arm) * 0.5), True)
+        c = Sketcher.Constraint
+        sketch.addConstraint([c("Coincident", i, 2, (i + 1) % 4, 1) for i in range(4)])
+        sketch.addConstraint(
+            [
+                c("Coincident", 0, 1, -1, 1),
+                c("Horizontal", 0),
+                c("Distance", 0, 10.0),
+                c("Distance", 1, 6.0),
+                c("Symmetric", 0, 1, 2, 1, center, 1),
+                c("Symmetric", 1, 1, 3, 1, center, 1),
+            ]
+        )
+        angle = sketch.addConstraint(c("Angle", 1, atan2(arm.y, arm.x)))
+        self.Doc.recompute()
+        for degrees in (5, 0, -5, 0, 30):
+            sketch.setDatum(angle, App.Units.Quantity(f"{degrees} deg"))
+            self.Doc.recompute()
+            self.assertEqual(sketch.solve(), 0)
+            arm = vec(6 * cos(radians(degrees)), 6 * sin(radians(degrees)))
+            for i, point in enumerate([vec(0, 0), base, base + arm, arm]):
+                self.assertTrue(sketch.getPoint(i, 1).isEqual(point, 1e-6))
+
+    def testClosedProfileKeepsNonadjacentCorners(self):
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        corners = [vec(0, 0), vec(10, 2), vec(0, 8), vec(-5, 10), vec(-10, 0)]
+        for a, b in zip(corners, corners[1:] + corners[:1]):
+            sketch.addGeometry(Part.LineSegment(a, b))
+        c = Sketcher.Constraint
+        for i, p in enumerate(corners):
+            sketch.addConstraint(c("Coincident", i, 2, (i + 1) % len(corners), 1))
+            sketch.addConstraint(c("DistanceX", i, 1, p.x))
+            height = sketch.addConstraint(c("DistanceY", i, 1, p.y))
+            if i == 2:
+                tipHeight = height
+        self.Doc.recompute()
+        with self.assertRaises(ValueError):
+            sketch.setDatum(tipHeight, App.Units.Quantity("0 mm"))
+        self.Doc.recompute()
+        for i, p in enumerate(corners):
+            self.assertTrue(sketch.getPoint(i, 1).isEqual(p, 1e-6))
+
     def testBoxCase(self):
         self.Box = self.Doc.addObject("Sketcher::SketchObject", "SketchBox")
         CreateBoxSketchSet(self.Box)

@@ -50,3 +50,19 @@ TEST_F(GCSTest, clearConstraints)  // NOLINT
     // Assert
     EXPECT_EQ(0, System()->getNumberOfConstraints());
 }
+
+TEST_F(GCSTest, coincidentFreePointPreservesPointOnCircle)
+{
+    double cx = 0, cy = 0, radius = 10;
+    double targetX = 10, targetY = 0, freeX = -10, freeY = 0;
+    GCS::Point center(&cx, &cy), target(&targetX, &targetY), freePoint(&freeX, &freeY);
+    std::vector<double*> unknowns {&targetX, &targetY, &freeX, &freeY};
+    System()->addConstraintP2PDistance(center, target, &radius);
+    System()->addConstraintP2PCoincident(freePoint, target);
+
+    ASSERT_EQ(System()->solve(unknowns), GCS::SolveStatus::Success);
+    System()->applySolution();
+    EXPECT_DOUBLE_EQ(targetX, 10);
+    EXPECT_DOUBLE_EQ(freeX, targetX);
+    EXPECT_DOUBLE_EQ(freeY, targetY);
+}
