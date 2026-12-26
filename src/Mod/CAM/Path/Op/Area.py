@@ -63,9 +63,9 @@ class ObjectOp(PathOp.ObjectOp):
             | PathOp.FeatureFinishDepth
             | PathOp.FeatureStepDown
             | PathOp.FeatureHeights
-            | PathOp.FeatureStartPoint
             | PathOp.FeatureCoolant
             | PathOp.FeatureLinking
+            | PathOp.FeatureSorting
             | self.areaOpFeatures(obj)
         )
 
@@ -467,10 +467,7 @@ class ObjectOp(PathOp.ObjectOp):
         Path.Log.track()
 
         # Init start point
-        if PathOp.FeatureStartPoint & self.opFeatures(obj) and obj.UseStartPoint:
-            self.endVector = self.startPoint(obj)
-        else:
-            self.endVector = FreeCAD.Vector()
+        self.endVector = self.startPoint(obj) if obj.UseStartPoint else FreeCAD.Vector()
 
         # Initiate depthparams and calculate operation heights for operation
         self.depthparams = PathUtils.depth_params(
@@ -482,20 +479,31 @@ class ObjectOp(PathOp.ObjectOp):
             final_depth=obj.FinalDepth.Value,
         )
 
-        shapes = self.areaOpShapes(obj)
+        shapeTups = self.areaOpShapes(obj)
 
         # Sorting shapes
         if (
-            len(shapes) > 1
+            len(shapeTups) > 1
             and obj.SortingMode != "Manual"
             and obj.HandleMultipleFeatures != "Collectively"
         ):
             locations = []
-            for s in shapes:
-                shp = s[0]
-                locations.append({"x": shp.BoundBox.XMax, "y": shp.BoundBox.YMax, "shape": s})
-            locations = PathUtils.sort_locations(locations, ["x", "y"])
-            shapes = [j["shape"] for j in locations]
+            for i, tup in enumerate(shapeTups):
+                bb = tup[0].BoundBox
+                locations.append({"x": bb.XMin, "y": bb.YMin, "index": i})
+
+            startPoint = None
+            if obj.UseStartPoint:
+                start = self.startPoint(obj)
+                startPoint = [start.x, start.y]
+            endPoint = None
+            if obj.UseEndPoint:
+                end = self.toFrame(obj.EndPoint)
+                endPoint = [end.x, end.y]
+            locations = PathUtils.sort_locations_tsp(
+                locations, ["x", "y"], startPoint=startPoint, endPoint=endPoint
+            )
+            shapeTups = [shapeTups[loc["index"]] for loc in locations]
 
         # Adjust tuples length received from other PathWB tools/operations
         rshapes = []
