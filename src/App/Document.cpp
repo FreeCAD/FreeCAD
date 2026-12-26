@@ -74,6 +74,7 @@
 #include "BackupPolicy.h"
 #include "ExpressionParser.h"
 #include "GeoFeature.h"
+#include "GroupExtension.h"
 #include "License.h"
 #include "Link.h"
 #include "MergeDocuments.h"
@@ -2952,6 +2953,11 @@ int Document::recompute(const std::vector<DocumentObject*>& objs,
                 if (!obj->isAttachedToDocument() || filter.find(obj) != filter.end()) {
                     continue;
                 }
+                // Groups can clear their touch flags during execution. Carry visibility
+                // through containers and non-geometric dependencies, but a feature built
+                // from a group's visible members may change its own geometry.
+                const bool visibilityOnly = obj->testStatus(ObjectStatus::VisibilityOnly)
+                    && (!obj->isDerivedFrom<GeoFeature>() || obj->getExtension<GroupExtension>());
                 // ask the object if it should be recomputed
                 bool doRecompute = false;
                 if (obj->mustRecompute()) {
@@ -2992,7 +2998,8 @@ int Document::recompute(const std::vector<DocumentObject*>& objs,
                         std::vector<DepEdge> inList = obj->getInListProp();
                         for (auto& [objFrom, propFrom, objTo, propTo] : inList) {
                             if (obj->touchedProps.contains(propTo) || propTo.empty()) {
-                                objFrom->enforceRecompute(propFrom);
+                                objFrom->touchInternal(false, visibilityOnly);
+                                objFrom->touchedProps.insert(propFrom);
                             }
                         }
                         obj->purgeTouched();
@@ -3001,7 +3008,7 @@ int Document::recompute(const std::vector<DocumentObject*>& objs,
                         obj->purgeTouched();
                         // set all dependent objects touched to force recompute
                         for (auto inObjIt : obj->getInList()) {
-                            inObjIt->enforceRecompute();
+                            inObjIt->touchInternal(false, visibilityOnly);
                         }
                     }
                 }

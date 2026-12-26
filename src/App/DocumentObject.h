@@ -79,6 +79,7 @@ enum ObjectStatus
     RecomputeExtension = 19, ///< Whether the extensions of this object should be recomputed.
     TouchOnColorChange = 20, ///< Whether the object should be touched on color change.
     Freeze = 21, ///< Whether the object is frozen and is excluded from recomputation.
+    VisibilityOnly = 22, ///< Only the visibility of group members has changed since the last recompute.
 };
 // clang-format on
 
@@ -351,6 +352,7 @@ public:
     {
         StatusBits.reset(ObjectStatus::Touch);
         StatusBits.reset(ObjectStatus::Enforce);
+        StatusBits.reset(ObjectStatus::VisibilityOnly);
         setPropertyStatus(0, false);
         touchedProps.clear();
     }
@@ -1492,6 +1494,7 @@ private:
                              DocumentObject* targetObj);
     void printInvalidLinks() const;
     void setTouched(const char* propName);
+    void touchInternal(bool noRecompute, bool visibilityOnly);
 
 protected:  // attributes
 
