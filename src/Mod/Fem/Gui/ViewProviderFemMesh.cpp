@@ -1752,25 +1752,20 @@ void ViewProviderFEMMeshBuilder::createMesh(
             static_cast<size_t>(NbrX) * static_cast<size_t>(NbrY) * static_cast<size_t>(NbrZ)
         );
 
-
-        unsigned int iX = 0;
-        unsigned int iY = 0;
-        unsigned int iZ = 0;
-
         for (int l = 0; l < FaceSize; l++) {
             Base::Vector3d point(facesHelper[l].getFirstNodePoint());
             double x = (point.x - Xmin) / Xln;
             double y = (point.y - Ymin) / Yln;
             double z = (point.z - Zmin) / Zln;
 
-            iX = x;
-            iY = y;
-            iZ = z;
-
-            if (iX >= NbrX || iY >= NbrY || iZ >= NbrZ) {
-                Base::Console().log("      Outof range!\n");
+            if (!(x >= 0 && x < NbrX && y >= 0 && y < NbrY && z >= 0 && z < NbrZ)) {
+                Base::Console().log("      Out of range!\n");
+                continue;
             }
 
+            const auto iX = static_cast<size_t>(x);
+            const auto iY = static_cast<size_t>(y);
+            const auto iZ = static_cast<size_t>(z);
             Grid[iX + iY * NbrX + iZ * NbrX * NbrY].push_back(&facesHelper[l]);
         }
 
@@ -1790,7 +1785,7 @@ void ViewProviderFEMMeshBuilder::createMesh(
             }
             avg += it.size();
         }
-        avg = avg / Grid.size();
+        avg = Grid.empty() ? 0 : avg / Grid.size();
 
         Base::Console().log("      VoxelSize: Max:{} ,Average:{}\n", max, avg);
 
