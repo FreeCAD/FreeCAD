@@ -43,6 +43,7 @@
 #include <Gui/WaitCursor.h>
 #include <Mod/Part/App/PartFeature.h>
 
+#include "BooleanToolSelection.h"
 #include "DlgBooleanOperation.h"
 #include "ui_DlgBooleanOperation.h"
 
@@ -490,8 +491,11 @@ void DlgBooleanOperation::accept()
         Gui::WaitCursor wc;
         activeDoc->openTransaction("Boolean operation");
         std::vector<std::string> names;
-        names.push_back(Base::Tools::quoted(shapeOne.c_str()));
-        names.push_back(Base::Tools::quoted(shapeTwo.c_str()));
+        for (auto* object : {obj1, obj2}) {
+            auto occurrence = getBooleanArrayOccurrence(object, nullptr);
+            auto* operand = occurrence.getObject() ? makeBooleanOperand(occurrence) : object;
+            names.push_back(Base::Tools::quoted(operand->getNameInDocument()));
+        }
         Gui::Command::doCommand(Gui::Command::Doc, "from BOPTools import BOPFeatures");
         Gui::Command::doCommand(Gui::Command::Doc, "bp = BOPFeatures.BOPFeatures(App.activeDocument())");
         Gui::Command::doCommand(
