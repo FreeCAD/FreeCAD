@@ -22,6 +22,11 @@
 #include "PreCompiled.h"
 
 #include "Dummy3DViewer.h"
+#include <Gui/NaviCube.h>
+#include <Inventor/SoRenderManager.h>
+#include <Inventor/actions/SoGLRenderAction.h>
+#include <Inventor/system/gl.h>
+#include <QOpenGLFunctions>
 
 using namespace Gui;
 
@@ -33,6 +38,56 @@ Dummy3DViewer::Dummy3DViewer(QWidget* parent)
 {
     addViewProvider(&stockViewProvider);
     addViewProvider(&baseViewProvider);
+    naviSensor.setFunction(&Dummy3DViewer::sceneChanged);
+    naviSensor.setData(this);
+    sceneSensor.setFunction(&Dummy3DViewer::sceneChanged);
+    sceneSensor.setData(this);
+    sceneSensor.attach(getSoRenderManager()->getSceneGraph());
+}
+
+void Dummy3DViewer::sceneChanged(void* data, SoSensor* /*sensor*/)
+{
+    auto viewer = static_cast<Dummy3DViewer*>(data);
+    if (viewer->changed) {
+        viewer->changed();
+    }
+}
+
+bool Dummy3DViewer::naviCubeShown() const
+{
+    return isEnabledNaviCube() && getNaviCube();
+}
+
+void Dummy3DViewer::drawNaviCube()
+{
+    if (!naviCubeShown()) {
+        return;
+    }
+    // Where this viewer draws it and takes its clicks, as the main view does. With this viewer's
+    // caches: the GL contexts share their objects, and caches of a context of the simulation's
+    // own drew the cube black on NVIDIA.
+    SoRenderManager* manager = getSoRenderManager();
+    const SoGLRenderAction* own = manager->getGLRenderAction();
+    naviAction.setViewportRegion(manager->getViewportRegion());
+    naviAction.setTransparencyType(own->getTransparencyType());
+    naviAction.setCacheContext(own->getCacheContext());
+    // Drawing sets fields on the cube's own nodes, which must not wake the simulation again. The
+    // GL state is the simulation's, so Coin's changes to it are undone.
+    SoNode* root = getNaviCube()->getCoinNode();
+    naviSensor.detach();
+    glPushAttrib(GL_ALL_ATTRIB_BITS);
+    glPushClientAttrib(GL_CLIENT_ALL_ATTRIB_BITS);
+    // Smooth edges as in the main view (painting turns multisampling off). The alpha stays the
+    // simulation's: where Coin's blending lowered it, what is under the view showed through.
+    glEnable(GL_MULTISAMPLE);
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_FALSE);
+    // Coin sets parts of the GL state up once for an action (color material, depth test), and
+    // those are undone after each draw
+    naviAction.invalidateState();
+    naviAction.apply(root);
+    glPopClientAttrib();
+    glPopAttrib();
+    naviSensor.attach(root);
 }
 
 void Dummy3DViewer::cloneFrom(Dummy3DViewer& viewer)

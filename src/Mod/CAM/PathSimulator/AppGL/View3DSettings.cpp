@@ -33,11 +33,28 @@ using namespace Gui;
 namespace CAMSimulator
 {
 
+namespace
+{
+
+// pass the axis and origin colors from FreeCAD's view preferences on to the simulator
+void applyAxisColors(const ParameterGrp& rGrp, DlgCAMSimulator& dlg)
+{
+    dlg.setAxisColors(
+        rGrp.GetUnsigned("AxisXColor", 0xCC3333FF),
+        rGrp.GetUnsigned("AxisYColor", 0x33CC33FF),
+        rGrp.GetUnsigned("AxisZColor", 0x3333CCFF),
+        rGrp.GetUnsigned("OriginColor", 0xFBD629FF)
+    );
+}
+
+}  // namespace
+
 View3DSettings::View3DSettings(ParameterGrp::handle hGrp, Dummy3DViewer& view, DlgCAMSimulator& dlg)
     : Gui::View3DSettings(hGrp, &view)
-    , mView(view)
     , mDlg(dlg)
-{}
+{
+    applyAxisColors(*hGrp, mDlg);
+}
 
 static View3DInventorViewer::Background backgroundType(const ParameterGrp& rGrp)
 {
@@ -100,13 +117,7 @@ void View3DSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::
     // apply/overwrite settings to dummy viewer
 
     const ParameterGrp& rGrp = static_cast<ParameterGrp&>(rCaller);
-    if (Reason == "ShowNaviCube"sv) {
-        // always hide the navi cube
-        mView.setEnabledNaviCube(false);
-    }
-    else {
-        Gui::View3DSettings::OnChange(rCaller, Reason);
-    }
+    Gui::View3DSettings::OnChange(rCaller, Reason);
 
     // apply settings to dlg
 
@@ -115,6 +126,12 @@ void View3DSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::
 
         const QColor bg = backgroundColor(rGrp);
         mDlg.setBackgroundColor(bg);
+    }
+    else if (
+        Reason == "AxisXColor"sv || Reason == "AxisYColor"sv || Reason == "AxisZColor"sv
+        || Reason == "OriginColor"sv
+    ) {
+        applyAxisColors(rGrp, mDlg);
     }
 }
 

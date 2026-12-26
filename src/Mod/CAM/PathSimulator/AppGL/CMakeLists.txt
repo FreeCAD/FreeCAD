@@ -28,6 +28,10 @@ SET(CAMSimulator_SRCS_Module
 )
 
 SET(CAMSimulator_SRCS_Core
+    AxisIndicators.cpp
+    AxisIndicators.h
+    AxisOverlay.cpp
+    AxisOverlay.h
     EndMill.cpp
     EndMill.h
     GCodeParser.cpp
@@ -46,6 +50,8 @@ SET(CAMSimulator_SRCS_Core
     MillSimulation.h
     OpenGlWrapper.cpp
     OpenGlWrapper.h
+    PanelTheme.cpp
+    PanelTheme.h
     Shader.cpp
     Shader.h
     SimDisplay.cpp

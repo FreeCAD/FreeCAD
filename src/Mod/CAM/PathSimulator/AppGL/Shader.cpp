@@ -180,6 +180,24 @@ void Shader::UpdateCurSegment(int curSeg)
     }
 }
 
+int Shader::UniformAt(const char* name) const
+{
+    const auto it = mUniforms.find(name);
+    if (it != mUniforms.end()) {
+        return it->second;
+    }
+    const int loc = glGetUniformLocation(shaderId, name);
+    mUniforms.emplace(name, loc);
+    return loc;
+}
+
+void Shader::SetUniform1i(const char* name, int v) const
+{
+    if (const int loc = UniformAt(name); loc >= 0) {
+        glUniform1i(loc, v);
+    }
+}
+
 
 bool CheckCompileResult(int shaderId, const char* shaderName, bool isVertex)
 {
@@ -239,6 +257,7 @@ unsigned int Shader::CompileShader(const char* name, const char* _vertShader, co
 {
     vertShader = _vertShader;
     fragShader = _fragShader;
+    mUniforms.clear();
 
     std::map<int, std::string> attributes;
     preprocessVertexShader(vertShader, attributes);
@@ -322,6 +341,7 @@ void Shader::Destroy()
     }
     glDeleteProgram(shaderId);
     shaderId = 0;
+    mUniforms.clear();
 }
 
 bool Shader::IsValid()
@@ -612,6 +632,9 @@ const char* FragShaderSSAOLighting = R"(
     uniform vec3 lightAmbient;
 
     uniform bool ssaoActive;
+    uniform bool edgesActive;
+    uniform float screenWidth;
+    uniform float screenHeight;
     uniform mat4 projection;
 
     // Two lights from directions fixed to the view (toward each light): a key light from above
@@ -629,6 +652,24 @@ const char* FragShaderSSAOLighting = R"(
     uniform sampler2D PositionTex;
     uniform sampler2D NormalTex;
     uniform sampler2D AoTex;
+
+    // Whether the surface ends toward offset: a silhouette, a crease over about 30 degrees, or a
+    // step off this pixel's plane. Diagonal neighbors only, so the screen door reads as one surface.
+    // Silhouettes and creases draw at any zoom; a step fades in as it grows from half a pixel
+    // (pixel, in mm) to one, since a seam thinner than a pixel draws dashed.
+    float edgeTo(vec3 pos, vec3 norm, vec2 offset, float pixel) {
+        vec2 at = texCoord + offset / vec2(screenWidth, screenHeight);
+        vec3 n = texture2D(NormalTex, at).xyz;
+        if (dot(n, n) < 0.5) {
+            return 1.0;
+        }
+        if (dot(norm, n) < 0.87) {
+            return 1.0;
+        }
+        vec3 d = texture2D(PositionTex, at).xyz - pos;
+        float off = abs(dot(d, norm));
+        return off > 0.05 && off > 0.3 * length(d) ? smoothstep(0.5 * pixel, pixel, off) : 0.0;
+    }
 
     vec3 ambAndDiffuse( vec3 pos, vec3 norm, vec3 diff, float ao ) {
         ao = pow(ao, 4);
@@ -656,8 +697,69 @@ const char* FragShaderSSAOLighting = R"(
 
         vec3 col = ambAndDiffuse(pos, norm, diffColor, aoVal);
         col = pow(col, vec3(1.0/2.2));
+        // outlines: darken by how many of the four diagonal neighbors lie across an edge
+        if (edgesActive && dot(norm, norm) > 0.5) {
+            // mm per pixel here
+            float pixel = abs(2.0 * (projection[2][3] * pos.z + projection[3][3])
+                              / (projection[1][1] * screenHeight));
+            float edge = edgeTo(pos, norm, vec2(1.0, 1.0), pixel) + edgeTo(pos, norm, vec2(-1.0, 1.0), pixel)
+                + edgeTo(pos, norm, vec2(1.0, -1.0), pixel) + edgeTo(pos, norm, vec2(-1.0, -1.0), pixel);
+            col = mix(col, col * 0.35, edge * 0.25);
+        }
 
         gl_FragColor = vec4( col, DiffColorA.a );
+    }
+)";
+
+// FXAA, compact form of Timothy Lottes' FXAA (NVIDIA, public domain): blends along sharp
+// brightness steps
+const char* FragShaderFxaa = R"(
+    #version 120
+
+    varying vec2 texCoord;
+
+    uniform sampler2D ColorTex;
+    uniform float screenWidth;
+    uniform float screenHeight;
+
+    const float reduceMin = 1.0 / 128.0;
+    const float reduceMul = 1.0 / 8.0;
+    // how far along an edge it blends, in pixels
+    const float spanMax = 8.0;
+
+    vec3 at(vec2 offset) {
+        return texture2D(ColorTex, texCoord + offset).rgb;
+    }
+
+    void main()
+    {
+        vec2 px = vec2(1.0 / screenWidth, 1.0 / screenHeight);
+        vec3 luma = vec3(0.299, 0.587, 0.114);
+        float nw = dot(at(vec2(-1.0, -1.0) * px), luma);
+        float ne = dot(at(vec2(1.0, -1.0) * px), luma);
+        float sw = dot(at(vec2(-1.0, 1.0) * px), luma);
+        float se = dot(at(vec2(1.0, 1.0) * px), luma);
+        vec3 rgbM = at(vec2(0.0));
+        float m = dot(rgbM, luma);
+        float lo = min(m, min(min(nw, ne), min(sw, se)));
+        float hi = max(m, max(max(nw, ne), max(sw, se)));
+        // no sharp step: leave the pixel as it is
+        if (hi - lo < max(0.0625, hi * 0.166)) {
+            gl_FragColor = vec4(rgbM, 1.0);
+            return;
+        }
+
+        // along the edge
+        vec2 dir = vec2(-((nw + ne) - (sw + se)), (nw + sw) - (ne + se));
+        float reduce = max((nw + ne + sw + se) * (0.25 * reduceMul), reduceMin);
+        float scale = 1.0 / (min(abs(dir.x), abs(dir.y)) + reduce);
+        dir = clamp(dir * scale, vec2(-spanMax), vec2(spanMax)) * px;
+
+        vec3 a = 0.5 * (at(dir * (1.0 / 3.0 - 0.5)) + at(dir * (2.0 / 3.0 - 0.5)));
+        vec3 b = a * 0.5 + 0.25 * (at(dir * -0.5) + at(dir * 0.5));
+        float lb = dot(b, luma);
+        // keep a touch of the pixel so edges stay crisp
+        gl_FragColor = vec4(mix(rgbM, lb < lo || lb > hi ? a : b, 0.75), 1.0);
     }
 )";
 
