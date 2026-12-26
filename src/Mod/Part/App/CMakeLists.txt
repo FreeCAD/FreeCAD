@@ -603,6 +603,8 @@ SET(Part_SRCS
     PreCompiled.h
     ProgressIndicator.cpp
     ProgressIndicator.h
+    SectionCap.cpp
+    SectionCap.h
     Services.cpp
     Services.h
     SignalException.cpp
