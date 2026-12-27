@@ -360,7 +360,9 @@ void MaterialsEditor::onDescription()
     _material->setDescription(ui->editDescription->toPlainText());
 }
 
-void MaterialsEditor::propertyChange(const QString& property, const QVariant& value)
+void MaterialsEditor::propertyChange(const QString& property,
+                                     const QVariant& value,
+                                     const QModelIndex& index)
 {
     if (_material->hasPhysicalProperty(property)) {
         _material->setPhysicalValue(property, value);
@@ -368,44 +370,46 @@ void MaterialsEditor::propertyChange(const QString& property, const QVariant& va
     else if (_material->hasAppearanceProperty(property)) {
         _material->setAppearanceValue(property, value);
         updatePreview();
-        updateAppearanceTooltip(property);
+        updateAppearanceTooltip(index);
     }
     update();
 }
 
-void MaterialsEditor::updateAppearanceTooltip(const QString& property)
+void MaterialsEditor::updateAppearanceTooltip(const QModelIndex& index)
 {
+    if (!index.isValid()) {
+        return;
+    }
+
     auto treeModel = qobject_cast<QStandardItemModel*>(ui->treeAppearance->model());
     if (!treeModel) {
         return;
     }
 
-    for (int r = 0; r < treeModel->rowCount(); ++r) {
-        auto rootItem = treeModel->item(r);
-        if (!rootItem) {
-            continue;
-        }
-        for (int c = 0; c < rootItem->rowCount(); ++c) {
-            auto propItem = rootItem->child(c, 0);
-            if (!propItem || propItem->data().toString() != property) {
-                continue;
-            }
+    auto item = treeModel->itemFromIndex(index);
+    auto rootItem = item ? item->parent() : nullptr;
+    if (!rootItem) {
+        return;
+    }
 
-            auto valItem = rootItem->child(c, 1);
-            auto typeItem = rootItem->child(c, 2);
+    int row = index.row();
+    auto propItem = rootItem->child(row, 0);
+    if (!propItem) {
+        return;
+    }
 
-            QString tooltip = buildPropertyTooltip(
-                propItem->data(DescriptionRole).toString(),
-                typeItem ? typeItem->text() : QString(),
-                valItem ? valItem->text() : QString()
-            );
+    auto valItem = rootItem->child(row, 1);
+    auto typeItem = rootItem->child(row, 2);
 
-            propItem->setToolTip(tooltip);
-            if (valItem) {
-                valItem->setToolTip(tooltip);
-            }
-            return;
-        }
+    QString tooltip = buildPropertyTooltip(
+        propItem->data(DescriptionRole).toString(),
+        typeItem ? typeItem->text() : QString(),
+        valItem ? valItem->text() : QString()
+    );
+
+    propItem->setToolTip(tooltip);
+    if (valItem) {
+        valItem->setToolTip(tooltip);
     }
 }
 

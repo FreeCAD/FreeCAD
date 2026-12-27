@@ -194,7 +194,9 @@ void MaterialDelegate::notifyChanged(const QAbstractItemModel* model,
         auto propertyValue = material->getProperty(propertyName)->getValue();
         material->setEditStateAlter();
 
-        Q_EMIT const_cast<MaterialDelegate*>(this)->propertyChange(propertyName, propertyValue);
+        Q_EMIT const_cast<MaterialDelegate*>(this)->propertyChange(propertyName,
+                                                                   propertyValue,
+                                                                   index);
     }
 }
 
@@ -282,7 +284,8 @@ void MaterialDelegate::showColorModal(const QString& propertyName, QStandardItem
                                         .arg(color.alpha() / 255.0);
                 item->setText(colorText);
                 Q_EMIT const_cast<MaterialDelegate*>(this)->propertyChange(propertyName,
-                                                                           item->text());
+                                                                           item->text(),
+                                                                           item->index());
             }
         }
     });
