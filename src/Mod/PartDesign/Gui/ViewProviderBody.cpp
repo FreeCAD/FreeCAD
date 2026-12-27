@@ -107,6 +107,16 @@ void ViewProviderBody::attach(App::DocumentObject* pcFeat)
             this->onChangedObject(vp, prop);
         }
     );
+    // Rebuild the cosmetic thread overlays after opening: a freshly opened document is
+    // not recomputed, and HoleLocations persists the data needed for this.
+    m_FinishOpenConn = App::GetApplication().signalFinishOpenDocument.connect([this]() {
+        this->onDocumentFinishOpen();
+    });
+}
+
+void ViewProviderBody::onDocumentFinishOpen()
+{
+    refreshOverlays();
 }
 
 void ViewProviderBody::onChangedObject(const Gui::ViewProvider& vp, const App::Property& prop)
@@ -147,6 +157,12 @@ void ViewProviderBody::refreshOverlays()
     auto* body = getObject<PartDesign::Body>();
     if (!body) {
         return;
+    }
+    // Skip while restoring: shapes and profile links are not available yet.
+    if (auto* doc = body->getDocument()) {
+        if (doc->testStatus(App::Document::Restoring)) {
+            return;
+        }
     }
     for (auto* obj : body->Group.getValues()) {
         Gui::ViewProvider* vpBase = Gui::Application::Instance->getViewProvider(obj);

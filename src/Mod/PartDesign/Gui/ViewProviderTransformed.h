@@ -67,6 +67,13 @@ public:
 
     Gui::ViewProvider* startEditing(int ModNum = 0) override;
 
+    /// Rebuild the cosmetic thread texture overlay for the copies this transformation
+    /// produces, texturing the bores reported by its originals.
+    void updateOverlay() override;
+
+    /// Tear down the cosmetic thread texture overlay when this feature is deleted.
+    bool onDelete(const std::vector<std::string>& subNames) override;
+
     QString getMessage() const
     {
         return diagMessage;
@@ -83,8 +90,17 @@ protected:
     bool checkDlgOpen(TaskDlgTransformedParameters* transformedDlg);
     void handleTransformedResult(PartDesign::Transformed* transformed);
 
+    /**
+     * Collect the threaded bores of \a transformed's originals, transformed into the
+     * positions this feature's copies occupy.
+     */
+    std::vector<ThreadedBore> collectTransformedBores(PartDesign::Transformed* transformed);
+
     Gui::CoinPtr<SoMultipleCopy> pcMultipleCopy;
     QString diagMessage;
+
+    /// Renders the cosmetic thread texture overlay for the transformed copies.
+    ThreadTextureExtension m_threadExtension;
 };
 
 

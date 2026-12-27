@@ -58,6 +58,8 @@ set(PartDesignGui_UIC_SRCS
 SET(PartDesignGuiViewProvider_SRCS
     ViewProvider.cpp
     ViewProvider.h
+    ThreadTextureExtension.cpp
+    ThreadTextureExtension.h
     ViewProviderBody.cpp
     ViewProviderBody.h
     ViewProviderSketchBased.cpp

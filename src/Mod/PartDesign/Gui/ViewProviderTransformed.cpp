@@ -38,8 +38,10 @@
 #include <Gui/Application.h>
 #include <Gui/View3DInventor.h>
 #include <Gui/View3DInventorViewer.h>
+#include <Mod/Part/App/PartFeature.h>
 #include <Mod/Part/App/Tools.h>
 #include <Mod/PartDesign/App/FeatureMultiTransform.h>
+#include <Mod/PartDesign/App/FeatureTransformed.h>
 
 #include "ViewProviderTransformed.h"
 #include "TaskTransformedParameters.h"
@@ -149,6 +151,126 @@ void ViewProviderTransformed::updatePreview()
     }
 
     ViewProvider::updatePreview();
+}
+
+void ViewProviderTransformed::updateOverlay()
+{
+    auto* pcTransformed = getObject<PartDesign::Transformed>();
+    // Children must not texture anything themselves; the MultiTransform textures the
+    // combined copies instead.
+    if (!pcTransformed || pcTransformed->isMultiTransformChild()) {
+        m_threadExtension.clear();
+        return;
+    }
+
+    std::vector<ThreadedBore> bores;
+    try {
+        bores = collectTransformedBores(pcTransformed);
+    }
+    catch (const Base::Exception&) {
+        bores.clear();
+    }
+
+    m_threadExtension.update(pcTransformed, bores, getOverlayMaterial());
+}
+
+bool ViewProviderTransformed::onDelete(const std::vector<std::string>& subNames)
+{
+    // Release the thread overlay while this view provider (and its feature) is still
+    // alive, so the copies' texture disappears promptly rather than lingering until the
+    // view provider is finally destroyed (e.g. across an undo transaction).
+    m_threadExtension.clear();
+    return PartDesignGui::ViewProvider::onDelete(subNames);
+}
+
+std::vector<ThreadedBore> ViewProviderTransformed::collectTransformedBores(
+    PartDesign::Transformed* pcTransformed
+)
+{
+    std::vector<ThreadedBore> result;
+
+    const std::vector<App::DocumentObject*> originals = pcTransformed->getOriginals();
+    if (originals.empty()) {
+        return result;
+    }
+
+    // Collect each original's bores first. If none of the originals reports threaded
+    // bores, skip the transformation computation entirely; refreshOverlays runs on every
+    // recompute and most bodies have patterns without threaded holes.
+    std::vector<std::vector<ThreadedBore>> originalBores(originals.size());
+    bool anyBores = false;
+    for (size_t o = 0; o < originals.size(); ++o) {
+        // Query through the neutral base-class hook, independent of the feature type.
+        auto* vp = dynamic_cast<PartDesignGui::ViewProvider*>(
+            Gui::Application::Instance->getViewProvider(originals[o])
+        );
+        if (!vp) {
+            continue;
+        }
+        originalBores[o] = vp->getThreadedBores();
+        anyBores = anyBores || !originalBores[o].empty();
+    }
+    if (!anyBores) {
+        return result;
+    }
+
+    std::vector<gp_Trsf> transformations;
+    try {
+        const std::list<gp_Trsf> tList = pcTransformed->getTransformations(originals);
+        transformations.assign(tList.begin(), tList.end());
+    }
+    catch (const Base::Exception&) {
+        // Misconfigured transformation; there is nothing to texture.
+        return result;
+    }
+    if (transformations.empty()) {
+        return result;
+    }
+
+    // Skip the original feature.
+    const int originalIndex = pcTransformed->getOriginalTransformationIndex();
+
+    // The support shape's location, used to bring each original into the pattern's frame
+    // exactly as execute() does. Defaults to identity when there is no support.
+    gp_Trsf trsfInv;
+    try {
+        if (Part::Feature* supportFeature = pcTransformed->getBaseObject()) {
+            trsfInv = supportFeature->Shape.getValue().Location().Transformation().Inverted();
+        }
+    }
+    catch (const Base::Exception&) {
+        // leave identity
+    }
+
+    for (size_t o = 0; o < originals.size(); ++o) {
+        if (originalBores[o].empty()) {
+            continue;
+        }
+
+        // Bring the original's bores into the pattern's frame, as execute() does.
+        gp_Trsf holeLocation;
+        if (auto* partFeature = dynamic_cast<Part::Feature*>(originals[o])) {
+            holeLocation = partFeature->getLocation().Transformation();
+        }
+        const gp_Trsf trsf = trsfInv.Multiplied(holeLocation);
+
+        for (size_t i = 0; i < transformations.size(); ++i) {
+            const int index = static_cast<int>(i);
+            if (index == originalIndex || pcTransformed->isTransformationSuppressed(index)) {
+                continue;
+            }
+            // total = T_i * trsf, as execute() applies them.
+            const gp_Trsf total = transformations[i].Multiplied(trsf);
+            for (auto& bore : originalBores[o]) {
+                ThreadedBore copy = bore;
+                copy.origin = bore.origin.Transformed(total);
+                copy.axis = bore.axis.Transformed(total);
+                result.push_back(std::move(copy));
+            }
+        }
+    }
+
+    return result;
 }
 
 void ViewProviderTransformed::handleTransformedResult(PartDesign::Transformed* pcTransformed)

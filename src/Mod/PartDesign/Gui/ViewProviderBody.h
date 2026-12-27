@@ -87,6 +87,11 @@ public:
     PartDesign::Feature* getShownFeature() const;
     ViewProvider* getShownViewProvider() const;
 
+    /**
+     * Refresh the visual overlays of every feature in this body.
+     */
+    void refreshOverlays();
+
     /** Check whether objects can be added to the view provider by drag and drop */
     bool canDropObjects() const override;
     /** Check whether the object can be dropped to the view provider by drag and drop */
@@ -118,7 +123,9 @@ private:
     fastsignals::scoped_connection m_RecomputedConn;
     void onChangedObject(const Gui::ViewProvider& vp, const App::Property& prop);
     fastsignals::scoped_connection m_ChangedConn;
-    void refreshOverlays();
+    /// Rebuild overlays once a document finishes opening (FreeCAD does not recompute on open).
+    void onDocumentFinishOpen();
+    fastsignals::scoped_connection m_FinishOpenConn;
 };
 
 }  // namespace PartDesignGui

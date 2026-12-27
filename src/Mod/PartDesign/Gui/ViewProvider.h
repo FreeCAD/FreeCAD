@@ -26,6 +26,7 @@
 #pragma once
 
 #include <App/DocumentObject.h>
+#include <App/Material.h>
 #include <Gui/ViewProviderFeaturePython.h>
 #include <Gui/ViewProviderSuppressibleExtension.h>
 #include <Mod/Part/Gui/ViewProvider.h>
@@ -33,6 +34,7 @@
 #include <Mod/Part/Gui/ViewProviderPreviewExtension.h>
 #include <Mod/PartDesign/App/Feature.h>
 
+#include "ThreadTextureExtension.h"
 #include "ViewProviderBody.h"
 
 
@@ -97,6 +99,16 @@ public:
     /// (e.g. textures, highlights, thread visualization).
     virtual void updateOverlay() {};
 
+    /**
+     * Describe the threaded bores this feature creates, for cosmetic thread texturing.
+     *
+     * The default returns an empty list; features with threaded bores override it.
+     */
+    virtual std::vector<ThreadedBore> getThreadedBores() const
+    {
+        return {};
+    }
+
 protected:
     void setupContextMenu(QMenu* menu, QObject* receiver, const char* member) override;
     bool setEdit(int ModNum) override;
@@ -106,6 +118,13 @@ protected:
     void attachPreview() override;
     void updatePreview() override;
     virtual void updatePreviewColor();
+
+    /**
+     * Resolve the material used for visual overlays.
+     *
+     * Checks this view provider and then its body, falling back to the default appearance.
+     */
+    App::Material getOverlayMaterial();
 
     virtual void makeChildrenVisible();
     bool onDelete(const std::vector<std::string>&) override;

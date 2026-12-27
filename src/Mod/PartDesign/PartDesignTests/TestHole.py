@@ -71,6 +71,37 @@ class TestHole(unittest.TestCase):
         self.Doc.recompute()
         self.assertAlmostEqual(self.Hole.Shape.Volume, 10**3 - pi * 3**2 * 10)
 
+    def testHoleLocationsPersistAfterReload(self):
+        """HoleLocations must survive save/close/reopen so the cosmetic thread
+        overlay can be rebuilt from the file without a recompute
+        (see Hole::getHoleLocations)."""
+        self.Hole.Diameter = 6
+        self.Hole.Depth = 5
+        self.Hole.DepthType = 0
+        self.Hole.DrillPoint = 0
+        self.Hole.ThreadType = 0
+        self.Hole.HoleCutType = 0
+        self.Hole.Tapered = 0
+        self.Doc.recompute()
+
+        locationsBefore = [App.Vector(v) for v in self.Hole.HoleLocations]
+        self.assertEqual(len(locationsBefore), 1)
+
+        with tempfile.TemporaryDirectory(prefix="freecad_test_hole_locations_") as tmpdir:
+            filepath = os.path.join(tmpdir, "hole_locations.FCStd")
+            self.Doc.saveAs(filepath)
+            FreeCAD.closeDocument(self.Doc.Name)
+            self.Doc = FreeCAD.openDocument(filepath)
+
+        holeReloaded = self.Doc.getObject("Hole")
+        self.assertIsNotNone(holeReloaded)
+        locationsAfter = [App.Vector(v) for v in holeReloaded.HoleLocations]
+        self.assertEqual(len(locationsAfter), len(locationsBefore))
+        for before, after in zip(locationsBefore, locationsAfter):
+            self.assertAlmostEqual(before.x, after.x)
+            self.assertAlmostEqual(before.y, after.y)
+            self.assertAlmostEqual(before.z, after.z)
+
     def testStartOffset(self):
         self.Hole.Diameter = 6
         self.Hole.Depth = 5
@@ -742,5 +773,5 @@ class TestHole(unittest.TestCase):
 
     def tearDown(self):
         # closing doc
-        FreeCAD.closeDocument("PartDesignTestHole")
+        FreeCAD.closeDocument(self.Doc.Name)
         # print ("omit closing document for debugging")
