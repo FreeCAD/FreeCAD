@@ -24,7 +24,7 @@
 #include "DocumentObjectPy.h"
 #include <Base/FileInfo.h>
 #include <Base/Reader.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Tools.h>
 #include <Base/Writer.h>
 
@@ -188,7 +188,7 @@ void VRMLObject::SaveDocFile(Base::Writer& writer) const
         }
 
         this->indexSave++;
-        Base::ifstream file(fi, std::ios::in | std::ios::binary);
+        std::ifstream file(fi.path(), std::ios::binary);
         if (file) {
             writer.Stream() << file.rdbuf();
         }
@@ -216,7 +216,7 @@ bool VRMLObject::restoreTextureFinished(Base::Reader& reader)
         Urls.set1Value(this->indexRestore, url);
         this->indexRestore++;
 
-        Base::ofstream file(fi, std::ios::out | std::ios::binary);
+        std::ofstream file(fi.path(), std::ios::binary);
         if (file) {
             reader >> file.rdbuf();
             file.close();

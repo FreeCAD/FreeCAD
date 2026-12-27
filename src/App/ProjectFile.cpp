@@ -51,7 +51,7 @@
 #include <Base/InputSource.h>
 #include <Base/Reader.h>
 #include <Base/Writer.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/XMLTools.h>
 
 using namespace App;
@@ -474,7 +474,7 @@ std::list<std::string> ProjectFile::getObjectsOfType(const Base::Type& typeId) c
 bool ProjectFile::restoreObject(const std::string& name, App::PropertyContainer* obj, bool verbose)
 {
     Base::FileInfo fi(stdFile);
-    Base::ifstream file(fi, std::ios::in | std::ios::binary);
+    std::ifstream file(fi.path(), std::ios::binary);
 
     zipios::ZipInputStream zipstream(file);
     Base::XMLReader reader(stdFile.c_str(), zipstream);
@@ -695,7 +695,7 @@ std::string ProjectFile::extractInputFile(const std::string& name)
         // write it to a tmp. file as writing to the string stream
         // might take too long
         Base::FileInfo fi(Base::FileInfo::getTempFileName());
-        Base::ofstream file(fi, std::ios::out | std::ios::binary);
+        std::ofstream file(fi.path(), std::ios::binary);
         std::streambuf* buf = file.rdbuf();
         (*str) >> buf;
         file.flush();
@@ -710,7 +710,7 @@ void ProjectFile::readInputFile(const std::string& name, std::ostream& str)
 {
     Base::FileInfo fi(extractInputFile(name));
     if (fi.exists()) {
-        Base::ifstream file(fi, std::ios::in | std::ios::binary);
+        std::ifstream file(fi.path(), std::ios::binary);
         file >> str.rdbuf();
         file.close();
         fi.deleteFile();
@@ -736,7 +736,7 @@ std::string ProjectFile::replaceInputFile(const std::string& name, std::istream&
     fn += ".";
     fn += uuid;
     Base::FileInfo tmp(fn);
-    Base::ofstream newZip(tmp, std::ios::out | std::ios::binary);
+    std::ofstream newZip(tmp.path(), std::ios::binary);
 
     // standard compression
     const int compressionLevel = 6;
@@ -776,7 +776,7 @@ std::string ProjectFile::replaceInputFiles(const std::map<std::string, std::istr
     fn += ".";
     fn += uuid;
     Base::FileInfo tmp(fn);
-    Base::ofstream newZip(tmp, std::ios::out | std::ios::binary);
+    std::ofstream newZip(tmp.path(), std::ios::binary);
 
     // standard compression
     const int compressionLevel = 6;
@@ -818,7 +818,7 @@ std::string ProjectFile::replacePropertyFiles(const std::map<std::string, App::P
     fn += ".";
     fn += uuid;
     Base::FileInfo tmp(fn);
-    Base::ofstream newZip(tmp, std::ios::out | std::ios::binary);
+    std::ofstream newZip(tmp.path(), std::ios::binary);
 
     // open extra scope
     {

@@ -75,6 +75,7 @@
 #include <Base/MatrixPy.h>
 #include <Base/PyWrapParseTupleAndKeywords.h>
 #include <Base/Rotation.h>
+#include <fstream>
 #include <Base/Stream.h>
 #include <Base/Tools.h>
 #include <Base/Vector3D.h>
@@ -456,7 +457,7 @@ PyObject* TopoShapePy::exportBinary(PyObject* args) const
     try {
         // read binary brep
         Base::FileInfo fi(input);
-        Base::ofstream str(fi, std::ios::out | std::ios::binary);
+        std::ofstream str(fi.path(), std::ios::binary);
         getTopoShapePtr()->exportBinary(str);
         str.close();
     }
@@ -575,7 +576,7 @@ PyObject* TopoShapePy::importBinary(PyObject* args)
     try {
         // read binary brep
         Base::FileInfo fi(input);
-        Base::ifstream str(fi, std::ios::in | std::ios::binary);
+        std::ifstream str(fi.path(), std::ios::binary);
         getTopoShapePtr()->importBinary(str);
         str.close();
     }

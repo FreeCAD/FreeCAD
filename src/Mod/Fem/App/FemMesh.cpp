@@ -63,7 +63,7 @@
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
 #include <Base/Reader.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/TimeInfo.h>
 #include <Base/Writer.h>
 #include <Mod/Mesh/App/Core/Iterator.h>
@@ -1332,8 +1332,7 @@ void FemMesh::readNastran(const std::string& Filename)
     _Mtrx = Base::Matrix4D();
 
     Base::FileInfo fi(Filename);
-    Base::ifstream inputfile;
-    inputfile.open(fi);
+    std::ifstream inputfile(fi.path());
     inputfile.seekg(std::ifstream::beg);
     std::string line1, line2;
     std::vector<NastranElementPtr> mesh_elements;
@@ -1427,8 +1426,7 @@ void FemMesh::readNastran95(const std::string& Filename)
     _Mtrx = Base::Matrix4D();
 
     Base::FileInfo fi(Filename);
-    Base::ifstream inputfile;
-    inputfile.open(fi);
+    std::ifstream inputfile(fi.path());
     inputfile.seekg(std::ifstream::beg);
     std::string line1, line2, tcard;
 
@@ -2070,7 +2068,7 @@ void FemMesh::writeABAQUS(
     // take also care of special characters in path
     // https://forum.freecad.org/viewtopic.php?f=10&t=37436
     Base::FileInfo fi(Filename);
-    Base::ofstream anABAQUS_Output(fi);
+    std::ofstream anABAQUS_Output(fi.path());
     // https://forum.freecad.org/viewtopic.php?f=18&t=22759#p176669
     anABAQUS_Output.precision(13);
 
@@ -2451,7 +2449,7 @@ void FemMesh::SaveDocFile(Base::Writer& writer) const
 
     myMesh->ExportUNV(fi.filePath().c_str());
 
-    Base::ifstream file(fi, std::ios::in | std::ios::binary);
+    std::ifstream file(fi.path(), std::ios::binary);
     if (file) {
         std::streambuf* buf = file.rdbuf();
         writer.Stream() << buf;
@@ -2468,7 +2466,7 @@ void FemMesh::RestoreDocFile(Base::Reader& reader)
     Base::FileInfo fi(App::Application::getTempFileName().c_str());
 
     // read in the ASCII file and write back to the file stream
-    Base::ofstream file(fi, std::ios::out | std::ios::binary);
+    std::ofstream file(fi.path(), std::ios::binary);
     if (reader) {
         reader >> file.rdbuf();
     }

@@ -24,7 +24,7 @@
 
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Writer.h>
 #include <Base/XMLTools.h>
 
@@ -73,7 +73,7 @@ void writeRecoveryMetadataFile(const App::Document& doc)
     const auto escapedFileName = XMLTools::escapeXml(doc.FileName.getValue());
 
     Base::FileInfo fileInfo(fileName);
-    Base::ofstream file(fileInfo, std::ios::out | std::ios::binary);
+    std::ofstream file(fileInfo.path(), std::ios::binary);
     if (!file.is_open()) {
         throw Base::FileException("Failed to open auto-recovery metadata file", fileInfo);
     }
@@ -126,7 +126,7 @@ void writeCompressedRecoverySnapshot(const App::Document& doc, bool saveBinaryBr
     fileName += "/fc_recovery_file.fcstd";
 
     Base::FileInfo fileInfo(fileName);
-    Base::ofstream file(fileInfo, std::ios::out | std::ios::binary);
+    std::ofstream file(fileInfo.path(), std::ios::binary);
     if (!file.is_open()) {
         throw Base::FileException("Failed to open auto-recovery archive", fileInfo);
     }

@@ -44,7 +44,7 @@
 #include <App/Link.h>
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Tools.h>
 
 #include "Action.h"
@@ -702,7 +702,7 @@ void StdCmdMergeProjects::activated(int iMsg)
 
         doc->openTransaction("Merge document");
         Base::FileInfo fi((const char*)project.toUtf8());
-        Base::ifstream str(fi, std::ios::in | std::ios::binary);
+        std::ifstream str(fi.path(), std::ios::binary);
         MergeDocuments md(doc);
         md.importObjects(str);
         str.close();
@@ -1484,7 +1484,7 @@ void StdCmdDuplicateSelection::activated(int iMsg)
         }
 
         // save stuff to file
-        Base::ofstream str(fi, std::ios::out | std::ios::binary);
+        std::ofstream str(fi.path(), std::ios::binary);
         App::Document* doc = sel.front()->getDocument();
         MergeDocuments mimeView(doc);
         doc->exportObjects(sel, str);
@@ -1512,7 +1512,7 @@ void StdCmdDuplicateSelection::activated(int iMsg)
         if (proceed) {
             doc->openTransaction("Duplicate");
             // restore objects from file and add to active document
-            Base::ifstream str(fi, std::ios::in | std::ios::binary);
+            std::ifstream str(fi.path(), std::ios::binary);
             MergeDocuments mimeView(doc);
             mimeView.importObjects(str);
             str.close();

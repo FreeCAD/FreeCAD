@@ -24,7 +24,7 @@
 
 
 #include <Base/FileInfo.h>
-#include <Base/Stream.h>
+#include <fstream>
 
 #include "DrawViewSymbol.h"
 #include "DrawView.h"
@@ -51,8 +51,7 @@ PyObject* DrawViewSymbolPy::dumpSymbol(PyObject *args)
 
     std::string symbolRepr = getDrawViewSymbolPtr()->Symbol.getValue();
     Base::FileInfo fi(fileSpec);
-    Base::ofstream outfile;
-    outfile.open(fi);
+    std::ofstream outfile(fi.path());
     outfile.write (symbolRepr.c_str(), symbolRepr.size());
     outfile.close();
     if (outfile.good()) {

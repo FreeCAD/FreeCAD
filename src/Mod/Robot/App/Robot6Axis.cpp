@@ -28,7 +28,7 @@
 
 #include <Base/FileInfo.h>
 #include <Base/Reader.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Tools.h>
 #include <Base/Writer.h>
 
@@ -121,7 +121,7 @@ void Robot6Axis::readKinematic(const char* FileName)
 {
     char buf[120];
     Base::FileInfo fi(FileName);
-    Base::ifstream in(fi);
+    std::ifstream in(fi.path());
     if (!in) {
         return;
     }

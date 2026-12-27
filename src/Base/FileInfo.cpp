@@ -27,7 +27,6 @@
 
 #include <algorithm>
 #include <cctype>
-#include <codecvt>
 #include <cstring>
 #include <fstream>
 #include <iostream>
@@ -42,32 +41,9 @@
 #include "FileInfo.h"
 #include "Exception.h"
 #include "TimeInfo.h"
-#include "Tools.h"
 
 using namespace Base;
 namespace fs = std::filesystem;
-
-//**********************************************************************************
-// helper
-
-#ifdef FC_OS_WIN32
-std::string ConvertFromWideString(const std::wstring& string)
-{
-    return Tools::wstringToString(string);
-}
-
-std::wstring ConvertToWideString(const std::string& string)
-{
-    int neededSize = MultiByteToWideChar(CP_UTF8, 0, string.c_str(), -1, 0, 0);
-    wchar_t* wideCharString = new wchar_t[static_cast<size_t>(neededSize)];
-    MultiByteToWideChar(CP_UTF8, 0, string.c_str(), -1, wideCharString, neededSize);
-    std::wstring wideString(wideCharString);
-    delete[] wideCharString;
-    wideCharString = NULL;
-    return wideString;
-}
-#endif
-
 
 //**********************************************************************************
 // FileInfo
@@ -98,30 +74,14 @@ std::string FileInfo::getTempFileName(const char* FileName, const char* Path)
 #ifdef FC_OS_WIN32
     wchar_t buf[MAX_PATH + 2];
 
-    // Path where the file is located
-    std::wstring path;
-    if (Path) {
-        path = ConvertToWideString(std::string(Path));
-    }
-    else {
-        path = ConvertToWideString(getTempPath());
-    }
-
-    // File name in the path
-    std::wstring file;
-    if (FileName) {
-        file = ConvertToWideString(std::string(FileName));
-    }
-    else {
-        file = L"FCTempFile";
-    }
-
+    const auto path = stringToPath(Path ? Path : getTempPath());
+    const auto file = stringToPath(FileName ? FileName : "FCTempFile");
 
     // this already creates the file
     GetTempFileNameW(path.c_str(), file.c_str(), 0, buf);
     DeleteFileW(buf);
 
-    return std::string(ConvertFromWideString(std::wstring(buf)));
+    return pathToString(buf);
 #else
     std::string buf;
 
@@ -164,21 +124,24 @@ std::string FileInfo::getTempFileName(const char* FileName, const char* Path)
 fs::path FileInfo::stringToPath(const std::string& str)
 {
 #ifdef FC_OS_WIN32
-    std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
-    fs::path path(converter.from_bytes(str));
+    try {
+        return std::u8string(str.begin(), str.end());
+    }
+    catch (const std::system_error&) {
+        throw FileException("Invalid UTF-8 file path");
+    }
 #else
-    fs::path path(str);
+    return str;
 #endif
-    return path;
 }
 
 std::string FileInfo::pathToString(const fs::path& path)
 {
 #ifdef FC_OS_WIN32
-    std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
-    return converter.to_bytes(path.wstring());
+    const auto utf8 = path.u8string();
+    return {utf8.begin(), utf8.end()};
 #else
-    return path.string();
+    return path.native();
 #endif
 }
 
@@ -203,6 +166,11 @@ void FileInfo::setFile(std::string name)
 std::string FileInfo::filePath() const
 {
     return FileName;
+}
+
+fs::path FileInfo::path() const
+{
+    return stringToPath(FileName);
 }
 
 namespace
@@ -305,10 +273,8 @@ std::string FileInfo::fileNamePure() const
 
 std::wstring FileInfo::toStdWString() const
 {
-    // As FileName is UTF-8 is encoded we have to convert it
-    // for Windows because the path names are UTF-16 encoded.
 #ifdef FC_OS_WIN32
-    return ConvertToWideString(FileName);
+    return path().wstring();
 #else
     // On other platforms it's discouraged to use wchar_t for file names
     throw Base::FileException("Cannot use FileInfo::toStdWString() on this platform");

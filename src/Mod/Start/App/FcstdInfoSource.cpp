@@ -30,6 +30,8 @@
 #endif
 
 #include <Base/Console.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 #include <Base/Stream.h>
 
 #include <App/ProjectFile.h>
@@ -69,7 +71,7 @@ static QByteArray loadFCStdThumbnail(const App::ProjectFile& proj, const QString
 
                 // Save that buffer to the thumbnail cache
                 const Base::FileInfo thumbnailFileInfo(pathToCachedThumbnail.toStdString());
-                Base::ofstream thumbnailFileStream(thumbnailFileInfo, std::ios::out | std::ios::binary);
+                std::ofstream thumbnailFileStream(thumbnailFileInfo.path(), std::ios::binary);
                 thumbnailFileStream.write(data.data(), data.size());
                 thumbnailFileStream.close();
 

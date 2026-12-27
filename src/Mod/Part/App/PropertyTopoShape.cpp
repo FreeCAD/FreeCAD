@@ -43,6 +43,7 @@
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
 #include <Base/Reader.h>
+#include <fstream>
 #include <Base/Stream.h>
 #include <Base/Writer.h>
 
@@ -648,7 +649,7 @@ void PropertyPartShape::saveToFile(Base::Writer& writer) const
         writer.addError(ss.str());
     }
 
-    Base::ifstream file(fi, std::ios::in | std::ios::binary);
+    std::ifstream file(fi.path(), std::ios::binary);
     if (file) {
         std::streambuf* buf = file.rdbuf();
         writer.Stream() << buf;
@@ -666,7 +667,7 @@ void PropertyPartShape::loadFromFile(Base::Reader& reader)
     Base::FileInfo fi(App::Application::getTempFileName());
 
     // read in the ASCII file and write back to the file stream
-    Base::ofstream file(fi, std::ios::out | std::ios::binary);
+    std::ofstream file(fi.path(), std::ios::binary);
     unsigned long ulSize = 0;
     if (reader) {
         std::streambuf* buf = file.rdbuf();

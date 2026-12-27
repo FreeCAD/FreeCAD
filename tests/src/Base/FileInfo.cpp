@@ -10,7 +10,7 @@
 
 #include <gtest/gtest.h>
 #include <Base/FileInfo.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/TimeInfo.h>
 #include <src/TempDirectory.h>
 #include <utility>
@@ -29,7 +29,7 @@ protected:
 
     void SetUp() override
     {
-        Base::ofstream str(file, std::ios::out);
+        std::ofstream str(file.path());
         str << "Test\n";
         str.close();
         dir.createDirectory();

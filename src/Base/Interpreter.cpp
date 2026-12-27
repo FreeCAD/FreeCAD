@@ -49,7 +49,7 @@
 #include "ExceptionFactory.h"
 #include "FCGlobal.h"
 #include "PyObjectBase.h"
-#include "Stream.h"
+#include "FileInfo.h"
 #include "Tools.h"
 
 #ifdef FC_OS_WIN32

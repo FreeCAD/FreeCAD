@@ -40,6 +40,7 @@
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
 #include <Base/Sequencer.h>
+#include <fstream>
 #include <Base/Stream.h>
 
 #include "PointsAlgos.h"
@@ -85,7 +86,7 @@ void PointsAlgos::LoadAscii(PointKernel& points, const char* FileName)
     std::string line;
     Base::FileInfo fi(FileName);
 
-    Base::ifstream tmp_str(fi, std::ios::in);
+    std::ifstream tmp_str(fi.path());
 
     // estimating size
     while (std::getline(tmp_str, line)) {
@@ -98,7 +99,7 @@ void PointsAlgos::LoadAscii(PointKernel& points, const char* FileName)
     Base::SequencerLauncher seq("Loading points…", LineCnt);
 
     // again to the beginning
-    Base::ifstream file(fi, std::ios::in);
+    std::ifstream file(fi.path());
     LineCnt = 0;
 
     try {
@@ -564,7 +565,7 @@ void PlyReader::read(const std::string& filename)
     clear();
 
     Base::FileInfo fi(filename);
-    Base::ifstream inp(fi, std::ios::in | std::ios::binary);
+    std::ifstream inp(fi.path(), std::ios::binary);
 
     std::string format;
     std::vector<std::string> fields;
@@ -1048,7 +1049,7 @@ void PcdReader::read(const std::string& filename)
     this->height = 1;
 
     Base::FileInfo fi(filename);
-    Base::ifstream inp(fi, std::ios::in | std::ios::binary);
+    std::ifstream inp(fi.path(), std::ios::binary);
 
     std::string format;
     std::vector<std::string> fields;
@@ -2087,7 +2088,7 @@ void PlyWriter::write(const std::string& filename)
         col += 1;
     }
 
-    Base::ofstream out(Base::FileInfo(filename), std::ios::out);
+    std::ofstream out(Base::FileInfo(filename).path());
     out << "ply" << std::endl
         << "format ascii 1.0" << std::endl
         << "comment FreeCAD generated" << std::endl;
@@ -2236,7 +2237,7 @@ void PcdWriter::write(const std::string& filename)
     }
 
     std::size_t numFields = fields.size();
-    Base::ofstream out(Base::FileInfo(filename), std::ios::out);
+    std::ofstream out(Base::FileInfo(filename).path());
     out << "# .PCD v0.7 - Point Cloud Data file format" << std::endl << "VERSION 0.7" << std::endl;
 
     // the fields

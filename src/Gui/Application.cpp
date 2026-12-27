@@ -60,6 +60,7 @@
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
 #include <Base/Parameter.h>
+#include <fstream>
 #include <Base/Stream.h>
 #include <Base/Tools.h>
 
@@ -2548,7 +2549,7 @@ void tryRunEventLoop(GUISingleApplication& mainApp)
 
     // open a lock file with the PID
     Base::FileInfo fi(out.str());
-    Base::ofstream lock(fi);
+    std::ofstream lock(fi.path());
 
 #if !defined(FC_OS_WIN32) || (BOOST_VERSION < 107600)
     std::string filename = out.str();

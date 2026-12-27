@@ -34,6 +34,7 @@
 #include <frameobject.h>
 
 #include "ConsoleObserver.h"
+#include "FileInfo.h"
 #include "Interpreter.h"
 #include "Tools.h"
 
@@ -45,7 +46,7 @@ using namespace Base;
 // some special observers
 
 ConsoleObserverFile::ConsoleObserverFile(const char* sFileName)
-    : cFileStream(Base::FileInfo(sFileName))  // can be in UTF8
+    : cFileStream(Base::FileInfo(sFileName).path())
 {
     if (!cFileStream.is_open()) {
         Console().warning("Cannot open log file '{}'.\n", sFileName);

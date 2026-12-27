@@ -36,7 +36,8 @@
 #include <string_view>
 #include <utility>
 
-#include "Base/Stream.h"
+#include <fstream>
+#include "Base/FileInfo.h"
 
 #ifdef FC_HAVE_CPPTRACE
 # include <cpptrace/cpptrace.hpp>
@@ -142,7 +143,7 @@ ParsedCrashReport Base::CrashReporter::parse(const std::string& pathToRawReportF
         throw BadFormatError("Corrupted crash report file " + pathToRawReportFile);
     }
     std::vector<char> buffer(onDiskFileSize);
-    Base::ifstream ifs(fileInfo, std::ios::binary);  // NOLINT
+    std::ifstream ifs(fileInfo.path(), std::ios::binary);  // NOLINT
     ifs.read(buffer.data(), onDiskFileSize);
 
     if (!ifs || std::cmp_not_equal(ifs.gcount(), onDiskFileSize)) {

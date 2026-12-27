@@ -29,7 +29,8 @@
 #include <App/Document.h>
 #include <Base/Console.h>
 #include <Base/Exception.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 #include <Base/Tools.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
@@ -618,7 +619,7 @@ bool Mesh2ShapeGmsh::writeProject(QString& inpFile, QString& outFile)
 
             // Gmsh geo file
             Base::FileInfo geo(d->geoFile);
-            Base::ofstream geoOut(geo, std::ios::out);
+            std::ofstream geoOut(geo.path());
             geoOut << "// geo file for meshing with Gmsh meshing software created by FreeCAD\n"
                    << "// open brep geometry\n"
                    << "Merge \"" << d->cadFile << "\";\n\n"
@@ -684,7 +685,7 @@ bool Mesh2ShapeGmsh::loadOutput()
 
     Mesh::MeshObject kernel;
     MeshCore::MeshInput input(kernel.getKernel());
-    Base::ifstream stlIn(stl, std::ios::in | std::ios::binary);
+    std::ifstream stlIn(stl.path(), std::ios::binary);
     input.LoadBinarySTL(stlIn);
     stlIn.close();
     kernel.harmonizeNormals();

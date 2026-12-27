@@ -19,7 +19,6 @@
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
 #include <Base/Interpreter.h>
-#include <Base/Stream.h>
 #include <Base/Tools.h>
 #include <Base/Vector3D.h>
 
@@ -111,7 +110,7 @@ CDxfWrite::CDxfWrite(const char* filepath)
 {
     // start the file
     Base::FileInfo fi(filepath);
-    m_ofs = new Base::ofstream(fi, ios::out);
+    m_ofs = new std::ofstream(fi.path());
 
     if (!(*m_ofs)) {
         m_fail = true;
@@ -495,7 +494,7 @@ std::string CDxfWrite::getPlateFile(std::string fileSpec)
     }
     else {
         string line;
-        Base::ifstream inFile(fi);
+        std::ifstream inFile(fi.path());
 
         while (!inFile.eof()) {
             getline(inFile, line);
@@ -1878,7 +1877,7 @@ void CDxfWrite::writeObjectsSection()
 const DxfUnits DxfUnits::Instance;
 
 CDxfRead::CDxfRead(const std::string& filepath)
-    : m_ifs(new Base::ifstream(Base::FileInfo(filepath)))
+    : m_ifs(new std::ifstream(Base::FileInfo(filepath).path()))
 {
     if (!(*m_ifs)) {
         m_fail = true;

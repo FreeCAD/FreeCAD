@@ -31,7 +31,6 @@
 
 #include <Base/Console.h>
 #include <Base/FileInfo.h>
-#include <Base/Stream.h>
 
 #include "LineGroup.h"
 #include "Preferences.h"
@@ -131,7 +130,7 @@ std::string LineGroup::getRecordFromFile(std::string parmFile, int groupNumber)
 {
     std::string record;
     Base::FileInfo fi(parmFile);
-    Base::ifstream inFile(fi, std::ifstream::in);
+    std::ifstream inFile(fi.path());
     if(!inFile.is_open()) {
         Base::Console().message( "Cannot open LineGroup file: {}\n", parmFile);
         return record;
@@ -202,7 +201,7 @@ std::string LineGroup::getGroupNamesFromFile(std::string FileName)
 {
     std::string record;
     Base::FileInfo fi(FileName);
-    Base::ifstream inFile(fi, std::ifstream::in);
+    std::ifstream inFile(fi.path());
     if (!inFile.is_open()) {
         Base::Console().message("Cannot open LineGroup file: {}\n", FileName);
         return record;

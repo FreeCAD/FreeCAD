@@ -35,7 +35,8 @@
 #include <TopExp.hxx>
 
 #include <Base/Console.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 #include <Base/Tools.h>
 #include <Base/Vector3D.h>
 
@@ -300,8 +301,7 @@ std::vector<PATLineSpec> PATLineSpec::getSpecsForPattern(std::string& parmFile, 
 {
     std::vector<std::string> lineSpecs;
     Base::FileInfo fi(parmFile);
-    Base::ifstream inFile;
-    inFile.open(fi, std::ifstream::in);
+    std::ifstream inFile(fi.path());
     if(!inFile.is_open()) {
         Base::Console().message("Cannot open input file.\n");
         return std::vector<PATLineSpec>();
@@ -377,8 +377,7 @@ std::vector<std::string> PATLineSpec::getPatternList(std::string& parmFile)
 {
     std::vector<std::string> result;
     Base::FileInfo fi(parmFile);
-    Base::ifstream inFile;
-    inFile.open (fi, std::ifstream::in);
+    std::ifstream inFile(fi.path());
     if(!inFile.is_open()) {
         Base::Console().message( "Cannot open input file.\n");
         return result;

@@ -26,7 +26,7 @@
 #include <App/Application.h>
 #include <Base/FileInfo.h>
 #include <Base/Interpreter.h>
-#include <Base/Stream.h>
+#include <fstream>
 
 
 #include "Model.h"
@@ -76,7 +76,7 @@ const QString ModelLoader::getUUIDFromPath(const QString& path)
 
     try {
         Base::FileInfo fi(path.toStdString());
-        Base::ifstream str(fi);
+        std::ifstream str(fi.path());
         YAML::Node yamlroot = YAML::Load(str);
         std::string base = "Model";
         if (yamlroot["AppearanceModel"]) {
@@ -105,7 +105,7 @@ std::shared_ptr<ModelEntry> ModelLoader::getModelFromPath(std::shared_ptr<ModelL
     std::string name;
     try {
         Base::FileInfo fi(path.toStdString());
-        Base::ifstream str(fi);
+        std::ifstream str(fi.path());
         yamlroot = YAML::Load(str);
         if (yamlroot["AppearanceModel"]) {
             base = "AppearanceModel";

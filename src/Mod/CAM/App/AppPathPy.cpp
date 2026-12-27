@@ -37,7 +37,7 @@
 #include <Base/FileInfo.h>
 #include <Base/Interpreter.h>
 #include <Base/PyWrapParseTupleAndKeywords.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/VectorPy.h>
 #include <Mod/Part/App/OCCError.h>
 #include <Mod/Part/App/TopoShapePy.h>
@@ -189,7 +189,7 @@ private:
             if (obj->isDerivedFrom<Path::Feature>()) {
                 const Path::Toolpath& path = static_cast<Path::Feature*>(obj)->Path.getValue();
                 std::string gcode = path.toGCode();
-                Base::ofstream ofile(file);
+                std::ofstream ofile(file.path());
                 ofile << gcode;
                 ofile.close();
             }
@@ -230,7 +230,7 @@ private:
 
         try {
             // read the gcode file
-            Base::ifstream filestr(file);
+            std::ifstream filestr(file.path());
             std::stringstream buffer;
             buffer << filestr.rdbuf();
             std::string gcode = buffer.str();

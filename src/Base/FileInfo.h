@@ -79,6 +79,8 @@ public:
     //@{
     /// Returns the file name, including the path (which may be absolute or relative).
     std::string filePath() const;
+    /// Native path for filesystem operations and file streams.
+    std::filesystem::path path() const;
     /// Returns the dir path name (which may be absolute or relative).
     std::string dirPath() const;
     /// Returns the name of the file, excluding the path, including the extension.

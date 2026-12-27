@@ -59,7 +59,8 @@
 #include <Base/Console.h>
 #include <Base/Exception.h>
 #include <Base/Sequencer.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 #include <Base/Tools.h>
 #include <Base/ViewProj.h>
 #include <Gui/ActionFunction.h>
@@ -734,7 +735,7 @@ bool ViewProviderMesh::exportToVrml(const char* filename, const MeshCore::Materi
 
     Base::FileInfo fi(filename);
     if (binary) {
-        Base::ofstream str(fi, std::ios::out | std::ios::binary);
+        std::ofstream str(fi.path(), std::ios::binary);
         zipios::GZIPOutputStream gzip(str);
         if (gzip) {
             gzip << buffer;
@@ -743,7 +744,7 @@ bool ViewProviderMesh::exportToVrml(const char* filename, const MeshCore::Materi
         }
     }
     else {
-        Base::ofstream str(fi, std::ios::out);
+        std::ofstream str(fi.path());
         if (str) {
             str << buffer;
             str.close();

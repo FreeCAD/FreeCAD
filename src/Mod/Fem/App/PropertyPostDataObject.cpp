@@ -56,7 +56,7 @@
 #include <Base/Console.h>
 #include <Base/FileInfo.h>
 #include <Base/Reader.h>
-#include <Base/Stream.h>
+#include <fstream>
 #include <Base/Writer.h>
 #include <CXX/Objects.hxx>
 
@@ -357,7 +357,7 @@ void add_to_zip(Base::FileInfo path, int zip_path_idx, zipios::ZipOutputStream& 
     }
     else {
         ZipWriter.putNextEntry(path.filePath().substr(zip_path_idx));
-        Base::ifstream file(path, std::ios::in | std::ios::binary);
+        std::ifstream file(path.path(), std::ios::binary);
         if (file) {
             std::streambuf* buf = file.rdbuf();
             ZipWriter << buf;
@@ -445,7 +445,7 @@ void PropertyPostDataObject::SaveDocFile(Base::Writer& writer) const
         datafolder.deleteDirectoryRecursive();
     }
 
-    Base::ifstream file(fi, std::ios::in | std::ios::binary);
+    std::ifstream file(fi.path(), std::ios::binary);
     if (file) {
         std::streambuf* buf = file.rdbuf();
         writer.Stream() << buf;
@@ -464,7 +464,7 @@ void PropertyPostDataObject::RestoreDocFile(Base::Reader& reader)
     Base::FileInfo fo;
 
     // read in the ASCII file and write back to the file stream
-    Base::ofstream file(fi, std::ios::out | std::ios::binary);
+    std::ofstream file(fi.path(), std::ios::binary);
     unsigned long ulSize = 0;
     if (reader) {
         std::streambuf* buf = file.rdbuf();
@@ -534,7 +534,7 @@ void PropertyPostDataObject::RestoreDocFile(Base::Reader& reader)
                             entry_dir.createDirectories();
                         }
 
-                        Base::ofstream file(entry_path, std::ios::out | std::ios::binary);
+                        std::ofstream file(entry_path.path(), std::ios::binary);
                         std::streambuf* buf = file.rdbuf();
                         ZipReader >> buf;
                         file.flush();

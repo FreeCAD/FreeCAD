@@ -26,7 +26,8 @@
 #include <App/DocumentObjectPy.h>
 #include <Base/Matrix.h>
 #include <Base/MatrixPy.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 
 #include "Application.h"
 #include "MergeDocuments.h"
@@ -389,7 +390,7 @@ PyObject* DocumentPy::mergeProject(PyObject* args)
     PY_TRY
     {
         Base::FileInfo fi(filename);
-        Base::ifstream str(fi, std::ios::in | std::ios::binary);
+        std::ifstream str(fi.path(), std::ios::binary);
         App::Document* doc = getDocumentPtr()->getDocument();
         MergeDocuments md(doc);
         md.importObjects(str);

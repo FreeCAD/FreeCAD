@@ -29,14 +29,13 @@
 # include <cstdint>
 #endif
 
-#include <fstream>
 #include <span>
 #include <sstream>
 #include <streambuf>
 #include <string>
 #include <vector>
 
-#include "FileInfo.h"
+#include <FCGlobal.h>
 
 
 using PyObject = struct _object;
@@ -598,78 +597,6 @@ private:
     std::string::const_iterator _beg;
     std::string::const_iterator _end;
     std::string::const_iterator _cur;
-};
-
-// ----------------------------------------------------------------------------
-
-class FileInfo;
-
-/**
- * The ofstream class is provided for convenience. On Windows
- * platforms it opens a stream with UCS-2 encoded file name
- * while on Linux platforms the file name is UTF-8 encoded.
- * @author Werner Mayer
- */
-class ofstream: public std::ofstream
-{
-public:
-    ofstream() = default;
-    ofstream(const ofstream&) = delete;
-    ofstream(ofstream&&) = delete;
-    explicit ofstream(const FileInfo& fi, ios_base::openmode mode = std::ios::out | std::ios::trunc)
-#ifdef _MSC_VER
-        : std::ofstream(fi.toStdWString().c_str(), mode) {}
-#else
-        : std::ofstream(fi.filePath().c_str(), mode)
-    {
-    }
-#endif
-        ~ofstream() override = default;
-    void open(const FileInfo& fi, ios_base::openmode mode = std::ios::out | std::ios::trunc)
-    {
-#ifdef _MSC_VER
-        std::ofstream::open(fi.toStdWString().c_str(), mode);
-#else
-        std::ofstream::open(fi.filePath().c_str(), mode);
-#endif
-    }
-
-    ofstream& operator=(const ofstream&) = delete;
-    ofstream& operator=(ofstream&&) = delete;
-};
-
-/**
- * The ofstream class is provided for convenience. On Windows
- * platforms it opens a stream with UCS-2 encoded file name
- * while on Linux platforms the file name is UTF-8 encoded.
- * @author Werner Mayer
- */
-class ifstream: public std::ifstream
-{
-public:
-    ifstream() = default;
-    ifstream(const ifstream&) = delete;
-    ifstream(ifstream&&) = delete;
-    explicit ifstream(const FileInfo& fi, ios_base::openmode mode = std::ios::in)
-#ifdef _MSC_VER
-        : std::ifstream(fi.toStdWString().c_str(), mode) {}
-#else
-        : std::ifstream(fi.filePath().c_str(), mode)
-    {
-    }
-#endif
-        ~ifstream() override = default;
-    void open(const FileInfo& fi, ios_base::openmode mode = std::ios::in)
-    {
-#ifdef _MSC_VER
-        std::ifstream::open(fi.toStdWString().c_str(), mode);
-#else
-        std::ifstream::open(fi.filePath().c_str(), mode);
-#endif
-    }
-
-    ifstream& operator=(const ifstream&) = delete;
-    ifstream& operator=(ifstream&&) = delete;
 };
 
 }  // namespace Base

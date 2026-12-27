@@ -40,7 +40,8 @@
 #include <QVector>
 
 #include <Base/Console.h>
-#include <Base/Stream.h>
+#include <fstream>
+#include <Base/FileInfo.h>
 
 #include <Mod/TechDraw/App/Preferences.h>
 #include <Mod/TechDraw/App/DrawUtil.h>
@@ -215,7 +216,7 @@ std::map<std::string, int> LineGenerator::loadElements()
     std::string parmFile = Preferences::currentElementDefFile();
     std::string record;
     Base::FileInfo fi(parmFile);
-    Base::ifstream inFile(fi, std::ifstream::in);
+    std::ifstream inFile(fi.path());
     if(!inFile.is_open()) {
         Base::Console().message( "Cannot open line element def file: {}\n", parmFile);
         return result;
@@ -241,7 +242,7 @@ std::vector< std::vector<std::string> > LineGenerator::getLineDefinitions()
     std::vector< std::vector<std::string> > lineDefs;
     std::string record;
     Base::FileInfo fi(Preferences::currentLineDefFile());
-    Base::ifstream inFile(fi, std::ifstream::in);
+    std::ifstream inFile(fi.path());
     if(!inFile.is_open()) {
         Base::Console().message( "Cannot open line def file: {}\n", fi.filePath());
         return lineDefs;
@@ -305,7 +306,7 @@ std::vector<std::string> LineGenerator::getLineDescriptions()
     std::vector<std::string> lineDescs;
     std::string record;
     Base::FileInfo fi(Preferences::currentLineDefFile());
-    Base::ifstream inFile(fi, std::ifstream::in);
+    std::ifstream inFile(fi.path());
     if(!inFile.is_open()) {
         Base::Console().message( "Cannot open line def file: {}\n", fi.filePath());
         return lineDescs;

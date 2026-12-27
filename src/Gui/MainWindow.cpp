@@ -77,6 +77,7 @@
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
 #include <Base/Interpreter.h>
+#include <fstream>
 #include <Base/Stream.h>
 #include <Base/Tools.h>
 #include <Base/UnitsApi.h>
@@ -2413,7 +2414,7 @@ QMimeData* MainWindow::createMimeDataFromSelection() const
     else {
         mime = hasXLink ? _MimeDocObjXFile : _MimeDocObjFile;
         static Base::FileInfo fi(App::Application::getTempFileName());
-        Base::ofstream str(fi, std::ios::out | std::ios::binary);
+        std::ofstream str(fi.path(), std::ios::binary);
         // need this instance to call MergeDocuments::Save()
         App::Document* doc = sel.front()->getDocument();
         MergeDocuments mimeView(doc);
@@ -2559,7 +2560,7 @@ void MainWindow::insertFromMimeData(const QMimeData* mimeData)
 
         doc->openTransaction("Paste");
         Base::FileInfo fi((const char*)res);
-        Base::ifstream str(fi, std::ios::in | std::ios::binary);
+        std::ifstream str(fi.path(), std::ios::binary);
         MergeDocuments mimeView(doc);
         std::vector<App::DocumentObject*> newObj = mimeView.importObjects(str);
         str.close();

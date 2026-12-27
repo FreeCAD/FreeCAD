@@ -50,7 +50,7 @@
 #include <Base/Console.h>
 #include <Base/FileInfo.h>
 #include <Base/Sequencer.h>
-#include <Base/Stream.h>
+#include <fstream>
 
 #include <Mod/Mesh/App/Core/Algorithm.h>
 #include <Mod/Mesh/App/Core/Grid.h>
@@ -78,7 +78,7 @@ void CurveProjector::writeIntersectionPointsToFile(const char* name)
 {
     // export points
     Base::FileInfo fi(name);
-    Base::ofstream str(fi, std::ios::out | std::ios::binary);
+    std::ofstream str(fi.path(), std::ios::binary);
     str.precision(4);
     str.setf(std::ios::fixed | std::ios::showpoint);
     for (const auto& it1 : mvEdgeSplitPoints) {
@@ -334,7 +334,7 @@ void CurveProjectorSimple::projectCurve(
 
     Base::SequencerLauncher seq("Building up projection map...", ulNbOfPoints + 1);
     Base::FileInfo fi("projected.asc");
-    Base::ofstream str(fi, std::ios::out | std::ios::binary);
+    std::ofstream str(fi.path(), std::ios::binary);
     str.precision(4);
     str.setf(std::ios::fixed | std::ios::showpoint);
 
@@ -549,7 +549,7 @@ void MeshProjection::splitMeshByShape(const TopoDS_Shape& aShape, float fMaxDist
     projectToMesh(aShape, fMaxDist, rPolyLines);
 
     Base::FileInfo fi("output.asc");
-    Base::ofstream str(fi, std::ios::out | std::ios::binary);
+    std::ofstream str(fi.path(), std::ios::binary);
     str.precision(4);
     str.setf(std::ios::fixed | std::ios::showpoint);
     for (const auto& it : rPolyLines) {

@@ -36,7 +36,7 @@
 #include "Console.h"
 #include "Exception.h"
 #include "FileInfo.h"
-#include "Stream.h"
+#include <fstream>
 
 
 using namespace Base;
@@ -1037,7 +1037,7 @@ void Builder3D::saveToLog()
 void Builder3D::saveToFile(const char* FileName)
 {
     Base::FileInfo fi(FileName);
-    Base::ofstream file(fi);
+    std::ofstream file(fi.path());
     if (!file) {
         throw FileException("Cannot open file");
     }
