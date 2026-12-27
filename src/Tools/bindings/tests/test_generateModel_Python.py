@@ -448,6 +448,42 @@ class GenerateModelPythonTests(unittest.TestCase):
         export = model.PythonExport[0]
         self.assertEqual(export.FatherNamespace, "NativeParentNamespace")
 
+    def test_parent_inference_ignores_typing_stubs_in_tools(self):
+        parent_source = textwrap.dedent("""
+            from Base.PyObjectBase import PyObjectBase
+
+
+            class Parent(PyObjectBase):
+                ...
+            """)
+        child_source = textwrap.dedent("""
+            from Base.Metadata import export
+            from Elsewhere import Parent
+
+
+            @export()
+            class Child(Parent):
+                ...
+            """)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source_root = Path(temp_dir) / "src"
+            parent_path = source_root / "Mod" / "Other" / "App" / "Parent.pyi"
+            stub_path = source_root / "Tools" / "typing" / "generated" / "stubs" / "Other.pyi"
+            child_path = source_root / "Mod" / "Example" / "App" / "Child.pyi"
+            for path, source in (
+                (parent_path, parent_source),
+                (stub_path, parent_source),
+                (child_path, child_source),
+            ):
+                path.parent.mkdir(parents=True)
+                path.write_text(source, encoding="utf-8")
+
+            export = parse_python_code(str(child_path)).PythonExport[0]
+
+        self.assertEqual(export.FatherNamespace, "Other")
+        self.assertEqual(export.FatherInclude, "Mod/Other/App/ParentPy.h")
+
     def test_father_include_is_inferred_from_runtime_style_parent_import(self):
         parent_source = textwrap.dedent("""
             from __future__ import annotations
@@ -523,7 +559,7 @@ class GenerateModelPythonTests(unittest.TestCase):
             child_path.write_text(child_source, encoding="utf-8")
 
             generate(str(child_path), str(output_dir), str(depfile))
-            depfile_text = depfile.read_text(encoding="utf-8")
+            depfile_text = re.sub(r"\\(.)", r"\1", depfile.read_text(encoding="utf-8"))
 
         self.assertIn((output_dir / "ChildPy.h").resolve().as_posix(), depfile_text)
         self.assertIn((output_dir / "ChildPy.cpp").resolve().as_posix(), depfile_text)
@@ -673,6 +709,28 @@ class GenerateModelPythonTests(unittest.TestCase):
 
         self.assertEqual(export.Include, f"Mod/{module_name}/App/Example.h")
         self.assertIn(f"#include <Mod/{module_name}/App/Example.h>", header_text)
+
+    def test_module_is_inferred_from_forward_slash_path(self):
+        source = textwrap.dedent("""
+            from Base.Metadata import export
+            from PyObjectBase import PyObjectBase
+
+
+            @export()
+            class Example(PyObjectBase):
+                ...
+            """)
+
+        with tempfile.TemporaryDirectory(dir=SRC_DIR / "Mod") as temp_dir:
+            module_name = Path(temp_dir).name
+            example_path = Path(temp_dir) / "App" / "Example.pyi"
+            example_path.parent.mkdir()
+            example_path.write_text(source, encoding="utf-8")
+
+            export = parse_python_code(example_path.as_posix()).PythonExport[0]
+
+        self.assertEqual(export.ModuleName, module_name)
+        self.assertEqual(export.Include, f"Mod/{module_name}/App/Example.h")
 
     def test_include_is_inherited_from_parent_pyi_when_child_header_is_missing(self):
         parent_source = textwrap.dedent("""

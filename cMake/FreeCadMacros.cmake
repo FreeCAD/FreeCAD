@@ -160,9 +160,7 @@ function(_freecad_initialize_pyi_dependency_cache)
     set(TOOL_PATH "${CMAKE_SOURCE_DIR}/src/Tools/bindings/generate.py")
     file(TO_NATIVE_PATH "${TOOL_PATH}" TOOL_NATIVE_PATH)
 
-    set(PYI_CMAKE_LISTS "${CMAKE_SOURCE_DIR}/CMakeLists.txt")
-    file(GLOB_RECURSE PYI_SUBDIRECTORY_CMAKE_LISTS "${CMAKE_SOURCE_DIR}/*/CMakeLists.txt")
-    list(APPEND PYI_CMAKE_LISTS ${PYI_SUBDIRECTORY_CMAKE_LISTS})
+    file(GLOB_RECURSE PYI_CMAKE_LISTS "${CMAKE_SOURCE_DIR}/src/CMakeLists.txt")
 
     set(PYI_SOURCE_PATHS)
     foreach(PYI_CMAKE_LIST ${PYI_CMAKE_LISTS})

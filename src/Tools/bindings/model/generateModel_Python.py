@@ -964,10 +964,8 @@ def _get_module_from_path(path: str) -> str:
         .../src/Base/Persistence.py    -> "Base"
         .../src/Mod/CAM/Path/__init__.py -> "CAM"
     """
-    # 1. Split the path by the OS separator.
-    import os
-
-    parts = path.split(os.sep)
+    # 1. Split the path into its components.
+    parts = Path(path).parts
 
     # 2. Attempt to find "src" in the path components.
     try:
@@ -1176,7 +1174,7 @@ def _binding_info_from_class(
     python_name = export_kwargs.get("PythonName", None)
     if not isinstance(python_name, str) or not python_name:
         python_name = None
-    module_name = _get_module_from_path(path.as_posix()) or ""
+    module_name = _get_module_from_path(str(path)) or ""
     default_include = _include_path_from_pyi(path, module_name, class_node.name)
     include = export_kwargs.get("Include", "")
     include_parent_info = None
@@ -1355,7 +1353,12 @@ def _binding_class_index(source_root: str) -> tuple[dict, dict, dict]:
     by_directory_module_and_class = {}
     by_class = {}
 
+    # Typing stubs under Tools redeclare bound classes, which would make lookups ambiguous.
+    tools_dir = root / "Tools"
+
     for pyi_path in root.rglob("*.pyi"):
+        if pyi_path.is_relative_to(tools_dir):
+            continue
         try:
             tree = ast.parse(pyi_path.read_text(encoding="utf-8"))
         except (OSError, SyntaxError):
