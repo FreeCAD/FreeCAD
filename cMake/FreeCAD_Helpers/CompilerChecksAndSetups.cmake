@@ -44,15 +44,22 @@ macro(CompilerChecksAndSetups)
     message(STATUS "Compiler: ${CMAKE_CXX_COMPILER_ID}, version: ${CMAKE_CXX_COMPILER_VERSION}")
 
     if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_COMPILER_IS_CLANGXX)
-        include(${CMAKE_SOURCE_DIR}/cMake/ConfigureChecks.cmake)
-        configure_file(${CMAKE_SOURCE_DIR}/src/config.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config.h)
-        add_definitions(-DHAVE_CONFIG_H)
+        if(NOT MSVC)
+            include(${CMAKE_SOURCE_DIR}/cMake/ConfigureChecks.cmake)
+            configure_file(${CMAKE_SOURCE_DIR}/src/config.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config.h)
+            add_definitions(-DHAVE_CONFIG_H)
+        endif()
 
         set(CMAKE_CXX_FLAGS "-fdiagnostics-color ${CMAKE_CXX_FLAGS}")
 
         # For now only set pedantic option for clang
         if(CMAKE_COMPILER_IS_CLANGXX)
-            set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wpedantic -Wno-write-strings ${CMAKE_CXX_FLAGS}")
+            if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+                # In clang-cl, -Wall maps to /Wall (-Weverything); /W4 maps to -Wall -Wextra.
+                set(CMAKE_CXX_FLAGS "/W4 -Wpedantic -Wno-write-strings ${CMAKE_CXX_FLAGS}")
+            else()
+                set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wpedantic -Wno-write-strings ${CMAKE_CXX_FLAGS}")
+            endif()
         else()
             set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wno-write-strings ${CMAKE_CXX_FLAGS}")
         endif()
@@ -102,6 +109,43 @@ macro(CompilerChecksAndSetups)
         # supported version of boost is 1.75 or higher.
         add_definitions(-DBOOST_PP_VARIADICS=1)
         message(STATUS "Force BOOST_PP_VARIADICS=1 for clang")
+
+        if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+            # Instantiate PCH templates once.
+            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fpch-instantiate-templates")
+            # /Zc:dllexportInlines- avoids exporting inline methods of dllexport classes,
+            # but /EHa (enabled by default in Release via FREECAD_RELEASE_SEH) causes clang-cl
+            # to emit SEH cleanup funclets for inlined Qt 6.12 move constructors referencing
+            # unexported Q(E)SDP destructors. Keep the flag consistent across bundled Coin and FreeCAD.
+            if(NOT (CMAKE_BUILD_TYPE MATCHES "Release" AND (NOT DEFINED FREECAD_RELEASE_SEH OR FREECAD_RELEASE_SEH)))
+                set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /Zc:dllexportInlines-")
+            endif()
+        endif()
+    endif()
+
+    if(MSVC)
+        if(CMAKE_CXX_COMPILER_LINKER_ID STREQUAL "LLD" OR CMAKE_LINKER MATCHES "lld-link")
+            set(FREECAD_USING_LLD_LINK TRUE)
+            if(CMAKE_C_COMPILER_ID MATCHES "Clang")
+                set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -gcodeview-ghash")
+            endif()
+            if(CMAKE_COMPILER_IS_CLANGXX)
+                set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -gcodeview-ghash")
+            endif()
+            foreach(_type EXE SHARED MODULE)
+                foreach(_cfg DEBUG RELWITHDEBINFO)
+                    string(REGEX REPLACE "/[dD][eE][bB][uU][gG](:([fF][uU][lL][lL]|[fF][aA][sS][tT][lL][iI][nN][kK]))?( |$)" "/DEBUG:GHASH\\3"
+                           CMAKE_${_type}_LINKER_FLAGS_${_cfg} "${CMAKE_${_type}_LINKER_FLAGS_${_cfg}}")
+                endforeach()
+            endforeach()
+            include(CheckLinkerFlag)
+            check_linker_flag(CXX "LINKER:/prefetch-inputs" FREECAD_LLD_HAS_PREFETCH_INPUTS)
+            if(FREECAD_LLD_HAS_PREFETCH_INPUTS)
+                foreach(_type EXE SHARED MODULE)
+                    set(CMAKE_${_type}_LINKER_FLAGS "${CMAKE_${_type}_LINKER_FLAGS} /prefetch-inputs")
+                endforeach()
+            endif()
+        endif()
     endif()
 
     set (COMPILE_DEFINITIONS ${COMPILE_DEFINITIONS} BOOST_NO_CXX98_FUNCTION_BASE)
