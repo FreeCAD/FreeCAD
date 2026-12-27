@@ -641,6 +641,62 @@ class TestNativeIfc(TestArchBase.TestArchBase):
         ifc_psets.add_property(ifcfile, pset, "MyMessageToTheWorld", "Hello, World!")
         self.assertTrue(ifc_psets.has_psets(obj), "Psets failed")
 
+    def _create_classified_walls(self, *classifications):
+        """Creates one IFC wall per given classification. Returns the project and the walls."""
+
+        doc = FreeCAD.ActiveDocument
+        project = ifc_tools.create_document_object(doc, silent=True)
+        walls = []
+        for classification in classifications:
+            wall = Arch.makeWall(length=1000, width=200, height=2000)
+            doc.recompute()
+            wall = ifc_tools.aggregate(wall, project)
+            wall.addProperty("App::PropertyString", "Classification", "IFC")
+            wall.Classification = classification
+            walls.append(wall)
+        return project, walls
+
+    @staticmethod
+    def _get_classified_ids(ifcfile):
+        """Returns a {code: sorted ids of the classified elements} dictionary"""
+
+        return {
+            rel.RelatingClassification.Identification: sorted(e.id() for e in rel.RelatedObjects)
+            for rel in ifcfile.by_type("IfcRelAssociatesClassification")
+            if rel.RelatingClassification.is_a("IfcClassificationReference")
+        }
+
+    def test16_ClassificationSharedByObjects(self):
+        FreeCAD.Console.PrintMessage("NativeIFC 16: Sharing a classification...")
+        project, walls = self._create_classified_walls("Uniclass Ss_25", "Uniclass Ss_25")
+        ifcfile = ifc_tools.get_ifcfile(project)
+        expected = {"Ss_25": sorted(wall.StepId for wall in walls)}
+        self.assertEqual(self._get_classified_ids(ifcfile), expected)
+
+        # the classification of both walls must survive a round trip through a file
+        file_descriptor, path = tempfile.mkstemp(suffix=".ifc")
+        os.close(file_descriptor)
+        self.addCleanup(os.remove, path)
+        ifcfile.write(path)
+        self.assertEqual(self._get_classified_ids(ifcopenshell.open(path)), expected)
+
+    def test16b_ClassificationCodeStartingWithExistingCode(self):
+        FreeCAD.Console.PrintMessage("NativeIFC 16b: Classification codes with same prefix...")
+        project, walls = self._create_classified_walls("Uniclass Ss_25", "Uniclass Ss_25_10")
+        self.assertEqual(
+            self._get_classified_ids(ifc_tools.get_ifcfile(project)),
+            {"Ss_25": [walls[0].StepId], "Ss_25_10": [walls[1].StepId]},
+        )
+
+    def test16c_ClearSharedClassification(self):
+        FreeCAD.Console.PrintMessage("NativeIFC 16c: Clearing a shared classification...")
+        project, walls = self._create_classified_walls("Uniclass Ss_25", "Uniclass Ss_25")
+        ifcfile = ifc_tools.get_ifcfile(project)
+        walls[0].Classification = ""
+        self.assertEqual(self._get_classified_ids(ifcfile), {"Ss_25": [walls[1].StepId]})
+        walls[1].Classification = ""
+        self.assertEqual(self._get_classified_ids(ifcfile), {})
+
 
 IFCFILECONTENT = (
     """ISO-10303-21;

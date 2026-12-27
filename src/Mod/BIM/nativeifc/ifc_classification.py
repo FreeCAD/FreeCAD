@@ -45,27 +45,9 @@ def edit_classification(obj):
                 "classification.add_classification", ifcfile, classification=cname
             )
         for ref in getattr(system, "HasReferences", []):
-            rname = ref.Name or ref.Identification
-            if code == rname:
-                return
-            elif code.startswith(rname):
-                if getattr(ref, "ClassificationRefForObjects", None):
-                    rel = ref.ClassificationRefForObjects[0]
-                    if not element in rel.RelatedObjects:
-                        ifc_tools.edit_attribute(
-                            rel, "RelatedObjects", rel.RelatedObjects + [element]
-                        )
-                else:
-                    # we have a reference, but no classForObjects
-                    # this is weird and shouldn't exist...
-                    rel = ifcfile.createIfcRelAssociatesClassification(
-                        ifc_tools.ifcopenshell.guid.new(),
-                        history,
-                        "FreeCADClassificationRel",
-                        None,
-                        [element],
-                        ref,
-                    )
+            if code in (ref.Name, ref.Identification):
+                assign_reference(ifcfile, element, system, ref)
+                break
         else:
             ifc_tools.api_run(
                 "classification.add_reference",
@@ -76,17 +58,45 @@ def edit_classification(obj):
             )
     else:
         # classification property is empty
-        for rel in getattr(element, "HasAssociations", []):
-            if rel.is_a("IfcRelAssociatesClassification"):
-                # removing existing classification if only user
-                if len(rel.RelatedObjects) == 1 and rel.RelatedObjects[0] == element:
-                    ifc_tools.api_run(
-                        "classification.remove_reference",
-                        ifcfile,
-                        reference=rel.RelatingClassification,
-                        products=[element],
-                    )
-            # TODO: Remove IfcClassification too?
+        # collect the references first, because removing one also deletes its relationships
+        refs = {
+            rel.RelatingClassification
+            for rel in getattr(element, "HasAssociations", [])
+            if rel.is_a("IfcRelAssociatesClassification")
+            and rel.RelatingClassification.is_a("IfcClassificationReference")
+        }
+        for ref in refs:
+            # this only removes the reference itself if it has no other users
+            ifc_tools.api_run(
+                "classification.remove_reference",
+                ifcfile,
+                reference=ref,
+                products=[element],
+            )
+        # TODO: Remove IfcClassification too?
+
+
+def assign_reference(ifcfile, element, system, ref):
+    """Assigns an existing classification reference to the given element"""
+
+    rels = ref.ClassificationRefForObjects
+    if any(element in rel.RelatedObjects for rel in rels):
+        return
+    if rels:
+        ifc_tools.api_run(
+            "attribute.edit_attributes",
+            ifcfile,
+            product=rels[0],
+            attributes={"RelatedObjects": [*rels[0].RelatedObjects, element]},
+        )
+    else:
+        ifc_tools.api_run(
+            "classification.add_reference",
+            ifcfile,
+            products=[element],
+            classification=system,
+            reference=ref,
+        )
 
 
 def show_classification(obj):
