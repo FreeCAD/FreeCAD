@@ -390,7 +390,7 @@ bool isVisibleUpTo(App::DocumentObject* obj, Gui::Document* doc, App::DocumentOb
     std::unordered_set<App::DocumentObject*> visited;
     while (obj && obj != lastParent) {
         if (!visited.insert(obj).second) {
-            return false;
+            break;
         }
         auto parentviewprovider = doc->getViewProvider(obj);
 
