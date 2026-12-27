@@ -24,8 +24,8 @@ from PySide import QtGui, QtCore
 import FreeCAD
 import Path
 import json
-from typing import Optional, Dict, Any, get_origin, get_args
-from dataclasses import fields
+from typing import Optional, Dict, List, Tuple, Any, Iterable, get_origin, get_args
+from dataclasses import dataclass, field as dc_field, fields
 from enum import Enum
 from Machine.models.machine import (
     Machine,
@@ -40,6 +40,7 @@ from Machine.models.machine import (
 )
 from Path.Main.Gui.Editor import CodeEditor
 from Path.Post.Processor import (
+    PostProcessor,
     PostProcessorFactory,
     SCOPE_JOB,
     SCOPE_MACHINE,
@@ -58,6 +59,693 @@ if debug:
     Path.Log.trackModule(Path.Log.thisModule())
 else:
     Path.Log.setLevel(Path.Log.Level.INFO, Path.Log.thisModule())
+
+
+# ============================================================================
+# Post processor swap: plan, validate, choose, apply
+# ============================================================================
+
+SCOPE_PROCESSING = "processing"
+SCOPE_PROPERTY = "property"
+
+# Why a row is in the plan.
+SOURCE_POST = "post"  # the new post supplies a different value than the machine has
+SOURCE_RESET = "reset"  # the new post has no opinion; the machine differs from the global default
+
+# Who is responsible for the difference shown in a row.
+CHANGED_BY_POST = "post"  # new post supplies the value, or the current value is the old post's
+CHANGED_BY_USER = "user"  # the current value is the user's own edit
+
+
+@dataclass
+class PostSwapChange:
+    scope: str  # SCOPE_PROCESSING | SCOPE_PROPERTY
+    key: str  # ProcessingOptions field name, or property name
+    label: str
+    current: Any
+    target: Any  # validated and translated from raw values if needed
+    source: str  # SOURCE_POST | SOURCE_RESET
+    help: str = ""
+    stored: bool = True  # property only: False if the machine had no saved value
+    changed_by: str = CHANGED_BY_POST  # CHANGED_BY_POST | CHANGED_BY_USER
+    overwrites_user: bool = False  # applying a post value would replace a user edit
+
+
+@dataclass
+class PostSwapPlan:
+    changes: List[PostSwapChange] = dc_field(default_factory=list)
+    errors: List[str] = dc_field(default_factory=list)
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def translate_processing_value(name: str, global_default: Any, value: Any) -> Any:
+    """Translate raw value into a ProcessingOptions field name
+
+    global_default is the field's built-in default and gives the expected
+    type.  Returns the value or raises ValueError.
+
+    Enums accept a member, a raw value, or a member name, so a post author
+    who writes the name "T_M6" instead of ToolChangeFormat.T_M6 still works.
+    """
+    if isinstance(global_default, Enum):
+        enum_cls = type(global_default)
+        if isinstance(value, enum_cls):
+            return value
+        # A member of an identically named enum loaded through another import path
+        # is not an instance of enum_cls, so match foreign members by name/value too.
+        if isinstance(value, Enum):
+            if value.name in enum_cls.__members__:
+                return enum_cls.__members__[value.name]
+            value = value.value
+        if isinstance(value, str):
+            text = value.strip()
+            if "." in text:  # "ToolChangeFormat.T_M6"
+                text = text.rsplit(".", 1)[1]
+            for member_name, member in enum_cls.__members__.items():
+                if member_name == text or member_name.lower() == text.lower():
+                    return member
+        try:
+            return enum_cls(value)
+        except ValueError:
+            pass
+        valid = ", ".join(enum_cls.__members__)
+        raise ValueError(f"{value!r} is not a valid {enum_cls.__name__} (valid: {valid})")
+
+    if isinstance(global_default, bool):
+        if isinstance(value, int) and value in (0, 1):
+            return bool(value)
+        raise ValueError(f"expected True or False, got {value!r}")
+
+    if global_default is None or isinstance(global_default, tuple):
+        # return_to: None or an (x, y, z) triple
+        if value is None:
+            return None
+        if (
+            isinstance(value, (tuple, list))
+            and len(value) == 3
+            and all(_is_number(v) for v in value)
+        ):
+            return tuple(float(v) for v in value)
+        raise ValueError(f"expected None or an (x, y, z) triple of numbers, got {value!r}")
+
+    if isinstance(global_default, int):
+        if isinstance(value, int) and not isinstance(value, bool):
+            return value
+        raise ValueError(f"expected an integer, got {value!r}")
+
+    if isinstance(global_default, float):
+        if _is_number(value):
+            return float(value)
+        raise ValueError(f"expected a number, got {value!r}")
+
+    if isinstance(global_default, str):
+        if isinstance(value, str):
+            return value
+        raise ValueError(f"expected a string, got {value!r}")
+
+    return value
+
+
+def validate_property_value(prop: dict, value: Any) -> Any:
+    """Validate value against one property-schema entry or raise ValueError."""
+    ptype = prop.get("type")
+
+    if ptype == "bool":
+        if not isinstance(value, bool):
+            raise ValueError(f"expected True or False, got {value!r}")
+        return value
+
+    if ptype in ("int", "float"):
+        if not _is_number(value):
+            raise ValueError(f"expected a number, got {value!r}")
+        if ptype == "int":
+            if isinstance(value, float) and not value.is_integer():
+                raise ValueError(f"expected an integer, got {value!r}")
+            value = int(value)
+        else:
+            value = float(value)
+        lo, hi = prop.get("min"), prop.get("max")
+        if lo is not None and value < lo:
+            raise ValueError(f"{value!r} is below the minimum {lo!r}")
+        if hi is not None and value > hi:
+            raise ValueError(f"{value!r} is above the maximum {hi!r}")
+        return value
+
+    if ptype in ("str", "text", "file"):
+        if not isinstance(value, str):
+            raise ValueError(f"expected a string, got {value!r}")
+        return value
+
+    if ptype == "choice":
+        allowed = [c[0] if isinstance(c, (tuple, list)) else c for c in prop.get("choices", [])]
+        if allowed and value not in allowed:
+            raise ValueError(f"{value!r} is not one of {allowed!r}")
+        return value
+
+    return value  # unknown type: nothing to check
+
+
+def _processing_overrides(options: Iterable[Any], errors: List[str]) -> Dict[str, Any]:
+    """Turn get_default_processing_options() output into {name: raw value}."""
+    result: Dict[str, Any] = {}
+    for opt in options or []:
+        if not isinstance(opt, dict) or not opt.get("name") or "default" not in opt:
+            msg = f"Malformed processing option entry: {opt!r}"
+            Path.Log.error(msg)
+            errors.append(msg)
+            continue
+        result[opt["name"]] = opt["default"]
+    return result
+
+
+def _schema_defaults(schema: Optional[Iterable[dict]]) -> Dict[str, dict]:
+    return {p["name"]: p for p in (schema or []) if isinstance(p, dict) and p.get("name")}
+
+
+def build_post_swap_plan(
+    machine,
+    new_options,
+    new_schema,
+    base_schema,
+    old_options=None,
+    old_schema=None,
+    labels: Optional[Dict[str, str]] = None,
+) -> PostSwapPlan:
+    """Compare the machine's current settings with what the new post would bring.
+
+    Args:
+        machine: the Machine being edited (read only here).
+        new_options: new post's get_default_processing_options().
+        new_schema: new post's property schema, already filtered to the scopes
+            the editor shows.
+        base_schema: the common (base class) schema, same filtering; defines
+            which new-post defaults count as overrides.
+        old_options / old_schema: same for the post being replaced.  Used only
+            to tell values left over from the old post apart from the user's
+            own edits (PostSwapChange.changed_by).
+        labels: optional {field name: display label}.
+
+    A row appears only when applying it would change something.
+    """
+    labels = labels or {}
+    plan = PostSwapPlan()
+
+    _plan_processing(plan, machine, new_options, old_options, labels)
+    _plan_properties(plan, machine, new_schema, base_schema, old_schema, labels)
+    return plan
+
+
+def _plan_processing(plan, machine, new_options, old_options, labels):
+    processing = machine.processing
+    global_defaults = type(processing)()  # built-in defaults, no post applied
+    names = {f.name for f in fields(processing)}
+
+    new_over = _processing_overrides(new_options, plan.errors)
+    old_over = _processing_overrides(old_options, [])  # old post errors
+
+    for name in new_over:
+        if name not in names:
+            msg = f"Unknown processing option {name!r} in post processor defaults"
+            Path.Log.warning(msg)
+            plan.errors.append(msg)
+
+    for name in sorted(names):
+        gdefault = getattr(global_defaults, name)
+        current = getattr(processing, name)
+
+        if name in new_over:
+            try:
+                target = translate_processing_value(name, gdefault, new_over[name])
+            except ValueError as e:
+                msg = f"Processing option {name!r}: {e}"
+                Path.Log.error(msg)
+                plan.errors.append(msg)
+                continue  # leave this field as the user has it
+            source = SOURCE_POST
+        else:
+            target = gdefault
+            source = SOURCE_RESET
+
+        # where the machine dialog was edited
+        if current == gdefault:
+            current_by = None
+        else:
+            current_by = CHANGED_BY_USER
+            if name in old_over:
+                try:
+                    if current == translate_processing_value(name, gdefault, old_over[name]):
+                        current_by = CHANGED_BY_POST
+                except ValueError:
+                    # The old post's own default is invalid, so it cannot be where this value
+                    # came from: leave it attributed to the user.
+                    pass
+
+        if source == SOURCE_POST:
+            changed_by = CHANGED_BY_POST
+            overwrites = current_by == CHANGED_BY_USER
+        else:
+            changed_by = current_by or CHANGED_BY_USER
+            overwrites = False
+
+        if current != target:
+            plan.changes.append(
+                PostSwapChange(
+                    scope=SCOPE_PROCESSING,
+                    key=name,
+                    label=labels.get(name, name),
+                    current=current,
+                    target=target,
+                    source=source,
+                    changed_by=changed_by,
+                    overwrites_user=overwrites,
+                )
+            )
+
+
+def _plan_properties(plan, machine, new_schema, base_schema, old_schema, labels):
+    stored = machine.postprocessor_properties
+    base = _schema_defaults(base_schema)
+    old = _schema_defaults(old_schema)
+
+    for name, prop in _schema_defaults(new_schema).items():
+        try:
+            target = validate_property_value(prop, prop.get("default"))
+        except ValueError as e:
+            msg = f"Property {name!r} default: {e}"
+            Path.Log.error(msg)
+            plan.errors.append(msg)
+            continue
+
+        is_stored = name in stored
+        if is_stored:
+            current = stored[name]
+        elif name in old:
+            current = old[name].get("default")
+        elif name in base:
+            current = base[name].get("default")
+        else:
+            continue  # no options to compare
+
+        if current == target:
+            continue
+
+        # how the current value was set
+        base_default = base[name].get("default") if name in base else None
+        if name in base and current == base_default:
+            current_by = None
+        elif name in old and current == old[name].get("default"):
+            current_by = CHANGED_BY_POST
+        else:
+            current_by = CHANGED_BY_USER
+
+        is_override = name not in base or base_default != prop.get("default")
+        if is_override:
+            source, changed_by = SOURCE_POST, CHANGED_BY_POST
+            overwrites = current_by == CHANGED_BY_USER
+        else:
+            source = SOURCE_RESET
+            changed_by = current_by or CHANGED_BY_USER
+            overwrites = False
+
+        plan.changes.append(
+            PostSwapChange(
+                scope=SCOPE_PROPERTY,
+                key=name,
+                label=prop.get("label") or labels.get(name, name),
+                current=current,
+                target=target,
+                source=source,
+                help=prop.get("help", ""),
+                stored=is_stored,
+                changed_by=changed_by,
+                overwrites_user=overwrites,
+            )
+        )
+
+
+def apply_post_swap_changes(
+    machine, accepted: Iterable[PostSwapChange], rejected: Iterable[PostSwapChange] = ()
+) -> None:
+    """Write the accepted changes to the machine.
+
+    Rejected property rows whose value was never saved are pinned to the value
+    the user had, so "keep current" survives the new post's different default.
+    Each change is independent: one failure is logged and the rest still apply.
+    """
+    for change in accepted:
+        try:
+            if change.scope == SCOPE_PROCESSING:
+                setattr(machine.processing, change.key, change.target)
+            else:
+                machine.postprocessor_properties[change.key] = change.target
+        except Exception as e:  # defensive: values were validated in build_post_swap_plan
+            Path.Log.error(f"Could not apply {change.key}: {e}")
+    for change in rejected:
+        if change.scope == SCOPE_PROPERTY and not change.stored:
+            try:
+                machine.postprocessor_properties[change.key] = change.current
+            except Exception as e:
+                Path.Log.error(f"Could not keep {change.key}: {e}")
+
+
+def _format_post_swap_value(value) -> str:
+    if isinstance(value, Enum):
+        return value.name
+    if isinstance(value, bool):
+        return (
+            translate("CAM_MachineEditor", "On") if value else translate("CAM_MachineEditor", "Off")
+        )
+    if value is None:
+        return translate("CAM_MachineEditor", "(none)")
+    if isinstance(value, str):
+        return _format_post_swap_text(value)
+    return str(value)
+
+
+def _format_post_swap_text(value: str) -> str:
+    """Display the post property using the display value, not the internal python name"""
+    if value == "":
+        return translate("CAM_MachineEditor", "(empty)")
+    value = value.replace("\r\n", "\n")
+    if "\n" in value:
+        if value.startswith("\n"):
+            value = "\u00b6" + value
+        if value.endswith("\n"):
+            value += "\u00b6"
+        return value
+    # One line: quote it only when spaces at the ends would otherwise be invisible.
+    return repr(value) if value != value.strip() else value
+
+
+def _post_swap_get_first_line(text: str) -> str:
+    """The first line with content, plus an ellipsis if there is more for collapsed rows."""
+    lines = text.split("\n")
+    first = next((l for l in lines if l.strip(" \u00b6")), lines[0])
+    return first + " \u2026" if len(lines) > 1 else first
+
+
+def _post_swap_row_text(label, current, target, limit=20):
+    """Return (from_text, to_text, two_line) for a popup row."""
+    cur = _format_post_swap_value(current)
+    tgt = _format_post_swap_value(target)
+    multiline = "\n" in cur or "\n" in tgt
+    return cur, tgt, multiline or len(f"{label}: {cur} \u2192 {tgt}") > limit
+
+
+# Dark grey with light text, so the old value reads the same on light and dark themes.
+POST_SWAP_OLD_STYLE = (
+    "background-color: #3a3a3a; color: #f2f2f2; border-radius: 3px; padding: 2px 5px;"
+)
+POST_SWAP_NEW_STYLE = "padding: 2px 5px;"
+
+
+class _PostSwapValueLabel(QtGui.QLabel):
+    """One value line.  Wraps when expanded, shows a single elided line when collapsed.
+
+    The old value is drawn in a tinted box; the new value is bold.
+    """
+
+    def __init__(self, text, is_new, tooltip="", parent=None):
+        super().__init__(parent)
+        self._text = text
+        self._collapsed = False
+        self._rendered_width = -1
+        self.setTextFormat(QtCore.Qt.PlainText)
+        self.setStyleSheet(POST_SWAP_NEW_STYLE if is_new else POST_SWAP_OLD_STYLE)
+        if is_new:
+            font = self.font()
+            font.setBold(True)
+            self.setFont(font)
+        self.setWordWrap(True)
+        self.setMinimumWidth(40)
+        self.setSizePolicy(QtGui.QSizePolicy.Ignored, QtGui.QSizePolicy.Preferred)
+        if tooltip:
+            self.setToolTip(tooltip)
+        self._render()
+
+    def set_collapsed(self, collapsed: bool):
+        self._collapsed = collapsed
+        self.setWordWrap(not collapsed)
+        self._rendered_width = -1
+        self._render()
+        self.updateGeometry()
+
+    def _render(self):
+        if not self._collapsed:
+            out_text = re.sub(r"([/\\,;:_.\-])", "\\1\u200b", self._text)
+            self.setText(out_text)
+            return
+        metrics = QtGui.QFontMetrics(self.font())
+        available = max(self.width() - 14, 20)  # minus the label's padding
+        self._rendered_width = self.width()
+        # Add zero-width spaces so long unbroken values (paths, lists) can wrap.
+        self.setText(
+            metrics.elidedText(
+                _post_swap_get_first_line(self._text), QtCore.Qt.ElideMiddle, available
+            )
+        )
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self._collapsed and self.width() != self._rendered_width:
+            self._render()
+
+
+class _PostSwapNameLabel(QtGui.QLabel):
+    """Fixed-width, wrapping parameter name.  Clicking it toggles its checkbox."""
+
+    def __init__(self, text, checkbox, parent=None):
+        super().__init__(text, parent)
+        self._checkbox = checkbox
+        self.setWordWrap(True)
+        self.setFixedWidth(190)
+        self.setSizePolicy(QtGui.QSizePolicy.Fixed, QtGui.QSizePolicy.Preferred)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == QtCore.Qt.LeftButton:
+            self._checkbox.toggle()
+        super().mouseReleaseEvent(event)
+
+
+class PostSwapDialog(QtGui.QDialog):
+    """Checklist of differences between the machine and the new post's defaults.
+
+    After exec_() returns Accepted, accepted_changes() gives the checked rows.
+    """
+
+    def __init__(self, plan: PostSwapPlan, new_post: str, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle(translate("CAM_MachineEditor", "Switch Post Processor"))
+        self.setMinimumWidth(560)
+        self.resize(720, 520)
+        self._items: List[Tuple[QtGui.QCheckBox, PostSwapChange]] = []
+
+        layout = QtGui.QVBoxLayout(self)
+
+        intro = translate(
+            "CAM_MachineEditor",
+            "Switching to '{post}' changes the settings below. Checked items will be "
+            "changed; unchecked items keep their current value.",
+        ).format(post=new_post)
+        label = QtGui.QLabel(intro)
+        label.setWordWrap(True)
+        layout.addWidget(label)
+
+        buttons = QtGui.QHBoxLayout()
+        all_btn = QtGui.QPushButton(translate("CAM_MachineEditor", "All"))
+        none_btn = QtGui.QPushButton(translate("CAM_MachineEditor", "None"))
+        keep_btn = QtGui.QPushButton(translate("CAM_MachineEditor", "Keep user changes"))
+        keep_btn.setToolTip(
+            translate(
+                "CAM_MachineEditor",
+                "Check only what the post processor changed, leaving everything you set "
+                "yourself as it is",
+            )
+        )
+        all_btn.clicked.connect(lambda: self._set_all(True))
+        none_btn.clicked.connect(lambda: self._set_all(False))
+        keep_btn.clicked.connect(self._keep_user_changes)
+        buttons.addWidget(all_btn)
+        buttons.addWidget(none_btn)
+        buttons.addWidget(keep_btn)
+        buttons.addStretch()
+        layout.addLayout(buttons)
+
+        # Scrollable list
+        container = QtGui.QWidget()
+        box = QtGui.QVBoxLayout(container)
+        groups = [
+            (
+                SCOPE_PROCESSING,
+                SOURCE_POST,
+                translate("CAM_MachineEditor", "Processing options set by the new post"),
+            ),
+            (
+                SCOPE_PROCESSING,
+                None,
+                translate("CAM_MachineEditor", "Processing options: reset to global default"),
+            ),
+            (
+                SCOPE_PROPERTY,
+                SOURCE_POST,
+                translate("CAM_MachineEditor", "Post properties set by the new post"),
+            ),
+            (
+                SCOPE_PROPERTY,
+                None,
+                translate("CAM_MachineEditor", "Post properties: reset to global default"),
+            ),
+        ]
+        # One grid for every section so the columns line up between sections:
+        # [expand toggle] [checkbox] [parameter name, fixed width, wraps] [old / new] [who]
+        grid = QtGui.QGridLayout()
+        grid.setHorizontalSpacing(10)
+        grid.setVerticalSpacing(4)
+        grid.setColumnStretch(3, 1)
+        grid_row = 0
+        for scope, source, title in groups:
+            rows = [
+                c
+                for c in plan.changes
+                if c.scope == scope and ((c.source == SOURCE_POST) == (source == SOURCE_POST))
+            ]
+            if not rows:
+                continue
+            header = QtGui.QLabel(f"<b>{title}</b>")
+            grid.addWidget(header, grid_row, 0, 1, 5)
+            grid_row += 1
+            for change in rows:
+                from_text, to_text, two_line = _post_swap_row_text(
+                    change.label, change.current, change.target
+                )
+                full = f"{change.help or change.key}\n{from_text}\n{to_text}"
+
+                cb = QtGui.QCheckBox()
+                cb.setChecked(True)  # take every change unless the user unchecks it
+                cb.setToolTip(full)
+                name = _PostSwapNameLabel(f"{change.label}:", cb)
+                name.setToolTip(full)
+
+                if change.changed_by == CHANGED_BY_USER:
+                    tag_text = translate("CAM_MachineEditor", "changed by user")
+                else:
+                    tag_text = translate("CAM_MachineEditor", "changed by post processor")
+                if change.overwrites_user:
+                    tag_text += "\n" + translate("CAM_MachineEditor", "(replaces your change)")
+                tag = QtGui.QLabel(tag_text)
+                tag.setAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignTop)
+                font = tag.font()
+                font.setItalic(True)
+                tag.setFont(font)
+                tag.setMinimumWidth(tag.sizeHint().width())
+                tag.setToolTip(full)
+
+                span = 2 if two_line else 1
+                top = QtCore.Qt.AlignTop
+                grid.addWidget(cb, grid_row, 1, span, 1, top)
+                grid.addWidget(name, grid_row, 2, span, 1, top)
+                grid.addWidget(tag, grid_row, 4, span, 1)
+
+                if not two_line:
+                    old_label = QtGui.QLabel(from_text)
+                    old_label.setStyleSheet(POST_SWAP_OLD_STYLE)
+                    new_label = QtGui.QLabel(to_text)
+                    new_label.setStyleSheet(POST_SWAP_NEW_STYLE)
+                    bold = new_label.font()
+                    bold.setBold(True)
+                    new_label.setFont(bold)
+                    for lab in (old_label, new_label):
+                        lab.setTextFormat(QtCore.Qt.PlainText)
+                        lab.setToolTip(full)
+                    pair = QtGui.QHBoxLayout()
+                    pair.setContentsMargins(0, 0, 0, 0)
+                    pair.setSpacing(6)
+                    pair.addWidget(old_label)
+                    pair.addWidget(new_label)
+                    pair.addStretch()
+                    grid.addLayout(pair, grid_row, 3)
+                else:
+                    old_label = _PostSwapValueLabel(from_text, False, tooltip=full)
+                    new_label = _PostSwapValueLabel(to_text, True, tooltip=full)
+                    grid.addWidget(old_label, grid_row, 3)
+                    grid.addWidget(new_label, grid_row + 1, 3)
+
+                    if (
+                        "\n" in from_text
+                        or "\n" in to_text
+                        or max(len(from_text), len(to_text))
+                        > 40  # lines longer than this are collapsed by default
+                    ):
+                        toggle = QtGui.QToolButton()
+                        toggle.setAutoRaise(True)
+                        toggle.setCheckable(True)
+                        toggle.setToolTip(
+                            translate("CAM_MachineEditor", "Show or hide the full values")
+                        )
+
+                        def on_toggled(expanded, t=toggle, labels=(old_label, new_label)):
+                            t.setArrowType(
+                                QtCore.Qt.DownArrow if expanded else QtCore.Qt.RightArrow
+                            )
+                            for lab in labels:
+                                lab.set_collapsed(not expanded)
+
+                        toggle.toggled.connect(on_toggled)
+                        on_toggled(False)  # long values start collapsed
+                        grid.addWidget(toggle, grid_row, 0, span, 1, top)
+                grid_row += span
+                self._items.append((cb, change))
+        box.addLayout(grid)
+        box.addStretch()
+
+        scroll = QtGui.QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        scroll.setWidget(container)
+        layout.addWidget(scroll, 1)
+
+        if plan.errors:
+            warn = QtGui.QLabel(
+                translate("CAM_MachineEditor", "Ignored (invalid) defaults from the post:")
+                + "\n"
+                + "\n".join(f"\u2022 {e}" for e in plan.errors)
+            )
+            warn.setWordWrap(True)
+            layout.addWidget(warn)
+
+        bb = QtGui.QDialogButtonBox(QtGui.QDialogButtonBox.Ok | QtGui.QDialogButtonBox.Cancel)
+        bb.button(QtGui.QDialogButtonBox.Ok).setText(translate("CAM_MachineEditor", "Switch"))
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        bottom = QtGui.QHBoxLayout()
+        legend = QtGui.QLabel(translate("CAM_MachineEditor", "dark grey box is old value"))
+        legend.setStyleSheet("font-style: italic;")
+        bottom.addWidget(legend)
+        bottom.addStretch()
+        bottom.addWidget(bb)
+        layout.addLayout(bottom)
+
+    def _set_all(self, checked: bool):
+        for cb, _ in self._items:
+            cb.setChecked(checked)
+
+    def _keep_user_changes(self):
+        """Check what the post processor changed; leave the user's own values alone.
+
+        That excludes rows that would reset a user edit, and post values that would
+        replace one.
+        """
+        for cb, change in self._items:
+            cb.setChecked(change.changed_by == CHANGED_BY_POST and not change.overwrites_user)
+
+    def accepted_changes(self):
+        return [change for cb, change in self._items if cb.isChecked()]
+
+    def rejected_changes(self):
+        return [change for cb, change in self._items if not cb.isChecked()]
 
 
 class _VerticalScrollArea(QtGui.QScrollArea):
@@ -527,6 +1215,13 @@ class MachineEditorDialog(QtGui.QDialog):
         # Text editor (initially hidden)
         self.text_editor = CodeEditor()
 
+        p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Editor")
+        font = QtGui.QFont()
+        font.setFamily(p.GetString("Font", "Courier"))
+        font.setFixedPitch(True)
+        font.setPointSize(p.GetInt("FontSize", 10))
+
+        self.text_editor.setFont(font)
         self.layout.addWidget(self.text_editor)
         self.text_editor.hide()
 
@@ -2056,13 +2751,8 @@ class MachineEditorDialog(QtGui.QDialog):
         )
 
         # Connect signals
-        self.post_processor_combo.currentIndexChanged.connect(self.updatePostProcessorTooltip)
-        self.post_processor_combo.currentIndexChanged.connect(self.updatePostProcessorProperties)
-        self.post_processor_combo.currentIndexChanged.connect(
-            lambda: self._update_machine_field(
-                "postprocessor_file_name", self.post_processor_combo.currentText()
-            )
-        )
+        self._current_post_name = ""
+        self.post_processor_combo.currentIndexChanged.connect(self._on_post_processor_changed)
 
         selector_layout.addRow(
             translate("CAM_MachineEditor", "Post Processor:"), self.post_processor_combo
@@ -2177,6 +2867,12 @@ class MachineEditorDialog(QtGui.QDialog):
 
         # Helper to set widget value without triggering signals
         def set_widget_value_silent(widget, value):
+            try:
+                _set_widget_value(widget, value)
+            except Exception as e:
+                Path.Log.error(f"Could not show {value!r} in {widget!r}: {e}")
+
+        def _set_widget_value(widget, value):
             if isinstance(widget, QtGui.QCheckBox):
                 widget.blockSignals(True)
                 widget.setChecked(value)
@@ -2281,6 +2977,126 @@ class MachineEditorDialog(QtGui.QDialog):
         else:
             self.post_processor_combo.setToolTip(self.postProcessorDefaultTooltip)
             # self.post_processor_args_edit.setToolTip(self.postProcessorArgsDefaultTooltip)
+
+    def _post_swap_inputs(self, name):
+        """Return (processing option overrides, property schema, error messages) for a post."""
+        options, schema, errors = [], [], []
+        if not name:
+            return options, schema, errors
+        try:
+            processor = self.getPostProcessor(name)
+        except Exception as e:
+            msg = f"Could not load post processor {name!r}: {e}"
+            Path.Log.error(msg)
+            return options, schema, [msg]
+
+        def call(method_name):
+            # Ask the instance first: that works for classmethods, staticmethods and
+            # plain methods alike.  Fall back to the class.
+            method = getattr(processor, method_name, None)
+            if method is None:
+                method = getattr(type(processor), method_name)
+            return method()
+
+        try:
+            options = list(call("get_default_processing_options") or [])
+        except Exception as e:
+            msg = f"Post {name!r}: get_default_processing_options failed: {e}"
+            Path.Log.error(msg)
+            errors.append(msg)
+        try:
+            schema = properties_in_scope(call("get_full_property_schema"), SCOPE_MACHINE, SCOPE_JOB)
+        except Exception as e:
+            msg = f"Post {name!r}: get_full_property_schema failed: {e}"
+            Path.Log.error(msg)
+            errors.append(msg)
+        Path.Log.info(
+            f"Post {name!r} ({type(processor).__name__}) supplies {len(options)} processing "
+            f"default(s) and {len(schema)} propert(y/ies)"
+        )
+        return options, schema, errors
+
+    def _build_post_swap_plan(self, old_name, new_name):
+        new_options, new_schema, new_errors = self._post_swap_inputs(new_name)
+        old_options, old_schema, _ = self._post_swap_inputs(old_name)
+        base_schema = properties_in_scope(
+            PostProcessor.get_common_property_schema(), SCOPE_MACHINE, SCOPE_JOB
+        )
+        plan = build_post_swap_plan(
+            self.machine,
+            new_options,
+            new_schema,
+            base_schema,
+            old_options,
+            old_schema,
+            labels=DataclassGUIGenerator.FIELD_LABELS,
+        )
+        plan.errors[:0] = new_errors
+        return plan
+
+    def _revert_post_selection(self, name):
+        """Revert post values"""
+        self.post_processor_combo.blockSignals(True)
+        index = self.post_processor_combo.findText(name, QtCore.Qt.MatchFixedString)
+        self.post_processor_combo.setCurrentIndex(max(index, 0))
+        self.post_processor_combo.blockSignals(False)
+        self.updatePostProcessorTooltip()
+
+    def _on_post_processor_changed(self, _index=None):
+        """The user picked a different post processor."""
+        if not self.machine:
+            return
+
+        new_name = str(self.post_processor_combo.currentText())
+        old_name = self._current_post_name
+        if new_name == old_name:
+            return
+
+        accepted, rejected = [], []
+        try:
+            plan = self._build_post_swap_plan(old_name, new_name)
+            Path.Log.info(
+                f"Post swap {old_name!r} -> {new_name!r}: {len(plan.changes)} difference(s), "
+                f"{len(plan.errors)} invalid default(s)"
+            )
+            if old_name and plan.changes:
+                dialog = PostSwapDialog(plan, new_name, parent=self)
+                if dialog.exec_() != QtGui.QDialog.Accepted:
+                    self._revert_post_selection(old_name)
+                    return
+                accepted = dialog.accepted_changes()
+                rejected = dialog.rejected_changes()
+            else:
+                # Nothing to compare against when no post was selected before (or nothing
+                # differs): take the post's defaults without the popup.
+                accepted = list(plan.changes)
+                if plan.errors:
+                    QtGui.QMessageBox.warning(
+                        self,
+                        translate("CAM_MachineEditor", "Post Processor Defaults"),
+                        translate(
+                            "CAM_MachineEditor",
+                            "Some defaults supplied by '{post}' were ignored:",
+                        ).format(post=new_name)
+                        + "\n\n"
+                        + "\n".join(plan.errors),
+                    )
+        except Exception as e:
+            # Catch broken posts so they do not mess up the machine
+            Path.Log.error(f"Could not compare settings for post {new_name!r}: {e}")
+            accepted, rejected = [], []
+
+        try:
+            self.machine.postprocessor_file_name = new_name
+            self._current_post_name = new_name
+            apply_post_swap_changes(self.machine, accepted, rejected)
+        except Exception as e:
+            Path.Log.error(f"Could not apply settings for post {new_name!r}: {e}")
+        finally:
+            self.updatePostProcessorTooltip()
+            self.updatePostProcessorProperties()
+            if hasattr(self, "post_widgets"):
+                self._populate_post_widgets_from_machine(self.machine)
 
     def updatePostProcessorProperties(self):
         """Dynamically update postprocessor properties UI based on selected postprocessor's schema."""
@@ -2407,6 +3223,10 @@ class MachineEditorDialog(QtGui.QDialog):
             else:
                 self.post_processor_combo.setCurrentIndex(0)
             self.post_processor_combo.blockSignals(False)
+            # The combo always shows an item, ignore when there is no post selected
+            self._current_post_name = (
+                str(self.post_processor_combo.currentText()) if index >= 0 else ""
+            )
 
             # Trigger property loading after setting postprocessor
             self.updatePostProcessorTooltip()

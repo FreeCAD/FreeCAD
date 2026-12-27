@@ -19,6 +19,7 @@
 #                                                                              #
 ################################################################################
 
+import copy
 import FreeCAD
 import tempfile
 import pathlib
@@ -36,6 +37,7 @@ from Machine.models.machine import (
     DuplicateOptions,
     ProcessingOptions,
     MachineFactory,
+    ToolChangeFormat,
 )
 
 
@@ -700,3 +702,383 @@ class TestMachinesAddonHint(PathTestUtils.PathTestBase):
     def test_hidden_when_dismissed(self):
         """The hint stays hidden after the user dismissed it."""
         self.assertFalse(self.wanted([], False))
+
+
+# ============================================================================
+# Post processor swap
+# ============================================================================
+
+
+class TestPostSwapValidation(PathTestUtils.PathTestBase):
+    """Validation of the defaults a post processor supplies."""
+
+    def setUp(self):
+        from Machine.ui.editor import machine_editor
+
+        self.processing = machine_editor.translate_processing_value
+        self.prop = machine_editor.validate_property_value
+
+    def test_enum_accepts_member_name_and_value(self):
+        """An enum field takes a member, a raw value, or a member name."""
+        default = ToolChangeFormat.M6_T
+        self.assertIs(self.processing("f", default, ToolChangeFormat.T_M6), ToolChangeFormat.T_M6)
+        self.assertIs(self.processing("f", default, ToolChangeFormat.T_M6.value), ToolChangeFormat.T_M6)
+        # A post author writing the name instead of the value is an easy mistake
+        self.assertIs(self.processing("f", default, "T_M6"), ToolChangeFormat.T_M6)
+
+    def test_enum_name_is_forgiving(self):
+        """Names match regardless of case or a leading class name."""
+        default = ToolChangeFormat.M6_T
+        self.assertIs(self.processing("f", default, "t_m6"), ToolChangeFormat.T_M6)
+        self.assertIs(self.processing("f", default, "ToolChangeFormat.T_M6"), ToolChangeFormat.T_M6)
+
+    def test_enum_rejects_unknown(self):
+        """An unknown enum value raises ValueError that lists the valid names."""
+        with self.assertRaises(ValueError) as ctx:
+            self.processing("f", ToolChangeFormat.M6_T, "no_such_format")
+        self.assertIn("T_M6", str(ctx.exception))
+
+    def test_bool(self):
+        """Booleans accept True/False and 0/1 only."""
+        self.assertIs(self.processing("f", False, True), True)
+        self.assertIs(self.processing("f", False, 0), False)
+        self.assertIs(self.processing("f", False, 1), True)
+        for bad in ("yes", 2, None, 1.5):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                self.processing("f", False, bad)
+
+    def test_return_to(self):
+        """return_to is None or an (x, y, z) triple of numbers."""
+        self.assertIsNone(self.processing("return_to", None, None))
+        self.assertEqual(self.processing("return_to", None, [1, 2, 3]), (1.0, 2.0, 3.0))
+        self.assertEqual(self.processing("return_to", None, (1.5, 2, 3)), (1.5, 2.0, 3.0))
+        for bad in ((1, 2), [1, 2, 3, 4], ("a", 2, 3), "x", 5, (True, 2, 3)):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                self.processing("return_to", None, bad)
+
+    def test_numbers_and_strings(self):
+        """Numeric and string fields check their type."""
+        self.assertEqual(self.processing("f", 5, 7), 7)
+        self.assertIsInstance(self.processing("f", 1.0, 2), float)
+        self.assertEqual(self.processing("f", "a", "b"), "b")
+        with self.assertRaises(ValueError):
+            self.processing("f", 5, True)  # a bool is not an int here
+        with self.assertRaises(ValueError):
+            self.processing("f", 1.0, "x")
+        with self.assertRaises(ValueError):
+            self.processing("f", "a", 3)
+
+    def test_property_bool(self):
+        """Boolean properties accept only booleans."""
+        prop = {"name": "p", "type": "bool"}
+        self.assertIs(self.prop(prop, True), True)
+        with self.assertRaises(ValueError):
+            self.prop(prop, 1)
+
+    def test_property_number_limits(self):
+        """int and float properties honour min and max."""
+        prop = {"name": "p", "type": "int", "min": 0, "max": 10}
+        self.assertEqual(self.prop(prop, 5), 5)
+        self.assertEqual(self.prop(prop, 3.0), 3)
+        for bad in (-1, 11, 3.5, "5", True):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                self.prop(prop, bad)
+        fprop = {"name": "p", "type": "float", "min": 0.5}
+        self.assertEqual(self.prop(fprop, 2), 2.0)
+        with self.assertRaises(ValueError):
+            self.prop(fprop, 0.1)
+
+    def test_property_text(self):
+        """str, text and file properties take strings, including multi-line ones."""
+        for ptype in ("str", "text", "file"):
+            prop = {"name": "p", "type": ptype}
+            self.assertEqual(self.prop(prop, "M05\nM99"), "M05\nM99")
+            with self.assertRaises(ValueError):
+                self.prop(prop, 3)
+
+    def test_property_choice(self):
+        """Choice properties accept plain values and (value, label) pairs."""
+        plain = {"name": "p", "type": "choice", "choices": ["a", "b"]}
+        self.assertEqual(self.prop(plain, "a"), "a")
+        with self.assertRaises(ValueError):
+            self.prop(plain, "c")
+        paired = {"name": "p", "type": "choice", "choices": [("a", "Alpha"), ("b", "Beta")]}
+        self.assertEqual(self.prop(paired, "b"), "b")
+        with self.assertRaises(ValueError):
+            self.prop(paired, "Beta")
+
+    def test_property_unknown_type_passes(self):
+        """A property type the validator does not know is not rejected."""
+        self.assertEqual(self.prop({"name": "p", "type": "mystery"}, [1, 2]), [1, 2])
+
+
+class TestPostSwapPlan(PathTestUtils.PathTestBase):
+    """Comparing the machine with what a new post would bring."""
+
+    def setUp(self):
+        from Machine.ui.editor import machine_editor
+
+        self.build = machine_editor.build_post_swap_plan
+        self.machine = Machine()
+
+    def _by_key(self, plan):
+        return {(c.scope, c.key): c for c in plan.changes}
+
+    def test_post_override_becomes_a_row(self):
+        """A value the new post sets, and the machine does not have, is displayed."""
+        plan = self.build(self.machine, [{"name": "split_arcs", "default": True}], [], [])
+        change = self._by_key(plan)[("processing", "split_arcs")]
+        self.assertIs(change.current, False)
+        self.assertIs(change.target, True)
+        self.assertEqual(change.source, "post")
+        self.assertEqual(change.changed_by, "post")
+        self.assertFalse(change.overwrites_user)
+        self.assertEqual(plan.errors, [])
+
+    def test_enum_name_from_post_is_accepted(self):
+        """A post that returns the enum member name still works."""
+        plan = self.build(self.machine, [{"name": "tool_change_format", "default": "T_M6"}], [], [])
+        change = self._by_key(plan)[("processing", "tool_change_format")]
+        self.assertIs(change.current, ToolChangeFormat.M6_T)
+        self.assertIs(change.target, ToolChangeFormat.T_M6)
+        self.assertEqual(plan.errors, [])
+
+    def test_no_row_when_machine_already_matches(self):
+        """Nothing is listed for a value that would not change."""
+        self.machine.processing.split_arcs = True
+        plan = self.build(self.machine, [{"name": "split_arcs", "default": True}], [], [])
+        self.assertEqual(plan.changes, [])
+
+    def test_user_edit_is_offered_as_reset(self):
+        """A value the user changed and the post has no opinion on can be reset."""
+        self.machine.processing.split_arcs = True
+        plan = self.build(self.machine, [], [], [])
+        change = self._by_key(plan)[("processing", "split_arcs")]
+        self.assertEqual(change.source, "reset")
+        self.assertIs(change.target, False)
+        self.assertEqual(change.changed_by, "user")
+
+    def test_leftover_from_old_post_is_not_a_user_edit(self):
+        """A value only the old post set is attributed to the post, not the user."""
+        self.machine.processing.tool_change_format = ToolChangeFormat.T_M6
+        old = [{"name": "tool_change_format", "default": ToolChangeFormat.T_M6}]
+        plan = self.build(self.machine, [], [], [], old_options=old)
+        change = self._by_key(plan)[("processing", "tool_change_format")]
+        self.assertEqual(change.source, "reset")
+        self.assertIs(change.target, ToolChangeFormat.M6_T)
+        self.assertEqual(change.changed_by, "post")
+
+    def test_post_value_over_user_edit_is_flagged(self):
+        """A post value that replaces a user edit is dislpayed correctly."""
+        self.machine.processing.early_tool_prep = True  # the user's own edit
+        plan = self.build(self.machine, [{"name": "early_tool_prep", "default": False}], [], [])
+        change = self._by_key(plan)[("processing", "early_tool_prep")]
+        self.assertEqual(change.source, "post")
+        self.assertEqual(change.changed_by, "post")
+        self.assertTrue(change.overwrites_user)
+
+    def test_invalid_value_is_skipped_and_reported(self):
+        """A bad default is reported as an error but does not stop the others from populating."""
+        options = [
+            {"name": "early_tool_prep", "default": "yes"},
+            {"name": "split_arcs", "default": True},
+        ]
+        plan = self.build(self.machine, options, [], [])
+        keys = self._by_key(plan)
+        self.assertNotIn(("processing", "early_tool_prep"), keys)
+        self.assertIn(("processing", "split_arcs"), keys)
+        self.assertEqual(len(plan.errors), 1)
+        self.assertIn("early_tool_prep", plan.errors[0])
+
+    def test_unknown_and_malformed_entries_are_reported(self):
+        """Unknown option names and malformed entries are errors, not crashes."""
+        options = [
+            {"name": "no_such_option", "default": 1},
+            "junk",
+            {"name": "split_arcs"},  # no default
+        ]
+        plan = self.build(self.machine, options, [], [])
+        self.assertEqual(plan.changes, [])
+        self.assertEqual(len(plan.errors), 3)
+
+    def test_planning_does_not_modify_the_machine(self):
+        """Setting up the popup never modifies the machine."""
+        self.machine.processing.split_arcs = True
+        self.machine.postprocessor_properties = {"a": 1}
+        before = (copy.deepcopy(self.machine.processing), dict(self.machine.postprocessor_properties))
+        schema = [{"name": "a", "type": "int", "default": 2}]
+        self.build(
+            self.machine,
+            [{"name": "tool_change_format", "default": "T_M6"}, {"name": "bad", "default": 1}],
+            schema,
+            [],
+        )
+        self.assertEqual(self.machine.processing, before[0])
+        self.assertEqual(self.machine.postprocessor_properties, before[1])
+
+    def test_labels_are_used(self):
+        """Processing rows use the supplied labels; property rows use the schema label."""
+        self.machine.processing.split_arcs = True
+        self.machine.postprocessor_properties = {"a": 1}
+        schema = [{"name": "a", "label": "Alpha", "type": "int", "default": 2}]
+        plan = self.build(self.machine, [], schema, [], labels={"split_arcs": "Split Arcs"})
+        rows = self._by_key(plan)
+        self.assertEqual(rows[("processing", "split_arcs")].label, "Split Arcs")
+        self.assertEqual(rows[("property", "a")].label, "Alpha")
+
+    def test_saved_property_that_differs_from_new_default(self):
+        """A saved property is compared with the new post's default."""
+        self.machine.postprocessor_properties = {"p": 5}
+        base = [{"name": "p", "type": "int", "default": 5}]
+        new = [{"name": "p", "type": "int", "default": 8}]
+        change = self._by_key(self.build(self.machine, [], new, base))[("property", "p")]
+        self.assertEqual((change.current, change.target), (5, 8))
+        self.assertEqual(change.source, "post")  # the post overrides the base default
+        self.assertTrue(change.stored)
+        self.assertFalse(change.overwrites_user)  # 5 is the base default, nobody's edit
+
+    def test_unsaved_property_uses_old_post_default(self):
+        """A property never saved still shows a change when the post's default moves."""
+        base = [{"name": "p", "type": "bool", "default": True}]
+        old = [{"name": "p", "type": "bool", "default": True}]
+        new = [{"name": "p", "type": "bool", "default": False}]
+        plan = self.build(self.machine, [], new, base, old_schema=old)
+        change = self._by_key(plan)[("property", "p")]
+        self.assertIs(change.current, True)
+        self.assertIs(change.target, False)
+        self.assertFalse(change.stored)
+
+    def test_property_with_no_basis_for_comparison_is_ignored(self):
+        """An unsaved property that is unused has nothing to compare against."""
+        new = [{"name": "brand_new", "type": "str", "default": "x"}]
+        self.assertEqual(self.build(self.machine, [], new, []).changes, [])
+
+    def test_user_property_value_replaced_by_post(self):
+        """A saved value that is neither the base nor the old default is the user's."""
+        self.machine.postprocessor_properties = {"p": 9}
+        base = [{"name": "p", "type": "int", "default": 5}]
+        new = [{"name": "p", "type": "int", "default": 6}]
+        change = self._by_key(self.build(self.machine, [], new, base))[("property", "p")]
+        self.assertTrue(change.overwrites_user)
+
+    def test_user_property_value_reset_when_post_keeps_base_default(self):
+        """When the post leaves the base default, a user value can be reset."""
+        self.machine.postprocessor_properties = {"p": 9}
+        base = [{"name": "p", "type": "int", "default": 5}]
+        change = self._by_key(self.build(self.machine, [], base, base))[("property", "p")]
+        self.assertEqual(change.source, "reset")
+        self.assertEqual(change.changed_by, "user")
+        self.assertEqual(change.target, 5)
+
+    def test_invalid_property_default_is_reported(self):
+        """A property default outside its own limits is an error."""
+        self.machine.postprocessor_properties = {"p": 1}
+        new = [{"name": "p", "type": "int", "default": 99, "max": 10}]
+        plan = self.build(self.machine, [], new, [])
+        self.assertEqual(plan.changes, [])
+        self.assertEqual(len(plan.errors), 1)
+
+
+class TestPostSwapApply(PathTestUtils.PathTestBase):
+    """Writing the user's choices to the machine."""
+
+    def setUp(self):
+        from Machine.ui.editor import machine_editor
+
+        self.apply = machine_editor.apply_post_swap_changes
+        self.Change = machine_editor.PostSwapChange
+        self.machine = Machine()
+
+    def _processing(self, key, target):
+        return self.Change("processing", key, key, getattr(self.machine.processing, key), target, "post")
+
+    def _property(self, key, current, target, stored=True):
+        return self.Change("property", key, key, current, target, "post", stored=stored)
+
+    def test_accepted_changes_are_written(self):
+        """Accepted processing options and properties edit the opened machine."""
+        self.machine.postprocessor_properties = {"p": 1}
+        self.apply(
+            self.machine,
+            [self._processing("split_arcs", True), self._property("p", 1, 2)],
+        )
+        self.assertTrue(self.machine.processing.split_arcs)
+        self.assertEqual(self.machine.postprocessor_properties["p"], 2)
+
+    def test_rejected_changes_leave_the_machine_alone(self):
+        """Rejected processing options and saved properties are ignored."""
+        self.machine.postprocessor_properties = {"p": 1}
+        self.apply(
+            self.machine,
+            [],
+            [self._processing("split_arcs", True), self._property("p", 1, 2)],
+        )
+        self.assertFalse(self.machine.processing.split_arcs)
+        self.assertEqual(self.machine.postprocessor_properties, {"p": 1})
+
+    def test_rejected_unsaved_property_is_pinned(self):
+        """Keeping an unsaved property saves it, so the new post's default cannot replace it."""
+        self.machine.postprocessor_properties = {}
+        self.apply(self.machine, [], [self._property("p", True, False, stored=False)])
+        self.assertEqual(self.machine.postprocessor_properties, {"p": True})
+
+    def test_one_failure_does_not_stop_the_rest(self):
+        """A change that cannot be written is logged as an error and the others still apply."""
+
+        class Picky(dict):
+            def __setitem__(self, key, value):
+                if key == "bad":
+                    raise RuntimeError("cannot store")
+                super().__setitem__(key, value)
+
+        self.machine.postprocessor_properties = Picky()
+        self.apply(
+            self.machine,
+            [self._property("bad", 1, 2), self._property("good", 1, 2)],
+        )
+        self.assertEqual(dict(self.machine.postprocessor_properties), {"good": 2})
+
+class TestPostSwapDialog(PathTestUtils.PathTestBase):
+    """The checkbox logic of the swap dialog (needs a Qt application)."""
+
+    def setUp(self):
+        from PySide import QtGui
+        from Machine.ui.editor import machine_editor
+
+        if QtGui.QApplication.instance() is None:
+            self.skipTest("no Qt application available")
+        Change = machine_editor.PostSwapChange
+        self.changes = [
+            Change("processing", "a", "A", 1, 2, "post", changed_by="post"),
+            Change("processing", "b", "B", 1, 2, "post", changed_by="post", overwrites_user=True),
+            Change("property", "c", "C", 1, 0, "reset", changed_by="user"),
+            Change("property", "d", "D", 1, 0, "reset", changed_by="post"),
+        ]
+        plan = machine_editor.PostSwapPlan(changes=self.changes)
+        self.dialog = machine_editor.PostSwapDialog(plan, "test_post")
+
+    def _keys(self, changes):
+        return sorted(c.key for c in changes)
+
+    def test_everything_starts_checked(self):
+        """Every change is taken unless the user unchecks it."""
+        self.assertEqual(self._keys(self.dialog.accepted_changes()), ["a", "b", "c", "d"])
+        self.assertEqual(self.dialog.rejected_changes(), [])
+
+    def test_old_post_keeps_current_values(self):
+        """Unchecking everything rejects every change."""
+        self.dialog._set_all(False)
+        self.assertEqual(self.dialog.accepted_changes(), [])
+        self.assertEqual(self._keys(self.dialog.rejected_changes()), ["a", "b", "c", "d"])
+
+    def test_new_post_takes_everything(self):
+        """Checking everything accepts every change again."""
+        self.dialog._set_all(False)
+        self.dialog._set_all(True)
+        self.assertEqual(self._keys(self.dialog.accepted_changes()), ["a", "b", "c", "d"])
+
+    def test_keep_user_changes(self):
+        """Keep user changes takes only post changes that do not touch a user edit."""
+        self.dialog._keep_user_changes()
+        self.assertEqual(self._keys(self.dialog.accepted_changes()), ["a", "d"])
+        self.assertEqual(self._keys(self.dialog.rejected_changes()), ["b", "c"])
