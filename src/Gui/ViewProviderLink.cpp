@@ -2946,7 +2946,7 @@ bool ViewProviderLink::onDelete(const std::vector<std::string>&)
     }
 
     auto ext = getLinkExtension();
-    if (ext->isLinkMutated()) {
+    if (ext->getLinkCopyOnChangeSourceProperty() && ext->isLinkMutated()) {
         auto linked = ext->getLinkedObjectValue();
         auto doc = ext->getContainer()->getDocument();
         if (linked->getDocument() == doc) {
