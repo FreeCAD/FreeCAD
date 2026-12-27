@@ -97,7 +97,7 @@ TEST_F(TestMaterial, TestMaterialsWithModel)
     EXPECT_LE(materialsLinearElastic->size(), materials->size());
     for (auto &itp : *materialsLinearElastic) {
         auto mat = itp.first;
-        EXPECT_NO_THROW(materials->at(mat));
+        EXPECT_NO_THROW((void)materials->at(mat));
     }
 }
 
@@ -292,36 +292,36 @@ TEST_F(TestMaterial, TestCalculiXSteel)
     EXPECT_TRUE(steel->hasAppearanceProperty(QStringLiteral("Transparency")));
 
     auto& properties = steel->getPhysicalProperties();
-    EXPECT_NO_THROW(properties.at(QStringLiteral("Density")));
-    EXPECT_NO_THROW(properties.at(QStringLiteral("BulkModulus"))); // This is different from the Python behaviour
-    EXPECT_NO_THROW(properties.at(QStringLiteral("PoissonRatio")));
-    EXPECT_NO_THROW(properties.at(QStringLiteral("YoungsModulus")));
-    EXPECT_NO_THROW(properties.at(QStringLiteral("ShearModulus")));
-    EXPECT_NO_THROW(properties.at(QStringLiteral("SpecificHeat")));
-    EXPECT_NO_THROW(properties.at(QStringLiteral("ThermalConductivity")));
-    EXPECT_NO_THROW(properties.at(QStringLiteral("ThermalExpansionCoefficient")));
-    EXPECT_THROW(properties.at(QStringLiteral("AmbientColor")), std::out_of_range);
-    EXPECT_THROW(properties.at(QStringLiteral("DiffuseColor")), std::out_of_range);
-    EXPECT_THROW(properties.at(QStringLiteral("EmissiveColor")), std::out_of_range);
-    EXPECT_THROW(properties.at(QStringLiteral("Shininess")), std::out_of_range);
-    EXPECT_THROW(properties.at(QStringLiteral("SpecularColor")), std::out_of_range);
-    EXPECT_THROW(properties.at(QStringLiteral("Transparency")), std::out_of_range);
+    EXPECT_NO_THROW((void)properties.at(QStringLiteral("Density")));
+    EXPECT_NO_THROW((void)properties.at(QStringLiteral("BulkModulus"))); // This is different from the Python behaviour
+    EXPECT_NO_THROW((void)properties.at(QStringLiteral("PoissonRatio")));
+    EXPECT_NO_THROW((void)properties.at(QStringLiteral("YoungsModulus")));
+    EXPECT_NO_THROW((void)properties.at(QStringLiteral("ShearModulus")));
+    EXPECT_NO_THROW((void)properties.at(QStringLiteral("SpecificHeat")));
+    EXPECT_NO_THROW((void)properties.at(QStringLiteral("ThermalConductivity")));
+    EXPECT_NO_THROW((void)properties.at(QStringLiteral("ThermalExpansionCoefficient")));
+    EXPECT_THROW((void)properties.at(QStringLiteral("AmbientColor")), std::out_of_range);
+    EXPECT_THROW((void)properties.at(QStringLiteral("DiffuseColor")), std::out_of_range);
+    EXPECT_THROW((void)properties.at(QStringLiteral("EmissiveColor")), std::out_of_range);
+    EXPECT_THROW((void)properties.at(QStringLiteral("Shininess")), std::out_of_range);
+    EXPECT_THROW((void)properties.at(QStringLiteral("SpecularColor")), std::out_of_range);
+    EXPECT_THROW((void)properties.at(QStringLiteral("Transparency")), std::out_of_range);
 
     auto& properties1 = steel->getAppearanceProperties();
-    EXPECT_THROW(properties1.at(QStringLiteral("Density")), std::out_of_range);
-    EXPECT_THROW(properties1.at(QStringLiteral("BulkModulus")), std::out_of_range);
-    EXPECT_THROW(properties1.at(QStringLiteral("PoissonRatio")), std::out_of_range);
-    EXPECT_THROW(properties1.at(QStringLiteral("YoungsModulus")), std::out_of_range);
-    EXPECT_THROW(properties1.at(QStringLiteral("ShearModulus")), std::out_of_range);
-    EXPECT_THROW(properties1.at(QStringLiteral("SpecificHeat")), std::out_of_range);
-    EXPECT_THROW(properties1.at(QStringLiteral("ThermalConductivity")), std::out_of_range);
-    EXPECT_THROW(properties1.at(QStringLiteral("ThermalExpansionCoefficient")), std::out_of_range);
-    EXPECT_NO_THROW(properties1.at(QStringLiteral("AmbientColor")));
-    EXPECT_NO_THROW(properties1.at(QStringLiteral("DiffuseColor")));
-    EXPECT_NO_THROW(properties1.at(QStringLiteral("EmissiveColor")));
-    EXPECT_NO_THROW(properties1.at(QStringLiteral("Shininess")));
-    EXPECT_NO_THROW(properties1.at(QStringLiteral("SpecularColor")));
-    EXPECT_NO_THROW(properties1.at(QStringLiteral("Transparency")));
+    EXPECT_THROW((void)properties1.at(QStringLiteral("Density")), std::out_of_range);
+    EXPECT_THROW((void)properties1.at(QStringLiteral("BulkModulus")), std::out_of_range);
+    EXPECT_THROW((void)properties1.at(QStringLiteral("PoissonRatio")), std::out_of_range);
+    EXPECT_THROW((void)properties1.at(QStringLiteral("YoungsModulus")), std::out_of_range);
+    EXPECT_THROW((void)properties1.at(QStringLiteral("ShearModulus")), std::out_of_range);
+    EXPECT_THROW((void)properties1.at(QStringLiteral("SpecificHeat")), std::out_of_range);
+    EXPECT_THROW((void)properties1.at(QStringLiteral("ThermalConductivity")), std::out_of_range);
+    EXPECT_THROW((void)properties1.at(QStringLiteral("ThermalExpansionCoefficient")), std::out_of_range);
+    EXPECT_NO_THROW((void)properties1.at(QStringLiteral("AmbientColor")));
+    EXPECT_NO_THROW((void)properties1.at(QStringLiteral("DiffuseColor")));
+    EXPECT_NO_THROW((void)properties1.at(QStringLiteral("EmissiveColor")));
+    EXPECT_NO_THROW((void)properties1.at(QStringLiteral("Shininess")));
+    EXPECT_NO_THROW((void)properties1.at(QStringLiteral("SpecularColor")));
+    EXPECT_NO_THROW((void)properties1.at(QStringLiteral("Transparency")));
 
     EXPECT_FALSE(properties[QStringLiteral("Density")]->isNull());
     EXPECT_TRUE(properties[QStringLiteral("BulkModulus")]->isNull());

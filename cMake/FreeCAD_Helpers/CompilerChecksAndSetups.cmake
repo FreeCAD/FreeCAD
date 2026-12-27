@@ -52,16 +52,17 @@ macro(CompilerChecksAndSetups)
 
         set(CMAKE_CXX_FLAGS "-fdiagnostics-color ${CMAKE_CXX_FLAGS}")
 
+        # Store FreeCAD's warning flags separately so bundled 3rdParty targets keep their own defaults.
         # For now only set pedantic option for clang
         if(CMAKE_COMPILER_IS_CLANGXX)
             if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
                 # In clang-cl, -Wall maps to /Wall (-Weverything); /W4 maps to -Wall -Wextra.
-                set(CMAKE_CXX_FLAGS "/W4 -Wpedantic -Wno-write-strings ${CMAKE_CXX_FLAGS}")
+                set(FREECAD_CXX_WARNING_FLAGS "/W4 -Wpedantic -Wno-write-strings")
             else()
-                set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wpedantic -Wno-write-strings ${CMAKE_CXX_FLAGS}")
+                set(FREECAD_CXX_WARNING_FLAGS "-Wall -Wextra -Wpedantic -Wno-write-strings")
             endif()
         else()
-            set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wno-write-strings ${CMAKE_CXX_FLAGS}")
+            set(FREECAD_CXX_WARNING_FLAGS "-Wall -Wextra -Wno-write-strings")
         endif()
         include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
@@ -97,11 +98,9 @@ macro(CompilerChecksAndSetups)
         # because it leads to a lot of false-positives.
         #
         # https://en.wikipedia.org/wiki/Xcode#Latest_versions
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-undefined-var-template")
         if (APPLE)
-            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-undefined-var-template")
             add_definitions(-DGL_SILENCE_DEPRECATION)
-        elseif (UNIX)
-            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-undefined-var-template")
         endif()
 
         # boost.preprocessor 1.74 and earlier turns off variadics for clang regardless of version, even though they
