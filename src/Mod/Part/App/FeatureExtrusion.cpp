@@ -45,6 +45,8 @@
 #include <Base/Tools.h>
 
 #include "FeatureExtrusion.h"
+#include "App/MappedName.h"
+#include "TopoShapeOpCode.h"
 #include "ExtrusionHelper.h"
 #include "Part2DObject.h"
 
@@ -354,7 +356,17 @@ void Extrusion::extrudeShape(TopoShape& result, const TopoShape& source, const E
         Base::SignalException se;
 #endif
         std::vector<TopoShape> drafts;
-        ExtrusionHelper::makeElementDraft(params, myShape, drafts, result.Hasher);
+        Data::MappedName sourceName;
+        ExtrusionHelper::makeElementDraft(
+            params,
+            myShape,
+            drafts,
+            result.Hasher,
+            source.getHistoryAlgorithm(),
+            0,
+            &sourceName,
+            OpCodes::Extrude
+        ); // TODO: use proper information
         if (drafts.empty()) {
             throw Standard_Failure("Drafting shape failed");
         }
@@ -391,7 +403,7 @@ void Extrusion::extrudeShape(TopoShape& result, const TopoShape& source, const E
         }
 
         // extrude!
-        result.makeElementPrism(myShape, vec);
+        result.makeElementPrism(myShape, vec, OpCodes::Extrude);
     }
 }
 

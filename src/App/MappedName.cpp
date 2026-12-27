@@ -751,7 +751,7 @@ void MappedName::spliceNameBySubSections(
             currentBeforeSubSectionBytes = reinterpret_cast<const char*>(dataBeforeSubSectionBytes);
         }
 
-        char currentCharacter = currentBeforeSubSectionBytes[currentSize];
+        char currentCharacter = currentBeforeSubSectionBytes[--currentSize];
 
         if ((currentCharacter == Data::SECTION_SUB_DELIMINATOR[0] || currentCharacter == Data::NAME_SECTION_DELIMINATOR[0])
             && currentBeforeSubSectionBytes[currentSize - 1] != Data::SUB_SECTION_ESCAPE_CHAR[0])
@@ -811,8 +811,6 @@ void MappedName::spliceNameBySubSections(
         if (currentSubSectionIndex == subSectionReverseIndex) {
             subSectionSize++;
         }
-
-        currentSize--;
     }
 }
 

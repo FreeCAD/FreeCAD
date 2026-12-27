@@ -312,7 +312,7 @@ void Part::FaceMaker::postBuild()
         }
     }
     else if (MyHistoryAlgorithm == App::HistoryAlgorithm::V2) {
-        std::unordered_map<Data::MappedName, int, Data::MappedNameHasher> allLinkedNames;
+        std::unordered_map<Data::MappedName, int, Data::MappedNameHasher> linkedNamesUses;
         std::unordered_map<Data::IndexedName, std::pair<std::vector<Data::MappedName>, bool>, Data::IndexedNameHasher>
             linkedNameMap;
 
@@ -321,13 +321,13 @@ void Part::FaceMaker::postBuild()
             const TopoShape& face = faces[faceIndex];
 
             // mapping with inner wires will cause ambiguity with
-            // other faces that use those wires as outer wires
+            // other faces using those wires as outer wires
             TopoShape outerWire = face.splitWires();
 
             for (unsigned long edgeIndex = 1; edgeIndex <= outerWire.countSubShapes(TopAbs_EDGE);
-                 edgeIndex++) {
+                 edgeIndex++)
+            {
                 Data::IndexedName edgeIndexedName = Data::IndexedName::fromConst("Edge", edgeIndex);
-
                 Data::MappedName edgeMappedName = outerWire.getMappedName(edgeIndexedName);
 
                 if (!edgeMappedName) {
@@ -344,7 +344,7 @@ void Part::FaceMaker::postBuild()
                     = linkedNameMap.try_emplace(faceIndexName, std::vector<Data::MappedName>(), true);
                 linkedNameMapIterator.first->second.first.push_back(edgeMappedName);
 
-                allLinkedNames[edgeMappedName]++;
+                linkedNamesUses[edgeMappedName]++;
             }
         }
 
@@ -362,9 +362,9 @@ void Part::FaceMaker::postBuild()
                 std::vector<Data::MappedName> filteredLinkedNames;
 
                 for (const Data::MappedName& linkedName : linkedNameEntry.second.first) {
-                    auto duplicateEntryIterator = allLinkedNames.find(linkedName);
+                    auto duplicateEntryIterator = linkedNamesUses.find(linkedName);
 
-                    if (duplicateEntryIterator != allLinkedNames.end()) {
+                    if (duplicateEntryIterator != linkedNamesUses.end()) {
                         if (duplicateEntryIterator->second == 1) {
                             filteredLinkedNames.push_back(linkedName);
                         }

@@ -24,6 +24,7 @@
 
 #pragma once
 
+#include "TopoDS_Shape.hxx"
 #include <iosfwd>
 #include <list>
 #include <unordered_map>
@@ -42,10 +43,12 @@
 #include <BRepOffsetAPI_ThruSections.hxx>
 #include <BRepOffsetAPI_MakePipeShell.hxx>
 #include <BRepFeat_MakePrism.hxx>
+#include <BRepOffsetAPI_DraftAngle.hxx>
 #include <BRepPrimAPI_MakeHalfSpace.hxx>
 #include <BRepTools_History.hxx>
 #include <BRepTools_ReShape.hxx>
 #include <ShapeFix_Root.hxx>
+#include <vector>
 
 class gp_Ax1;
 class gp_Ax2;
@@ -3210,6 +3213,26 @@ public:
         const char* op
     );
 
+    /** Specialized shape making for BRepOffsetAPI_DraftAngle with mapped element name
+     *
+     * @param mkShape: OCCT shape maker.
+     * @param sources: list of source shapes.
+     * @param op: optional string to be encoded into topo naming for indicating
+     *            the operation
+     *
+     * @return The original content of this TopoShape is discarded and replaced
+     *         with the new shape built by the shape maker. The function
+     *         returns the TopoShape itself as a self reference so that
+     *         multiple operations can be carried out for the same shape in the
+     *         same line of code.
+     */
+    TopoShape& makeElementShape(
+        BRepOffsetAPI_DraftAngle& mkShape,
+        const std::vector<TopoShape>& sources,
+        const TopoShape& uptoface,
+        const char* op
+    );
+
     /** Change the tag of the shape and mark the `MappedName`s in the `ElementMap` as being owned by
      * the new tag.
      *
@@ -3408,6 +3431,21 @@ struct PartExport MapperMaker: TopoShape::Mapper
     {}
     const std::vector<TopoDS_Shape>& modified(const TopoDS_Shape& s) const override;
     const std::vector<TopoDS_Shape>& generated(const TopoDS_Shape& s) const override;
+};
+
+/** Shape mapper for generic extrude-like operations
+ *
+ * Searches through the topology of the shape
+ * to find the extruded and projected elements
+ */
+struct PartExport MapperExtrude: TopoShape::Mapper
+{
+    explicit MapperExtrude(const TopoDS_Shape& extrudedShape, const std::vector<TopoShape>& sourceTopoShapes);
+    const std::vector<TopoDS_Shape>& generated(const TopoDS_Shape& s) const override;
+    const std::vector<TopoDS_Shape>& projected(const TopoDS_Shape& s) const override;
+
+    std::unordered_map<TopoDS_Shape, TopoDS_Shape, TopTools_ShapeMapHasher> projectedElements;
+    std::unordered_map<TopoDS_Shape, TopoDS_Shape, TopTools_ShapeMapHasher> generatedElements;
 };
 
 struct PartExport MapperSewing: TopoShape::Mapper

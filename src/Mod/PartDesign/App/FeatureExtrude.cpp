@@ -49,6 +49,7 @@
 #include <Base/Tools.h>
 #include <Mod/Part/App/ExtrusionHelper.h>
 #include <Mod/Part/App/Tools.h>
+#include "App/MappedElement.h"
 #include "Mod/Part/App/TopoShapeOpCode.h"
 #include <Mod/Part/App/PartFeature.h>
 
@@ -418,6 +419,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
         obj = getVerifiedObject();
         if (makeface) {
             sketchshape = getTopoShapeVerifiedFace();
+            sketchshape.markOwnership(getID());
         }
         else {
             std::vector<TopoShape> shapes;
@@ -471,8 +473,6 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
     catch (const Standard_Failure& e) {
         return new App::DocumentObjectExecReturn(e.GetMessageString());
     }
-
-    sketchshape.markOwnership(getID());
 
     // if the Base property has a valid shape, fuse the prism into it
     TopoShape base = getBaseTopoShape(true);
@@ -962,7 +962,8 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
                 upToShape,
                 dir,
                 TopoShape::PrismMode::None,
-                true /*CheckUpToFaceLimits.getValue()*/
+                true /*CheckUpToFaceLimits.getValue()*/,
+                Part::OpCodes::Extrude
             );
         }
         catch (Base::Exception&) {
@@ -991,11 +992,16 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
             params.lengthFwd = length;
 
             std::vector<TopoShape> drafts;
+            Data::MappedName sourceName;
             Part::ExtrusionHelper::makeElementDraft(
                 params,
                 sketchshape,
                 drafts,
-                getDocument()->getStringHasher()
+                getDocument()->getStringHasher(),
+                getSelectedHistoryAlgorithm(),
+                getID(),
+                &sourceName,
+                Part::OpCodes::Extrude
             );
             if (drafts.empty()) {
                 return prism;
@@ -1014,7 +1020,7 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
             // BRepFeat_MakePrism here even if we have a support because the resulting shape
             // creates problems with Pocket
             try {
-                prism.makeElementPrism(sketchshape, length * gp_Vec(dir));
+                prism.makeElementPrism(sketchshape, length * gp_Vec(dir), Part::OpCodes::Extrude);
             }
             catch (Standard_Failure&) {
                 throw Base::RuntimeError("FeatureExtrusion: Length: Could not extrude the sketch!");
