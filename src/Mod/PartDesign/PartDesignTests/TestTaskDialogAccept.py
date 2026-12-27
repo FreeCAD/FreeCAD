@@ -62,6 +62,13 @@ class TestTaskDialogAccept(unittest.TestCase):
         self.processEvents()
         self.assertTrue(FreeCADGui.Control.activeDialog())
 
+    def enterLength(self, length):
+        """Change the length in the open dialog, which also recomputes the feature."""
+        spinbox = FreeCADGui.getMainWindow().findChild(QtWidgets.QAbstractSpinBox, "lengthEdit")
+        self.assertIsNotNone(spinbox)
+        spinbox.setProperty("rawValue", length)
+        self.processEvents()
+
     def pressOk(self):
         FreeCADGui.Control.activeTaskDialog().accept()
         self.processEvents()
@@ -97,8 +104,8 @@ class TestTaskDialogAccept(unittest.TestCase):
     def testAcceptDoesNotRecomputeEditedFeatureAgain(self):
         """The dialog already computed the feature, so OK does not repeat it."""
         self.openDialog(self.edited)
-        self.edited.Length = 20
-        self.edited.recompute()
+        self.enterLength(20)
+        self.assertHeight(self.edited, 25)
         observer = RecomputeObserver()
         FreeCAD.addDocumentObserver(observer)
         try:
@@ -108,3 +115,5 @@ class TestTaskDialogAccept(unittest.TestCase):
         self.assertFalse(FreeCADGui.Control.activeDialog())
         self.assertIn("EditedBody", observer.names)
         self.assertNotIn(self.edited.Name, observer.names)
+        self.assertAlmostEqual(self.edited.Length.Value, 20)
+        self.assertHeight(self.edited, 25)
