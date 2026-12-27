@@ -120,9 +120,45 @@ macro(CompilerChecksAndSetups)
                 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /Zc:dllexportInlines-")
             endif()
         endif()
+
+        if(CCACHE_PROGRAM)
+            # Avoid embedding timestamps in PCH files so ccache can cache them deterministically.
+            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Xclang -fno-pch-timestamp")
+        endif()
     endif()
 
     if(MSVC)
+        if(CCACHE_PROGRAM)
+            # /Zi writes to a shared PDB which is incompatible with ccache; use embedded /Z7 instead.
+            # Apply early so bundled 3rdParty targets (e.g., Coin, Clipper2) also use /Z7.
+            if(POLICY CMP0141)
+                cmake_policy(GET CMP0141 _cmp0141_status)
+                if(_cmp0141_status STREQUAL "NEW")
+                    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
+                        "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>$<$<AND:$<CONFIG:Release>,$<BOOL:${FREECAD_RELEASE_PDB}>>:Embedded>")
+                endif()
+            endif()
+            foreach(_cfg DEBUG RELWITHDEBINFO RELEASE)
+                string(REGEX REPLACE "/Z[iI]" "/Z7" CMAKE_C_FLAGS_${_cfg} "${CMAKE_C_FLAGS_${_cfg}}")
+                string(REGEX REPLACE "/Z[iI]" "/Z7" CMAKE_CXX_FLAGS_${_cfg} "${CMAKE_CXX_FLAGS_${_cfg}}")
+            endforeach()
+
+            if(WIN32 AND CMAKE_GENERATOR MATCHES "^Ninja")
+                foreach(_lang IN ITEMS C CXX)
+                    if(CMAKE_${_lang}_COMPILER_ID STREQUAL "Clang" AND
+                       CMAKE_${_lang}_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC" AND
+                       CMAKE_DEPFILE_FLAGS_${_lang} MATCHES "(^| )-clang:-MD( |$)")
+                        # CMake 4.3+ passes -clang:-MD/-MF for clang-cl, which ccache does not
+                        # recognize (silently disabling depend_mode and breaking PCH caching).
+                        # Restore /showIncludes so both ccache and Ninja share the include list.
+                        # https://github.com/ccache/ccache/pull/1780 will fix this behaviour.
+                        set(CMAKE_DEPFILE_FLAGS_${_lang} "/showIncludes")
+                        set(CMAKE_${_lang}_DEPFILE_FORMAT msvc)
+                    endif()
+                endforeach()
+            endif()
+        endif()
+
         if(CMAKE_CXX_COMPILER_LINKER_ID STREQUAL "LLD" OR CMAKE_LINKER MATCHES "lld-link")
             set(FREECAD_USING_LLD_LINK TRUE)
             if(CMAKE_C_COMPILER_ID MATCHES "Clang")
