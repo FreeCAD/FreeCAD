@@ -287,6 +287,11 @@ void ViewProvider::updatePreview()
     }
 }
 
+void ViewProvider::recomputeEditedFeature()
+{
+    getObject<PartDesign::Feature>()->recomputeFeature();
+}
+
 void ViewProvider::recomputeFeatureAndPreview()
 {
     isRecomputeRequested = true;
@@ -299,7 +304,7 @@ void ViewProvider::recomputeFeatureAndPreview()
 
     Base::StateLocker lock(isRecomputingFeature);
     while (std::exchange(isRecomputeRequested, false)) {
-        feature->recomputeFeature();
+        recomputeEditedFeature();
         if (isRecomputeRequested) {
             continue;  // the preview would be outdated as well
         }

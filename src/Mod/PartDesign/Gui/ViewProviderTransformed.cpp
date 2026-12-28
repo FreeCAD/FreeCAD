@@ -186,14 +186,25 @@ void ViewProviderTransformed::handleTransformedResult(PartDesign::Transformed* p
 
 void ViewProviderTransformed::recomputeFeature(bool recompute)
 {
-    auto* pcTransformed = getObject<PartDesign::Transformed>();
+    if (recompute) {
+        recomputeFeatureAndPreview();
+        return;
+    }
 
-    if (recompute || pcTransformed->isError() || pcTransformed->mustExecute()) {
+    auto* pcTransformed = getObject<PartDesign::Transformed>();
+    if (pcTransformed->isError() || pcTransformed->mustExecute()) {
         pcTransformed->recomputeFeature(true);
     }
 
     updatePreview();
 
+    handleTransformedResult(pcTransformed);
+}
+
+void ViewProviderTransformed::recomputeEditedFeature()
+{
+    auto* pcTransformed = getObject<PartDesign::Transformed>();
+    pcTransformed->recomputeFeature(true);
     handleTransformedResult(pcTransformed);
 }
 

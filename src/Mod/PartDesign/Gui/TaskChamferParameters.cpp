@@ -191,7 +191,7 @@ void TaskChamferParameters::onCheckBoxUseAllEdgesToggled(bool checked)
         ui->buttonRefSel->setEnabled(!checked);
         ui->listWidgetReferences->setEnabled(!checked);
         chamfer->UseAllEdges.setValue(checked);
-        chamfer->recomputeFeature();
+        recomputeFeature();
     }
 }
 
@@ -219,7 +219,7 @@ void TaskChamferParameters::onTypeChanged(int index)
         chamfer->ChamferType.setValue(index);
         ui->stackedWidget->setCurrentIndex(index);
         ui->flipDirection->setEnabled(index != 0);  // Enable if type is not "Equal distance"
-        chamfer->recomputeFeature();
+        recomputeFeature();
         // hide the chamfer if there was a computation error
         hideOnError();
     }
@@ -231,7 +231,7 @@ void TaskChamferParameters::onSizeChanged(double len)
         setSelectionMode(none);
         setupTransaction();
         chamfer->Size.setValue(len);
-        chamfer->recomputeFeature();
+        recomputeFeature();
         // hide the chamfer if there was a computation error
         hideOnError();
     }
@@ -243,7 +243,7 @@ void TaskChamferParameters::onSize2Changed(double len)
         setSelectionMode(none);
         setupTransaction();
         chamfer->Size2.setValue(len);
-        chamfer->recomputeFeature();
+        recomputeFeature();
         // hide the chamfer if there was a computation error
         hideOnError();
     }
@@ -255,7 +255,7 @@ void TaskChamferParameters::onAngleChanged(double angle)
         setSelectionMode(none);
         setupTransaction();
         chamfer->Angle.setValue(angle);
-        chamfer->recomputeFeature();
+        recomputeFeature();
         // hide the chamfer if there was a computation error
         hideOnError();
     }
@@ -267,7 +267,7 @@ void TaskChamferParameters::onFlipDirection(bool flip)
         setSelectionMode(none);
         setupTransaction();
         chamfer->FlipDirection.setValue(flip);
-        chamfer->recomputeFeature();
+        recomputeFeature();
         // hide the chamfer if there was a computation error
         hideOnError();
 

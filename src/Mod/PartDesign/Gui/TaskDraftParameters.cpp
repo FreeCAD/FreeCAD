@@ -147,7 +147,7 @@ void TaskDraftParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
             pcDraft->NeutralPlane.setValue(selObj, planes);
             ui->linePlane->setText(getRefStr(selObj, planes));
 
-            pcDraft->getDocument()->recomputeFeature(pcDraft);
+            recomputeFeature();
             // highlight existing references for possible further selections
             getDressUpView()->highlightReferences(true);
             // hide the draft if there was a computation error
@@ -166,7 +166,7 @@ void TaskDraftParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
             pcDraft->PullDirection.setValue(selObj, edges);
             ui->lineLine->setText(getRefStr(selObj, edges));
 
-            pcDraft->getDocument()->recomputeFeature(pcDraft);
+            recomputeFeature();
             // highlight existing references for possible further selections
             getDressUpView()->highlightReferences(true);
             // hide the draft if there was a computation error
@@ -247,7 +247,7 @@ void TaskDraftParameters::onAngleChanged(double angle)
         setButtons(none);
         setupTransaction();
         draft->Angle.setValue(angle);
-        draft->recomputeFeature();
+        recomputeFeature();
         // hide the draft if there was a computation error
         hideOnError();
     }
@@ -264,7 +264,7 @@ void TaskDraftParameters::onReversedChanged(const bool reversed)
         setButtons(none);
         setupTransaction();
         draft->Reversed.setValue(reversed);
-        draft->recomputeFeature();
+        recomputeFeature();
         // hide the draft if there was a computation error
         hideOnError();
 

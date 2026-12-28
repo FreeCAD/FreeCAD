@@ -121,6 +121,9 @@ protected:
      */
     virtual TaskDlgFeatureParameters* getEditDialog();
 
+    /// Recomputes the feature without its preview shape
+    virtual void recomputeEditedFeature();
+
     std::string oldWb;
     ViewProvider* previouslyShownViewProvider {nullptr};
 
