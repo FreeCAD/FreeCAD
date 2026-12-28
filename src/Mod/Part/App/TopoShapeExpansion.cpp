@@ -1679,7 +1679,8 @@ void checkForParallelOrCoplanar(
     }
 }
 
-void NonOverlappingAdjacentElementMap::build() {
+void NonOverlappingAdjacentElementMap::build()
+{
     ZoneScoped;
 
     success = false;
@@ -1729,7 +1730,8 @@ void NonOverlappingAdjacentElementMap::build() {
     } while (hasChangedMap);
 }
 
-void NonOverlappingAdjacentElementMap::reserve(size_t sizeToReserve) {
+void NonOverlappingAdjacentElementMap::reserve(size_t sizeToReserve)
+{
     if (names.capacity() < sizeToReserve) {
         built = false;
 
@@ -1738,7 +1740,9 @@ void NonOverlappingAdjacentElementMap::reserve(size_t sizeToReserve) {
     }
 }
 
-std::optional<const std::vector<Data::MappedName>> NonOverlappingAdjacentElementMap::getAdjacentElementNames(const Data::IndexedName& rootElement) const
+std::optional<const std::vector<Data::MappedName>> NonOverlappingAdjacentElementMap::getAdjacentElementNames(
+    const Data::IndexedName& rootElement
+) const
 {
     ZoneScoped;
 
@@ -1746,12 +1750,15 @@ std::optional<const std::vector<Data::MappedName>> NonOverlappingAdjacentElement
 
     if (adjacentNameMapIterator != adjacentNameMap.end()) {
         return {getAdjacentElementNames(adjacentNameMapIterator->second)};
-    } else {
+    }
+    else {
         return std::nullopt;
     }
 }
 
-const std::vector<Data::MappedName> NonOverlappingAdjacentElementMap::getAdjacentElementNames(const std::unordered_set<size_t>& mappedNameIndexes) const
+const std::vector<Data::MappedName> NonOverlappingAdjacentElementMap::getAdjacentElementNames(
+    const std::unordered_set<size_t>& mappedNameIndexes
+) const
 {
     ZoneScoped;
 
@@ -1769,26 +1776,33 @@ const std::vector<Data::MappedName> NonOverlappingAdjacentElementMap::getAdjacen
     return returnVector;
 }
 
-const std::unordered_map<Data::IndexedName, std::unordered_set<size_t>, Data::IndexedNameHasher> NonOverlappingAdjacentElementMap::getInternalMap() const
+const std::unordered_map<Data::IndexedName, std::unordered_set<size_t>, Data::IndexedNameHasher>
+NonOverlappingAdjacentElementMap::getInternalMap() const
 {
     return adjacentNameMap;
 }
 
-const Data::MappedName* NonOverlappingAdjacentElementMap::getNameByIndex(size_t index) const {
+const Data::MappedName* NonOverlappingAdjacentElementMap::getNameByIndex(size_t index) const
+{
     if (index < names.size()) {
         return &names[index].name;
-    } else {
+    }
+    else {
         return nullptr;
     }
 }
 
-void NonOverlappingAdjacentElementMap::addAdjacentName(const Data::IndexedName& rootElement, const Data::MappedName& adjacentName) {
+void NonOverlappingAdjacentElementMap::addAdjacentName(
+    const Data::IndexedName& rootElement,
+    const Data::MappedName& adjacentName
+)
+{
     ZoneScoped;
 
     auto namesIterator = std::find(names.begin(), names.end(), adjacentName);
 
     if (namesIterator == names.end()) {
-        namesIterator = names.insert(names.end(), RegisteredMappedName{adjacentName});
+        namesIterator = names.insert(names.end(), RegisteredMappedName {adjacentName});
     }
 
     auto adjacentNameIterator = adjacentNameMap[rootElement].insert(std::distance(names.begin(), namesIterator));
@@ -4747,7 +4761,10 @@ struct MapperThruSections: MapperMaker
     }
 };
 
-MapperExtrude::MapperExtrude(const TopoDS_Shape& extrudedShape, const std::vector<TopoShape>& sourceTopoShapes)
+MapperExtrude::MapperExtrude(
+    const TopoDS_Shape& extrudedShape,
+    const std::vector<TopoShape>& sourceTopoShapes
+)
 {
     ZoneScoped;
 
@@ -4770,8 +4787,8 @@ MapperExtrude::MapperExtrude(const TopoDS_Shape& extrudedShape, const std::vecto
             TopTools_IndexedMapOfShape sourceShapeMap;
             TopExp::MapShapes(sourceTopoShape.getShape(), type, sourceShapeMap);
 
-            for (int sourceElementIdx = 1; sourceElementIdx <= sourceShapeMap.Extent(); sourceElementIdx++)
-            {
+            for (int sourceElementIdx = 1; sourceElementIdx <= sourceShapeMap.Extent();
+                 sourceElementIdx++) {
                 const TopoDS_Shape& sourceShape = sourceShapeMap(sourceElementIdx);
 
                 allMappedElements.insert(sourceShape);
@@ -4780,7 +4797,8 @@ MapperExtrude::MapperExtrude(const TopoDS_Shape& extrudedShape, const std::vecto
                     TopTools_IndexedMapOfShape faceEdgeMap;
                     TopExp::MapShapes(sourceShape, TopAbs_EDGE, faceEdgeMap);
 
-                    for (int sourceEdgeIdx = 1; sourceEdgeIdx <= faceEdgeMap.Extent(); sourceEdgeIdx++) {
+                    for (int sourceEdgeIdx = 1; sourceEdgeIdx <= faceEdgeMap.Extent();
+                         sourceEdgeIdx++) {
                         auto emplaceIterator = lowerSourceToFaceMap.try_emplace(
                             faceEdgeMap(sourceEdgeIdx),
                             sourceShape
@@ -4793,10 +4811,8 @@ MapperExtrude::MapperExtrude(const TopoDS_Shape& extrudedShape, const std::vecto
                     }
                 }
                 else {
-                    for (int extrudedElementIdx = 1;
-                            extrudedElementIdx <= extrudedShapeMap.Extent();
-                            extrudedElementIdx++)
-                    {
+                    for (int extrudedElementIdx = 1; extrudedElementIdx <= extrudedShapeMap.Extent();
+                         extrudedElementIdx++) {
                         const TopoDS_Shape& currentExtrusionShape = extrudedShapeMap(
                             extrudedElementIdx
                         );
@@ -4852,7 +4868,7 @@ MapperExtrude::MapperExtrude(const TopoDS_Shape& extrudedShape, const std::vecto
         );
 
         for (int projectedShapeIdx = 1; projectedShapeIdx <= projectedElementMap.Extent();
-                projectedShapeIdx++) {
+             projectedShapeIdx++) {
             const TopoDS_Shape& projectedShape = projectedElementMap(projectedShapeIdx);
 
             if (allMappedElements.count(projectedShape) == 0) {
@@ -4865,8 +4881,9 @@ MapperExtrude::MapperExtrude(const TopoDS_Shape& extrudedShape, const std::vecto
                     );
 
                     if (edgeToFaceIterator != lowerSourceToFaceMap.end()) {
-                        const TopTools_ListOfShape& faceAncestors
-                            = edgeToFaceMap.FindFromKey(projectedShape);
+                        const TopTools_ListOfShape& faceAncestors = edgeToFaceMap.FindFromKey(
+                            projectedShape
+                        );
                         TopTools_ListOfShape::Iterator faceAncestorsIterator {faceAncestors};
 
                         for (; faceAncestorsIterator.More(); faceAncestorsIterator.Next()) {
@@ -4892,8 +4909,7 @@ const std::vector<TopoDS_Shape>& MapperExtrude::generated(const TopoDS_Shape& s)
 
     auto generatedMapIterator = generatedElements.find(s);
 
-    if (generatedMapIterator != generatedElements.end()
-        && !generatedMapIterator->second.IsNull()) {
+    if (generatedMapIterator != generatedElements.end() && !generatedMapIterator->second.IsNull()) {
         _res.push_back(generatedMapIterator->second);
     }
 
@@ -4906,8 +4922,7 @@ const std::vector<TopoDS_Shape>& MapperExtrude::projected(const TopoDS_Shape& s)
 
     auto projectedMapIterator = projectedElements.find(s);
 
-    if (projectedMapIterator != projectedElements.end()
-        && !projectedMapIterator->second.IsNull()) {
+    if (projectedMapIterator != projectedElements.end() && !projectedMapIterator->second.IsNull()) {
         _res.push_back(projectedMapIterator->second);
     }
 
@@ -4919,10 +4934,7 @@ struct MapperPrism: MapperMaker
     std::unordered_map<TopoDS_Shape, TopoDS_Shape, ShapeHasher, ShapeHasher> vertexMap;
     ShapeMapper::ShapeMap edgeMap;
 
-    MapperPrism(
-        BRepFeat_MakePrism& maker,
-        const TopoShape& upTo
-    )
+    MapperPrism(BRepFeat_MakePrism& maker, const TopoShape& upTo)
         : MapperMaker(maker)
     {
         (void)upTo;
@@ -5749,15 +5761,16 @@ TopoShape& TopoShape::makeElementShape(
     if (historyAlgorithm == App::HistoryAlgorithm::V1) {
         makeShapeWithElementMap(
             mkShape.Shape(),
-            MapperPrism{mkShape, upTo},
+            MapperPrism {mkShape, upTo},
             sources,
             op,
             ElementMapPolicy::Propagate
         );
-    } else if (historyAlgorithm == App::HistoryAlgorithm::V2) {
+    }
+    else if (historyAlgorithm == App::HistoryAlgorithm::V2) {
         makeShapeWithElementMap(
             mkShape.Shape(),
-            MapperExtrude{mkShape.Shape(), sources},
+            MapperExtrude {mkShape.Shape(), sources},
             sources,
             op,
             ElementMapPolicy::Propagate
@@ -5782,15 +5795,9 @@ TopoShape& TopoShape::makeElementShape(
 
     if (historyAlgorithm == App::HistoryAlgorithm::V1) {
         return makeElementShape(mkShape, sources, op);
-    } else if (historyAlgorithm == App::HistoryAlgorithm::V2) {
-        return makeShapeWithElementMap(
-            mkShape.Shape(),
-            MapperExtrude{
-                mkShape.Shape(),
-                sources
-            },
-            sources
-        );
+    }
+    else if (historyAlgorithm == App::HistoryAlgorithm::V2) {
+        return makeShapeWithElementMap(mkShape.Shape(), MapperExtrude {mkShape.Shape(), sources}, sources);
     }
 
     return *this;
@@ -6325,7 +6332,7 @@ TopoShape& TopoShape::makeElementDraft(
     } while (retry && !done);
 
     mkDraft.Build(std::make_unique<Part::ProgressIndicator>()->Start());
-    return makeElementShape(mkDraft, std::vector<TopoShape>{shape}, op);
+    return makeElementShape(mkDraft, std::vector<TopoShape> {shape}, op);
 }
 
 TopoShape& TopoShape::makeElementFace(

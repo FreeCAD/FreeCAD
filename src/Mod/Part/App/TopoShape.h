@@ -143,14 +143,16 @@ struct PartExport IncludedHistoryMapValue
 class PartExport NonOverlappingAdjacentElementMap
 {
 public:
-    bool isSuccess() const {
+    bool isSuccess() const
+    {
         return success;
     };
 
     void build();
 
     void reserve(size_t sizeToReserve);
-    void clear() {
+    void clear()
+    {
         built = false;
         success = false;
 
@@ -164,19 +166,21 @@ public:
     const std::unordered_map<Data::IndexedName, std::unordered_set<size_t>, Data::IndexedNameHasher> getInternalMap() const;
     // returns `nullptr` if index is out of bounds.
     const Data::MappedName* getNameByIndex(size_t index) const;
-    
+
     void addAdjacentName(const Data::IndexedName& rootElement, const Data::MappedName& adjacentName);
-    
+
 private:
-    struct RegisteredMappedName {
+    struct RegisteredMappedName
+    {
         Data::MappedName name;
         int currentLoopUses = 0;
         int nextLoopUses = 0;
 
         RegisteredMappedName(Data::MappedName name)
-            : name(name) { };
+            : name(name) {};
 
-        bool operator==(const Data::MappedName& otherName) const {
+        bool operator==(const Data::MappedName& otherName) const
+        {
             return name == otherName;
         }
     };
@@ -3491,7 +3495,10 @@ struct PartExport MapperMaker: TopoShape::Mapper
  */
 struct PartExport MapperExtrude: TopoShape::Mapper
 {
-    explicit MapperExtrude(const TopoDS_Shape& extrudedShape, const std::vector<TopoShape>& sourceTopoShapes);
+    explicit MapperExtrude(
+        const TopoDS_Shape& extrudedShape,
+        const std::vector<TopoShape>& sourceTopoShapes
+    );
     const std::vector<TopoDS_Shape>& generated(const TopoDS_Shape& s) const override;
     const std::vector<TopoDS_Shape>& projected(const TopoDS_Shape& s) const override;
 

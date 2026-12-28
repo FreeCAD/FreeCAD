@@ -318,13 +318,12 @@ void Part::FaceMaker::postBuild()
             Data::IndexedName faceIndexName = Data::IndexedName::fromConst("Face", faceIndex + 1);
             const TopoShape& face = faces[faceIndex];
 
-            // inner wires subtract from faces, instead of adding to them. we only want to include data that adds
-            // to a face, so pick the outer wire and only map with that.
+            // inner wires subtract from faces, instead of adding to them. we only want to include
+            // data that adds to a face, so pick the outer wire and only map with that.
             TopoShape outerWire = face.splitWires();
 
             for (unsigned long edgeIndex = 1; edgeIndex <= outerWire.countSubShapes(TopAbs_EDGE);
-                 edgeIndex++)
-            {
+                 edgeIndex++) {
                 Data::IndexedName edgeIndexedName = Data::IndexedName::fromConst("Edge", edgeIndex);
                 Data::MappedName edgeMappedName = outerWire.getMappedName(edgeIndexedName);
 
