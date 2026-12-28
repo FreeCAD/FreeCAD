@@ -251,7 +251,7 @@ class DraftCreation(test_base.DraftTestCaseDoc):
         operation = "Draft ShapeString"
         _msg("  Test '{}'".format(operation))
         text = "Test"
-        fontfile = App.getResourceDir() + "Mod/TechDraw/Resources/fonts/osifont-lgpl3fe.ttf"
+        fontfile = App.getResourceDir() + "fonts/osifont-lgpl3fe.ttf"
         _msg("  text='{0}'".format(text))
         _msg("  fontfile='{0}'".format(fontfile))
         obj = Draft.make_shape_string(text, fontfile)

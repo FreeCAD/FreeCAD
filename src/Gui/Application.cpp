@@ -2119,8 +2119,6 @@ QString Application::workbenchMenuText(const QString& wb) const
     PyObject* pcWorkbench = PyDict_GetItemString(_pcWorkbenchDictionary, wb.toLatin1());
     // test if the workbench exists
     if (pcWorkbench) {
-        // get its ToolTip member if possible
-        Base::PyGILStateLocker locker;
         try {
             Py::Object handler(pcWorkbench);
             Py::Object member = handler.getAttr(std::string("MenuText"));
@@ -2163,6 +2161,7 @@ QStringList Application::workbenches() const
         }
     }
 
+    Base::PyGILStateLocker lock;
     PyObject *key, *value;
     Py_ssize_t pos = 0;
     QStringList wb;

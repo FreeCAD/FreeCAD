@@ -19,9 +19,9 @@
 #                                                                              #
 ################################################################################
 
-# Gui Unit tests for the FEM module
-from OpenSCADTest.gui.test_dummy import TestDummy as OpenSCADGuiTestDummy
+# GUI unit tests for the OpenSCAD module
+from OpenSCADTest.gui.test_add_element import TestAddElement as OpenSCADGuiTestAddElement
 
 
 # dummy usage to get flake8 and lgtm quiet
-False if OpenSCADGuiTestDummy.__name__ else True
+False if OpenSCADGuiTestAddElement.__name__ else True

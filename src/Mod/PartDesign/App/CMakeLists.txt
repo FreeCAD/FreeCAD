@@ -1,10 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
-include_directories(
-    SYSTEM
-    ${nlohmann_json_INCLUDE_DIRS}
-)
-
 generate_from_py(Body)
 generate_from_py(Feature)
 
@@ -156,7 +151,7 @@ target_include_directories(
 )
 
 target_link_directories(PartDesign PUBLIC ${OCC_LIBRARY_DIR})
-target_link_libraries(PartDesign ${PartDesign_LIBS})
+target_link_libraries(PartDesign PUBLIC ${PartDesign_LIBS} nlohmann_json::nlohmann_json)
 
 if (MSVC)
     target_compile_options(PartDesign PRIVATE /wd4275)
