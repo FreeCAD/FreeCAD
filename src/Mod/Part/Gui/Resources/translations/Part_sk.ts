@@ -6149,8 +6149,8 @@ a hranu alebo obrys pre dráhu ťahania.</translation>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
       <location filename="../../ViewProvider.cpp" line="53"/>
+      <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
       <source>Edit %1</source>
       <translation>Upraviť %1</translation>
     </message>
@@ -6806,10 +6806,10 @@ Pokračovať?</translation>
       <translation>Nesprávny výber</translation>
     </message>
     <message>
+      <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="137"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="198"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="402"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="644"/>
-      <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="137"/>
       <source>Continue</source>
       <translation>Pokračovať</translation>
     </message>
@@ -7854,19 +7854,6 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
     </message>
   </context>
   <context>
-    <name>TaskLinkArrayParameters</name>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
-      <source>Linked object</source>
-      <translation>Prepojený objekt</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
-      <source>Select Object</source>
-      <translation>Vybrať objekt</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::PatternPathParametersWidget</name>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="17"/>
@@ -7971,6 +7958,48 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
     </message>
   </context>
   <context>
+    <name>PartGui::PatternPointParametersWidget</name>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
+      <source>Point object</source>
+      <translation>Bodový objekt</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
+      <source>Select Point Object</source>
+      <translation>Vybrať bodový objekt</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
+      <source>Origin point index</source>
+      <translation>Index počiatočného bodu</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
+      <source>Relative to first</source>
+      <translation>Relatívne k prvému</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
+      <source>Distance-based index</source>
+      <translation>Index podľa vzdialenosti</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskLinkArrayParameters</name>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
+      <source>Linked object</source>
+      <translation>Prepojený objekt</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
+      <source>Select Object</source>
+      <translation>Vybrať objekt</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternCircularParametersWidget</name>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
@@ -8019,53 +8048,37 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternPointParametersWidget</name>
+    <name>Part::FaceMakerBuildFace</name>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
-      <source>Point object</source>
-      <translation>Bodový objekt</translation>
+      <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
+      <source>BuildFace facemaker</source>
+      <translation>Tvorba plôch v režime BuildFace</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
-      <source>Select Point Object</source>
-      <translation>Vybrať bodový objekt</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
-      <source>Origin point index</source>
-      <translation>Index počiatočného bodu</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Relative to first</source>
-      <translation>Relatívne k prvému</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
-      <source>Distance-based index</source>
-      <translation type="unfinished">Distance-based index</translation>
+      <location filename="../../../App/FaceMakerBuildFace.cpp" line="65"/>
+      <source>Splits edges at intersections and finds all bounded face regions. Handles arbitrary overlapping geometry.</source>
+      <translation>Rozdelí hrany v priesečníkoch a nájde všetky ohraničené oblasti plôch. Spracuje ľubovoľne sa prekrývajúcu geometriu.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternInstanceControls</name>
+    <name>Notifications</name>
     <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Obnoví túto inštanciu</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Potlačí túto inštanciu</translation>
+      <location filename="../../../App/AttachExtension.cpp" line="767"/>
+      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
+      <translation>Umiestnenie sa pri otvorení zmenilo: FreeCAD 1.1 až 26.3 mohol uložiť nesprávny smer objektov pripojených k referenčnej priamke alebo osi. Skontrolujte pripojenie a potom pomocou príkazov Označiť na prepočet a Prepočítať aktualizujte závislé objekty.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskPatternParameters</name>
+    <name>Part::FaceMakerUnified</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>Smer 2</translation>
+      <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
+      <source>Unified facemaker</source>
+      <translation>Zjednotená tvorba plôch</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
+      <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
+      <translation>Zjednotený režim: spracuje vnorené otvory, prekrývajúce sa obrysy a zakrivené povrchy</translation>
     </message>
   </context>
   <context>
@@ -8171,6 +8184,42 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
       <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
       <source>Select an object to link.</source>
       <translation>Vyberte objekt, na ktorý má odkaz smerovať.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternInstanceControls</name>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Obnoví túto inštanciu</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Potlačí túto inštanciu</translation>
+    </message>
+  </context>
+  <context>
+    <name>DisplayModes</name>
+    <message>
+      <location filename="../../ViewProviderExt.cpp" line="563"/>
+      <source>Flat Lines</source>
+      <translation>Plochy s hranami</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderExt.cpp" line="564"/>
+      <source>Shaded</source>
+      <translation>Tieňované</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderExt.cpp" line="565"/>
+      <source>Wireframe</source>
+      <translation>Drôtový model</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderExt.cpp" line="566"/>
+      <source>Points</source>
+      <translation>Body</translation>
     </message>
   </context>
   <context>
@@ -8282,37 +8331,11 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
     </message>
   </context>
   <context>
-    <name>Notifications</name>
+    <name>PartGui::TaskPatternParameters</name>
     <message>
-      <location filename="../../../App/AttachExtension.cpp" line="767"/>
-      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
-      <translation type="unfinished">Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Part::FaceMakerBuildFace</name>
-    <message>
-      <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
-      <source>BuildFace facemaker</source>
-      <translation>Tvorba plôch v režime BuildFace</translation>
-    </message>
-    <message>
-      <location filename="../../../App/FaceMakerBuildFace.cpp" line="65"/>
-      <source>Splits edges at intersections and finds all bounded face regions. Handles arbitrary overlapping geometry.</source>
-      <translation>Rozdelí hrany v priesečníkoch a nájde všetky ohraničené oblasti plôch. Spracuje ľubovoľne sa prekrývajúcu geometriu.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Part::FaceMakerUnified</name>
-    <message>
-      <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
-      <source>Unified facemaker</source>
-      <translation>Zjednotená tvorba plôch</translation>
-    </message>
-    <message>
-      <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
-      <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
-      <translation>Zjednotený režim: spracuje vnorené otvory, prekrývajúce sa obrysy a zakrivené povrchy</translation>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>Smer 2</translation>
     </message>
   </context>
 </TS>

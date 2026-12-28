@@ -3586,11 +3586,11 @@ measured along the specified direction</source>
       <translation>ບໍ່ມີໜ້າພຽງທີ່ໃຊ້ໄດ້ໃນເອກະສານນີ້</translation>
     </message>
     <message>
+      <location filename="../../SketchWorkflow.cpp" line="778"/>
       <location filename="../../ViewProviderDatum.cpp" line="259"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <location filename="../../ViewProvider.cpp" line="170"/>
       <location filename="../../Command.cpp" line="1204"/>
-      <location filename="../../SketchWorkflow.cpp" line="778"/>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <source>A dialog is already open in the task panel</source>
       <translation>ມີກ່ອງຂໍ້ຄວາມເປີດຢູ່ໃນແຜງໜ້າວຽກແລ້ວ</translation>
     </message>
@@ -3672,11 +3672,11 @@ measured along the specified direction</source>
       <translation>ເລືອກພຽງແຕ່ຄຸນສົມບັດດຽວໃນເນື້ອວັດຖຸທີ່ກຳລັງໃຊ້ງານ.</translation>
     </message>
     <message>
+      <location filename="../../SketchWorkflow.cpp" line="779"/>
       <location filename="../../ViewProviderDatum.cpp" line="260"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
       <location filename="../../ViewProvider.cpp" line="171"/>
       <location filename="../../Command.cpp" line="1205"/>
-      <location filename="../../SketchWorkflow.cpp" line="779"/>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
       <source>Close this dialog?</source>
       <translation>ປິດກ່ອງຂໍ້ຄວາມນີ້ບໍ?</translation>
     </message>
@@ -3961,10 +3961,10 @@ For legacy documents with Part Design objects lacking a body, use the migrate fu
       <translation>ເພື່ອທີ່ຈະໃຊ້ຄຸນສົມບັດນີ້ ມັນຕ້ອງເປັນຂອງວັດຖຸສ່ວນໃນເອກະສານ.</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="121"/>
       <location filename="../../ViewProviderDressUp.cpp" line="71"/>
-      <location filename="../../ViewProviderTransformed.cpp" line="68"/>
       <location filename="../../ViewProviderShapeBinder.cpp" line="228"/>
+      <location filename="../../ViewProvider.cpp" line="121"/>
+      <location filename="../../ViewProviderTransformed.cpp" line="68"/>
       <source>Edit %1</source>
       <translation>ແກ້ໄຂ %1</translation>
     </message>
@@ -4949,23 +4949,23 @@ over 90: larger hole radius at the bottom</source>
       <translation>ບໍ່ສາມາດເຮັດການປະຕິບັດການບູນລີນກັບຮູບຮ່າງພື້ນຖານທີ່ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
+      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
       <location filename="../../../App/FeaturePipe.cpp" line="529"/>
       <location filename="../../../App/FeaturePipe.cpp" line="554"/>
       <location filename="../../../App/FeaturePipe.cpp" line="572"/>
+      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
       <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
       <location filename="../../../App/FeatureDraft.cpp" line="335"/>
       <location filename="../../../App/FeatureHelix.cpp" line="419"/>
       <location filename="../../../App/FeatureHelix.cpp" line="435"/>
       <location filename="../../../App/FeatureHelix.cpp" line="453"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
-      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
-      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
-      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
-      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
       <source>Result has multiple solids: enable 'Allow Compound' in the active body.</source>
       <translation>ຜົນໄດ້ຮັບມີຂອງແຂງຫຼາຍອັນ: ເປີດໃຊ້ 'Allow Compound' ໃນບອດີ້ທີ່ກຳລັງໃຊ້ງານ.</translation>
     </message>
@@ -5000,11 +5000,11 @@ over 90: larger hole radius at the bottom</source>
       <translation>ຜົນໄດ້ຮັບການດຶງຂຶ້ນທີ່ລວມກັນເປັນຄ່າຫວ່າງ.</translation>
     </message>
     <message>
+      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
       <location filename="../../../App/FeaturePipe.cpp" line="564"/>
       <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
-      <location filename="../../../App/FeatureHelix.cpp" line="445"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="445"/>
       <source>Resulting shape is not a solid</source>
       <translation>ຮູບຮ່າງທີ່ໄດ້ຮັບບໍ່ແມ່ນຂອງແຂງ</translation>
     </message>
@@ -5014,8 +5014,8 @@ over 90: larger hole radius at the bottom</source>
       <translation>ສ້າງການປາດມົນບໍ່ສຳເລັດ</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureDraft.cpp" line="330"/>
       <location filename="../../../App/FeatureFillet.cpp" line="122"/>
+      <location filename="../../../App/FeatureDraft.cpp" line="330"/>
       <source>Resulting shape is null</source>
       <translation>ຮູບຮ່າງທີ່ໄດ້ຮັບເປັນຄ່າຫວ່າງ</translation>
     </message>
@@ -5081,8 +5081,8 @@ over 90: larger hole radius at the bottom</source>
       <translation>ການສ້າງບໍ່ສຳເລັດເນື່ອງຈາກທິດທາງຕັ້ງສາກກັບເວັກເຕີປົກກະຕິຂອງແຜນຮ່າງ</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureRevolved.cpp" line="298"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="528"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="298"/>
       <source>Creating a face from sketch failed</source>
       <translation>ການສ້າງໜ້າພຽງຈາກແຜນຮ່າງບໍ່ສຳເລັດ</translation>
     </message>
@@ -5300,8 +5300,8 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed for m
       <translation>Loft: ການສ້າງໜ້າພຽງຈາກແຜນຮ່າງບໍ່ສຳເລັດ</translation>
     </message>
     <message>
-      <location filename="../../../App/FeaturePipe.cpp" line="492"/>
       <location filename="../../../App/FeatureLoft.cpp" line="357"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="492"/>
       <source>Loft: Failed to create shell</source>
       <translation>Loft: ການສ້າງເປືອກບໍ່ສຳເລັດ</translation>
     </message>
@@ -5403,8 +5403,8 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <translation>ບໍ່ສາມາດລົບຄຸນລັກສະນະພື້ນຖານໄດ້ໂດຍບໍ່ມີຄຸນລັກສະນະຫຼັກ</translation>
     </message>
     <message>
-      <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
       <location filename="../../../App/FeatureLoft.cpp" line="408"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
       <source>Failed to perform boolean operation</source>
       <translation>ປະຕິບັດການບູນລີນບໍ່ສຳເລັດ</translation>
     </message>
@@ -5553,12 +5553,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <translation>ບໍ່ສາມາດແປງຮູບຮ່າງທີ່ບໍ່ຖືກຕ້ອງໄດ້</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureTransformed.cpp" line="561"/>
+      <location filename="../../../App/FeatureTransformed.cpp" line="562"/>
       <source>Shape of additive/subtractive feature is empty</source>
       <translation>ຮູບຮ່າງຂອງຄຸນລັກສະນະແບບເພີ່ມ/ລົບ ແມ່ນຫວ່າງເປົ່າ</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureTransformed.cpp" line="552"/>
+      <location filename="../../../App/FeatureTransformed.cpp" line="553"/>
       <source>Only additive and subtractive features can be transformed</source>
       <translation>ສະເພາະຄຸນລັກສະນະແບບເພີ່ມ ແລະ ລົບ ເທົ່ານັ້ນທີ່ສາມາດແປງຮູບຮ່າງໄດ້</translation>
     </message>
@@ -5898,32 +5898,32 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
   <context>
     <name>PartDesignGui::TaskPatternParameters</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="474"/>
+      <location filename="../../TaskPatternParameters.cpp" line="475"/>
       <source>Select a sketch or shape containing the pattern points</source>
       <translation type="unfinished">Select a sketch or shape containing the pattern points</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="480"/>
+      <location filename="../../TaskPatternParameters.cpp" line="481"/>
       <source>Select a sketch, Sub-Shape Binder, or path edge</source>
       <translation type="unfinished">Select a sketch, Sub-Shape Binder, or path edge</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="489"/>
+      <location filename="../../TaskPatternParameters.cpp" line="490"/>
       <source>Select a direction reference (edge, face, datum line)</source>
       <translation>ເລືອກການອ້າງອີງທິດທາງ (ຂອບ, ໜ້າພຽງ, ເສັ້ນເດຕັມ)</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="553"/>
+      <location filename="../../TaskPatternParameters.cpp" line="554"/>
       <source>Invalid selection. Select a sketch or shape containing points.</source>
       <translation type="unfinished">Invalid selection. Select a sketch or shape containing points.</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="556"/>
+      <location filename="../../TaskPatternParameters.cpp" line="557"/>
       <source>Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</source>
       <translation type="unfinished">Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="558"/>
+      <location filename="../../TaskPatternParameters.cpp" line="559"/>
       <source>Invalid selection. Select an edge, planar face, or datum line.</source>
       <translation>ການເລືອກບໍ່ຖືກຕ້ອງ. ເລືອກຂອບ, ໜ້າພຽງ, ຫຼື ເສັ້ນເດຕັມ.</translation>
     </message>
@@ -5952,16 +5952,41 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     </message>
   </context>
   <context>
-    <name>PartDesignGui::ViewProviderPointPattern</name>
+    <name>PartDesignGui::ViewProviderCircularPattern</name>
     <message>
-      <location filename="../../ViewProviderPointPattern.h" line="18"/>
-      <source>Point Pattern Parameters</source>
-      <translation type="unfinished">Point Pattern Parameters</translation>
+      <location filename="../../ViewProviderCircularPattern.h" line="18"/>
+      <source>Circular Pattern Parameters</source>
+      <translation type="unfinished">Circular Pattern Parameters</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
-      <source>Edit Point Pattern</source>
-      <translation type="unfinished">Edit Point Pattern</translation>
+      <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
+      <source>Edit Circular Pattern</source>
+      <translation type="unfinished">Edit Circular Pattern</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
+      <source>%1 fine dragging</source>
+      <translation>%1 ການລາກແບບລະອຽດ</translation>
+    </message>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
+      <source>%1 coarse dragging</source>
+      <translation>%1 ການລາກແບບທົ່ວໄປ</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
+      <source>The feature could not be created with the given parameters.
+The geometry may be invalid or the parameters may be incompatible.
+Adjust the parameters and try again.</source>
+      <translation>ບໍ່ສາມາດສ້າງຄຸນລັກສະນະໄດ້ດ້ວຍພາລາມິເຕີທີ່ໃຫ້ມາ.
+ເລຂາຄະນິດອາດບໍ່ຖືກຕ້ອງ ຫຼື ພາລາມິເຕີອາດບໍ່ເຂົ້າກັນ.
+ປັບພາລາມິເຕີແລ້ວລອງໃໝ່ອີກຄັ້ງ.</translation>
     </message>
   </context>
   <context>
@@ -5975,6 +6000,35 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <location filename="../../ViewProviderPathPattern.h" line="18"/>
       <source>Path Pattern Parameters</source>
       <translation type="unfinished">Path Pattern Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderPointPattern</name>
+    <message>
+      <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
+      <source>Edit Point Pattern</source>
+      <translation type="unfinished">Edit Point Pattern</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPointPattern.h" line="18"/>
+      <source>Point Pattern Parameters</source>
+      <translation type="unfinished">Point Pattern Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgShapeBinder</name>
+    <message>
+      <location filename="../../TaskShapeBinder.cpp" line="443"/>
+      <source>Input Error</source>
+      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderDefeaturing</name>
+    <message>
+      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
+      <source>Defeaturing Parameters</source>
+      <translation>ພາຣາມິເຕີການລົບລັກສະນະເສີມ</translation>
     </message>
   </context>
   <context>
@@ -6055,60 +6109,6 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <location filename="../../Command.cpp" line="2608"/>
       <source>Duplicates the selected features or the active body at points from a shape</source>
       <translation type="unfinished">Duplicates the selected features or the active body at points from a shape</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderCircularPattern</name>
-    <message>
-      <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
-      <source>Edit Circular Pattern</source>
-      <translation type="unfinished">Edit Circular Pattern</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderCircularPattern.h" line="18"/>
-      <source>Circular Pattern Parameters</source>
-      <translation type="unfinished">Circular Pattern Parameters</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderDefeaturing</name>
-    <message>
-      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
-      <source>Defeaturing Parameters</source>
-      <translation>ພາຣາມິເຕີການລົບລັກສະນະເສີມ</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskFeatureParameters</name>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
-      <source>%1 fine dragging</source>
-      <translation>%1 ການລາກແບບລະອຽດ</translation>
-    </message>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
-      <source>%1 coarse dragging</source>
-      <translation>%1 ການລາກແບບທົ່ວໄປ</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgFeatureParameters</name>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
-      <source>The feature could not be created with the given parameters.
-The geometry may be invalid or the parameters may be incompatible.
-Adjust the parameters and try again.</source>
-      <translation>ບໍ່ສາມາດສ້າງຄຸນລັກສະນະໄດ້ດ້ວຍພາລາມິເຕີທີ່ໃຫ້ມາ.
-ເລຂາຄະນິດອາດບໍ່ຖືກຕ້ອງ ຫຼື ພາລາມິເຕີອາດບໍ່ເຂົ້າກັນ.
-ປັບພາລາມິເຕີແລ້ວລອງໃໝ່ອີກຄັ້ງ.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgShapeBinder</name>
-    <message>
-      <location filename="../../TaskShapeBinder.cpp" line="443"/>
-      <source>Input Error</source>
-      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
     </message>
   </context>
 </TS>

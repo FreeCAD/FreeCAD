@@ -931,8 +931,8 @@ vrednost za korak na osnovu graničnog okvira oko profila.</translation>
       <translation>Napravi bulovu operaciju</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="226"/>
       <location filename="../../DlgActiveBody.cpp" line="102"/>
+      <location filename="../../CommandBody.cpp" line="226"/>
       <source>Add a Body</source>
       <translation>Dodaj telo</translation>
     </message>
@@ -3586,10 +3586,10 @@ merena duž zadatog pravca</translation>
       <translation>Nema važećih ravni u ovom dokumentu</translation>
     </message>
     <message>
-      <location filename="../../SketchWorkflow.cpp" line="778"/>
-      <location filename="../../ViewProviderDatum.cpp" line="259"/>
       <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <location filename="../../ViewProvider.cpp" line="170"/>
+      <location filename="../../SketchWorkflow.cpp" line="778"/>
+      <location filename="../../ViewProviderDatum.cpp" line="259"/>
       <location filename="../../Command.cpp" line="1204"/>
       <source>A dialog is already open in the task panel</source>
       <translation>Dijalog je već otvoren u Panelu zadataka</translation>
@@ -3672,10 +3672,10 @@ merena duž zadatog pravca</translation>
       <translation>Izaberi samo jedan tipski oblik u aktivnom telu.</translation>
     </message>
     <message>
-      <location filename="../../SketchWorkflow.cpp" line="779"/>
-      <location filename="../../ViewProviderDatum.cpp" line="260"/>
       <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
       <location filename="../../ViewProvider.cpp" line="171"/>
+      <location filename="../../SketchWorkflow.cpp" line="779"/>
+      <location filename="../../ViewProviderDatum.cpp" line="260"/>
       <location filename="../../Command.cpp" line="1205"/>
       <source>Close this dialog?</source>
       <translation>Zatvori ovaj dijalog?</translation>
@@ -4958,23 +4958,23 @@ iznad 90: veći poluprečnik rupe na dnu</translation>
       <translation>Nije moguće izvršiti bulovu operaciju sa neispravnim početnim tipskim oblikom</translation>
     </message>
     <message>
+      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
       <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
-      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
+      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
       <location filename="../../../App/FeaturePipe.cpp" line="529"/>
       <location filename="../../../App/FeaturePipe.cpp" line="554"/>
       <location filename="../../../App/FeaturePipe.cpp" line="572"/>
-      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
-      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
-      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
-      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
       <location filename="../../../App/FeatureHelix.cpp" line="419"/>
       <location filename="../../../App/FeatureHelix.cpp" line="435"/>
       <location filename="../../../App/FeatureHelix.cpp" line="453"/>
+      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
       <source>Result has multiple solids: enable 'Allow Compound' in the active body.</source>
       <translation>Rezultat ima više punih tela: Omogući u Podešavanjima više punih tela unutar jednog kontejnera Telo.</translation>
     </message>
@@ -5009,11 +5009,11 @@ iznad 90: veći poluprečnik rupe na dnu</translation>
       <translation>Rezultujući oblik dobijen unijom ne postoji.</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
-      <location filename="../../../App/FeaturePipe.cpp" line="564"/>
       <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="564"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
       <location filename="../../../App/FeatureHelix.cpp" line="445"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
       <source>Resulting shape is not a solid</source>
       <translation>Dobijeni oblik nije puno telo</translation>
     </message>
@@ -5023,8 +5023,8 @@ iznad 90: veći poluprečnik rupe na dnu</translation>
       <translation>Obaranje ivica nije uspelo</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureFillet.cpp" line="122"/>
       <location filename="../../../App/FeatureDraft.cpp" line="330"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="122"/>
       <source>Resulting shape is null</source>
       <translation>Rezultujući oblik ne postoji</translation>
     </message>
@@ -5309,8 +5309,8 @@ Ukrštanje elemenata skice ili više stranica u skici nije dozvoljeno za pravlje
       <translation>Izvlačenje po presecima: Pravljenje stranice pomoću skice nije uspelo</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureLoft.cpp" line="357"/>
       <location filename="../../../App/FeaturePipe.cpp" line="492"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="357"/>
       <source>Loft: Failed to create shell</source>
       <translation>Izvlačenje po presecima: Nije uspelo pravljenje ljuske</translation>
     </message>
@@ -5412,8 +5412,8 @@ Nije dozvoljeno ukrštanje elemenata ili više stranica u skici.</translation>
       <translation>Ne mogu da oduzmem primitiv ako ne postoji početni tipski oblik</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureLoft.cpp" line="408"/>
       <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="408"/>
       <source>Failed to perform boolean operation</source>
       <translation>Bulova operacija nije uspela</translation>
     </message>
@@ -5961,6 +5961,14 @@ Nije dozvoljeno ukrštanje elemenata ili više stranica u skici.</translation>
     </message>
   </context>
   <context>
+    <name>PartDesignGui::TaskDlgShapeBinder</name>
+    <message>
+      <location filename="../../TaskShapeBinder.cpp" line="443"/>
+      <source>Input Error</source>
+      <translation>Greška prilikom unosa</translation>
+    </message>
+  </context>
+  <context>
     <name>PartDesignGui::ViewProviderCircularPattern</name>
     <message>
       <location filename="../../ViewProviderCircularPattern.h" line="18"/>
@@ -5974,28 +5982,11 @@ Nije dozvoljeno ukrštanje elemenata ili više stranica u skici.</translation>
     </message>
   </context>
   <context>
-    <name>PartDesignGui::TaskFeatureParameters</name>
+    <name>PartDesignGui::ViewProviderDefeaturing</name>
     <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
-      <source>%1 fine dragging</source>
-      <translation>%1 fino prevlačenje</translation>
-    </message>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
-      <source>%1 coarse dragging</source>
-      <translation>%1 grubo prevlačenje</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgFeatureParameters</name>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
-      <source>The feature could not be created with the given parameters.
-The geometry may be invalid or the parameters may be incompatible.
-Adjust the parameters and try again.</source>
-      <translation>Na osnovu zadatih parametara nije moguće napraviti tipski oblik.
-Geometrija može biti neispravna ili parametri mogu biti nekompatibilni.
-Zadaj drugačije parametre i pokušaj ponovo.</translation>
+      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
+      <source>Defeaturing Parameters</source>
+      <translation>Parametri odstranjivanja tipskih oblika</translation>
     </message>
   </context>
   <context>
@@ -6022,30 +6013,6 @@ Zadaj drugačije parametre i pokušaj ponovo.</translation>
       <location filename="../../ViewProviderPointPattern.h" line="18"/>
       <source>Point Pattern Parameters</source>
       <translation>Parametri umnožavanja po tačkama</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgShapeBinder</name>
-    <message>
-      <location filename="../../TaskShapeBinder.cpp" line="443"/>
-      <source>Input Error</source>
-      <translation>Greška prilikom unosa</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderDefeaturing</name>
-    <message>
-      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
-      <source>Defeaturing Parameters</source>
-      <translation>Parametri odstranjivanja tipskih oblika</translation>
-    </message>
-  </context>
-  <context>
-    <name>BooleanToolSelection</name>
-    <message>
-      <location filename="../../TaskBooleanParameters.cpp" line="83"/>
-      <source>The result Body cannot be used as a Boolean tool.</source>
-      <translation>Rezultujuće telo se ne može koristiti za Bulovu operaciju.</translation>
     </message>
   </context>
   <context>
@@ -6118,6 +6085,39 @@ Zadaj drugačije parametre i pokušaj ponovo.</translation>
       <location filename="../../Command.cpp" line="2608"/>
       <source>Duplicates the selected features or the active body at points from a shape</source>
       <translation>Umnoži izabrani tipski oblik ili aktivno telo po tačkama</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
+      <source>%1 fine dragging</source>
+      <translation>%1 fino prevlačenje</translation>
+    </message>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
+      <source>%1 coarse dragging</source>
+      <translation>%1 grubo prevlačenje</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
+      <source>The feature could not be created with the given parameters.
+The geometry may be invalid or the parameters may be incompatible.
+Adjust the parameters and try again.</source>
+      <translation>Na osnovu zadatih parametara nije moguće napraviti tipski oblik.
+Geometrija može biti neispravna ili parametri mogu biti nekompatibilni.
+Zadaj drugačije parametre i pokušaj ponovo.</translation>
+    </message>
+  </context>
+  <context>
+    <name>BooleanToolSelection</name>
+    <message>
+      <location filename="../../TaskBooleanParameters.cpp" line="83"/>
+      <source>The result Body cannot be used as a Boolean tool.</source>
+      <translation>Rezultujuće telo se ne može koristiti za Bulovu operaciju.</translation>
     </message>
   </context>
 </TS>

@@ -6182,8 +6182,8 @@ in the 3D view for the sweep path.</source>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>Éditer %1</translation>
     </message>
@@ -6779,7 +6779,7 @@ Continue?</source>
     <message>
       <location filename="../../../BOPTools/JoinFeatures.py" line="93"/>
       <source>Click 'Continue' to create the feature anyway, or 'Abort' to cancel.</source>
-      <translation>Cliquer sur « Continuer » pour créer la fonctionnalité malgré tout, ou sur « Annuler » pour abandonner</translation>
+      <translation>Cliquer sur « Continuer » pour créer la fonction malgré tout, ou sur « Annuler » pour abandonner</translation>
     </message>
     <message>
       <location filename="../../../BOPTools/JoinFeatures.py" line="94"/>
@@ -6824,7 +6824,7 @@ Continue?</source>
       <location filename="../../../BOPTools/SplitFeatures.py" line="398"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="640"/>
       <source>Click 'Continue' to create the feature anyway, or 'Abort' to cancel.</source>
-      <translation>Cliquer sur "Continuer" pour créer tout de même la fonction ou sur "Interrompre" pour annuler</translation>
+      <translation>Cliquer sur « Continuer » pour créer la fonction malgré tout, ou sur « Annuler » pour abandonner</translation>
     </message>
     <message>
       <location filename="../../../BOPTools/SplitFeatures.py" line="195"/>
@@ -7372,7 +7372,7 @@ volumes se chevauchant seront supprimés.</translation>
     <message>
       <location filename="../../../BOPTools/ToleranceFeatures.py" line="87"/>
       <source>Click 'Continue' to create the feature anyway, or 'Abort' to cancel.</source>
-      <translation>Cliquer sur "Continuer" pour créer tout de même la fonction ou sur "Interrompre" pour annuler</translation>
+      <translation>Cliquer sur « Continuer » pour créer la fonction malgré tout, ou sur « Annuler » pour abandonner</translation>
     </message>
     <message>
       <location filename="../../../BOPTools/ToleranceFeatures.py" line="88"/>
@@ -7899,54 +7899,6 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
     </message>
   </context>
   <context>
-    <name>PartGui::PatternCircularParametersWidget</name>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
-      <source>Circular Pattern</source>
-      <translation>Répétition circulaire</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
-      <source>Axis</source>
-      <translation>Axe</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
-      <source>Radial distance</source>
-      <translation>Distance radiale</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
-      <source>Tangential distance</source>
-      <translation>Distance tangentielle</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
-      <source>Concentric circles</source>
-      <translation>Cercles concentriques</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
-      <source>Symmetry</source>
-      <translation>Symétrie</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
-      <source>Start at selected shape</source>
-      <translation>Commencer à la forme sélectionnée</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
-      <source>Binormal axis</source>
-      <translation>Axe binormal</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
-      <source>Flip binormal direction</source>
-      <translation>Inverser la direction binormale</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::PatternPathParametersWidget</name>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="17"/>
@@ -8051,6 +8003,54 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
     </message>
   </context>
   <context>
+    <name>PartGui::PatternCircularParametersWidget</name>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
+      <source>Circular Pattern</source>
+      <translation>Répétition circulaire</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
+      <source>Axis</source>
+      <translation>Axe</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
+      <source>Radial distance</source>
+      <translation>Distance radiale</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
+      <source>Tangential distance</source>
+      <translation>Distance tangentielle</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
+      <source>Concentric circles</source>
+      <translation>Cercles concentriques</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
+      <source>Symmetry</source>
+      <translation>Symétrie</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
+      <source>Start at selected shape</source>
+      <translation>Commencer à la forme sélectionnée</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
+      <source>Binormal axis</source>
+      <translation>Axe binormal</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
+      <source>Flip binormal direction</source>
+      <translation>Inverser la direction binormale</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternPointParametersWidget</name>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="19"/>
@@ -8059,19 +8059,37 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
       <source>Select Point Object</source>
       <translation>Sélectionner un objet point</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
+      <source>Origin point index</source>
+      <translation>Indice du point d'origine</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
       <source>Relative to first</source>
       <translation>Relatif au premier</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation>Indice du point d'origine</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
+      <source>Distance-based index</source>
+      <translation>Densification fonction de la distance</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternInstanceControls</name>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Restaure cette instance.</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Supprime cette instance.</translation>
     </message>
   </context>
   <context>
@@ -8110,79 +8128,79 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
       <translation>Réseau de liens linéaires</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="352"/>
       <source>Selecting…</source>
       <translation>Sélectionner…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="358"/>
       <source>Select Object</source>
       <translation>Sélectionner un objet</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="376"/>
       <source>Select an object to link</source>
       <translation>Sélectionner un objet à lier</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
       <source>No reference</source>
       <translation>Aucune référence</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="608"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="626"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="641"/>
       <source>Object X-axis</source>
       <translation>Axe X de l'objet</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="612"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="629"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="647"/>
       <source>Object Y-axis</source>
       <translation>Axe Y de l'objet</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="618"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="633"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="650"/>
       <source>Object Z-axis</source>
       <translation>Axe Z de l'objet</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="656"/>
       <source>Select reference…</source>
       <translation>Sélectionner une référence…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="785"/>
       <source>Select connected path edges</source>
       <translation>Sélectionner les arêtes de la trajectoire connectée</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="788"/>
       <source>Select a sketch or shape containing points</source>
       <translation>Sélectionner une esquisse ou une forme contenant des points</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="792"/>
       <source>Select a rotation axis</source>
       <translation>Sélectionner un axe de rotation</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="794"/>
       <source>Select a direction reference</source>
       <translation>Sélectionner une référence de direction</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="962"/>
       <source>Input Error</source>
       <translation>Erreur de saisie</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
       <source>Select an object to link.</source>
       <translation>Sélectionner un objet à lier</translation>
     </message>
@@ -8296,25 +8314,12 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
     </message>
   </context>
   <context>
-    <name>PartGui::PatternInstanceControls</name>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Restaure cette instance.</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Supprime cette instance.</translation>
-    </message>
-  </context>
-  <context>
     <name>Notifications</name>
     <message>
       <location filename="../../../App/AttachExtension.cpp" line="767"/>
       <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
-      <translation>Modification de la position à l'ouverture : dans les versions de FreeCAD 1.1 à 26.3, l'orientation des objets ancrés à une ligne de référence ou à un axe pouvait être enregistrée de manière erronée. Vérifier l'ancrage, puis utiliser les commandes « Marquer pour actualiser » et
-« Recalculer » pour mettre à jour les objets dépendants.</translation>
+      <translation>Modification de la position à l'ouverture : dans les versions de FreeCAD 1.1 à 26.3, l'orientation des objets ancrés à une ligne de référence ou à un axe pouvait être enregistrée de manière erronée.
+Vérifier l'ancrage, puis utiliser les commandes « Marquer pour actualiser » et « Recalculer » pour mettre à jour les objets dépendants.</translation>
     </message>
   </context>
   <context>

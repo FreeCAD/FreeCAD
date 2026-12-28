@@ -4941,7 +4941,7 @@ Predvolená hodnota: 3 mm</translation>
     <message>
       <location filename="../../../PathScripts/PathUtils.py" line="586"/>
       <source>Didn&apos;t find job {0}</source>
-      <translation type="unfinished">Didn&apos;t find job {0}</translation>
+      <translation>Úloha {0} sa nenašla</translation>
     </message>
   </context>
   <context>
@@ -7807,7 +7807,7 @@ Väčšie hodnoty zrýchlia výpočet; menšie hodnoty dajú presnejšie dráhy.
       <location filename="../../../Path/Op/Deburr.py" line="79"/>
       <source>The selected tool has no FlatRadius and no TipDiameter property. Assuming {0}
 </source>
-      <translation type="unfinished">The selected tool has no FlatRadius and no TipDiameter property. Assuming {0}
+      <translation>Vybraný nástroj nemá vlastnosti FlatRadius ani TipDiameter. Predpokladá sa {0}
 </translation>
     </message>
     <message>
@@ -8508,8 +8508,8 @@ Bez výberu podprvku:
       <location filename="../../../PathCommands.py" line="162"/>
       <source>Closed loop detection failed in model {0}.
 This type of selection did not give result or not supported yet.</source>
-      <translation type="unfinished">Closed loop detection failed in model {0}.
-This type of selection did not give result or not supported yet.</translation>
+      <translation>Rozpoznanie uzavretej slučky v modeli {0} zlyhalo.
+Tento typ výberu nepriniesol výsledok alebo ešte nie je podporovaný.</translation>
     </message>
   </context>
   <context>
@@ -9195,7 +9195,7 @@ Odstrániť model z úlohy?</translation>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="78"/>
       <source>CAM Inspect - {0}</source>
-      <translation type="unfinished">CAM Inspect - {0}</translation>
+      <translation>Kontrola CAM – {0}</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="120"/>
@@ -9595,7 +9595,7 @@ G-kód pod kurzorom určuje umiestnenie tvaru nástroja</translation>
     <message>
       <location filename="../../../Path/Main/Sanity/Sanity.py" line="72"/>
       <source>output location {0} doesn&apos;t exist</source>
-      <translation type="unfinished">output location {0} doesn&apos;t exist</translation>
+      <translation>výstupné umiestnenie {0} neexistuje</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Sanity/Sanity.py" line="207"/>
@@ -9635,7 +9635,7 @@ G-kód pod kurzorom určuje umiestnenie tvaru nástroja</translation>
       <location filename="../../../Path/Main/Gui/SanityCmd.py" line="166"/>
       <source>=== {0} issue(s) found, {1} critical ===
 </source>
-      <translation type="unfinished">=== {0} issue(s) found, {1} critical ===
+      <translation>=== Nájdené problémy: {0}, z toho kritické: {1} ===
 </translation>
     </message>
   </context>
@@ -10014,7 +10014,7 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
     <message>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="471"/>
       <source>Failed to import library: {0} {1}</source>
-      <translation type="unfinished">Failed to import library: {0} {1}</translation>
+      <translation>Nepodarilo sa importovať knižnicu: {0} {1}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="579"/>
@@ -10024,7 +10024,7 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
     <message>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="641"/>
       <source>Failed to import toolbit from &apos;{0}&apos; to library &apos;{1}&apos;.</source>
-      <translation type="unfinished">Failed to import toolbit from &apos;{0}&apos; to library &apos;{1}&apos;.</translation>
+      <translation>Nepodarilo sa importovať nástroj z &apos;{0}&apos; do knižnice &apos;{1}&apos;.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="653"/>
@@ -10079,7 +10079,7 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="290"/>
       <source>Failed to load toolbit: {0}</source>
-      <translation type="unfinished">Failed to load toolbit: {0}</translation>
+      <translation>Nepodarilo sa načítať nástroj: {0}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="427"/>
@@ -10476,22 +10476,22 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3731"/>
       <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
-      <translation type="unfinished">Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</translation>
+      <translation>Stroj &apos;{machine}&apos; používa stratégiu rotácie DWO a jeho vlastnosť Post-Rotary Move je prázdna. Po pohybe rotačných osí musí riadiaci systém prepočítať posunutie pracovného súradnicového systému: vložte sem príslušný príkaz (G54.2 P1 na systéme Fanuc alebo volanie makra, ktoré to vykoná).</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3747"/>
       <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
-      <translation type="unfinished">Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</translation>
+      <translation>Stroj &apos;{machine}&apos; používa stratégiu rotácie Post transform: dráha sa otáča okolo nuly pracovného súradnicového systému a riadenie nepoužíva posunutie stredu otáčania. Nastavte túto nulu ({fixtures}) na os otáčania, inak sa obrábanie odchýli o vzdialenosť nuly od osi.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3795"/>
       <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
-      <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
+      <translation>Výmena nástroja &apos;T# M6&apos; aj predbežná príprava nástroja sú zapnuté. V závislosti od stroja to môže spôsobiť nasadenie nesprávneho nástroja</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3808"/>
       <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
-      <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
+      <translation>Stroj &apos;{machine}&apos; používa Assert Tool Prep bez Early Tool Prep. Príkazy na prípravu nástroja sa nezapíšu</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3835"/>
@@ -10596,21 +10596,21 @@ Obrábacie nástroje v nej sa nevymažú.</translation>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="177"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. Off, P is written in seconds with decimals, for a control set to read it that way.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. Off, P is written in seconds with decimals, for a control set to read it that way.</translation>
+      <translation>Zapíše slovo P v G4 a pevných cykloch s časovou výdržou ako celé číslo v milisekundách. Pri vypnutí sa P zapisuje v sekundách s desatinnými miestami pre riadenie nastavené na tento spôsob čítania.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="183"/>
       <source>Rigid Tapping</source>
-      <translation type="unfinished">Rigid Tapping</translation>
+      <translation>Pevné rezanie závitov</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="191"/>
       <source>Write S&lt;rpm&gt; immediately before every G84 or G74 block, so the control synchronises the spindle with the feed.
 Off, the cycle runs with a floating tap holder.
 The feed is pitch times spindle speed in either case</source>
-      <translation type="unfinished">Write S&lt;rpm&gt; immediately before every G84 or G74 block, so the control synchronises the spindle with the feed.
-Off, the cycle runs with a floating tap holder.
-The feed is pitch times spindle speed in either case</translation>
+      <translation>Zapíše S&lt;rpm&gt; bezprostredne pred každý blok G84 alebo G74, aby riadenie synchronizovalo vreteno s posuvom.
+Pri vypnutí sa cyklus vykoná s plávajúcim držiakom závitníka.
+V oboch prípadoch sa posuv rovná stúpaniu závitu vynásobenému otáčkami vretena</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="197"/>
@@ -10645,7 +10645,7 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="240"/>
       <source>Generic multi axis industrial post processor</source>
-      <translation type="unfinished">Generic multi axis industrial post processor</translation>
+      <translation>Univerzálny viacosový priemyselný postprocesor</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="315"/>
@@ -10665,47 +10665,47 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
       <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
-      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
+      <translation>G-kód vložený pred pohyb rotačných osí, pred G255 a pred zarovnaním so súradnicovým systémom prvku pomocou G253. Vložte sem pohyby na bezpečné vzdialenie nástroja od obrobku v súradniciach stroja: G53 G0 Z0 vysunie nástroj do strojovej nuly Z. Nepoužívajte tu G28; riadenie pri ňom ignoruje dynamické posunutie pracovného systému.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
       <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
+      <translation>G-kód vložený po pohybe rotačných osí. Pri stratégii rotácie DWO zapisuje postprocesor G254 sám pred týmto blokom. Zvyčajne prázdne.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
       <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
-      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
+      <translation>Riadok, ktorý nasmeruje vreteno pozdĺž deklarovaného súradnicového systému prvku. Pri prázdnej hodnote sa použije G253, ktorý nastaví rotačné osi pre rovinu deklarovanú pomocou G268.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
       <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
-      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
+      <translation>Číslo O zapísané za úvodným znakom %, doplnené nulami na 5 číslic. Hodnota 0 nezapíše riadok O. Riadenie pri načítaní uloží program pod týmto číslom. O09000 až O09999 sú vyhradené riadením.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
+      <translation>Zapíše slovo P v G4 a pevných cykloch s časovou výdržou ako celé číslo v milisekundách. Haas číta P bez desatinnej bodky ako milisekundy a s desatinnou bodkou ako sekundy. Pri vypnutí sa P zapisuje v sekundách s desatinnými miestami.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
       <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
-      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
+      <translation>Zapíše S&lt;rpm&gt; v samostatnom bloku bezprostredne pred každý blok G84 alebo G74, aby riadenie synchronizovalo vreteno s posuvom. Haas nemá slovo režimu pevného rezania závitu. Pri vypnutí sa otáčky zapíšu do bloku cyklu. V oboch prípadoch sa posuv rovná stúpaniu závitu vynásobenému otáčkami vretena.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
       <source>Haas post processor</source>
-      <translation type="unfinished">Haas post processor</translation>
+      <translation>Postprocesor Haas</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
       <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
-      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
+      <translation>{cmd} vyžaduje číslo posunutia P od 1 do {max}; Haas má G154 P1 až P{max}</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
       <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
-      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
+      <translation>Stroj deklaruje stratégiu naklonenej pracovnej roviny, ale program nezapisuje korekciu dĺžky nástroja. Haas vyžaduje aktívny príkaz G43 pred G268.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
@@ -10826,7 +10826,7 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
       <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
+      <translation>G-kód vložený po pohybe rotačných osí. Pri stratégii rotácie DWO sa tu prepočíta posunutie pracovného súradnicového systému pre nový uhol stola: volanie premapovaného príkazu alebo makra O, ktoré to vykoná. Pri TWP a Post transform je zvyčajne prázdne.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
@@ -11100,67 +11100,67 @@ Spindle_Control: všetky príkazy M3/M5 sa zapíšu bez zmeny.</translation>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/ballend.py" line="47"/>
       <source>{0} {1}-flute ballend, {2} cutting edge</source>
-      <translation type="unfinished">{0} {1}-flute ballend, {2} cutting edge</translation>
+      <translation>Guľová fréza {0}, {1} britov, rezná dĺžka {2}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/radius.py" line="47"/>
       <source>R{0} radius mill, {1} shank, {2}-flute</source>
-      <translation type="unfinished">R{0} radius mill, {1} shank, {2}-flute</translation>
+      <translation>Rádiusová fréza R{0}, stopka {1}, {2} britov</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/endmill.py" line="47"/>
       <source>{0} {1}-flute endmill, {2} cutting edge</source>
-      <translation type="unfinished">{0} {1}-flute endmill, {2} cutting edge</translation>
+      <translation>Stopková fréza {0}, {1} britov, rezná dĺžka {2}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/drill.py" line="47"/>
       <source>{0} drill, {1} tip, {2}-flute</source>
-      <translation type="unfinished">{0} drill, {1} tip, {2}-flute</translation>
+      <translation>Vrták {0}, hrot {1}, {2} britov</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/chamfer.py" line="47"/>
       <source>{0} {1} chamfer bit, {2}-flute</source>
-      <translation type="unfinished">{0} {1} chamfer bit, {2}-flute</translation>
+      <translation>Zrážacia fréza {0} {1}, {2} britov</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/vbit.py" line="47"/>
       <source>{0} {1} v-bit, {2}-flute</source>
-      <translation type="unfinished">{0} {1} v-bit, {2}-flute</translation>
+      <translation>Fréza V {0} {1}, {2} britov</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/probe.py" line="47"/>
       <source>{0} probe, {1} length, {2} shaft</source>
-      <translation type="unfinished">{0} probe, {1} length, {2} shaft</translation>
+      <translation>Sonda {0}, dĺžka {1}, driek {2}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/bullnose.py" line="54"/>
       <source>{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius</source>
-      <translation type="unfinished">{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius</translation>
+      <translation>Torická fréza {0}, {1} britov, rezná dĺžka {2}, polomer zaoblenia {3}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/dovetail.py" line="47"/>
       <source>{0} {1} dovetail bit, {2}-flute</source>
-      <translation type="unfinished">{0} {1} dovetail bit, {2}-flute</translation>
+      <translation>Rybinová fréza {0} {1}, {2} britov</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/tap.py" line="74"/>
       <source>{0} {1} {2} tap, {3}-flute, {4} cutting edge</source>
-      <translation type="unfinished">{0} {1} {2} tap, {3}-flute, {4} cutting edge</translation>
+      <translation>Závitník {0} {1} {2}, {3} britov, rezná dĺžka {4}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/threadmill.py" line="47"/>
       <source>{0} thread mill, {1}-flute, {2} cutting angle</source>
-      <translation type="unfinished">{0} thread mill, {1}-flute, {2} cutting angle</translation>
+      <translation>Závitová fréza {0}, {1} britov, uhol reznej hrany {2}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/slittingsaw.py" line="47"/>
       <source>{0} slitting saw, {1} blade, {2}-flute</source>
-      <translation type="unfinished">{0} slitting saw, {1} blade, {2}-flute</translation>
+      <translation>Kotúčová drážkovacia píla {0}, kotúč {1}, {2} zubov</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="51"/>
       <source>{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge</source>
-      <translation type="unfinished">{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge</translation>
+      <translation>Hrot {0}, kužeľ {1}, kužeľová guľová fréza s {2} britmi, rezná dĺžka {3}</translation>
     </message>
   </context>
   <context>
@@ -11269,7 +11269,7 @@ Spindle_Control: všetky príkazy M3/M5 sa zapíšu bez zmeny.</translation>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="382"/>
       <source>OverrideProfileDiameter can not be less than tool diameter {0}</source>
-      <translation type="unfinished">OverrideProfileDiameter can not be less than tool diameter {0}</translation>
+      <translation>OverrideProfileDiameter nemôže byť menší než priemer nástroja {0}</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="785"/>
@@ -11279,7 +11279,7 @@ Spindle_Control: všetky príkazy M3/M5 sa zapíšu bez zmeny.</translation>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="877"/>
       <source>Spiral outer radius {0} is equal or less than inner {1}</source>
-      <translation type="unfinished">Spiral outer radius {0} is equal or less than inner {1}</translation>
+      <translation>Vonkajší polomer špirály {0} je rovný alebo menší než vnútorný {1}</translation>
     </message>
   </context>
   <context>
@@ -12098,7 +12098,7 @@ Možno použiť viac operácií s rovnakým nastavením nástroja a režimom chl
     <message>
       <location filename="../../../Path/Post/Command.py" line="212"/>
       <source>Post process not executed. Job not defined</source>
-      <translation type="unfinished">Post process not executed. Job not defined</translation>
+      <translation>Postprocesor sa nespustil. Úloha nie je definovaná</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1542"/>
@@ -12208,7 +12208,7 @@ Možno použiť viac operácií s rovnakým nastavením nástroja a režimom chl
     <message>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1114"/>
       <source>Could not load post-processor &apos;{0}&apos;.</source>
-      <translation type="unfinished">Could not load post-processor &apos;{0}&apos;.</translation>
+      <translation>Nepodarilo sa načítať postprocesor &apos;{0}&apos;.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1153"/>
@@ -13997,9 +13997,9 @@ Tool number for {}:</source>
       <source>After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
 
 This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</source>
-      <translation type="unfinished">After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+      <translation>Po výmene nástroja sa prvý rýchloposuv XY vykoná pred rýchloposuvmi v osi Z, aby sa nástroj dostal nad obrobok skôr, než začne klesať. Mení sa iba poradie rýchloposuvov.
 
-This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</translation>
+Predpokladá sa, že po výmene nástroj zostane v bezpečnej výške. Ak to tak nie je, nechajte voľbu vypnutú, napríklad pri ručnej výmene, ktorá program iba pozastaví (M0), alebo pri stroji s referenčným bodom Z v dolnej polohe.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="413"/>
@@ -14178,12 +14178,12 @@ This assumes the tool change leaves the tool at a safe height. Leave it off if i
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1201"/>
       <source>Post transform</source>
-      <translation type="unfinished">Post transform</translation>
+      <translation>Transformácia v postprocesore</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1216"/>
       <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
+      <translation>Spôsob, akým riadenie vykonáva operáciu na naklonenej pracovnej rovine. DWO: postprocesor riadi rotačné osi a riadenie použije posunutia stredov otáčania. TWP: postprocesor deklaruje rovinu a riadenie nastaví rotačné osi. Post transform: postprocesor riadi rotačné osi a otočí dráhu okolo nuly pracovného súradnicového systému, ktorá musí ležať na rotačných osiach. Stroj s rotačnými osami bez stratégie nemôže postprocesorom spracovať takúto operáciu. Príkaz na deklarovanie roviny určuje postprocesor.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1232"/>
@@ -15263,7 +15263,7 @@ Podporované typy nástrojov: čelná, torická a V-fréza.</translation>
     <message>
       <location filename="../../../Path/Tool/library/ui/properties.py" line="77"/>
       <source>Library Properties - {0}</source>
-      <translation type="unfinished">Library Properties - {0}</translation>
+      <translation>Vlastnosti knižnice – {0}</translation>
     </message>
   </context>
   <context>

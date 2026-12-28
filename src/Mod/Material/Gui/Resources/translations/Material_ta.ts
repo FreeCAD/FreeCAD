@@ -132,61 +132,66 @@
     </message>
     <message>
       <location filename="../../DlgDisplayProperties.ui" line="55"/>
-      <source>Document window</source>
-      <translation>ஆவண சாளரம்</translation>
+      <source>Display mode</source>
+      <translation>காட்சி முறை</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="87"/>
-      <source>Plot mode</source>
-      <translation>சூழ்ச்சி முறை</translation>
-    </message>
-    <message>
-      <location filename="../../DlgDisplayProperties.ui" line="106"/>
+      <location filename="../../DlgDisplayProperties.ui" line="70"/>
       <source>Display</source>
       <translation>காட்சி</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="144"/>
+      <location filename="../../DlgDisplayProperties.ui" line="108"/>
       <source>Point size</source>
       <translation>புள்ளி அளவு</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="199"/>
+      <location filename="../../DlgDisplayProperties.ui" line="163"/>
       <source>Line width</source>
       <translation>வரி அகலம்</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="237"/>
+      <location filename="../../DlgDisplayProperties.ui" line="201"/>
       <source>Transparency</source>
       <translation>வெளிப்படைத்தன்மை</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="289"/>
+      <location filename="../../DlgDisplayProperties.ui" line="253"/>
       <source>Line transparency</source>
       <translation>வரி வெளிப்படைத்தன்மை</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="365"/>
+      <location filename="../../DlgDisplayProperties.ui" line="329"/>
       <source>Color plot</source>
       <translation>வண்ண சூழ்ச்சி</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="372"/>
+      <location filename="../../DlgDisplayProperties.ui" line="336"/>
       <source>Custom appearance</source>
       <translation>விருப்ப தோற்றம்</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="382"/>
+      <location filename="../../DlgDisplayProperties.ui" line="346"/>
       <source>Point color</source>
       <translation>புள்ளி நிறம்</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="389"/>
+      <location filename="../../DlgDisplayProperties.ui" line="353"/>
       <source>Line color</source>
       <translation>வரி நிறம்</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="338"/>
+      <location filename="../../DlgDisplayProperties.ui" line="360"/>
+      <source>Color Plot</source>
+      <translation type="unfinished">Color Plot</translation>
+    </message>
+    <message>
+      <location filename="../../DlgDisplayProperties.ui" line="370"/>
+      <source>Appearance</source>
+      <translation>தோற்றம்</translation>
+    </message>
+    <message>
+      <location filename="../../DlgDisplayProperties.ui" line="302"/>
       <source>Material</source>
       <translation>பொருள்</translation>
     </message>
@@ -1195,15 +1200,15 @@ If unchecked, they will be sorted by their name.</source>
       <translation>இல்லையெனில், அனைத்து மாற்றங்களும் இழக்கப்படும்.</translation>
     </message>
     <message>
-      <location filename="../../Array2D.cpp" line="170"/>
       <location filename="../../MaterialSave.cpp" line="568"/>
       <location filename="../../ListEdit.cpp" line="142"/>
+      <location filename="../../Array2D.cpp" line="170"/>
       <source>Confirm Delete</source>
       <translation>நீக்குவதை உறுதிப்படுத்தவும்</translation>
     </message>
     <message>
-      <location filename="../../Array2D.cpp" line="172"/>
       <location filename="../../ListEdit.cpp" line="144"/>
+      <location filename="../../Array2D.cpp" line="172"/>
       <source>Delete the row?</source>
       <translation>வரிசையை நீக்கவா?</translation>
     </message>
@@ -1424,17 +1429,17 @@ If unchecked, they will be sorted by their name.</source>
   <context>
     <name>MatGui::DlgDisplayPropertiesImp</name>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="180"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="179"/>
       <source>Basic appearance</source>
       <translation>அடிப்படை தோற்றம்</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="185"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="184"/>
       <source>Texture appearance</source>
       <translation>அமைப்பு தோற்றம்</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="190"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="189"/>
       <source>All materials</source>
       <translation>அனைத்து பொருட்கள்</translation>
     </message>

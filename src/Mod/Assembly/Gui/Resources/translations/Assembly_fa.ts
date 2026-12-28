@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation>فاصله</translation>
     </message>
@@ -170,37 +170,37 @@
       <translation>تسمه</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>پیوند خراب در: </translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>ویرایش اتصال</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>به‌روزرسانی موقعیت‌های ذخیره‌شده</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>2 عنصر از 2 قطعه جداگانه انتخاب کنید</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>شعاع 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
       <translation>گام رزوه</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
       <translation>شعاع گام</translation>
     </message>
@@ -482,6 +482,11 @@ SLOPE تندی گذار از 0 به H1 و از H2 به 0 را به‌ترتیب 
       <translation>پنهان کردن راهنما</translation>
     </message>
     <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation type="unfinished">Frame {0}</translation>
+    </message>
+    <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
       <source>Animation</source>
       <translation>پویانمایی</translation>
@@ -606,6 +611,7 @@ SLOPE تندی گذار از 0 به H1 و از H2 به 0 را به‌ترتیب 
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
       <translation>مرجع اول اتصال</translation>
     </message>
@@ -621,7 +627,7 @@ SLOPE تندی گذار از 0 به H1 و از H2 به 0 را به‌ترتیب 
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
       <translation>افست پیوستِ رابط اول اتصال</translation>
     </message>
@@ -637,7 +643,7 @@ SLOPE تندی گذار از 0 به H1 و از H2 به 0 را به‌ترتیب 
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
       <translation>افست پیوستِ رابط دوم اتصال</translation>
     </message>
@@ -687,7 +693,13 @@ SLOPE تندی گذار از 0 به H1 و از H2 به 0 را به‌ترتیب 
       <translation>حداکثر زاویه بین دو دستگاه مختصات (بین محورهای x آن‌ها)</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>فهرست مرجع‌های مؤلفه‌هایی که باید گروه‌بندی شوند</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
       <translation>مرجع دوم اتصال</translation>
     </message>
@@ -712,17 +724,7 @@ SLOPE تندی گذار از 0 به H1 و از H2 به 0 را به‌ترتیب 
       <translation>فاصله دوم اتصال است. فقط در اتصال چرخ‌دنده برای ذخیره شعاع دوم استفاده می‌شود.</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>مرجع {order} اتصال</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>فهرست مرجع‌های مؤلفه‌هایی که باید گروه‌بندی شوند</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>شیئی که باید ثابت شود</translation>
     </message>
@@ -1634,6 +1636,24 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     </message>
   </context>
   <context>
+    <name>Assembly_CreateJointRigidGroup</name>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="413"/>
+      <source>Select at least 2 components to create a rigid group</source>
+      <translation>برای ایجاد گروه صلب دست‌کم 2 مؤلفه انتخاب کنید</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="536"/>
+      <source>Create Rigid Group</source>
+      <translation>ایجاد گروه صلب</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="542"/>
+      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
+      <translation>&lt;p&gt;یک گروه صلب ایجاد می‌کند.&lt;/p&gt;&lt;p&gt;گروه صلب مؤلفه‌های انتخاب‌شده را به‌طور دائمی به هم قفل می‌کند.&lt;/p&gt;</translation>
+    </message>
+  </context>
+  <context>
     <name>Assembly_CreateSnapshot</name>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="49"/>
@@ -1657,24 +1677,6 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
       <location filename="../../../CommandCreateSnapshot.py" line="249"/>
       <source>Restore Snapshot</source>
       <translation>بازیابی تصویر وضعیت</translation>
-    </message>
-  </context>
-  <context>
-    <name>Assembly_CreateJointRigidGroup</name>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="413"/>
-      <source>Select at least 2 components to create a rigid group</source>
-      <translation>برای ایجاد گروه صلب دست‌کم 2 مؤلفه انتخاب کنید</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="536"/>
-      <source>Create Rigid Group</source>
-      <translation>ایجاد گروه صلب</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="542"/>
-      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;یک گروه صلب ایجاد می‌کند.&lt;/p&gt;&lt;p&gt;گروه صلب مؤلفه‌های انتخاب‌شده را به‌طور دائمی به هم قفل می‌کند.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>

@@ -484,7 +484,7 @@ SLOPE určuje strmosť prechodu z 0 na H1 v okolí času time = T1 a z H2 na 0 v
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="936"/>
       <source>Frame {0}</source>
-      <translation type="unfinished">Frame {0}</translation>
+      <translation>Rám {0}</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>

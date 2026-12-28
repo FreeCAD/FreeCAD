@@ -250,45 +250,45 @@
       <translation>som nät</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="429"/>
+      <location filename="../../OpenSCADCommands.py" line="430"/>
       <source>Open file</source>
       <translation>Öppna fil</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="431"/>
-      <location filename="../../OpenSCADCommands.py" line="445"/>
+      <location filename="../../OpenSCADCommands.py" line="432"/>
+      <location filename="../../OpenSCADCommands.py" line="446"/>
       <source>OpenSCAD Files</source>
       <translation>OpenSCAD-filer</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="443"/>
+      <location filename="../../OpenSCADCommands.py" line="444"/>
       <source>Save file</source>
       <translation>Spara fil</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="457"/>
-      <location filename="../../OpenSCADCommands.py" line="486"/>
+      <location filename="../../OpenSCADCommands.py" line="458"/>
+      <location filename="../../OpenSCADCommands.py" line="487"/>
       <source>Perform</source>
       <translation>Utför</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="483"/>
-      <location filename="../../OpenSCADCommands.py" line="487"/>
+      <location filename="../../OpenSCADCommands.py" line="484"/>
+      <location filename="../../OpenSCADCommands.py" line="488"/>
       <source>Mesh Boolean</source>
       <translation>Boolesk nätoperation</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="488"/>
+      <location filename="../../OpenSCADCommands.py" line="489"/>
       <source>Minkowski sum</source>
       <translation>Minkowski-summa</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADUtils.py" line="650"/>
+      <location filename="../../OpenSCADUtils.py" line="649"/>
       <source>OpenSCAD file contains both 2D and 3D shapes. That is not supported in this importer, all shapes must have the same dimensionality.</source>
       <translation>OpenSCAD-filen innehåller både 2D- och 3D-former. Detta stöds inte vid importen; alla former måste ha samma dimensionalitet.</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADUtils.py" line="661"/>
+      <location filename="../../OpenSCADUtils.py" line="660"/>
       <source>Error: either all shapes must be 2D or all shapes must be 3D</source>
       <translation>Fel: antingen måste alla former vara 2D eller så måste alla former vara 3D</translation>
     </message>
@@ -399,12 +399,12 @@
   <context>
     <name>OpenSCAD_Hull</name>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="567"/>
+      <location filename="../../OpenSCADCommands.py" line="568"/>
       <source>Hull</source>
       <translation>Konvext hölje</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="570"/>
+      <location filename="../../OpenSCADCommands.py" line="571"/>
       <source>Creates a hull</source>
       <translation>Skapar ett konvext hölje</translation>
     </message>
@@ -477,12 +477,12 @@
   <context>
     <name>OpenSCAD_AddOpenSCADElement</name>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="531"/>
+      <location filename="../../OpenSCADCommands.py" line="532"/>
       <source>Add OpenSCAD Element</source>
       <translation>Lägg till OpenSCAD-element</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="535"/>
+      <location filename="../../OpenSCADCommands.py" line="536"/>
       <source>Adds an OpenSCAD element based on entered OpenSCAD code using the OpenSCAD binary</source>
       <translation>Lägger till ett OpenSCAD-element baserat på inmatad OpenSCAD-kod med hjälp av OpenSCAD-binärfilen</translation>
     </message>
@@ -490,12 +490,12 @@
   <context>
     <name>OpenSCAD_MeshBoolean</name>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="546"/>
+      <location filename="../../OpenSCADCommands.py" line="547"/>
       <source>Mesh Boolean</source>
       <translation>Boolesk nätoperation</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="550"/>
+      <location filename="../../OpenSCADCommands.py" line="551"/>
       <source>Performs a boolean operation using the OpenSCAD binary</source>
       <translation>Utför en boolesk operation med hjälp av OpenSCAD-binärfilen</translation>
     </message>
@@ -503,12 +503,12 @@
   <context>
     <name>OpenSCAD_Minkowski</name>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="587"/>
+      <location filename="../../OpenSCADCommands.py" line="588"/>
       <source>Minkowski Sum</source>
       <translation>Minkowski-summa</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="590"/>
+      <location filename="../../OpenSCADCommands.py" line="591"/>
       <source>Creates a Minkowski sum</source>
       <translation>Skapar en Minkowski-summa</translation>
     </message>

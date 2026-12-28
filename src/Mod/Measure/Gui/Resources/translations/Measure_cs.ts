@@ -67,7 +67,7 @@
     <message>
       <location filename="../../QuickMeasure.cpp" line="226"/>
       <source>Nominal distance: %1, Axis distance: %2</source>
-      <translation type="unfinished">Nominal distance: %1, Axis distance: %2</translation>
+      <translation>Minimální vzdálenost: %1, Vzdálenost osy: %2</translation>
     </message>
     <message>
       <location filename="../../QuickMeasure.cpp" line="233"/>
@@ -552,7 +552,7 @@
     <message>
       <location filename="../../../App/AppMeasure.cpp" line="185"/>
       <source>Geometric Center</source>
-      <translation type="unfinished">Geometric Center</translation>
+      <translation>Geometrické centrum</translation>
     </message>
   </context>
 </TS>

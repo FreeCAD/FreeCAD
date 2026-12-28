@@ -132,61 +132,66 @@
     </message>
     <message>
       <location filename="../../DlgDisplayProperties.ui" line="55"/>
-      <source>Document window</source>
-      <translation>Прозор документа</translation>
+      <source>Display mode</source>
+      <translation>Режим приказа</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="87"/>
-      <source>Plot mode</source>
-      <translation>Режим исцртавања</translation>
-    </message>
-    <message>
-      <location filename="../../DlgDisplayProperties.ui" line="106"/>
+      <location filename="../../DlgDisplayProperties.ui" line="70"/>
       <source>Display</source>
       <translation>Приказ</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="144"/>
+      <location filename="../../DlgDisplayProperties.ui" line="108"/>
       <source>Point size</source>
       <translation>Величина тачке</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="199"/>
+      <location filename="../../DlgDisplayProperties.ui" line="163"/>
       <source>Line width</source>
       <translation>Ширина линије</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="237"/>
+      <location filename="../../DlgDisplayProperties.ui" line="201"/>
       <source>Transparency</source>
       <translation>Провидност</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="289"/>
+      <location filename="../../DlgDisplayProperties.ui" line="253"/>
       <source>Line transparency</source>
       <translation>Провидност линије</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="365"/>
+      <location filename="../../DlgDisplayProperties.ui" line="329"/>
       <source>Color plot</source>
       <translation>Боја исцртавања</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="372"/>
+      <location filename="../../DlgDisplayProperties.ui" line="336"/>
       <source>Custom appearance</source>
       <translation>Сопствени изглед</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="382"/>
+      <location filename="../../DlgDisplayProperties.ui" line="346"/>
       <source>Point color</source>
       <translation>Боја тачке</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="389"/>
+      <location filename="../../DlgDisplayProperties.ui" line="353"/>
       <source>Line color</source>
       <translation>Боја линије</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="338"/>
+      <location filename="../../DlgDisplayProperties.ui" line="360"/>
+      <source>Color Plot</source>
+      <translation type="unfinished">Color Plot</translation>
+    </message>
+    <message>
+      <location filename="../../DlgDisplayProperties.ui" line="370"/>
+      <source>Appearance</source>
+      <translation>Изглед</translation>
+    </message>
+    <message>
+      <location filename="../../DlgDisplayProperties.ui" line="302"/>
       <source>Material</source>
       <translation>Материјал</translation>
     </message>
@@ -1195,15 +1200,15 @@ If unchecked, they will be sorted by their name.</source>
       <translation>У супротном, све промене ће бити изгубљене.</translation>
     </message>
     <message>
-      <location filename="../../Array2D.cpp" line="170"/>
       <location filename="../../MaterialSave.cpp" line="568"/>
       <location filename="../../ListEdit.cpp" line="142"/>
+      <location filename="../../Array2D.cpp" line="170"/>
       <source>Confirm Delete</source>
       <translation>Потврди брисање</translation>
     </message>
     <message>
-      <location filename="../../Array2D.cpp" line="172"/>
       <location filename="../../ListEdit.cpp" line="144"/>
+      <location filename="../../Array2D.cpp" line="172"/>
       <source>Delete the row?</source>
       <translation>Обриши ред?</translation>
     </message>
@@ -1424,17 +1429,17 @@ If unchecked, they will be sorted by their name.</source>
   <context>
     <name>MatGui::DlgDisplayPropertiesImp</name>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="180"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="179"/>
       <source>Basic appearance</source>
       <translation>Основни изглед</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="185"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="184"/>
       <source>Texture appearance</source>
       <translation>Изглед текстуре</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="190"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="189"/>
       <source>All materials</source>
       <translation>Сви материјали</translation>
     </message>

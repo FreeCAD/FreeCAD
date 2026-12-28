@@ -29,8 +29,8 @@
       <translation>Nový</translation>
     </message>
     <message>
-      <location filename="../ui/dialogLayers.ui" line="36"/>
       <location filename="../ui/dialog_AnnotationStyleEditor.ui" line="113"/>
+      <location filename="../ui/dialogLayers.ui" line="36"/>
       <source>Delete</source>
       <translation>Odstrániť</translation>
     </message>
@@ -1085,10 +1085,10 @@ sa presunie do stredu pohľadu.</translation>
       <translation>Hrúbka čiary</translation>
     </message>
     <message>
-      <location filename="../ui/TaskSelectPlane.ui" line="253"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="174"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="202"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="408"/>
+      <location filename="../ui/TaskSelectPlane.ui" line="253"/>
       <source> px</source>
       <translation> px</translation>
     </message>
@@ -1450,9 +1450,9 @@ Toto nastavenie mení vlastnosť Posun.</translation>
       <translation>Predvolená pracovná rovina</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-dxf.ui" line="20"/>
       <location filename="../ui/preferences-draft.ui" line="14"/>
       <location filename="../ui/preferences-draft.ui" line="20"/>
+      <location filename="../ui/preferences-dxf.ui" line="20"/>
       <source>General</source>
       <translation>Všeobecné</translation>
     </message>
@@ -1736,7 +1736,6 @@ definície vzorov pridávané k štandardným vzorom</translation>
       <translation>Veľkosť písma</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-dxf.ui" line="557"/>
       <location filename="../ui/preferences-drafttexts.ui" line="130"/>
       <location filename="../ui/preferences-drafttexts.ui" line="335"/>
       <location filename="../ui/preferences-drafttexts.ui" line="423"/>
@@ -1744,6 +1743,7 @@ definície vzorov pridávané k štandardným vzorom</translation>
       <location filename="../ui/preferences-drafttexts.ui" line="653"/>
       <location filename="../ui/preferences-drafttexts.ui" line="682"/>
       <location filename="../ui/preferences-drafttexts.ui" line="711"/>
+      <location filename="../ui/preferences-dxf.ui" line="557"/>
       <source>mm</source>
       <translation>mm</translation>
     </message>
@@ -2159,8 +2159,8 @@ Táto hodnota určuje najväčšiu dĺžku úsečky.</translation>
       <translation>OCA</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-oca.ui" line="26"/>
       <location filename="../ui/preferences-svg.ui" line="26"/>
+      <location filename="../ui/preferences-oca.ui" line="26"/>
       <source>Import Options</source>
       <translation>Možnosti importu</translation>
     </message>
@@ -2471,8 +2471,8 @@ Sketchera namiesto objektov Draftu alebo Part. Toto má prednosť pred nastaven�
       <translation>Vytvoriť Náčrty</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-dxf.ui" line="504"/>
       <location filename="../ui/preferences-svg.ui" line="242"/>
+      <location filename="../ui/preferences-dxf.ui" line="504"/>
       <source>Export Options</source>
       <translation>Možnosti exportu</translation>
     </message>
@@ -2753,8 +2753,8 @@ alebo modrou farbou, ak zodpovedajú osi X, Y alebo Z globálneho súradnicovéh
       <translation>Určuje, ako FreeCAD prevádza súbory DWG na DXF. Pri voľbe "Automaticky" sa FreeCAD pokúsi nájsť prevodník v uvedenom poradí. Ak žiadny nenájde, vyberte konkrétny prevodník a nižšie zadajte jeho cestu. Pre LibreDWG vyberte "dwg2dxf", pre prevodník ODA "ODAFileConverter" a pre profesionálnu verziu QCAD "dwg2dwg".</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-dwg.ui" line="51"/>
       <location filename="../ui/preferences-draft.ui" line="89"/>
+      <location filename="../ui/preferences-dwg.ui" line="51"/>
       <source>Automatic</source>
       <translation>Automaticky</translation>
     </message>
@@ -3089,9 +3089,9 @@ alebo modrou farbou, ak zodpovedajú osi X, Y alebo Z globálneho súradnicovéh
     </message>
     <message>
       <location filename="../../DraftGui.py" line="834"/>
-      <location filename="../../draftguitools/gui_move.py" line="221"/>
-      <location filename="../../draftguitools/gui_scale.py" line="229"/>
       <location filename="../../draftguitools/gui_rotate.py" line="292"/>
+      <location filename="../../draftguitools/gui_scale.py" line="229"/>
+      <location filename="../../draftguitools/gui_move.py" line="221"/>
       <source>Copy</source>
       <translation>Kopírovať</translation>
     </message>
@@ -3159,22 +3159,22 @@ alebo modrou farbou, ak zodpovedajú osi X, Y alebo Z globálneho súradnicovéh
     <message>
       <location filename="../../WorkingPlane.py" line="941"/>
       <source>Object without Part.Shape geometry:'{0}'</source>
-      <translation type="unfinished">Object without Part.Shape geometry:'{0}'</translation>
+      <translation>Objekt bez geometrie Part.Shape:'{0}'</translation>
     </message>
     <message>
       <location filename="../../WorkingPlane.py" line="949"/>
       <source>Object with null Part.Shape geometry:'{0}'</source>
-      <translation type="unfinished">Object with null Part.Shape geometry:'{0}'</translation>
+      <translation>Objekt s nulovou geometriou Part.Shape:'{0}'</translation>
     </message>
     <message>
       <location filename="../../WorkingPlane.py" line="965"/>
       <source>'{0}' object is not planar</source>
-      <translation type="unfinished">'{0}' object is not planar</translation>
+      <translation>Objekt '{0}' nie je rovinný</translation>
     </message>
     <message>
       <location filename="../../WorkingPlane.py" line="976"/>
       <source>{0} and {1} are not coplanar</source>
-      <translation type="unfinished">{0} and {1} are not coplanar</translation>
+      <translation>{0} a {1} neležia v jednej rovine</translation>
     </message>
     <message>
       <location filename="../../WorkingPlane.py" line="1816"/>
@@ -3657,29 +3657,29 @@ alebo ho uložiť v staršej verzii DWG.</translation>
       <translation>Zadajte vlastnú mierku anotácií vo formáte x:x, x=x</translation>
     </message>
     <message>
-      <location filename="../../draftutils/gui_utils.py" line="944"/>
-      <location filename="../../draftutils/utils.py" line="1135"/>
-      <location filename="../../draftutils/groups.py" line="101"/>
-      <location filename="../../draftfunctions/cut.py" line="60"/>
-      <location filename="../../draftmake/make_layer.py" line="57"/>
-      <location filename="../../draftmake/make_layer.py" line="150"/>
-      <location filename="../../draftmake/make_label.py" line="202"/>
+      <location filename="../../draftmake/make_text.py" line="95"/>
+      <location filename="../../draftmake/make_text.py" line="181"/>
       <location filename="../../draftmake/make_patharray.py" line="179"/>
       <location filename="../../draftmake/make_patharray.py" line="339"/>
-      <location filename="../../draftmake/make_array.py" line="85"/>
       <location filename="../../draftmake/make_pointarray.py" line="92"/>
+      <location filename="../../draftmake/make_array.py" line="85"/>
+      <location filename="../../draftmake/make_layer.py" line="57"/>
+      <location filename="../../draftmake/make_layer.py" line="150"/>
       <location filename="../../draftmake/make_dimension.py" line="267"/>
       <location filename="../../draftmake/make_dimension.py" line="356"/>
       <location filename="../../draftmake/make_dimension.py" line="484"/>
       <location filename="../../draftmake/make_dimension.py" line="605"/>
-      <location filename="../../draftmake/make_text.py" line="95"/>
-      <location filename="../../draftmake/make_text.py" line="181"/>
+      <location filename="../../draftmake/make_label.py" line="202"/>
+      <location filename="../../draftutils/groups.py" line="101"/>
+      <location filename="../../draftutils/utils.py" line="1135"/>
+      <location filename="../../draftutils/gui_utils.py" line="944"/>
+      <location filename="../../draftfunctions/cut.py" line="60"/>
       <source>No active document. Aborting.</source>
       <translation>Žiadny aktívny dokument. Operácia sa preruší.</translation>
     </message>
     <message>
-      <location filename="../../draftutils/gui_utils.py" line="952"/>
       <location filename="../../draftutils/groups.py" line="137"/>
+      <location filename="../../draftutils/gui_utils.py" line="952"/>
       <source>Wrong input: object {} not in document.</source>
       <translation>Nesprávny vstup: objekt {} nie je v dokumente.</translation>
     </message>
@@ -3832,9 +3832,9 @@ alebo ho uložiť v staršej verzii DWG.</translation>
       <translation>%1 vybrať bod textu</translation>
     </message>
     <message>
+      <location filename="../../draftguitools/gui_rectangles.py" line="71"/>
       <location filename="../../draftguitools/gui_lines.py" line="95"/>
       <location filename="../../draftguitools/gui_dimensions.py" line="122"/>
-      <location filename="../../draftguitools/gui_rectangles.py" line="71"/>
       <location filename="../../draftguitools/gui_ellipses.py" line="77"/>
       <source>Pick first point</source>
       <translation>Vybrať prvý bod</translation>
@@ -3880,10 +3880,10 @@ alebo ho uložiť v staršej verzii DWG.</translation>
       <location filename="../../draftguitools/gui_lines.py" line="266"/>
       <location filename="../../draftguitools/gui_lines.py" line="274"/>
       <location filename="../../draftguitools/gui_lines.py" line="285"/>
-      <location filename="../../draftguitools/gui_beziers.py" line="158"/>
-      <location filename="../../draftguitools/gui_beziers.py" line="161"/>
       <location filename="../../draftguitools/gui_splines.py" line="153"/>
       <location filename="../../draftguitools/gui_splines.py" line="158"/>
+      <location filename="../../draftguitools/gui_beziers.py" line="158"/>
+      <location filename="../../draftguitools/gui_beziers.py" line="161"/>
       <source>Pick next point</source>
       <translation>Vyberte ďalší bod</translation>
     </message>
@@ -3960,18 +3960,6 @@ alebo ho uložiť v staršej verzii DWG.</translation>
       <translation>Vyber konečný bod</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_move.py" line="195"/>
-      <location filename="../../draftguitools/gui_scale.py" line="126"/>
-      <location filename="../../draftguitools/gui_rotate.py" line="245"/>
-      <source>No valid subelements selected</source>
-      <translation>Nie sú vybrané žiadne platné podprvky</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_move.py" line="223"/>
-      <source>Move</source>
-      <translation>Presunúť</translation>
-    </message>
-    <message>
       <location filename="../../draftguitools/gui_move.py" line="255"/>
       <source>%1 pick start point</source>
       <translation>%1 vybrať začiatočný bod</translation>
@@ -3980,6 +3968,18 @@ alebo ho uložiť v staršej verzii DWG.</translation>
       <location filename="../../draftguitools/gui_move.py" line="259"/>
       <source>%1 pick end point</source>
       <translation>%1 vybrať koncový bod</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_rotate.py" line="245"/>
+      <location filename="../../draftguitools/gui_scale.py" line="126"/>
+      <location filename="../../draftguitools/gui_move.py" line="195"/>
+      <source>No valid subelements selected</source>
+      <translation>Nie sú vybrané žiadne platné podprvky</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_move.py" line="223"/>
+      <source>Move</source>
+      <translation>Presunúť</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_polygons.py" line="90"/>
@@ -4148,8 +4148,8 @@ alebo ho uložiť v staršej verzii DWG.</translation>
       <translation>Vytvoriť oblúk z 3 bodov</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_lines.py" line="318"/>
       <location filename="../../draftguitools/gui_rectangles.py" line="219"/>
+      <location filename="../../draftguitools/gui_lines.py" line="318"/>
       <location filename="../../draftguitools/gui_ellipses.py" line="222"/>
       <location filename="../../draftguitools/gui_arcs.py" line="658"/>
       <source>%1 pick first point</source>
@@ -4410,21 +4410,21 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Žiadny nový výber. Vyberte neprázdne skupiny alebo objekty v skupinách.</translation>
     </message>
     <message>
+      <location filename="../../draftguitools/gui_layers.py" line="167"/>
       <location filename="../../draftguitools/gui_groups.py" line="279"/>
       <location filename="../../draftguitools/gui_groups.py" line="317"/>
-      <location filename="../../draftguitools/gui_layers.py" line="167"/>
       <source>New Layer</source>
       <translation>Nová Vrstva</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_groups.py" line="318"/>
       <location filename="../../draftguitools/gui_layers.py" line="168"/>
+      <location filename="../../draftguitools/gui_groups.py" line="318"/>
       <source>Layer name</source>
       <translation>Nazvi vrstvu</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_groups.py" line="319"/>
       <location filename="../../draftguitools/gui_layers.py" line="169"/>
+      <location filename="../../draftguitools/gui_groups.py" line="319"/>
       <source>Layer</source>
       <comment>Object label</comment>
       <translation>Vrstva</translation>
@@ -4538,6 +4538,12 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Nástroj na orezanie a predĺženie nepodporuje tento typ objektu</translation>
     </message>
     <message>
+      <location filename="../../draftguitools/gui_trimex.py" line="200"/>
+      <location filename="../../draftguitools/gui_trimex.py" line="741"/>
+      <source>Select a single face to extrude</source>
+      <translation>Vyberte jednu plochu na vysunutie</translation>
+    </message>
+    <message>
       <location filename="../../draftguitools/gui_trimex.py" line="607"/>
       <source>Unable to trim these objects, only Draft wires and arcs are supported</source>
       <translation>Tieto objekty sa nedajú orezať. Podporované sú iba obrysy a oblúky Draftu</translation>
@@ -4551,43 +4557,6 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <location filename="../../draftguitools/gui_trimex.py" line="630"/>
       <source>Too many intersection points</source>
       <translation>Príliš veľa priesečníkov</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_offset.py" line="92"/>
-      <source>Offset only works on one object at a time</source>
-      <translation>Odsadenie funguje iba s jedným objektom naraz</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_offset.py" line="132"/>
-      <source>Offset of Bézier curves is currently not supported</source>
-      <translation>Odsadenie Bézierových kriviek zatiaľ nie je podporované</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_offset.py" line="337"/>
-      <source>%1 pick distance</source>
-      <translation>%1 vybrať vzdialenosť</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_trimex.py" line="190"/>
-      <location filename="../../draftguitools/gui_offset.py" line="152"/>
-      <source>Pick distance</source>
-      <translation>Vyberte vzdialenosť</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_trimex.py" line="200"/>
-      <location filename="../../draftguitools/gui_trimex.py" line="741"/>
-      <source>Select a single face to extrude</source>
-      <translation>Vyberte jednu plochu na vysunutie</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_trimex.py" line="305"/>
-      <source>Offset angle</source>
-      <translation>Uhol odsadenia</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_trimex.py" line="610"/>
-      <source>Unable to trim these objects, too many wires</source>
-      <translation>Tieto objekty sa nedajú orezať, obsahujú príliš veľa obrysov</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="703"/>
@@ -4623,6 +4592,37 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <location filename="../../draftguitools/gui_trimex.py" line="732"/>
       <source>Select a face to extrude</source>
       <translation>Vyberte plochu na vysunutie</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_offset.py" line="92"/>
+      <source>Offset only works on one object at a time</source>
+      <translation>Odsadenie funguje iba s jedným objektom naraz</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_offset.py" line="132"/>
+      <source>Offset of Bézier curves is currently not supported</source>
+      <translation>Odsadenie Bézierových kriviek zatiaľ nie je podporované</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_offset.py" line="152"/>
+      <location filename="../../draftguitools/gui_trimex.py" line="190"/>
+      <source>Pick distance</source>
+      <translation>Vyberte vzdialenosť</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_offset.py" line="337"/>
+      <source>%1 pick distance</source>
+      <translation>%1 vybrať vzdialenosť</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_trimex.py" line="305"/>
+      <source>Offset angle</source>
+      <translation>Uhol odsadenia</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_trimex.py" line="610"/>
+      <source>Unable to trim these objects, too many wires</source>
+      <translation>Tieto objekty sa nedajú orezať, obsahujú príliš veľa obrysov</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_splines.py" line="75"/>
@@ -4755,7 +4755,7 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="818"/>
       <source>Cannot change knot belonging to pole {0}</source>
-      <translation type="unfinished">Cannot change knot belonging to pole {0}</translation>
+      <translation>Nie je možné zmeniť uzol patriaci k riadiacemu bodu {0}</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="832"/>
@@ -5044,8 +5044,8 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Objekty bez tvaru nemožno klonovať, preto sa preskočia</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_downgrade.py" line="76"/>
       <location filename="../../draftguitools/gui_upgrade.py" line="76"/>
+      <location filename="../../draftguitools/gui_downgrade.py" line="76"/>
       <source>Select an object to upgrade</source>
       <translation>Vyberte objekt na zlúčenie</translation>
     </message>
@@ -5085,12 +5085,12 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Rozložiť</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_orthoarray.py" line="232"/>
-      <location filename="../../drafttaskpanels/task_orthoarray.py" line="403"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="197"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="361"/>
       <location filename="../../drafttaskpanels/task_polararray.py" line="182"/>
       <location filename="../../drafttaskpanels/task_polararray.py" line="338"/>
+      <location filename="../../drafttaskpanels/task_orthoarray.py" line="232"/>
+      <location filename="../../drafttaskpanels/task_orthoarray.py" line="403"/>
       <source>Object:</source>
       <translation>Objekt:</translation>
     </message>
@@ -5120,9 +5120,9 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Vytvoriť polárne pole</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_orthoarray.py" line="374"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="332"/>
       <location filename="../../drafttaskpanels/task_polararray.py" line="309"/>
+      <location filename="../../drafttaskpanels/task_orthoarray.py" line="374"/>
       <source>Fuse:</source>
       <translation>Zlúčiť:</translation>
     </message>
@@ -5168,8 +5168,8 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Vytvoriť pravouhlé pole</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_orthoarray.py" line="387"/>
       <location filename="../../drafttaskpanels/task_polararray.py" line="322"/>
+      <location filename="../../drafttaskpanels/task_orthoarray.py" line="387"/>
       <source>Create link array:</source>
       <translation>Vytvoriť pole prepojených kópií:</translation>
     </message>
@@ -5267,9 +5267,9 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Kruhové pole</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_orthoarray.py" line="220"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="185"/>
       <location filename="../../drafttaskpanels/task_polararray.py" line="174"/>
+      <location filename="../../drafttaskpanels/task_orthoarray.py" line="220"/>
       <source>At least 1 element must be selected</source>
       <translation>Musí byť vybraný aspoň 1 prvok</translation>
     </message>
@@ -5279,9 +5279,9 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Počet vrstiev musí byť aspoň 2</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_orthoarray.py" line="231"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="196"/>
       <location filename="../../drafttaskpanels/task_polararray.py" line="181"/>
+      <location filename="../../drafttaskpanels/task_orthoarray.py" line="231"/>
       <source>Selection is not suitable for array</source>
       <translation>Výber nie je vhodný na vytvorenie poľa</translation>
     </message>
@@ -5415,12 +5415,12 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
     <message>
       <location filename="../../draftmake/make_sketch.py" line="224"/>
       <source>Cannot delete object {0} with dependency</source>
-      <translation type="unfinished">Cannot delete object {0} with dependency</translation>
+      <translation>Nie je možné vymazať objekt {0} so závislosťou</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_sketch.py" line="243"/>
       <source>Failed to delete object {0}: {1}</source>
-      <translation type="unfinished">Failed to delete object {0}: {1}</translation>
+      <translation>Nepodarilo sa vymazať objekt {0}: {1}</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_arc_3points.py" line="91"/>
@@ -5459,12 +5459,12 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Nedá sa vytvoriť tvar:</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_circulararray.py" line="135"/>
+      <location filename="../../draftmake/make_polararray.py" line="111"/>
+      <location filename="../../draftmake/make_orthoarray.py" line="149"/>
       <location filename="../../draftmake/make_patharray.py" line="184"/>
       <location filename="../../draftmake/make_patharray.py" line="344"/>
-      <location filename="../../draftmake/make_polararray.py" line="111"/>
       <location filename="../../draftmake/make_pointarray.py" line="97"/>
-      <location filename="../../draftmake/make_orthoarray.py" line="149"/>
+      <location filename="../../draftmake/make_circulararray.py" line="135"/>
       <source>Wrong input: base_object not in document.</source>
       <translation>Nesprávny vstup: base_object nie je v dokumente.</translation>
     </message>
@@ -5475,24 +5475,22 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Nesprávny vstup: path_object nie je v dokumente.</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_layer.py" line="189"/>
-      <location filename="../../draftmake/make_label.py" line="318"/>
+      <location filename="../../draftmake/make_polararray.py" line="123"/>
+      <location filename="../../draftmake/make_orthoarray.py" line="139"/>
       <location filename="../../draftmake/make_patharray.py" line="195"/>
       <location filename="../../draftmake/make_patharray.py" line="266"/>
       <location filename="../../draftmake/make_patharray.py" line="273"/>
       <location filename="../../draftmake/make_patharray.py" line="354"/>
-      <location filename="../../draftmake/make_polararray.py" line="123"/>
-      <location filename="../../draftmake/make_orthoarray.py" line="139"/>
+      <location filename="../../draftmake/make_layer.py" line="189"/>
+      <location filename="../../draftmake/make_label.py" line="318"/>
       <source>Wrong input: must be a number.</source>
       <translation>Nesprávny vstup: očakáva sa číslo.</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_circulararray.py" line="165"/>
-      <location filename="../../draftmake/make_label.py" line="210"/>
+      <location filename="../../draftmake/make_polararray.py" line="135"/>
       <location filename="../../draftmake/make_patharray.py" line="202"/>
       <location filename="../../draftmake/make_patharray.py" line="253"/>
       <location filename="../../draftmake/make_patharray.py" line="260"/>
-      <location filename="../../draftmake/make_polararray.py" line="135"/>
       <location filename="../../draftmake/make_dimension.py" line="273"/>
       <location filename="../../draftmake/make_dimension.py" line="279"/>
       <location filename="../../draftmake/make_dimension.py" line="286"/>
@@ -5502,6 +5500,8 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <location filename="../../draftmake/make_dimension.py" line="611"/>
       <location filename="../../draftmake/make_dimension.py" line="636"/>
       <location filename="../../draftmake/make_dimension.py" line="643"/>
+      <location filename="../../draftmake/make_circulararray.py" line="165"/>
+      <location filename="../../draftmake/make_label.py" line="210"/>
       <source>Wrong input: must be a vector.</source>
       <translation>Nesprávny vstup: očakáva sa vektor.</translation>
     </message>
@@ -5528,9 +5528,9 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Vstup: jedna hodnota sa rozšírila na vektor.</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_circulararray.py" line="153"/>
       <location filename="../../draftmake/make_polararray.py" line="117"/>
       <location filename="../../draftmake/make_orthoarray.py" line="113"/>
+      <location filename="../../draftmake/make_circulararray.py" line="153"/>
       <source>Wrong input: must be an integer number.</source>
       <translation>Nesprávny vstup: očakáva sa celé číslo.</translation>
     </message>
@@ -5542,9 +5542,9 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Vstup: počet prvkov musí byť aspoň 1. Nastavil sa na 1.</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_label.py" line="218"/>
-      <location filename="../../draftmake/make_pointarray.py" line="119"/>
       <location filename="../../draftmake/make_text.py" line="113"/>
+      <location filename="../../draftmake/make_pointarray.py" line="119"/>
+      <location filename="../../draftmake/make_label.py" line="218"/>
       <source>Wrong input: must be a placement, a vector, or a rotation.</source>
       <translation>Nesprávny vstup: očakáva sa umiestnenie, vektor alebo otočenie.</translation>
     </message>
@@ -5579,10 +5579,10 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
       <translation>Nesprávny vstup: label_type musí byť jedna z nasledujúcich hodnôt:</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_label.py" line="286"/>
-      <location filename="../../draftmake/make_label.py" line="290"/>
       <location filename="../../draftmake/make_text.py" line="101"/>
       <location filename="../../draftmake/make_text.py" line="105"/>
+      <location filename="../../draftmake/make_label.py" line="286"/>
+      <location filename="../../draftmake/make_label.py" line="290"/>
       <source>Wrong input: must be a list of strings or a single string.</source>
       <translation>Nesprávny vstup: očakáva sa zoznam reťazcov alebo jeden reťazec.</translation>
     </message>
@@ -5730,14 +5730,14 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
     <message>
       <location filename="../../draftviewproviders/view_draft_annotation.py" line="284"/>
       <location filename="../../draftviewproviders/view_base.py" line="470"/>
-      <location filename="../../draftviewproviders/view_hatch.py" line="87"/>
       <location filename="../../draftviewproviders/view_clone.py" line="71"/>
+      <location filename="../../draftviewproviders/view_hatch.py" line="87"/>
       <source>Edit</source>
       <translation>Upraviť</translation>
     </message>
     <message>
-      <location filename="../../draftviewproviders/view_wire.py" line="208"/>
       <location filename="../../draftviewproviders/view_base.py" line="475"/>
+      <location filename="../../draftviewproviders/view_wire.py" line="208"/>
       <source>Flatten</source>
       <translation>Sploštiť</translation>
     </message>
@@ -5839,7 +5839,7 @@ Výsledný uhol je súčet základného uhla a tejto hodnoty.</translation>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="569"/>
       <source>Found several objects: creating a {0}</source>
-      <translation type="unfinished">Found several objects: creating a {0}</translation>
+      <translation>Našlo sa viacero objektov: vytvára sa {0}</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="582"/>
@@ -6187,16 +6187,16 @@ Ak chcete FreeCADu povoliť stiahnutie knižníc, vyberte Áno.</translation>
       <translation>Žiadne platné plochy na šrafovanie</translation>
     </message>
     <message>
+      <location filename="../../draftviewproviders/view_wpproxy.py" line="97"/>
+      <source>Save Camera View</source>
+      <translation>Uložiť pohľad kamery</translation>
+    </message>
+    <message>
       <location filename="../../drafttests/test_lines_gui.py" line="56"/>
       <location filename="../../drafttests/test_lines_gui.py" line="94"/>
       <location filename="../../draftguitools/gui_lines.py" line="246"/>
       <source>Point identical to previous point</source>
       <translation>Bod sa zhoduje s predchádzajúcim bodom</translation>
-    </message>
-    <message>
-      <location filename="../../draftviewproviders/view_wpproxy.py" line="97"/>
-      <source>Save Camera View</source>
-      <translation>Uložiť pohľad kamery</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_field_locks.py" line="90"/>
@@ -6306,16 +6306,16 @@ Ak chcete FreeCADu povoliť stiahnutie knižníc, vyberte Áno.</translation>
       <translation>Sklon</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_orthoarray.py" line="154"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="134"/>
       <location filename="../../drafttaskpanels/task_polararray.py" line="130"/>
+      <location filename="../../drafttaskpanels/task_orthoarray.py" line="154"/>
       <source>True</source>
       <translation>Áno</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_orthoarray.py" line="156"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="138"/>
       <location filename="../../drafttaskpanels/task_polararray.py" line="134"/>
+      <location filename="../../drafttaskpanels/task_orthoarray.py" line="156"/>
       <source>False</source>
       <translation>Nie</translation>
     </message>
@@ -7107,20 +7107,20 @@ nastavte True na zjednotenie alebo False na vytvorenie zloženého objektu</tran
       <translation>Polomer daného kruhu</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/ellipse.py" line="64"/>
-      <location filename="../../draftobjects/circle.py" line="61"/>
-      <location filename="../../draftobjects/rectangle.py" line="61"/>
       <location filename="../../draftobjects/polygon.py" line="67"/>
+      <location filename="../../draftobjects/ellipse.py" line="64"/>
+      <location filename="../../draftobjects/rectangle.py" line="61"/>
+      <location filename="../../draftobjects/circle.py" line="61"/>
       <source>Create a face</source>
       <translation>Vytvoriť plochu</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/bezcurve.py" line="66"/>
-      <location filename="../../draftobjects/wire.py" line="90"/>
-      <location filename="../../draftobjects/circle.py" line="64"/>
-      <location filename="../../draftobjects/rectangle.py" line="70"/>
-      <location filename="../../draftobjects/bspline.py" line="57"/>
       <location filename="../../draftobjects/polygon.py" line="70"/>
+      <location filename="../../draftobjects/bezcurve.py" line="66"/>
+      <location filename="../../draftobjects/bspline.py" line="57"/>
+      <location filename="../../draftobjects/rectangle.py" line="70"/>
+      <location filename="../../draftobjects/circle.py" line="64"/>
+      <location filename="../../draftobjects/wire.py" line="90"/>
       <source>The area of this object</source>
       <translation>Plocha tohto objektu</translation>
     </message>
@@ -7145,16 +7145,16 @@ nastavte True na zjednotenie alebo False na vytvorenie zloženého objektu</tran
       <translation>Spôsob vytvorenia mnohouholníka z riadiacej kružnice</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/wire.py" line="78"/>
-      <location filename="../../draftobjects/rectangle.py" line="55"/>
       <location filename="../../draftobjects/polygon.py" line="61"/>
+      <location filename="../../draftobjects/rectangle.py" line="55"/>
+      <location filename="../../draftobjects/wire.py" line="78"/>
       <source>Radius to use to fillet the corners</source>
       <translation>Polomer zaoblenia rohov</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/wire.py" line="81"/>
-      <location filename="../../draftobjects/rectangle.py" line="58"/>
       <location filename="../../draftobjects/polygon.py" line="64"/>
+      <location filename="../../draftobjects/rectangle.py" line="58"/>
+      <location filename="../../draftobjects/wire.py" line="81"/>
       <source>Size of the chamfer to give to the corners</source>
       <translation>Veľkosť skosenia rohov</translation>
     </message>
@@ -7164,8 +7164,8 @@ nastavte True na zjednotenie alebo False na vytvorenie zloženého objektu</tran
       <translation>Základný objekt, ktorý sa bude kopírovať.</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/pathtwistedarray.py" line="108"/>
       <location filename="../../draftobjects/patharray.py" line="228"/>
+      <location filename="../../draftobjects/pathtwistedarray.py" line="108"/>
       <source>The object along which the copies will be distributed. It must contain 'Edges'.</source>
       <translation>Objekt, pozdĺž ktorého sa rozmiestnia kópie. Musí obsahovať 'Hrany'.</translation>
     </message>
@@ -7181,17 +7181,17 @@ nastavte True na zjednotenie alebo False na vytvorenie zloženého objektu</tran
     </message>
     <message>
       <location filename="../../draftobjects/pointarray.py" line="112"/>
-      <location filename="../../draftobjects/pathtwistedarray.py" line="150"/>
       <location filename="../../draftobjects/array.py" line="325"/>
       <location filename="../../draftobjects/patharray.py" line="262"/>
+      <location filename="../../draftobjects/pathtwistedarray.py" line="150"/>
       <source>Show the individual array elements (only for Link arrays)</source>
       <translation>Zobrazí jednotlivé prvky poľa (iba pre polia prepojených kópií)</translation>
     </message>
     <message>
       <location filename="../../draftobjects/pointarray.py" line="118"/>
-      <location filename="../../draftobjects/pathtwistedarray.py" line="159"/>
       <location filename="../../draftobjects/array.py" line="148"/>
       <location filename="../../draftobjects/patharray.py" line="269"/>
+      <location filename="../../draftobjects/pathtwistedarray.py" line="159"/>
       <source>The placement for each array element</source>
       <translation>Umiestnenie každého prvku poľa</translation>
     </message>
@@ -7435,9 +7435,9 @@ Inak si kópie zachovajú orientáciu pôvodného základného objektu.</transla
     </message>
     <message>
       <location filename="../../draftobjects/pointarray.py" line="86"/>
-      <location filename="../../draftobjects/pathtwistedarray.py" line="120"/>
       <location filename="../../draftobjects/array.py" line="129"/>
       <location filename="../../draftobjects/patharray.py" line="255"/>
+      <location filename="../../draftobjects/pathtwistedarray.py" line="120"/>
       <source>Specifies if the copies should be fused together if they touch each other (slower)</source>
       <translation>Určuje, či sa majú dotýkajúce sa kópie zlúčiť (pomalšie)</translation>
     </message>
@@ -8156,18 +8156,18 @@ Prázdne pole použije predvolené nastavenie systému.
 Zadaním 'arch' vynútite americký architektonický zápis</translation>
     </message>
     <message>
-      <location filename="../../draftviewproviders/view_wire.py" line="67"/>
-      <location filename="../../draftviewproviders/view_wire.py" line="80"/>
       <location filename="../../draftviewproviders/view_draft_annotation.py" line="144"/>
       <location filename="../../draftviewproviders/view_draft_annotation.py" line="159"/>
+      <location filename="../../draftviewproviders/view_wire.py" line="67"/>
+      <location filename="../../draftviewproviders/view_wire.py" line="80"/>
       <source>Arrow size</source>
       <translation>Veľkosť šípky</translation>
     </message>
     <message>
-      <location filename="../../draftviewproviders/view_wire.py" line="72"/>
-      <location filename="../../draftviewproviders/view_wire.py" line="85"/>
       <location filename="../../draftviewproviders/view_draft_annotation.py" line="149"/>
       <location filename="../../draftviewproviders/view_draft_annotation.py" line="166"/>
+      <location filename="../../draftviewproviders/view_wire.py" line="72"/>
+      <location filename="../../draftviewproviders/view_wire.py" line="85"/>
       <source>Arrow type</source>
       <translation>Typ šípky</translation>
     </message>

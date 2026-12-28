@@ -7435,12 +7435,12 @@ Zadať iný priečinok?</translation>
     <message>
       <location filename="Translator.cpp" line="278"/>
       <source>Persian</source>
-      <translation type="unfinished">Persian</translation>
+      <translation>Perzština</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="279"/>
       <source>Azerbaijani</source>
-      <translation type="unfinished">Azerbaijani</translation>
+      <translation>Azerbajdžančina</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="239"/>

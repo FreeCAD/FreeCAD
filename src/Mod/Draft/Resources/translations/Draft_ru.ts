@@ -1701,8 +1701,7 @@ This allows indicating a direction and then type a distance.</source>
       <location filename="../ui/preferences-draftvisual.ui" line="75"/>
       <source>An optional directory with custom SVG files containing
 pattern definitions to be added to the standard patterns</source>
-      <translation>Дополнительный каталог с пользовательскими файлами SVG, содержащими
-описания образцов штриховки, добавляемых к стандартным образцам</translation>
+      <translation>Необязательный каталог с пользовательскими SVG-файлами, задающими образцы штриховки для добавления к стандартному набору</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftvisual.ui" line="92"/>
