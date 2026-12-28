@@ -1674,8 +1674,11 @@ if FreeCAD.GuiUp:
 
             # Sync numeric properties directly from the widget property. Use "value" to get the
             # unit-converted float value.
-            obj.TileLength = self.sb_length.property("value")
-            obj.TileWidth = self.sb_width.property("value")
+            monolithic = self.geo_stack.currentIndex() == self.GEO_PAGE_MONOLITHIC
+            length = self.sb_length_mono if monolithic else self.sb_length
+            width = self.sb_width_mono if monolithic else self.sb_width
+            obj.TileLength = length.property("value")
+            obj.TileWidth = width.property("value")
             obj.TileThickness = self.sb_thick.property("value")
             obj.JointWidth = self.sb_joint.property("value")
             obj.Rotation = self.sb_rot.property("value")

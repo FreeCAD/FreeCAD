@@ -56,7 +56,7 @@ concurrency:
 jobs:
 
   CachesCleanup:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository_owner == 'FreeCAD' && 'incredibuild-ubuntu-latest' || 'ubuntu-latest' }}
     permissions:
       actions: write
     env:

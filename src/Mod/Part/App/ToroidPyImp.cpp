@@ -23,6 +23,7 @@
  ***************************************************************************/
 
 #include <Geom_ToroidalSurface.hxx>
+#include <gp_Torus.hxx>
 #include <Standard_Failure.hxx>
 
 
@@ -71,14 +72,14 @@ Py::Float ToroidPy::getMajorRadius() const
 
 void ToroidPy::setMajorRadius(Py::Float arg)
 {
-    try {
-        Handle(Geom_ToroidalSurface)
-            torus = Handle(Geom_ToroidalSurface)::DownCast(getGeomToroidPtr()->handle());
-        torus->SetMajorRadius((double)arg);
+    double radius = (double)arg;
+    if (radius < 0.0) {
+        throw Py::RuntimeError("Major radius must not be negative");
     }
-    catch (Standard_Failure&) {
-        throw Py::RuntimeError("Major radius must be positive and higher than minor radius");
-    }
+
+    Handle(Geom_ToroidalSurface)
+        torus = Handle(Geom_ToroidalSurface)::DownCast(getGeomToroidPtr()->handle());
+    torus->SetTorus(gp_Torus(torus->Position(), radius, torus->MinorRadius()));
 }
 
 Py::Float ToroidPy::getMinorRadius() const
@@ -90,14 +91,14 @@ Py::Float ToroidPy::getMinorRadius() const
 
 void ToroidPy::setMinorRadius(Py::Float arg)
 {
-    try {
-        Handle(Geom_ToroidalSurface)
-            torus = Handle(Geom_ToroidalSurface)::DownCast(getGeomToroidPtr()->handle());
-        torus->SetMinorRadius((double)arg);
+    double radius = (double)arg;
+    if (radius < 0.0) {
+        throw Py::RuntimeError("Minor radius must not be negative");
     }
-    catch (Standard_Failure&) {
-        throw Py::RuntimeError("Minor radius must be positive and lower than major radius");
-    }
+
+    Handle(Geom_ToroidalSurface)
+        torus = Handle(Geom_ToroidalSurface)::DownCast(getGeomToroidPtr()->handle());
+    torus->SetTorus(gp_Torus(torus->Position(), torus->MajorRadius(), radius));
 }
 
 Py::Object ToroidPy::getCenter() const

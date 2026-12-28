@@ -121,7 +121,7 @@ Model::Model(QObject* parentIn, const Gui::Document& documentIn)
     renameAction = new QAction(this);
     renameAction->setText(tr("Rename"));
     renameAction->setStatusTip(tr("Renames the object"));
-#ifndef Q_OS_MAC
+#ifndef Q_OS_MACOS
     renameAction->setShortcut(Qt::Key_F2);
 #endif
     connect(renameAction, &QAction::triggered, this, &Model::renameAcceptedSlot);

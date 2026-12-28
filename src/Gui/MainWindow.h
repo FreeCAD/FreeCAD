@@ -412,7 +412,7 @@ private Q_SLOTS:
      * \internal
      */
     void delayedStartup();
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     /**
      * \internal
      */

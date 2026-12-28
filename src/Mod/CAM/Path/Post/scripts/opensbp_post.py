@@ -326,8 +326,12 @@ class OpenSBPPost(PostProcessor):
             }
         )
 
-        # notably, not R format, and no repetitions (P)
+        # notably, not R format, and no repetitions (P), K must = 0
         AllowedParameters = set("XYZIJFN")
+
+        # K0 is tolerated (by removing it)
+        if "K" in params and params["K"] == 0:
+            del params["K"]
 
         if illegal := [x for x in params if x not in AllowedParameters]:
             raise CAMValueError(
