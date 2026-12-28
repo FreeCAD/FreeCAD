@@ -654,7 +654,7 @@ App::DocumentObject* Feature::getSubObject(
     }
 
     try {
-        TopoShape ts(Shape.getShape());
+        TopoShape ts = makeTopoShape(Shape.getShape());
         bool doTransform = mat != ts.getTransform();
         if (doTransform) {
             ts.setShape(ts.getShape().Located(TopLoc_Location()), false);

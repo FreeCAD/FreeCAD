@@ -196,6 +196,9 @@ Py::Object TopoShapeSolidPy::getOuterShell() const
         shell = BRepClass3d::OuterShell(TopoDS::Solid(shape));
     }
     TopoShape res;
+    if (App::Document* activeDocument = App::GetApplication().getActiveDocument()) {
+        res.setHistoryAlgorithm(activeDocument->getSelectedHistoryAlgorithm());
+    }
     res.setShape(shell);
     res.mapSubElement(*getTopoShapePtr());
     return shape2pyshape(res);

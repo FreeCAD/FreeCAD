@@ -460,7 +460,7 @@ App::DocumentObjectExecReturn* Thickness::execute()
     short join = (short)Join.getValue();
 
     this->Shape.setValue(
-        TopoShape(0, getDocument()->getStringHasher())
+        makeTopoShape()
             .makeElementThickSolid(base, shapes, thickness, tol, inter, self, mode, static_cast<JoinType>(join))
     );
     return Part::Feature::execute();
