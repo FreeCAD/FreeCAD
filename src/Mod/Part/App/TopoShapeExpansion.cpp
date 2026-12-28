@@ -1706,14 +1706,15 @@ void NonOverlappingAdjacentElementMap::build()
                 hasChangedMap = true;
 
                 auto adjacentNameIt = adjacentNamePair.second.begin();
-                
+
                 while (adjacentNameIt != adjacentNamePair.second.end()) {
                     RegisteredMappedName& adjacentName = names[*adjacentNameIt];
 
                     if (adjacentName.currentLoopUses != 1) {
                         adjacentName.nextLoopUses--;
                         adjacentNameIt = adjacentNamePair.second.erase(adjacentNameIt);
-                    } else {
+                    }
+                    else {
                         adjacentNameIt++;
                     }
                 }
@@ -1805,7 +1806,9 @@ void NonOverlappingAdjacentElementMap::addAdjacentName(
         namesIterator = names.insert(names.end(), RegisteredMappedName {adjacentName});
     }
 
-    auto adjacentNameIterator = adjacentNameMap[rootElement].insert(std::distance(names.begin(), namesIterator));
+    auto adjacentNameIterator = adjacentNameMap[rootElement].insert(
+        std::distance(names.begin(), namesIterator)
+    );
 
     // if the index was already in the set, it won't be inserted again and, therefore,
     // we shouldn't increment the use count.
@@ -2526,9 +2529,13 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                         auto reverseMapIterator = reverseModifiedMap.find(modifiedShape);
 
                         if (reverseMapIterator == reverseModifiedMap.end()) {
-                            reverseMapIterator = reverseModifiedMap.insert(
-                                {modifiedShape, std::make_shared<std::vector<Data::MappedName>>()}
-                            ).first;
+                            reverseMapIterator
+                                = reverseModifiedMap
+                                      .insert(
+                                          {modifiedShape,
+                                           std::make_shared<std::vector<Data::MappedName>>()}
+                                      )
+                                      .first;
                         }
 
                         value.modifiedShape = modifiedShape;
@@ -2537,8 +2544,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                         value.reverseMapVector = reverseMapIterator->second;
 
                         for (const auto& incomingShapeElementMappedNamePair :
-                             incomingShapeElementMappedNames)
-                        {
+                             incomingShapeElementMappedNames) {
                             const Data::MappedName& incomingShapeElementMappedName
                                 = incomingShapeElementMappedNamePair.first;
 
@@ -2640,8 +2646,8 @@ TopoShape& TopoShape::makeShapeWithElementMap(
         NonOverlappingAdjacentElementMap connectedElementMap;
 
         // std::unordered_map<Data::MappedName, std::vector<DelayedModifiedMapValue>
-        // key is a name from one of the incoming shapes, value is a container storing elements created as the result
-        // of a split operation of the name
+        // key is a name from one of the incoming shapes, value is a container storing elements
+        // created as the result of a split operation of the name
         for (const auto& modifiedShapeEntry : delayedModifiedMap) {
             if (modifiedShapeEntry.second.size() > 1) {
                 for (const DelayedModifiedMapValue& mapValue : modifiedShapeEntry.second) {
@@ -2654,8 +2660,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                     );
 
                     if (lowerMapTypeEntry != lowerMapTypes.end()
-                        && upperMapTypeEntry != upperMapTypes.end())
-                    {
+                        && upperMapTypeEntry != upperMapTypes.end()) {
                         ShapeInfo* upperTypeMap = infoMap[upperMapTypeEntry->second];
                         ShapeInfo* sameTypeMap = infoMap[mapValue.modifiedShape.ShapeType()];
 
@@ -2689,8 +2694,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
 
                                     if (!incomingOriginalShape.IsNull()) {
                                         for (ShapeInfo* typeMap : {upperTypeMap, sameTypeMap}) {
-                                            const char* elementType
-                                                = shapeName(typeMap->type).c_str();
+                                            const char* elementType = shapeName(typeMap->type).c_str();
                                             const std::vector<int> ancestors
                                                 = lowerIncomingShape->findAncestors(
                                                     incomingOriginalShape,
@@ -2706,8 +2710,8 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                                                 if (ancestorIdxName) {
                                                     Data::MappedName incomingAncestorMappedName
                                                         = lowerIncomingShape->getMappedName(
-                                                        ancestorIdxName
-                                                    );
+                                                            ancestorIdxName
+                                                        );
 
                                                     if (incomingAncestorMappedName) {
                                                         connectedElementMap.addAdjacentName(
@@ -2734,8 +2738,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                                         if (upperModifiedShapeMapIterator
                                                 != includedModifiedNameMap.end()
                                             && upperModifiedShapeMapIterator->second.incomingShape
-                                                != mapValue.incomingParentShape)
-                                        {
+                                                != mapValue.incomingParentShape) {
                                             connectedElementMap.addAdjacentName(
                                                 mapValue.modifiedShapeIdxName,
                                                 upperModifiedShapeMapIterator->second.incomingShapeElementName
@@ -2751,7 +2754,8 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                 connectedElementMap.build();
 
                 // std::pair<Data::IndexedName, std::unordered_set<size_t>>
-                for (const auto& modifiedConnectedElementEntry : connectedElementMap.getInternalMap()) {
+                for (const auto& modifiedConnectedElementEntry :
+                     connectedElementMap.getInternalMap()) {
                     std::string newSection = Data::MappedName::makeEncodedSection(
                         {},
                         {},

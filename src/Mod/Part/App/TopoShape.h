@@ -160,10 +160,16 @@ public:
         adjacentNameMap.clear();
     }
 
-    // FOR REVIEWERS: are there any issues with the use of optional here? it should make things safer and easier
-    std::optional<const std::vector<Data::MappedName>> getAdjacentElementNames(const Data::IndexedName& rootElement) const;
-    const std::vector<Data::MappedName> getAdjacentElementNames(const std::unordered_set<size_t>& mappedNameIndexes) const;
-    const std::unordered_map<Data::IndexedName, std::unordered_set<size_t>, Data::IndexedNameHasher> getInternalMap() const;
+    // FOR REVIEWERS: are there any issues with the use of optional here? it should make things
+    // safer and easier
+    std::optional<const std::vector<Data::MappedName>> getAdjacentElementNames(
+        const Data::IndexedName& rootElement
+    ) const;
+    const std::vector<Data::MappedName> getAdjacentElementNames(
+        const std::unordered_set<size_t>& mappedNameIndexes
+    ) const;
+    const std::unordered_map<Data::IndexedName, std::unordered_set<size_t>, Data::IndexedNameHasher>
+    getInternalMap() const;
     // returns `nullptr` if index is out of bounds.
     const Data::MappedName* getNameByIndex(size_t index) const;
 
