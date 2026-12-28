@@ -230,6 +230,7 @@ TaskDlgFeatureParameters* ViewProvider::getEditDialog()
 void ViewProvider::unsetEdit(int ModNum)
 {
     showPreview(false);
+    blockPreviewUpdates(false);
     hasPostponedRecompute = false;
 
     // return to the WB we were in before editing the PartDesign feature

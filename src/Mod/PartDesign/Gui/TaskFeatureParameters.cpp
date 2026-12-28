@@ -159,9 +159,17 @@ void TaskFeatureParameters::slotDeletedObject(const Gui::ViewProviderDocumentObj
     }
 }
 
+void TaskFeatureParameters::setUpdateBlocked(bool value)
+{
+    blockUpdate = value;
+    if (vp) {
+        vp->blockPreviewUpdates(value);
+    }
+}
+
 void TaskFeatureParameters::onUpdateView(bool on)
 {
-    blockUpdate = !on;
+    setUpdateBlocked(!on);
     recomputeFeature();
 }
 

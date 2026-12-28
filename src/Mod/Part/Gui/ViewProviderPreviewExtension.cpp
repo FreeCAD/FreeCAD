@@ -238,7 +238,7 @@ void ViewProviderPreviewExtension::extensionUpdateData(const App::Property* prop
         if (prop == &previewExtension->PreviewShape) {
             updatePreview();
         }
-        else if (isPreviewEnabled()) {
+        else if (isPreviewEnabled() && !arePreviewUpdatesBlocked()) {
             // Properties can be updated in batches, where some properties trigger other updates.
             // We don't need to compute the preview for intermediate steps. Instead of updating
             // the preview immediately (and potentially doing it multiple times in a row), we

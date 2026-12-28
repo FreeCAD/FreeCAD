@@ -617,6 +617,82 @@ class TestFeaturePreview(unittest.TestCase):
         window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(True)
         self.assertAlmostEqual(box.Shape.BoundBox.ZLength, 20, places=3)
 
+    def makePattern(self, inMultiTransform):
+        body = self.Pad.getParentGeoFeatureGroup()
+        sketch = body.newObject("Sketcher::SketchObject", "Small")
+        sketch.addGeometry(Part.Circle(FreeCAD.Vector(3, 0), FreeCAD.Vector(0, 0, 1), 0.5), False)
+        pocket = body.newObject("PartDesign::Pocket", "Pocket")
+        pocket.Profile = sketch
+        pocket.Reversed = True
+        pocket.Length = 5
+        pattern = body.newObject("PartDesign::PolarPattern", "Pattern")
+        pattern.Axis = (sketch, ["N_Axis"])
+        pattern.Occurrences = 3
+        top = pattern
+        if inMultiTransform:
+            top = body.newObject("PartDesign::MultiTransform", "MultiTransform")
+            top.Transformations = [pattern]
+        top.Originals = [pocket]
+        body.Tip = top
+        self.Doc.recompute()
+        self.assertTrue(top.isValid())
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(top.Name))
+        FreeCADGui.updateGui()
+        if inMultiTransform:
+            transforms = FreeCADGui.getMainWindow().findChild(
+                QtGui.QListWidget, "listTransformFeatures"
+            )
+            transforms.setCurrentRow(0)
+            transforms.activated.emit(transforms.model().index(0, 0))
+            FreeCADGui.updateGui()
+        return pattern, top
+
+    def wait(self, ms):
+        loop = QtCore.QEventLoop()
+        QtCore.QTimer.singleShot(ms, loop.quit)
+        loop.exec_()
+
+    def checkUpdateViewOfPattern(self, inMultiTransform):
+        """Issue 20185: nothing is updated while "Recompute on change" is off."""
+        pattern, top = self.makePattern(inMultiTransform)
+        window = FreeCADGui.getMainWindow()
+        updateView = window.findChild(QtGui.QCheckBox, "checkBoxUpdateView")
+        occurrences = window.findChild(QtGui.QAbstractSpinBox, "spinOccurrences")
+        volume = top.Shape.Volume
+
+        updateView.setChecked(False)
+        counter = self.countShapes(top)
+        occurrences.stepBy(1)
+        self.wait(1000)  # the panel delays the recompute
+        self.assertEqual(pattern.Occurrences, 4)
+        self.assertEqual((counter.shapes, counter.previews), (0, 0))
+        return pattern, top, updateView, volume
+
+    def checkUpdateViewSwitchedOn(self, inMultiTransform):
+        _, top, updateView, volume = self.checkUpdateViewOfPattern(inMultiTransform)
+        updateView.setChecked(True)
+        self.wait(1000)
+        self.assertLess(top.Shape.Volume, volume - 1)
+
+    def testUpdateViewOfPattern(self):
+        self.checkUpdateViewSwitchedOn(inMultiTransform=False)
+
+    def testUpdateViewOfMultiTransform(self):
+        self.checkUpdateViewSwitchedOn(inMultiTransform=True)
+
+    def checkAcceptWithoutUpdateView(self, inMultiTransform):
+        _, top, _, volume = self.checkUpdateViewOfPattern(inMultiTransform)
+        FreeCADGui.Control.activeTaskDialog().accept()
+        FreeCADGui.updateGui()
+        self.assertLess(top.Shape.Volume, volume - 1)
+        self.assertIn("Up-to-date", top.State)
+
+    def testPatternIsComputedWhenAccepted(self):
+        self.checkAcceptWithoutUpdateView(inMultiTransform=False)
+
+    def testMultiTransformIsComputedWhenAccepted(self):
+        self.checkAcceptWithoutUpdateView(inMultiTransform=True)
+
     def testDefeaturingPreviewShowsRemovedFaces(self):
         """Issue 23254: the preview must not need another operation with the whole shape."""
         body = self.Pad.getParentGeoFeatureGroup()

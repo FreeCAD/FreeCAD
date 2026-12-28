@@ -50,7 +50,7 @@ bool isPreviewSwitchedOff(const App::DocumentObject* object)
         return false;
     }
     auto* extension = viewProvider->getExtensionByType<ViewProviderPreviewExtension>(true);
-    return extension && !extension->isPreviewEnabled();
+    return extension && (!extension->isPreviewEnabled() || extension->arePreviewUpdatesBlocked());
 }
 
 }  // namespace

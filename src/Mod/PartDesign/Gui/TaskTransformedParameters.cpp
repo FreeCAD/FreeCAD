@@ -118,6 +118,11 @@ void TaskTransformedParameters::setupUI()
     connect(action, &QAction::triggered, this, &TaskTransformedParameters::onFeatureDeleted);
     ui->listWidgetFeatures->setContextMenuPolicy(Qt::ActionsContextMenu);
 
+    connect(ui->checkBoxUpdateView, &QCheckBox::toggled, this, [this](bool on) {
+        if (TransformedView) {
+            TransformedView->blockPreviewUpdates(!on);
+        }
+    });
     connect(ui->checkBoxUpdateView, &QCheckBox::toggled, this, &TaskTransformedParameters::onUpdateView);
 
     // Get the feature data
@@ -580,7 +585,16 @@ void TaskTransformedParameters::fillPlanesCombo(
 
 void TaskTransformedParameters::recomputeFeature()
 {
+    if (isUpdateBlocked()) {
+        getTopTransformedView()->postponeRecompute();
+        return;
+    }
     getTopTransformedView()->recomputeFeature();
+}
+
+bool TaskTransformedParameters::isUpdateBlocked() const
+{
+    return blockUpdate || (insideMultiTransform && parentTask->isUpdateBlocked());
 }
 
 PartDesignGui::ViewProviderTransformed* TaskTransformedParameters::getTopTransformedView() const
@@ -713,6 +727,9 @@ bool TaskDlgTransformedParameters::accept()
 {
     parameter->exitSelectionMode();
     parameter->apply();
+    if (parameter->isUpdateBlocked()) {
+        getViewObject()->postponeRecompute();
+    }
 
     return TaskDlgFeatureParameters::accept();
 }

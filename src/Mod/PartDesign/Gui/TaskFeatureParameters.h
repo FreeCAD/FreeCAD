@@ -134,10 +134,7 @@ protected:
         return blockUpdate;
     }
 
-    void setUpdateBlocked(bool value)
-    {
-        blockUpdate = value;
-    }
+    void setUpdateBlocked(bool value);
 
 protected:
     PartDesignGui::ViewProvider* vp;
