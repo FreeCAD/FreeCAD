@@ -29,14 +29,22 @@
 #include <thread>
 
 #include <Message_ProgressIndicator.hxx>
+#include <Standard_Failure.hxx>
 #include <Standard_Version.hxx>
 
+#include <Base/Exception.h>
 #include <Base/Sequencer.h>
 #include <Mod/Part/PartGlobal.h>
 
 
 namespace Part
 {
+
+class PartExport OperationAborted: public Base::CADKernelError
+{
+public:
+    explicit OperationAborted(const std::string& message = "User aborted");
+};
 
 class PartExport ProgressIndicator: public Message_ProgressIndicator
 {
@@ -56,5 +64,22 @@ private:
     std::size_t currentStep {static_cast<std::size_t>(-1)};
     std::unique_ptr<Base::SequencerLauncher> progress;
 };
+
+template<typename Operation>
+void runAbortable(Operation&& operation)
+{
+    ProgressIndicator progress;
+    try {
+        operation(progress.Start());
+    }
+    catch (const Standard_Failure&) {
+        if (!progress.UserBreak()) {
+            throw;
+        }
+    }
+    if (progress.UserBreak()) {
+        throw OperationAborted();
+    }
+}
 
 }  // namespace Part

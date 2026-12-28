@@ -41,6 +41,10 @@ constexpr std::chrono::seconds minimumDuration {2};
 constexpr std::chrono::milliseconds updateInterval {100};
 }  // namespace
 
+OperationAborted::OperationAborted(const std::string& message)
+    : Base::CADKernelError(message)
+{}
+
 /*!
   \code
   #include <XSControl_WorkSession.hxx>

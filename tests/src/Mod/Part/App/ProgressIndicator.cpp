@@ -7,10 +7,12 @@
 #include <future>
 #include <thread>
 
+#include <BRepPrimAPI_MakeBox.hxx>
 #include <Message_ProgressScope.hxx>
 
 #include <Base/Sequencer.h>
 #include <Mod/Part/App/ProgressIndicator.h>
+#include <Mod/Part/App/TopoShape.h>
 
 namespace
 {
@@ -35,6 +37,17 @@ protected:
         ++refreshes;
     }
 };
+
+class CancelableSequencer: public Base::SequencerBase
+{
+public:
+    using Base::SequencerBase::tryToCancel;
+};
+
+TopoDS_Shape makeBox(double x, double size)
+{
+    return BRepPrimAPI_MakeBox(gp_Pnt(x, 0, 0), size, size, size).Shape();
+}
 
 }  // namespace
 
@@ -66,4 +79,68 @@ TEST(ProgressIndicator, workerThreadDoesNotWaitForProgressUpdate)
     // any update, and the worker has returned for that reason.
     nested->Show(scope, Standard_False);
     EXPECT_EQ(sequencer.refreshes, 1);
+}
+
+TEST(ProgressIndicator, abortedOperationsThrow)
+{
+    const Part::TopoShape box(makeBox(0, 10));
+    const Part::TopoShape tool(makeBox(5, 3));
+    const auto faces = box.getSubTopoShapes(TopAbs_FACE);
+
+    const std::vector<std::function<void()>> operations {
+        [&] { Part::TopoShape().makeElementCut({box, tool}); },
+        [&] { Part::TopoShape().makeElementDefeaturing(box, {faces[0]}); },
+        [&] {
+            std::vector<std::vector<Part::TopoShape>> modified;
+            Part::TopoShape().makeElementGeneralFuse({box, tool}, modified);
+        },
+        [&] {
+            Part::TopoShape().makeElementOffset(box, 1.0, 1e-7, false, false, 0, Part::JoinType::arc);
+        },
+        [&] {
+            Part::TopoShape()
+                .makeElementThickSolid(box, {faces[0]}, 1.0, 1e-7, false, false, 0, Part::JoinType::arc);
+        },
+        [&] { box.makeOffsetShape(1.0, 1e-7); },
+        [&] {
+            TopTools_ListOfShape removed;
+            removed.Append(faces[0].getShape());
+            box.makeThickSolid(removed, 1.0, 1e-7);
+        },
+    };
+
+    CancelableSequencer sequencer;
+    for (const auto& operation : operations) {
+        Base::SequencerLauncher launcher("operation", 100);
+        sequencer.tryToCancel();
+        EXPECT_THROW(operation(), Part::OperationAborted);
+    }
+}
+
+// The operation gets a range that tells it about the cancel request, not an empty one
+TEST(ProgressIndicator, abortableOperationSeesCancelRequest)
+{
+    CancelableSequencer sequencer;
+    Base::SequencerLauncher launcher("operation", 100);
+    bool wasCanceled = true;
+
+    Part::runAbortable([&](const Message_ProgressRange& range) { wasCanceled = range.UserBreak(); });
+    EXPECT_FALSE(wasCanceled);
+
+    sequencer.tryToCancel();
+    EXPECT_THROW(
+        Part::runAbortable([&](const Message_ProgressRange& range) {
+            wasCanceled = range.UserBreak();
+        }),
+        Part::OperationAborted
+    );
+    EXPECT_TRUE(wasCanceled);
+}
+
+TEST(ProgressIndicator, failureIsNotReportedAsAbort)
+{
+    EXPECT_THROW(
+        Part::runAbortable([](const Message_ProgressRange&) { throw Standard_Failure("failed"); }),
+        Standard_Failure
+    );
 }
