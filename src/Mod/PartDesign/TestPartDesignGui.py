@@ -508,6 +508,7 @@ class TestFeaturePreview(unittest.TestCase):
         box = window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox")
         edit = window.findChild(QtGui.QWidget, "lengthEdit")
 
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(True)
         box.setChecked(False)
         edit.setProperty("rawValue", 20.0)
         FreeCADGui.updateGui()
@@ -517,6 +518,104 @@ class TestFeaturePreview(unittest.TestCase):
         box.setChecked(True)
         self.assertEqual(counter.count, 1)
         self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 20, places=3)
+
+    class ShapeCounter:
+        def __init__(self, *features):
+            self.features = features
+            self.shapes = 0
+            self.previews = 0
+
+        def slotChangedObject(self, obj, prop):
+            if obj in self.features:
+                self.shapes += prop == "Shape"
+                self.previews += prop == "PreviewShape"
+
+    def countShapes(self, *features):
+        counter = self.ShapeCounter(*features)
+        FreeCAD.addDocumentObserver(counter)
+        self.addCleanup(FreeCAD.removeDocumentObserver, counter)
+        return counter
+
+    def changeLengthWithoutAnyView(self):
+        """Issue 23505: neither the final result nor the preview is shown."""
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(self.Pad.Name))
+        FreeCADGui.updateGui()
+        window = FreeCADGui.getMainWindow()
+        window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox").setChecked(False)
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(False)
+        counter = self.countShapes(self.Pad)
+        window.findChild(QtGui.QWidget, "lengthEdit").setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+        self.assertAlmostEqual(self.Pad.Length.Value, 20)
+        self.assertEqual((counter.shapes, counter.previews), (0, 0))
+        return counter
+
+    def testInvisibleFeatureIsComputedWhenShown(self):
+        counter = self.changeLengthWithoutAnyView()
+        window = FreeCADGui.getMainWindow()
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(True)
+        self.assertEqual(counter.shapes, 1)
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+
+    def testInvisibleFeatureIsComputedWhenMadeVisible(self):
+        self.changeLengthWithoutAnyView()
+        self.Pad.ViewObject.Visibility = True
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+
+    def testErrorOfInvisibleDressUpIsShownWithPreview(self):
+        body = self.Pad.getParentGeoFeatureGroup()
+        fillet = body.newObject("PartDesign::Fillet", "Fillet")
+        edges = enumerate(self.Pad.Shape.Edges, 1)
+        circle = next(f"Edge{i}" for i, edge in edges if edge.Curve.TypeId == "Part::GeomCircle")
+        fillet.Base = (self.Pad, [circle])
+        fillet.Radius = 1
+        self.Doc.recompute()
+        self.assertTrue(fillet.isValid())
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(fillet.Name))
+        FreeCADGui.updateGui()
+        window = FreeCADGui.getMainWindow()
+        preview = window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox")
+        preview.setChecked(False)
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(False)
+        window.findChild(QtGui.QWidget, "filletRadius").setProperty("rawValue", 50.0)
+        FreeCADGui.updateGui()
+        self.assertTrue(fillet.isValid())  # not computed yet
+
+        color = fillet.ViewObject.PreviewShapeNode.getField("color")
+        validColor = color.get()
+        preview.setChecked(True)
+        self.assertFalse(fillet.isValid())
+        self.assertNotEqual(color.get(), validColor)
+
+    def testInvisibleFeatureIsComputedForPreview(self):
+        self.changeLengthWithoutAnyView()
+        window = FreeCADGui.getMainWindow()
+        window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox").setChecked(True)
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+        self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 20, places=3)
+
+    def testInvisibleFeatureIsComputedWhenAccepted(self):
+        self.changeLengthWithoutAnyView()
+        FreeCADGui.Control.activeTaskDialog().accept()
+        FreeCADGui.updateGui()
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+        self.assertIn("Up-to-date", self.Pad.State)
+
+    def testInvisiblePrimitiveIsComputedWhenShown(self):
+        body = self.Pad.getParentGeoFeatureGroup()
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        self.Doc.recompute()
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(box.Name))
+        window = FreeCADGui.getMainWindow()
+        window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox").setChecked(False)
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(False)
+        counter = self.countShapes(box)
+        window.findChild(QtGui.QWidget, "boxHeight").setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+        self.assertAlmostEqual(box.Height.Value, 20)
+        self.assertEqual((counter.shapes, counter.previews), (0, 0))
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(True)
+        self.assertAlmostEqual(box.Shape.BoundBox.ZLength, 20, places=3)
 
     def testDefeaturingPreviewShowsRemovedFaces(self):
         """Issue 23254: the preview must not need another operation with the whole shape."""

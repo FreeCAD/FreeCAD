@@ -201,6 +201,7 @@ bool TaskDlgFeatureParameters::accept()
             param->apply();
             isUpdateBlocked |= param->isUpdateBlocked();
         }
+        isUpdateBlocked |= vp->isRecomputePostponed();
         // Make sure the feature is what we are expecting
         // Should be fine but you never know...
         if (!feature->isDerivedFrom<PartDesign::Feature>()) {

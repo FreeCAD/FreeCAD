@@ -230,6 +230,7 @@ TaskDlgFeatureParameters* ViewProvider::getEditDialog()
 void ViewProvider::unsetEdit(int ModNum)
 {
     showPreview(false);
+    hasPostponedRecompute = false;
 
     // return to the WB we were in before editing the PartDesign feature
     if (!oldWb.empty()) {
@@ -287,12 +288,47 @@ void ViewProvider::updatePreview()
     }
 }
 
+void ViewProvider::showPreview(bool enable)
+{
+    if (enable) {
+        // the preview is made from the result of the feature
+        recomputePostponedFeature();
+    }
+    ViewProviderPreviewExtension::showPreview(enable);
+}
+
+void ViewProvider::postponeRecompute()
+{
+    hasPostponedRecompute = true;
+}
+
+bool ViewProvider::isRecomputePostponed() const
+{
+    return hasPostponedRecompute;
+}
+
+void ViewProvider::recomputePostponedFeature()
+{
+    if (hasPostponedRecompute) {
+        recomputeUntilUpToDate();
+    }
+}
+
+void ViewProvider::recomputeFeatureAndPreview()
+{
+    if (!isPreviewEnabled() && !Visibility.getValue()) {
+        postponeRecompute();
+        return;
+    }
+    recomputeUntilUpToDate();
+}
+
 void ViewProvider::recomputeEditedFeature()
 {
     getObject<PartDesign::Feature>()->recomputeFeature();
 }
 
-void ViewProvider::recomputeFeatureAndPreview()
+void ViewProvider::recomputeUntilUpToDate()
 {
     isRecomputeRequested = true;
     if (isRecomputingFeature) {
@@ -304,6 +340,7 @@ void ViewProvider::recomputeFeatureAndPreview()
 
     Base::StateLocker lock(isRecomputingFeature);
     while (std::exchange(isRecomputeRequested, false)) {
+        hasPostponedRecompute = false;
         recomputeEditedFeature();
         if (isRecomputeRequested) {
             continue;  // the preview would be outdated as well
@@ -357,6 +394,13 @@ void ViewProvider::onChanged(const App::Property* prop)
     }
 
     PartGui::ViewProviderPartExt::onChanged(prop);
+
+    if (prop == &Visibility && Visibility.getValue()) {
+        const App::Document* document = getObject() ? getObject()->getDocument() : nullptr;
+        if (document && !document->isPerformingTransaction()) {
+            recomputePostponedFeature();
+        }
+    }
 }
 
 Gui::ViewProvider* ViewProvider::startEditing(int ModNum)
