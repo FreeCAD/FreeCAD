@@ -29,6 +29,7 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <memory>
 #include <optional>
 #include <sstream>
 #include <unordered_map>
@@ -1578,14 +1579,14 @@ private:
 };
 
 using ReverseModifiedMap
-    = std::unordered_map<TopoDS_Shape, std::vector<Data::MappedName>, ShapeHasher, ShapeHasher>;
+    = std::unordered_map<TopoDS_Shape, std::shared_ptr<std::vector<Data::MappedName>>, ShapeHasher, ShapeHasher>;
 
 struct DelayedModifiedMapValue
 {
     TopoDS_Shape modifiedShape;
     const TopoShape* incomingParentShape;
     Data::IndexedName modifiedShapeIdxName;
-    ReverseModifiedMap::iterator reverseMapIterator;
+    std::shared_ptr<std::vector<Data::MappedName>> reverseMapVector;
 };
 
 using DelayedModifiedMap
@@ -1690,7 +1691,7 @@ void NonOverlappingAdjacentElementMap::build() {
         for (auto& adjacentNamePair : adjacentNameMap) {
             bool foundUniqueAdjacentName = false;
 
-            for (size_t& adjacentNameIdx : adjacentNamePair.second) {
+            for (const size_t& adjacentNameIdx : adjacentNamePair.second) {
                 RegisteredMappedName& adjacentName = names[adjacentNameIdx];
 
                 if (adjacentName.currentLoopUses == 1) {
@@ -1705,14 +1706,12 @@ void NonOverlappingAdjacentElementMap::build() {
 
                 auto adjacentNameIt = adjacentNamePair.second.begin();
                 
-                // FOR REVIEWERS: maybe we should use something that feels safer? (this is safe,
-                // don't get me wrong)
                 while (adjacentNameIt != adjacentNamePair.second.end()) {
                     RegisteredMappedName& adjacentName = names[*adjacentNameIt];
 
                     if (adjacentName.currentLoopUses != 1) {
                         adjacentName.nextLoopUses--;
-                        adjacentNamePair.second.erase(adjacentNameIt);
+                        adjacentNameIt = adjacentNamePair.second.erase(adjacentNameIt);
                     } else {
                         adjacentNameIt++;
                     }
@@ -1752,7 +1751,7 @@ std::optional<const std::vector<Data::MappedName>> NonOverlappingAdjacentElement
     }
 }
 
-const std::vector<Data::MappedName> NonOverlappingAdjacentElementMap::getAdjacentElementNames(const std::vector<size_t>& mappedNameIndexes) const
+const std::vector<Data::MappedName> NonOverlappingAdjacentElementMap::getAdjacentElementNames(const std::unordered_set<size_t>& mappedNameIndexes) const
 {
     ZoneScoped;
 
@@ -1770,7 +1769,7 @@ const std::vector<Data::MappedName> NonOverlappingAdjacentElementMap::getAdjacen
     return returnVector;
 }
 
-const std::unordered_map<Data::IndexedName, std::vector<size_t>, Data::IndexedNameHasher> NonOverlappingAdjacentElementMap::getInternalMap() const
+const std::unordered_map<Data::IndexedName, std::unordered_set<size_t>, Data::IndexedNameHasher> NonOverlappingAdjacentElementMap::getInternalMap() const
 {
     return adjacentNameMap;
 }
@@ -1792,8 +1791,13 @@ void NonOverlappingAdjacentElementMap::addAdjacentName(const Data::IndexedName& 
         namesIterator = names.insert(names.end(), RegisteredMappedName{adjacentName});
     }
 
-    namesIterator->nextLoopUses = ++namesIterator->currentLoopUses;
-    adjacentNameMap[rootElement].push_back(std::distance(names.begin(), namesIterator));
+    auto adjacentNameIterator = adjacentNameMap[rootElement].insert(std::distance(names.begin(), namesIterator));
+
+    // if the index was already in the set, it won't be inserted again and, therefore,
+    // we shouldn't increment the use count.
+    if (adjacentNameIterator.second) {
+        namesIterator->nextLoopUses = ++namesIterator->currentLoopUses;
+    }
 }
 
 
@@ -2505,19 +2509,26 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                         };
 
                         DelayedModifiedMapValue value;
-                        auto reverseMapIterator = reverseModifiedMap.try_emplace(modifiedShape);
+                        auto reverseMapIterator = reverseModifiedMap.find(modifiedShape);
+
+                        if (reverseMapIterator == reverseModifiedMap.end()) {
+                            reverseMapIterator = reverseModifiedMap.insert(
+                                {modifiedShape, std::make_shared<std::vector<Data::MappedName>>()}
+                            ).first;
+                        }
 
                         value.modifiedShape = modifiedShape;
                         value.incomingParentShape = &incomingShape;
                         value.modifiedShapeIdxName = element;
-                        value.reverseMapIterator = reverseMapIterator.first;
+                        value.reverseMapVector = reverseMapIterator->second;
 
                         for (const auto& incomingShapeElementMappedNamePair :
-                             incomingShapeElementMappedNames) {
+                             incomingShapeElementMappedNames)
+                        {
                             const Data::MappedName& incomingShapeElementMappedName
                                 = incomingShapeElementMappedNamePair.first;
 
-                            reverseMapIterator.first->second.push_back(incomingShapeElementMappedName);
+                            value.reverseMapVector->push_back(incomingShapeElementMappedName);
 
                             delayedModifiedMap[incomingShapeElementMappedName].push_back(value);
                         }
@@ -2612,178 +2623,131 @@ TopoShape& TopoShape::makeShapeWithElementMap(
             }
         }
 
-        std::vector<std::pair<const Data::IndexedName*, std::vector<Data::MappedName>>>
-            modifiedConnectedElementVector;
-        std::unordered_map<Data::MappedName, unsigned int, Data::MappedNameHasher>
-            allModifiedConnectedElementNames;
-        unsigned int emptyModifiedConnectedElementsIndex = 0;
+        NonOverlappingAdjacentElementMap connectedElementMap;
 
-        // std::unordered_map<std::vector<NamingMapKey>, std::vector<NamingMapValue>, NamingMapKeyHasher>
+        // std::unordered_map<Data::MappedName, std::vector<DelayedModifiedMapValue>
+        // key is a name from one of the incoming shapes, value is a container storing elements created as the result
+        // of a split operation of the name
         for (const auto& modifiedShapeEntry : delayedModifiedMap) {
             if (modifiedShapeEntry.second.size() > 1) {
                 for (const DelayedModifiedMapValue& mapValue : modifiedShapeEntry.second) {
-                    std::vector<Data::MappedName> connectedElements;
+                    auto lowerMapTypeEntry = lowerMapTypes.find(
+                        mapValue.modifiedShapeIdxName.getType()
+                    );
 
-                    auto addConnectedElement =
-                        [&connectedElements,
-                         &allModifiedConnectedElementNames](const Data::MappedName& name) {
-                            auto connectedElementIterator
-                                = std::find(connectedElements.begin(), connectedElements.end(), name);
+                    auto upperMapTypeEntry = upperMapTypes.find(
+                        mapValue.modifiedShapeIdxName.getType()
+                    );
 
-                            if (connectedElementIterator == connectedElements.end()) {
-                                connectedElements.push_back(name);
+                    if (lowerMapTypeEntry != lowerMapTypes.end()
+                        && upperMapTypeEntry != upperMapTypes.end())
+                    {
+                        ShapeInfo* upperTypeMap = infoMap[upperMapTypeEntry->second];
+                        ShapeInfo* sameTypeMap = infoMap[mapValue.modifiedShape.ShapeType()];
 
-                                auto allConnectedElementIterator
-                                    = allModifiedConnectedElementNames.try_emplace({name, 0});
+                        TopTools_IndexedMapOfShape lowerMap;
+                        TopExp::MapShapes(mapValue.modifiedShape, lowerMapTypeEntry->second, lowerMap);
 
-                                if (!allConnectedElementIterator.second) {
-                                    allConnectedElementIterator.first->second += 1;
-                                }
-                            }
-                        };
+                        for (int lowerIdx = 1; lowerIdx <= lowerMap.Extent(); lowerIdx++) {
+                            const TopoDS_Shape& lowerShape = lowerMap(lowerIdx);
+                            auto lowerModifiedShapeMapIterator = includedModifiedNameMap.find(
+                                lowerShape
+                            );
 
-                    if (mapValue.reverseMapIterator->second.size() > 1) {
-                        for (const Data::MappedName& name : mapValue.reverseMapIterator->second) {
-                            if (name != modifiedShapeEntry.first) {
-                                addConnectedElement(name);
-                            }
-                        }
-                    }
-                    else {
-                        auto lowerMapTypeEntry = lowerMapTypes.find(
-                            mapValue.modifiedShapeIdxName.getType()
-                        );
-
-                        auto upperMapTypeEntry = upperMapTypes.find(
-                            mapValue.modifiedShapeIdxName.getType()
-                        );
-
-                        if (lowerMapTypeEntry != lowerMapTypes.end()
-                            && upperMapTypeEntry != upperMapTypes.end()) {
-                            ShapeInfo* upperTypeMap = infoMap[upperMapTypeEntry->second];
-                            ShapeInfo* sameTypeMap = infoMap[mapValue.modifiedShape.ShapeType()];
-
-                            TopTools_IndexedMapOfShape lowerMap;
-                            TopExp::MapShapes(mapValue.modifiedShape, lowerMapTypeEntry->second, lowerMap);
-
-                            for (int lowerIdx = 1; lowerIdx <= lowerMap.Extent(); lowerIdx++) {
-                                const TopoDS_Shape& lowerShape = lowerMap(lowerIdx);
-                                auto lowerModifiedShapeMapIterator = includedModifiedNameMap.find(
-                                    lowerShape
+                            // check to see if the lower element was directly included in one of
+                            // the incoming shapes
+                            if (lowerModifiedShapeMapIterator != includedModifiedNameMap.end()) {
+                                connectedElementMap.addAdjacentName(
+                                    mapValue.modifiedShapeIdxName,
+                                    lowerModifiedShapeMapIterator->second.incomingShapeElementName
                                 );
 
-                                // check to see if the lower element was directly included in one of
-                                // the incoming shapes
-                                if (lowerModifiedShapeMapIterator != includedModifiedNameMap.end()) {
-                                    addConnectedElement(
-                                        lowerModifiedShapeMapIterator->second.incomingShapeElementName
-                                    );
+                                const TopoShape* lowerIncomingShape
+                                    = lowerModifiedShapeMapIterator->second.incomingShape;
 
-                                    const TopoShape* lowerIncomingShape
-                                        = lowerModifiedShapeMapIterator->second.incomingShape;
+                                if (lowerIncomingShape) {
+                                    const TopoDS_Shape& incomingOriginalShape
+                                        = lowerIncomingShape->getSubShape(
+                                            lowerModifiedShapeMapIterator->second
+                                                .incomingShapeElementIdx.toString()
+                                                .c_str()
+                                        );
 
-                                    if (lowerIncomingShape) {
-                                        const TopoDS_Shape& incomingOriginalShape
-                                            = lowerIncomingShape->getSubShape(
-                                                lowerModifiedShapeMapIterator->second
-                                                    .incomingShapeElementIdx.toString()
-                                                    .c_str()
-                                            );
+                                    if (!incomingOriginalShape.IsNull()) {
+                                        for (ShapeInfo* typeMap : {upperTypeMap, sameTypeMap}) {
+                                            const char* elementType
+                                                = shapeName(typeMap->type).c_str();
+                                            const std::vector<int> ancestors
+                                                = lowerIncomingShape->findAncestors(
+                                                    incomingOriginalShape,
+                                                    typeMap->type
+                                                );
 
-                                        if (!incomingOriginalShape.IsNull()) {
-                                            for (ShapeInfo* typeMap : {upperTypeMap, sameTypeMap}) {
-                                                const char* elementType
-                                                    = shapeName(typeMap->type).c_str();
-                                                const std::vector<int> ancestors
-                                                    = lowerIncomingShape->findAncestors(
-                                                        incomingOriginalShape,
-                                                        typeMap->type
+                                            for (const int& ancestorIdx : ancestors) {
+                                                Data::IndexedName ancestorIdxName {
+                                                    elementType,
+                                                    ancestorIdx
+                                                };
+
+                                                if (ancestorIdxName) {
+                                                    Data::MappedName incomingAncestorMappedName
+                                                        = lowerIncomingShape->getMappedName(
+                                                        ancestorIdxName
                                                     );
 
-                                                for (const int& ancestorIdx : ancestors) {
-                                                    Data::IndexedName ancestorIdxName {
-                                                        elementType,
-                                                        ancestorIdx
-                                                    };
-
-                                                    if (ancestorIdxName) {
-                                                        Data::MappedName incomingAncestorMappedName
-                                                            = lowerIncomingShape->getMappedName(
-                                                                ancestorIdxName
-                                                            );
-
-                                                        if (incomingAncestorMappedName) {
-                                                            addConnectedElement(
-                                                                incomingAncestorMappedName
-                                                            );
-                                                        }
+                                                    if (incomingAncestorMappedName) {
+                                                        connectedElementMap.addAdjacentName(
+                                                            mapValue.modifiedShapeIdxName,
+                                                            incomingAncestorMappedName
+                                                        );
                                                     }
                                                 }
                                             }
                                         }
                                     }
                                 }
-                                else {
-                                    for (ShapeInfo* typeMap : {upperTypeMap, sameTypeMap}) {
-                                        const std::vector<int> ancestors
-                                            = findAncestors(lowerShape, typeMap->type);
+                            }
+                            else {
+                                for (ShapeInfo* typeMap : {upperTypeMap, sameTypeMap}) {
+                                    const std::vector<int> ancestors
+                                        = findAncestors(lowerShape, typeMap->type);
 
-                                        for (const int& ancestorIdx : ancestors) {
-                                            const TopoDS_Shape& ancestor = typeMap->find(ancestorIdx);
-                                            auto upperModifiedShapeMapIterator
-                                                = includedModifiedNameMap.find(ancestor);
+                                    for (const int& ancestorIdx : ancestors) {
+                                        const TopoDS_Shape& ancestor = typeMap->find(ancestorIdx);
+                                        auto upperModifiedShapeMapIterator
+                                            = includedModifiedNameMap.find(ancestor);
 
-                                            if (upperModifiedShapeMapIterator
-                                                    != includedModifiedNameMap.end()
-                                                && upperModifiedShapeMapIterator->second.incomingShape
-                                                    != mapValue.incomingParentShape) {
-                                                addConnectedElement(
-                                                    upperModifiedShapeMapIterator->second.incomingShapeElementName
-                                                );
-                                            }
+                                        if (upperModifiedShapeMapIterator
+                                                != includedModifiedNameMap.end()
+                                            && upperModifiedShapeMapIterator->second.incomingShape
+                                                != mapValue.incomingParentShape)
+                                        {
+                                            connectedElementMap.addAdjacentName(
+                                                mapValue.modifiedShapeIdxName,
+                                                upperModifiedShapeMapIterator->second.incomingShapeElementName
+                                            );
                                         }
                                     }
                                 }
                             }
                         }
                     }
-
-                    if (connectedElements.size()) {
-                        modifiedConnectedElementVector.emplace_back(
-                            &mapValue.modifiedShapeIdxName,
-                            connectedElements
-                        );
-                    }
                 }
-                // std::pair<Data::IndexedName, std::vector<Data::MappedName>>
-                for (const auto& modifiedConnectedElementEntry : modifiedConnectedElementVector) {
-                    std::vector<Data::MappedName> filteredConnectedElements;
-                    std::string newSection;
-                    int index = 0;
 
-                    for (const Data::MappedName& name : modifiedConnectedElementEntry.second) {
-                        auto allConnectedElementIterator = allModifiedConnectedElementNames.find(name);
+                connectedElementMap.build();
 
-                        if (allConnectedElementIterator != allModifiedConnectedElementNames.end()
-                            && allConnectedElementIterator->second == 0) {
-                            filteredConnectedElements.push_back(name);
-                        }
-                    }
-
-                    if (filteredConnectedElements.empty()) {
-                        index = emptyModifiedConnectedElementsIndex++;
-                    }
-
-                    newSection = Data::MappedName::makeEncodedSection(
+                // std::pair<Data::IndexedName, std::unordered_set<size_t>>
+                for (const auto& modifiedConnectedElementEntry : connectedElementMap.getInternalMap()) {
+                    std::string newSection = Data::MappedName::makeEncodedSection(
                         {},
                         {},
                         masterTag,
                         op,
-                        index,
-                        modifiedConnectedElementEntry.first->getType()[0],
+                        0,
+                        modifiedConnectedElementEntry.first.getType()[0],
                         0,
                         {Data::MAPPER_FLAG_MODIFIED},
-                        filteredConnectedElements
+                        connectedElementMap.getAdjacentElementNames(modifiedConnectedElementEntry.second)
                     );
 
                     Data::MappedName newName {modifiedShapeEntry.first};
@@ -2792,7 +2756,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                     newName.append(newSection.c_str());
 
                     ensureElementMap()
-                        ->setElementName(*modifiedConnectedElementEntry.first, newName, masterTag);
+                        ->setElementName(modifiedConnectedElementEntry.first, newName, masterTag);
                 }
             }
             else {
@@ -2803,9 +2767,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                 );
             }
 
-            modifiedConnectedElementVector.clear();
-            allModifiedConnectedElementNames.clear();
-            emptyModifiedConnectedElementsIndex = 0;
+            connectedElementMap.clear();
         }
 
         // key is the new generated shape, value is a pair where the first value is the `IndexedName`

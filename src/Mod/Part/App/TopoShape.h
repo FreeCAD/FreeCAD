@@ -29,6 +29,7 @@
 #include <iosfwd>
 #include <list>
 #include <unordered_map>
+#include <unordered_set>
 
 #include <QVector>
 
@@ -49,7 +50,6 @@
 #include <BRepTools_History.hxx>
 #include <BRepTools_ReShape.hxx>
 #include <ShapeFix_Root.hxx>
-#include <vector>
 
 class gp_Ax1;
 class gp_Ax2;
@@ -160,8 +160,8 @@ public:
 
     // FOR REVIEWERS: are there any issues with the use of optional here? it should make things safer and easier
     std::optional<const std::vector<Data::MappedName>> getAdjacentElementNames(const Data::IndexedName& rootElement) const;
-    const std::vector<Data::MappedName> getAdjacentElementNames(const std::vector<size_t>& mappedNameIndexes) const;
-    const std::unordered_map<Data::IndexedName, std::vector<size_t>, Data::IndexedNameHasher> getInternalMap() const;
+    const std::vector<Data::MappedName> getAdjacentElementNames(const std::unordered_set<size_t>& mappedNameIndexes) const;
+    const std::unordered_map<Data::IndexedName, std::unordered_set<size_t>, Data::IndexedNameHasher> getInternalMap() const;
     // returns `nullptr` if index is out of bounds.
     const Data::MappedName* getNameByIndex(size_t index) const;
     
@@ -182,7 +182,7 @@ private:
     };
 
     std::vector<RegisteredMappedName> names;
-    std::unordered_map<Data::IndexedName, std::vector<size_t>, Data::IndexedNameHasher> adjacentNameMap;
+    std::unordered_map<Data::IndexedName, std::unordered_set<size_t>, Data::IndexedNameHasher> adjacentNameMap;
     bool success = false;
     bool built = false;
 };
