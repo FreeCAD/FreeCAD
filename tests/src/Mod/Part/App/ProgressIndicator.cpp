@@ -7,10 +7,13 @@
 #include <future>
 #include <thread>
 
+#include <BRep_Builder.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
 #include <Message_ProgressScope.hxx>
+#include <TopoDS_Compound.hxx>
 
 #include <Base/Sequencer.h>
+#include <Mod/Part/App/FCBRepAlgoAPI_Cut.h>
 #include <Mod/Part/App/ProgressIndicator.h>
 #include <Mod/Part/App/TopoShape.h>
 
@@ -42,6 +45,19 @@ class CancelableSequencer: public Base::SequencerBase
 {
 public:
     using Base::SequencerBase::tryToCancel;
+};
+
+class PositionCounter: public Message_ProgressIndicator
+{
+public:
+    int intermediate {0};
+
+protected:
+    void Show(const Message_ProgressScope& /*scope*/, const Standard_Boolean /*force*/) override
+    {
+        const double position = GetPosition();
+        intermediate += position > 0.01 && position < 0.99;
+    }
 };
 
 TopoDS_Shape makeBox(double x, double size)
@@ -143,4 +159,32 @@ TEST(ProgressIndicator, failureIsNotReportedAsAbort)
         Part::runAbortable([](const Message_ProgressRange&) { throw Standard_Failure("failed"); }),
         Standard_Failure
     );
+}
+
+TEST(ProgressIndicator, cutWithCompoundReportsProgress)
+{
+    TopoDS_Compound compound;
+    BRep_Builder builder;
+    builder.MakeCompound(compound);
+    builder.Add(compound, makeBox(0, 2));
+    builder.Add(compound, makeBox(5, 2));
+
+    const std::vector<std::pair<TopoDS_Shape, TopoDS_Shape>> inputs {
+        {makeBox(0, 10), compound},
+        {compound, makeBox(1, 5)},
+    };
+    for (const auto& [argument, tool] : inputs) {
+        FCBRepAlgoAPI_Cut cut;
+        TopTools_ListOfShape arguments;
+        TopTools_ListOfShape tools;
+        arguments.Append(argument);
+        tools.Append(tool);
+        cut.SetArguments(arguments);
+        cut.SetTools(tools);
+
+        Handle(PositionCounter) progress = new PositionCounter();
+        cut.Build(progress->Start());
+        EXPECT_TRUE(cut.IsDone());
+        EXPECT_GT(progress->intermediate, 0);
+    }
 }
