@@ -126,7 +126,7 @@ public:
     /** @name Error handling */
     //@{
     void addError(const std::string&);
-    void checkErrNo();
+    void checkStream();
     bool hasErrors() const;
     void clearErrors();
     std::vector<std::string> getErrors() const;
@@ -195,6 +195,7 @@ protected:
         std::string FileName;
         const Base::Persistence* Object;
     };
+    virtual std::string streamError() const;
     std::vector<FileEntry> FileList;
     UniqueFileNameManager FileNameManager;
     std::vector<std::string> Errors;
@@ -256,6 +257,10 @@ public:
     void putNextEntry(const char* filename, const char* objName = nullptr) override;
     void close();
 
+protected:
+    std::string streamError() const override;
+
+public:
     ZipWriter(const ZipWriter&) = delete;
     ZipWriter(ZipWriter&&) = delete;
     ZipWriter& operator=(const ZipWriter&) = delete;
