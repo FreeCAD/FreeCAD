@@ -312,16 +312,14 @@ void Part::FaceMaker::postBuild()
         }
     }
     else if (MyHistoryAlgorithm == App::HistoryAlgorithm::V2) {
-        std::unordered_map<Data::MappedName, int, Data::MappedNameHasher> linkedNamesUses;
-        std::unordered_map<Data::IndexedName, std::pair<std::vector<Data::MappedName>, bool>, Data::IndexedNameHasher>
-            linkedNameMap;
+        NonOverlappingAdjacentElementMap linkedNameMap;
 
         for (size_t faceIndex = 0; faceIndex < faces.size(); faceIndex++) {
             Data::IndexedName faceIndexName = Data::IndexedName::fromConst("Face", faceIndex + 1);
             const TopoShape& face = faces[faceIndex];
 
-            // mapping with inner wires will cause ambiguity with
-            // other faces using those wires as outer wires
+            // inner wires subtract from faces, instead of adding to them. we only want to include data that adds
+            // to a face, so pick the outer wire and only map with that.
             TopoShape outerWire = face.splitWires();
 
             for (unsigned long edgeIndex = 1; edgeIndex <= outerWire.countSubShapes(TopAbs_EDGE);
@@ -340,81 +338,25 @@ void Part::FaceMaker::postBuild()
                     );
                 }
 
-                auto linkedNameMapIterator
-                    = linkedNameMap.try_emplace(faceIndexName, std::vector<Data::MappedName>(), true);
-                linkedNameMapIterator.first->second.first.push_back(edgeMappedName);
-
-                linkedNamesUses[edgeMappedName]++;
+                linkedNameMap.addAdjacentName(faceIndexName, edgeMappedName);
             }
         }
 
-        bool hasChangedMap = true;
-
-        // remove duplicate elements (elements present in multiple faces) from linked names
-        while (hasChangedMap) {
-            std::vector<std::unordered_map<Data::MappedName, int, Data::MappedNameHasher>::iterator>
-                iteratorsToDecrement;
-            hasChangedMap = false;
-
-            for (auto& linkedNameEntry : linkedNameMap) {
-                std::vector<std::unordered_map<Data::MappedName, int, Data::MappedNameHasher>::iterator>
-                    duplicateCountEntryIterators;
-                std::vector<Data::MappedName> filteredLinkedNames;
-
-                for (const Data::MappedName& linkedName : linkedNameEntry.second.first) {
-                    auto duplicateEntryIterator = linkedNamesUses.find(linkedName);
-
-                    if (duplicateEntryIterator != linkedNamesUses.end()) {
-                        if (duplicateEntryIterator->second == 1) {
-                            filteredLinkedNames.push_back(linkedName);
-                        }
-                        else {
-                            duplicateCountEntryIterators.push_back(duplicateEntryIterator);
-                        }
-                    }
-                }
-
-                size_t filteredNameSize = filteredLinkedNames.size();
-
-                if (filteredNameSize && filteredNameSize != linkedNameEntry.second.first.size()) {
-                    linkedNameEntry.second.first = filteredLinkedNames;
-
-                    iteratorsToDecrement.insert(
-                        iteratorsToDecrement.begin(),
-                        duplicateCountEntryIterators.begin(),
-                        duplicateCountEntryIterators.end()
-                    );
-
-                    hasChangedMap = true;
-                }
-
-                linkedNameEntry.second.second = duplicateCountEntryIterators.empty();
-            }
-
-            for (auto& duplicateCountEntryIterator : iteratorsToDecrement) {
-                duplicateCountEntryIterator->second--;
-            }
-        }
-
+        linkedNameMap.build();
         std::vector<std::string> mapperFlags {Data::MAPPER_FLAG_LOWER};
 
-        for (const auto& linkedNameEntry : linkedNameMap) {
-            if (linkedNameEntry.second.first.size()) {
-                if (linkedNameEntry.second.second) {
-                    if (mapperFlags.size() == 1) {
-                        mapperFlags.push_back(Data::MAPPER_FLAG_NON_DUPLICATE);
-                    }
-                }
-                else if (mapperFlags.size() > 1) {
-                    mapperFlags.pop_back();
-                }
+        if (linkedNameMap.isSuccess()) {
+            mapperFlags.push_back(Data::MAPPER_FLAG_NON_DUPLICATE);
+        }
 
+        for (const auto& linkedNameEntry : linkedNameMap.getInternalMap()) {
+            if (linkedNameEntry.second.size()) {
                 this->myTopoShape.setElementName(
                     linkedNameEntry.first,
                     Data::MappedName::fromEncodedMappedSection(
                         Data::MappedName::makeEncodedSection(
                             {},
-                            linkedNameEntry.second.first,
+                            linkedNameMap.getAdjacentElementNames(linkedNameEntry.second),
                             this->myTopoShape.Tag,
                             op,
                             0,

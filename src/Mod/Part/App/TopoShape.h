@@ -25,6 +25,7 @@
 #pragma once
 
 #include "TopoDS_Shape.hxx"
+#include <cstddef>
 #include <iosfwd>
 #include <list>
 #include <unordered_map>
@@ -134,6 +135,56 @@ struct PartExport IncludedHistoryMapValue
         : incomingShape(newIncomingShape)
         , incomingShapeElementIdx(newIncomingShapeElementIdx)
         , incomingShapeElementName(newIncomingShapeElementName) {};
+};
+
+// A datatype used for various naming operations related to the V2 topological naming system.
+// This map stores elements adjacent to other elements, with no elements shared between entries.
+// FOR REVIEWERS: should this be moved to its own header and translation unit?
+class PartExport NonOverlappingAdjacentElementMap
+{
+public:
+    bool isSuccess() const {
+        return success;
+    };
+
+    void build();
+
+    void reserve(size_t sizeToReserve);
+    void clear() {
+        built = false;
+        success = false;
+
+        names.clear();
+        adjacentNameMap.clear();
+    }
+
+    // FOR REVIEWERS: are there any issues with the use of optional here? it should make things safer and easier
+    std::optional<const std::vector<Data::MappedName>> getAdjacentElementNames(const Data::IndexedName& rootElement) const;
+    const std::vector<Data::MappedName> getAdjacentElementNames(const std::vector<size_t>& mappedNameIndexes) const;
+    const std::unordered_map<Data::IndexedName, std::vector<size_t>, Data::IndexedNameHasher> getInternalMap() const;
+    // returns `nullptr` if index is out of bounds.
+    const Data::MappedName* getNameByIndex(size_t index) const;
+    
+    void addAdjacentName(const Data::IndexedName& rootElement, const Data::MappedName& adjacentName);
+    
+private:
+    struct RegisteredMappedName {
+        Data::MappedName name;
+        int currentLoopUses = 0;
+        int nextLoopUses = 0;
+
+        RegisteredMappedName(Data::MappedName name)
+            : name(name) { };
+
+        bool operator==(const Data::MappedName& otherName) const {
+            return name == otherName;
+        }
+    };
+
+    std::vector<RegisteredMappedName> names;
+    std::unordered_map<Data::IndexedName, std::vector<size_t>, Data::IndexedNameHasher> adjacentNameMap;
+    bool success = false;
+    bool built = false;
 };
 
 using IncludedHistoryMap

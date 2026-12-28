@@ -30,6 +30,7 @@
 
 #include <Base/BytesView.h>
 
+#include "Base/Tools.h"
 #include "FCGlobal.h"
 
 namespace Data
@@ -401,24 +402,35 @@ private:
     int index;
 };
 
-// qHash was removed, so i'm using a string hasher here. It might be faster if we reimported qHash.
 class AppExport IndexedNameHasher {
     public:
         std::size_t operator()(const IndexedName& name) const {
-            return stringHasher(name.toString());
+            size_t stringLength = strlen(name.getType());
+            
+            if (stringLength > 1) {
+                // the second to last character should be unique for each type. (including types
+                // with `Internal` prefix)
+                std::size_t seed = characterHasher(name.getType()[stringLength - 2]);
+                Base::hash_combine(seed, name.getIndex());
+            
+                return seed;
+            }
+
+            // last ditch backup. why is the type one or less bytes?
+            return stringLength;
         };
 
         std::size_t operator()(const std::vector<IndexedName>& names) const {
             std::size_t seed = names.size();
 
             for (const IndexedName& name : names) {
-                seed ^= stringHasher(name.toString()) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+                Base::hash_combine(seed, operator()(name));
             }
 
             return seed;
         };
     private:
-        std::hash<std::string> stringHasher { };
+        std::hash<char> characterHasher { };
 };
 
 }  // namespace Data

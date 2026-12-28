@@ -22,11 +22,14 @@
  *                                                                          *
  ***************************************************************************/
 
+#include "App/IndexedName.h"
+#include "App/MappedName.h"
 #include "TopoDS_Shape.hxx"
 #include <cassert>
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <optional>
 #include <sstream>
 #include <unordered_map>
 #include <unordered_set>
@@ -1674,6 +1677,125 @@ void checkForParallelOrCoplanar(
         }
     }
 }
+
+void NonOverlappingAdjacentElementMap::build() {
+    ZoneScoped;
+
+    success = false;
+    built = true;
+
+    bool hasChangedMap = false;
+
+    do {
+        for (auto& adjacentNamePair : adjacentNameMap) {
+            bool foundUniqueAdjacentName = false;
+
+            for (size_t& adjacentNameIdx : adjacentNamePair.second) {
+                RegisteredMappedName& adjacentName = names[adjacentNameIdx];
+
+                if (adjacentName.currentLoopUses == 1) {
+                    foundUniqueAdjacentName = true;
+                    break;
+                }
+            }
+
+            if (foundUniqueAdjacentName) {
+                success = true;
+                hasChangedMap = true;
+
+                auto adjacentNameIt = adjacentNamePair.second.begin();
+                
+                // FOR REVIEWERS: maybe we should use something that feels safer? (this is safe,
+                // don't get me wrong)
+                while (adjacentNameIt != adjacentNamePair.second.end()) {
+                    RegisteredMappedName& adjacentName = names[*adjacentNameIt];
+
+                    if (adjacentName.currentLoopUses != 1) {
+                        adjacentName.nextLoopUses--;
+                        adjacentNamePair.second.erase(adjacentNameIt);
+                    } else {
+                        adjacentNameIt++;
+                    }
+                }
+            }
+        }
+
+        if (hasChangedMap) {
+            for (RegisteredMappedName& adjacentName : names) {
+                adjacentName.currentLoopUses = adjacentName.nextLoopUses;
+            }
+
+            hasChangedMap = false;
+        }
+    } while (hasChangedMap);
+}
+
+void NonOverlappingAdjacentElementMap::reserve(size_t sizeToReserve) {
+    if (names.capacity() < sizeToReserve) {
+        built = false;
+
+        names.reserve(sizeToReserve);
+        adjacentNameMap.reserve(sizeToReserve);
+    }
+}
+
+std::optional<const std::vector<Data::MappedName>> NonOverlappingAdjacentElementMap::getAdjacentElementNames(const Data::IndexedName& rootElement) const
+{
+    ZoneScoped;
+
+    auto adjacentNameMapIterator = adjacentNameMap.find(rootElement);
+
+    if (adjacentNameMapIterator != adjacentNameMap.end()) {
+        return {getAdjacentElementNames(adjacentNameMapIterator->second)};
+    } else {
+        return std::nullopt;
+    }
+}
+
+const std::vector<Data::MappedName> NonOverlappingAdjacentElementMap::getAdjacentElementNames(const std::vector<size_t>& mappedNameIndexes) const
+{
+    ZoneScoped;
+
+    std::vector<Data::MappedName> returnVector;
+    returnVector.reserve(mappedNameIndexes.size());
+
+    size_t namesSize = names.size();
+
+    for (const size_t& mappedNameIndex : mappedNameIndexes) {
+        if (mappedNameIndex < namesSize) {
+            returnVector.push_back(names[mappedNameIndex].name);
+        }
+    }
+
+    return returnVector;
+}
+
+const std::unordered_map<Data::IndexedName, std::vector<size_t>, Data::IndexedNameHasher> NonOverlappingAdjacentElementMap::getInternalMap() const
+{
+    return adjacentNameMap;
+}
+
+const Data::MappedName* NonOverlappingAdjacentElementMap::getNameByIndex(size_t index) const {
+    if (index < names.size()) {
+        return &names[index].name;
+    } else {
+        return nullptr;
+    }
+}
+
+void NonOverlappingAdjacentElementMap::addAdjacentName(const Data::IndexedName& rootElement, const Data::MappedName& adjacentName) {
+    ZoneScoped;
+
+    auto namesIterator = std::find(names.begin(), names.end(), adjacentName);
+
+    if (namesIterator == names.end()) {
+        namesIterator = names.insert(names.end(), RegisteredMappedName{adjacentName});
+    }
+
+    namesIterator->nextLoopUses = ++namesIterator->currentLoopUses;
+    adjacentNameMap[rootElement].push_back(std::distance(names.begin(), namesIterator));
+}
+
 
 // TODO: Refactor makeShapeWithElementMap to reduce complexity
 TopoShape& TopoShape::makeShapeWithElementMap(
