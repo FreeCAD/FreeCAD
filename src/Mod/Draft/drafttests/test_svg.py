@@ -111,6 +111,37 @@ class DraftSVG(test_base.DraftTestCaseDoc):
 class DraftSVGImportRegression(test_base.DraftTestCaseDoc):
     """Regression tests for SVG import."""
 
+    def test_skip_ellipses_without_valid_radii(self):
+        """An invalid or disabled ellipse must not prevent importing later shapes (#34484)."""
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" version="1.1" '
+            'width="100mm" height="100mm" viewBox="0 0 100 100">'
+            '<g transform="translate(15,25)">'
+            '<ellipse ry="5"/>'
+            '<ellipse rx="5"/>'
+            '<ellipse/>'
+            '<ellipse rx="0" ry="5"/>'
+            '<ellipse rx="5" ry="-2"/>'
+            "</g>"
+            '<rect x="10" y="20" width="30" height="40"/>'
+            "</svg>"
+        )
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "ellipses.svg")
+            with open(path, "w", encoding="utf-8") as svg_file:
+                svg_file.write(svg)
+            importSVG.insert(path, self.doc.Name)
+
+        self.assertEqual(len(self.doc.Objects), 1)
+        shape = self.doc.Objects[0].Shape
+        self.assertFalse(shape.isNull())
+        self.assertTrue(shape.isValid())
+        bounds = shape.optimalBoundingBox(False, False)
+        self.assertAlmostEqual(bounds.Center.x, 25.0, delta=1e-6)
+        self.assertAlmostEqual(bounds.Center.y, -40.0, delta=1e-6)
+        self.assertAlmostEqual(bounds.XLength, 30.0, delta=1e-6)
+        self.assertAlmostEqual(bounds.YLength, 40.0, delta=1e-6)
+
     def test_tall_ellipse_keeps_its_center(self):
         """An ellipse with ry > rx must rotate about its own center (#5297)."""
         # Keep the curve analytic even when arc approximation is enabled.
