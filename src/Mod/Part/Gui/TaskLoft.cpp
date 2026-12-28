@@ -23,15 +23,9 @@
  ***************************************************************************/
 
 
-#include <Mod/Part/App/ShapeAnalysis_FreeBoundsFix.h>
-#include <Precision.hxx>
 #include <QMessageBox>
 #include <QTextStream>
 #include <QTreeWidget>
-#include <ShapeAnalysis_FreeBounds.hxx>
-#include <TopoDS.hxx>
-#include <TopoDS_Iterator.hxx>
-#include <TopTools_HSequenceOfShape.hxx>
 
 
 #include <App/Application.h>
@@ -45,15 +39,20 @@
 #include <Gui/ViewProvider.h>
 
 #include <Mod/Part/App/PartFeature.h>
-
-#include <BRep_Tool.hxx>
-#include <TopExp_Explorer.hxx>
+#include <Mod/Part/App/TopoShape.h>
 
 #include "TaskLoft.h"
 #include "ui_TaskLoft.h"
 
 
 using namespace PartGui;
+
+namespace
+{
+
+constexpr int profileKindRole = Qt::UserRole + 1;
+
+}  // namespace
 
 class LoftWidget::Private
 {
@@ -111,48 +110,28 @@ void LoftWidget::findShapes()
         if (topoShape.isNull()) {
             continue;
         }
-        TopoDS_Shape shape = topoShape.getShape();
-        if (shape.IsNull()) {
+        if (topoShape.getShape().Infinite()) {
             continue;
         }
 
-        bool viable = false;
-        TopExp_Explorer xp(shape, TopAbs_WIRE);
-        int wireCount = 0;
-        bool allClosed = true;
-        for (; xp.More() && wireCount <= 1; xp.Next(), wireCount++) {
-            if (!BRep_Tool::IsClosed(TopoDS::Wire(xp.Current()))) {
-                allClosed = false;
-                break;
-            }
-        }
-        if (wireCount == 1 && allClosed) {
-            viable = true;
-        }
-        else if (!wireCount) {
-            int vertexCount = 0;
-            TopExp_Explorer xp(shape, TopAbs_VERTEX);
-            for (; xp.More() && vertexCount <= 1; xp.Next(), vertexCount++)
-                ;
-            if (vertexCount == 1) {
-                viable = true;
-            }
+        Part::ProfileKind kind = Part::classifyProfile(topoShape);
+        if (kind == Part::ProfileKind::Unusable) {
+            continue;
         }
 
-        if (viable) {
-            QString label = QString::fromUtf8(obj->Label.getValue());
-            QString name = QString::fromUtf8(obj->getNameInDocument());
-            QTreeWidgetItem* child = new QTreeWidgetItem();
-            child->setText(0, label);
-            child->setToolTip(0, label);
-            child->setData(0, Qt::UserRole, name);
-            Gui::ViewProvider* vp = activeGui->getViewProvider(obj);
-            if (vp) {
-                child->setIcon(0, vp->getIcon());
-            }
-            d->ui.selector->availableTreeWidget()->addTopLevelItem(child);
+        QString label = QString::fromUtf8(obj->Label.getValue());
+        QString name = QString::fromUtf8(obj->getNameInDocument());
+        QTreeWidgetItem* child = new QTreeWidgetItem();
+        child->setText(0, label);
+        child->setToolTip(0, label);
+        child->setData(0, Qt::UserRole, name);
+        child->setData(0, profileKindRole, static_cast<int>(kind));
+        Gui::ViewProvider* vp = activeGui->getViewProvider(obj);
+        if (vp) {
+            child->setIcon(0, vp->getIcon());
         }
-    }  // end for objs
+        d->ui.selector->availableTreeWidget()->addTopLevelItem(child);
+    }
 }
 
 bool LoftWidget::accept()
@@ -190,10 +169,24 @@ bool LoftWidget::accept()
         );
         return false;
     }
+    bool hasOpenWire = false;
+    bool hasClosedWire = false;
     for (int i = 0; i < count; i++) {
         QTreeWidgetItem* child = d->ui.selector->selectedTreeWidget()->topLevelItem(i);
         QString name = child->data(0, Qt::UserRole).toString();
         str << "App.getDocument('" << d->document.c_str() << "')." << name << ", ";
+
+        auto kind = static_cast<Part::ProfileKind>(child->data(0, profileKindRole).toInt());
+        hasOpenWire = hasOpenWire || kind == Part::ProfileKind::OpenWire;
+        hasClosedWire = hasClosedWire || kind == Part::ProfileKind::ClosedWire;
+    }
+    if (hasOpenWire && hasClosedWire) {
+        QMessageBox::critical(
+            this,
+            tr("Incompatible Profiles"),
+            tr("Open and closed profiles cannot be combined in one loft.")
+        );
+        return false;
     }
 
     try {
