@@ -709,10 +709,10 @@ Para bruto a partir da &apos;caixa delimitadora&apos; do objeto base, isso signi
       <translation>Todos os objetos serão processados usando as mesmas propriedades da operação</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="72"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="157"/>
-      <location filename="../panels/PageBaseLocationEdit.ui" line="43"/>
       <location filename="../panels/PropertyBag.ui" line="62"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="72"/>
+      <location filename="../panels/PageBaseLocationEdit.ui" line="43"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="157"/>
       <source>Add</source>
       <translation>Adicionar</translation>
     </message>
@@ -722,18 +722,30 @@ Para bruto a partir da &apos;caixa delimitadora&apos; do objeto base, isso signi
       <translation>Lista de operações com geometria base no trabalho atual</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="82"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="167"/>
-      <location filename="../panels/PageBaseLocationEdit.ui" line="53"/>
       <location filename="../panels/PropertyBag.ui" line="48"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="82"/>
+      <location filename="../panels/PageBaseLocationEdit.ui" line="53"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="167"/>
       <source>Remove</source>
       <translation>Remover</translation>
     </message>
     <message>
-      <location filename="../panels/PageBaseGeometryEdit.ui" line="92"/>
       <location filename="../panels/PageOpPocketExtEdit.ui" line="149"/>
+      <location filename="../panels/PageBaseGeometryEdit.ui" line="92"/>
       <source>Clear</source>
       <translation>Limpar</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="39"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="52"/>
+      <source>Automatic</source>
+      <translation>Automática</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="44"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="57"/>
+      <source>Manual</source>
+      <translation>Manual</translation>
     </message>
     <message>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="62"/>
@@ -815,16 +827,16 @@ Redefinir exclui todos os itens atuais da lista e a preenche com todos os furos 
       <translation>Lista de posições a serem processadas</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpProbeEdit.ui" line="26"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="134"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="24"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="134"/>
+      <location filename="../panels/PageOpProbeEdit.ui" line="26"/>
       <source>X</source>
       <translation>X</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpProbeEdit.ui" line="43"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="139"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="29"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="139"/>
+      <location filename="../panels/PageOpProbeEdit.ui" line="43"/>
       <source>Y</source>
       <translation>Y</translation>
     </message>
@@ -854,8 +866,8 @@ Redefinir exclui todos os itens atuais da lista e a preenche com todos os furos 
       <translation>Editar</translation>
     </message>
     <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="39"/>
       <location filename="../panels/SetupGlobal.ui" line="36"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="39"/>
       <source>Start depth</source>
       <translation>Profundidade inicial</translation>
     </message>
@@ -872,8 +884,8 @@ Redefinir exclui todos os itens atuais da lista e a preenche com todos os furos 
       <translation>Transferir o valor Z do recurso selecionado como profundidade inicial da operação</translation>
     </message>
     <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="85"/>
       <location filename="../panels/SetupGlobal.ui" line="52"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="85"/>
       <source>Final depth</source>
       <translation>Profundidade final</translation>
     </message>
@@ -889,46 +901,6 @@ Redefinir exclui todos os itens atuais da lista e a preenche com todos os furos 
       <translation>Transferir o valor Z do recurso selecionado como profundidade final da operação</translation>
     </message>
     <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
-      <location filename="../panels/PageHeightsEdit.ui" line="190"/>
-      <location filename="../panels/SetupGlobal.ui" line="68"/>
-      <source>Step down</source>
-      <translation>Passo vertical</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="138"/>
-      <location filename="../panels/PageHeightsEdit.ui" line="197"/>
-      <source>The depth in Z-axis the operation moves downwards between layers. This value depends on the tool being used, the material to be cut, available cooling and many other factors. Consult the tool manufacturers data sheets for the proper value.</source>
-      <translation>A profundidade no eixo Z que a operação desce entre as camadas. Este valor depende da ferramenta usada, do material a ser cortado, da refrigeração disponível e de muitos outros fatores. Consulte as fichas técnicas do fabricante da ferramenta para obter o valor adequado.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="163"/>
-      <location filename="../panels/PageHeightsEdit.ui" line="222"/>
-      <source>Finish step down</source>
-      <translation>Passo vertical de acabamento</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="170"/>
-      <source>Depth of the final cut of the operation. Can be used to produce a cleaner finish.</source>
-      <translation>Profundidade do corte final da operação. Pode ser usado para produzir um acabamento mais limpo.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="20"/>
-      <source>Min Diameter</source>
-      <translation>Diâmetro mínimo</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="318"/>
-      <source>Max diameter</source>
-      <translation>Diâmetro máximo</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="74"/>
-      <source>Transfer the Z value of the selected feature as the final depth for the operation.</source>
-      <translation>Transferir o valor Z do recurso selecionado como profundidade final da operação.</translation>
-    </message>
-    <message>
       <location filename="../panels/PageHeightsEdit.ui" line="26"/>
       <source>Work plane</source>
       <translation>Plano de trabalho</translation>
@@ -937,11 +909,6 @@ Redefinir exclui todos os itens atuais da lista e a preenche com todos os furos 
       <location filename="../panels/PageHeightsEdit.ui" line="33"/>
       <source>The frame this operation works in. Heights and depths are measured in it, so changing it makes manually entered values stale.</source>
       <translation>O sistema de referência em que esta operação trabalha. Alturas e profundidades são medidas nele, então alterá-lo torna desatualizados os valores inseridos manualmente.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="119"/>
-      <source>The height above which it is safe to move the tool bit with rapid movements. Below this height all lateral and downward movements are performed with feed rate speeds.</source>
-      <translation>A altura acima da qual é seguro mover a ferramenta com movimento rápido. Abaixo desta altura, todos os movimentos laterais e descendentes são realizados com a velocidade da taxa de alimentação.</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="144"/>
@@ -957,6 +924,25 @@ Redefinir exclui todos os itens atuais da lista e a preenche com todos os furos 
       <location filename="../panels/PageHeightsEdit.ui" line="164"/>
       <source>Transfer the Z value of the selected feature as the start height for the operation</source>
       <translation>Transferir o valor Z do recurso selecionado como altura inicial da operação</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="190"/>
+      <location filename="../panels/SetupGlobal.ui" line="68"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
+      <source>Step down</source>
+      <translation>Passo vertical</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="197"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="138"/>
+      <source>The depth in Z-axis the operation moves downwards between layers. This value depends on the tool being used, the material to be cut, available cooling and many other factors. Consult the tool manufacturers data sheets for the proper value.</source>
+      <translation>A profundidade no eixo Z que a operação desce entre as camadas. Este valor depende da ferramenta usada, do material a ser cortado, da refrigeração disponível e de muitos outros fatores. Consulte as fichas técnicas do fabricante da ferramenta para obter o valor adequado.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="222"/>
+      <location filename="../panels/PageDepthsEdit.ui" line="163"/>
+      <source>Finish step down</source>
+      <translation>Passo vertical de acabamento</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="229"/>
@@ -1028,6 +1014,32 @@ Forma da ferramenta: mais seguro - verifica a folga usando a seção transversal
       <translation>Distância mínima de folga entre a ferramenta e qualquer sólido durante os movimentos de ligação. Aplica-se a todos os modos de ligação.</translation>
     </message>
     <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="170"/>
+      <source>Depth of the final cut of the operation. Can be used to produce a cleaner finish.</source>
+      <translation>Profundidade do corte final da operação. Pode ser usado para produzir um acabamento mais limpo.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDiametersEdit.ui" line="20"/>
+      <source>Min Diameter</source>
+      <translation>Diâmetro mínimo</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="318"/>
+      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
+      <source>Max diameter</source>
+      <translation>Diâmetro máximo</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDiametersEdit.ui" line="74"/>
+      <source>Transfer the Z value of the selected feature as the final depth for the operation.</source>
+      <translation>Transferir o valor Z do recurso selecionado como profundidade final da operação.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="119"/>
+      <source>The height above which it is safe to move the tool bit with rapid movements. Below this height all lateral and downward movements are performed with feed rate speeds.</source>
+      <translation>A altura acima da qual é seguro mover a ferramenta com movimento rápido. Abaixo desta altura, todos os movimentos laterais e descendentes são realizados com a velocidade da taxa de alimentação.</translation>
+    </message>
+    <message>
       <location filename="../panels/PageHeightsEdit.ui" line="87"/>
       <source>The height where lateral movement of the toolbit is not obstructed by any fixtures or the part / stock material itself.</source>
       <translation>A altura onde o movimento lateral da ferramenta não é obstruído nem pelo bloco bruto nem por alguma fixação.</translation>
@@ -1087,6 +1099,11 @@ Valores maiores (mais à direita) calculam mais rápido; valores menores (mais �
       <translation>Controlador de ferramenta</translation>
     </message>
     <message>
+      <location filename="../panels/PageToolControllerEdit.ui" line="54"/>
+      <source>The coolant mode to be used for this operation</source>
+      <translation>O modo de refrigeração a ser usado nesta operação</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="38"/>
       <source>Accuracy vs performance</source>
       <translation>Precisão vs. desempenho</translation>
@@ -1132,14 +1149,32 @@ Valores maiores (mais à direita) calculam mais rápido; valores menores (mais �
       <translation>&lt;b&gt;Parâmetros da hélice&lt;/b&gt;</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="267"/>
+      <location filename="../panels/PageOpHelixEdit.ui" line="86"/>
+      <source>Max pitch</source>
+      <translation>Passo máximo</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="274"/>
       <source>The maximum allowable descent in a single revolution of the helix. Set to zero to disable limitation by pitch.</source>
       <translation>A descida máxima permitida em uma única volta da hélice. Defina como zero para desativar a limitação pelo passo.</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="284"/>
+      <location filename="../panels/PageOpHelixEdit.ui" line="100"/>
+      <source>Max ramp angle</source>
+      <translation>Ângulo máximo de rampa</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="291"/>
       <source>The maximum allowable angle of the helix ramp entry. Set to zero to disable limitation by ramp angle.</source>
       <translation>O ângulo máximo permitido para a entrada em rampa da hélice. Defina como zero para desativar a limitação pelo ângulo de rampa.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="301"/>
+      <location filename="../panels/PageOpHelixEdit.ui" line="160"/>
+      <source>Cone angle</source>
+      <translation>Ângulo do cone</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="325"/>
@@ -1300,8 +1335,8 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>Tipo de operação</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="486"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="152"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="486"/>
       <source>Lift distance</source>
       <translation>Distância de elevação</translation>
     </message>
@@ -1354,10 +1389,50 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>Junta reta</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpDeburrEdit.ui" line="116"/>
-      <location filename="../panels/PageOpDeburrEdit.ui" line="143"/>
+      <location filename="../panels/PageOpFluteEdit.ui" line="37"/>
+      <source>Reverse the cut direction (enters at the deep end)</source>
+      <translation>Inverte a direção de corte (entra pela extremidade mais profunda)</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="40"/>
+      <source>Reverse Direction</source>
+      <translation>Inverter direção</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="48"/>
+      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
+      <translation>Recua o final do percurso pelo raio da ferramenta quando o canal termina em profundidade (extremidade cega). Não tem efeito quando o percurso sobe em rampa de volta à superfície do bruto.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="51"/>
+      <source>Blind End Compensation</source>
+      <translation>Compensação de extremidade cega</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="59"/>
+      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. Uncheck to keep every selected edge as its own independent flute path.</source>
+      <translation>Une as arestas conectadas que se encontram com continuidade tangente (linhas colineares ou curvas unidas suavemente) em um único percurso de canal. Desmarque para manter cada aresta selecionada como um percurso de canal independente.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="62"/>
+      <source>Combine Tangent Segments</source>
+      <translation>Combinar segmentos tangentes</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="70"/>
+      <source>Axial Stock to Leave</source>
+      <translation>Sobremetal axial</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="77"/>
+      <source>Stock to leave in the axial (depth) direction</source>
+      <translation>Sobremetal na direção axial (profundidade)</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="80"/>
       <location filename="../panels/PageOpFluteEdit.ui" line="173"/>
+      <location filename="../panels/PageOpDeburrEdit.ui" line="116"/>
+      <location filename="../panels/PageOpDeburrEdit.ui" line="143"/>
       <location filename="../panels/ToolEditor.ui" line="77"/>
       <location filename="../panels/ToolEditor.ui" line="134"/>
       <location filename="../panels/ToolEditor.ui" line="144"/>
@@ -1369,6 +1444,81 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <location filename="../panels/ToolEditor.ui" line="280"/>
       <source>mm</source>
       <translation>mm</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="107"/>
+      <source>2D Fluting (flat wire selected)</source>
+      <translation>Acanalamento 2D (arame plano selecionado)</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="110"/>
+      <source>font-weight: bold;</source>
+      <translation>font-weight: bold;</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="118"/>
+      <source>Fluting Type</source>
+      <translation>Tipo de acanalamento</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="125"/>
+      <source>Z profile for a flat (2D) wire: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps entry and exit.</source>
+      <translation>Perfil Z para um arame plano (2D): RampFull faz rampa em todo o comprimento; RampStart faz rampa apenas na entrada; RampStartEnd faz rampa na entrada e na saída.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="133"/>
+      <source>Ramp Type</source>
+      <translation>Tipo de rampa</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="140"/>
+      <source>Shape of the Z ramp: Linear is a constant-rate plunge; S-Curve eases at both ends (smoothstep); Smooth is tangent to the floor with an angled entry; Fillet rolls tangentially into the floor for a rounded bottom.</source>
+      <translation>Forma da rampa em Z: Linear é um mergulho a taxa constante; S-Curve suaviza nas duas extremidades (smoothstep); Smooth é tangente ao fundo com entrada angulada; Fillet faz uma transição tangencial até o fundo, deixando-o arredondado.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="148"/>
+      <source>Ramp Length Type</source>
+      <translation>Tipo de comprimento da rampa</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="155"/>
+      <source>Whether Ramp Length or Ramp % defines the ramp size. They are independent — only the selected one is used, and it applies to every selected wire.</source>
+      <translation>Define se Ramp Length ou Ramp % determina o tamanho da rampa. Eles são independentes: apenas o selecionado é usado, e ele se aplica a todos os arames selecionados.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="163"/>
+      <source>Ramp Length</source>
+      <translation>Comprimento da rampa</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="170"/>
+      <source>Length of each ramp segment in mm. Used when Ramp Length Type is set to Length.</source>
+      <translation>Comprimento de cada segmento de rampa em mm. Usado quando Ramp Length Type está definido como Length.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="181"/>
+      <source>Ramp %</source>
+      <translation>Rampa %</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="188"/>
+      <source>Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</source>
+      <translation type="unfinished">Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="197"/>
+      <source> %</source>
+      <translation> %</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="205"/>
+      <source>Reverse which end of the flat wire is the ramp entry point.</source>
+      <translation>Inverte qual extremidade do arame plano é o ponto de entrada da rampa.</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="208"/>
+      <source>Flip Start</source>
+      <translation>Inverter início</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDeburrEdit.ui" line="113"/>
@@ -1515,31 +1665,6 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>Modo de corte</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpHelixEdit.ui" line="86"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="267"/>
-      <source>Max pitch</source>
-      <translation>Passo máximo</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpHelixEdit.ui" line="100"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="284"/>
-      <source>Max ramp angle</source>
-      <translation>Ângulo máximo de rampa</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
-      <source>%</source>
-      <translation>%</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="140"/>
       <source>Radial stock to leave (outer)</source>
       <translation>Sobremetal radial a deixar (externo)</translation>
@@ -1548,12 +1673,6 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <location filename="../panels/PageOpHelixEdit.ui" line="150"/>
       <source>Radial stock to leave (inner)</source>
       <translation>Sobremetal radial a deixar (interno)</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpHelixEdit.ui" line="160"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="301"/>
-      <source>Cone angle</source>
-      <translation>Ângulo do cone</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="173"/>
@@ -1809,15 +1928,10 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>A ferramenta e suas configurações a serem utilizadas para esta operação</translation>
     </message>
     <message>
-      <location filename="../panels/PageToolControllerEdit.ui" line="47"/>
       <location filename="../panels/SetupGlobal.ui" line="261"/>
+      <location filename="../panels/PageToolControllerEdit.ui" line="47"/>
       <source>Coolant mode</source>
       <translation>Modo de refrigeração</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageToolControllerEdit.ui" line="54"/>
-      <source>The coolant mode to be used for this operation</source>
-      <translation>O modo de refrigeração a ser usado nesta operação</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="79"/>
@@ -1833,8 +1947,8 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="204"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="415"/>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="415"/>
       <source>Use start point</source>
       <translation>Usar ponto inicial</translation>
     </message>
@@ -1844,8 +1958,8 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>Limpar arestas</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="221"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="241"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="221"/>
       <source>Use rest machining</source>
       <translation>Usar usinagem do material remanescente</translation>
     </message>
@@ -1926,17 +2040,25 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation type="unfinished">Start at</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
+      <source>Sorting</source>
+      <translation>Ordenação</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
       <source>Radial stock to leave</source>
       <translation>Sobremetal radial</translation>
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
       <source>Retract threshold</source>
       <translation>Limite de retração</translation>
     </message>
@@ -2070,17 +2192,17 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>Estender o início do percurso</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpSlotEdit.ui" line="306"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="51"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="59"/>
-      <source>Layer mode</source>
-      <translation>Modo de camada</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="313"/>
       <source>Set the cut pattern for the operation</source>
       <translation>Define o padrão de corte da operação</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="51"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="59"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
+      <location filename="../panels/PageOpSlotEdit.ui" line="306"/>
+      <source>Layer mode</source>
+      <translation>Modo de camada</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="330"/>
@@ -2156,55 +2278,12 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>Planar: varredura 3D de superfície plana. Rotational: varredura rotacional no 4º eixo.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="23"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="65"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="39"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="23"/>
       <source>Cut pattern</source>
       <translation>Padrão de corte</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="31"/>
-      <location filename="../panels/PageOpSlotEdit.ui" line="322"/>
-      <source>Bidirectional</source>
-      <translation>Bidirecional</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="36"/>
-      <location filename="../panels/PageOpSlotEdit.ui" line="317"/>
-      <source>Directional</source>
-      <translation>Direcional</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
-      <source>Sorting</source>
-      <translation>Ordenação</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="52"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="39"/>
-      <source>Automatic</source>
-      <translation>Automática</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="57"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="44"/>
-      <source>Manual</source>
-      <translation>Manual</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="79"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="81"/>
-      <source>Reverse</source>
-      <translation>Inverter</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="86"/>
-      <source>Approximation</source>
-      <translation>Aproximação</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="72"/>
@@ -2272,8 +2351,8 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
     </message>
     <message>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="234"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="447"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <source>Optimize linear paths</source>
       <translation>Otimizar percursos lineares</translation>
     </message>
@@ -2304,6 +2383,19 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation type="unfinished">The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
+      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
+      <source>%</source>
+      <translation>%</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="231"/>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
@@ -2320,15 +2412,34 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>Deslocamento da profundidade</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="226"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
+      <source>Boundary adjustment</source>
+      <translation>Ajuste de limites</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="175"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="331"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
+      <location filename="../panels/PageOpHelixEdit.ui" line="114"/>
+      <source>Step over</source>
+      <translation>Avançar</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
       <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
       <translation>Selecione o algoritmo a usar: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; ou &apos;Experimental&apos; (não baseado em OCL).</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="226"/>
-      <source>Boundary adjustment</source>
-      <translation>Ajuste de limites</translation>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="136"/>
+      <source>The amount by which the tool is laterally displaced on each cycle of the pattern, specified in percent of the tool diameter.
+
+A step over of 100% results in no overlap between two different cycles.</source>
+      <translation>Distância lateral que a ferramenta é deslocada em cada ciclo do padrão, especificado em porcentagem do diâmetro da ferramenta.
+
+Um passo acima de 100% não resultará em nenhuma sobreposição entre dois ciclos diferentes.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
@@ -2341,28 +2452,9 @@ Não afeta o espaçamento dos pontos do percurso (Sample Interval).</translation
       <translation>Define a resolução mínima de amostragem. Valores menores aumentam rapidamente o tempo de processamento.</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpHelixEdit.ui" line="114"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="175"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="331"/>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
-      <source>Step over</source>
-      <translation>Avançar</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="136"/>
-      <source>The amount by which the tool is laterally displaced on each cycle of the pattern, specified in percent of the tool diameter.
-
-A step over of 100% results in no overlap between two different cycles.</source>
-      <translation>Distância lateral que a ferramenta é deslocada em cada ciclo do padrão, especificado em porcentagem do diâmetro da ferramenta.
-
-Um passo acima de 100% não resultará em nenhuma sobreposição entre dois ciclos diferentes.</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="204"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="154"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
       <source>Sample interval</source>
       <translation>Intervalo de amostragem</translation>
     </message>
@@ -2537,8 +2629,8 @@ Padrão: 3 mm</translation>
       <translation>TPP</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpThreadMillingEdit.ui" line="120"/>
       <location filename="../panels/SetupGlobal.ui" line="24"/>
+      <location filename="../panels/PageOpThreadMillingEdit.ui" line="120"/>
       <source>Operation</source>
       <translation>Operação</translation>
     </message>
@@ -2761,124 +2853,26 @@ Se o raio for maior do que aquele que a etiqueta molda em si, a forma resultante
       <translation>Geração de Etiquetas</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="31"/>
+      <location filename="../panels/PageOpSlotEdit.ui" line="322"/>
+      <source>Bidirectional</source>
+      <translation>Bidirecional</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="36"/>
+      <location filename="../panels/PageOpSlotEdit.ui" line="317"/>
+      <source>Directional</source>
+      <translation>Direcional</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpEngraveEdit.ui" line="65"/>
       <source>Start at vertex</source>
       <translation>Começar no vértice</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="37"/>
-      <source>Reverse the cut direction (enters at the deep end)</source>
-      <translation>Inverte a direção de corte (entra pela extremidade mais profunda)</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="40"/>
-      <source>Reverse Direction</source>
-      <translation>Inverter direção</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="48"/>
-      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
-      <translation>Recua o final do percurso pelo raio da ferramenta quando o canal termina em profundidade (extremidade cega). Não tem efeito quando o percurso sobe em rampa de volta à superfície do bruto.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="51"/>
-      <source>Blind End Compensation</source>
-      <translation>Compensação de extremidade cega</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="59"/>
-      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. Uncheck to keep every selected edge as its own independent flute path.</source>
-      <translation>Une as arestas conectadas que se encontram com continuidade tangente (linhas colineares ou curvas unidas suavemente) em um único percurso de canal. Desmarque para manter cada aresta selecionada como um percurso de canal independente.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="62"/>
-      <source>Combine Tangent Segments</source>
-      <translation>Combinar segmentos tangentes</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="70"/>
-      <source>Axial Stock to Leave</source>
-      <translation>Sobremetal axial</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="77"/>
-      <source>Stock to leave in the axial (depth) direction</source>
-      <translation>Sobremetal na direção axial (profundidade)</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="107"/>
-      <source>2D Fluting (flat wire selected)</source>
-      <translation>Acanalamento 2D (arame plano selecionado)</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="110"/>
-      <source>font-weight: bold;</source>
-      <translation>font-weight: bold;</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="118"/>
-      <source>Fluting Type</source>
-      <translation>Tipo de acanalamento</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="125"/>
-      <source>Z profile for a flat (2D) wire: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps entry and exit.</source>
-      <translation>Perfil Z para um arame plano (2D): RampFull faz rampa em todo o comprimento; RampStart faz rampa apenas na entrada; RampStartEnd faz rampa na entrada e na saída.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="133"/>
-      <source>Ramp Type</source>
-      <translation>Tipo de rampa</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="140"/>
-      <source>Shape of the Z ramp: Linear is a constant-rate plunge; S-Curve eases at both ends (smoothstep); Smooth is tangent to the floor with an angled entry; Fillet rolls tangentially into the floor for a rounded bottom.</source>
-      <translation>Forma da rampa em Z: Linear é um mergulho a taxa constante; S-Curve suaviza nas duas extremidades (smoothstep); Smooth é tangente ao fundo com entrada angulada; Fillet faz uma transição tangencial até o fundo, deixando-o arredondado.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="148"/>
-      <source>Ramp Length Type</source>
-      <translation>Tipo de comprimento da rampa</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="155"/>
-      <source>Whether Ramp Length or Ramp % defines the ramp size. They are independent — only the selected one is used, and it applies to every selected wire.</source>
-      <translation>Define se Ramp Length ou Ramp % determina o tamanho da rampa. Eles são independentes: apenas o selecionado é usado, e ele se aplica a todos os arames selecionados.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="163"/>
-      <source>Ramp Length</source>
-      <translation>Comprimento da rampa</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="170"/>
-      <source>Length of each ramp segment in mm. Used when Ramp Length Type is set to Length.</source>
-      <translation>Comprimento de cada segmento de rampa em mm. Usado quando Ramp Length Type está definido como Length.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="181"/>
-      <source>Ramp %</source>
-      <translation>Rampa %</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="188"/>
-      <source>Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</source>
-      <translation type="unfinished">Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="197"/>
-      <source> %</source>
-      <translation> %</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="205"/>
-      <source>Reverse which end of the flat wire is the ramp entry point.</source>
-      <translation>Inverte qual extremidade do arame plano é o ponto de entrada da rampa.</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="208"/>
-      <source>Flip Start</source>
-      <translation>Inverter início</translation>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="86"/>
+      <source>Approximation</source>
+      <translation>Aproximação</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="20"/>
@@ -2933,6 +2927,12 @@ Use ! no início da linha para desativar individualmente o pós-processamento em
       <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
       <source>Clearing Pattern</source>
       <translation>Padrão de desbaste</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="81"/>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="79"/>
+      <source>Reverse</source>
+      <translation>Inverter</translation>
     </message>
     <message>
       <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
@@ -3540,15 +3540,15 @@ Defina como zero para desativar o realce de código G.</translation>
       <translation>Ajuste do eixo do mapa</translation>
     </message>
     <message>
-      <location filename="../panels/AxisMapEdit.ui" line="20"/>
-      <location filename="../panels/HoldingTagsEdit.ui" line="288"/>
-      <source>Radius</source>
-      <translation>Raio</translation>
-    </message>
-    <message>
       <location filename="../panels/AxisMapEdit.ui" line="40"/>
       <source>Invert Direction</source>
       <translation>Inverter direção</translation>
+    </message>
+    <message>
+      <location filename="../panels/HoldingTagsEdit.ui" line="288"/>
+      <location filename="../panels/AxisMapEdit.ui" line="20"/>
+      <source>Radius</source>
+      <translation>Raio</translation>
     </message>
     <message>
       <location filename="../panels/AxisMapEdit.ui" line="30"/>
@@ -3865,29 +3865,39 @@ Defina como zero para desativar o realce de código G.</translation>
   <context>
     <name>TaskPathSimulator</name>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="14"/>
-      <location filename="../panels/TaskCAMSimulator.ui" line="14"/>
       <location filename="../panels/TaskPathCamoticsSim.ui" line="14"/>
+      <location filename="../panels/TaskCAMSimulator.ui" line="14"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="14"/>
       <source>Path Simulator</source>
       <translation>Simulador de caminho</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="229"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="31"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="229"/>
       <source>Accuracy</source>
       <translation>Precisão</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="278"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="86"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="278"/>
       <source>Job</source>
       <translation>Trabalho</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="55"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="103"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="55"/>
       <source>Activate/resume simulation</source>
       <translation>Ativar/retomar simulação</translation>
+    </message>
+    <message>
+      <location filename="../panels/TaskCAMSimulator.ui" line="127"/>
+      <source>Set default state in accordance with operations visibility</source>
+      <translation>Definir o estado padrão de acordo com a visibilidade das operações</translation>
+    </message>
+    <message>
+      <location filename="../panels/TaskCAMSimulator.ui" line="130"/>
+      <source>Follow operations visibility</source>
+      <translation>Seguir a visibilidade das operações</translation>
     </message>
     <message>
       <location filename="../panels/TaskPathSimulator.ui" line="35"/>
@@ -3900,8 +3910,8 @@ Defina como zero para desativar o realce de código G.</translation>
       <translation>Parar</translation>
     </message>
     <message>
-      <location filename="../panels/TaskPathSimulator.ui" line="58"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="106"/>
+      <location filename="../panels/TaskPathSimulator.ui" line="58"/>
       <source>Play</source>
       <translation>Reproduzir</translation>
     </message>
@@ -3964,16 +3974,6 @@ Defina como zero para desativar o realce de código G.</translation>
       <location filename="../panels/TaskPathCamoticsSim.ui" line="75"/>
       <source>New CAMotics File</source>
       <translation>Novo arquivo CAMotics</translation>
-    </message>
-    <message>
-      <location filename="../panels/TaskCAMSimulator.ui" line="127"/>
-      <source>Set default state in accordance with operations visibility</source>
-      <translation>Definir o estado padrão de acordo com a visibilidade das operações</translation>
-    </message>
-    <message>
-      <location filename="../panels/TaskCAMSimulator.ui" line="130"/>
-      <source>Follow operations visibility</source>
-      <translation>Seguir a visibilidade das operações</translation>
     </message>
   </context>
   <context>
@@ -4931,14 +4931,19 @@ Padrão: 3 mm</translation>
       <translation>Escolha uma tarefa CAM</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="183"/>
+      <location filename="../../../Path/Op/Deburr.py" line="181"/>
       <source>CW</source>
       <translation>Sentido Horário</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="184"/>
+      <location filename="../../../Path/Op/Deburr.py" line="182"/>
       <source>CCW</source>
       <translation>Sentido Anti-horário</translation>
+    </message>
+    <message>
+      <location filename="../../../PathScripts/PathUtils.py" line="586"/>
+      <source>Didn&apos;t find job {0}</source>
+      <translation type="unfinished">Didn&apos;t find job {0}</translation>
     </message>
   </context>
   <context>
@@ -4985,12 +4990,12 @@ Padrão: 3 mm</translation>
       <location filename="../../../Path/Base/PropertyBag.py" line="77"/>
       <location filename="../../../Path/Base/PropertyBag.py" line="114"/>
       <source>List of custom property groups</source>
+      <extracomment>float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=None) bool = field(default=False) str = field(default=&quot;G54&quot;) str = field(default=&quot;off&quot;) str = Z|R for G98/G99, for drill cycles float = field(default=None) int = field(default=0) int = field(default=None)</extracomment>
       <translation>Lista de grupos de propriedades personalizadas</translation>
     </message>
     <message>
       <location filename="../../../Path/Base/SetupSheet.py" line="125"/>
       <source>Default speed for horizontal rapid moves.</source>
-      <extracomment>float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=None) bool = field(default=False) str = field(default=&quot;G54&quot;) str = field(default=&quot;off&quot;) str = Z|R for G98/G99, for drill cycles float = field(default=None) int = field(default=0) int = field(default=None)</extracomment>
       <translation>Velocidade padrão para movimentos rápidos horizontais.</translation>
     </message>
     <message>
@@ -5052,8 +5057,8 @@ Padrão: 3 mm</translation>
       <translation>Estratégia padrão para evitar colisões em novas operações.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="912"/>
       <location filename="../../../Path/Dressup/Boundary.py" line="63"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="912"/>
       <location filename="../../../Path/Dressup/Gui/AxisMap.py" line="56"/>
       <source>The base path to modify</source>
       <translation>O caminho de base para modificar</translation>
@@ -5197,11 +5202,11 @@ Afeta somente a representação do percurso na vista 3D.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="43"/>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="74"/>
-      <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="49"/>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/ZCorrect.py" line="62"/>
       <location filename="../../../Path/Dressup/Gui/Dragknife.py" line="60"/>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="49"/>
+      <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="49"/>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="74"/>
       <source>The base toolpath to modify</source>
       <translation>O caminho de base para modificar</translation>
     </message>
@@ -5231,12 +5236,34 @@ Afeta somente a representação do percurso na vista 3D.</translation>
       <translation>Modificar a saída do percurso da ferramenta</translation>
     </message>
     <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
+      <source>Shape to limit toolpath</source>
+      <translation>Forma para limitar o percurso da ferramenta</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
+      <source>Keep path inside or outside the shape</source>
+      <translation>Manter o percurso dentro ou fora da forma</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="70"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="94"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="358"/>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="70"/>
       <location filename="../../../Path/Op/Profile.py" line="202"/>
       <source>Set distance which will attempts to avoid unnecessary retractions</source>
       <translation>Define a distância que tentará evitar recuos desnecessários</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
+      <source>Apply boundary to Rest Machining
+Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
+      <translation>Aplicar o limite à usinagem de material remanescente
+Não afeta o percurso atual, mas pode ser usado por outras operações com o recurso de usinagem de material remanescente</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
+      <source>Apply offset to boundary shape</source>
+      <translation>Aplicar deslocamento à forma do limite</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="100"/>
@@ -5249,16 +5276,6 @@ Afeta somente a representação do percurso na vista 3D.</translation>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="243"/>
       <source>The style of motion out of the toolpath</source>
       <translation>O estilo do movimento de saída do percurso da ferramenta</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="120"/>
-      <source>Angle of the Lead-In</source>
-      <translation>Ângulo da entrada</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="126"/>
-      <source>Angle of the Lead-Out</source>
-      <translation>Ângulo da saída</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="171"/>
@@ -5291,6 +5308,16 @@ Somente para os estilos: Arc, Line, Perpendicular e Tangent</translation>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="294"/>
       <source>Determine length of the Lead-In</source>
       <translation>Determina o comprimento da entrada</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="120"/>
+      <source>Angle of the Lead-In</source>
+      <translation>Ângulo da entrada</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="126"/>
+      <source>Angle of the Lead-Out</source>
+      <translation>Ângulo da saída</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="138"/>
@@ -5595,49 +5622,16 @@ Acima dessa profundidade não são geradas rampas, mas os comandos de movimento 
       <translation>Tipo de operação adaptável</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1660"/>
-      <source>Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.</source>
-      <translation>Define quanto sobremetal deixar no fundo nesta operação. Esta propriedade só é usada se o ModelAwareExperiment estiver ativado.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1763"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1959"/>
-      <source>Minimum acceptable helix entry diameter, as a percentage of the tool diameter</source>
-      <translation>Diâmetro mínimo aceitável de entrada helicoidal, como porcentagem do diâmetro da ferramenta</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1790"/>
-      <source>Orders cuts by region instead of depth. This property is only used if the ModelAwareExperiment is enabled.</source>
-      <translation>Ordena os cortes por região em vez de profundidade. Esta propriedade só é usada se o ModelAwareExperiment estiver ativado.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1805"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1931"/>
-      <source>Enable the experimental model awareness feature to respect 3D geometry and prevent cutting under overhangs</source>
-      <translation>Ativa o recurso experimental de reconhecimento do modelo para respeitar a geometria 3D e evitar cortes sob saliências</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
-      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
-      <source>Set how much stock to leave on the floor for the operation.</source>
-      <translation>Define quanto sobremetal deixar no fundo nesta operação.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
-      <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
-      <translation>A descida máxima permitida em uma única volta da hélice. Defina como 0 para desativar o limite de passo.</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/PocketBase.py" line="171"/>
-      <location filename="../../../Path/Op/Helix.py" line="162"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1624"/>
       <location filename="../../../Path/Op/Adaptive.py" line="2011"/>
+      <location filename="../../../Path/Op/Helix.py" line="162"/>
       <source>Percent of cutter diameter to step over on each pass</source>
       <translation>Porcentagem do diâmetro do cortador a ser ultrapassado em cada passagem</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="564"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1633"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="564"/>
       <source>Lift distance for rapid moves</source>
       <translation>Levantar a distância para movimentos rápidos</translation>
     </message>
@@ -5656,149 +5650,62 @@ Larger values (further to the right) will calculate faster; smaller values (furt
 Valores maiores (mais à direita) calculam mais rápido; valores menores (mais à esquerda) resultam em percursos de ferramenta mais precisos.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
-      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
-      <translation>Selecione a estratégia de usinagem de superfícies 3D: Surface Scan para acabamento baseado em projeção, Waterline para contornos em Z constante ou Z-Level Hybrid como alternativa sem OCL.</translation>
+      <location filename="../../../Path/Op/Adaptive.py" line="1660"/>
+      <source>Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.</source>
+      <translation>Define quanto sobremetal deixar no fundo nesta operação. Esta propriedade só é usada se o ModelAwareExperiment estiver ativado.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
-      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
-      <translation>Nível de simplificação da malha (1-7): 1=Sem redução, 7=Processamento mais rápido. Reduz agressivamente o número de triângulos em superfícies planas para acelerar o cálculo, preservando com segurança paredes, filetes e arestas vivas. (Observação: requer que a biblioteca Python &apos;pyvista&apos; esteja instalada).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
-      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
-      <translation>Define a resolução mínima de amostragem para a amostragem adaptativa.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
-      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
-      <translation>Ajusta dinamicamente a densidade de amostragem em áreas de alta curvatura.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
-      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
-      <translation>Permite que a ferramenta avance sobre a área evitada (Apenas para valores positivos).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
-      <source>Choose the center point for radial patterns.</source>
-      <translation>Escolha o ponto central dos padrões radiais.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
-      <source>A custom center point for radial patterns.</source>
-      <translation>Um ponto central personalizado para os padrões radiais.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
-      <source>Number of sub-slices for 3D tool compensation.</source>
-      <translation>Número de subfatias para a compensação 3D da ferramenta.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
-      <source>Material to leave on the part in the XY plane.</source>
-      <translation>Material a deixar na peça no plano XY.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
-      <source>Clears only detected horizontal floors.</source>
-      <translation>Desbasta apenas os fundos horizontais detectados.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
-      <source>Ignore outer waterlines.</source>
-      <translation>Ignorar os contornos Waterline externos.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
-      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
-      <translation>As faces verticais selecionadas (uma ou mais) em &apos;Base Geometry&apos; serão preenchidas/tampadas.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
-      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
-      <translation>Pode reduzir drasticamente o tempo de processamento de 5% a 150%, dependendo de certos critérios.Ainda em fase beta - desative se tiver problemas.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
-      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
-      <translation>Manter a ferramenta abaixada durante transições curtas em vez de retrair até a altura de segurança.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
-      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
-      <translation>Comprimento máximo de transição para manter a ferramenta abaixada, como múltiplo do diâmetro da ferramenta (por exemplo, 2.0 = duas vezes o diâmetro da ferramenta).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
-      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
-      <translation>Ativa movimentos inteligentes de entrada e saída para a estratégia Surface Scan. Desativa Keep Tool Down automaticamente quando  está ativo.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
-      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
-      <translation>Taxa de avanço de entrada e saída como porcentagem da taxa de avanço horizontal. 100% significa a taxa de avanço total.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
-      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
-      <translation>Distância de elevação vertical aplicada à entrada / saída.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
-      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
-      <translation>Aumenta a taxa de avanço horizontal no topo do corte, em porcentagem (0% desativa o aumento).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
-      <source>Influences calculation performance vs stability and accuracy.
-Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
-      <translation>Influencia o desempenho do cálculo vs estabilidade e precisão.
-Valores maiores calculam mais rápido; Valores menores resultam em percursos mais precisos.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
-      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
-      <translation>Comprimento máximo de um percurso de ligação com a ferramenta abaixada, como múltiplo da distância direta entre seus pontos finais (por exemplo, 3.0). Não está relacionado ao diâmetro da ferramenta. Ligações mais longas retraem até a altura de folga.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="584"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1669"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="584"/>
       <source>Force plunging into material inside and clearing towards the edges</source>
       <translation>Força mergulho no material dentro e limpeza em direção às bordas</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="593"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1678"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="593"/>
       <source>To take a finishing profile path at the end</source>
       <translation>Para fazer um caminho de perfil de acabamento no final</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
-      <source>The maximum allowable helix ramp entry angle (degrees)
-Set to zero to disable limitation by ramp angle</source>
-      <translation>O ângulo máximo permitido de entrada em rampa helicoidal (graus)
-Defina como zero para desativar a limitação pelo ângulo da rampa</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
-      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
-      <translation>Diâmetro máximo (e nominal) de entrada helicoidal, como porcentagem do diâmetro da ferramenta</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
-      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
-      <translation>AVISO: desativar isto permite que o algoritmo Adaptive2d saia dos limites do bruto em cavidades abertas. Isso pode causar mergulhos erráticos, percursos imprevisíveis e colisões da máquina! Prossiga com extremo cuidado.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1685"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1695"/>
       <source>Stop processing</source>
       <translation>Parar processamento</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
+      <source>The maximum allowable helix ramp entry angle (degrees)
+Set to zero to disable limitation by ramp angle</source>
+      <translation>O ângulo máximo permitido de entrada em rampa helicoidal (graus)
+Defina como zero para desativar a limitação pelo ângulo da rampa</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1736"/>
+      <location filename="../../../Path/Op/Helix.py" line="286"/>
+      <location filename="../../../Path/Op/Helix.py" line="544"/>
+      <source>The maximum allowable descent in a single revolution of the helix
+Set to zero to disable limitation by pitch</source>
+      <translation>A descida máxima permitida em uma única volta da hélice
+Defina como zero para desativar a limitação pelo passo</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
+      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
+      <translation>Diâmetro máximo (e nominal) de entrada helicoidal, como porcentagem do diâmetro da ferramenta</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1763"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1959"/>
+      <source>Minimum acceptable helix entry diameter, as a percentage of the tool diameter</source>
+      <translation>Diâmetro mínimo aceitável de entrada helicoidal, como porcentagem do diâmetro da ferramenta</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
+      <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
+      <translation>A descida máxima permitida em uma única volta da hélice. Defina como 0 para desativar o limite de passo.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1705"/>
@@ -5816,15 +5723,21 @@ Defina como zero para desativar a limitação pelo ângulo da rampa</translation
       <translation>Ângulo do cone da hélice (graus)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="78"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1772"/>
+      <location filename="../../../Path/Op/PocketShape.py" line="78"/>
       <source>Uses the outline of the base geometry.</source>
       <translation>Usa o contorno da geometria a base.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="90"/>
-      <source>Close open area formed by edges or vertical faces by straight line.</source>
-      <translation>Fecha com uma linha reta a área aberta formada por arestas ou faces verticais.</translation>
+      <location filename="../../../Path/Op/Adaptive.py" line="1790"/>
+      <source>Orders cuts by region instead of depth. This property is only used if the ModelAwareExperiment is enabled.</source>
+      <translation>Ordena os cortes por região em vez de profundidade. Esta propriedade só é usada se o ModelAwareExperiment estiver ativado.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1805"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1931"/>
+      <source>Enable the experimental model awareness feature to respect 3D geometry and prevent cutting under overhangs</source>
+      <translation>Ativa o recurso experimental de reconhecimento do modelo para respeitar a geometria 3D e evitar cortes sob saliências</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1909"/>
@@ -5971,10 +5884,10 @@ Forma da ferramenta: mais seguro - verifica a folga usando a seção transversal
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="223"/>
-      <location filename="../../../Path/Op/Waterline.py" line="463"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
-      <location filename="../../../Path/Op/Base.py" line="433"/>
       <location filename="../../../Path/Op/Surface.py" line="418"/>
+      <location filename="../../../Path/Op/Waterline.py" line="463"/>
+      <location filename="../../../Path/Op/Base.py" line="433"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
       <source>Make True, if specifying a Start Point</source>
       <translation>Verdadeiro, especificando um ponto de partida</translation>
     </message>
@@ -6035,32 +5948,32 @@ Forma da ferramenta: mais seguro - verifica a folga usando a seção transversal
       <translation>Passar o código G personalizado pelo pós-processador</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="127"/>
+      <location filename="../../../Path/Op/Deburr.py" line="125"/>
       <source>The desired width of the chamfer</source>
       <translation>A largura desejada do chanfro</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="133"/>
+      <location filename="../../../Path/Op/Deburr.py" line="131"/>
       <source>The additional depth of the toolpath</source>
       <translation>A profundidade adicional do caminho da ferramenta</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="147"/>
+      <location filename="../../../Path/Op/Deburr.py" line="145"/>
       <source>Direction of toolpath</source>
       <translation>Direção do caminho da ferramenta</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="154"/>
+      <location filename="../../../Path/Op/Deburr.py" line="152"/>
       <source>Side of base object</source>
       <translation>Lado do objeto de base</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="162"/>
+      <location filename="../../../Path/Op/Deburr.py" line="160"/>
       <source>The segment where the toolpath starts</source>
       <translation>O segmento onde o caminho da ferramenta começa</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="139"/>
+      <location filename="../../../Path/Op/Deburr.py" line="137"/>
       <source>How to join chamfer segments</source>
       <translation>Como juntar segmentos de chanfro</translation>
     </message>
@@ -6142,8 +6055,8 @@ em vez de furar toda a profundidade em uma única passada</translation>
       <translation>Calcule o comprimento da ponta e subtraia da profundidade final</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="409"/>
       <location filename="../../../Path/Op/Engrave.py" line="108"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="409"/>
       <source>Additional base objects to be engraved</source>
       <translation>Objetos base adicionais a serem gravados</translation>
     </message>
@@ -6227,7 +6140,7 @@ Automatic - ordena os contornos pelo método do vizinho mais próximo, aprimorad
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="153"/>
-      <location filename="../../../Path/Op/Helix.py" line="573"/>
+      <location filename="../../../Path/Op/Helix.py" line="571"/>
       <source>The direction of the circular cuts</source>
       <translation>A direção dos cortes circulares</translation>
     </message>
@@ -6242,61 +6155,61 @@ Para perfil externo - raio do perfil</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="183"/>
-      <location filename="../../../Path/Op/Helix.py" line="422"/>
+      <location filename="../../../Path/Op/Helix.py" line="420"/>
       <source>Set how much stock to leave on the outer wall for the operation.</source>
       <translation>Define quanto sobremetal deixar na parede externa nesta operação.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="192"/>
-      <location filename="../../../Path/Op/Helix.py" line="477"/>
+      <location filename="../../../Path/Op/Helix.py" line="475"/>
       <source>Cone angle of the Helix</source>
       <translation>Ângulo do cone da hélice</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="201"/>
-      <location filename="../../../Path/Op/Helix.py" line="435"/>
+      <location filename="../../../Path/Op/Helix.py" line="433"/>
       <source>Create only one Helix</source>
       <translation>Criar somente uma hélice</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="210"/>
-      <location filename="../../../Path/Op/Helix.py" line="445"/>
+      <location filename="../../../Path/Op/Helix.py" line="443"/>
       <source>Create spiral mill</source>
       <translation>Criar fresamento em espiral</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="219"/>
-      <location filename="../../../Path/Op/Helix.py" line="455"/>
+      <location filename="../../../Path/Op/Helix.py" line="453"/>
       <source>Create finish full circle for helix</source>
       <translation>Criar círculo completo de acabamento para a hélice</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="228"/>
-      <location filename="../../../Path/Op/Helix.py" line="466"/>
+      <location filename="../../../Path/Op/Helix.py" line="464"/>
       <source>Create finish full circle for spiral</source>
       <translation>Criar círculo completo de acabamento para a espiral</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="237"/>
-      <location filename="../../../Path/Op/Helix.py" line="487"/>
+      <location filename="../../../Path/Op/Helix.py" line="485"/>
       <source>Side of profile on which create Path</source>
       <translation>Lado do perfil no qual criar o percurso</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="246"/>
-      <location filename="../../../Path/Op/Helix.py" line="498"/>
+      <location filename="../../../Path/Op/Helix.py" line="496"/>
       <source>Move from wall while retract if there is free space</source>
       <translation>Afastar da parede durante o recuo, se houver espaço livre</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="255"/>
-      <location filename="../../../Path/Op/Helix.py" line="509"/>
+      <location filename="../../../Path/Op/Helix.py" line="507"/>
       <source>Override arcs feed rate to get constant tool cutting speed</source>
       <translation>Substituir a velocidade de avanço em arcos para obter velocidade de corte constante da ferramenta</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="265"/>
-      <location filename="../../../Path/Op/Helix.py" line="520"/>
+      <location filename="../../../Path/Op/Helix.py" line="518"/>
       <source>Replace profiles diameter to get identical size of the holes
 This value can not be less than tool diameter</source>
       <translation>Substituir o diâmetro dos perfis para obter furos de tamanho idêntico
@@ -6304,7 +6217,7 @@ Este valor não pode ser menor que o diâmetro da ferramenta</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="276"/>
-      <location filename="../../../Path/Op/Helix.py" line="532"/>
+      <location filename="../../../Path/Op/Helix.py" line="530"/>
       <source>Determine position of the start and end point
 Angle 0 means start and end points located along axis X
 Set -1 to calculate optimal angle automatically</source>
@@ -6313,17 +6226,8 @@ Set -1 to calculate optimal angle automatically</source>
 Defina -1 para calcular o ângulo ideal automaticamente</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="286"/>
-      <location filename="../../../Path/Op/Helix.py" line="546"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1736"/>
-      <source>The maximum allowable descent in a single revolution of the helix
-Set to zero to disable limitation by pitch</source>
-      <translation>A descida máxima permitida em uma única volta da hélice
-Defina como zero para desativar a limitação pelo passo</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/Helix.py" line="296"/>
-      <location filename="../../../Path/Op/Helix.py" line="563"/>
+      <location filename="../../../Path/Op/Helix.py" line="561"/>
       <source>The maximum allowable ramp entry angle
 Set to zero to disable limitation by ramp angle</source>
       <translation>O ângulo máximo permitido de entrada em rampa
@@ -6331,12 +6235,12 @@ Defina como zero para desativar a limitação pelo ângulo da rampa</translation
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="305"/>
-      <location filename="../../../Path/Op/Helix.py" line="591"/>
+      <location filename="../../../Path/Op/Helix.py" line="589"/>
       <source>Allows to process cone helix from bottom to top</source>
       <translation>Permite processar a hélice cônica de baixo para cima</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="409"/>
+      <location filename="../../../Path/Op/Helix.py" line="407"/>
       <source>Set how much stock to leave on the inner wall for the operation.
 Default inner radius is Tool radius and can not be less than (-ToolRadius)
 For External profile - profile radius</source>
@@ -6361,10 +6265,10 @@ Para perfil externo - raio do perfil</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="114"/>
-      <location filename="../../../Path/Op/Waterline.py" line="267"/>
       <location filename="../../../Path/Op/Pocket.py" line="67"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
       <location filename="../../../Path/Op/Surface.py" line="240"/>
+      <location filename="../../../Path/Op/Waterline.py" line="267"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
       <source>Choose how to process multiple Base Geometry features.</source>
       <translation>Escolha como processar vários recursos de geometria de base.</translation>
     </message>
@@ -6399,10 +6303,35 @@ Para perfil externo - raio do perfil</translation>
       <translation>Ângulo dos padrões de grade, linha e zigue-zague</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/PocketBase.py" line="212"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="359"/>
+      <location filename="../../../Path/Op/Profile.py" line="213"/>
+      <source>Order processing of the shapes
+Automatic: uses nearest neighbour algorithm to sort shapes
+Manual: uses order of shapes selection</source>
+      <translation>Ordem de processamento das formas
+Automatic: usa o algoritmo do vizinho mais próximo para ordenar as formas
+Manual: usa a ordem de seleção das formas</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/PocketBase.py" line="221"/>
       <location filename="../../../Path/Op/PocketBase.py" line="337"/>
       <source>Force maximum stepover even if not all area is cleared. Without this flag set, the stepover may be reduced (for large stepover, &gt;50%) to ensure full area coverage.</source>
       <translation>Forçar o passo lateral máximo mesmo que nem toda a área seja desbastada. Sem esta opção, o passo lateral pode ser reduzido (para passo lateral grande, &gt;50%) para garantir a cobertura total da área.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketBase.py" line="230"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="385"/>
+      <location filename="../../../Path/Op/Profile.py" line="222"/>
+      <source>Distance between roughing and finishing passes</source>
+      <translation>Distância entre as passadas de desbaste e de acabamento</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketBase.py" line="240"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="408"/>
+      <location filename="../../../Path/Op/Profile.py" line="250"/>
+      <source>Adds an additional finishing pass that clears the stock left over from tool deflection</source>
+      <translation>Adiciona um passe de acabamento extra que remove o material deixado pela deflexão da ferramenta</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="249"/>
@@ -6455,15 +6384,15 @@ Para perfil externo - raio do perfil</translation>
       <translation>Limitar a área de apalpação pela forma. O ponto deve estar dentro da forma na profundidade final</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Profile.py" line="105"/>
       <location filename="../../../Path/Op/PocketBase.py" line="148"/>
+      <location filename="../../../Path/Op/Profile.py" line="105"/>
       <source>The direction that the toolpath should go around the part ClockWise (CW) or CounterClockWise (CCW)</source>
       <translation>A direção em que o percurso deve contornar a peça: horário (CW) ou anti-horário (CCW)</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="123"/>
-      <location filename="../../../Path/Op/RotarySurface.py" line="172"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1651"/>
+      <location filename="../../../Path/Op/RotarySurface.py" line="173"/>
       <source>Set how much stock to leave on the walls for the operation.</source>
       <translation>Define quanto sobremetal deixar nas paredes nesta operação.</translation>
     </message>
@@ -6516,24 +6445,6 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
 Deve ser usado apenas com HandleMultipleFeatures Individually e UseStartPoint desativado</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Profile.py" line="213"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="212"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="359"/>
-      <source>Order processing of the shapes
-Automatic: uses nearest neighbour algorithm to sort shapes
-Manual: uses order of shapes selection</source>
-      <translation>Ordem de processamento das formas
-Automatic: usa o algoritmo do vizinho mais próximo para ordenar as formas
-Manual: usa a ordem de seleção das formas</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Profile.py" line="222"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="230"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="385"/>
-      <source>Distance between roughing and finishing passes</source>
-      <translation>Distância entre as passadas de desbaste e de acabamento</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/Profile.py" line="231"/>
       <source>Finish pass will processing with one step down at final depth</source>
       <translation>O passe de acabamento será processado com um passo vertical na profundidade final</translation>
@@ -6544,30 +6455,23 @@ Manual: usa a ordem de seleção das formas</translation>
       <translation>Iniciar o perfil múltiplo a partir da aresta ou fora da aresta</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Profile.py" line="250"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="240"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="408"/>
-      <source>Adds an additional finishing pass that clears the stock left over from tool deflection</source>
-      <translation>Adiciona um passe de acabamento extra que remove o material deixado pela deflexão da ferramenta</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="205"/>
       <location filename="../../../Path/Op/Surface.py" line="128"/>
+      <location filename="../../../Path/Op/Waterline.py" line="205"/>
       <source>Show the temporary path construction objects when module is in DEBUG mode.</source>
       <translation>Mostra os objetos temporários de construção de trajetória quando o módulo está no modo DEBUG.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="284"/>
       <location filename="../../../Path/Op/Waterline.py" line="329"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="335"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="344"/>
-      <location filename="../../../Path/Op/Surface.py" line="284"/>
       <source>Set the geometric clearing pattern to use for the operation.</source>
       <translation>Defina o padrão de corte a ser usado na operação.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="319"/>
       <location filename="../../../Path/Op/Waterline.py" line="370"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
-      <location filename="../../../Path/Op/Surface.py" line="319"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth.</source>
       <translation>Complete a operação em um único passo, ou passos múltiplos para a profundidade final.</translation>
     </message>
@@ -6632,21 +6536,21 @@ Manual: usa a ordem de seleção das formas</translation>
       <translation>O ponto inicial personalizado do percurso desta operação</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="412"/>
       <location filename="../../../Path/Op/Waterline.py" line="457"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
-      <location filename="../../../Path/Op/Surface.py" line="412"/>
       <source>The custom start point for the path of this operation</source>
       <translation>O ponto inicial personalizado do percurso desta operação</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="212"/>
       <location filename="../../../Path/Op/Surface.py" line="137"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="212"/>
       <source>Smaller values yield a finer, more accurate mesh. Smaller values increase processing time a lot.</source>
       <translation>Valores menores geram uma malha mais fina e precisa. Valores menores aumentam muito o tempo de processamento.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="221"/>
       <location filename="../../../Path/Op/Surface.py" line="146"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="221"/>
       <source>Smaller values yield a finer, more accurate mesh. Smaller values do not increase processing time much.</source>
       <translation>Valores menores geram uma malha mais fina e precisa. Valores menores não aumentam muito o tempo de processamento.</translation>
     </message>
@@ -6682,130 +6586,120 @@ Manual: usa a ordem de seleção das formas</translation>
       <translation>Plano: Plano, varredura de superfície 3D. Rotativa: varredura do 4.º eixo rotativo.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="205"/>
       <location filename="../../../Path/Op/Waterline.py" line="232"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
-      <location filename="../../../Path/Op/Surface.py" line="205"/>
       <source>Avoid cutting the last &apos;N&apos; faces in the Base Geometry list of selected faces.</source>
       <translation>Evita cortar as últimas faces 'N' na lista de Geometria de base das faces selecionadas.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="240"/>
       <location filename="../../../Path/Op/Surface.py" line="213"/>
+      <location filename="../../../Path/Op/Waterline.py" line="240"/>
       <source>Do not cut internal features on avoided faces.</source>
       <translation>Não cortar elementos internos nas faces evitadas.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="222"/>
       <location filename="../../../Path/Op/Waterline.py" line="249"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
-      <location filename="../../../Path/Op/Surface.py" line="222"/>
       <source>Positive values push the cutter toward, or beyond, the boundary. Negative values retract the cutter away from the boundary.</source>
       <translation>Os valores positivos empurram o cortador em direção ao limite ou além dele. Os valores negativos retraem o cortador para longe do limite.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="258"/>
       <location filename="../../../Path/Op/Surface.py" line="231"/>
+      <location filename="../../../Path/Op/Waterline.py" line="258"/>
       <source>If true, the cutter will remain inside the boundaries of the model or selected face(s).</source>
       <translation>Se ativado, o cortador permanecerá dentro dos limites do modelo ou faces selecionadas.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="276"/>
       <location filename="../../../Path/Op/Surface.py" line="249"/>
+      <location filename="../../../Path/Op/Waterline.py" line="276"/>
       <source>Positive values push the cutter toward, or into, the feature. Negative values retract the cutter away from the feature.</source>
       <translation>Valores positivos empurram o cortador em direção a, ou para dentro do objeto. Valores negativos retraem o cortador para fora do objeto.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="285"/>
       <location filename="../../../Path/Op/Surface.py" line="258"/>
+      <location filename="../../../Path/Op/Waterline.py" line="285"/>
       <source>Cut internal feature areas within a larger selected face.</source>
       <translation>Cortar áreas internas do objeto dentro de uma face maior selecionada.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="294"/>
-      <source>Select the algorithm to use: OCL Dropcutter*, OCL Adaptive or Experimental (Not OCL based).</source>
-      <translation>Selecione o algoritmo a usar: OCL Dropcutter*, OCL Adaptive ou Experimental (Não baseado em OCL).</translation>
-    </message>
-    <message>
+      <location filename="../../../Path/Op/Surface.py" line="266"/>
       <location filename="../../../Path/Op/Waterline.py" line="302"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
-      <location filename="../../../Path/Op/Surface.py" line="266"/>
       <source>Select the overall boundary for the operation.</source>
       <translation>Selecione o limite geral para a operação.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="275"/>
       <location filename="../../../Path/Op/Waterline.py" line="320"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
-      <location filename="../../../Path/Op/Surface.py" line="275"/>
       <source>Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise)</source>
       <translation>Defina uma direção para a ferramenta de corte para entrar no material: Escalada (Horária) ou Convencional (Anti-horária)</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="292"/>
       <location filename="../../../Path/Op/Waterline.py" line="337"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
-      <location filename="../../../Path/Op/Surface.py" line="292"/>
       <source>The yaw angle used for certain clearing patterns</source>
       <translation>O ângulo de inclinação usado para certos padrões de escavação</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="301"/>
       <location filename="../../../Path/Op/Waterline.py" line="346"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
-      <location filename="../../../Path/Op/Surface.py" line="301"/>
       <source>Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center.</source>
       <translation>Inverte a ordem de corte dos caminhos de sobreposição. Para padrões de corte circular, comece a partir do exterior e trabalhe em direção ao centro.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="310"/>
       <location filename="../../../Path/Op/Waterline.py" line="355"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
-      <location filename="../../../Path/Op/Surface.py" line="310"/>
       <source>Set the Z-axis depth offset from the target surface.</source>
       <translation>Defina o deslocamento de profundidade do eixo Z na superfície alvo.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="376"/>
       <location filename="../../../Path/Op/Surface.py" line="325"/>
+      <location filename="../../../Path/Op/Waterline.py" line="376"/>
       <source>Set the start point for the cut pattern.</source>
       <translation>Definir o ponto de partida para o padrão de recorte.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="385"/>
       <location filename="../../../Path/Op/Surface.py" line="334"/>
+      <location filename="../../../Path/Op/Waterline.py" line="385"/>
       <source>Choose location of the center point for starting the cut pattern.</source>
       <translation>Escolha a localização central para iniciar o padrão de recorte.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="298"/>
       <location filename="../../../Path/Op/Surface.py" line="340"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="298"/>
       <source>Profile the edges of the selection.</source>
       <translation>Identifique as bordas da seleção.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="349"/>
       <location filename="../../../Path/Op/Waterline.py" line="394"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
-      <location filename="../../../Path/Op/Surface.py" line="349"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>Defina a resolução de amostragem. Valores menores aumentarão o tempo de processamento.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="403"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>Define a resolução mínima de amostragem. Valores menores aumentam rapidamente o tempo de processamento.</translation>
-    </message>
-    <message>
+      <location filename="../../../Path/Op/Surface.py" line="358"/>
       <location filename="../../../Path/Op/Waterline.py" line="412"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
-      <location filename="../../../Path/Op/Surface.py" line="358"/>
       <source>Set the stepover percentage, based on the tool&apos;s diameter.</source>
       <translation>Definir a porcentagem de sobreposição baseado no diâmetro da ferramenta.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Surface.py" line="367"/>
       <location filename="../../../Path/Op/Waterline.py" line="421"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
-      <location filename="../../../Path/Op/Surface.py" line="367"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>Habilitar otimização de trajetórias lineares (pontos co-lineares). Remove pontos co-lineares desnecessários da saída G-Code.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="430"/>
       <location filename="../../../Path/Op/Surface.py" line="376"/>
+      <location filename="../../../Path/Op/Waterline.py" line="430"/>
       <source>Enable separate optimization of transitions between, and breaks within, each step over path.</source>
       <translation>Habilitar otimização separada das transições internas e quebras internas em cada etapa da trajetória.</translation>
     </message>
@@ -6815,14 +6709,14 @@ Manual: usa a ordem de seleção das formas</translation>
       <translation>Converter os arcos coplanares em comandos gcode G2/G3 para padrões de corte `Circular` e `CircularZigZag`.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="439"/>
       <location filename="../../../Path/Op/Surface.py" line="394"/>
+      <location filename="../../../Path/Op/Waterline.py" line="439"/>
       <source>Collinear and co-radial artifact gaps that are smaller than this threshold are closed in the path.</source>
       <translation>As lacunas de artefatos colineares e co-radiais que são menores que esse limite são fechadas no caminho.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="448"/>
       <location filename="../../../Path/Op/Surface.py" line="403"/>
+      <location filename="../../../Path/Op/Waterline.py" line="448"/>
       <source>Feedback: three smallest gaps identified in the path geometry.</source>
       <translation>Retorno: as três menores folgas identificadas na geometria do percurso.</translation>
     </message>
@@ -6927,6 +6821,16 @@ Manual: usa a ordem de seleção das formas</translation>
       <location filename="../../../Path/Op/Waterline.py" line="223"/>
       <source>Smaller values yield a finer, more accurate the mesh. Smaller values do not increase processing time much.</source>
       <translation>Valores menores produzem uma malha mais fina e mais precisa. Os valores menores não aumentam muito o tempo de processamento.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="294"/>
+      <source>Select the algorithm to use: OCL Dropcutter*, OCL Adaptive or Experimental (Not OCL based).</source>
+      <translation>Selecione o algoritmo a usar: OCL Dropcutter*, OCL Adaptive ou Experimental (Não baseado em OCL).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="403"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>Define a resolução mínima de amostragem. Valores menores aumentam rapidamente o tempo de processamento.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Waterline.py" line="311"/>
@@ -7454,34 +7358,9 @@ isto define a pausa do próximo movimento</translation>
       <translation>Carga de cavaco por dente</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
-      <source>The base path for mirroring</source>
-      <translation>O percurso base para o espelhamento</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
-      <source>The mirroring axis</source>
-      <translation>O eixo de espelhamento</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
-      <source>Offset for the mirroring axis </source>
-      <translation>Deslocamento do eixo de espelhamento </translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
-      <source>Mirroring at the center of base model</source>
-      <translation>Espelhamento no centro do modelo base</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
-      <source>Add path from base operation</source>
-      <translation>Adicionar o percurso da operação base</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
-      <source>Center point of selected shape defines offset</source>
-      <translation>O ponto central da forma selecionada define o deslocamento</translation>
+      <location filename="../../../Path/Main/Workplane.py" line="180"/>
+      <source>Work coordinate system (G54-G59.9, G54.1 Pn) selected while operations on this plane run. Empty: the Job&apos;s own fixture.</source>
+      <translation type="unfinished">Work coordinate system (G54-G59.9, G54.1 Pn) selected while operations on this plane run. Empty: the Job&apos;s own fixture.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
@@ -7527,96 +7406,34 @@ Defina 0 para desativar a pausa
 Só pode ser usado se o Peck Depth for zero</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
-      <source>Shape to limit toolpath</source>
-      <translation>Forma para limitar o percurso da ferramenta</translation>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
+      <source>The base path for mirroring</source>
+      <translation>O percurso base para o espelhamento</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
-      <source>Keep path inside or outside the shape</source>
-      <translation>Manter o percurso dentro ou fora da forma</translation>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
+      <source>The mirroring axis</source>
+      <translation>O eixo de espelhamento</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
-      <source>Apply boundary to Rest Machining
-Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
-      <translation>Aplicar o limite à usinagem de material remanescente
-Não afeta o percurso atual, mas pode ser usado por outras operações com o recurso de usinagem de material remanescente</translation>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
+      <source>Offset for the mirroring axis </source>
+      <translation>Deslocamento do eixo de espelhamento </translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
-      <source>Apply offset to boundary shape</source>
-      <translation>Aplicar deslocamento à forma do limite</translation>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
+      <source>Mirroring at the center of base model</source>
+      <translation>Espelhamento no centro do modelo base</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Workplane.py" line="180"/>
-      <source>Work coordinate system (G54-G59.9, G54.1 Pn) selected while operations on this plane run. Empty: the Job&apos;s own fixture.</source>
-      <translation type="unfinished">Work coordinate system (G54-G59.9, G54.1 Pn) selected while operations on this plane run. Empty: the Job&apos;s own fixture.</translation>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
+      <source>Add path from base operation</source>
+      <translation>Adicionar o percurso da operação base</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="126"/>
-      <source>Axial start position along the rotary axis.</source>
-      <translation>Posição inicial axial ao longo do eixo rotativo.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="134"/>
-      <source>Axial stop position along the rotary axis.</source>
-      <translation>Posição final axial ao longo do eixo rotativo.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="140"/>
-      <source>Angular start position (degrees).</source>
-      <translation>Posição angular inicial (graus).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="146"/>
-      <source>Angular stop position (degrees).</source>
-      <translation>Posição angular final (graus).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="155"/>
-      <source>Axial advance per full revolution of the rotary axis (spiral pitch).</source>
-      <translation>Avanço axial por volta completa do eixo rotativo (passo da espiral).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="164"/>
-      <source>Angular spacing between sampled toolpath points (degrees).</source>
-      <translation>Espaçamento angular entre os pontos amostrados do percurso (graus).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="180"/>
-      <source>Climb or Conventional cutting direction.</source>
-      <translation>Direção de corte concordante ou convencional.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="189"/>
-      <source>Toolpath pattern. Supports Spiral, Parallel, Rings.</source>
-      <translation>Padrão do percurso. Suporta Spiral, Parallel, Rings.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="195"/>
-      <source>Feed-rate strategy.</source>
-      <translation>Estratégia de velocidade de avanço.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="206"/>
-      <source>Effective feed clamp (mm/min); used to handle the centerline singularity as r approaches zero. 0 means fall back to the tool controller rapid rate.</source>
-      <translation>Limite efetivo do avanço (mm/min); usado para tratar a singularidade da linha central quando r se aproxima de zero. 0 significa usar a velocidade rápida do controlador de ferramenta.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="216"/>
-      <source>If true and Base is populated, restrict the toolpath to the projected (axial, angular) extents of selected faces.</source>
-      <translation>Se verdadeiro e Base estiver preenchido, restringe o percurso às extensões projetadas (axial, angular) das faces selecionadas.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="225"/>
-      <source>Tessellation linear deflection. Smaller = finer mesh.</source>
-      <translation>Deflexão linear da tesselação. Menor = malha mais fina.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="234"/>
-      <source>Tessellation angular deflection. Smaller = finer mesh.</source>
-      <translation>Deflexão angular da tesselação. Menor = malha mais fina.</translation>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
+      <source>Center point of selected shape defines offset</source>
+      <translation>O ponto central da forma selecionada define o deslocamento</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="134"/>
@@ -7639,6 +7456,12 @@ Não afeta o percurso atual, mas pode ser usado por outras operações com o rec
       <translation>Define o passo lateral como porcentagem do diâmetro da ferramenta.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
+      <source>Set how much stock to leave on the floor for the operation.</source>
+      <translation>Define quanto sobremetal deixar no fundo nesta operação.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/MillFacing.py" line="179"/>
       <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
       <translation>Distância para estender os cortes além do limite do polígono para o desengate da ferramenta.</translation>
@@ -7652,6 +7475,11 @@ Não afeta o percurso atual, mas pode ser usado por outras operações com o rec
       <location filename="../../../Path/Op/MillFacing.py" line="197"/>
       <source>Reverse the cutting direction for the selected pattern.</source>
       <translation>Inverte a direção de corte do padrão selecionado.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="90"/>
+      <source>Close open area formed by edges or vertical faces by straight line.</source>
+      <translation>Fecha com uma linha reta a área aberta formada por arestas ou faces verticais.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1438"/>
@@ -7714,14 +7542,186 @@ Não afeta o percurso atual, mas pode ser usado por outras operações com o rec
       <translation>Como as passadas de desbaste são distribuídas pelas profundidades dos passos verticais. Constant Angle: mesma inclinação de rampa em todas as passadas; o ponto de entrada se desloca e o percurso encurta (menor carga máxima de cavaco). Variable Angle: comprimento total do percurso em todas as passadas; o ângulo fica mais íngreme a cada profundidade (engajamento XY uniforme, tempo de ciclo maior).</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="127"/>
+      <source>Axial start position along the rotary axis.</source>
+      <translation>Posição inicial axial ao longo do eixo rotativo.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="135"/>
+      <source>Axial stop position along the rotary axis.</source>
+      <translation>Posição final axial ao longo do eixo rotativo.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="141"/>
+      <source>Angular start position (degrees).</source>
+      <translation>Posição angular inicial (graus).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="147"/>
+      <source>Angular stop position (degrees).</source>
+      <translation>Posição angular final (graus).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="156"/>
+      <source>Axial advance per full revolution of the rotary axis (spiral pitch).</source>
+      <translation>Avanço axial por volta completa do eixo rotativo (passo da espiral).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="165"/>
+      <source>Angular spacing between sampled toolpath points (degrees).</source>
+      <translation>Espaçamento angular entre os pontos amostrados do percurso (graus).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="181"/>
+      <source>Climb or Conventional cutting direction.</source>
+      <translation>Direção de corte concordante ou convencional.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="190"/>
+      <source>Toolpath pattern. Supports Spiral, Parallel, Rings.</source>
+      <translation>Padrão do percurso. Suporta Spiral, Parallel, Rings.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="196"/>
+      <source>Feed-rate strategy.</source>
+      <translation>Estratégia de velocidade de avanço.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="207"/>
+      <source>Effective feed clamp (mm/min); used to handle the centerline singularity as r approaches zero. 0 means fall back to the tool controller rapid rate.</source>
+      <translation>Limite efetivo do avanço (mm/min); usado para tratar a singularidade da linha central quando r se aproxima de zero. 0 significa usar a velocidade rápida do controlador de ferramenta.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="217"/>
+      <source>If true and Base is populated, restrict the toolpath to the projected (axial, angular) extents of selected faces.</source>
+      <translation>Se verdadeiro e Base estiver preenchido, restringe o percurso às extensões projetadas (axial, angular) das faces selecionadas.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="226"/>
+      <source>Tessellation linear deflection. Smaller = finer mesh.</source>
+      <translation>Deflexão linear da tesselação. Menor = malha mais fina.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="235"/>
+      <source>Tessellation angular deflection. Smaller = finer mesh.</source>
+      <translation>Deflexão angular da tesselação. Menor = malha mais fina.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
+      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
+      <translation>Selecione a estratégia de usinagem de superfícies 3D: Surface Scan para acabamento baseado em projeção, Waterline para contornos em Z constante ou Z-Level Hybrid como alternativa sem OCL.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
+      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
+      <translation>Nível de simplificação da malha (1-7): 1=Sem redução, 7=Processamento mais rápido. Reduz agressivamente o número de triângulos em superfícies planas para acelerar o cálculo, preservando com segurança paredes, filetes e arestas vivas. (Observação: requer que a biblioteca Python &apos;pyvista&apos; esteja instalada).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
+      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
+      <translation>Define a resolução mínima de amostragem para a amostragem adaptativa.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
+      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
+      <translation>Ajusta dinamicamente a densidade de amostragem em áreas de alta curvatura.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
+      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
+      <translation>Permite que a ferramenta avance sobre a área evitada (Apenas para valores positivos).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
+      <source>Choose the center point for radial patterns.</source>
+      <translation>Escolha o ponto central dos padrões radiais.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
+      <source>A custom center point for radial patterns.</source>
+      <translation>Um ponto central personalizado para os padrões radiais.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
+      <source>Number of sub-slices for 3D tool compensation.</source>
+      <translation>Número de subfatias para a compensação 3D da ferramenta.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
+      <source>Material to leave on the part in the XY plane.</source>
+      <translation>Material a deixar na peça no plano XY.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
+      <source>Clears only detected horizontal floors.</source>
+      <translation>Desbasta apenas os fundos horizontais detectados.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
+      <source>Ignore outer waterlines.</source>
+      <translation>Ignorar os contornos Waterline externos.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
+      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
+      <translation>As faces verticais selecionadas (uma ou mais) em &apos;Base Geometry&apos; serão preenchidas/tampadas.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
+      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
+      <translation>Pode reduzir drasticamente o tempo de processamento de 5% a 150%, dependendo de certos critérios.Ainda em fase beta - desative se tiver problemas.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
+      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
+      <translation>Manter a ferramenta abaixada durante transições curtas em vez de retrair até a altura de segurança.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
+      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
+      <translation>Comprimento máximo de transição para manter a ferramenta abaixada, como múltiplo do diâmetro da ferramenta (por exemplo, 2.0 = duas vezes o diâmetro da ferramenta).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
+      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
+      <translation>Ativa movimentos inteligentes de entrada e saída para a estratégia Surface Scan. Desativa Keep Tool Down automaticamente quando  está ativo.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
+      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
+      <translation>Taxa de avanço de entrada e saída como porcentagem da taxa de avanço horizontal. 100% significa a taxa de avanço total.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
+      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
+      <translation>Distância de elevação vertical aplicada à entrada / saída.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
+      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
+      <translation>Aumenta a taxa de avanço horizontal no topo do corte, em porcentagem (0% desativa o aumento).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
+      <source>Influences calculation performance vs stability and accuracy.
+Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
+      <translation>Influencia o desempenho do cálculo vs estabilidade e precisão.
+Valores maiores calculam mais rápido; Valores menores resultam em percursos mais precisos.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
+      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
+      <translation>Comprimento máximo de um percurso de ligação com a ferramenta abaixada, como múltiplo da distância direta entre seus pontos finais (por exemplo, 3.0). Não está relacionado ao diâmetro da ferramenta. Ligações mais longas retraem até a altura de folga.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
+      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
+      <translation>AVISO: desativar isto permite que o algoritmo Adaptive2d saia dos limites do bruto em cavidades abertas. Isso pode causar mergulhos erráticos, percursos imprevisíveis e colisões da máquina! Prossiga com extremo cuidado.</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Gui/Drilling.py" line="244"/>
       <source>Apply G99 retraction: only retract to StartDepth between holes in this operation</source>
       <translation>Aplicar retração G99: retrai apenas até StartDepth entre os furos desta operação</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/FeedsSpeeds/presets.py" line="104"/>
-      <source>JSON-encoded list of feeds &amp; speeds presets</source>
-      <translation>Lista codificada em JSON de predefinições de avanços &amp; velocidades</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="74"/>
@@ -7732,6 +7732,11 @@ Não afeta o percurso atual, mas pode ser usado por outras operações com o rec
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="86"/>
       <source>Per-field provenance: which source set HorizFeed/VertFeed/SpindleSpeed</source>
       <translation>Origem por campo: qual fonte definiu HorizFeed/VertFeed/SpindleSpeed</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/FeedsSpeeds/presets.py" line="104"/>
+      <source>JSON-encoded list of feeds &amp; speeds presets</source>
+      <translation>Lista codificada em JSON de predefinições de avanços &amp; velocidades</translation>
     </message>
   </context>
   <context>
@@ -7801,19 +7806,26 @@ Não afeta o percurso atual, mas pode ser usado por outras operações com o rec
   <context>
     <name>PathDeburr</name>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="93"/>
+      <location filename="../../../Path/Op/Deburr.py" line="79"/>
+      <source>The selected tool has no FlatRadius and no TipDiameter property. Assuming {0}
+</source>
+      <translation type="unfinished">The selected tool has no FlatRadius and no TipDiameter property. Assuming {0}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Deburr.py" line="91"/>
       <source>The selected tool has no CuttingEdgeAngle property. Assuming Endmill
 </source>
       <translation>A ferramenta selecionada não tem a propriedade CuttingEdgeAngle. Assumindo fresa de topo
 </translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="187"/>
+      <location filename="../../../Path/Op/Deburr.py" line="185"/>
       <source>Round</source>
       <translation>Redondo</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Deburr.py" line="188"/>
+      <location filename="../../../Path/Op/Deburr.py" line="186"/>
       <source>Miter</source>
       <translation>Esquadria</translation>
     </message>
@@ -7899,67 +7911,67 @@ Não afeta o percurso atual, mas pode ser usado por outras operações com o rec
       <translation>Inicializando LinearDeflection em 0,001 mm.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="788"/>
+      <location filename="../../../Path/Op/Surface.py" line="784"/>
       <source>No job</source>
       <translation>Nenhum trabalho</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="813"/>
+      <location filename="../../../Path/Op/Surface.py" line="809"/>
       <source>Canceling 3D Surface operation. Error creating OCL cutter.</source>
       <translation>Cancelando a operação de superfície 3D. Erro ao criar a ferramenta OCL.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1024"/>
+      <location filename="../../../Path/Op/Surface.py" line="1018"/>
       <source>operation time is</source>
       <translation>o tempo de operação é</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1029"/>
+      <location filename="../../../Path/Op/Surface.py" line="1023"/>
       <source>Canceled 3D Surface operation.</source>
       <translation>Operação de superfície 3D cancelada.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1129"/>
+      <location filename="../../../Path/Op/Surface.py" line="1123"/>
       <source>No profile geometry shape returned.</source>
       <translation>Nenhuma forma de geometria de perfil retornada.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1136"/>
+      <location filename="../../../Path/Op/Surface.py" line="1130"/>
       <source>No profile path geometry returned.</source>
       <translation>Nenhuma geometria de percurso de perfil retornada.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1151"/>
+      <location filename="../../../Path/Op/Surface.py" line="1145"/>
       <source>No clearing shape returned.</source>
       <translation>Nenhuma forma de desbaste retornada.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1157"/>
+      <location filename="../../../Path/Op/Surface.py" line="1151"/>
       <source>No clearing path geometry returned.</source>
       <translation>Nenhuma geometria de percurso de desbaste retornada.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Surface.py" line="1177"/>
+      <location filename="../../../Path/Op/Surface.py" line="1171"/>
       <source>No scan data to convert to G-code.</source>
       <translation>Nenhum dado de varredura para converter em código G.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2692"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2693"/>
       <source>Failed to identify tool for operation.</source>
       <translation>Falha ao identificar a ferramenta da operação.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2702"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2703"/>
       <source>Failed to map selected tool to an OCL tool type.</source>
       <translation>Falha ao mapear a ferramenta selecionada para um tipo de ferramenta OCL.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2714"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2715"/>
       <source>Failed to translate active tool to OCL tool type.</source>
       <translation>Falha ao traduzir a ferramenta ativa para um tipo de ferramenta OCL.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2726"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2727"/>
       <source>OCL tool not available. Cannot determine is cutter has tilt available.</source>
       <translation>Ferramenta OCL não disponível. Não é possível determinar se a ferramenta tem inclinação disponível.</translation>
     </message>
@@ -7982,27 +7994,27 @@ Não afeta o percurso atual, mas pode ser usado por outras operações com o rec
       <translation>Usando o centro da caixa delimitadora.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="483"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="484"/>
       <source>Face selection is unavailable for Rotational scans.</source>
       <translation>A seleção de faces não está disponível para varreduras rotacionais.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="485"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="486"/>
       <source>Ignoring selected faces.</source>
       <translation>Ignorando as faces selecionadas.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="582"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="583"/>
       <source>Failed to pre-process base as a whole.</source>
       <translation>Falha ao pré-processar a base como um todo.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2372"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2373"/>
       <source>Failed to identify a horizontal cross-section for Face</source>
       <translation>Falha ao identificar uma seção transversal horizontal para a face</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/SurfaceSupport.py" line="2604"/>
+      <location filename="../../../Path/Op/SurfaceSupport.py" line="2605"/>
       <source>Diameter dimension missing from ToolBit shape.</source>
       <translation>Cota de diâmetro ausente na forma da ferramenta.</translation>
     </message>
@@ -8199,27 +8211,27 @@ Não afeta o percurso atual, mas pode ser usado por outras operações com o rec
       <translation>AvoidLastX_Faces: Contagem de faces X evitadas limitada a 100.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="808"/>
+      <location filename="../../../Path/Op/Waterline.py" line="804"/>
       <source>No JOB</source>
       <translation>Nenhum TRABALHO</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="833"/>
+      <location filename="../../../Path/Op/Waterline.py" line="829"/>
       <source>Canceling Waterline operation. Error creating OCL cutter.</source>
       <translation>Cancelamento da operação de contorno. Erro ao criar cortador OCL.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1052"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1046"/>
       <source>operation time is</source>
       <translation>o tempo de operação é</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1295"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1289"/>
       <source>The toolpath has exceeded the stock bounding box limits. Consider using a Boundary Dressup.</source>
       <translation>O percurso da ferramenta excedeu os limites da caixa delimitadora do bruto. Considere usar um dressup de limite.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1422"/>
+      <location filename="../../../Path/Op/Waterline.py" line="1416"/>
       <source>Step Down above model. Skipping height : </source>
       <translation>Passo vertical acima do modelo. Ignorando a altura: </translation>
     </message>
@@ -8492,6 +8504,13 @@ Seleção de aresta:
 
 Sem subseleção:
     Seleciona todas as arestas, faces (ALT) ou vértices (CTRL) do modelo.</translation>
+    </message>
+    <message>
+      <location filename="../../../PathCommands.py" line="162"/>
+      <source>Closed loop detection failed in model {0}.
+This type of selection did not give result or not supported yet.</source>
+      <translation type="unfinished">Closed loop detection failed in model {0}.
+This type of selection did not give result or not supported yet.</translation>
     </message>
   </context>
   <context>
@@ -9175,6 +9194,11 @@ Retirá-lo?</translation>
   <context>
     <name>CAM_Inspect</name>
     <message>
+      <location filename="../../../Path/Main/Gui/Inspect.py" line="78"/>
+      <source>CAM Inspect - {0}</source>
+      <translation type="unfinished">CAM Inspect - {0}</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="120"/>
       <source>Raw</source>
       <translation>Original</translation>
@@ -9508,74 +9532,79 @@ O G-code sob o cursor define o posicionamento da forma da ferramenta</translatio
       <translation>Data</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="277"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="280"/>
       <source>The Job&apos;s last post-processed file is missing</source>
       <translation type="unfinished">The Job&apos;s last post-processed file is missing</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="310"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="313"/>
       <source>Operation &apos;{}&apos; is missing from the output: {}</source>
       <translation>A operação &apos;{}&apos; está ausente da saída: {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="318"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="321"/>
       <source>Operation &apos;{}&apos; is deprecated: {}</source>
       <translation>A operação &apos;{}&apos; está obsoleta: {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="456"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="459"/>
       <source>Tool number {} is a legacy tool. Legacy tools not 
                     supported by Path-Sanity</source>
       <translation>A ferramenta número {} é uma ferramenta legada. Ferramentas legadas não 
                     são suportadas pelo Path-Sanity</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="468"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="471"/>
       <source>Tool number {} used by multiple tools</source>
       <translation>O número de ferramenta {} é usado por várias ferramentas</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="502"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="505"/>
       <source>Toolbit Shape for TC: {} not found</source>
       <translation>Forma da ferramenta para o TC: {} não encontrada</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="527"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="530"/>
       <source>Tool Controller &apos;{}&apos; has no feedrate</source>
       <translation>O controlador de ferramenta &apos;{}&apos; não tem taxa de avanço</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="539"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="542"/>
       <source>Tool Controller &apos;{}&apos; has no spindlespeed</source>
       <translation>O controlador de ferramenta &apos;{}&apos; não tem velocidade do fuso</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="565"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="568"/>
       <source>Tool Controller &apos;{}&apos; is not used</source>
       <translation>O controlador de ferramenta &apos;{}&apos; não é usado</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="730"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="733"/>
       <source>No operations found in job</source>
       <translation>Nenhuma operação encontrada no trabalho</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="740"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="743"/>
       <source>No model/base geometry found in job</source>
       <translation>Nenhuma geometria de modelo/base encontrada no trabalho</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="427"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="430"/>
       <source>Consider Specifying the Stock Material</source>
       <translation>Considere especificar o material do bruto</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="204"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="72"/>
+      <source>output location {0} doesn&apos;t exist</source>
+      <translation type="unfinished">output location {0} doesn&apos;t exist</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="207"/>
       <source>Document unit schema &apos;{}&apos; expresses velocity per second. Feed rates will not match what the G-code emits. Use a schema with velocity per minute.</source>
       <translation>O esquema de unidades do documento &apos;{}&apos; expressa velocidade por segundo. As taxas de avanço não corresponderão ao que o G-code emite. Use um esquema com velocidade por minuto.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Sanity/Sanity.py" line="260"/>
+      <location filename="../../../Path/Main/Sanity/Sanity.py" line="263"/>
       <source>The Job has not been post-processed</source>
       <translation>O trabalho não foi pós-processado</translation>
     </message>
@@ -9604,10 +9633,10 @@ O G-code sob o cursor define o posicionamento da forma da ferramenta</translatio
 </translation>
     </message>
     <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="170"/>
-      <source>=== {len(all_squawks)} issue(s) found, {len(critical_squawks)} critical ===
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="166"/>
+      <source>=== {0} issue(s) found, {1} critical ===
 </source>
-      <translation>=== {len(all_squawks)} problema(s) encontrados, {len(critical_squawks)} críticos ===
+      <translation type="unfinished">=== {0} issue(s) found, {1} critical ===
 </translation>
     </message>
   </context>
@@ -9808,24 +9837,24 @@ O G-code sob o cursor define o posicionamento da forma da ferramenta</translatio
       <translation>O recurso %s.%s não pode ser processado como furo circular - remova-o da lista de geometria base.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="190"/>
+      <location filename="../../../Path/Op/Pocket.py" line="188"/>
       <source>Final depth set below ZMin of face(s) selected.</source>
       <translation>Profundidade final definida abaixo do ZMin das faces selecionadas (uma ou mais).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="322"/>
+      <location filename="../../../Path/Op/Pocket.py" line="318"/>
       <source>A planar adaptive start is unavailable. The non-planar will be attempted.</source>
       <translation>Um início adaptativo plano não está disponível. Será tentado o não plano.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Pocket.py" line="336"/>
-      <location filename="../../../Path/Op/Pocket.py" line="361"/>
+      <location filename="../../../Path/Op/Pocket.py" line="332"/>
+      <location filename="../../../Path/Op/Pocket.py" line="357"/>
       <source>The non-planar adaptive start is also unavailable.</source>
       <translation>O início adaptativo não plano também não está disponível.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Vcarve.py" line="124"/>
       <location filename="../../../Path/Op/Gui/Probe.py" line="59"/>
+      <location filename="../../../Path/Op/Gui/Vcarve.py" line="124"/>
       <location filename="../../../Path/Op/Gui/ThreadMilling.py" line="78"/>
       <source>No valid toolcontroller</source>
       <translation>Nenhum controlador de ferramenta válido</translation>
@@ -9836,8 +9865,8 @@ O G-code sob o cursor define o posicionamento da forma da ferramenta</translatio
       <translation>Esta operação requer um controlador de ferramenta com uma ferramenta v-bit</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Vcarve.py" line="65"/>
       <location filename="../../../Path/Op/Gui/Engrave.py" line="70"/>
+      <location filename="../../../Path/Op/Gui/Vcarve.py" line="65"/>
       <source>Base shape %s already in the list</source>
       <translation>Forma base %s já está na lista</translation>
     </message>
@@ -9892,59 +9921,14 @@ O G-code sob o cursor define o posicionamento da forma da ferramenta</translatio
       <translation>Broca</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/ballend.py" line="50"/>
-      <source>{diameter} {flutes}-flute ballend, {cutting_edge_height} cutting edge</source>
-      <translation>{diameter} ponta esférica de {flutes} canais, aresta de corte de {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/chamfer.py" line="50"/>
-      <source>{diameter} {cutting_edge_angle} chamfer bit, {flutes}-flute</source>
-      <translation>{diameter} ferramenta de chanfro {cutting_edge_angle}, {flutes} canais</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Tool/toolbit/models/custom.py" line="44"/>
       <source>Unknown custom toolbit type</source>
       <translation>Tipo de ferramenta personalizada desconhecido</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/dovetail.py" line="50"/>
-      <source>{diameter} {cutting_edge_angle} dovetail bit, {flutes}-flute</source>
-      <translation>{diameter} ferramenta rabo de andorinha {cutting_edge_angle}, {flutes} canais</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/drill.py" line="48"/>
-      <source>{diameter} drill, {tip_angle} tip, {flutes}-flute</source>
-      <translation>{diameter} broca, ponta de {tip_angle}, {flutes} canais</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/endmill.py" line="50"/>
-      <source>{diameter} {flutes}-flute endmill, {cutting_edge_height} cutting edge</source>
-      <translation>{diameter} fresa de topo de {flutes} canais, aresta de corte de {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/probe.py" line="51"/>
-      <source>{diameter} probe, {length} length, {shaft_diameter} shaft</source>
-      <translation>{diameter} apalpador, comprimento de {length}, haste de {shaft_diameter}</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Tool/toolbit/models/reamer.py" line="47"/>
       <source>{diameter} reamer, {cutting_edge_height} cutting edge</source>
       <translation>{diameter} alargador, aresta de corte de {cutting_edge_height}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/slittingsaw.py" line="50"/>
-      <source>{diameter} slitting saw, {blade_thickness} blade, {flutes}-flute</source>
-      <translation>{diameter} serra de disco, lâmina de {blade_thickness}, {flutes} canais</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/threadmill.py" line="50"/>
-      <source>{diameter} thread mill, {flutes}-flute, {cutting_angle} cutting angle</source>
-      <translation>{diameter} fresa de rosca, {flutes} canais, ângulo de corte de {cutting_angle}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/vbit.py" line="48"/>
-      <source>{diameter} {cutting_edge_angle} v-bit, {flutes}-flute</source>
-      <translation>{diameter} ferramenta em V {cutting_edge_angle}, {flutes} canais</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/serializers/camotics.py" line="69"/>
@@ -10029,9 +10013,34 @@ This will not delete the toolbits contained within it.</source>
 Isso não excluirá as ferramentas contidas nela.</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="471"/>
+      <source>Failed to import library: {0} {1}</source>
+      <translation type="unfinished">Failed to import library: {0} {1}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="579"/>
+      <source>Select a library first.</source>
+      <translation>Selecione uma biblioteca primeiro.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="641"/>
+      <source>Failed to import toolbit from &apos;{0}&apos; to library &apos;{1}&apos;.</source>
+      <translation type="unfinished">Failed to import toolbit from &apos;{0}&apos; to library &apos;{1}&apos;.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="653"/>
+      <source>Select a toolbit to export.</source>
+      <translation>Selecione uma ferramenta para exportar.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="662"/>
+      <source>Select only one toolbit to export.</source>
+      <translation>Selecione apenas uma ferramenta para exportar.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="289"/>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="430"/>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="470"/>
-      <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="289"/>
       <source>Error</source>
       <translation>Erro</translation>
     </message>
@@ -10041,57 +10050,22 @@ Isso não excluirá as ferramentas contidas nela.</translation>
       <translation>Falha ao excluir a biblioteca &apos;{0}&apos;: {1}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="471"/>
-      <source>Failed to import library: {file_path} {e}</source>
-      <translation>Falha ao importar a biblioteca: {file_path} {e}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="508"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="510"/>
       <source>New Toolbit</source>
       <translation>Nova ferramenta</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="541"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="543"/>
       <source>Error Creating Toolbit</source>
       <translation>Erro ao criar ferramenta</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="576"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="636"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="651"/>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="660"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="578"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="638"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="652"/>
+      <location filename="../../../Path/Tool/library/ui/editor.py" line="661"/>
       <source>Warning</source>
       <translation>Aviso</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="577"/>
-      <source>Select a library first.</source>
-      <translation>Selecione uma biblioteca primeiro.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="652"/>
-      <source>Select a toolbit to export.</source>
-      <translation>Selecione uma ferramenta para exportar.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="661"/>
-      <source>Select only one toolbit to export.</source>
-      <translation>Selecione apenas uma ferramenta para exportar.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/editor.py" line="640"/>
-      <source>Failed to import toolbit from &apos;{file_path}&apos; to library &apos;{current_library.label}&apos;.</source>
-      <translation>Falha ao importar a ferramenta de &apos;{file_path}&apos; para a biblioteca &apos;{current_library.label}&apos;.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/bullnose.py" line="56"/>
-      <source>{diameter} {flutes}-flute bullnose, {cutting_edge_height} cutting edge, {corner_radius} corner radius</source>
-      <translation>{diameter} toroidal de {flutes} canais, aresta de corte de {cutting_edge_height}, raio de canto de {corner_radius}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/radius.py" line="50"/>
-      <source>R{radius} radius mill, {diameter} shank, {flutes}-flute</source>
-      <translation>Fresa de raio R{radius}, haste de {diameter}, {flutes} canais</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="279"/>
@@ -10105,8 +10079,8 @@ Isso não excluirá as ferramentas contidas nela.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="290"/>
-      <source>Failed to load toolbit: {e}</source>
-      <translation>Falha ao carregar a ferramenta: {e}</translation>
+      <source>Failed to load toolbit: {0}</source>
+      <translation type="unfinished">Failed to load toolbit: {0}</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/browser.py" line="427"/>
@@ -10124,21 +10098,6 @@ Isso não excluirá as ferramentas contidas nela.</translation>
       <translation>As faces selecionadas devem ser verticais</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/tap.py" line="78"/>
-      <source>{diameter} {pitch} {rotation} tap, {flutes}-flute, {cutting_edge_length} cutting edge</source>
-      <translation>Macho {diameter} {pitch} {rotation}, {flutes} canais, aresta de corte de {cutting_edge_length}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Base/Generator/leadinout.py" line="950"/>
-      <source>Exceeded length in cutTravelEnd</source>
-      <translation>Comprimento excedido em cutTravelEnd</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Base/Generator/leadinout.py" line="971"/>
-      <source>Exceeded length in cutTravelBegin</source>
-      <translation>Comprimento excedido em cutTravelBegin</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="106"/>
       <source>No Job found to add a work plane to.</source>
       <translation>Nenhum trabalho encontrado ao qual adicionar um plano de trabalho.</translation>
@@ -10147,11 +10106,6 @@ Isso não excluirá as ferramentas contidas nela.</translation>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="137"/>
       <source>Created %s at the Job origin. Select a planar face before the command to derive one from the model.</source>
       <translation>%s criado na origem do trabalho. Selecione uma face plana antes do comando para derivar um a partir do modelo.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Adaptive.py" line="419"/>
-      <source>Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</source>
-      <translation type="unfinished">Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="221"/>
@@ -10571,210 +10525,6 @@ Isso não excluirá as ferramentas contidas nela.</translation>
       <translation>{op} está em um plano de trabalho inclinado. O pós-processador legado &apos;{post}&apos; não consegue posicionar uma máquina rotativa; selecione um pós-processador do tipo atual.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
-      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
-      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
-      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
-      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
-      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
-      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
-      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
-      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
-      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
-      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
-      <source>Haas post processor</source>
-      <translation type="unfinished">Haas post processor</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
-      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
-      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
-      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
-      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
-      <source>Marlin post processor</source>
-      <translation>Pós-processador Marlin</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
-      <source>Centroid post processor</source>
-      <translation>Pós-processador Centroid</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
-      <source>Grbl post processor</source>
-      <translation>Pós-processador Grbl</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
-      <source>Masso G3 post processor</source>
-      <translation>Pós-processador Masso G3</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
-      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
-      <translation>Código G inserido antes de os eixos rotativos se moverem e antes de um plano de trabalho inclinado ser alinhado com G53.1. Coloque aqui os movimentos que afastam a ferramenta da peça, em coordenadas de máquina: G53 G0 Z0 eleva a ponta da ferramenta até o zero Z da máquina; na cinemática do pull request #4374 do LinuxCNC, G53.5 G0 Z0 estaciona o carro Z independentemente do que o cabeçote estiver fazendo. Se ficar vazio, nada afasta a ferramenta da peça antes de a mesa girar, e a verificação de sanidade avisa sobre isso.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
-      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
-      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
-      <translation type="unfinished">The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
-      <source>Path Blending Mode</source>
-      <translation>Modo de suavização do percurso</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
-      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
-      <translation>Modo de suavização do percurso: EXACT_PATH (G61) para em cada ponto, EXACT_STOP (G61.1) para no fim dos percursos, BLEND (G64) permite movimento suave</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
-      <source>Blend Tolerance</source>
-      <translation>Tolerância de suavização</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
-      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
-      <translation>Tolerância do modo BLEND (valor P): 0 = sem tolerância (G64), &gt;0 = tolerância (G64 P-), nas unidades atuais</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
-      <source>Tilted work plane: kinematics select</source>
-      <translation>Plano de trabalho inclinado: seleção da cinemática</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
-      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
-      <translation>Uma linha emitida após o preâmbulo quando o trabalho tem uma operação em um plano de trabalho inclinado. G53.1 precisa de um tipo de cinemática cujos sistemas descrevam a máquina; em um módulo comutável que inicia em cinemática de identidade, é aqui que vai o G12.1 P1.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
-      <source>LinuxCNC post processor</source>
-      <translation>Pós-processador LinuxCNC</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="105"/>
-      <source>Pierce Delay</source>
-      <translation>Atraso de perfuração</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="112"/>
-      <source>Pierce delay in milliseconds to wait after torch ignites (M3) before starting movement</source>
-      <translation>Atraso de perfuração em milissegundos a aguardar após a ignição da tocha (M3) antes de iniciar o movimento</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="118"/>
-      <source>Cooling Delay</source>
-      <translation>Atraso de resfriamento</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="125"/>
-      <source>Cooling delay in milliseconds to wait after torch extinguishes (M5) before movement</source>
-      <translation>Atraso de resfriamento em milissegundos a aguardar após a tocha se apagar (M5) antes do movimento</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="131"/>
-      <source>Marking Delay</source>
-      <translation>Atraso de marcação</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="138"/>
-      <source>Marking delay in milliseconds to wait after torch ignites (M3) when making a mark</source>
-      <translation>Atraso de marcação em milissegundos a aguardar após a ignição da tocha (M3) ao fazer uma marca</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="143"/>
-      <source>Control Method For Cutter</source>
-      <translation>Método de controle do cortador</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="151"/>
-      <source>Z_Control: Torch ignites (M3) on Z- movement and extinguishes (M5) on Z+ movement.
-G0_Control: Torch ignites (M3) on change from G0 to G1 and extinguishes (M5) on G1 to G0.
-Spindle_Control: Any M3/M5 commands are output as-is.</source>
-      <translation>Z_Control: a tocha acende (M3) no movimento Z- e apaga (M5) no movimento Z+.
-G0_Control: a tocha acende (M3) na mudança de G0 para G1 e apaga (M5) de G1 para G0.
-Spindle_Control: todos os comandos M3/M5 são emitidos como estão.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="157"/>
-      <source>Force Rapid Feeds</source>
-      <translation>Forçar avanços rápidos</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="163"/>
-      <source>Force rapid-feed speeds for all feed specified commands. Useful for dry runs to verify paths without cutting.</source>
-      <translation>Força velocidades de avanço rápido em todos os comandos com avanço especificado. Útil para execuções a seco, para verificar os percursos sem cortar.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="169"/>
-      <source>Mark Entry Points Only</source>
-      <translation>Marcar apenas pontos de entrada</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="175"/>
-      <source>Mark first entry points only (for drilling prep). Skips cutting moves and only marks where the torch would pierce.</source>
-      <translation>Marcar apenas os primeiros pontos de entrada (para preparação de furação). Ignora os movimentos de corte e marca apenas onde a tocha perfuraria.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="180"/>
-      <source>Strip Z Parameters</source>
-      <translation>Remover parâmetros Z</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="184"/>
-      <source>Skips Z parameters from output should the machine not support them</source>
-      <translation>Omite os parâmetros Z da saída caso a máquina não os suporte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="189"/>
-      <source>Strip F Parameters</source>
-      <translation>Remover parâmetros F</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="193"/>
-      <source>Skips F parameters from output should the machine not support them</source>
-      <translation>Omite os parâmetros F da saída caso a máquina não os suporte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
-      <source>Generic Sheet Cutting post processor</source>
-      <translation>Pós-processador genérico de corte de chapas</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="126"/>
       <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero; G91 G28 Z0 followed by G90 references it. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
       <translation>Código G inserido antes de os eixos rotativos se moverem e antes de um plano de trabalho inclinado ser alinhado com G53.1. Coloque aqui os movimentos que afastam a ferramenta da peça, em coordenadas de máquina: G53 G0 Z0 eleva a ferramenta até o zero Z da máquina; G91 G28 Z0 seguido de G90 a referencia. Se ficar vazio, nada afasta a ferramenta da peça antes de a mesa girar, e a verificação de sanidade avisa sobre isso.</translation>
@@ -10909,19 +10659,59 @@ The feed is pitch times spindle speed in either case</translation>
       <translation type="unfinished">&apos;{op}&apos; taps with {cmd} but commands no spindle speed; rigid tapping{mode} needs one</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
-      <source>Use Alternative Tool Change</source>
-      <translation>Usar troca de ferramenta alternativa</translation>
+      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
+      <source>Refactored SmoothieBoard post processor</source>
+      <translation>Pós-processador SmoothieBoard refatorado</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="83"/>
-      <source>Use M0 instead of M6 for tool changes</source>
-      <translation>Usar M0 em vez de M6 nas trocas de ferramenta</translation>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
+      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
+      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
-      <source>Estlcam post processor</source>
-      <translation>Pós-processador Estlcam</translation>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
+      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
+      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
+      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
+      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
+      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
+      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
+      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
+      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
+      <source>Haas post processor</source>
+      <translation type="unfinished">Haas post processor</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
+      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
+      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
+      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
+      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
+      <source>Mach3_Mach4 post processor</source>
+      <translation>Pós-processador Mach3_Mach4</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="180"/>
@@ -11020,29 +10810,64 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Pós-processador Heidenhain Klartext</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
-      <source>Automatic Tool Changer</source>
-      <translation>Trocador automático de ferramentas</translation>
+      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
+      <source>Masso G3 post processor</source>
+      <translation>Pós-processador Masso G3</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
-      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
-      <translation>Ative se a máquina tiver trocador automático de ferramentas. Se desativado, as trocas de ferramenta farão uma pausa para intervenção manual.</translation>
+      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
+      <source>Test post processor</source>
+      <translation>Pós-processador de teste</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
-      <source>Automatic Spindle Control</source>
-      <translation>Controle automático do fuso</translation>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
+      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
+      <translation>Código G inserido antes de os eixos rotativos se moverem e antes de um plano de trabalho inclinado ser alinhado com G53.1. Coloque aqui os movimentos que afastam a ferramenta da peça, em coordenadas de máquina: G53 G0 Z0 eleva a ponta da ferramenta até o zero Z da máquina; na cinemática do pull request #4374 do LinuxCNC, G53.5 G0 Z0 estaciona o carro Z independentemente do que o cabeçote estiver fazendo. Se ficar vazio, nada afasta a ferramenta da peça antes de a mesa girar, e a verificação de sanidade avisa sobre isso.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
-      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
-      <translation>Ative se a máquina tiver controle automático da velocidade do fuso. Se desativado, os comandos do fuso solicitarão ajuste manual.</translation>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
-      <source>OpenSBP post processor for ShopBot controllers</source>
-      <translation>Pós-processador OpenSBP para controladores ShopBot</translation>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
+      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
+      <translation type="unfinished">The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
+      <source>Path Blending Mode</source>
+      <translation>Modo de suavização do percurso</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
+      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
+      <translation>Modo de suavização do percurso: EXACT_PATH (G61) para em cada ponto, EXACT_STOP (G61.1) para no fim dos percursos, BLEND (G64) permite movimento suave</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
+      <source>Blend Tolerance</source>
+      <translation>Tolerância de suavização</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
+      <translation>Tolerância do modo BLEND (valor P): 0 = sem tolerância (G64), &gt;0 = tolerância (G64 P-), nas unidades atuais</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
+      <source>Tilted work plane: kinematics select</source>
+      <translation>Plano de trabalho inclinado: seleção da cinemática</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
+      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
+      <translation>Uma linha emitida após o preâmbulo quando o trabalho tem uma operação em um plano de trabalho inclinado. G53.1 precisa de um tipo de cinemática cujos sistemas descrevam a máquina; em um módulo comutável que inicia em cinemática de identidade, é aqui que vai o G12.1 P1.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
+      <source>LinuxCNC post processor</source>
+      <translation>Pós-processador LinuxCNC</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="139"/>
@@ -11115,24 +10940,228 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Os números de sequência chegariam a N{last}; um Dynapath para em N{max}. Desative os números de linha, reduza o incremento ou divida a saída.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
-      <source>Test post processor</source>
-      <translation>Pós-processador de teste</translation>
+      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
+      <source>Marlin post processor</source>
+      <translation>Pós-processador Marlin</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
-      <source>Mach3_Mach4 post processor</source>
-      <translation>Pós-processador Mach3_Mach4</translation>
+      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
+      <source>Grbl post processor</source>
+      <translation>Pós-processador Grbl</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
-      <source>Refactored SmoothieBoard post processor</source>
-      <translation>Pós-processador SmoothieBoard refatorado</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
+      <source>Automatic Tool Changer</source>
+      <translation>Trocador automático de ferramentas</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="53"/>
-      <source>{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge</source>
-      <translation>{diameter} de ponta, {taper_angle} de conicidade, esférica cônica de {flutes} canais, {cutting_edge_height} de aresta de corte</translation>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
+      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
+      <translation>Ative se a máquina tiver trocador automático de ferramentas. Se desativado, as trocas de ferramenta farão uma pausa para intervenção manual.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
+      <source>Automatic Spindle Control</source>
+      <translation>Controle automático do fuso</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
+      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
+      <translation>Ative se a máquina tiver controle automático da velocidade do fuso. Se desativado, os comandos do fuso solicitarão ajuste manual.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
+      <source>OpenSBP post processor for ShopBot controllers</source>
+      <translation>Pós-processador OpenSBP para controladores ShopBot</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
+      <source>Centroid post processor</source>
+      <translation>Pós-processador Centroid</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
+      <source>Use Alternative Tool Change</source>
+      <translation>Usar troca de ferramenta alternativa</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="83"/>
+      <source>Use M0 instead of M6 for tool changes</source>
+      <translation>Usar M0 em vez de M6 nas trocas de ferramenta</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
+      <source>Estlcam post processor</source>
+      <translation>Pós-processador Estlcam</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="105"/>
+      <source>Pierce Delay</source>
+      <translation>Atraso de perfuração</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="112"/>
+      <source>Pierce delay in milliseconds to wait after torch ignites (M3) before starting movement</source>
+      <translation>Atraso de perfuração em milissegundos a aguardar após a ignição da tocha (M3) antes de iniciar o movimento</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="118"/>
+      <source>Cooling Delay</source>
+      <translation>Atraso de resfriamento</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="125"/>
+      <source>Cooling delay in milliseconds to wait after torch extinguishes (M5) before movement</source>
+      <translation>Atraso de resfriamento em milissegundos a aguardar após a tocha se apagar (M5) antes do movimento</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="131"/>
+      <source>Marking Delay</source>
+      <translation>Atraso de marcação</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="138"/>
+      <source>Marking delay in milliseconds to wait after torch ignites (M3) when making a mark</source>
+      <translation>Atraso de marcação em milissegundos a aguardar após a ignição da tocha (M3) ao fazer uma marca</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="143"/>
+      <source>Control Method For Cutter</source>
+      <translation>Método de controle do cortador</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="151"/>
+      <source>Z_Control: Torch ignites (M3) on Z- movement and extinguishes (M5) on Z+ movement.
+G0_Control: Torch ignites (M3) on change from G0 to G1 and extinguishes (M5) on G1 to G0.
+Spindle_Control: Any M3/M5 commands are output as-is.</source>
+      <translation>Z_Control: a tocha acende (M3) no movimento Z- e apaga (M5) no movimento Z+.
+G0_Control: a tocha acende (M3) na mudança de G0 para G1 e apaga (M5) de G1 para G0.
+Spindle_Control: todos os comandos M3/M5 são emitidos como estão.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="157"/>
+      <source>Force Rapid Feeds</source>
+      <translation>Forçar avanços rápidos</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="163"/>
+      <source>Force rapid-feed speeds for all feed specified commands. Useful for dry runs to verify paths without cutting.</source>
+      <translation>Força velocidades de avanço rápido em todos os comandos com avanço especificado. Útil para execuções a seco, para verificar os percursos sem cortar.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="169"/>
+      <source>Mark Entry Points Only</source>
+      <translation>Marcar apenas pontos de entrada</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="175"/>
+      <source>Mark first entry points only (for drilling prep). Skips cutting moves and only marks where the torch would pierce.</source>
+      <translation>Marcar apenas os primeiros pontos de entrada (para preparação de furação). Ignora os movimentos de corte e marca apenas onde a tocha perfuraria.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="180"/>
+      <source>Strip Z Parameters</source>
+      <translation>Remover parâmetros Z</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="184"/>
+      <source>Skips Z parameters from output should the machine not support them</source>
+      <translation>Omite os parâmetros Z da saída caso a máquina não os suporte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="189"/>
+      <source>Strip F Parameters</source>
+      <translation>Remover parâmetros F</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="193"/>
+      <source>Skips F parameters from output should the machine not support them</source>
+      <translation>Omite os parâmetros F da saída caso a máquina não os suporte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
+      <source>Generic Sheet Cutting post processor</source>
+      <translation>Pós-processador genérico de corte de chapas</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="419"/>
+      <source>Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</source>
+      <translation type="unfinished">Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Base/Generator/leadinout.py" line="950"/>
+      <source>Exceeded length in cutTravelEnd</source>
+      <translation>Comprimento excedido em cutTravelEnd</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Base/Generator/leadinout.py" line="971"/>
+      <source>Exceeded length in cutTravelBegin</source>
+      <translation>Comprimento excedido em cutTravelBegin</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/ballend.py" line="47"/>
+      <source>{0} {1}-flute ballend, {2} cutting edge</source>
+      <translation type="unfinished">{0} {1}-flute ballend, {2} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/radius.py" line="47"/>
+      <source>R{0} radius mill, {1} shank, {2}-flute</source>
+      <translation type="unfinished">R{0} radius mill, {1} shank, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/endmill.py" line="47"/>
+      <source>{0} {1}-flute endmill, {2} cutting edge</source>
+      <translation type="unfinished">{0} {1}-flute endmill, {2} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/drill.py" line="47"/>
+      <source>{0} drill, {1} tip, {2}-flute</source>
+      <translation type="unfinished">{0} drill, {1} tip, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/chamfer.py" line="47"/>
+      <source>{0} {1} chamfer bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} chamfer bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/vbit.py" line="47"/>
+      <source>{0} {1} v-bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} v-bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/probe.py" line="47"/>
+      <source>{0} probe, {1} length, {2} shaft</source>
+      <translation type="unfinished">{0} probe, {1} length, {2} shaft</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/bullnose.py" line="54"/>
+      <source>{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius</source>
+      <translation type="unfinished">{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/dovetail.py" line="47"/>
+      <source>{0} {1} dovetail bit, {2}-flute</source>
+      <translation type="unfinished">{0} {1} dovetail bit, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/tap.py" line="74"/>
+      <source>{0} {1} {2} tap, {3}-flute, {4} cutting edge</source>
+      <translation type="unfinished">{0} {1} {2} tap, {3}-flute, {4} cutting edge</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/threadmill.py" line="47"/>
+      <source>{0} thread mill, {1}-flute, {2} cutting angle</source>
+      <translation type="unfinished">{0} thread mill, {1}-flute, {2} cutting angle</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/slittingsaw.py" line="47"/>
+      <source>{0} slitting saw, {1} blade, {2}-flute</source>
+      <translation type="unfinished">{0} slitting saw, {1} blade, {2}-flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="51"/>
+      <source>{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge</source>
+      <translation type="unfinished">{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge</translation>
     </message>
   </context>
   <context>
@@ -11239,9 +11268,19 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>A definição automática do ângulo de cone só é permitida para faces cônicas</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Helix.py" line="787"/>
+      <location filename="../../../Path/Op/Helix.py" line="382"/>
+      <source>OverrideProfileDiameter can not be less than tool diameter {0}</source>
+      <translation type="unfinished">OverrideProfileDiameter can not be less than tool diameter {0}</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Helix.py" line="785"/>
       <source>Skipped hole at position %s</source>
       <translation>Furo ignorado na posição %s</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Helix.py" line="877"/>
+      <source>Spiral outer radius {0} is equal or less than inner {1}</source>
+      <translation type="unfinished">Spiral outer radius {0} is equal or less than inner {1}</translation>
     </message>
   </context>
   <context>
@@ -12096,8 +12135,8 @@ Várias operações podem ser usadas com o mesmo controlador de ferramenta e mod
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1089"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1103"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1113"/>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1153"/>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1191"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1152"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1190"/>
       <source>Generate Output</source>
       <translation>Gerar saída</translation>
     </message>
@@ -12168,29 +12207,34 @@ Várias operações podem ser usadas com o mesmo controlador de ferramenta e mod
       <translation>Nenhum pós-processador configurado para este trabalho.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1154"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1114"/>
+      <source>Could not load post-processor &apos;{0}&apos;.</source>
+      <translation type="unfinished">Could not load post-processor &apos;{0}&apos;.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1153"/>
       <source>Post-processor returned no output.</source>
       <translation>O pós-processador não retornou saída.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1192"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1191"/>
       <source>Error during generation:
 {}</source>
       <translation>Erro durante a geração:
 {}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1252"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1251"/>
       <source>Rename</source>
       <translation>Renomear</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1340"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1339"/>
       <source>Select Output Folder</source>
       <translation>Selecionar pasta de saída</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1375"/>
+      <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="1374"/>
       <source>{} error(s) while saving:
 {}</source>
       <translation>{} erro(s) ao salvar:
@@ -12463,12 +12507,12 @@ Número da ferramenta para {}:</translation>
   <context>
     <name>CAM_OpActiveToggle</name>
     <message>
-      <location filename="../../../PathCommands.py" line="182"/>
+      <location filename="../../../PathCommands.py" line="181"/>
       <source>Toggle Operation</source>
       <translation>Alternar operação</translation>
     </message>
     <message>
-      <location filename="../../../PathCommands.py" line="186"/>
+      <location filename="../../../PathCommands.py" line="185"/>
       <source>Toggles the active state of the operation</source>
       <translation>Alterna o estado ativo da operação</translation>
     </message>
@@ -12476,12 +12520,12 @@ Número da ferramenta para {}:</translation>
   <context>
     <name>CAM_OperationCopy</name>
     <message>
-      <location filename="../../../PathCommands.py" line="252"/>
+      <location filename="../../../PathCommands.py" line="251"/>
       <source>Copy Operation</source>
       <translation>Copiar operação</translation>
     </message>
     <message>
-      <location filename="../../../PathCommands.py" line="253"/>
+      <location filename="../../../PathCommands.py" line="252"/>
       <source>Copies the operation in the job</source>
       <translation>Copia a operação no trabalho</translation>
     </message>
@@ -12620,78 +12664,78 @@ Número da ferramenta para {}:</translation>
     <name>ToolBitShape</name>
     <message>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="46"/>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="42"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="34"/>
       <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/bullnose.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="34"/>
       <source>Cutting edge height</source>
       <translation>Altura da aresta de corte</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="46"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/drill.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="38"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
       <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/bullnose.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="38"/>
       <source>Diameter</source>
       <translation>Diâmetro</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="54"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="42"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
       <source>Flutes</source>
       <translation>Canais</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="58"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="46"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="46"/>
       <source>Overall tool length</source>
       <translation>Comprimento total da ferramenta</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="68"/>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="50"/>
       <source>Shank diameter</source>
       <translation>Diâmetro da haste</translation>
     </message>
@@ -12707,8 +12751,8 @@ Número da ferramenta para {}:</translation>
       <translation>Ângulo da aresta de corte</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="66"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="66"/>
       <location filename="../../../Path/Tool/shape/models/vbit.py" line="60"/>
       <source>Tip diameter</source>
       <translation>Diâmetro da ponta</translation>
@@ -12724,19 +12768,14 @@ Número da ferramenta para {}:</translation>
       <translation>Forma personalizada desconhecida</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="36"/>
       <source>Crest height</source>
       <translation>Altura da crista</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="40"/>
-      <source>Cutting diameter</source>
-      <translation>Diâmetro de corte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="64"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="64"/>
       <source>Cutting angle</source>
       <translation>Ângulo de corte</translation>
     </message>
@@ -12751,14 +12790,14 @@ Número da ferramenta para {}:</translation>
       <translation>Diâmetro maior</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="52"/>
       <source>Neck diameter</source>
       <translation>Diâmetro do pescoço</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="64"/>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="56"/>
       <source>Neck length</source>
       <translation>Comprimento do pescoço</translation>
     </message>
@@ -12768,8 +12807,8 @@ Número da ferramenta para {}:</translation>
       <translation>Rabo de andorinha</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/tap.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/drill.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/tap.py" line="56"/>
       <source>Tip angle</source>
       <translation>Ângulo da ponta</translation>
     </message>
@@ -12847,6 +12886,11 @@ Número da ferramenta para {}:</translation>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="68"/>
       <source>Tap</source>
       <translation>Macho</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/shape/models/threadmill.py" line="40"/>
+      <source>Cutting diameter</source>
+      <translation>Diâmetro de corte</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="72"/>
@@ -13027,14 +13071,6 @@ Número da ferramenta para {}:</translation>
     </message>
   </context>
   <context>
-    <name>LibraryPropertyDialog</name>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/properties.py" line="80"/>
-      <source>Library Properties - {current_name or self.library.label}</source>
-      <translation>Propriedades da biblioteca - {current_name or self.library.label}</translation>
-    </message>
-  </context>
-  <context>
     <name>Path_Tapping</name>
     <message>
       <location filename="../../../Path/Op/Tapping.py" line="157"/>
@@ -13066,64 +13102,6 @@ Número da ferramenta para {}:</translation>
       <location filename="../../../InitGui.py" line="189"/>
       <source>Simulators</source>
       <translation>Simuladores</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAMSimulator::GuiDisplay</name>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="39"/>
-      <source>Play simulation</source>
-      <translation>Reproduzir simulação</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="53"/>
-      <source>Single step simulation</source>
-      <translation>Simulação de uma etapa única</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="67"/>
-      <source>Decrease simulation speed</source>
-      <translation>Diminuir a velocidade da simulação</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="81"/>
-      <source>Increase simulation speed</source>
-      <translation>Aumentar a velocidade da simulação</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="98"/>
-      <source>x1</source>
-      <translation>x1</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="105"/>
-      <source>Reset camera</source>
-      <translation>Redefinir câmera</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="119"/>
-      <source>Toggle view simulation/model</source>
-      <translation>Alternar visualização simulação/modelo</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="136"/>
-      <source>Toggle turn table animation</source>
-      <translation>Alternar animação de mesa giratória</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="153"/>
-      <source>Show/hide tool path</source>
-      <translation>Mostrar/ocultar percurso da ferramenta</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="170"/>
-      <source>Toggle ambient occlusion</source>
-      <translation>Alternar oclusão ambiente</translation>
-    </message>
-    <message>
-      <location filename="../../../PathSimulator/AppGL/GuiDisplay.cpp" line="99"/>
-      <source>x%1</source>
-      <translation>x%1</translation>
     </message>
   </context>
   <context>
@@ -13463,868 +13441,71 @@ Número da ferramenta para {}:</translation>
     </message>
   </context>
   <context>
-    <name>MirrorDressup</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
-      <source>No base operation</source>
-      <translation>Nenhuma operação base</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>O objeto base &apos;%s&apos; não é derivado de Path::Feature</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>Operação base &apos;%s&apos; com percurso vazio</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupMirror</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
-      <source>Mirror</source>
-      <translation>Espelhar</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
-      <source>Creates mirror of a selected path</source>
-      <translation>Cria um espelho de um percurso selecionado</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
-      <source>The selected object is not a path</source>
-      <translation>O objeto selecionado não é um percurso</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
-      <source>Select a profile object</source>
-      <translation>Selecione um objeto de perfil</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPlungeMilling</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
-      <source>No base operation</source>
-      <translation>Nenhuma operação base</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>O objeto base &apos;%s&apos; não é derivado de Path::Feature</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>Operação base &apos;%s&apos; com percurso vazio</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
-      <source>Negative or zero stepover</source>
-      <translation>Passo lateral negativo ou zero</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
-      <source>Plunge Milling</source>
-      <translation>Fresamento por mergulho</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
-      <source>Creates plunge milling for a selected path</source>
-      <translation>Cria fresamento por mergulho para um percurso selecionado</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
-      <source>The selected object is not a path</source>
-      <translation>O objeto selecionado não é um percurso</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
-      <source>Select a profile object</source>
-      <translation>Selecione um objeto de perfil</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPathBoundary2</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
-      <source>Boundary model missing</source>
-      <translation>Modelo do limite ausente</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
-      <source>Boundary has no shape</source>
-      <translation>O limite não tem forma</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
-      <source>Boundary shape is not a solid</source>
-      <translation>A forma do limite não é um sólido</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
-      <source>No path with such boundary</source>
-      <translation>Nenhum percurso com esse limite</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
-      <source>The selected object is not a path</source>
-      <translation>O objeto selecionado não é um percurso</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
-      <source>Select a profile object</source>
-      <translation>Selecione um objeto de perfil</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
-      <source>Boundary2</source>
-      <translation>Boundary2</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
-      <source>Creates a boundary dress-up from a selected toolpath</source>
-      <translation>Cria um dressup de limite a partir de um percurso selecionado</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Workplane</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
-      <source>Work Plane</source>
-      <translation>Plano de trabalho</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
-      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
-      <translation>Cria um plano de trabalho nomeado no trabalho, a partir de uma face plana selecionada ou na origem do trabalho. As operações podem compartilhar um plano de trabalho.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
-      <source>Name</source>
-      <translation>Nome</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SimulatorGL</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
-      <source>CAM Simulator</source>
-      <translation>Simulador CAM</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
-      <source>Simulates G-code on stock</source>
-      <translation>Simula o código G no bruto</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_QuickValidate</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
-      <source>Quick Validate</source>
-      <translation>Validação rápida</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
-      <source>Validates the CAM job for common issues without generating a full report</source>
-      <translation>Valida o trabalho CAM quanto a problemas comuns sem gerar um relatório completo</translation>
-    </message>
-  </context>
-  <context>
-    <name>Waterline</name>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1399"/>
-      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
-      <translation type="unfinished">: Steps below the model&apos;s top Face will be the only ones processed.</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_RotarySurface</name>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="112"/>
-      <source>New property added to</source>
-      <translation>Nova propriedade adicionada a</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="114"/>
-      <source>Check default value(s).</source>
-      <translation>Verificar valor(es) padrão.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="243"/>
-      <source>Climb</source>
-      <translation>Concordante</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
-      <source>Conventional</source>
-      <translation>Convencional</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="247"/>
-      <source>Spiral</source>
-      <translation>Espiral</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
-      <source>Parallel</source>
-      <translation>Paralelo</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
-      <source>Rings</source>
-      <translation>Anéis</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="252"/>
-      <source>Surface Speed</source>
-      <translation>Velocidade de corte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
-      <source>Axial Only</source>
-      <translation>Somente axial</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
-      <source>Rotary Surface</source>
-      <translation>Superfície rotativa</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
-      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
-      <translation>Usinagem contínua de superfície rotativa em 4 eixos em uma peça montada em um único eixo rotativo.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Pocket_Shape</name>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
-      <source>Pocket_Shape can not process open wire.
-You can enable feature Close Open Path</source>
-      <translation>Pocket_Shape não pode processar arame aberto.
-Você pode ativar o recurso Close Open Path</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
-      <source>Processing vertical faces was failed</source>
-      <translation>Falha ao processar as faces verticais</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
-      <source>Processing vertical faces was failed.
-You can enable feature Close Open Path</source>
-      <translation>Falha ao processar as faces verticais.
-Você pode ativar o recurso Close Open Path</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PlanarSurface</name>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
-      <source>This operation requires OpenCamLib to be installed.</source>
-      <translation>Esta operação requer que o OpenCamLib esteja instalado.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
-      <source>Surface Scan</source>
-      <translation>Varredura de superfície</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
-      <source>Waterline</source>
-      <translation>Waterline</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
-      <source>Z-Level Hybrid</source>
-      <translation>Híbrido por nível Z</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
-      <source>BaseBoundBox</source>
-      <translation>Caixa delimitadora base</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
-      <source>Stock</source>
-      <translation>Padrão</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
-      <source>Center of Boundary</source>
-      <translation>Centro do limite</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
-      <source>Custom</source>
-      <translation>Personalizado</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
-      <source>Conventional</source>
-      <translation>Convencional</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
-      <source>Climb</source>
-      <translation>Concordante</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
-      <source>Line</source>
-      <translation>Linha</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
-      <source>ZigZag</source>
-      <translation>Zigue-zague</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
-      <source>Circular</source>
-      <translation>Circular</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
-      <source>CircularZigZag</source>
-      <translation>CircularZigZag</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
-      <source>Spiral</source>
-      <translation>Espiral</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
-      <source>Offset</source>
-      <translation>Deslocamento</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
-      <source>None</source>
-      <translation>Nenhum</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
-      <source>Adaptive</source>
-      <translation>Adaptável</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
-      <source>Grid</source>
-      <translation>Grade</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
-      <source>Single-pass</source>
-      <translation>Passe único</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
-      <source>Multi-pass</source>
-      <translation>Múltiplas passadas</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
-      <source>Standard</source>
-      <translation>Padrão</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
-      <source>High</source>
-      <translation>Alta</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
-      <source>Very High</source>
-      <translation>Muito alta</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
-      <source>Ultra</source>
-      <translation>Ultra</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
-      <source>Collectively</source>
-      <translation>Coletivamente</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
-      <source>Individually</source>
-      <translation>Individualmente</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
-      <source>First</source>
-      <translation>Primeiro</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
-      <source>Last</source>
-      <translation>Último</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
-      <source>Only</source>
-      <translation>Apenas</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
-      <source>Very Low</source>
-      <translation>Muito baixa</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
-      <source>Low</source>
-      <translation>Baixa</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
-      <source>Mesh base objects are not supported with a rotated Workplane.</source>
-      <translation>Objetos base de malha não são suportados com um plano de trabalho rotacionado.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
-      <source>No JOB</source>
-      <translation>Nenhum TRABALHO</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
-      <source>Error creating OCL cutter from tool parameters.</source>
-      <translation>Erro ao criar a ferramenta OCL a partir dos parâmetros da ferramenta.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
-      <source>Planar Surface</source>
-      <translation>Superfície plana</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
-      <source>Creates a Planar Surface operation from a model</source>
-      <translation>Cria uma operação de superfície plana a partir de um modelo</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MillFacing</name>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
-      <source>New property added to</source>
-      <translation>Nova propriedade adicionada a</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
-      <source>Check default value(s).</source>
-      <translation>Verificar valor(es) padrão.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
-      <source>Climb</source>
-      <translation>Concordante</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
-      <source>Conventional</source>
-      <translation>Convencional</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
-      <source>ZigZag</source>
-      <translation>Zigue-zague</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
-      <source>Bidirectional</source>
-      <translation>Bidirecional</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
-      <source>Directional</source>
-      <translation>Direcional</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
-      <source>Spiral Circular</source>
-      <translation>Espiral circular</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
-      <source>Spiral Rectangular</source>
-      <translation>Espiral retangular</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
-      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
-      <translation>%s: gerando percurso vazio. Atenção às extensões e ao diâmetro da ferramenta.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
-      <source>Mill Facing</source>
-      <translation>Faceamento por fresamento</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
-      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
-      <translation>Criar uma operação de faceamento por fresamento para usinar a superfície superior do bruto</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Flute</name>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="293"/>
-      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
-</source>
-      <translation>A face parece ser uma única parede de um sulco em V (sua linha central coincide com uma aresta da face). Selecione ambas as paredes do sulco ou selecione diretamente a aresta do vale.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="601"/>
-      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
-</source>
-      <translation>CAM_Flute: o diâmetro da ferramenta ({}) excede a largura do sulco ({}) - o percurso pode cortar em excesso.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="630"/>
-      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
-</source>
-      <translation>CAM_Flute: o meio-ângulo da fresa em V ({:.1f}°) excede o meio-ângulo do sulco ({:.1f}°) - os flancos podem tocar as paredes antes de atingir a profundidade.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="950"/>
-      <source>Selected edges do not form a single connected wire.
-</source>
-      <translation>As arestas selecionadas não formam um único contorno conectado.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1760"/>
-      <location filename="../../../Path/Op/Flute.py" line="1853"/>
-      <source>No depth to cut for: {}
-</source>
-      <translation>Nenhuma profundidade a cortar para: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1790"/>
-      <source>No passes computed for: {}
-</source>
-      <translation>Nenhuma passada calculada para: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1998"/>
-      <source>No base geometry selected for Flute operation.
-</source>
-      <translation>Nenhuma geometria base selecionada para a operação Flute.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2005"/>
-      <source>StepDown must be greater than zero.
-</source>
-      <translation>StepDown deve ser maior que zero.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2038"/>
-      <source>No valid faces or edges found in base geometry.
-</source>
-      <translation>Nenhuma face ou aresta válida encontrada na geometria base.
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2127"/>
-      <source>Could not determine centerline for: {}
-</source>
-      <translation>Não foi possível determinar a linha central de: {}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
-      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
-      <translation type="unfinished">Force-reverse this segment&apos;s direction (2D wires only).</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
-      <source>Flute</source>
-      <translation>Flute</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
-      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
-
-For a 3D face (or pair of faces forming a V-bottom), the path follows
-the face centerline.  For a flat (2D) wire, the path follows the wire
-itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
-Both cases step down in multiple passes to final depth.
-
-Supported tool types: flat, bull-nose, V-bit.</source>
-      <translation>Cria um percurso de canal em rampa a partir de uma face inferior selecionada ou de um contorno plano.
-
-Para uma face 3D (ou um par de faces formando um fundo em V), o percurso segue
-a linha central da face.  Para um contorno plano (2D), o percurso segue o próprio
-contorno, com a rampa em Z definida pelas configurações Fluting/Ramp Type.
-Em ambos os casos, desce em várias passadas até a profundidade final.
-
-Tipos de ferramenta suportados: plana, toroidal, em V.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
-      <source>Tool controller not selected for operation %s</source>
-      <translation>Controlador de ferramenta não selecionado para a operação %s</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
-      <source>Path from Shape</source>
-      <translation>Percurso a partir de forma</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
-      <source>Creates path from selected shapes with tool controller</source>
-      <translation>Cria o percurso a partir das formas selecionadas com o controlador de ferramenta</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SetStartPoint</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
-      <source>Start Point Selection</source>
-      <translation>Seleção do ponto inicial</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
-      <source>Selects the start point</source>
-      <translation>Seleciona o ponto inicial</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PostSelected</name>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="360"/>
-      <source>Post Process Selected</source>
-      <translation>Pós-processar selecionados</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="364"/>
-      <source>Post Processes the selected operations</source>
-      <translation>Pós-processa as operações selecionadas</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_FeedsSpeeds</name>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
-      <source>Suggest Feeds &amp; Speeds</source>
-      <translation>Sugerir avanços &amp; velocidades</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
-      <source>(no tool)</source>
-      <translation>(nenhuma ferramenta)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
-      <source>Tool:</source>
-      <translation>Ferramenta:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>(none — generic resolution)</source>
-      <translation>(nenhuma — resolução genérica)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>Material:</source>
-      <translation>Material:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
-      <source>(any)</source>
-      <translation>(qualquer)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
-      <source>Op type:</source>
-      <translation>Tipo de operação:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
-      <source>Apply preset:</source>
-      <translation>Aplicar predefinição:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
-      <source>Suggestion</source>
-      <translation>Sugestão</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
-      <source>Source:</source>
-      <translation>Fonte:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
-      <source>Confidence:</source>
-      <translation>Confiança:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
-      <source>Current</source>
-      <translation>Atual</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
-      <source>Suggested</source>
-      <translation>Sugerido</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
-      <source>Δ</source>
-      <translation>Δ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
-      <source>Auto (use resolver)</source>
-      <translation>Automático (usar resolvedor)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
-      <source>No suggestion available</source>
-      <translation>Nenhuma sugestão disponível</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
-      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
-      <translation>Nenhuma predefinição correspondente nesta ferramenta. Abra a ferramenta na biblioteca para adicionar predefinições.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
-      <source>Choose material</source>
-      <translation>Escolher material</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
-      <source>e.g. &apos;Aluminum aggressive&apos;</source>
-      <translation>ex.: &apos;Alumínio agressivo&apos;</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
-      <source>(none)</source>
-      <translation>(nenhum)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
-      <source>Name required</source>
-      <translation>Nome obrigatório</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
-      <source>Give the preset a name.</source>
-      <translation>Dê um nome à predefinição.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
-      <source>Duplicate preset</source>
-      <translation>Predefinição duplicada</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
-      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
-      <translation>Esta ferramenta já tem uma predefinição chamada &apos;%s&apos; para este material e tipo de operação.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
-      <source>Name</source>
-      <translation>Nome</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
-      <source>Material</source>
-      <translation>Material</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
-      <source>Op type</source>
-      <translation>Tipo de operação</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
-      <source>Surface speed</source>
-      <translation>Velocidade de corte</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
-      <source>Chipload</source>
-      <translation>Avanço por dente</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
-      <source>Notes</source>
-      <translation>Anotações</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
-      <source>Add preset</source>
-      <translation>Adicionar predefinição</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
-      <source>Edit</source>
-      <translation>Editar</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
-      <source>Copy</source>
-      <translation>Copiar</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
-      <source>Delete</source>
-      <translation>Excluir</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
-      <source>(any material)</source>
-      <translation>(qualquer material)</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_ToolBitDock</name>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
-      <source>Add Toolbit…</source>
-      <translation>Adicionar ferramenta…</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
-      <source>Opens the toolbit selection dialog</source>
-      <translation>Abre o diálogo de seleção de ferramentas</translation>
-    </message>
-  </context>
-  <context>
     <name>CAM_MachineImport</name>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
+      <source>Only http and https URLs are supported.</source>
+      <translation>Apenas URLs http e https são suportadas.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
+      <source>Import Machine from MTConnect</source>
+      <translation>Importar máquina do MTConnect</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
+      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
+      <translation type="unfinished">Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
+      <source>Select a probe XML file</source>
+      <translation>Selecione um arquivo XML de probe</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
+      <source>Import</source>
+      <translation>Importar</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
+      <source>Select Probe XML File</source>
+      <translation>Selecionar arquivo XML de probe</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
+      <source>XML files (*.xml);;All files (*)</source>
+      <translation>Arquivos XML (*.xml);;Todos os arquivos (*)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
+      <source>Select Device</source>
+      <translation>Selecionar dispositivo</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
+      <source>This agent describes several machines:</source>
+      <translation>Este agente descreve várias máquinas:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
+      <source>Import Failed</source>
+      <translation>Falha na importação</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
+      <source>Machine Imported</source>
+      <translation>Máquina importada</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
+      <source>The machine was imported. Review it in the editor.
+
+{summary}</source>
+      <translation>A máquina foi importada. Revise-a no editor.
+
+{summary}</translation>
+    </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
       <source>Imported:</source>
@@ -14405,73 +13586,85 @@ Tipos de ferramenta suportados: plana, toroidal, em V.</translation>
       <source>Import assumptions:</source>
       <translation>Suposições da importação:</translation>
     </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
-      <source>Only http and https URLs are supported.</source>
-      <translation>Apenas URLs http e https são suportadas.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
-      <source>Import Machine from MTConnect</source>
-      <translation>Importar máquina do MTConnect</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
-      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
-      <translation type="unfinished">Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
-      <source>Select a probe XML file</source>
-      <translation>Selecione um arquivo XML de probe</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
-      <source>Import</source>
-      <translation>Importar</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
-      <source>Select Probe XML File</source>
-      <translation>Selecionar arquivo XML de probe</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
-      <source>XML files (*.xml);;All files (*)</source>
-      <translation>Arquivos XML (*.xml);;Todos os arquivos (*)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
-      <source>Select Device</source>
-      <translation>Selecionar dispositivo</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
-      <source>This agent describes several machines:</source>
-      <translation>Este agente descreve várias máquinas:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
-      <source>Import Failed</source>
-      <translation>Falha na importação</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
-      <source>Machine Imported</source>
-      <translation>Máquina importada</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
-      <source>The machine was imported. Review it in the editor.
-
-{summary}</source>
-      <translation>A máquina foi importada. Revise-a no editor.
-
-{summary}</translation>
-    </message>
   </context>
   <context>
     <name>CAM_MachineEditor</name>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
+      <source>Main Options</source>
+      <translation type="unfinished">Main Options</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1169"/>
+      <source>Metric</source>
+      <translation>Métrico</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1170"/>
+      <source>Imperial</source>
+      <translation>Imperial</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
+      <source>Units</source>
+      <translation>Unidades</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
+      <source>Output Header</source>
+      <translation>Emitir cabeçalho</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
+      <source>Output Tool Length Offset (G43)</source>
+      <translation>Emitir compensação de comprimento da ferramenta (G43)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
+      <source>Enable Remote Posting</source>
+      <translation>Ativar envio remoto</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
+      <source>Header Options</source>
+      <translation>Opções de cabeçalho</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
+      <source>Comment Options</source>
+      <translation>Opções de comentários</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
+      <source>Formatting Options</source>
+      <translation>Opções de formatação</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
+      <source>Precision Options</source>
+      <translation>Opções de precisão</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
+      <source>Duplicate Output Options</source>
+      <translation>Opções de saída duplicada</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
+      <source>Processing Options</source>
+      <translation type="unfinished">Processing Options</translation>
+    </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
@@ -14599,18 +13792,6 @@ Tipos de ferramenta suportados: plana, toroidal, em V.</translation>
       <translation>Usar compensação de comprimento da ferramenta</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
-      <source>Output Tool Length Offset (G43)</source>
-      <translation>Emitir compensação de comprimento da ferramenta (G43)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
-      <source>Enable Remote Posting</source>
-      <translation>Ativar envio remoto</translation>
-    </message>
-    <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
       <source>Stop Toolhead for Tool Change</source>
       <translation>Parar o cabeçote para troca de ferramenta</translation>
@@ -14629,42 +13810,6 @@ Tipos de ferramenta suportados: plana, toroidal, em V.</translation>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
       <source>Output Units</source>
       <translation>Unidades de saída</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
-      <source>Header Options</source>
-      <translation>Opções de cabeçalho</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
-      <source>Comment Options</source>
-      <translation>Opções de comentários</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
-      <source>Formatting Options</source>
-      <translation>Opções de formatação</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
-      <source>Precision Options</source>
-      <translation>Opções de precisão</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
-      <source>Duplicate Output Options</source>
-      <translation>Opções de saída duplicada</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
-      <source>Output Header</source>
-      <translation>Emitir cabeçalho</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
@@ -15012,24 +14157,6 @@ This assumes the tool change leaves the tool at a safe height. Leave it off if i
       <translation>Descrição</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1169"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
-      <source>Metric</source>
-      <translation>Métrico</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1170"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
-      <source>Imperial</source>
-      <translation>Imperial</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
-      <source>Units</source>
-      <translation>Unidades</translation>
-    </message>
-    <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
       <source>Type</source>
       <translation>Tipo</translation>
@@ -15212,15 +14339,932 @@ This assumes the tool change leaves the tool at a safe height. Leave it off if i
       <source>Failed to save: {}</source>
       <translation>Falha ao salvar: {}</translation>
     </message>
+  </context>
+  <context>
+    <name>CAMSimulator::GuiDisplay</name>
     <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
-      <source>Main Options</source>
-      <translation type="unfinished">Main Options</translation>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="39"/>
+      <source>Play simulation</source>
+      <translation>Reproduzir simulação</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
-      <source>Processing Options</source>
-      <translation type="unfinished">Processing Options</translation>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="53"/>
+      <source>Single step simulation</source>
+      <translation>Simulação de uma etapa única</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="67"/>
+      <source>Decrease simulation speed</source>
+      <translation>Diminuir a velocidade da simulação</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="81"/>
+      <source>Increase simulation speed</source>
+      <translation>Aumentar a velocidade da simulação</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="98"/>
+      <source>x1</source>
+      <translation>x1</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="105"/>
+      <source>Reset camera</source>
+      <translation>Redefinir câmera</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="119"/>
+      <source>Toggle view simulation/model</source>
+      <translation>Alternar visualização simulação/modelo</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="136"/>
+      <source>Toggle turn table animation</source>
+      <translation>Alternar animação de mesa giratória</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="153"/>
+      <source>Show/hide tool path</source>
+      <translation>Mostrar/ocultar percurso da ferramenta</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.ui" line="170"/>
+      <source>Toggle ambient occlusion</source>
+      <translation>Alternar oclusão ambiente</translation>
+    </message>
+    <message>
+      <location filename="../../../PathSimulator/AppGL/GuiDisplay.cpp" line="99"/>
+      <source>x%1</source>
+      <translation>x%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Workplane</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
+      <source>Work Plane</source>
+      <translation>Plano de trabalho</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
+      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
+      <translation>Cria um plano de trabalho nomeado no trabalho, a partir de uma face plana selecionada ou na origem do trabalho. As operações podem compartilhar um plano de trabalho.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
+      <source>Name</source>
+      <translation>Nome</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SimulatorGL</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
+      <source>CAM Simulator</source>
+      <translation>Simulador CAM</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
+      <source>Simulates G-code on stock</source>
+      <translation>Simula o código G no bruto</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_QuickValidate</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
+      <source>Quick Validate</source>
+      <translation>Validação rápida</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
+      <source>Validates the CAM job for common issues without generating a full report</source>
+      <translation>Valida o trabalho CAM quanto a problemas comuns sem gerar um relatório completo</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPathBoundary2</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
+      <source>Boundary model missing</source>
+      <translation>Modelo do limite ausente</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
+      <source>Boundary has no shape</source>
+      <translation>O limite não tem forma</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
+      <source>Boundary shape is not a solid</source>
+      <translation>A forma do limite não é um sólido</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
+      <source>No path with such boundary</source>
+      <translation>Nenhum percurso com esse limite</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
+      <source>The selected object is not a path</source>
+      <translation>O objeto selecionado não é um percurso</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
+      <source>Select a profile object</source>
+      <translation>Selecione um objeto de perfil</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
+      <source>Boundary2</source>
+      <translation>Boundary2</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
+      <source>Creates a boundary dress-up from a selected toolpath</source>
+      <translation>Cria um dressup de limite a partir de um percurso selecionado</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPlungeMilling</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
+      <source>No base operation</source>
+      <translation>Nenhuma operação base</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>O objeto base &apos;%s&apos; não é derivado de Path::Feature</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>Operação base &apos;%s&apos; com percurso vazio</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
+      <source>Negative or zero stepover</source>
+      <translation>Passo lateral negativo ou zero</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
+      <source>Plunge Milling</source>
+      <translation>Fresamento por mergulho</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
+      <source>Creates plunge milling for a selected path</source>
+      <translation>Cria fresamento por mergulho para um percurso selecionado</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
+      <source>The selected object is not a path</source>
+      <translation>O objeto selecionado não é um percurso</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
+      <source>Select a profile object</source>
+      <translation>Selecione um objeto de perfil</translation>
+    </message>
+  </context>
+  <context>
+    <name>MirrorDressup</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
+      <source>No base operation</source>
+      <translation>Nenhuma operação base</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>O objeto base &apos;%s&apos; não é derivado de Path::Feature</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>Operação base &apos;%s&apos; com percurso vazio</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupMirror</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
+      <source>Mirror</source>
+      <translation>Espelhar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
+      <source>Creates mirror of a selected path</source>
+      <translation>Cria um espelho de um percurso selecionado</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
+      <source>The selected object is not a path</source>
+      <translation>O objeto selecionado não é um percurso</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
+      <source>Select a profile object</source>
+      <translation>Selecione um objeto de perfil</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PostSelected</name>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="360"/>
+      <source>Post Process Selected</source>
+      <translation>Pós-processar selecionados</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="364"/>
+      <source>Post Processes the selected operations</source>
+      <translation>Pós-processa as operações selecionadas</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MillFacing</name>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
+      <source>New property added to</source>
+      <translation>Nova propriedade adicionada a</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
+      <source>Check default value(s).</source>
+      <translation>Verificar valor(es) padrão.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
+      <source>Climb</source>
+      <translation>Concordante</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
+      <source>Conventional</source>
+      <translation>Convencional</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
+      <source>ZigZag</source>
+      <translation>Zigue-zague</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
+      <source>Bidirectional</source>
+      <translation>Bidirecional</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
+      <source>Directional</source>
+      <translation>Direcional</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
+      <source>Spiral Circular</source>
+      <translation>Espiral circular</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
+      <source>Spiral Rectangular</source>
+      <translation>Espiral retangular</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
+      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
+      <translation>%s: gerando percurso vazio. Atenção às extensões e ao diâmetro da ferramenta.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
+      <source>Mill Facing</source>
+      <translation>Faceamento por fresamento</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
+      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
+      <translation>Criar uma operação de faceamento por fresamento para usinar a superfície superior do bruto</translation>
+    </message>
+  </context>
+  <context>
+    <name>Waterline</name>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="1393"/>
+      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
+      <translation type="unfinished">: Steps below the model&apos;s top Face will be the only ones processed.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Pocket_Shape</name>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
+      <source>Pocket_Shape can not process open wire.
+You can enable feature Close Open Path</source>
+      <translation>Pocket_Shape não pode processar arame aberto.
+Você pode ativar o recurso Close Open Path</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
+      <source>Processing vertical faces was failed</source>
+      <translation>Falha ao processar as faces verticais</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
+      <source>Processing vertical faces was failed.
+You can enable feature Close Open Path</source>
+      <translation>Falha ao processar as faces verticais.
+Você pode ativar o recurso Close Open Path</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Flute</name>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="293"/>
+      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
+</source>
+      <translation>A face parece ser uma única parede de um sulco em V (sua linha central coincide com uma aresta da face). Selecione ambas as paredes do sulco ou selecione diretamente a aresta do vale.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="601"/>
+      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
+</source>
+      <translation>CAM_Flute: o diâmetro da ferramenta ({}) excede a largura do sulco ({}) - o percurso pode cortar em excesso.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="630"/>
+      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
+</source>
+      <translation>CAM_Flute: o meio-ângulo da fresa em V ({:.1f}°) excede o meio-ângulo do sulco ({:.1f}°) - os flancos podem tocar as paredes antes de atingir a profundidade.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="950"/>
+      <source>Selected edges do not form a single connected wire.
+</source>
+      <translation>As arestas selecionadas não formam um único contorno conectado.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1760"/>
+      <location filename="../../../Path/Op/Flute.py" line="1853"/>
+      <source>No depth to cut for: {}
+</source>
+      <translation>Nenhuma profundidade a cortar para: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1790"/>
+      <source>No passes computed for: {}
+</source>
+      <translation>Nenhuma passada calculada para: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1998"/>
+      <source>No base geometry selected for Flute operation.
+</source>
+      <translation>Nenhuma geometria base selecionada para a operação Flute.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2005"/>
+      <source>StepDown must be greater than zero.
+</source>
+      <translation>StepDown deve ser maior que zero.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2038"/>
+      <source>No valid faces or edges found in base geometry.
+</source>
+      <translation>Nenhuma face ou aresta válida encontrada na geometria base.
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2127"/>
+      <source>Could not determine centerline for: {}
+</source>
+      <translation>Não foi possível determinar a linha central de: {}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
+      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
+      <translation type="unfinished">Force-reverse this segment&apos;s direction (2D wires only).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
+      <source>Flute</source>
+      <translation>Flute</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
+      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
+
+For a 3D face (or pair of faces forming a V-bottom), the path follows
+the face centerline.  For a flat (2D) wire, the path follows the wire
+itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
+Both cases step down in multiple passes to final depth.
+
+Supported tool types: flat, bull-nose, V-bit.</source>
+      <translation>Cria um percurso de canal em rampa a partir de uma face inferior selecionada ou de um contorno plano.
+
+Para uma face 3D (ou um par de faces formando um fundo em V), o percurso segue
+a linha central da face.  Para um contorno plano (2D), o percurso segue o próprio
+contorno, com a rampa em Z definida pelas configurações Fluting/Ramp Type.
+Em ambos os casos, desce em várias passadas até a profundidade final.
+
+Tipos de ferramenta suportados: plana, toroidal, em V.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_RotarySurface</name>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="113"/>
+      <source>New property added to</source>
+      <translation>Nova propriedade adicionada a</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="115"/>
+      <source>Check default value(s).</source>
+      <translation>Verificar valor(es) padrão.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
+      <source>Climb</source>
+      <translation>Concordante</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="245"/>
+      <source>Conventional</source>
+      <translation>Convencional</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
+      <source>Spiral</source>
+      <translation>Espiral</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
+      <source>Parallel</source>
+      <translation>Paralelo</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="250"/>
+      <source>Rings</source>
+      <translation>Anéis</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
+      <source>Surface Speed</source>
+      <translation>Velocidade de corte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="254"/>
+      <source>Axial Only</source>
+      <translation>Somente axial</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
+      <source>Rotary Surface</source>
+      <translation>Superfície rotativa</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
+      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
+      <translation>Usinagem contínua de superfície rotativa em 4 eixos em uma peça montada em um único eixo rotativo.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PlanarSurface</name>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
+      <source>This operation requires OpenCamLib to be installed.</source>
+      <translation>Esta operação requer que o OpenCamLib esteja instalado.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
+      <source>Surface Scan</source>
+      <translation>Varredura de superfície</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
+      <source>Waterline</source>
+      <translation>Waterline</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
+      <source>Z-Level Hybrid</source>
+      <translation>Híbrido por nível Z</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
+      <source>BaseBoundBox</source>
+      <translation>Caixa delimitadora base</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
+      <source>Stock</source>
+      <translation>Padrão</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
+      <source>Center of Boundary</source>
+      <translation>Centro do limite</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
+      <source>Custom</source>
+      <translation>Personalizado</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
+      <source>Conventional</source>
+      <translation>Convencional</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
+      <source>Climb</source>
+      <translation>Concordante</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
+      <source>Line</source>
+      <translation>Linha</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
+      <source>ZigZag</source>
+      <translation>Zigue-zague</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
+      <source>Circular</source>
+      <translation>Circular</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
+      <source>CircularZigZag</source>
+      <translation>CircularZigZag</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
+      <source>Spiral</source>
+      <translation>Espiral</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
+      <source>Offset</source>
+      <translation>Deslocamento</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
+      <source>None</source>
+      <translation>Nenhum</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
+      <source>Adaptive</source>
+      <translation>Adaptável</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
+      <source>Grid</source>
+      <translation>Grade</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
+      <source>Single-pass</source>
+      <translation>Passe único</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
+      <source>Multi-pass</source>
+      <translation>Múltiplas passadas</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
+      <source>Standard</source>
+      <translation>Padrão</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
+      <source>High</source>
+      <translation>Alta</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
+      <source>Very High</source>
+      <translation>Muito alta</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
+      <source>Ultra</source>
+      <translation>Ultra</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
+      <source>Collectively</source>
+      <translation>Coletivamente</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
+      <source>Individually</source>
+      <translation>Individualmente</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
+      <source>First</source>
+      <translation>Primeiro</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
+      <source>Last</source>
+      <translation>Último</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
+      <source>Only</source>
+      <translation>Apenas</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
+      <source>Very Low</source>
+      <translation>Muito baixa</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
+      <source>Low</source>
+      <translation>Baixa</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
+      <source>Mesh base objects are not supported with a rotated Workplane.</source>
+      <translation>Objetos base de malha não são suportados com um plano de trabalho rotacionado.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
+      <source>No JOB</source>
+      <translation>Nenhum TRABALHO</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
+      <source>Error creating OCL cutter from tool parameters.</source>
+      <translation>Erro ao criar a ferramenta OCL a partir dos parâmetros da ferramenta.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
+      <source>Planar Surface</source>
+      <translation>Superfície plana</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
+      <source>Creates a Planar Surface operation from a model</source>
+      <translation>Cria uma operação de superfície plana a partir de um modelo</translation>
+    </message>
+  </context>
+  <context>
+    <name>PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
+      <source>Tool controller not selected for operation %s</source>
+      <translation>Controlador de ferramenta não selecionado para a operação %s</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
+      <source>Path from Shape</source>
+      <translation>Percurso a partir de forma</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
+      <source>Creates path from selected shapes with tool controller</source>
+      <translation>Cria o percurso a partir das formas selecionadas com o controlador de ferramenta</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SetStartPoint</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
+      <source>Start Point Selection</source>
+      <translation>Seleção do ponto inicial</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
+      <source>Selects the start point</source>
+      <translation>Seleciona o ponto inicial</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_FeedsSpeeds</name>
+    <message>
+      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
+      <source>Choose material</source>
+      <translation>Escolher material</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
+      <source>Suggest Feeds &amp; Speeds</source>
+      <translation>Sugerir avanços &amp; velocidades</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
+      <source>(no tool)</source>
+      <translation>(nenhuma ferramenta)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
+      <source>Tool:</source>
+      <translation>Ferramenta:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>(none — generic resolution)</source>
+      <translation>(nenhuma — resolução genérica)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>Material:</source>
+      <translation>Material:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
+      <source>(any)</source>
+      <translation>(qualquer)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
+      <source>Op type:</source>
+      <translation>Tipo de operação:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
+      <source>Apply preset:</source>
+      <translation>Aplicar predefinição:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
+      <source>Suggestion</source>
+      <translation>Sugestão</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
+      <source>Source:</source>
+      <translation>Fonte:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
+      <source>Confidence:</source>
+      <translation>Confiança:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
+      <source>Current</source>
+      <translation>Atual</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
+      <source>Suggested</source>
+      <translation>Sugerido</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
+      <source>Δ</source>
+      <translation>Δ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
+      <source>Auto (use resolver)</source>
+      <translation>Automático (usar resolvedor)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
+      <source>No suggestion available</source>
+      <translation>Nenhuma sugestão disponível</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
+      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
+      <translation>Nenhuma predefinição correspondente nesta ferramenta. Abra a ferramenta na biblioteca para adicionar predefinições.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
+      <source>e.g. &apos;Aluminum aggressive&apos;</source>
+      <translation>ex.: &apos;Alumínio agressivo&apos;</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
+      <source>(none)</source>
+      <translation>(nenhum)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
+      <source>Name required</source>
+      <translation>Nome obrigatório</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
+      <source>Give the preset a name.</source>
+      <translation>Dê um nome à predefinição.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
+      <source>Duplicate preset</source>
+      <translation>Predefinição duplicada</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
+      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
+      <translation>Esta ferramenta já tem uma predefinição chamada &apos;%s&apos; para este material e tipo de operação.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
+      <source>Name</source>
+      <translation>Nome</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
+      <source>Material</source>
+      <translation>Material</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
+      <source>Op type</source>
+      <translation>Tipo de operação</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
+      <source>Surface speed</source>
+      <translation>Velocidade de corte</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
+      <source>Chipload</source>
+      <translation>Avanço por dente</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
+      <source>Notes</source>
+      <translation>Anotações</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
+      <source>Add preset</source>
+      <translation>Adicionar predefinição</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
+      <source>Edit</source>
+      <translation>Editar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
+      <source>Copy</source>
+      <translation>Copiar</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
+      <source>Delete</source>
+      <translation>Excluir</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
+      <source>(any material)</source>
+      <translation>(qualquer material)</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_ToolBitDock</name>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
+      <source>Add Toolbit…</source>
+      <translation>Adicionar ferramenta…</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
+      <source>Opens the toolbit selection dialog</source>
+      <translation>Abre o diálogo de seleção de ferramentas</translation>
+    </message>
+  </context>
+  <context>
+    <name>LibraryPropertyDialog</name>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/properties.py" line="77"/>
+      <source>Library Properties - {0}</source>
+      <translation type="unfinished">Library Properties - {0}</translation>
     </message>
   </context>
   <context>

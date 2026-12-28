@@ -6143,8 +6143,8 @@ in the 3D view for the sweep path.</source>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
       <location filename="../../ViewProvider.cpp" line="53"/>
+      <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
       <source>Edit %1</source>
       <translation>Uredi %1</translation>
     </message>
@@ -6800,10 +6800,10 @@ Da li želiš da nastaviš?</translation>
       <translation>Loš izbor</translation>
     </message>
     <message>
+      <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="137"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="198"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="402"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="644"/>
-      <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="137"/>
       <source>Continue</source>
       <translation>Nastavi</translation>
     </message>
@@ -7848,19 +7848,6 @@ Delovi oblika koji se preklapaju biće uklonjeni.</translation>
     </message>
   </context>
   <context>
-    <name>TaskLinkArrayParameters</name>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
-      <source>Linked object</source>
-      <translation>Objekat koji se umnožava</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
-      <source>Select Object</source>
-      <translation>Izaberi objekat</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::PatternPathParametersWidget</name>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="17"/>
@@ -7965,6 +7952,48 @@ Delovi oblika koji se preklapaju biće uklonjeni.</translation>
     </message>
   </context>
   <context>
+    <name>PartGui::PatternPointParametersWidget</name>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
+      <source>Point object</source>
+      <translation>Objekat tačka</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
+      <source>Select Point Object</source>
+      <translation>Izaberi objekat Tačku</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
+      <source>Origin point index</source>
+      <translation>Koja tačka je početna</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
+      <source>Relative to first</source>
+      <translation>Relativno u odnosu na prvi</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
+      <source>Distance-based index</source>
+      <translation type="unfinished">Distance-based index</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskLinkArrayParameters</name>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
+      <source>Linked object</source>
+      <translation>Objekat koji se umnožava</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
+      <source>Select Object</source>
+      <translation>Izaberi objekat</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternCircularParametersWidget</name>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
@@ -8013,53 +8042,37 @@ Delovi oblika koji se preklapaju biće uklonjeni.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternPointParametersWidget</name>
+    <name>Part::FaceMakerBuildFace</name>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
-      <source>Point object</source>
-      <translation>Objekat tačka</translation>
+      <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
+      <source>BuildFace facemaker</source>
+      <translation>BuildFace tvorac stranica</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
-      <source>Select Point Object</source>
-      <translation>Izaberi objekat Tačku</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
-      <source>Origin point index</source>
-      <translation>Koja tačka je početna</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Relative to first</source>
-      <translation>Relativno u odnosu na prvi</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
-      <source>Distance-based index</source>
-      <translation type="unfinished">Distance-based index</translation>
+      <location filename="../../../App/FaceMakerBuildFace.cpp" line="65"/>
+      <source>Splits edges at intersections and finds all bounded face regions. Handles arbitrary overlapping geometry.</source>
+      <translation>Deli ivice na mestima preseka i sve ograničene oblasti koje pronađe pretvara u stranice. Podržava proizvoljnu geometriju koja se preklapa.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternInstanceControls</name>
+    <name>Notifications</name>
     <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Obnovi ovu instancu</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Ignoriši ovu instancu</translation>
+      <location filename="../../../App/AttachExtension.cpp" line="767"/>
+      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
+      <translation type="unfinished">Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskPatternParameters</name>
+    <name>Part::FaceMakerUnified</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>Pravac 2</translation>
+      <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
+      <source>Unified facemaker</source>
+      <translation>Ujedinjeni tvorac stranica</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
+      <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
+      <translation>Obrađuje zatvorene konture složene jedne u druge, preklapajuće konture i zakrivljene stranice</translation>
     </message>
   </context>
   <context>
@@ -8165,6 +8178,42 @@ Delovi oblika koji se preklapaju biće uklonjeni.</translation>
       <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
       <source>Select an object to link.</source>
       <translation>Izaberi objekat koji želiš da umnožiš.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternInstanceControls</name>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Obnovi ovu instancu</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Ignoriši ovu instancu</translation>
+    </message>
+  </context>
+  <context>
+    <name>DisplayModes</name>
+    <message>
+      <location filename="../../ViewProviderExt.cpp" line="563"/>
+      <source>Flat Lines</source>
+      <translation>Vidljive ivice sa senčenjem</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderExt.cpp" line="564"/>
+      <source>Shaded</source>
+      <translation>Osenčeno</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderExt.cpp" line="565"/>
+      <source>Wireframe</source>
+      <translation>Žičani okvir</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderExt.cpp" line="566"/>
+      <source>Points</source>
+      <translation>Tačke</translation>
     </message>
   </context>
   <context>
@@ -8276,37 +8325,11 @@ Delovi oblika koji se preklapaju biće uklonjeni.</translation>
     </message>
   </context>
   <context>
-    <name>Notifications</name>
+    <name>PartGui::TaskPatternParameters</name>
     <message>
-      <location filename="../../../App/AttachExtension.cpp" line="767"/>
-      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
-      <translation type="unfinished">Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Part::FaceMakerBuildFace</name>
-    <message>
-      <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
-      <source>BuildFace facemaker</source>
-      <translation>BuildFace tvorac stranica</translation>
-    </message>
-    <message>
-      <location filename="../../../App/FaceMakerBuildFace.cpp" line="65"/>
-      <source>Splits edges at intersections and finds all bounded face regions. Handles arbitrary overlapping geometry.</source>
-      <translation>Deli ivice na mestima preseka i sve ograničene oblasti koje pronađe pretvara u stranice. Podržava proizvoljnu geometriju koja se preklapa.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Part::FaceMakerUnified</name>
-    <message>
-      <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
-      <source>Unified facemaker</source>
-      <translation>Ujedinjeni tvorac stranica</translation>
-    </message>
-    <message>
-      <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
-      <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
-      <translation>Obrađuje zatvorene konture složene jedne u druge, preklapajuće konture i zakrivljene stranice</translation>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>Pravac 2</translation>
     </message>
   </context>
 </TS>

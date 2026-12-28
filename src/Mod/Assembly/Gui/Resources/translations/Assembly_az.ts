@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation type="unfinished">Distance</translation>
     </message>
@@ -170,37 +170,37 @@
       <translation>Qayış</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>Qırılmış keçid: </translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>Birləşməni redaktə et</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>Saxlanılmış mövqeləri yenilə</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>2 ayrı detaldan 2 element seçin</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>Radius 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
       <translation>Yivin addımı</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
       <translation>Bölücü çevrənin radiusu</translation>
     </message>
@@ -482,6 +482,11 @@ SLOPE, time = T1 və T2 ətrafında müvafiq olaraq 0-dan H1-ə və H2-dən 0-a 
       <translation>Köməyi gizlət</translation>
     </message>
     <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation type="unfinished">Frame {0}</translation>
+    </message>
+    <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
       <source>Animation</source>
       <translation>Animasiya</translation>
@@ -606,6 +611,7 @@ SLOPE, time = T1 və T2 ətrafında müvafiq olaraq 0-dan H1-ə və H2-dən 0-a 
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
       <translation>Birləşmənin birinci istinadı</translation>
     </message>
@@ -621,7 +627,7 @@ SLOPE, time = T1 və T2 ətrafında müvafiq olaraq 0-dan H1-ə və H2-dən 0-a 
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
       <translation>Bu, birləşmənin birinci birləşdiricisinin bərkitmə ofsetidir</translation>
     </message>
@@ -637,7 +643,7 @@ SLOPE, time = T1 və T2 ətrafında müvafiq olaraq 0-dan H1-ə və H2-dən 0-a 
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
       <translation>Bu, birləşmənin ikinci birləşdiricisinin bərkitmə ofsetidir</translation>
     </message>
@@ -687,7 +693,13 @@ SLOPE, time = T1 və T2 ətrafında müvafiq olaraq 0-dan H1-ə və H2-dən 0-a 
       <translation>Bu, hər iki koordinat sistemi arasındakı maksimum bucaq limitidir (x oxları arasında)</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>Birlikdə qruplaşdırılacaq komponentlərə istinadların siyahısı</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
       <translation>Birləşmənin ikinci istinadı</translation>
     </message>
@@ -712,17 +724,7 @@ SLOPE, time = T1 və T2 ətrafında müvafiq olaraq 0-dan H1-ə və H2-dən 0-a 
       <translation>Bu, birləşmənin ikinci məsafəsidir. Yalnız dişli çarxlar birləşməsi tərəfindən ikinci radiusu saxlamaq üçün istifadə olunur.</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>Birləşmənin {order} istinadı</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>Birlikdə qruplaşdırılacaq komponentlərə istinadların siyahısı</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>Yerə bərkidiləcək obyekt</translation>
     </message>
@@ -1635,6 +1637,24 @@ Qeyd: Hazırda yalnız əlaqəsiz detallar seçilir, sərbəst sərbəstlik dər
     </message>
   </context>
   <context>
+    <name>Assembly_CreateJointRigidGroup</name>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="413"/>
+      <source>Select at least 2 components to create a rigid group</source>
+      <translation>Sərt qrup yaratmaq üçün ən azı 2 komponent seçin</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="536"/>
+      <source>Create Rigid Group</source>
+      <translation>Sərt qrup yarat</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="542"/>
+      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
+      <translation>&lt;p&gt;Sərt qrup yaradın.&lt;/p&gt;&lt;p&gt;Seçilmiş komponentləri həmişəlik bir-birinə kilidləyən sərt qrup yaradır.&lt;/p&gt;</translation>
+    </message>
+  </context>
+  <context>
     <name>Assembly_CreateSnapshot</name>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="49"/>
@@ -1658,24 +1678,6 @@ Qeyd: Hazırda yalnız əlaqəsiz detallar seçilir, sərbəst sərbəstlik dər
       <location filename="../../../CommandCreateSnapshot.py" line="249"/>
       <source>Restore Snapshot</source>
       <translation>Anlıq görüntünü bərpa et</translation>
-    </message>
-  </context>
-  <context>
-    <name>Assembly_CreateJointRigidGroup</name>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="413"/>
-      <source>Select at least 2 components to create a rigid group</source>
-      <translation>Sərt qrup yaratmaq üçün ən azı 2 komponent seçin</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="536"/>
-      <source>Create Rigid Group</source>
-      <translation>Sərt qrup yarat</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="542"/>
-      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Sərt qrup yaradın.&lt;/p&gt;&lt;p&gt;Seçilmiş komponentləri həmişəlik bir-birinə kilidləyən sərt qrup yaradır.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>

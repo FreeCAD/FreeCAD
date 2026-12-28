@@ -6176,8 +6176,8 @@ in the 3D view for the sweep path.</source>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>Edytuj %1</translation>
     </message>
@@ -7905,54 +7905,6 @@ Zazwyczaj oznacza to błąd modelu.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternCircularParametersWidget</name>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
-      <source>Circular Pattern</source>
-      <translation>Szyk kołowy</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
-      <source>Axis</source>
-      <translation>Oś</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
-      <source>Radial distance</source>
-      <translation>Odległość promieniowa</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
-      <source>Tangential distance</source>
-      <translation>Odległość styczna</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
-      <source>Concentric circles</source>
-      <translation>Okręgi koncentryczne</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
-      <source>Symmetry</source>
-      <translation>Odbicie lustrzane</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
-      <source>Start at selected shape</source>
-      <translation>Zacznij od wybranego kształtu</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
-      <source>Binormal axis</source>
-      <translation>Oś binormalna</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
-      <source>Flip binormal direction</source>
-      <translation>Odwróć kierunek binormalnej</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::PatternPathParametersWidget</name>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="17"/>
@@ -8057,6 +8009,54 @@ Zazwyczaj oznacza to błąd modelu.</translation>
     </message>
   </context>
   <context>
+    <name>PartGui::PatternCircularParametersWidget</name>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
+      <source>Circular Pattern</source>
+      <translation>Szyk kołowy</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
+      <source>Axis</source>
+      <translation>Oś</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
+      <source>Radial distance</source>
+      <translation>Odległość promieniowa</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
+      <source>Tangential distance</source>
+      <translation>Odległość styczna</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
+      <source>Concentric circles</source>
+      <translation>Okręgi koncentryczne</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
+      <source>Symmetry</source>
+      <translation>Odbicie lustrzane</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
+      <source>Start at selected shape</source>
+      <translation>Zacznij od wybranego kształtu</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
+      <source>Binormal axis</source>
+      <translation>Oś binormalna</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
+      <source>Flip binormal direction</source>
+      <translation>Odwróć kierunek binormalnej</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternPointParametersWidget</name>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="19"/>
@@ -8065,19 +8065,37 @@ Zazwyczaj oznacza to błąd modelu.</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
       <source>Select Point Object</source>
       <translation>Wybierz Obiekt Punktu</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
+      <source>Origin point index</source>
+      <translation>Indeks punktu początkowego</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
       <source>Relative to first</source>
       <translation>Względem pierwszego</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation>Indeks punktu początkowego</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
+      <source>Distance-based index</source>
+      <translation type="unfinished">Distance-based index</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternInstanceControls</name>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Przywraca to wystąpienie</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Pomija tę instancję</translation>
     </message>
   </context>
   <context>
@@ -8116,79 +8134,79 @@ Zazwyczaj oznacza to błąd modelu.</translation>
       <translation>Szyk liniowy dowiązań</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="352"/>
       <source>Selecting…</source>
       <translation>Wybieranie …</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="358"/>
       <source>Select Object</source>
       <translation>Wybierz Obiekt</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="376"/>
       <source>Select an object to link</source>
       <translation>Wybierz obiekt do połączenia</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
       <source>No reference</source>
       <translation>Brak odniesienia</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="608"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="626"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="641"/>
       <source>Object X-axis</source>
       <translation>Oś X obiektu</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="612"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="629"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="647"/>
       <source>Object Y-axis</source>
       <translation>Oś Y obiektu</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="618"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="633"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="650"/>
       <source>Object Z-axis</source>
       <translation>Oś Z obiektu</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="656"/>
       <source>Select reference…</source>
       <translation>Wybierz odniesienie …</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="785"/>
       <source>Select connected path edges</source>
       <translation>Wybierz połączone krawędzie ścieżki</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="788"/>
       <source>Select a sketch or shape containing points</source>
       <translation>Wybierz szkic lub kształt zawierający punkty</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="792"/>
       <source>Select a rotation axis</source>
       <translation>Wybierz oś obrotu</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="794"/>
       <source>Select a direction reference</source>
       <translation>Wybierz odniesienie kierunku</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="962"/>
       <source>Input Error</source>
       <translation>Błąd danych wejściowych</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
       <source>Select an object to link.</source>
       <translation>Wybierz obiekt do połączenia.</translation>
     </message>
@@ -8299,19 +8317,6 @@ Zazwyczaj oznacza to błąd modelu.</translation>
       <location filename="../../Command.cpp" line="2943"/>
       <source>Creates link arrays</source>
       <translation>Tworzy szyk powiązań</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternInstanceControls</name>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Przywraca to wystąpienie</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Pomija tę instancję</translation>
     </message>
   </context>
   <context>

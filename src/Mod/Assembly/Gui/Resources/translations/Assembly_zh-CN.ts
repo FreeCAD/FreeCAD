@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation>距离</translation>
     </message>
@@ -170,37 +170,37 @@
       <translation>皮带</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>失效链接：</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>编辑接合点</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>更新存储的位置</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>从两个独立的零件中选择两个元素</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>半径 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
       <translation>螺距</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
       <translation>节距半径</translation>
     </message>
@@ -482,6 +482,11 @@ SLOPE 定义了在 time = T1 和 T2 附近，从 0 到 H1、从 H2 到 0 之间�
       <translation>隐藏帮助</translation>
     </message>
     <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation type="unfinished">Frame {0}</translation>
+    </message>
+    <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
       <source>Animation</source>
       <translation>动画</translation>
@@ -606,6 +611,7 @@ SLOPE 定义了在 time = T1 和 T2 附近，从 0 到 H1、从 H2 到 0 之间�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
       <translation>配合的第一参考</translation>
     </message>
@@ -621,7 +627,7 @@ SLOPE 定义了在 time = T1 和 T2 附近，从 0 到 H1、从 H2 到 0 之间�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
       <translation>这是配合的第一个连接器的附着偏移</translation>
     </message>
@@ -637,7 +643,7 @@ SLOPE 定义了在 time = T1 和 T2 附近，从 0 到 H1、从 H2 到 0 之间�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
       <translation>这是配合的第二个连接器的附着偏移</translation>
     </message>
@@ -687,7 +693,13 @@ SLOPE 定义了在 time = T1 和 T2 附近，从 0 到 H1、从 H2 到 0 之间�
       <translation>这是两个坐标系之间角度的最大限制（沿其 X 轴）</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>要组合在一起的组件的引用列表</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
       <translation>配合的第二参考</translation>
     </message>
@@ -712,17 +724,7 @@ SLOPE 定义了在 time = T1 和 T2 附近，从 0 到 H1、从 H2 到 0 之间�
       <translation>这是配合的第二个距离。仅在齿轮配合中作为第二半径。</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>配合的第 {order} 参考</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>要组合在一起的组件的引用列表</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>要固定的对象</translation>
     </message>
@@ -1636,6 +1638,24 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     </message>
   </context>
   <context>
+    <name>Assembly_CreateJointRigidGroup</name>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="413"/>
+      <source>Select at least 2 components to create a rigid group</source>
+      <translation>请选择至少 2 个组件来创建刚性组</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="536"/>
+      <source>Create Rigid Group</source>
+      <translation>创建刚性组</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="542"/>
+      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
+      <translation>&lt;p&gt;创建刚性组。&lt;/p&gt;&lt;p&gt;创建一个刚性组，将所选组件永久锁定在一起。&lt;/p&gt;</translation>
+    </message>
+  </context>
+  <context>
     <name>Assembly_CreateSnapshot</name>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="49"/>
@@ -1659,24 +1679,6 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
       <location filename="../../../CommandCreateSnapshot.py" line="249"/>
       <source>Restore Snapshot</source>
       <translation>恢复快照</translation>
-    </message>
-  </context>
-  <context>
-    <name>Assembly_CreateJointRigidGroup</name>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="413"/>
-      <source>Select at least 2 components to create a rigid group</source>
-      <translation>请选择至少 2 个组件来创建刚性组</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="536"/>
-      <source>Create Rigid Group</source>
-      <translation>创建刚性组</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="542"/>
-      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;创建刚性组。&lt;/p&gt;&lt;p&gt;创建一个刚性组，将所选组件永久锁定在一起。&lt;/p&gt;</translation>
     </message>
   </context>
   <context>

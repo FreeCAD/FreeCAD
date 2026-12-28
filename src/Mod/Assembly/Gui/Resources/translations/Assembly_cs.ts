@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation>Vzdálenost</translation>
     </message>
@@ -170,37 +170,37 @@
       <translation>Řemen</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>Přerušený odkaz v: </translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>Upravit spoj</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>Aktualizovat uložené pozice</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>Vyberte 2 prvky ze 2 samostatných částí</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>Poloměr 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
       <translation>Stoupání závitu</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
       <translation>Poloměr rozteče</translation>
     </message>
@@ -482,6 +482,11 @@ Parametr SLOPE definuje strmost přechodu mezi hodnotami 0 a H1 a H2 a 0 v čase
       <translation>Skrýt nápovědu</translation>
     </message>
     <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation>Snímek {0}</translation>
+    </message>
+    <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
       <source>Animation</source>
       <translation>Animace</translation>
@@ -606,6 +611,7 @@ Parametr SLOPE definuje strmost přechodu mezi hodnotami 0 a H1 a H2 a 0 v čase
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
       <translation>První reference spoje</translation>
     </message>
@@ -621,7 +627,7 @@ Parametr SLOPE definuje strmost přechodu mezi hodnotami 0 a H1 a H2 a 0 v čase
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
       <translation>Jedná se o posun připojení prvního konektoru spoje</translation>
     </message>
@@ -637,7 +643,7 @@ Parametr SLOPE definuje strmost přechodu mezi hodnotami 0 a H1 a H2 a 0 v čase
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
       <translation>Toto je posun upevnění druhého spojovacího konektoru spoje</translation>
     </message>
@@ -687,7 +693,13 @@ Parametr SLOPE definuje strmost přechodu mezi hodnotami 0 a H1 a H2 a 0 v čase
       <translation>Toto je maximální mez úhlu mezi oběma souřadnicovými soustavami (mezi jejich osami x)</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>Seznam odkazů na komponenty, které je třeba seskupit</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
       <translation>Druhá reference spoje</translation>
     </message>
@@ -712,17 +724,7 @@ Parametr SLOPE definuje strmost přechodu mezi hodnotami 0 a H1 a H2 a 0 v čase
       <translation>Toto je druhá vzdálenost spoje. Používá ji pouze spoj ozubených kol pro uložení druhého poloměru.</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>Odkaz {order} na spoj</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>Seznam odkazů na komponenty, které je třeba seskupit</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>Objekt k uzemnění</translation>
     </message>
@@ -1636,6 +1638,24 @@ Poznámka: V současnosti se zde vybírají pouze nepropojené části, ne zavaz
     </message>
   </context>
   <context>
+    <name>Assembly_CreateJointRigidGroup</name>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="413"/>
+      <source>Select at least 2 components to create a rigid group</source>
+      <translation>Vyberte alespoň 2 komponenty pro vytvoření pevné skupiny</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="536"/>
+      <source>Create Rigid Group</source>
+      <translation>Vytvořit pevnou skupinu</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="542"/>
+      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
+      <translation>&lt;p&gt;Vytvořit pevnou skupinu.&lt;/p&gt;&lt;p&gt;Vytvoří pevnou skupinu, která trvale uzamkne vybrané komponenty dohromady.&lt;/p&gt;</translation>
+    </message>
+  </context>
+  <context>
     <name>Assembly_CreateSnapshot</name>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="49"/>
@@ -1659,24 +1679,6 @@ Poznámka: V současnosti se zde vybírají pouze nepropojené části, ne zavaz
       <location filename="../../../CommandCreateSnapshot.py" line="249"/>
       <source>Restore Snapshot</source>
       <translation>Obnovit snímek</translation>
-    </message>
-  </context>
-  <context>
-    <name>Assembly_CreateJointRigidGroup</name>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="413"/>
-      <source>Select at least 2 components to create a rigid group</source>
-      <translation>Vyberte alespoň 2 komponenty pro vytvoření pevné skupiny</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="536"/>
-      <source>Create Rigid Group</source>
-      <translation>Vytvořit pevnou skupinu</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="542"/>
-      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Vytvořit pevnou skupinu.&lt;/p&gt;&lt;p&gt;Vytvoří pevnou skupinu, která trvale uzamkne vybrané komponenty dohromady.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>

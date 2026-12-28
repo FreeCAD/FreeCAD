@@ -3582,11 +3582,11 @@ measured along the specified direction</source>
       <translation>이 문서에 유효한 평면이 없습니다</translation>
     </message>
     <message>
+      <location filename="../../SketchWorkflow.cpp" line="778"/>
       <location filename="../../ViewProviderDatum.cpp" line="259"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <location filename="../../ViewProvider.cpp" line="170"/>
       <location filename="../../Command.cpp" line="1204"/>
-      <location filename="../../SketchWorkflow.cpp" line="778"/>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <source>A dialog is already open in the task panel</source>
       <translation>작업 패널에 이미 대화 상자가 열려 있습니다</translation>
     </message>
@@ -3668,11 +3668,11 @@ measured along the specified direction</source>
       <translation>활성화된 몸통에서 특징형상을 하나만 선택하세요.</translation>
     </message>
     <message>
+      <location filename="../../SketchWorkflow.cpp" line="779"/>
       <location filename="../../ViewProviderDatum.cpp" line="260"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
       <location filename="../../ViewProvider.cpp" line="171"/>
       <location filename="../../Command.cpp" line="1205"/>
-      <location filename="../../SketchWorkflow.cpp" line="779"/>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
       <source>Close this dialog?</source>
       <translation>이 대화 상자를 닫으시겠습니까?</translation>
     </message>
@@ -3961,10 +3961,10 @@ For legacy documents with Part Design objects lacking a body, use the migrate fu
       <translation>이 특징형상을 사용하기 위해서는, 현재 문서에 있는 부품에 속해야 합니다.</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="121"/>
       <location filename="../../ViewProviderDressUp.cpp" line="71"/>
-      <location filename="../../ViewProviderTransformed.cpp" line="68"/>
       <location filename="../../ViewProviderShapeBinder.cpp" line="228"/>
+      <location filename="../../ViewProvider.cpp" line="121"/>
+      <location filename="../../ViewProviderTransformed.cpp" line="68"/>
       <source>Edit %1</source>
       <translation>%1 편집</translation>
     </message>
@@ -4954,23 +4954,23 @@ over 90: larger hole radius at the bottom</source>
       <translation>유효하지 않은 기본 형상으로는 부울 연산을 할 수 없습니다</translation>
     </message>
     <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
+      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
       <location filename="../../../App/FeaturePipe.cpp" line="529"/>
       <location filename="../../../App/FeaturePipe.cpp" line="554"/>
       <location filename="../../../App/FeaturePipe.cpp" line="572"/>
+      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
       <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
       <location filename="../../../App/FeatureDraft.cpp" line="335"/>
       <location filename="../../../App/FeatureHelix.cpp" line="419"/>
       <location filename="../../../App/FeatureHelix.cpp" line="435"/>
       <location filename="../../../App/FeatureHelix.cpp" line="453"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
-      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
-      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
-      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
-      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
       <source>Result has multiple solids: enable 'Allow Compound' in the active body.</source>
       <translation>결과에 여러 고체들이 있습니다. 활성화된 몸통에서 '복합체 허용'을 활성화하세요.</translation>
     </message>
@@ -5005,11 +5005,11 @@ over 90: larger hole radius at the bottom</source>
       <translation>생성된 합집합 돌출 형상이 비어 있습니다.</translation>
     </message>
     <message>
+      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
       <location filename="../../../App/FeaturePipe.cpp" line="564"/>
       <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
-      <location filename="../../../App/FeatureHelix.cpp" line="445"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="445"/>
       <source>Resulting shape is not a solid</source>
       <translation>결과 형상이 솔리드가 아닙니다</translation>
     </message>
@@ -5019,8 +5019,8 @@ over 90: larger hole radius at the bottom</source>
       <translation>모따기 생성 실패</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureDraft.cpp" line="330"/>
       <location filename="../../../App/FeatureFillet.cpp" line="122"/>
+      <location filename="../../../App/FeatureDraft.cpp" line="330"/>
       <source>Resulting shape is null</source>
       <translation>결과 형상이 비어 있습니다</translation>
     </message>
@@ -5085,8 +5085,8 @@ over 90: larger hole radius at the bottom</source>
       <translation>방향이 스케치의 법선 벡터에 직교하므로 생성에 실패했습니다</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureRevolved.cpp" line="298"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="528"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="298"/>
       <source>Creating a face from sketch failed</source>
       <translation>스케치에서 면을 생성하는 데 실패했습니다</translation>
     </message>
@@ -5304,8 +5304,8 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed for m
       <translation>로프트: 스케치에서 면을 생성하는 데 실패했습니다</translation>
     </message>
     <message>
-      <location filename="../../../App/FeaturePipe.cpp" line="492"/>
       <location filename="../../../App/FeatureLoft.cpp" line="357"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="492"/>
       <source>Loft: Failed to create shell</source>
       <translation>로프트: 셸 생성에 실패했습니다</translation>
     </message>
@@ -5407,8 +5407,8 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <translation>기본 특징형상 없이는 기반 특징형상을 뺄 수 없습니다</translation>
     </message>
     <message>
-      <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
       <location filename="../../../App/FeatureLoft.cpp" line="408"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
       <source>Failed to perform boolean operation</source>
       <translation>부울 연산에 실패했습니다</translation>
     </message>
@@ -5557,12 +5557,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <translation>유효하지 않은 기준 형상을 변환할 수 없습니다</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureTransformed.cpp" line="561"/>
+      <location filename="../../../App/FeatureTransformed.cpp" line="562"/>
       <source>Shape of additive/subtractive feature is empty</source>
       <translation>결합용/제거용 피처의 형상이 비어 있습니다</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureTransformed.cpp" line="552"/>
+      <location filename="../../../App/FeatureTransformed.cpp" line="553"/>
       <source>Only additive and subtractive features can be transformed</source>
       <translation>결합용/제거용 피처만 변환할 수 있습니다</translation>
     </message>
@@ -5902,32 +5902,32 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
   <context>
     <name>PartDesignGui::TaskPatternParameters</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="474"/>
+      <location filename="../../TaskPatternParameters.cpp" line="475"/>
       <source>Select a sketch or shape containing the pattern points</source>
       <translation>패턴 점을 포함하는 스케치 또는 형상을 선택하십시오</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="480"/>
+      <location filename="../../TaskPatternParameters.cpp" line="481"/>
       <source>Select a sketch, Sub-Shape Binder, or path edge</source>
       <translation>스케치, 하위 형상 바인더 또는 경로 모서리를 선택하십시오</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="489"/>
+      <location filename="../../TaskPatternParameters.cpp" line="490"/>
       <source>Select a direction reference (edge, face, datum line)</source>
       <translation>방향 기준(에지, 면, 기준선)을 선택하십시오</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="553"/>
+      <location filename="../../TaskPatternParameters.cpp" line="554"/>
       <source>Invalid selection. Select a sketch or shape containing points.</source>
       <translation>잘못된 선택입니다. 점을 포함하는 스케치 또는 형상을 선택하십시오.</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="556"/>
+      <location filename="../../TaskPatternParameters.cpp" line="557"/>
       <source>Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</source>
       <translation>잘못된 선택입니다. 스케치, 하위 형상 바인더 또는 경로 모서리를 선택하십시오.</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="558"/>
+      <location filename="../../TaskPatternParameters.cpp" line="559"/>
       <source>Invalid selection. Select an edge, planar face, or datum line.</source>
       <translation>잘못된 선택입니다. 에지, 평면 또는 기준선을 선택하십시오</translation>
     </message>
@@ -5956,16 +5956,41 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     </message>
   </context>
   <context>
-    <name>PartDesignGui::ViewProviderPointPattern</name>
+    <name>PartDesignGui::ViewProviderCircularPattern</name>
     <message>
-      <location filename="../../ViewProviderPointPattern.h" line="18"/>
-      <source>Point Pattern Parameters</source>
-      <translation>점 패턴 매개변수</translation>
+      <location filename="../../ViewProviderCircularPattern.h" line="18"/>
+      <source>Circular Pattern Parameters</source>
+      <translation>동심원 패턴 매개변수</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
-      <source>Edit Point Pattern</source>
-      <translation>점 패턴 편집</translation>
+      <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
+      <source>Edit Circular Pattern</source>
+      <translation>동심원 패턴 편집</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
+      <source>%1 fine dragging</source>
+      <translation>%1 미세 끌기</translation>
+    </message>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
+      <source>%1 coarse dragging</source>
+      <translation>%1 대략적 끌기</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
+      <source>The feature could not be created with the given parameters.
+The geometry may be invalid or the parameters may be incompatible.
+Adjust the parameters and try again.</source>
+      <translation>주어진 매개변수로는 특징형상을 만들 수 없습니다.
+도형이 유효하지 않거나 매개변수가 서로 호환되지 않을 수 있습니다.
+매개변수를 조정한 뒤 다시 시도해 보세요.</translation>
     </message>
   </context>
   <context>
@@ -5979,6 +6004,35 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <location filename="../../ViewProviderPathPattern.h" line="18"/>
       <source>Path Pattern Parameters</source>
       <translation>경로 패턴 매개변수</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderPointPattern</name>
+    <message>
+      <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
+      <source>Edit Point Pattern</source>
+      <translation>점 패턴 편집</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPointPattern.h" line="18"/>
+      <source>Point Pattern Parameters</source>
+      <translation>점 패턴 매개변수</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgShapeBinder</name>
+    <message>
+      <location filename="../../TaskShapeBinder.cpp" line="443"/>
+      <source>Input Error</source>
+      <translation>입력 오류</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderDefeaturing</name>
+    <message>
+      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
+      <source>Defeaturing Parameters</source>
+      <translation>특징형상 제거 매개변수</translation>
     </message>
   </context>
   <context>
@@ -6059,60 +6113,6 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <location filename="../../Command.cpp" line="2608"/>
       <source>Duplicates the selected features or the active body at points from a shape</source>
       <translation>선택한 특징형상 또는 활성 바디를 형상의 점 위치에 복제합니다</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderCircularPattern</name>
-    <message>
-      <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
-      <source>Edit Circular Pattern</source>
-      <translation>동심원 패턴 편집</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderCircularPattern.h" line="18"/>
-      <source>Circular Pattern Parameters</source>
-      <translation>동심원 패턴 매개변수</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderDefeaturing</name>
-    <message>
-      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
-      <source>Defeaturing Parameters</source>
-      <translation>특징형상 제거 매개변수</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskFeatureParameters</name>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
-      <source>%1 fine dragging</source>
-      <translation>%1 미세 끌기</translation>
-    </message>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
-      <source>%1 coarse dragging</source>
-      <translation>%1 대략적 끌기</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgFeatureParameters</name>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
-      <source>The feature could not be created with the given parameters.
-The geometry may be invalid or the parameters may be incompatible.
-Adjust the parameters and try again.</source>
-      <translation>주어진 매개변수로는 특징형상을 만들 수 없습니다.
-도형이 유효하지 않거나 매개변수가 서로 호환되지 않을 수 있습니다.
-매개변수를 조정한 뒤 다시 시도해 보세요.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgShapeBinder</name>
-    <message>
-      <location filename="../../TaskShapeBinder.cpp" line="443"/>
-      <source>Input Error</source>
-      <translation>입력 오류</translation>
     </message>
   </context>
 </TS>

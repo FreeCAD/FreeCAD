@@ -65,17 +65,17 @@
     <message>
       <location filename="../../StartView.cpp" line="519"/>
       <source>Open File</source>
-      <translation>Отвори файл</translation>
+      <translation>Отваряне на файл</translation>
     </message>
     <message>
       <location filename="../../StartView.cpp" line="523"/>
       <source>Assembly</source>
-      <translation>Събрание</translation>
+      <translation>Сглобка</translation>
     </message>
     <message>
       <location filename="../../StartView.cpp" line="525"/>
       <source>2D Draft</source>
-      <translation>2D чертане</translation>
+      <translation>2D чертеж</translation>
     </message>
     <message>
       <location filename="../../StartView.cpp" line="526"/>
@@ -95,7 +95,7 @@
     <message>
       <location filename="../../StartView.cpp" line="518"/>
       <source>Creates a new empty FreeCAD file</source>
-      <translation>Създава нов празен "FreeCAD" файл</translation>
+      <translation>Създава нов празен файл за FreeCAD</translation>
     </message>
     <message>
       <location filename="../../StartView.cpp" line="520"/>
@@ -110,12 +110,12 @@
     <message>
       <location filename="../../StartView.cpp" line="522"/>
       <source>Creates a body with the Part Design workbench</source>
-      <translation>Създава тяло с работния плот дизайнер на част/и</translation>
+      <translation>Създава тяло с работна маса Дизайн на части</translation>
     </message>
     <message>
       <location filename="../../StartView.cpp" line="524"/>
       <source>Creates an assembly project</source>
-      <translation>Създава проект за асемблиране</translation>
+      <translation>Създава проект за сглобяване</translation>
     </message>
     <message>
       <location filename="../../StartView.cpp" line="528"/>

@@ -26,7 +26,7 @@
     <message>
       <location filename="../../TaskFillingEdge.ui" line="65"/>
       <source>Remove Edge</source>
-      <translation>Премахни ръб</translation>
+      <translation>Премахване на ръб</translation>
     </message>
     <message>
       <location filename="../../TaskFillingEdge.ui" line="93"/>
@@ -79,7 +79,7 @@
     <message>
       <location filename="../../TaskFilling.ui" line="83"/>
       <source>Remove Edge</source>
-      <translation>Премахни ръб</translation>
+      <translation>Премахване на ръб</translation>
     </message>
     <message>
       <location filename="../../TaskFilling.ui" line="95"/>
@@ -129,7 +129,7 @@
     <message>
       <location filename="../../TaskSections.ui" line="59"/>
       <source>Remove Edge</source>
-      <translation>Премахни ръб</translation>
+      <translation>Премахване на ръб</translation>
     </message>
     <message>
       <location filename="../../TaskSections.ui" line="71"/>
@@ -172,7 +172,7 @@
     <message>
       <location filename="../../TaskGeomFillSurface.ui" line="95"/>
       <source>Remove Edge</source>
-      <translation>Премахни ръб</translation>
+      <translation>Премахване на ръб</translation>
     </message>
     <message>
       <location filename="../../TaskGeomFillSurface.cpp" line="217"/>

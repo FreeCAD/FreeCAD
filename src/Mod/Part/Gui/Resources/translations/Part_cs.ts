@@ -2196,27 +2196,27 @@ Směr projekce určuje pohled kamery.</translation>
     <message>
       <location filename="../../Command.cpp" line="2643"/>
       <source>Circular Link Array</source>
-      <translation type="unfinished">Circular Link Array</translation>
+      <translation>Kruhové propojené pole</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2678"/>
       <source>Path Link Array</source>
-      <translation type="unfinished">Path Link Array</translation>
+      <translation>Pole propojených cest</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2713"/>
       <source>Point Link Array</source>
-      <translation type="unfinished">Point Link Array</translation>
+      <translation>Bodové propojené pole</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2748"/>
       <source>Linear Link Array</source>
-      <translation type="unfinished">Linear Link Array</translation>
+      <translation>Lineární propojené pole</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2783"/>
       <source>Polar Link Array</source>
-      <translation type="unfinished">Polar Link Array</translation>
+      <translation>Polární propojené pole</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2811"/>
@@ -2874,8 +2874,8 @@ Jsou-li obě délky nula, pak je použita velikost směru.</translation>
       <location filename="../../DlgExtrusion.cpp" line="598"/>
       <source>Creating extrusion failed.
 No shape could be extruded.</source>
-      <translation type="unfinished">Creating extrusion failed.
-No shape could be extruded.</translation>
+      <translation>Vysunutí se nezdařilo.
+Nelze vysunout žádný tvar.</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.cpp" line="627"/>
@@ -4379,12 +4379,12 @@ Nejprve označte jeden nebo více prvků hrany.</translation>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="139"/>
       <source>Applies these tessellation settings to all objects in currently open documents</source>
-      <translation type="unfinished">Applies these tessellation settings to all objects in currently open documents</translation>
+      <translation>Aplikuje tato nastavení tessellace na všechny objekty v aktuálně otevřených dokumentech</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="142"/>
       <source>Apply to Open Documents</source>
-      <translation type="unfinished">Apply to Open Documents</translation>
+      <translation>Použít na otevřené dokumenty</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPartImp.cpp" line="94"/>
@@ -4612,22 +4612,22 @@ Nejprve označte jeden nebo více prvků hrany.</translation>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="55"/>
       <source>Automatic refinement of Part Boolean results</source>
-      <translation type="unfinished">Automatic refinement of Part Boolean results</translation>
+      <translation>Automatické zpřesnění výsledků booleovských operací s díly</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="58"/>
       <source>Refines Part Boolean results by removing redundant edges and merging adjacent faces</source>
-      <translation type="unfinished">Refines Part Boolean results by removing redundant edges and merging adjacent faces</translation>
+      <translation>Vylepšuje výsledky booleovské operace na dílech odstraněním nadbytečných hran a sloučením sousedních ploch</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="80"/>
       <source>Automatic refinement of Part Design features</source>
-      <translation type="unfinished">Automatic refinement of Part Design features</translation>
+      <translation>Automatické zpřesnění prvků v nástroji Part Design</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="83"/>
       <source>Refines Part Design features after creation by removing unnecessary edges</source>
-      <translation type="unfinished">Refines Part Design features after creation by removing unnecessary edges</translation>
+      <translation>Vylepšuje prvky návrhu součásti po jejich vytvoření odstraněním zbytečných hran</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="108"/>
@@ -6148,8 +6148,8 @@ ve 3D pohledu pro dráhu protažení.</translation>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>Upravit %1</translation>
     </message>
@@ -6240,12 +6240,12 @@ Chcete pokračovat?</translation>
     <message>
       <location filename="../../Command.cpp" line="2545"/>
       <source>Select at most one object to array.</source>
-      <translation type="unfinished">Select at most one object to array.</translation>
+      <translation>Vyberte do pole maximálně jeden objekt.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2555"/>
       <source>Select one object from the active document.</source>
-      <translation type="unfinished">Select one object from the active document.</translation>
+      <translation>Vyberte jeden objekt z aktivního dokumentu.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2274"/>
@@ -7857,60 +7857,12 @@ Překrývající se objemy tvarů budou odstraněny.</translation>
     <message>
       <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
       <source>Linked object</source>
-      <translation type="unfinished">Linked object</translation>
+      <translation>Propojený objekt</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
       <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternCircularParametersWidget</name>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
-      <source>Circular Pattern</source>
-      <translation type="unfinished">Circular Pattern</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
-      <source>Axis</source>
-      <translation>Osa</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
-      <source>Radial distance</source>
-      <translation>Radiální vzdálenost</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
-      <source>Tangential distance</source>
-      <translation>Tangenciální vzdálenost</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
-      <source>Concentric circles</source>
-      <translation>Soustředné kruhy</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
-      <source>Symmetry</source>
-      <translation>Symetrie</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
-      <source>Start at selected shape</source>
-      <translation type="unfinished">Start at selected shape</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
-      <source>Binormal axis</source>
-      <translation type="unfinished">Binormal axis</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
-      <source>Flip binormal direction</source>
-      <translation type="unfinished">Flip binormal direction</translation>
+      <translation>Vybrat objekt</translation>
     </message>
   </context>
   <context>
@@ -7964,37 +7916,37 @@ Překrývající se objemy tvarů budou odstraněny.</translation>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="107"/>
       <source>Tangent Axis</source>
-      <translation type="unfinished">Tangent Axis</translation>
+      <translation>Tečna</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="117"/>
       <source>Flip tangent axis</source>
-      <translation type="unfinished">Flip tangent axis</translation>
+      <translation>Překlopit tečnu</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="124"/>
       <source>Vertical axis</source>
-      <translation type="unfinished">Vertical axis</translation>
+      <translation>Vertikální osa</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="134"/>
       <source>Flip vertical axis</source>
-      <translation type="unfinished">Flip vertical axis</translation>
+      <translation>Překlopit vertikální osu</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="141"/>
       <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
+      <translation>Index počátečního bodu</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="151"/>
       <source>Total offset</source>
-      <translation type="unfinished">Total offset</translation>
+      <translation>Celkový ofset</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="161"/>
       <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <translation>Relativní k prvnímu</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
@@ -8018,6 +7970,54 @@ Překrývající se objemy tvarů budou odstraněny.</translation>
     </message>
   </context>
   <context>
+    <name>PartGui::PatternCircularParametersWidget</name>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
+      <source>Circular Pattern</source>
+      <translation>Kruhový vzor</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
+      <source>Axis</source>
+      <translation>Osa</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
+      <source>Radial distance</source>
+      <translation>Radiální vzdálenost</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
+      <source>Tangential distance</source>
+      <translation>Tangenciální vzdálenost</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
+      <source>Concentric circles</source>
+      <translation>Soustředné kruhy</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
+      <source>Symmetry</source>
+      <translation>Symetrie</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
+      <source>Start at selected shape</source>
+      <translation>Začít ve vybraném tvaru</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
+      <source>Binormal axis</source>
+      <translation>Binormální osa</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
+      <source>Flip binormal direction</source>
+      <translation>Překlopit binorální směr</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternPointParametersWidget</name>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="19"/>
@@ -8026,240 +8026,24 @@ Překrývající se objemy tvarů budou odstraněny.</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
       <source>Select Point Object</source>
       <translation>Vybrat bodový objek</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
-      <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
+      <source>Origin point index</source>
+      <translation>Index počátečního bodu</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::TaskPatternParameters</name>
-    <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>Směr 2</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::TaskLinkArrayParameters</name>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
-      <source>Circular Link Array</source>
-      <translation type="unfinished">Circular Link Array</translation>
+      <source>Relative to first</source>
+      <translation>Relativní k prvnímu</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="168"/>
-      <source>Path Link Array</source>
-      <translation type="unfinished">Path Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="171"/>
-      <source>Point Link Array</source>
-      <translation type="unfinished">Point Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="175"/>
-      <source>Polar Link Array</source>
-      <translation type="unfinished">Polar Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="178"/>
-      <source>Linear Link Array</source>
-      <translation type="unfinished">Linear Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
-      <source>Selecting…</source>
-      <translation>Výběr…</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
-      <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
-      <source>Select an object to link</source>
-      <translation type="unfinished">Select an object to link</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
-      <source>No reference</source>
-      <translation>Žádná reference</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
-      <source>Object X-axis</source>
-      <translation type="unfinished">Object X-axis</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
-      <source>Object Y-axis</source>
-      <translation type="unfinished">Object Y-axis</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
-      <source>Object Z-axis</source>
-      <translation type="unfinished">Object Z-axis</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
-      <source>Select reference…</source>
-      <translation>Vybrat referenci…</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
-      <source>Select connected path edges</source>
-      <translation type="unfinished">Select connected path edges</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
-      <source>Select a sketch or shape containing points</source>
-      <translation type="unfinished">Select a sketch or shape containing points</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
-      <source>Select a rotation axis</source>
-      <translation type="unfinished">Select a rotation axis</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
-      <source>Select a direction reference</source>
-      <translation type="unfinished">Select a direction reference</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
-      <source>Input Error</source>
-      <translation>Chyba vstupu</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
-      <source>Select an object to link.</source>
-      <translation type="unfinished">Select an object to link.</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayCircular</name>
-    <message>
-      <location filename="../../Command.cpp" line="2628"/>
-      <source>Part</source>
-      <translation>Part</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2629"/>
-      <source>Circular Link Array</source>
-      <translation type="unfinished">Circular Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2630"/>
-      <source>Creates a concentric circular array of linked objects</source>
-      <translation type="unfinished">Creates a concentric circular array of linked objects</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayPath</name>
-    <message>
-      <location filename="../../Command.cpp" line="2663"/>
-      <source>Part</source>
-      <translation>Part</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2664"/>
-      <source>Path Link Array</source>
-      <translation type="unfinished">Path Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2665"/>
-      <source>Creates an array of linked objects along a path</source>
-      <translation type="unfinished">Creates an array of linked objects along a path</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayPoint</name>
-    <message>
-      <location filename="../../Command.cpp" line="2698"/>
-      <source>Part</source>
-      <translation>Part</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2699"/>
-      <source>Point Link Array</source>
-      <translation type="unfinished">Point Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2700"/>
-      <source>Creates an array of linked objects at each point of a sketch or shape</source>
-      <translation type="unfinished">Creates an array of linked objects at each point of a sketch or shape</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayLinear</name>
-    <message>
-      <location filename="../../Command.cpp" line="2733"/>
-      <source>Part</source>
-      <translation>Part</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2734"/>
-      <source>Linear Link Array</source>
-      <translation type="unfinished">Linear Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2735"/>
-      <source>Creates a linear array of linked objects</source>
-      <translation type="unfinished">Creates a linear array of linked objects</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayPolar</name>
-    <message>
-      <location filename="../../Command.cpp" line="2768"/>
-      <source>Part</source>
-      <translation>Part</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2769"/>
-      <source>Polar Link Array</source>
-      <translation type="unfinished">Polar Link Array</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2770"/>
-      <source>Creates a polar array of linked objects</source>
-      <translation type="unfinished">Creates a polar array of linked objects</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrays</name>
-    <message>
-      <location filename="../../Command.cpp" line="2941"/>
-      <source>Part</source>
-      <translation>Part</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2942"/>
-      <source>Link Arrays</source>
-      <translation type="unfinished">Link Arrays</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2943"/>
-      <source>Creates link arrays</source>
-      <translation type="unfinished">Creates link arrays</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
+      <source>Distance-based index</source>
+      <translation>Index založený na vzdálenosti</translation>
     </message>
   </context>
   <context>
@@ -8276,11 +8060,232 @@ Překrývající se objemy tvarů budou odstraněny.</translation>
     </message>
   </context>
   <context>
+    <name>PartGui::TaskPatternParameters</name>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>Směr 2</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::TaskLinkArrayParameters</name>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
+      <source>Circular Link Array</source>
+      <translation>Kruhové propojené pole</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="168"/>
+      <source>Path Link Array</source>
+      <translation>Pole odkazu cesty</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="171"/>
+      <source>Point Link Array</source>
+      <translation>Pole propojených bodů</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="175"/>
+      <source>Polar Link Array</source>
+      <translation>Polární propojené pole</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="178"/>
+      <source>Linear Link Array</source>
+      <translation>Lineární propojené pole</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="352"/>
+      <source>Selecting…</source>
+      <translation>Výběr…</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="358"/>
+      <source>Select Object</source>
+      <translation>Vybrat objekt</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="376"/>
+      <source>Select an object to link</source>
+      <translation>Vyberte objekt, který chcete připojit</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
+      <source>No reference</source>
+      <translation>Žádná reference</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="608"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="626"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="641"/>
+      <source>Object X-axis</source>
+      <translation>Osa X objektu</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="612"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="629"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="647"/>
+      <source>Object Y-axis</source>
+      <translation>Osa Y objektu</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="618"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="633"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="650"/>
+      <source>Object Z-axis</source>
+      <translation>Osa Z objektu</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="656"/>
+      <source>Select reference…</source>
+      <translation>Vybrat referenci…</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="785"/>
+      <source>Select connected path edges</source>
+      <translation>Vybrat hrany připojených cest</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="788"/>
+      <source>Select a sketch or shape containing points</source>
+      <translation>Vybrat náčrt nebo tvar, který obsahuje body</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="792"/>
+      <source>Select a rotation axis</source>
+      <translation>Vyberte osu rotace</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="794"/>
+      <source>Select a direction reference</source>
+      <translation>Vyberte vztažný směr</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="962"/>
+      <source>Input Error</source>
+      <translation>Chyba vstupu</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
+      <source>Select an object to link.</source>
+      <translation>Vyberte objekt, který chcete připojit.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayCircular</name>
+    <message>
+      <location filename="../../Command.cpp" line="2628"/>
+      <source>Part</source>
+      <translation>Part</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2629"/>
+      <source>Circular Link Array</source>
+      <translation>Kruhové propojené pole</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2630"/>
+      <source>Creates a concentric circular array of linked objects</source>
+      <translation>Vytvoří soustředné kruhové pole propojených objektů</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayPath</name>
+    <message>
+      <location filename="../../Command.cpp" line="2663"/>
+      <source>Part</source>
+      <translation>Part</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2664"/>
+      <source>Path Link Array</source>
+      <translation>Pole odkazu cesty</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2665"/>
+      <source>Creates an array of linked objects along a path</source>
+      <translation>Vytvoří pole propojených objektů podél cesty</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayPoint</name>
+    <message>
+      <location filename="../../Command.cpp" line="2698"/>
+      <source>Part</source>
+      <translation>Part</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2699"/>
+      <source>Point Link Array</source>
+      <translation>Pole propojených bodů</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2700"/>
+      <source>Creates an array of linked objects at each point of a sketch or shape</source>
+      <translation>Vytvoří pole propojených objektů v každém bodě náčrtu nebo tvaru</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayLinear</name>
+    <message>
+      <location filename="../../Command.cpp" line="2733"/>
+      <source>Part</source>
+      <translation>Part</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2734"/>
+      <source>Linear Link Array</source>
+      <translation>Lineární propojené pole</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2735"/>
+      <source>Creates a linear array of linked objects</source>
+      <translation>Vytvoří lineární pole propojených objektů</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayPolar</name>
+    <message>
+      <location filename="../../Command.cpp" line="2768"/>
+      <source>Part</source>
+      <translation>Part</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2769"/>
+      <source>Polar Link Array</source>
+      <translation>Polární propojené pole</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2770"/>
+      <source>Creates a polar array of linked objects</source>
+      <translation>Vytvoří polární pole propojených objektů</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrays</name>
+    <message>
+      <location filename="../../Command.cpp" line="2941"/>
+      <source>Part</source>
+      <translation>Part</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2942"/>
+      <source>Link Arrays</source>
+      <translation>Propojená pole</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2943"/>
+      <source>Creates link arrays</source>
+      <translation>Vytvoří propojená pole</translation>
+    </message>
+  </context>
+  <context>
     <name>Notifications</name>
     <message>
       <location filename="../../../App/AttachExtension.cpp" line="767"/>
       <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
-      <translation type="unfinished">Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</translation>
+      <translation>Umístění změněno při otevření: FreeCAD 1.1 až 26.3 může uložit nesprávný směr pro objekty připojené k pomocné linii nebo ose. Zkontrolujte přílohu, poté použijte značku pro přepočítání a přepočítání pro aktualizaci závislých objektů.</translation>
     </message>
   </context>
   <context>

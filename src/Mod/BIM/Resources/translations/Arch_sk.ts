@@ -410,9 +410,9 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Ostať prihlásený medzi reláciami FreeCAD</translation>
     </message>
     <message>
+      <location filename="../ui/dialogPhases.ui" line="14"/>
       <location filename="../ui/DialogDisplayText.ui" line="14"/>
       <location filename="../ui/dialogExport.ui" line="14"/>
-      <location filename="../ui/dialogPhases.ui" line="14"/>
       <location filename="../ui/dialogListWidget.ui" line="14"/>
       <location filename="../ui/dialogQuantitySurveying.ui" line="14"/>
       <source>Dialog</source>
@@ -434,8 +434,8 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Iba vybrané objekty</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcProperties.ui" line="39"/>
       <location filename="../ui/dialogIfcElements.ui" line="30"/>
+      <location filename="../ui/dialogIfcProperties.ui" line="39"/>
       <location filename="../ui/dialogIfcQuantities.ui" line="30"/>
       <source>Only visible BIM objects</source>
       <translation>Iba viditeľné objekty BIM</translation>
@@ -456,8 +456,8 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Zobraziť iba zhody</translation>
     </message>
     <message>
-      <location filename="../ui/dialogLayersIFC.ui" line="53"/>
       <location filename="../ui/dialogIfcProperties.ui" line="141"/>
+      <location filename="../ui/dialogLayersIFC.ui" line="53"/>
       <location filename="../ui/dialogIfcQuantities.ui" line="80"/>
       <source>Select All</source>
       <translation>Vybrať všetko</translation>
@@ -504,20 +504,20 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Vynútiť export všetkých parametrických údajov FreeCADu</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcProperties.ui" line="50"/>
       <location filename="../ui/dialogIfcElements.ui" line="39"/>
+      <location filename="../ui/dialogIfcProperties.ui" line="50"/>
       <source>Order by</source>
       <translation>Zoradiť podľa</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcProperties.ui" line="58"/>
       <location filename="../ui/dialogIfcElements.ui" line="47"/>
+      <location filename="../ui/dialogIfcProperties.ui" line="58"/>
       <source>Alphabetical</source>
       <translation>Abecedne</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcProperties.ui" line="68"/>
       <location filename="../ui/dialogIfcElements.ui" line="56"/>
+      <location filename="../ui/dialogIfcProperties.ui" line="68"/>
       <source>IFC type</source>
       <translation>Typ IFC</translation>
     </message>
@@ -527,8 +527,8 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Materiál</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcProperties.ui" line="78"/>
       <location filename="../ui/dialogIfcElements.ui" line="70"/>
+      <location filename="../ui/dialogIfcProperties.ui" line="78"/>
       <source>Model structure</source>
       <translation>Štruktúra modelu</translation>
     </message>
@@ -744,9 +744,9 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Pridá túto vrstvu do projektu IFC</translation>
     </message>
     <message>
+      <location filename="../ui/dialogPhases.ui" line="55"/>
       <location filename="../ui/dialogLayersIFC.ui" line="46"/>
       <location filename="../ui/dialogProjectManager.ui" line="679"/>
-      <location filename="../ui/dialogPhases.ui" line="55"/>
       <source>Delete</source>
       <translation>Odstrániť</translation>
     </message>
@@ -783,9 +783,9 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Zrušiť</translation>
     </message>
     <message>
+      <location filename="../ui/dialogPreflightResults.ui" line="103"/>
       <location filename="../ui/dialogLayersIFC.ui" line="104"/>
       <location filename="../ui/dialogProjectManager.ui" line="717"/>
-      <location filename="../ui/dialogPreflightResults.ui" line="103"/>
       <location filename="../ui/dialogQuantitySurveying.ui" line="26"/>
       <source>OK</source>
       <translation>OK</translation>
@@ -846,10 +846,10 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Pridať štandardnú množinu vlastností IFC</translation>
     </message>
     <message>
-      <location filename="../ui/dialogAddProperty.ui" line="87"/>
-      <location filename="../ui/dialogAddPSet.ui" line="43"/>
       <location filename="../ui/dialogProjectManager.ui" line="246"/>
       <location filename="../ui/dialogProjectManager.ui" line="366"/>
+      <location filename="../ui/dialogAddProperty.ui" line="87"/>
+      <location filename="../ui/dialogAddPSet.ui" line="43"/>
       <source>Name</source>
       <translation>Názov</translation>
     </message>
@@ -1179,8 +1179,8 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Nižšie sú fázy nastavené pre tento model</translation>
     </message>
     <message>
-      <location filename="../ui/dialogProjectManager.ui" line="665"/>
       <location filename="../ui/dialogPhases.ui" line="48"/>
+      <location filename="../ui/dialogProjectManager.ui" line="665"/>
       <source>Add</source>
       <translation>Pridať</translation>
     </message>
@@ -1581,8 +1581,8 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Celková hrúbka</translation>
     </message>
     <message>
-      <location filename="../ui/ArchMultiMaterial.ui" line="68"/>
       <location filename="../ui/dialogCustomProperties.ui" line="71"/>
+      <location filename="../ui/ArchMultiMaterial.ui" line="68"/>
       <source>Add</source>
       <translation>Pridať</translation>
     </message>
@@ -1708,15 +1708,15 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Trieda</translation>
     </message>
     <message>
-      <location filename="../ui/dialogClasses.ui" line="39"/>
       <location filename="../ui/dialogWindows.ui" line="80"/>
       <location filename="../ui/dialogWindows.ui" line="182"/>
+      <location filename="../ui/dialogClasses.ui" line="39"/>
       <source>Material</source>
       <translation>Materiál</translation>
     </message>
     <message>
-      <location filename="../ui/ArchMultiMaterial.ui" line="37"/>
       <location filename="../ui/dialogCustomProperties.ui" line="23"/>
+      <location filename="../ui/ArchMultiMaterial.ui" line="37"/>
       <source>Name</source>
       <translation>Názov</translation>
     </message>
@@ -2112,10 +2112,15 @@ jeho názov. Zahrnú sa aj nerozbalené entity.</translation>
       <translation>Je export IfcRectangleProfileDef vypnutý? (iba Revit)</translation>
     </message>
     <message>
-      <location filename="../ui/dialogReorder.ui" line="14"/>
       <location filename="../ui/dialogViews.ui" line="14"/>
+      <location filename="../ui/dialogReorder.ui" line="14"/>
       <source>Form</source>
       <translation>Forma</translation>
+    </message>
+    <message>
+      <location filename="../ui/dialogViews.ui" line="69"/>
+      <source>Elevation</source>
+      <translation>Nadmorská výška</translation>
     </message>
     <message>
       <location filename="../ui/dialogReorder.ui" line="20"/>
@@ -2186,11 +2191,6 @@ p, li { white-space: pre-wrap; }
       <location filename="../ui/dialogViews.ui" line="64"/>
       <source>Element</source>
       <translation>Prvok</translation>
-    </message>
-    <message>
-      <location filename="../ui/dialogViews.ui" line="69"/>
-      <source>Elevation</source>
-      <translation>Nadmorská výška</translation>
     </message>
     <message>
       <location filename="../ui/dialogViews.ui" line="84"/>
@@ -3171,8 +3171,8 @@ Ak pri použití viacerých jadier dochádza k pádom, nastavte hodnotu 1.
 Viacjadrový režim sa bezpečnejšie spustí s jedným jadrom.</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="135"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="67"/>
+      <location filename="../ui/preferences-ifc.ui" line="135"/>
       <source>Import Options</source>
       <translation>Možnosti importu</translation>
     </message>
@@ -3287,9 +3287,9 @@ This will slow down the import, but one can watch the import.</source>
 Import to spomalí, ale môžete sledovať jeho priebeh.</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="395"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="464"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="467"/>
+      <location filename="../ui/preferences-ifc.ui" line="395"/>
       <source>Fit view while importing</source>
       <translation>Prispôsobiť pohľad počas importu</translation>
     </message>
@@ -3374,9 +3374,9 @@ Ak používate Netgen, overte, či je dostupný.</translation>
       <translation>Rozkúskovanie</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-dae.ui" line="26"/>
       <location filename="../ui/preferences-ifc-export.ui" line="35"/>
       <location filename="../ui/preferences-webgl.ui" line="26"/>
+      <location filename="../ui/preferences-dae.ui" line="26"/>
       <source>Export Options</source>
       <translation>Možnosti exportu</translation>
     </message>
@@ -3573,10 +3573,15 @@ Niektoré aplikácie BIM však pri otvorení súboru použijú tento faktor
 na výber pracovných jednotiek.</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="444"/>
       <location filename="../ui/preferences-ifc-export.ui" line="353"/>
+      <location filename="../ui/preferences-ifc.ui" line="444"/>
       <source>Check also native-IFC-specific preferences under BIM -&gt; Native IFC</source>
       <translation>Pozrite aj predvoľby natívneho IFC v ponuke BIM -&gt; Natívne IFC</translation>
+    </message>
+    <message>
+      <location filename="../ui/preferences-ifc-export.ui" line="363"/>
+      <source>IFC Standard Compliance</source>
+      <translation>Súlad so štandardom IFC</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="369"/>
@@ -3611,8 +3616,8 @@ Upozornenie: Štandard IFC vyžaduje v každom súbore aspoň jednu budovu. Vypn
       <translation>Export IFC</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="26"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="26"/>
+      <location filename="../ui/preferences-ifc.ui" line="26"/>
       <source>General Options</source>
       <translation>Všeobecné možnosti</translation>
     </message>
@@ -3680,11 +3685,6 @@ Stavenisko je voliteľné, ale bežne sa do súboru pridáva aspoň jedno.</tran
       <location filename="../ui/preferences-ifc-export.ui" line="276"/>
       <source>Add default site if one is not found in the document</source>
       <translation>Pridať predvolené stavenisko, ak sa v dokumente žiadne nenájde</translation>
-    </message>
-    <message>
-      <location filename="../ui/preferences-ifc-export.ui" line="363"/>
-      <source>IFC Standard Compliance</source>
-      <translation>Súlad so štandardom IFC</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="389"/>
@@ -3802,432 +3802,36 @@ Predvolená šablóna sa nachádza tu:
       <translation>Kategória</translation>
     </message>
     <message>
-      <location filename="../../ArchCoveringGui.py" line="524"/>
-      <source>Solid Tiles</source>
-      <translation>Objemové dlaždice</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="525"/>
-      <source>Parametric Pattern</source>
-      <translation>Parametrický vzor</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="526"/>
-      <source>Monolithic</source>
-      <translation>Monolitický</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="527"/>
-      <source>Hatch Pattern</source>
-      <translation>Vzor šrafovania</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="531"/>
-      <source>Top Left</source>
-      <translation>Vľavo hore</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="532"/>
-      <source>Top Right</source>
-      <translation>Vpravo hore</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="533"/>
-      <source>Bottom Left</source>
-      <translation>Vľavo dole</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="534"/>
-      <source>Bottom Right</source>
-      <translation>Vpravo dole</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="537"/>
-      <source>Stacked (None)</source>
-      <translation>Bez posunu (žiadna väzba)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="538"/>
-      <source>Half Bond (1/2)</source>
-      <translation>Väzba na polovicu (1/2)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="539"/>
-      <source>Third Bond (1/3)</source>
-      <translation>Väzba na tretinu (1/3)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="540"/>
-      <source>Quarter Bond (1/4)</source>
-      <translation>Väzba na štvrtinu (1/4)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="541"/>
-      <location filename="../../ArchCoveringGui.py" line="862"/>
-      <source>Custom</source>
-      <translation>Vlastný</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="619"/>
-      <source>Covering Definition</source>
-      <translation>Definícia obkladu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="634"/>
-      <source>Layout and Boundaries</source>
-      <translation>Rozloženie a hranice</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="640"/>
-      <source>Visuals</source>
-      <translation>Vzhľad</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="672"/>
-      <location filename="../../ArchCoveringGui.py" line="683"/>
-      <location filename="../../ArchCoveringGui.py" line="742"/>
-      <location filename="../../bimtests/TestArchCoveringGui.py" line="173"/>
-      <source>No selection</source>
-      <translation>Žiadny výber</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="675"/>
-      <location filename="../../ArchCoveringGui.py" line="731"/>
-      <source>The object or face this covering is applied to:</source>
-      <translation>Objekt alebo plocha, na ktorú sa obklad použije:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="686"/>
-      <location filename="../../ArchCoveringGui.py" line="746"/>
-      <source>The object or face this covering is applied to</source>
-      <translation>Objekt alebo plocha, na ktorú sa obklad použije</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="718"/>
-      <source>%1 (%2 faces)</source>
-      <translation>%1 (%2 plôch)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="725"/>
-      <source>%1 objects selected</source>
-      <translation>Vybrané objekty: %1</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="748"/>
-      <location filename="../../ArchCoveringGui.py" line="771"/>
-      <source>Pick</source>
-      <translation>Vybrať</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="752"/>
-      <source>Enable interactive face selection in the 3D view</source>
-      <translation>Povoliť interaktívny výber plôch v 3D pohľade</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="770"/>
-      <source>Picking…</source>
-      <translation>Prebieha výber…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="779"/>
-      <source>Base</source>
-      <translation>Základňa</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="793"/>
-      <source>How the finish is created and displayed:
-- Solid Tiles: Physical 3D tiles with real gaps. Best for accurate detail and counting.
-- Parametric Pattern: A grid of lines on a single slab. Faster to display than real tiles.
-- Monolithic: A single smooth surface. Ideal for paint, plaster, or seamless flooring.
-- Hatch Pattern: Technical drafting symbols (hatching) on a single slab.</source>
-      <translation>Spôsob vytvorenia a zobrazenia povrchovej vrstvy:
-- Objemové dlaždice: 3D dlaždice so skutočnými škárami. Vhodné na presné zobrazenie a počítanie.
-- Parametrický vzor: mriežka čiar na jednej doske. Zobrazuje sa rýchlejšie ako samostatné dlaždice.
-- Monolitický: jeden hladký povrch. Vhodný na náter, omietku alebo podlahu bez škár.
-- Vzor šrafovania: technické kresliace značky (šrafovanie) na jednej doske.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="796"/>
-      <source>Mode</source>
-      <translation>Režim</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="801"/>
-      <source>The thickness of the finish</source>
-      <translation>Hrúbka povrchovej vrstvy</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="817"/>
-      <source>Continue</source>
-      <translation>Pokračovať</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="824"/>
-      <source>If checked, the dialog stays open after creating the covering, allowing to pick another face</source>
-      <translation>Ak je voľba zapnutá, dialógové okno po vytvorení obkladu zostane otvorené a môžete vybrať ďalšiu plochu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="842"/>
       <location filename="../../ArchStructure.py" line="468"/>
-      <location filename="../../bimcommands/BimWindow.py" line="447"/>
+      <location filename="../../ArchCoveringGui.py" line="842"/>
       <location filename="../../bimcommands/BimPanel.py" line="201"/>
       <location filename="../../bimcommands/BimProfile.py" line="103"/>
+      <location filename="../../bimcommands/BimWindow.py" line="447"/>
       <source>Preset</source>
       <translation>Prednastavenie</translation>
     </message>
     <message>
-      <location filename="../../ArchCoveringGui.py" line="847"/>
-      <source>Use standard corner or center alignment relative to the boundary</source>
-      <translation>Použiť štandardné zarovnanie na roh alebo stred vzhľadom na hranicu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="855"/>
-      <source>Select which part of the usable boundary to anchor the pattern origin to</source>
-      <translation>Vyberte časť využiteľnej oblasti, ku ktorej sa ukotví začiatok vzoru</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="867"/>
-      <source>Use a manually picked 3D point or match the current Working Plane</source>
-      <translation>Použiť ručne vybraný 3D bod alebo sa prispôsobiť aktuálnej pracovnej rovine</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="868"/>
-      <source>Interactive</source>
-      <translation>Interaktívne</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="878"/>
-      <source>Enter interactive mode to visually place the grid origin and rotate the grid. Click to finish and set the origin. Optionally press R / Shift+R to rotate the tile preview by the PickRotationStep angle (configurable in the View properties).</source>
-      <translation>Prejdite do interaktívneho režimu a umiestnite začiatok mriežky a nastavte jej otočenie. Kliknutím potvrďte polohu začiatku. Stlačením R / Shift+R môžete otočiť náhľad dlaždice o uhol PickRotationStep (nastaviteľný vo vlastnostiach zobrazenia).</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="879"/>
-      <source>Match Working Plane</source>
-      <translation>Zarovnať podľa pracovnej roviny</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="885"/>
-      <source>Use the position and orientation of the active Working Plane for the covering</source>
-      <translation>Použiť polohu a orientáciu aktívnej pracovnej roviny pre obklad</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="895"/>
-      <source>Shift the grid along U</source>
-      <translation>Posunúť mriežku v smere U</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="900"/>
-      <source>Shift the grid along V</source>
-      <translation>Posunúť mriežku v smere V</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="904"/>
-      <source>U offset</source>
-      <translation>Posun U</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="905"/>
-      <source>V offset</source>
-      <translation>Posun V</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="912"/>
-      <source>Manual rotation of the tile grid</source>
-      <translation>Ručné otočenie mriežky dlaždíc</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="925"/>
-      <source>Boundaries</source>
-      <translation>Hranice</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="930"/>
-      <source>Distance to offset the covering inwards from the boundary</source>
-      <translation>Vzdialenosť, o ktorú sa obklad odsadí dovnútra od hranice</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="932"/>
-      <source>Border setback</source>
-      <translation>Odsadenie od hranice</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="995"/>
-      <source>The length of the tiles</source>
-      <translation>Dĺžka dlaždíc</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1001"/>
-      <source>The width of the tiles</source>
-      <translation>Šírka dlaždíc</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1007"/>
-      <source>The width of the joints between tiles</source>
-      <translation>Šírka škár medzi dlaždicami</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1008"/>
-      <source>Joint width</source>
-      <translation>Šírka škáry</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1022"/>
-      <source>The horizontal shift applied to every second row:
-- Stacked: all joints align vertically
-- Half/Third/Quarter Bond: shifts by a fraction of the tile length
-- Custom: manual offset value</source>
-      <translation>Vodorovný posun každého druhého radu:
-- Bez posunu: všetky škáry sú zarovnané v zvislom smere
-- Väzba na polovicu, tretinu alebo štvrtinu: posun o časť dĺžky dlaždice
-- Vlastný: ručne zadaný posun</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1028"/>
-      <source>Custom offset for running bond rows</source>
-      <translation>Vlastný posun radov vo väzbe</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1030"/>
-      <source>Stagger</source>
-      <translation>Posun radov</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1041"/>
-      <source>The PAT file to use for hatching</source>
-      <translation>Súbor PAT na šrafovanie</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1048"/>
-      <source>Pattern file</source>
-      <translation>Súbor so vzorom</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1052"/>
-      <source>The name of the pattern to use</source>
-      <translation>Názov použitého vzoru</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1053"/>
-      <source>Pattern name</source>
-      <translation>Názov vzoru</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1058"/>
-      <source>The scale of the hatch pattern</source>
-      <translation>Mierka vzoru šrafovania</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1060"/>
-      <source>Pattern scale</source>
-      <translation>Mierka vzoru</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1072"/>
-      <source>Texture repeat interval along U</source>
-      <translation>Interval opakovania textúry v smere U</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1075"/>
-      <source>Texture repeat interval along V</source>
-      <translation>Interval opakovania textúry v smere V</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1086"/>
-      <source>Note: In Monolithic mode, dimensions control the repeat interval of the optional surface texture.</source>
-      <translation>Poznámka: V monolitickom režime určujú rozmery interval opakovania voliteľnej textúry povrchu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1097"/>
-      <source>An image file to map onto each tile or substrate</source>
-      <translation>Obrázok, ktorý sa premietne na každú dlaždicu alebo podklad</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1104"/>
-      <source>Texture image</source>
-      <translation>Obrázok textúry</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1111"/>
-      <source>Horizontal texture multiplier</source>
-      <translation>Násobiteľ textúry vo vodorovnom smere</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1115"/>
-      <source>Vertical texture multiplier</source>
-      <translation>Násobiteľ textúry vo zvislom smere</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1118"/>
-      <source>Texture scale</source>
-      <translation>Mierka textúry</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1165"/>
-      <source>Select Texture</source>
-      <translation>Vybrať textúru</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1174"/>
-      <source>Select Pattern</source>
-      <translation>Vybrať vzor</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1390"/>
-      <source>Could not resolve base geometry.</source>
-      <translation>Nepodarilo sa určiť základnú geometriu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1589"/>
-      <source>%1 pick tile origin</source>
-      <translation>%1 vyberte začiatok vzoru dlaždíc</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1593"/>
-      <source>%1 rotate tile CW / Shift+%1 rotate tile CCW</source>
-      <translation>%1 otočiť dlaždicu v smere hodinových ručičiek / Shift+%1 otočiť dlaždicu proti smeru hodinových ručičiek</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1601"/>
-      <source>%1 pick new base face or object</source>
-      <translation>%1 vyberte novú základnú plochu alebo objekt</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1605"/>
-      <source>%1+%2 add face or object</source>
-      <translation>%1+%2 pridať plochu alebo objekt</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1612"/>
-      <source>%1 pick planar face or object</source>
-      <translation>%1 vyberte rovinnú plochu alebo objekt</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1616"/>
-      <source>%1+%2 add planar face or object</source>
-      <translation>%1+%2 pridať rovinnú plochu alebo objekt</translation>
-    </message>
-    <message>
-      <location filename="../../ArchPrecast.py" line="1719"/>
-      <location filename="../../ArchCoveringGui.py" line="996"/>
-      <location filename="../../ArchCoveringGui.py" line="1077"/>
-      <location filename="../../ArchWall.py" line="1814"/>
-      <location filename="../../ArchPanel.py" line="576"/>
       <location filename="../../ArchStructure.py" line="477"/>
       <location filename="../../ArchStructure.py" line="1610"/>
+      <location filename="../../ArchCoveringGui.py" line="996"/>
+      <location filename="../../ArchCoveringGui.py" line="1077"/>
       <location filename="../../ArchCommands.py" line="1361"/>
+      <location filename="../../ArchPanel.py" line="576"/>
+      <location filename="../../ArchPrecast.py" line="1719"/>
+      <location filename="../../ArchWall.py" line="1814"/>
       <location filename="../../bimcommands/BimPanel.py" line="211"/>
       <location filename="../../bimcommands/BimWall.py" line="506"/>
       <source>Length</source>
       <translation>Dĺžka</translation>
     </message>
     <message>
-      <location filename="../../ArchPrecast.py" line="1720"/>
-      <location filename="../../ArchCoveringGui.py" line="1002"/>
-      <location filename="../../ArchCoveringGui.py" line="1078"/>
-      <location filename="../../ArchWall.py" line="1823"/>
-      <location filename="../../ArchPanel.py" line="577"/>
       <location filename="../../ArchStructure.py" line="484"/>
       <location filename="../../ArchStructure.py" line="1611"/>
+      <location filename="../../ArchCoveringGui.py" line="1002"/>
+      <location filename="../../ArchCoveringGui.py" line="1078"/>
+      <location filename="../../ArchPanel.py" line="577"/>
+      <location filename="../../ArchPrecast.py" line="1720"/>
+      <location filename="../../ArchWall.py" line="1823"/>
       <location filename="../../ArchWindow.py" line="1212"/>
       <location filename="../../bimcommands/BimPanel.py" line="218"/>
       <location filename="../../bimcommands/BimWall.py" line="513"/>
@@ -4235,11 +3839,11 @@ Predvolená šablóna sa nachádza tu:
       <translation>Šírka</translation>
     </message>
     <message>
-      <location filename="../../ArchPrecast.py" line="1721"/>
-      <location filename="../../ArchWall.py" line="1832"/>
-      <location filename="../../ArchRoof.py" line="1086"/>
       <location filename="../../ArchStructure.py" line="491"/>
       <location filename="../../ArchStructure.py" line="1612"/>
+      <location filename="../../ArchRoof.py" line="1086"/>
+      <location filename="../../ArchPrecast.py" line="1721"/>
+      <location filename="../../ArchWall.py" line="1832"/>
       <location filename="../../ArchWindow.py" line="1215"/>
       <location filename="../../bimcommands/BimWall.py" line="520"/>
       <source>Height</source>
@@ -4261,14 +3865,14 @@ Predvolená šablóna sa nachádza tu:
       <translation>Zameniť dĺžku/šírku</translation>
     </message>
     <message>
-      <location filename="../../ArchWall.py" line="617"/>
       <location filename="../../ArchStructure.py" line="1091"/>
+      <location filename="../../ArchWall.py" line="617"/>
       <source>This mesh is an invalid solid</source>
       <translation>Táto sieť netvorí platné teleso</translation>
     </message>
     <message>
-      <location filename="../../ArchPanel.py" line="319"/>
       <location filename="../../ArchStructure.py" line="1195"/>
+      <location filename="../../ArchPanel.py" line="319"/>
       <source>Facemaker returned an error</source>
       <translation>Nástroj na tvorbu plôch vrátil chybu</translation>
     </message>
@@ -4319,17 +3923,17 @@ Predvolená šablóna sa nachádza tu:
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="295"/>
-      <location filename="../../bimcommands/BimTruss.py" line="80"/>
-      <location filename="../../bimcommands/BimWall.py" line="154"/>
       <location filename="../../bimcommands/BimCurtainwall.py" line="91"/>
+      <location filename="../../bimcommands/BimWall.py" line="154"/>
+      <location filename="../../bimcommands/BimTruss.py" line="80"/>
       <source>%1 pick first point</source>
       <translation>%1 vyberte prvý bod</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="297"/>
-      <location filename="../../bimcommands/BimTruss.py" line="82"/>
-      <location filename="../../bimcommands/BimWall.py" line="156"/>
       <location filename="../../bimcommands/BimCurtainwall.py" line="93"/>
+      <location filename="../../bimcommands/BimWall.py" line="156"/>
+      <location filename="../../bimcommands/BimTruss.py" line="82"/>
       <source>%1 pick next point</source>
       <translation>%1 vyberte ďalší bod</translation>
     </message>
@@ -4494,6 +4098,12 @@ Predvolená šablóna sa nachádza tu:
       <translation>Vytvoriť strechu</translation>
     </message>
     <message>
+      <location filename="../../bimcommands/BimRoof.py" line="94"/>
+      <location filename="../../bimcommands/BimSpace.py" line="71"/>
+      <source>%1 select a base object</source>
+      <translation>%1 vyberte základný objekt</translation>
+    </message>
+    <message>
       <location filename="../../ArchRoof.py" line="829"/>
       <location filename="../../bimcommands/BimRoof.py" line="89"/>
       <source>Unable to create a roof</source>
@@ -4535,8 +4145,8 @@ Ak Run = 0, dĺžka sa vypočíta tak, aby sa výška rovnala výške referenčn
       <translation>Presah</translation>
     </message>
     <message>
-      <location filename="../../ArchRoof.py" line="1070"/>
       <location filename="../../Arch.py" line="1155"/>
+      <location filename="../../ArchRoof.py" line="1070"/>
       <source>Roof</source>
       <translation>Strecha</translation>
     </message>
@@ -4556,8 +4166,8 @@ Ak Run = 0, dĺžka sa vypočíta tak, aby sa výška rovnala výške referenčn
       <translation>Dvere</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1218"/>
       <location filename="../../ArchWindowPresets.py" line="566"/>
+      <location filename="../../ArchWindow.py" line="1218"/>
       <source>Opening</source>
       <translation>Otvor</translation>
     </message>
@@ -4905,186 +4515,37 @@ Ak Run = 0, dĺžka sa vypočíta tak, aby sa výška rovnala výške referenčn
       <translation>Získa vybranú hranu</translation>
     </message>
     <message>
-      <location filename="../../ArchSpace.py" line="954"/>
-      <location filename="../../ArchSectionPlane.py" line="1805"/>
-      <location filename="../../ArchWindow.py" line="1733"/>
       <location filename="../../ArchComponent.py" line="2468"/>
+      <location filename="../../ArchSpace.py" line="954"/>
       <location filename="../../ArchAxis.py" line="999"/>
+      <location filename="../../ArchSectionPlane.py" line="1805"/>
       <location filename="../../ArchAxisSystem.py" line="338"/>
+      <location filename="../../ArchWindow.py" line="1733"/>
       <source>Remove</source>
       <translation>Odstrániť</translation>
     </message>
     <message>
-      <location filename="../../ArchSpace.py" line="949"/>
-      <location filename="../../ArchWindow.py" line="1734"/>
       <location filename="../../ArchComponent.py" line="2469"/>
+      <location filename="../../ArchSpace.py" line="949"/>
       <location filename="../../ArchAxis.py" line="1000"/>
       <location filename="../../ArchAxisSystem.py" line="339"/>
+      <location filename="../../ArchWindow.py" line="1734"/>
       <source>Add</source>
       <translation>Pridať</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="1053"/>
-      <source>Solar Diagrams</source>
-      <translation>Slnečné diagramy</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1057"/>
-      <source>Location</source>
-      <translation>Umiestnenie</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1072"/>
-      <source>The latitude of this site in decimal degrees.
-Positive values are north of the Equator, negative values are south.</source>
-      <translation>Zemepisná šírka staveniska v desatinných stupňoch.
-Kladné hodnoty sú severne od rovníka, záporné južne.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1073"/>
-      <source>Latitude</source>
-      <translation>Zemepisná šírka</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1087"/>
-      <source>The longitude of this site in decimal degrees.
-Positive values are east of the Prime Meridian, negative values are west.</source>
-      <translation>Zemepisná dĺžka staveniska v desatinných stupňoch.
-Kladné hodnoty sú východne od nultého poludníka, záporné západne.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1088"/>
-      <source>Longitude</source>
-      <translation>Zemepisná dĺžka</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1100"/>
-      <source>The UTC offset of the time zone where this site is located.
-Used when calculating the sun position.</source>
-      <translation>Posun časového pásma staveniska oproti UTC.
-Používa sa pri výpočte polohy Slnka.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1101"/>
-      <source>Time zone</source>
-      <translation>Časové pásmo</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1118"/>
-      <source>The angle between the model's north and geographic north.
-Drives the compass orientation and the declination used to
-align the solar diagram and sun path.</source>
-      <translation>Uhol medzi severom modelu a zemepisným severom.
-Určuje orientáciu kompasu a deklináciu použitú na
-zarovnanie slnečného diagramu a dráhy Slnka.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1119"/>
-      <source>North offset</source>
-      <translation>Odchýlka od severu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1123"/>
-      <source>Diagrams</source>
-      <translation>Diagramy</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1126"/>
-      <source>Solar Diagram</source>
-      <translation>Slnečný diagram</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1136"/>
-      <source>Shows a sun path arc diagram projected onto the site,
-computed from the site's latitude, longitude and north offset.</source>
-      <translation>Zobrazí oblúk dráhy Slnka premietnutý na stavenisko,
-vypočítaný zo zemepisnej šírky, dĺžky a odchýlky od severu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1139"/>
-      <source>Compass</source>
-      <translation>Kompas</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1147"/>
-      <source>Shows a compass rose overlay on the site,
-oriented according to the north offset.</source>
-      <translation>Zobrazí kompasovú ružicu na stavenisku
-s orientáciou podľa odchýlky od severu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1153"/>
-      <source>Sun Position</source>
-      <translation>Poloha Slnka</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1164"/>
-      <source>Shows a sphere and ray indicating the sun position
-for the selected date and time.</source>
-      <translation>Zobrazí guľu a lúč označujúce polohu Slnka
-pre vybratý dátum a čas.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1184"/>
-      <source>The day and month for which the sun position is shown.
-The year is ignored.</source>
-      <translation>Deň a mesiac, pre ktoré sa zobrazí poloha Slnka.
-Rok sa nezohľadňuje.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1185"/>
-      <source>Date</source>
-      <translation>Dátum</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1196"/>
-      <source>The time of day for which the sun position is shown,
-in 24-hour local time. Steps in half-hour increments.</source>
-      <translation>Čas dňa, pre ktorý sa zobrazí poloha Slnka,
-v miestnom 24-hodinovom formáte. Krok je pol hodiny.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1209"/>
-      <source>Hour</source>
-      <translation>Hodina</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1214"/>
-      <source>Show Hour Labels</source>
-      <translation>Zobraziť označenia hodín</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1220"/>
-      <source>Shows text labels at key hours along the sun path arc</source>
-      <translation>Zobrazí textové označenia vybraných hodín na oblúku dráhy Slnka</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1233"/>
-      <source>Solar calculations require the ladybug or pysolar Python module,
-which was not found.</source>
-      <translation>Slnečné výpočty vyžadujú modul ladybug alebo pysolar pre Python.
-Žiadny z nich sa nenašiel.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1243"/>
-      <source>Solar calculations unavailable.
-The ladybug or pysolar Python module is required.</source>
-      <translation>Slnečné výpočty nie sú dostupné.
-Je potrebný modul ladybug alebo pysolar pre Python.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1588"/>
-      <location filename="../../ArchSectionPlane.py" line="1592"/>
-      <location filename="../../ArchSchedule.py" line="765"/>
-      <location filename="../../ArchGrid.py" line="384"/>
-      <location filename="../../ArchWindow.py" line="1735"/>
-      <location filename="../../ArchComponent.py" line="1976"/>
-      <location filename="../../ArchReference.py" line="717"/>
-      <location filename="../../ArchIFCView.py" line="63"/>
-      <location filename="../../ArchAxis.py" line="831"/>
-      <location filename="../../ArchAxisSystem.py" line="222"/>
       <location filename="../../ArchMaterial.py" line="471"/>
       <location filename="../../ArchMaterial.py" line="798"/>
+      <location filename="../../ArchComponent.py" line="1976"/>
+      <location filename="../../ArchSchedule.py" line="765"/>
+      <location filename="../../ArchGrid.py" line="384"/>
+      <location filename="../../ArchAxis.py" line="831"/>
+      <location filename="../../ArchSite.py" line="1588"/>
+      <location filename="../../ArchSectionPlane.py" line="1592"/>
+      <location filename="../../ArchAxisSystem.py" line="222"/>
+      <location filename="../../ArchReference.py" line="717"/>
+      <location filename="../../ArchWindow.py" line="1735"/>
+      <location filename="../../ArchIFCView.py" line="63"/>
       <source>Edit</source>
       <translation>Upraviť</translation>
     </message>
@@ -5100,32 +4561,32 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Obrysy</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1741"/>
       <location filename="../../ArchComponent.py" line="2476"/>
+      <location filename="../../ArchWindow.py" line="1741"/>
       <source>Components</source>
       <translation>Komponenty</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1743"/>
       <location filename="../../ArchMaterial.py" line="895"/>
       <location filename="../../ArchMaterial.py" line="921"/>
+      <location filename="../../ArchWindow.py" line="1743"/>
       <source>Name</source>
       <translation>Názov</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1744"/>
       <location filename="../../ArchComponent.py" line="2544"/>
+      <location filename="../../ArchWindow.py" line="1744"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="476"/>
       <source>Type</source>
       <translation>Typ</translation>
     </message>
     <message>
+      <location filename="../../ArchMaterial.py" line="897"/>
+      <location filename="../../ArchMaterial.py" line="923"/>
+      <location filename="../../ArchStructure.py" line="1605"/>
       <location filename="../../ArchCoveringGui.py" line="802"/>
       <location filename="../../ArchRoof.py" line="1084"/>
       <location filename="../../ArchPanel.py" line="578"/>
-      <location filename="../../ArchStructure.py" line="1605"/>
-      <location filename="../../ArchMaterial.py" line="897"/>
-      <location filename="../../ArchMaterial.py" line="923"/>
       <location filename="../../bimcommands/BimPanel.py" line="225"/>
       <source>Thickness</source>
       <translation>Hrúbka</translation>
@@ -5178,8 +4639,8 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Vyberte aspoň jednu os</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="102"/>
       <location filename="../../ArchComponent.py" line="2475"/>
+      <location filename="../../Arch.py" line="102"/>
       <location filename="../../ArchAxis.py" line="998"/>
       <location filename="../../ArchAxisSystem.py" line="337"/>
       <source>Axes</source>
@@ -5193,8 +4654,8 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
     <message>
       <location filename="../../importers/importOBJ.py" line="300"/>
       <location filename="../../importers/importOBJ.py" line="338"/>
-      <location filename="../../importers/importJSON.py" line="62"/>
       <location filename="../../importers/importWebGL.py" line="372"/>
+      <location filename="../../importers/importJSON.py" line="62"/>
       <source>Successfully written</source>
       <translation>Úspešne zapísané</translation>
     </message>
@@ -5254,12 +4715,6 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Výkaz</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="2449"/>
-      <location filename="../../ArchReport.py" line="436"/>
-      <source>New Statement</source>
-      <translation>Nový príkaz</translation>
-    </message>
-    <message>
       <location filename="../../Arch.py" line="2514"/>
       <source>Structure</source>
       <translation>Konštrukcia</translation>
@@ -5300,9 +4755,9 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Vytvoriť viacvrstvový materiál</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="540"/>
       <location filename="../../ArchMaterial.py" line="896"/>
       <location filename="../../ArchMaterial.py" line="922"/>
+      <location filename="../../Arch.py" line="540"/>
       <source>Material</source>
       <translation>Materiál</translation>
     </message>
@@ -5398,8 +4853,8 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Odstrániť rozpätie</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="504"/>
       <location filename="../../ArchGrid.py" line="488"/>
+      <location filename="../../Arch.py" line="504"/>
       <source>Grid</source>
       <translation>Mriežka</translation>
     </message>
@@ -5544,16 +4999,412 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Sklon</translation>
     </message>
     <message>
-      <location filename="../../ArchPrecast.py" line="1723"/>
       <location filename="../../Arch.py" line="205"/>
+      <location filename="../../ArchPrecast.py" line="1723"/>
       <source>Level</source>
       <translation>Podlažie</translation>
     </message>
     <message>
-      <location filename="../../ArchPrecast.py" line="1724"/>
+      <location filename="../../ArchCoveringGui.py" line="524"/>
+      <source>Solid Tiles</source>
+      <translation>Objemové dlaždice</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="525"/>
+      <source>Parametric Pattern</source>
+      <translation>Parametrický vzor</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="526"/>
+      <source>Monolithic</source>
+      <translation>Monolitický</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="527"/>
+      <source>Hatch Pattern</source>
+      <translation>Vzor šrafovania</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="531"/>
+      <source>Top Left</source>
+      <translation>Vľavo hore</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="532"/>
+      <source>Top Right</source>
+      <translation>Vpravo hore</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="533"/>
+      <source>Bottom Left</source>
+      <translation>Vľavo dole</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="534"/>
+      <source>Bottom Right</source>
+      <translation>Vpravo dole</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="537"/>
+      <source>Stacked (None)</source>
+      <translation>Bez posunu (žiadna väzba)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="538"/>
+      <source>Half Bond (1/2)</source>
+      <translation>Väzba na polovicu (1/2)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="539"/>
+      <source>Third Bond (1/3)</source>
+      <translation>Väzba na tretinu (1/3)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="540"/>
+      <source>Quarter Bond (1/4)</source>
+      <translation>Väzba na štvrtinu (1/4)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="541"/>
+      <location filename="../../ArchCoveringGui.py" line="862"/>
+      <source>Custom</source>
+      <translation>Vlastný</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="619"/>
+      <source>Covering Definition</source>
+      <translation>Definícia obkladu</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="634"/>
+      <source>Layout and Boundaries</source>
+      <translation>Rozloženie a hranice</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="640"/>
+      <source>Visuals</source>
+      <translation>Vzhľad</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="672"/>
+      <location filename="../../ArchCoveringGui.py" line="683"/>
+      <location filename="../../ArchCoveringGui.py" line="742"/>
+      <location filename="../../bimtests/TestArchCoveringGui.py" line="173"/>
+      <source>No selection</source>
+      <translation>Žiadny výber</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="675"/>
+      <location filename="../../ArchCoveringGui.py" line="731"/>
+      <source>The object or face this covering is applied to:</source>
+      <translation>Objekt alebo plocha, na ktorú sa obklad použije:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="686"/>
+      <location filename="../../ArchCoveringGui.py" line="746"/>
+      <source>The object or face this covering is applied to</source>
+      <translation>Objekt alebo plocha, na ktorú sa obklad použije</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="718"/>
+      <source>%1 (%2 faces)</source>
+      <translation>%1 (%2 plôch)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="725"/>
+      <source>%1 objects selected</source>
+      <translation>Vybrané objekty: %1</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="748"/>
+      <location filename="../../ArchCoveringGui.py" line="771"/>
+      <source>Pick</source>
+      <translation>Vybrať</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="752"/>
+      <source>Enable interactive face selection in the 3D view</source>
+      <translation>Povoliť interaktívny výber plôch v 3D pohľade</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="770"/>
+      <source>Picking…</source>
+      <translation>Prebieha výber…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="779"/>
+      <source>Base</source>
+      <translation>Základňa</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="793"/>
+      <source>How the finish is created and displayed:
+- Solid Tiles: Physical 3D tiles with real gaps. Best for accurate detail and counting.
+- Parametric Pattern: A grid of lines on a single slab. Faster to display than real tiles.
+- Monolithic: A single smooth surface. Ideal for paint, plaster, or seamless flooring.
+- Hatch Pattern: Technical drafting symbols (hatching) on a single slab.</source>
+      <translation>Spôsob vytvorenia a zobrazenia povrchovej vrstvy:
+- Objemové dlaždice: 3D dlaždice so skutočnými škárami. Vhodné na presné zobrazenie a počítanie.
+- Parametrický vzor: mriežka čiar na jednej doske. Zobrazuje sa rýchlejšie ako samostatné dlaždice.
+- Monolitický: jeden hladký povrch. Vhodný na náter, omietku alebo podlahu bez škár.
+- Vzor šrafovania: technické kresliace značky (šrafovanie) na jednej doske.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="796"/>
+      <source>Mode</source>
+      <translation>Režim</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="801"/>
+      <source>The thickness of the finish</source>
+      <translation>Hrúbka povrchovej vrstvy</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="817"/>
+      <source>Continue</source>
+      <translation>Pokračovať</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="824"/>
+      <source>If checked, the dialog stays open after creating the covering, allowing to pick another face</source>
+      <translation>Ak je voľba zapnutá, dialógové okno po vytvorení obkladu zostane otvorené a môžete vybrať ďalšiu plochu</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="847"/>
+      <source>Use standard corner or center alignment relative to the boundary</source>
+      <translation>Použiť štandardné zarovnanie na roh alebo stred vzhľadom na hranicu</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="855"/>
+      <source>Select which part of the usable boundary to anchor the pattern origin to</source>
+      <translation>Vyberte časť využiteľnej oblasti, ku ktorej sa ukotví začiatok vzoru</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="867"/>
+      <source>Use a manually picked 3D point or match the current Working Plane</source>
+      <translation>Použiť ručne vybraný 3D bod alebo sa prispôsobiť aktuálnej pracovnej rovine</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="868"/>
+      <source>Interactive</source>
+      <translation>Interaktívne</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="878"/>
+      <source>Enter interactive mode to visually place the grid origin and rotate the grid. Click to finish and set the origin. Optionally press R / Shift+R to rotate the tile preview by the PickRotationStep angle (configurable in the View properties).</source>
+      <translation>Prejdite do interaktívneho režimu a umiestnite začiatok mriežky a nastavte jej otočenie. Kliknutím potvrďte polohu začiatku. Stlačením R / Shift+R môžete otočiť náhľad dlaždice o uhol PickRotationStep (nastaviteľný vo vlastnostiach zobrazenia).</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="879"/>
+      <source>Match Working Plane</source>
+      <translation>Zarovnať podľa pracovnej roviny</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="885"/>
+      <source>Use the position and orientation of the active Working Plane for the covering</source>
+      <translation>Použiť polohu a orientáciu aktívnej pracovnej roviny pre obklad</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="895"/>
+      <source>Shift the grid along U</source>
+      <translation>Posunúť mriežku v smere U</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="900"/>
+      <source>Shift the grid along V</source>
+      <translation>Posunúť mriežku v smere V</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="904"/>
+      <source>U offset</source>
+      <translation>Posun U</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="905"/>
+      <source>V offset</source>
+      <translation>Posun V</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="912"/>
+      <source>Manual rotation of the tile grid</source>
+      <translation>Ručné otočenie mriežky dlaždíc</translation>
+    </message>
+    <message>
       <location filename="../../ArchCoveringGui.py" line="913"/>
+      <location filename="../../ArchPrecast.py" line="1724"/>
       <source>Rotation</source>
       <translation>Otočenie</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="925"/>
+      <source>Boundaries</source>
+      <translation>Hranice</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="930"/>
+      <source>Distance to offset the covering inwards from the boundary</source>
+      <translation>Vzdialenosť, o ktorú sa obklad odsadí dovnútra od hranice</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="932"/>
+      <source>Border setback</source>
+      <translation>Odsadenie od hranice</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="995"/>
+      <source>The length of the tiles</source>
+      <translation>Dĺžka dlaždíc</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1001"/>
+      <source>The width of the tiles</source>
+      <translation>Šírka dlaždíc</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1007"/>
+      <source>The width of the joints between tiles</source>
+      <translation>Šírka škár medzi dlaždicami</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1008"/>
+      <source>Joint width</source>
+      <translation>Šírka škáry</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1022"/>
+      <source>The horizontal shift applied to every second row:
+- Stacked: all joints align vertically
+- Half/Third/Quarter Bond: shifts by a fraction of the tile length
+- Custom: manual offset value</source>
+      <translation>Vodorovný posun každého druhého radu:
+- Bez posunu: všetky škáry sú zarovnané v zvislom smere
+- Väzba na polovicu, tretinu alebo štvrtinu: posun o časť dĺžky dlaždice
+- Vlastný: ručne zadaný posun</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1028"/>
+      <source>Custom offset for running bond rows</source>
+      <translation>Vlastný posun radov vo väzbe</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1030"/>
+      <source>Stagger</source>
+      <translation>Posun radov</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1041"/>
+      <source>The PAT file to use for hatching</source>
+      <translation>Súbor PAT na šrafovanie</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1048"/>
+      <source>Pattern file</source>
+      <translation>Súbor so vzorom</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1052"/>
+      <source>The name of the pattern to use</source>
+      <translation>Názov použitého vzoru</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1053"/>
+      <source>Pattern name</source>
+      <translation>Názov vzoru</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1058"/>
+      <source>The scale of the hatch pattern</source>
+      <translation>Mierka vzoru šrafovania</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1060"/>
+      <source>Pattern scale</source>
+      <translation>Mierka vzoru</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1072"/>
+      <source>Texture repeat interval along U</source>
+      <translation>Interval opakovania textúry v smere U</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1075"/>
+      <source>Texture repeat interval along V</source>
+      <translation>Interval opakovania textúry v smere V</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1086"/>
+      <source>Note: In Monolithic mode, dimensions control the repeat interval of the optional surface texture.</source>
+      <translation>Poznámka: V monolitickom režime určujú rozmery interval opakovania voliteľnej textúry povrchu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1097"/>
+      <source>An image file to map onto each tile or substrate</source>
+      <translation>Obrázok, ktorý sa premietne na každú dlaždicu alebo podklad</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1104"/>
+      <source>Texture image</source>
+      <translation>Obrázok textúry</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1111"/>
+      <source>Horizontal texture multiplier</source>
+      <translation>Násobiteľ textúry vo vodorovnom smere</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1115"/>
+      <source>Vertical texture multiplier</source>
+      <translation>Násobiteľ textúry vo zvislom smere</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1118"/>
+      <source>Texture scale</source>
+      <translation>Mierka textúry</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1165"/>
+      <source>Select Texture</source>
+      <translation>Vybrať textúru</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1174"/>
+      <source>Select Pattern</source>
+      <translation>Vybrať vzor</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1390"/>
+      <source>Could not resolve base geometry.</source>
+      <translation>Nepodarilo sa určiť základnú geometriu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1589"/>
+      <source>%1 pick tile origin</source>
+      <translation>%1 vyberte začiatok vzoru dlaždíc</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1593"/>
+      <source>%1 rotate tile CW / Shift+%1 rotate tile CCW</source>
+      <translation>%1 otočiť dlaždicu v smere hodinových ručičiek / Shift+%1 otočiť dlaždicu proti smeru hodinových ručičiek</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1601"/>
+      <source>%1 pick new base face or object</source>
+      <translation>%1 vyberte novú základnú plochu alebo objekt</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1605"/>
+      <source>%1+%2 add face or object</source>
+      <translation>%1+%2 pridať plochu alebo objekt</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1612"/>
+      <source>%1 pick planar face or object</source>
+      <translation>%1 vyberte rovinnú plochu alebo objekt</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1616"/>
+      <source>%1+%2 add planar face or object</source>
+      <translation>%1+%2 pridať rovinnú plochu alebo objekt</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="658"/>
@@ -5563,7 +5414,7 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
     <message>
       <location filename="../../Arch.py" line="696"/>
       <source>View of {0}</source>
-      <translation type="unfinished">View of {0}</translation>
+      <translation>Pohľad na {0}</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="724"/>
@@ -5608,8 +5459,8 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Chyba pri výpočte tvaru objektu</translation>
     </message>
     <message>
-      <location filename="../../ArchPanel.py" line="563"/>
       <location filename="../../ArchStructure.py" line="1994"/>
+      <location filename="../../ArchPanel.py" line="563"/>
       <source>Could not compute a shape</source>
       <translation>Nepodarilo sa vypočítať tvar</translation>
     </message>
@@ -5659,8 +5510,8 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Ľahký obvodový plášť</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimTruss.py" line="58"/>
       <location filename="../../bimcommands/BimCurtainwall.py" line="59"/>
+      <location filename="../../bimcommands/BimTruss.py" line="58"/>
       <source>Select only one base object or none</source>
       <translation>Vyberte najviac jeden základný objekt</translation>
     </message>
@@ -5671,10 +5522,540 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Vytvoriť ľahký obvodový plášť</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="759"/>
+      <location filename="../../ArchReport.py" line="436"/>
+      <location filename="../../Arch.py" line="2449"/>
+      <source>New Statement</source>
+      <translation>Nový príkaz</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="884"/>
+      <location filename="../../ArchReport.py" line="1878"/>
+      <source>Report Statements</source>
+      <translation>Príkazy výkazu</translation>
+    </message>
+    <message>
       <location filename="../../ArchReport.py" line="894"/>
+      <location filename="../../Arch.py" line="759"/>
       <source>Pipe</source>
       <translation>Potrubie</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="895"/>
+      <source>Header</source>
+      <translation>Hlavička</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="896"/>
+      <source>Cols</source>
+      <translation>Stĺpce</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="897"/>
+      <source>Status</source>
+      <translation>Stav</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="904"/>
+      <source>A user-defined description for this statement.</source>
+      <translation>Používateľský opis tohto príkazu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="910"/>
+      <source>If checked, this statement will use the results of the previous statement as its data source.</source>
+      <translation>Ak je voľba zapnutá, príkaz použije ako zdroj údajov výsledky predchádzajúceho príkazu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="916"/>
+      <source>If checked, the Description will be used as a section header in the report.</source>
+      <translation>Ak je voľba zapnutá, opis sa použije ako nadpis časti výkazu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="922"/>
+      <source>If checked, the column names (e.g., 'Label', 'Area') will be included in the report.</source>
+      <translation>Ak je voľba zapnutá, výkaz bude obsahovať názvy stĺpcov (napr. 'Label', 'Area').</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="925"/>
+      <source>Indicates the status of the SQL query.</source>
+      <translation>Zobrazuje stav dopytu SQL.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="958"/>
+      <source>Load a full report template, replacing all current statements.</source>
+      <translation>Načíta celú šablónu výkazu a nahradí všetky aktuálne príkazy.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="961"/>
+      <location filename="../../ArchReport.py" line="1032"/>
+      <source>Manage…</source>
+      <translation>Spravovať…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="964"/>
+      <source>Rename, delete, or edit saved report templates.</source>
+      <translation>Premenovať, odstrániť alebo upraviť uložené šablóny výkazov.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="965"/>
+      <source>Save as Template…</source>
+      <translation>Uložiť ako šablónu…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="968"/>
+      <source>Save the current set of statements as a new report template.</source>
+      <translation>Uloží aktuálne príkazy ako novú šablónu výkazu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="973"/>
+      <source>Report Templates:</source>
+      <translation>Šablóny výkazov:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="979"/>
+      <source>Add Statement</source>
+      <translation>Pridať príkaz</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="982"/>
+      <source>Add a new blank statement to the report.</source>
+      <translation>Pridá do výkazu nový prázdny príkaz.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="985"/>
+      <source>Remove Selected</source>
+      <translation>Odstrániť vybrané</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="988"/>
+      <source>Remove the selected statement from the report.</source>
+      <translation>Odstráni vybraný príkaz z výkazu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="991"/>
+      <source>Duplicate Selected</source>
+      <translation>Duplikovať vybrané</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="994"/>
+      <source>Create a copy of the selected statement.</source>
+      <translation>Vytvorí kópiu vybraného príkazu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="997"/>
+      <source>Edit Selected</source>
+      <translation>Upraviť vybrané</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1000"/>
+      <source>Load the selected statement into the editor below.</source>
+      <translation>Načíta vybraný príkaz do editora nižšie.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1011"/>
+      <source>Statement Editor</source>
+      <translation>Editor príkazov</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1022"/>
+      <source>Description:</source>
+      <translation>Opis:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1029"/>
+      <source>Load a saved query preset into the editor.</source>
+      <translation>Načíta uložený prednastavený dopyt do editora.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1035"/>
+      <source>Rename, delete, or edit your saved query presets.</source>
+      <translation>Premenovať, odstrániť alebo upraviť uložené prednastavené dopyty.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1036"/>
+      <source>Save…</source>
+      <translation>Uložiť…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1039"/>
+      <source>Save the current query as a new preset.</source>
+      <translation>Uloží aktuálny dopyt ako nové prednastavenie.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1043"/>
+      <source>Query Presets:</source>
+      <translation>Prednastavené dopyty:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1048"/>
+      <source>SQL Query:</source>
+      <translation>Dopyt SQL:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1050"/>
+      <location filename="../../ArchReport.py" line="1872"/>
+      <location filename="../../ArchSql.py" line="2255"/>
+      <location filename="../../ArchSql.py" line="2282"/>
+      <location filename="../../ArchSql.py" line="2304"/>
+      <source>Ready</source>
+      <translation>Pripravený</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1078"/>
+      <location filename="../../ArchReport.py" line="2047"/>
+      <source>Show Preview</source>
+      <translation>Zobraziť náhľad</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1082"/>
+      <source>Show a preview pane to test the current query in isolation.</source>
+      <translation>Zobrazí panel náhľadu na samostatné otestovanie aktuálneho dopytu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1085"/>
+      <source>SQL Cheatsheet</source>
+      <translation>Prehľad syntaxe SQL</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1089"/>
+      <source>Show a cheatsheet of the supported SQL syntax.</source>
+      <translation>Zobrazí prehľad podporovanej syntaxe SQL.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1102"/>
+      <source>Refresh</source>
+      <translation>Obnoviť</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1106"/>
+      <source>Re-run the query and update the preview table.</source>
+      <translation>Znova spustí dopyt a aktualizuje tabuľku náhľadu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1108"/>
+      <source>&lt;b&gt;Query Results Preview&lt;/b&gt;</source>
+      <translation>&lt;b&gt;Náhľad výsledkov dopytu&lt;/b&gt;</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1124"/>
+      <source>Display Options</source>
+      <translation>Možnosti zobrazenia</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1127"/>
+      <source>Use as Pipeline Step</source>
+      <translation>Použiť ako krok spracovania</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1133"/>
+      <source>When checked, this statement will use the results of the previous statement as its data source.</source>
+      <translation>Ak je voľba zapnutá, príkaz použije ako zdroj údajov výsledky predchádzajúceho príkazu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1136"/>
+      <source>Use Description as Section Header</source>
+      <translation>Použiť opis ako nadpis časti</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1142"/>
+      <source>When checked, the statement's description will be written as a merged header row before its results.</source>
+      <translation>Ak je voľba zapnutá, opis príkazu sa zapíše pred výsledky do zlúčeného riadka ako nadpis.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1145"/>
+      <source>Include Column Names as Headers</source>
+      <translation>Použiť názvy stĺpcov ako hlavičky</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1151"/>
+      <source>Include the column headers (Label, IfcType, ...) in the spreadsheet output.</source>
+      <translation>Zahrnie hlavičky stĺpcov (Label, IfcType, ...) do výstupnej tabuľky.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1152"/>
+      <source>Add Empty Row After</source>
+      <translation>Pridať prázdny riadok za výsledky</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1155"/>
+      <source>Insert one empty row after this statement's results.</source>
+      <translation>Vloží jeden prázdny riadok za výsledky tohto príkazu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1158"/>
+      <source>Print Results in Bold</source>
+      <translation>Zobraziť výsledky tučným písmom</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1161"/>
+      <source>Render the result cells in bold font for emphasis.</source>
+      <translation>Zvýrazní bunky výsledkov tučným písmom.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1171"/>
+      <source>Save and Next</source>
+      <translation>Uložiť a prejsť na ďalší</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1177"/>
+      <source>If checked, clicking 'Save' will automatically load the next statement for editing.</source>
+      <translation>Ak je voľba zapnutá, kliknutím na 'Uložiť' sa automaticky otvorí ďalší príkaz na úpravu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1178"/>
+      <source>Save</source>
+      <translation>Uložiť</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1182"/>
+      <source>Save changes to this statement and close the statement editor.</source>
+      <translation>Uloží zmeny tohto príkazu a zatvorí editor príkazov.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1183"/>
+      <source>Discard</source>
+      <translation>Zahodiť</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1187"/>
+      <source>Discard all changes made in the statement editor.</source>
+      <translation>Zahodí všetky zmeny vykonané v editore príkazov.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1293"/>
+      <source>--- Select a Query Preset ---</source>
+      <translation>--- Vyberte prednastavený dopyt ---</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1296"/>
+      <source>--- Load a Report Template ---</source>
+      <translation>--- Načítajte šablónu výkazu ---</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1332"/>
+      <source>Double-click to edit description in place.</source>
+      <translation>Dvojitým kliknutím upravíte opis priamo na mieste.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1347"/>
+      <source>The first statement cannot be pipelined.</source>
+      <translation>Prvý príkaz nemôže použiť výsledky predchádzajúceho kroku.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1353"/>
+      <source>Toggles whether to use the previous statement's results as input</source>
+      <translation>Prepína použitie výsledkov predchádzajúceho príkazu ako vstupu</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1369"/>
+      <source>Toggles whether to use this statement's Description as a section header</source>
+      <translation>Prepína použitie opisu tohto príkazu ako nadpisu časti</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1385"/>
+      <source>Toggles whether to include this statement's column names in the report</source>
+      <translation>Prepína zahrnutie názvov stĺpcov tohto príkazu do výkazu</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1492"/>
+      <source>New Statement {0}</source>
+      <translation>Nový príkaz {0}</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1523"/>
+      <source>Remove Statement</source>
+      <translation>Odstrániť príkaz</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1524"/>
+      <source>Are you sure you want to remove statement '{0}'?</source>
+      <translation>Naozaj chcete odstrániť príkaz '{0}'?</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1547"/>
+      <source>Copy of {0}</source>
+      <translation>Kópia {0}</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1606"/>
+      <source>&lt;i&gt;Typing...&lt;/i&gt;</source>
+      <translation>&lt;i&gt;Prebieha zadávanie...&lt;/i&gt;</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1640"/>
+      <source>Overwrite Query?</source>
+      <translation>Prepísať dopyt?</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1644"/>
+      <source>Loading a preset will overwrite the current text in the query editor. Continue?</source>
+      <translation>Načítanie prednastavenia prepíše aktuálny text v editore dopytu. Pokračovať?</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1665"/>
+      <source>Empty Query</source>
+      <translation>Prázdny dopyt</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1666"/>
+      <source>Cannot save an empty query as a preset.</source>
+      <translation>Prázdny dopyt nemožno uložiť ako prednastavenie.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1671"/>
+      <source>Save Query Preset</source>
+      <translation>Uložiť prednastavený dopyt</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1672"/>
+      <source>Preset Name:</source>
+      <translation>Názov prednastavenia:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1698"/>
+      <source>Overwrite Report?</source>
+      <translation>Prepísať výkaz?</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1702"/>
+      <source>Loading a template will replace all current statements in this report. Continue?</source>
+      <translation>Načítaním šablóny sa nahradia všetky aktuálne príkazy výkazu. Pokračovať?</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1734"/>
+      <source>Empty Report</source>
+      <translation>Prázdny výkaz</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1735"/>
+      <source>Cannot save an empty report as a template.</source>
+      <translation>Prázdny výkaz nemožno uložiť ako šablónu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1740"/>
+      <source>Save Report Template</source>
+      <translation>Uložiť šablónu výkazu</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1741"/>
+      <source>Template Name:</source>
+      <translation>Názov šablóny:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1776"/>
+      <source> (from {0} in pipeline)</source>
+      <translation> (z {0} v reťazci spracovania)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1793"/>
+      <source>Query is incomplete</source>
+      <translation>Dopyt nie je dokončený</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1870"/>
+      <source>Query incomplete or typing…</source>
+      <translation>Dopyt nie je dokončený alebo sa ešte zadáva…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2041"/>
+      <source>Hide Preview</source>
+      <translation>Skryť náhľad</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2116"/>
+      <source>Unsaved Changes</source>
+      <translation>Neuložené zmeny</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2120"/>
+      <source>You have unsaved changes in the statement editor. Do you want to save them before closing?</source>
+      <translation>V editore príkazov sú neuložené zmeny. Chcete ich pred zatvorením uložiť?</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2177"/>
+      <source>Manage {0} Presets</source>
+      <translation>Spravovať predvoľby {0}</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2187"/>
+      <source>Rename…</source>
+      <translation>Premenovať…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2188"/>
+      <source>Delete</source>
+      <translation>Odstrániť</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2189"/>
+      <source>Edit Source…</source>
+      <translation>Upraviť zdroj…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2190"/>
+      <source>Close</source>
+      <translation>Zavrieť</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2252"/>
+      <source>This action is only available for user-created presets.</source>
+      <translation>Táto akcia je dostupná iba pre používateľské prednastavenia.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2267"/>
+      <source>Rename Preset</source>
+      <translation>Premenovať prednastavenie</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2268"/>
+      <source>New name:</source>
+      <translation>Nový názov:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2275"/>
+      <source>Name Conflict</source>
+      <translation>Konflikt názvov</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2279"/>
+      <source>A preset with this name already exists. Please choose a different name.</source>
+      <translation>Prednastavenie s týmto názvom už existuje. Vyberte iný názov.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2294"/>
+      <source>Delete Preset</source>
+      <translation>Odstrániť prednastavenie</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2297"/>
+      <source>Are you sure you want to permanently delete the preset '{0}'?</source>
+      <translation>Naozaj chcete natrvalo vymazať predvoľbu '{0}'?</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2316"/>
+      <source>File Not Found</source>
+      <translation>Súbor sa nenašiel</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2317"/>
+      <source>Could not find the preset file at:
+{0}</source>
+      <translation>Súbor predvoľby sa nepodarilo nájsť na:
+{0}</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2326"/>
+      <source>Could Not Open File</source>
+      <translation>Súbor sa nepodarilo otvoriť</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2330"/>
+      <source>FreeCAD could not open the file. Please check if you have a default text editor configured in your operating system.</source>
+      <translation>FreeCAD nemohol otvoriť súbor. Skontrolujte, či má operačný systém nastavený predvolený textový editor.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2468"/>
+      <source>BIM SQL Cheatsheet</source>
+      <translation>Prehľad syntaxe SQL pre BIM</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="806"/>
@@ -5811,8 +6192,8 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Nepodarilo sa rozpoznať typ súboru</translation>
     </message>
     <message>
-      <location filename="../../ArchCommands.py" line="1360"/>
       <location filename="../../ArchReport.py" line="893"/>
+      <location filename="../../ArchCommands.py" line="1360"/>
       <source>Description</source>
       <translation>Popis</translation>
     </message>
@@ -5822,9 +6203,9 @@ Je potrebný modul ladybug alebo pysolar pre Python.</translation>
       <translation>Objekt nemá nastaviteľné atribúty IFC</translation>
     </message>
     <message>
+      <location filename="../../ArchComponent.py" line="2545"/>
       <location filename="../../ArchSchedule.py" line="988"/>
       <location filename="../../ArchSchedule.py" line="1013"/>
-      <location filename="../../ArchComponent.py" line="2545"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="477"/>
       <source>Value</source>
       <translation>Hodnota</translation>
@@ -5923,13 +6304,13 @@ Vytváranie podlažia sa prerušilo.</translation>
       <translation>má neplatný tvar</translation>
     </message>
     <message>
+      <location filename="../../ArchComponent.py" line="1171"/>
       <location filename="../../ArchPrecast.py" line="192"/>
       <location filename="../../ArchPrecast.py" line="324"/>
       <location filename="../../ArchPrecast.py" line="444"/>
       <location filename="../../ArchPrecast.py" line="605"/>
       <location filename="../../ArchPrecast.py" line="773"/>
       <location filename="../../ArchPrecast.py" line="894"/>
-      <location filename="../../ArchComponent.py" line="1171"/>
       <source>has a null shape</source>
       <translation>má prázdny tvar</translation>
     </message>
@@ -5954,8 +6335,8 @@ Vytváranie podlažia sa prerušilo.</translation>
       <translation>Nesprávny typ základu</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="1594"/>
       <location filename="../../ArchComponent.py" line="1983"/>
+      <location filename="../../ArchSite.py" line="1594"/>
       <source>Toggle Subcomponents</source>
       <translation>Prepnúť zobrazenie podkomponentov</translation>
     </message>
@@ -5965,52 +6346,52 @@ Vytváranie podlažia sa prerušilo.</translation>
       <translation>Ukončuje sa úprava náčrtu</translation>
     </message>
     <message>
-      <location filename="../../ArchCommands.py" line="315"/>
       <location filename="../../ArchComponent.py" line="2467"/>
+      <location filename="../../ArchCommands.py" line="315"/>
       <source>Component</source>
       <translation>Komponent</translation>
+    </message>
+    <message>
+      <location filename="../../ArchComponent.py" line="2137"/>
+      <location filename="../../bimcommands/BimRoof.py" line="91"/>
+      <location filename="../../bimcommands/BimSpace.py" line="68"/>
+      <source>Select a base object</source>
+      <translation>Vyberte základný objekt</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1438"/>
       <source>Could not project face{0} from {1}
 </source>
-      <translation type="unfinished">Could not project face{0} from {1}
+      <translation>Nepodarilo sa premietnuť plochu{0} z {1}
 </translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1452"/>
       <source>Could not determine if face{0} from {1} is vertical: normalAt() failed
 </source>
-      <translation type="unfinished">Could not determine if face{0} from {1} is vertical: normalAt() failed
+      <translation>Nepodarilo sa určiť, či je plocha{0} z {1} zvislá: volanie normalAt() zlyhalo
 </translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1541"/>
       <source>Error computing areas for {0}: unable to project non-planar faces with holes. Area values will be reset to 0.
 </source>
-      <translation type="unfinished">Error computing areas for {0}: unable to project non-planar faces with holes. Area values will be reset to 0.
+      <translation>Chyba pri výpočte plôch pre {0}: nedajú sa premietnuť nerovinné plochy s otvormi. Hodnoty plôch sa nastavia na 0.
 </translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1569"/>
       <source>Error computing areas for {0}: unable to project or make face with normal {1}. Area values will be reset to 0.
 </source>
-      <translation type="unfinished">Error computing areas for {0}: unable to project or make face with normal {1}. Area values will be reset to 0.
+      <translation>Chyba pri výpočte plôch pre {0}: nedá sa premietnuť ani vytvoriť plocha s normálou {1}. Hodnoty plôch sa nastavia na 0.
 </translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1589"/>
       <source>Error computing areas for {0}: unable to combine projected horizontal faces. Area values will be reset to 0.
 </source>
-      <translation type="unfinished">Error computing areas for {0}: unable to combine projected horizontal faces. Area values will be reset to 0.
+      <translation>Chyba pri výpočte plôch pre {0}: nedajú sa zlúčiť premietnuté vodorovné plochy. Hodnoty plôch sa nastavia na 0.
 </translation>
-    </message>
-    <message>
-      <location filename="../../ArchComponent.py" line="2137"/>
-      <location filename="../../bimcommands/BimSpace.py" line="68"/>
-      <location filename="../../bimcommands/BimRoof.py" line="91"/>
-      <source>Select a base object</source>
-      <translation>Vyberte základný objekt</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2471"/>
@@ -6224,8 +6605,8 @@ Vytváranie podlažia sa prerušilo.</translation>
       <translation>Vycentruje rovinu na objekty v uvedenom zozname</translation>
     </message>
     <message>
-      <location filename="../../ArchBuilding.py" line="214"/>
       <location filename="../../Arch.py" line="232"/>
+      <location filename="../../ArchBuilding.py" line="214"/>
       <source>Building</source>
       <translation>Budova</translation>
     </message>
@@ -6270,12 +6651,6 @@ Vytváranie budovy sa prerušilo.</translation>
       <location filename="../../bimcommands/BimSpace.py" line="56"/>
       <source>Create Space</source>
       <translation>Vytvoriť priestor</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimSpace.py" line="71"/>
-      <location filename="../../bimcommands/BimRoof.py" line="94"/>
-      <source>%1 select a base object</source>
-      <translation>%1 vyberte základný objekt</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="920"/>
@@ -6407,12 +6782,12 @@ Vytváranie budovy sa prerušilo.</translation>
     <message>
       <location filename="../../ArchWall.py" line="641"/>
       <source>Cannot create or update {0} as its length, height or width is zero, and there are no solids in its additions</source>
-      <translation type="unfinished">Cannot create or update {0} as its length, height or width is zero, and there are no solids in its additions</translation>
+      <translation>Nie je možné vytvoriť ani aktualizovať {0}, pretože dĺžka, výška alebo šírka je nulová a v pridaných objektoch nie sú žiadne objemové telesá</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="1427"/>
       <source>No supported edges in Base object of {0} (line, circle, arc, ellipse)</source>
-      <translation type="unfinished">No supported edges in Base object of {0} (line, circle, arc, ellipse)</translation>
+      <translation>V základnom objekte {0} nie sú žiadne podporované hrany (úsečka, kružnica, oblúk, elipsa)</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="1802"/>
@@ -6619,22 +6994,6 @@ Vytváranie budovy sa prerušilo.</translation>
       <translation>Uložiť pohľad kamery</translation>
     </message>
     <message>
-      <location filename="../../ArchBuildingPart.py" line="1183"/>
-      <source>New Group</source>
-      <translation>Nová skupina</translation>
-    </message>
-    <message>
-      <location filename="../../ArchBuildingPart.py" line="1187"/>
-      <location filename="../../ArchMaterial.py" line="100"/>
-      <source>Reorder Children Alphabetically</source>
-      <translation>Zoradiť podriadené položky podľa abecedy</translation>
-    </message>
-    <message>
-      <location filename="../../ArchBuildingPart.py" line="1191"/>
-      <source>Clone Level Up</source>
-      <translation>Klonovať podlažie vyššie</translation>
-    </message>
-    <message>
       <location filename="../../ArchBuildingPart.py" line="1219"/>
       <source>Active working plane set to Top</source>
       <translation>Aktívna pracovná rovina je nastavená na pohľad zhora</translation>
@@ -6642,7 +7001,23 @@ Vytváranie budovy sa prerušilo.</translation>
     <message>
       <location filename="../../ArchBuildingPart.py" line="1224"/>
       <source>Active working plane set to {0}</source>
-      <translation type="unfinished">Active working plane set to {0}</translation>
+      <translation>Aktívna pracovná rovina nastavená na {0}</translation>
+    </message>
+    <message>
+      <location filename="../../ArchBuildingPart.py" line="1183"/>
+      <source>New Group</source>
+      <translation>Nová skupina</translation>
+    </message>
+    <message>
+      <location filename="../../ArchMaterial.py" line="100"/>
+      <location filename="../../ArchBuildingPart.py" line="1187"/>
+      <source>Reorder Children Alphabetically</source>
+      <translation>Zoradiť podriadené položky podľa abecedy</translation>
+    </message>
+    <message>
+      <location filename="../../ArchBuildingPart.py" line="1191"/>
+      <source>Clone Level Up</source>
+      <translation>Klonovať podlažie vyššie</translation>
     </message>
     <message>
       <location filename="../../ArchEquipment.py" line="64"/>
@@ -6655,23 +7030,153 @@ Vytváranie budovy sa prerušilo.</translation>
       <translation>Príkon vybavenia</translation>
     </message>
     <message>
-      <location filename="../../ArchSql.py" line="2255"/>
-      <location filename="../../ArchSql.py" line="2282"/>
-      <location filename="../../ArchSql.py" line="2304"/>
-      <location filename="../../ArchReport.py" line="1050"/>
-      <location filename="../../ArchReport.py" line="1872"/>
-      <source>Ready</source>
-      <translation>Pripravený</translation>
+      <location filename="../../ArchSite.py" line="1053"/>
+      <source>Solar Diagrams</source>
+      <translation>Slnečné diagramy</translation>
     </message>
     <message>
-      <location filename="../../ArchSql.py" line="2312"/>
-      <source>Typing…</source>
-      <translation>Prebieha zadávanie…</translation>
+      <location filename="../../ArchSite.py" line="1057"/>
+      <source>Location</source>
+      <translation>Umiestnenie</translation>
     </message>
     <message>
-      <location filename="../../ArchSql.py" line="2320"/>
-      <source>Query is valid, but found 0 objects.</source>
-      <translation>Dopyt je platný, ale našiel 0 objektov.</translation>
+      <location filename="../../ArchSite.py" line="1072"/>
+      <source>The latitude of this site in decimal degrees.
+Positive values are north of the Equator, negative values are south.</source>
+      <translation>Zemepisná šírka staveniska v desatinných stupňoch.
+Kladné hodnoty sú severne od rovníka, záporné južne.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1073"/>
+      <source>Latitude</source>
+      <translation>Zemepisná šírka</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1087"/>
+      <source>The longitude of this site in decimal degrees.
+Positive values are east of the Prime Meridian, negative values are west.</source>
+      <translation>Zemepisná dĺžka staveniska v desatinných stupňoch.
+Kladné hodnoty sú východne od nultého poludníka, záporné západne.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1088"/>
+      <source>Longitude</source>
+      <translation>Zemepisná dĺžka</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1100"/>
+      <source>The UTC offset of the time zone where this site is located.
+Used when calculating the sun position.</source>
+      <translation>Posun časového pásma staveniska oproti UTC.
+Používa sa pri výpočte polohy Slnka.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1101"/>
+      <source>Time zone</source>
+      <translation>Časové pásmo</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1118"/>
+      <source>The angle between the model's north and geographic north.
+Drives the compass orientation and the declination used to
+align the solar diagram and sun path.</source>
+      <translation>Uhol medzi severom modelu a zemepisným severom.
+Určuje orientáciu kompasu a deklináciu použitú na
+zarovnanie slnečného diagramu a dráhy Slnka.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1119"/>
+      <source>North offset</source>
+      <translation>Odchýlka od severu</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1123"/>
+      <source>Diagrams</source>
+      <translation>Diagramy</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1126"/>
+      <source>Solar Diagram</source>
+      <translation>Slnečný diagram</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1136"/>
+      <source>Shows a sun path arc diagram projected onto the site,
+computed from the site's latitude, longitude and north offset.</source>
+      <translation>Zobrazí oblúk dráhy Slnka premietnutý na stavenisko,
+vypočítaný zo zemepisnej šírky, dĺžky a odchýlky od severu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1139"/>
+      <source>Compass</source>
+      <translation>Kompas</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1147"/>
+      <source>Shows a compass rose overlay on the site,
+oriented according to the north offset.</source>
+      <translation>Zobrazí kompasovú ružicu na stavenisku
+s orientáciou podľa odchýlky od severu.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1153"/>
+      <source>Sun Position</source>
+      <translation>Poloha Slnka</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1164"/>
+      <source>Shows a sphere and ray indicating the sun position
+for the selected date and time.</source>
+      <translation>Zobrazí guľu a lúč označujúce polohu Slnka
+pre vybratý dátum a čas.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1184"/>
+      <source>The day and month for which the sun position is shown.
+The year is ignored.</source>
+      <translation>Deň a mesiac, pre ktoré sa zobrazí poloha Slnka.
+Rok sa nezohľadňuje.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1185"/>
+      <source>Date</source>
+      <translation>Dátum</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1196"/>
+      <source>The time of day for which the sun position is shown,
+in 24-hour local time. Steps in half-hour increments.</source>
+      <translation>Čas dňa, pre ktorý sa zobrazí poloha Slnka,
+v miestnom 24-hodinovom formáte. Krok je pol hodiny.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1209"/>
+      <source>Hour</source>
+      <translation>Hodina</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1214"/>
+      <source>Show Hour Labels</source>
+      <translation>Zobraziť označenia hodín</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1220"/>
+      <source>Shows text labels at key hours along the sun path arc</source>
+      <translation>Zobrazí textové označenia vybraných hodín na oblúku dráhy Slnka</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1233"/>
+      <source>Solar calculations require the ladybug or pysolar Python module,
+which was not found.</source>
+      <translation>Slnečné výpočty vyžadujú modul ladybug alebo pysolar pre Python.
+Žiadny z nich sa nenašiel.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1243"/>
+      <source>Solar calculations unavailable.
+The ladybug or pysolar Python module is required.</source>
+      <translation>Slnečné výpočty nie sú dostupné.
+Je potrebný modul ladybug alebo pysolar pre Python.</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="505"/>
@@ -6744,521 +7249,6 @@ Vytváranie budovy sa prerušilo.</translation>
       <translation>Zjemniť</translation>
     </message>
     <message>
-      <location filename="../../ArchReport.py" line="884"/>
-      <location filename="../../ArchReport.py" line="1878"/>
-      <source>Report Statements</source>
-      <translation>Príkazy výkazu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="895"/>
-      <source>Header</source>
-      <translation>Hlavička</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="896"/>
-      <source>Cols</source>
-      <translation>Stĺpce</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="897"/>
-      <source>Status</source>
-      <translation>Stav</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="904"/>
-      <source>A user-defined description for this statement.</source>
-      <translation>Používateľský opis tohto príkazu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="910"/>
-      <source>If checked, this statement will use the results of the previous statement as its data source.</source>
-      <translation>Ak je voľba zapnutá, príkaz použije ako zdroj údajov výsledky predchádzajúceho príkazu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="916"/>
-      <source>If checked, the Description will be used as a section header in the report.</source>
-      <translation>Ak je voľba zapnutá, opis sa použije ako nadpis časti výkazu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="922"/>
-      <source>If checked, the column names (e.g., 'Label', 'Area') will be included in the report.</source>
-      <translation>Ak je voľba zapnutá, výkaz bude obsahovať názvy stĺpcov (napr. 'Label', 'Area').</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="925"/>
-      <source>Indicates the status of the SQL query.</source>
-      <translation>Zobrazuje stav dopytu SQL.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="958"/>
-      <source>Load a full report template, replacing all current statements.</source>
-      <translation>Načíta celú šablónu výkazu a nahradí všetky aktuálne príkazy.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="961"/>
-      <location filename="../../ArchReport.py" line="1032"/>
-      <source>Manage…</source>
-      <translation>Spravovať…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="964"/>
-      <source>Rename, delete, or edit saved report templates.</source>
-      <translation>Premenovať, odstrániť alebo upraviť uložené šablóny výkazov.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="965"/>
-      <source>Save as Template…</source>
-      <translation>Uložiť ako šablónu…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="968"/>
-      <source>Save the current set of statements as a new report template.</source>
-      <translation>Uloží aktuálne príkazy ako novú šablónu výkazu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="973"/>
-      <source>Report Templates:</source>
-      <translation>Šablóny výkazov:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="979"/>
-      <source>Add Statement</source>
-      <translation>Pridať príkaz</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="982"/>
-      <source>Add a new blank statement to the report.</source>
-      <translation>Pridá do výkazu nový prázdny príkaz.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="985"/>
-      <source>Remove Selected</source>
-      <translation>Odstrániť vybrané</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="988"/>
-      <source>Remove the selected statement from the report.</source>
-      <translation>Odstráni vybraný príkaz z výkazu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="991"/>
-      <source>Duplicate Selected</source>
-      <translation>Duplikovať vybrané</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="994"/>
-      <source>Create a copy of the selected statement.</source>
-      <translation>Vytvorí kópiu vybraného príkazu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="997"/>
-      <source>Edit Selected</source>
-      <translation>Upraviť vybrané</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1000"/>
-      <source>Load the selected statement into the editor below.</source>
-      <translation>Načíta vybraný príkaz do editora nižšie.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1011"/>
-      <source>Statement Editor</source>
-      <translation>Editor príkazov</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1022"/>
-      <source>Description:</source>
-      <translation>Opis:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1029"/>
-      <source>Load a saved query preset into the editor.</source>
-      <translation>Načíta uložený prednastavený dopyt do editora.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1035"/>
-      <source>Rename, delete, or edit your saved query presets.</source>
-      <translation>Premenovať, odstrániť alebo upraviť uložené prednastavené dopyty.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1036"/>
-      <source>Save…</source>
-      <translation>Uložiť…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1039"/>
-      <source>Save the current query as a new preset.</source>
-      <translation>Uloží aktuálny dopyt ako nové prednastavenie.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1043"/>
-      <source>Query Presets:</source>
-      <translation>Prednastavené dopyty:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1048"/>
-      <source>SQL Query:</source>
-      <translation>Dopyt SQL:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1078"/>
-      <location filename="../../ArchReport.py" line="2047"/>
-      <source>Show Preview</source>
-      <translation>Zobraziť náhľad</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1082"/>
-      <source>Show a preview pane to test the current query in isolation.</source>
-      <translation>Zobrazí panel náhľadu na samostatné otestovanie aktuálneho dopytu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1085"/>
-      <source>SQL Cheatsheet</source>
-      <translation>Prehľad syntaxe SQL</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1089"/>
-      <source>Show a cheatsheet of the supported SQL syntax.</source>
-      <translation>Zobrazí prehľad podporovanej syntaxe SQL.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1102"/>
-      <source>Refresh</source>
-      <translation>Obnoviť</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1106"/>
-      <source>Re-run the query and update the preview table.</source>
-      <translation>Znova spustí dopyt a aktualizuje tabuľku náhľadu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1108"/>
-      <source>&lt;b&gt;Query Results Preview&lt;/b&gt;</source>
-      <translation>&lt;b&gt;Náhľad výsledkov dopytu&lt;/b&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1124"/>
-      <source>Display Options</source>
-      <translation>Možnosti zobrazenia</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1127"/>
-      <source>Use as Pipeline Step</source>
-      <translation>Použiť ako krok spracovania</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1133"/>
-      <source>When checked, this statement will use the results of the previous statement as its data source.</source>
-      <translation>Ak je voľba zapnutá, príkaz použije ako zdroj údajov výsledky predchádzajúceho príkazu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1136"/>
-      <source>Use Description as Section Header</source>
-      <translation>Použiť opis ako nadpis časti</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1142"/>
-      <source>When checked, the statement's description will be written as a merged header row before its results.</source>
-      <translation>Ak je voľba zapnutá, opis príkazu sa zapíše pred výsledky do zlúčeného riadka ako nadpis.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1145"/>
-      <source>Include Column Names as Headers</source>
-      <translation>Použiť názvy stĺpcov ako hlavičky</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1151"/>
-      <source>Include the column headers (Label, IfcType, ...) in the spreadsheet output.</source>
-      <translation>Zahrnie hlavičky stĺpcov (Label, IfcType, ...) do výstupnej tabuľky.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1152"/>
-      <source>Add Empty Row After</source>
-      <translation>Pridať prázdny riadok za výsledky</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1155"/>
-      <source>Insert one empty row after this statement's results.</source>
-      <translation>Vloží jeden prázdny riadok za výsledky tohto príkazu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1158"/>
-      <source>Print Results in Bold</source>
-      <translation>Zobraziť výsledky tučným písmom</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1161"/>
-      <source>Render the result cells in bold font for emphasis.</source>
-      <translation>Zvýrazní bunky výsledkov tučným písmom.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1171"/>
-      <source>Save and Next</source>
-      <translation>Uložiť a prejsť na ďalší</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1177"/>
-      <source>If checked, clicking 'Save' will automatically load the next statement for editing.</source>
-      <translation>Ak je voľba zapnutá, kliknutím na 'Uložiť' sa automaticky otvorí ďalší príkaz na úpravu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1178"/>
-      <source>Save</source>
-      <translation>Uložiť</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1182"/>
-      <source>Save changes to this statement and close the statement editor.</source>
-      <translation>Uloží zmeny tohto príkazu a zatvorí editor príkazov.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1183"/>
-      <source>Discard</source>
-      <translation>Zahodiť</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1187"/>
-      <source>Discard all changes made in the statement editor.</source>
-      <translation>Zahodí všetky zmeny vykonané v editore príkazov.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1293"/>
-      <source>--- Select a Query Preset ---</source>
-      <translation>--- Vyberte prednastavený dopyt ---</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1296"/>
-      <source>--- Load a Report Template ---</source>
-      <translation>--- Načítajte šablónu výkazu ---</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1332"/>
-      <source>Double-click to edit description in place.</source>
-      <translation>Dvojitým kliknutím upravíte opis priamo na mieste.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1347"/>
-      <source>The first statement cannot be pipelined.</source>
-      <translation>Prvý príkaz nemôže použiť výsledky predchádzajúceho kroku.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1353"/>
-      <source>Toggles whether to use the previous statement's results as input</source>
-      <translation>Prepína použitie výsledkov predchádzajúceho príkazu ako vstupu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1369"/>
-      <source>Toggles whether to use this statement's Description as a section header</source>
-      <translation>Prepína použitie opisu tohto príkazu ako nadpisu časti</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1385"/>
-      <source>Toggles whether to include this statement's column names in the report</source>
-      <translation>Prepína zahrnutie názvov stĺpcov tohto príkazu do výkazu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1492"/>
-      <source>New Statement {0}</source>
-      <translation type="unfinished">New Statement {0}</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1523"/>
-      <source>Remove Statement</source>
-      <translation>Odstrániť príkaz</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1524"/>
-      <source>Are you sure you want to remove statement '{0}'?</source>
-      <translation type="unfinished">Are you sure you want to remove statement '{0}'?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1547"/>
-      <source>Copy of {0}</source>
-      <translation type="unfinished">Copy of {0}</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1606"/>
-      <source>&lt;i&gt;Typing...&lt;/i&gt;</source>
-      <translation>&lt;i&gt;Prebieha zadávanie...&lt;/i&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1640"/>
-      <source>Overwrite Query?</source>
-      <translation>Prepísať dopyt?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1644"/>
-      <source>Loading a preset will overwrite the current text in the query editor. Continue?</source>
-      <translation>Načítanie prednastavenia prepíše aktuálny text v editore dopytu. Pokračovať?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1665"/>
-      <source>Empty Query</source>
-      <translation>Prázdny dopyt</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1666"/>
-      <source>Cannot save an empty query as a preset.</source>
-      <translation>Prázdny dopyt nemožno uložiť ako prednastavenie.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1671"/>
-      <source>Save Query Preset</source>
-      <translation>Uložiť prednastavený dopyt</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1672"/>
-      <source>Preset Name:</source>
-      <translation>Názov prednastavenia:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1698"/>
-      <source>Overwrite Report?</source>
-      <translation>Prepísať výkaz?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1702"/>
-      <source>Loading a template will replace all current statements in this report. Continue?</source>
-      <translation>Načítaním šablóny sa nahradia všetky aktuálne príkazy výkazu. Pokračovať?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1734"/>
-      <source>Empty Report</source>
-      <translation>Prázdny výkaz</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1735"/>
-      <source>Cannot save an empty report as a template.</source>
-      <translation>Prázdny výkaz nemožno uložiť ako šablónu.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1740"/>
-      <source>Save Report Template</source>
-      <translation>Uložiť šablónu výkazu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1741"/>
-      <source>Template Name:</source>
-      <translation>Názov šablóny:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1776"/>
-      <source> (from {0} in pipeline)</source>
-      <translation type="unfinished"> (from {0} in pipeline)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1793"/>
-      <source>Query is incomplete</source>
-      <translation>Dopyt nie je dokončený</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1870"/>
-      <source>Query incomplete or typing…</source>
-      <translation>Dopyt nie je dokončený alebo sa ešte zadáva…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2041"/>
-      <source>Hide Preview</source>
-      <translation>Skryť náhľad</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2116"/>
-      <source>Unsaved Changes</source>
-      <translation>Neuložené zmeny</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2120"/>
-      <source>You have unsaved changes in the statement editor. Do you want to save them before closing?</source>
-      <translation>V editore príkazov sú neuložené zmeny. Chcete ich pred zatvorením uložiť?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2177"/>
-      <source>Manage {0} Presets</source>
-      <translation type="unfinished">Manage {0} Presets</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2187"/>
-      <source>Rename…</source>
-      <translation>Premenovať…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2188"/>
-      <source>Delete</source>
-      <translation>Odstrániť</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2189"/>
-      <source>Edit Source…</source>
-      <translation>Upraviť zdroj…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2190"/>
-      <source>Close</source>
-      <translation>Zavrieť</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2252"/>
-      <source>This action is only available for user-created presets.</source>
-      <translation>Táto akcia je dostupná iba pre používateľské prednastavenia.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2267"/>
-      <source>Rename Preset</source>
-      <translation>Premenovať prednastavenie</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2268"/>
-      <source>New name:</source>
-      <translation>Nový názov:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2275"/>
-      <source>Name Conflict</source>
-      <translation>Konflikt názvov</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2279"/>
-      <source>A preset with this name already exists. Please choose a different name.</source>
-      <translation>Prednastavenie s týmto názvom už existuje. Vyberte iný názov.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2294"/>
-      <source>Delete Preset</source>
-      <translation>Odstrániť prednastavenie</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2297"/>
-      <source>Are you sure you want to permanently delete the preset '{0}'?</source>
-      <translation type="unfinished">Are you sure you want to permanently delete the preset '{0}'?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2316"/>
-      <source>File Not Found</source>
-      <translation>Súbor sa nenašiel</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2317"/>
-      <source>Could not find the preset file at:
-{0}</source>
-      <translation type="unfinished">Could not find the preset file at:
-{0}</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2326"/>
-      <source>Could Not Open File</source>
-      <translation>Súbor sa nepodarilo otvoriť</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2330"/>
-      <source>FreeCAD could not open the file. Please check if you have a default text editor configured in your operating system.</source>
-      <translation>FreeCAD nemohol otvoriť súbor. Skontrolujte, či má operačný systém nastavený predvolený textový editor.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2468"/>
-      <source>BIM SQL Cheatsheet</source>
-      <translation>Prehľad syntaxe SQL pre BIM</translation>
-    </message>
-    <message>
       <location filename="../../ArchTruss.py" line="414"/>
       <source>Height Start</source>
       <translation>Počiatočná výška</translation>
@@ -7297,6 +7287,16 @@ Vytváranie budovy sa prerušilo.</translation>
       <location filename="../../ArchTruss.py" line="421"/>
       <source>Rod Type</source>
       <translation>Typ tyče</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="2312"/>
+      <source>Typing…</source>
+      <translation>Prebieha zadávanie…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="2320"/>
+      <source>Query is valid, but found 0 objects.</source>
+      <translation>Dopyt je platný, ale našiel 0 objektov.</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSketch.py" line="54"/>
@@ -7379,27 +7379,34 @@ Vytváranie budovy sa prerušilo.</translation>
       <translation>Otočenie základu okolo osi nástroja (použije sa len pri BasePerpendicularToTool = True)</translation>
     </message>
     <message>
-      <location filename="../../ArchPanel.py" line="85"/>
       <location filename="../../ArchStructure.py" line="780"/>
+      <location filename="../../ArchPanel.py" line="85"/>
       <source>The length of this element, if not based on a profile</source>
       <translation>Dĺžka tohto prvku, ak nie je založený na profile</translation>
     </message>
     <message>
-      <location filename="../../ArchPanel.py" line="95"/>
       <location filename="../../ArchStructure.py" line="790"/>
+      <location filename="../../ArchPanel.py" line="95"/>
       <source>The width of this element, if not based on a profile</source>
       <translation>Šírka tohto prvku, ak nie je založený na profile</translation>
     </message>
     <message>
-      <location filename="../../ArchWall.py" line="272"/>
-      <location filename="../../ArchPanel.py" line="209"/>
+      <location filename="../../ArchStructure.py" line="801"/>
+      <source>The height or extrusion depth of this element.
+Keep 0 to automatically match the height of the enclosing Level or Building.</source>
+      <translation>Výška alebo hĺbka vysunutia tohto prvku.
+Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</translation>
+    </message>
+    <message>
       <location filename="../../ArchStructure.py" line="812"/>
+      <location filename="../../ArchPanel.py" line="209"/>
+      <location filename="../../ArchWall.py" line="272"/>
       <source>The normal extrusion direction of this object (keep (0,0,0) for automatic normal)</source>
       <translation>Smer vysunutia objektu podľa normály (ponechajte (0,0,0) na automatický výber normály)</translation>
     </message>
     <message>
-      <location filename="../../ArchPrecast.py" line="101"/>
       <location filename="../../ArchStructure.py" line="820"/>
+      <location filename="../../ArchPrecast.py" line="101"/>
       <source>The structural nodes of this element</source>
       <translation>Uzly tohto nosného prvku</translation>
     </message>
@@ -7414,17 +7421,10 @@ Vytváranie budovy sa prerušilo.</translation>
       <translation>Vzdialenosť medzi osovou čiarou a čiarou uzlov</translation>
     </message>
     <message>
-      <location filename="../../ArchPanel.py" line="197"/>
       <location filename="../../ArchStructure.py" line="851"/>
+      <location filename="../../ArchPanel.py" line="197"/>
       <source>The facemaker type to use to build the profile of this object</source>
       <translation>Typ nástroja na tvorbu plôch pri vytváraní profilu tohto objektu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchStructure.py" line="801"/>
-      <source>The height or extrusion depth of this element.
-Keep 0 to automatically match the height of the enclosing Level or Building.</source>
-      <translation>Výška alebo hĺbka vysunutia tohto prvku.
-Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="875"/>
@@ -7489,8 +7489,8 @@ Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</tra
       <translation>Adresa URL produktovej stránky tohto vybavenia</translation>
     </message>
     <message>
-      <location filename="../../ArchEquipment.py" line="131"/>
       <location filename="../../ArchMaterial.py" line="208"/>
+      <location filename="../../ArchEquipment.py" line="131"/>
       <source>A standard code (MasterFormat, OmniClass,…)</source>
       <translation>Štandardný kód (MasterFormat, OmniClass,…)</translation>
     </message>
@@ -7505,9 +7505,9 @@ Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</tra
       <translation>Požadovaný elektrický príkon vybavenia vo wattoch</translation>
     </message>
     <message>
-      <location filename="../../ArchBuilding.py" line="308"/>
       <location filename="../../Arch.py" line="235"/>
       <location filename="../../Arch.py" line="317"/>
+      <location filename="../../ArchBuilding.py" line="308"/>
       <source>The type of this building</source>
       <translation>Typ tejto budovy</translation>
     </message>
@@ -7546,8 +7546,8 @@ Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</tra
       <translation>Voliteľná značka tohto komponentu</translation>
     </message>
     <message>
-      <location filename="../../ArchSectionPlane.py" line="1049"/>
       <location filename="../../ArchBuildingPart.py" line="282"/>
+      <location filename="../../ArchSectionPlane.py" line="1049"/>
       <source>The shape of this object</source>
       <translation>Tvar tohto objektu</translation>
     </message>
@@ -7567,8 +7567,8 @@ Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</tra
       <translation>Mapa MaterialName:SolidIndexesList priraďuje názvy materiálov k indexom telies a používa sa pri odkazovaní na objekt z iných súborov</translation>
     </message>
     <message>
-      <location filename="../../ArchSectionPlane.py" line="1221"/>
       <location filename="../../ArchBuildingPart.py" line="548"/>
+      <location filename="../../ArchSectionPlane.py" line="1221"/>
       <source>The line width of this object</source>
       <translation>Hrúbka čiary tohto objektu</translation>
     </message>
@@ -7866,20 +7866,20 @@ Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</tra
       <translation>Adresa URL, na ktorej sa stavenisko zobrazí na mape</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="656"/>
       <location filename="../../ArchComponent.py" line="232"/>
+      <location filename="../../ArchSite.py" line="656"/>
       <source>Other shapes that are appended to this object</source>
       <translation>Ďalšie tvary pridané k tomuto objektu</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="666"/>
       <location filename="../../ArchComponent.py" line="242"/>
+      <location filename="../../ArchSite.py" line="666"/>
       <source>Other shapes that are subtracted from this object</source>
       <translation>Ďalšie tvary odčítané od tohto objektu</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="676"/>
       <location filename="../../ArchComponent.py" line="337"/>
+      <location filename="../../ArchSite.py" line="676"/>
       <source>The area of the projection of this object onto the XY plane</source>
       <translation>Plocha priemetu tohto objektu do roviny XY</translation>
     </message>
@@ -7914,8 +7914,8 @@ Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</tra
       <translation>Voliteľné odsadenie medzi počiatkom modelu (0,0,0) a bodom určeným zemepisnými súradnicami</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="744"/>
       <location filename="../../ArchIFC.py" line="88"/>
+      <location filename="../../ArchSite.py" line="744"/>
       <source>The type of this object</source>
       <translation>Typ tohto objektu</translation>
     </message>
@@ -8552,7 +8552,7 @@ Hodnota 0 automaticky použije výšku nadradeného podlažia alebo budovy.</tra
       <translation>Počet stĺpikov použitých na vytvorenie plota</translation>
     </message>
     <message>
-      <location filename="../../ArchFence.py" line="302"/>
+      <location filename="../../ArchFence.py" line="303"/>
       <source>When true, the fence will be colored like the original post and section.</source>
       <translation>Ak je voľba zapnutá, plot prevezme farbu pôvodného stĺpika a dielu.</translation>
     </message>
@@ -9647,10 +9647,30 @@ Ignoruje sa, ak je stena založená na telese.</translation>
       <translation>Vyberte používateľskú množinu vlastností na vytvorenie variantu tvaru a vrstiev steny Arch s rovnakým objektom ArchSketch </translation>
     </message>
     <message>
-      <location filename="../../ArchWall.py" line="381"/>
       <location filename="../../ArchStructure.py" line="863"/>
+      <location filename="../../ArchWall.py" line="381"/>
       <source>Use Base ArchSketch (if used) data (e.g. widths, aligns, offsets) instead of Wall's properties</source>
       <translation>Použiť údaje základného objektu ArchSketch (ak sa používa), (napr. šírky, zarovnania a odsadenia) namiesto vlastností steny</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="483"/>
+      <source>The list of SQL statements to execute (managed by the Task Panel)</source>
+      <translation>Zoznam príkazov SQL na vykonanie (spravuje sa na paneli úloh)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="493"/>
+      <source>The spreadsheet for the results</source>
+      <translation>Tabuľka s výsledkami</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="502"/>
+      <source>If True, update report when document recomputes</source>
+      <translation>Ak je voľba zapnutá, výkaz sa aktualizuje pri prepočítaní dokumentu</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="530"/>
+      <source>The name of the BIM Report that uses this spreadsheet</source>
+      <translation>Názov výkazu BIM, ktorý používa túto tabuľku</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="62"/>
@@ -9804,26 +9824,6 @@ Ignoruje sa, ak je stena založená na telese.</translation>
       <location filename="../../ArchCovering.py" line="346"/>
       <source>The specific IFC subtype of this covering. Exported as IfcCovering.PredefinedType.</source>
       <translation>Podtyp IFC tohto obkladu. Exportuje sa ako IfcCovering.PredefinedType.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="483"/>
-      <source>The list of SQL statements to execute (managed by the Task Panel)</source>
-      <translation>Zoznam príkazov SQL na vykonanie (spravuje sa na paneli úloh)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="493"/>
-      <source>The spreadsheet for the results</source>
-      <translation>Tabuľka s výsledkami</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="502"/>
-      <source>If True, update report when document recomputes</source>
-      <translation>Ak je voľba zapnutá, výkaz sa aktualizuje pri prepočítaní dokumentu</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="530"/>
-      <source>The name of the BIM Report that uses this spreadsheet</source>
-      <translation>Názov výkazu BIM, ktorý používa túto tabuľku</translation>
     </message>
   </context>
   <context>
@@ -10685,20 +10685,36 @@ Alt+PgUp predĺžiť vysunutie Alt+PgDown skrátiť vysunutie Alt+/ prepnúť au
       <translation>Prichytenie</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcQuantities.py" line="45"/>
+      <location filename="../../bimcommands/BimBox.py" line="77"/>
+      <location filename="../../bimcommands/BimImagePlane.py" line="78"/>
+      <source>%1 pick first point</source>
+      <translation>%1 vyberte prvý bod</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimBox.py" line="79"/>
+      <source>%1 pick next point</source>
+      <translation>%1 vyberte ďalší bod</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimBox.py" line="167"/>
+      <source>Box Dimensions</source>
+      <translation>Rozmery kvádra</translation>
+    </message>
+    <message>
       <location filename="../../bimcommands/BimBox.py" line="170"/>
+      <location filename="../../bimcommands/BimIfcQuantities.py" line="45"/>
       <source>Length</source>
       <translation>Dĺžka</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcQuantities.py" line="46"/>
       <location filename="../../bimcommands/BimBox.py" line="179"/>
+      <location filename="../../bimcommands/BimIfcQuantities.py" line="46"/>
       <source>Width</source>
       <translation>Šírka</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcQuantities.py" line="47"/>
       <location filename="../../bimcommands/BimBox.py" line="188"/>
+      <location filename="../../bimcommands/BimIfcQuantities.py" line="47"/>
       <source>Height</source>
       <translation>Výška</translation>
     </message>
@@ -10791,14 +10807,14 @@ Alt+PgUp predĺžiť vysunutie Alt+PgDown skrátiť vysunutie Alt+/ prepnúť au
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="244"/>
-      <location filename="../../bimcommands/BimIfcElements.py" line="136"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="203"/>
+      <location filename="../../bimcommands/BimIfcElements.py" line="136"/>
       <source>Label</source>
       <translation>Označenie</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcElements.py" line="137"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="204"/>
+      <location filename="../../bimcommands/BimIfcElements.py" line="137"/>
       <source>IFC type</source>
       <translation>Typ IFC</translation>
     </message>
@@ -11745,12 +11761,12 @@ Alt+PgUp predĺžiť vysunutie Alt+PgDown skrátiť vysunutie Alt+/ prepnúť au
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="85"/>
       <source>Your version of IfcOpenShell is included with FreeCAD.</source>
-      <translation type="unfinished">Your version of IfcOpenShell is included with FreeCAD.</translation>
+      <translation>Vaša verzia IfcOpenShell je súčasťou FreeCADu.</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="87"/>
       <source>It cannot be updated.</source>
-      <translation type="unfinished">It cannot be updated.</translation>
+      <translation>Nie je možné ju aktualizovať.</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="90"/>
@@ -11982,35 +11998,19 @@ Skontrolujte inštaláciu FreeCADu alebo zadajte vlastnú šablónu v ponuke Pre
       <translation>Vyberte objekt, na ktorý chcete vytvoriť odkaz</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimBox.py" line="77"/>
-      <location filename="../../bimcommands/BimImagePlane.py" line="78"/>
-      <source>%1 pick first point</source>
-      <translation>%1 vyberte prvý bod</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimBox.py" line="79"/>
-      <source>%1 pick next point</source>
-      <translation>%1 vyberte ďalší bod</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimBox.py" line="167"/>
-      <source>Box Dimensions</source>
-      <translation>Rozmery kvádra</translation>
-    </message>
-    <message>
       <location filename="../../importers/importSH3DHelper.py" line="522"/>
       <source>Merging imported element '{0}' with existing element of type '{1}'</source>
-      <translation type="unfinished">Merging imported element '{0}' with existing element of type '{1}'</translation>
+      <translation>Zlučuje sa importovaný prvok '{0}' s existujúcim prvkom typu '{1}'</translation>
     </message>
     <message>
       <location filename="../../importers/importSH3DHelper.py" line="527"/>
       <source>No element found with id '{0}' and type '{1}'</source>
-      <translation type="unfinished">No element found with id '{0}' and type '{1}'</translation>
+      <translation>Nenašiel sa prvok s identifikátorom '{0}' a typom '{1}'</translation>
     </message>
     <message>
       <location filename="../../importers/importSH3DHelper.py" line="3255"/>
       <source>Type of &lt;{0}&gt; #{1} is not supported: '{2}'. Skipping!</source>
-      <translation type="unfinished">Type of &lt;{0}&gt; #{1} is not supported: '{2}'. Skipping!</translation>
+      <translation>Typ &lt;{0}&gt; #{1} nie je podporovaný: '{2}'. Preskakuje sa!</translation>
     </message>
   </context>
   <context>
@@ -12896,7 +12896,7 @@ Skontrolujte inštaláciu FreeCADu alebo zadajte vlastnú šablónu v ponuke Pre
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
       <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
+      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt; vo vašom systéme chýba. IfcOpenShell je potrebný na import alebo export súborov IFC vo FreeCADe. Viac informácií nájdete na &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;tejto stránke wiki&lt;/a&gt;, alebo si ho priamo &lt;a href="#install"&gt;stiahnite a nainštalujte&lt;/a&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>
@@ -13501,6 +13501,86 @@ vyberte pohľad aj cieľový výkres.</translation>
     </message>
   </context>
   <context>
+    <name>BIM_ArcTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="238"/>
+      <source>Arc Tools</source>
+      <translation>Nástroje oblúkov</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_SplineTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="250"/>
+      <source>Spline Tools</source>
+      <translation>Nástroje splajnov</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_AxisTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="262"/>
+      <source>Axis Tools</source>
+      <translation>Nástroje osí</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_OffsetTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="275"/>
+      <source>Offset Tools</source>
+      <translation>Nástroje odsadenia</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_ArrayTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="293"/>
+      <source>Array Tools</source>
+      <translation>Nástroje polí</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_BooleanTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="306"/>
+      <source>Boolean Tools</source>
+      <translation>Nástroje booleovských operácií</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_ExtrudeTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="319"/>
+      <source>Extrude Tools</source>
+      <translation>Nástroje vysunutia</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_IfcManageTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="336"/>
+      <source>IFC Management</source>
+      <translation>Správa IFC</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_ReportTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="348"/>
+      <source>Report Tools</source>
+      <translation>Nástroje výkazov</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_CloneTools</name>
+    <message>
+      <location filename="../../InitGui.py" line="360"/>
+      <source>Cloning Tools</source>
+      <translation>Nástroje klonovania</translation>
+    </message>
+  </context>
+  <context>
     <name>Command</name>
     <message>
       <location filename="../../ArchCoveringGui.py" line="128"/>
@@ -13512,6 +13592,15 @@ vyberte pohľad aj cieľový výkres.</translation>
       <location filename="../../bimcommands/BimCovering.py" line="97"/>
       <source>Create Covering</source>
       <translation>Vytvoriť obklad</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIMStatusWidget</name>
+    <message>
+      <location filename="../../BimStatus.py" line="105"/>
+      <source>BIM Status Widget</source>
+      <comment>A context menu action used to show or hide this toolbar widget</comment>
+      <translation>Stavový prvok BIM</translation>
     </message>
   </context>
   <context>
@@ -13628,105 +13717,16 @@ Chcete pokračovať?</translation>
     </message>
   </context>
   <context>
-    <name>BIMStatusWidget</name>
+    <name>BIM_Common</name>
     <message>
-      <location filename="../../BimStatus.py" line="105"/>
-      <source>BIM Status Widget</source>
-      <comment>A context menu action used to show or hide this toolbar widget</comment>
-      <translation>Stavový prvok BIM</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_ArcTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="238"/>
-      <source>Arc Tools</source>
-      <translation>Nástroje oblúkov</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_SplineTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="250"/>
-      <source>Spline Tools</source>
-      <translation>Nástroje splajnov</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_AxisTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="262"/>
-      <source>Axis Tools</source>
-      <translation>Nástroje osí</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_OffsetTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="275"/>
-      <source>Offset Tools</source>
-      <translation>Nástroje odsadenia</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_ArrayTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="293"/>
-      <source>Array Tools</source>
-      <translation>Nástroje polí</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_BooleanTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="306"/>
-      <source>Boolean Tools</source>
-      <translation>Nástroje booleovských operácií</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_ExtrudeTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="319"/>
-      <source>Extrude Tools</source>
-      <translation>Nástroje vysunutia</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_IfcManageTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="336"/>
-      <source>IFC Management</source>
-      <translation>Správa IFC</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_ReportTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="348"/>
-      <source>Report Tools</source>
-      <translation>Nástroje výkazov</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_CloneTools</name>
-    <message>
-      <location filename="../../InitGui.py" line="360"/>
-      <source>Cloning Tools</source>
-      <translation>Nástroje klonovania</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_LinkMake</name>
-    <message>
-      <location filename="../../bimcommands/BimLink.py" line="15"/>
-      <source>Make Link</source>
-      <translation>Vytvoriť odkaz</translation>
+      <location filename="../../bimcommands/BimCommon.py" line="35"/>
+      <source>Intersection</source>
+      <translation>Priesečník</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimLink.py" line="19"/>
-      <source>Creates a Link to the selected object and immediately enables moving it</source>
-      <translation>Vytvorí odkaz na vybraný objekt a hneď umožní jeho presun</translation>
+      <location filename="../../bimcommands/BimCommon.py" line="36"/>
+      <source>Creates an intersection of two shapes</source>
+      <translation>Vytvorí prienik dvoch tvarov</translation>
     </message>
   </context>
   <context>
@@ -13740,6 +13740,45 @@ Chcete pokračovať?</translation>
       <location filename="../../bimcommands/BimCovering.py" line="61"/>
       <source>Creates a covering (floor finish, cladding) on a selected face</source>
       <translation>Vytvorí povrchovú vrstvu (podlahu alebo obklad) na vybranej ploche</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_Offset2D</name>
+    <message>
+      <location filename="../../bimcommands/BimOffset.py" line="35"/>
+      <source>2D Offset</source>
+      <translation>Odsadenie 2D</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimOffset.py" line="36"/>
+      <source>Utility to offset planar shapes</source>
+      <translation>Nástroj na odsadenie rovinných tvarov</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_Ungroup</name>
+    <message>
+      <location filename="../../bimcommands/BimUngroup.py" line="35"/>
+      <source>Remove From Group</source>
+      <translation>Odstrániť zo skupiny</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimUngroup.py" line="38"/>
+      <source>Removes this object from its parent group</source>
+      <translation>Odstráni tento objekt z nadradenej skupiny</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_Compound</name>
+    <message>
+      <location filename="../../bimcommands/BimCompound.py" line="35"/>
+      <source>Compound</source>
+      <translation>Zložený objekt</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimCompound.py" line="36"/>
+      <source>Creates a compound of several shapes</source>
+      <translation>Vytvorí zložený objekt z viacerých tvarov</translation>
     </message>
   </context>
   <context>
@@ -13769,6 +13808,19 @@ Chcete pokračovať?</translation>
     </message>
   </context>
   <context>
+    <name>BIM_LinkMake</name>
+    <message>
+      <location filename="../../bimcommands/BimLink.py" line="15"/>
+      <source>Make Link</source>
+      <translation>Vytvoriť odkaz</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimLink.py" line="19"/>
+      <source>Creates a Link to the selected object and immediately enables moving it</source>
+      <translation>Vytvorí odkaz na vybraný objekt a hneď umožní jeho presun</translation>
+    </message>
+  </context>
+  <context>
     <name>BimWall</name>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="307"/>
@@ -13790,45 +13842,6 @@ Chcete pokračovať?</translation>
     </message>
   </context>
   <context>
-    <name>BIM_Ungroup</name>
-    <message>
-      <location filename="../../bimcommands/BimUngroup.py" line="35"/>
-      <source>Remove From Group</source>
-      <translation>Odstrániť zo skupiny</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimUngroup.py" line="38"/>
-      <source>Removes this object from its parent group</source>
-      <translation>Odstráni tento objekt z nadradenej skupiny</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_Offset2D</name>
-    <message>
-      <location filename="../../bimcommands/BimOffset.py" line="35"/>
-      <source>2D Offset</source>
-      <translation>Odsadenie 2D</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimOffset.py" line="36"/>
-      <source>Utility to offset planar shapes</source>
-      <translation>Nástroj na odsadenie rovinných tvarov</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_Common</name>
-    <message>
-      <location filename="../../bimcommands/BimCommon.py" line="35"/>
-      <source>Intersection</source>
-      <translation>Priesečník</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimCommon.py" line="36"/>
-      <source>Creates an intersection of two shapes</source>
-      <translation>Vytvorí prienik dvoch tvarov</translation>
-    </message>
-  </context>
-  <context>
     <name>BIM_Shape2DCut</name>
     <message>
       <location filename="../../bimcommands/BimShape2DView.py" line="115"/>
@@ -13839,19 +13852,6 @@ Chcete pokračovať?</translation>
       <location filename="../../bimcommands/BimShape2DView.py" line="120"/>
       <source>Creates a 2D projection of only the intersecting faces of the selected objects on the XY-plane.</source>
       <translation>Vytvorí 2D priemet do roviny XY iba z plôch rezu vybraných objektov.</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_Compound</name>
-    <message>
-      <location filename="../../bimcommands/BimCompound.py" line="35"/>
-      <source>Compound</source>
-      <translation>Zložený objekt</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimCompound.py" line="36"/>
-      <source>Creates a compound of several shapes</source>
-      <translation>Vytvorí zložený objekt z viacerých tvarov</translation>
     </message>
   </context>
 </TS>

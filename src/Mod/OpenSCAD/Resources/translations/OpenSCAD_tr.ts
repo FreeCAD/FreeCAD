@@ -250,45 +250,45 @@
       <translation>mesh olarak</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="429"/>
+      <location filename="../../OpenSCADCommands.py" line="430"/>
       <source>Open file</source>
       <translation>Dosyayı aç</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="431"/>
-      <location filename="../../OpenSCADCommands.py" line="445"/>
+      <location filename="../../OpenSCADCommands.py" line="432"/>
+      <location filename="../../OpenSCADCommands.py" line="446"/>
       <source>OpenSCAD Files</source>
       <translation>OpenSCAD Dosyaları</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="443"/>
+      <location filename="../../OpenSCADCommands.py" line="444"/>
       <source>Save file</source>
       <translation>Dosyayı kaydet</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="457"/>
-      <location filename="../../OpenSCADCommands.py" line="486"/>
+      <location filename="../../OpenSCADCommands.py" line="458"/>
+      <location filename="../../OpenSCADCommands.py" line="487"/>
       <source>Perform</source>
       <translation>Uygula</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="483"/>
-      <location filename="../../OpenSCADCommands.py" line="487"/>
+      <location filename="../../OpenSCADCommands.py" line="484"/>
+      <location filename="../../OpenSCADCommands.py" line="488"/>
       <source>Mesh Boolean</source>
       <translation>Ağ Boole</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="488"/>
+      <location filename="../../OpenSCADCommands.py" line="489"/>
       <source>Minkowski sum</source>
       <translation>Minkowski toplamı</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADUtils.py" line="650"/>
+      <location filename="../../OpenSCADUtils.py" line="649"/>
       <source>OpenSCAD file contains both 2D and 3D shapes. That is not supported in this importer, all shapes must have the same dimensionality.</source>
       <translation>OpenSCAD dosyası hem 2B hem de 3B şekiller içeriyor. Bu içe aktarıcı bunu desteklemez; bu içe aktarıcıda tüm şekillerin boyutu aynı olmalıdır.</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADUtils.py" line="661"/>
+      <location filename="../../OpenSCADUtils.py" line="660"/>
       <source>Error: either all shapes must be 2D or all shapes must be 3D</source>
       <translation>Hata: ya tüm şekiller 2B olmalı ya da tüm şekiller 3B olmalı</translation>
     </message>
@@ -399,12 +399,12 @@
   <context>
     <name>OpenSCAD_Hull</name>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="567"/>
+      <location filename="../../OpenSCADCommands.py" line="568"/>
       <source>Hull</source>
       <translation>Gövde</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="570"/>
+      <location filename="../../OpenSCADCommands.py" line="571"/>
       <source>Creates a hull</source>
       <translation>Konveks zarf oluşturur</translation>
     </message>
@@ -477,12 +477,12 @@
   <context>
     <name>OpenSCAD_AddOpenSCADElement</name>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="531"/>
+      <location filename="../../OpenSCADCommands.py" line="532"/>
       <source>Add OpenSCAD Element</source>
       <translation>OpenSCAD Öğesi Ekle</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="535"/>
+      <location filename="../../OpenSCADCommands.py" line="536"/>
       <source>Adds an OpenSCAD element based on entered OpenSCAD code using the OpenSCAD binary</source>
       <translation>OpenSCAD ikili dosyasını kullanarak girilen OpenSCAD koduna dayalı bir OpenSCAD öğesi ekler</translation>
     </message>
@@ -490,12 +490,12 @@
   <context>
     <name>OpenSCAD_MeshBoolean</name>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="546"/>
+      <location filename="../../OpenSCADCommands.py" line="547"/>
       <source>Mesh Boolean</source>
       <translation>Ağ Boole</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="550"/>
+      <location filename="../../OpenSCADCommands.py" line="551"/>
       <source>Performs a boolean operation using the OpenSCAD binary</source>
       <translation>OpenSCAD ikili dosyasını kullanarak bir boole işlemi gerçekleştirir</translation>
     </message>
@@ -503,12 +503,12 @@
   <context>
     <name>OpenSCAD_Minkowski</name>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="587"/>
+      <location filename="../../OpenSCADCommands.py" line="588"/>
       <source>Minkowski Sum</source>
       <translation>Minkowski Toplamı</translation>
     </message>
     <message>
-      <location filename="../../OpenSCADCommands.py" line="590"/>
+      <location filename="../../OpenSCADCommands.py" line="591"/>
       <source>Creates a Minkowski sum</source>
       <translation>Bir Minkowski toplamı oluşturur</translation>
     </message>

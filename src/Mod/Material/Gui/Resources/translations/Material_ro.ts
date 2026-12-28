@@ -132,61 +132,66 @@
     </message>
     <message>
       <location filename="../../DlgDisplayProperties.ui" line="55"/>
-      <source>Document window</source>
-      <translation type="unfinished">Document window</translation>
+      <source>Display mode</source>
+      <translation>Mod de afișare</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="87"/>
-      <source>Plot mode</source>
-      <translation type="unfinished">Plot mode</translation>
-    </message>
-    <message>
-      <location filename="../../DlgDisplayProperties.ui" line="106"/>
+      <location filename="../../DlgDisplayProperties.ui" line="70"/>
       <source>Display</source>
       <translation>Afișare</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="144"/>
+      <location filename="../../DlgDisplayProperties.ui" line="108"/>
       <source>Point size</source>
       <translation>Point size</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="199"/>
+      <location filename="../../DlgDisplayProperties.ui" line="163"/>
       <source>Line width</source>
       <translation>Latimea liniei</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="237"/>
+      <location filename="../../DlgDisplayProperties.ui" line="201"/>
       <source>Transparency</source>
       <translation>Transparenţă</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="289"/>
+      <location filename="../../DlgDisplayProperties.ui" line="253"/>
       <source>Line transparency</source>
       <translation>Transparenta liniei</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="365"/>
+      <location filename="../../DlgDisplayProperties.ui" line="329"/>
       <source>Color plot</source>
       <translation type="unfinished">Color plot</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="372"/>
+      <location filename="../../DlgDisplayProperties.ui" line="336"/>
       <source>Custom appearance</source>
       <translation type="unfinished">Custom appearance</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="382"/>
+      <location filename="../../DlgDisplayProperties.ui" line="346"/>
       <source>Point color</source>
       <translation>Point color</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="389"/>
+      <location filename="../../DlgDisplayProperties.ui" line="353"/>
       <source>Line color</source>
       <translation>Culoarea liniei</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayProperties.ui" line="338"/>
+      <location filename="../../DlgDisplayProperties.ui" line="360"/>
+      <source>Color Plot</source>
+      <translation type="unfinished">Color Plot</translation>
+    </message>
+    <message>
+      <location filename="../../DlgDisplayProperties.ui" line="370"/>
+      <source>Appearance</source>
+      <translation>Aspect</translation>
+    </message>
+    <message>
+      <location filename="../../DlgDisplayProperties.ui" line="302"/>
       <source>Material</source>
       <translation>Materialul</translation>
     </message>
@@ -1195,15 +1200,15 @@ If unchecked, they will be sorted by their name.</translation>
       <translation type="unfinished">Otherwise, all changes will be lost.</translation>
     </message>
     <message>
-      <location filename="../../Array2D.cpp" line="170"/>
       <location filename="../../MaterialSave.cpp" line="568"/>
       <location filename="../../ListEdit.cpp" line="142"/>
+      <location filename="../../Array2D.cpp" line="170"/>
       <source>Confirm Delete</source>
       <translation type="unfinished">Confirm Delete</translation>
     </message>
     <message>
-      <location filename="../../Array2D.cpp" line="172"/>
       <location filename="../../ListEdit.cpp" line="144"/>
+      <location filename="../../Array2D.cpp" line="172"/>
       <source>Delete the row?</source>
       <translation type="unfinished">Delete the row?</translation>
     </message>
@@ -1424,17 +1429,17 @@ If unchecked, they will be sorted by their name.</translation>
   <context>
     <name>MatGui::DlgDisplayPropertiesImp</name>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="180"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="179"/>
       <source>Basic appearance</source>
       <translation type="unfinished">Basic appearance</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="185"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="184"/>
       <source>Texture appearance</source>
       <translation type="unfinished">Texture appearance</translation>
     </message>
     <message>
-      <location filename="../../DlgDisplayPropertiesImp.cpp" line="190"/>
+      <location filename="../../DlgDisplayPropertiesImp.cpp" line="189"/>
       <source>All materials</source>
       <translation type="unfinished">All materials</translation>
     </message>

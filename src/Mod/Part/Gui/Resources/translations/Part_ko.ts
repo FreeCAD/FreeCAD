@@ -6132,8 +6132,8 @@ in the 3D view for the sweep path.</source>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>%1 편집</translation>
     </message>
@@ -7847,54 +7847,6 @@ Overlapping volumes of the shapes will be removed.</source>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternCircularParametersWidget</name>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
-      <source>Circular Pattern</source>
-      <translation>원형 패턴</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
-      <source>Axis</source>
-      <translation>축</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
-      <source>Radial distance</source>
-      <translation>반경 거리</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
-      <source>Tangential distance</source>
-      <translation>접선 거리</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
-      <source>Concentric circles</source>
-      <translation>동심원</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
-      <source>Symmetry</source>
-      <translation>대칭</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
-      <source>Start at selected shape</source>
-      <translation>선택한 형상에서 시작</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
-      <source>Binormal axis</source>
-      <translation>종법선 축</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
-      <source>Flip binormal direction</source>
-      <translation>종법선 방향 뒤집기</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::PatternPathParametersWidget</name>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="17"/>
@@ -7999,6 +7951,54 @@ Overlapping volumes of the shapes will be removed.</source>
     </message>
   </context>
   <context>
+    <name>PartGui::PatternCircularParametersWidget</name>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
+      <source>Circular Pattern</source>
+      <translation>원형 패턴</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
+      <source>Axis</source>
+      <translation>축</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
+      <source>Radial distance</source>
+      <translation>반경 거리</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
+      <source>Tangential distance</source>
+      <translation>접선 거리</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
+      <source>Concentric circles</source>
+      <translation>동심원</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
+      <source>Symmetry</source>
+      <translation>대칭</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
+      <source>Start at selected shape</source>
+      <translation>선택한 형상에서 시작</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
+      <source>Binormal axis</source>
+      <translation>종법선 축</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
+      <source>Flip binormal direction</source>
+      <translation>종법선 방향 뒤집기</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternPointParametersWidget</name>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="19"/>
@@ -8007,19 +8007,37 @@ Overlapping volumes of the shapes will be removed.</source>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
       <source>Select Point Object</source>
       <translation>점 객체 선택</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
+      <source>Origin point index</source>
+      <translation>원점 인덱스</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
       <source>Relative to first</source>
       <translation>첫 번째 기준 상대</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation>원점 인덱스</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
+      <source>Distance-based index</source>
+      <translation type="unfinished">Distance-based index</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternInstanceControls</name>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>이 인스턴스를 복원합니다</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>이 인스턴스를 억제합니다</translation>
     </message>
   </context>
   <context>
@@ -8058,79 +8076,79 @@ Overlapping volumes of the shapes will be removed.</source>
       <translation>선형 링크 배열</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="352"/>
       <source>Selecting…</source>
       <translation>선택 중…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="358"/>
       <source>Select Object</source>
       <translation>객체 선택</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="376"/>
       <source>Select an object to link</source>
       <translation>연결할 객체를 선택하십시오</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
       <source>No reference</source>
       <translation>참조 없음</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="608"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="626"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="641"/>
       <source>Object X-axis</source>
       <translation>객체 X축</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="612"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="629"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="647"/>
       <source>Object Y-axis</source>
       <translation>객체 Y축</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="618"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="633"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="650"/>
       <source>Object Z-axis</source>
       <translation>객체 Z축</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="656"/>
       <source>Select reference…</source>
       <translation>참조 선택…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="785"/>
       <source>Select connected path edges</source>
       <translation>연결된 경로 모서리 선택</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="788"/>
       <source>Select a sketch or shape containing points</source>
       <translation>점을 포함하는 스케치 또는 형상 선택</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="792"/>
       <source>Select a rotation axis</source>
       <translation>회전축 선택</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="794"/>
       <source>Select a direction reference</source>
       <translation>방향 참조 선택</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="962"/>
       <source>Input Error</source>
       <translation>입력 오류</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
       <source>Select an object to link.</source>
       <translation>링크할 객체를 선택하십시오.</translation>
     </message>
@@ -8241,19 +8259,6 @@ Overlapping volumes of the shapes will be removed.</source>
       <location filename="../../Command.cpp" line="2943"/>
       <source>Creates link arrays</source>
       <translation>링크 배열을 만듭니다</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternInstanceControls</name>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>이 인스턴스를 복원합니다</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>이 인스턴스를 억제합니다</translation>
     </message>
   </context>
   <context>

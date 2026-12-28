@@ -6149,8 +6149,8 @@ sreang sa radharc 3D don chonair scuabtha.</translation>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>Cuir %1 in Eagar</translation>
     </message>
@@ -7867,54 +7867,6 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternCircularParametersWidget</name>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
-      <source>Circular Pattern</source>
-      <translation>Patrún Ciorclach</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
-      <source>Axis</source>
-      <translation>Ais</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
-      <source>Radial distance</source>
-      <translation>Fad gathach</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
-      <source>Tangential distance</source>
-      <translation>Fad tadhlaíoch</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
-      <source>Concentric circles</source>
-      <translation>Ciorcail chomhlárnacha</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
-      <source>Symmetry</source>
-      <translation>Siméadracht</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
-      <source>Start at selected shape</source>
-      <translation>Tosaigh ag an gcruth roghnaithe</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
-      <source>Binormal axis</source>
-      <translation>Ais dhá-ghnáthach</translation>
-    </message>
-    <message>
-      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
-      <source>Flip binormal direction</source>
-      <translation>Aisiompaigh an treo dé-normálta</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::PatternPathParametersWidget</name>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="17"/>
@@ -8019,6 +7971,54 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
     </message>
   </context>
   <context>
+    <name>PartGui::PatternCircularParametersWidget</name>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
+      <source>Circular Pattern</source>
+      <translation>Patrún Ciorclach</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
+      <source>Axis</source>
+      <translation>Ais</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="48"/>
+      <source>Radial distance</source>
+      <translation>Fad gathach</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="65"/>
+      <source>Tangential distance</source>
+      <translation>Fad tadhlaíoch</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
+      <source>Concentric circles</source>
+      <translation>Ciorcail chomhlárnacha</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
+      <source>Symmetry</source>
+      <translation>Siméadracht</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
+      <source>Start at selected shape</source>
+      <translation>Tosaigh ag an gcruth roghnaithe</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
+      <source>Binormal axis</source>
+      <translation>Ais dhá-ghnáthach</translation>
+    </message>
+    <message>
+      <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
+      <source>Flip binormal direction</source>
+      <translation>Aisiompaigh an treo dé-normálta</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternPointParametersWidget</name>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="19"/>
@@ -8027,19 +8027,37 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
       <source>Select Point Object</source>
       <translation>Roghnaigh réad pointe</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
+      <source>Origin point index</source>
+      <translation>Innéacs an phointe tionscnaimh</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
       <source>Relative to first</source>
       <translation>I gcomparáid leis an gcéad cheann</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation>Innéacs an phointe tionscnaimh</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
+      <source>Distance-based index</source>
+      <translation>Innéacs bunaithe ar fhad</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternInstanceControls</name>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Athchóiríonn sé an t-eiseamláir seo</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Cuireann sé an t-eiseamláir seo faoi chois</translation>
     </message>
   </context>
   <context>
@@ -8078,79 +8096,79 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
       <translation>Eagar Nasc Líneach</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="352"/>
       <source>Selecting…</source>
       <translation>Ag roghnú…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="358"/>
       <source>Select Object</source>
       <translation>Roghnaigh réad</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="376"/>
       <source>Select an object to link</source>
       <translation>Roghnaigh réad le nascadh</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
       <source>No reference</source>
       <translation>Gan tagairt</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="608"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="626"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="641"/>
       <source>Object X-axis</source>
       <translation>Ais X an réada</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="612"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="629"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="647"/>
       <source>Object Y-axis</source>
       <translation>Ais Y an réada</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="618"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="633"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="650"/>
       <source>Object Z-axis</source>
       <translation>Ais Z an réada</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="656"/>
       <source>Select reference…</source>
       <translation>Roghnaigh tagairt…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="785"/>
       <source>Select connected path edges</source>
       <translation>Roghnaigh imill chosáin nasctha</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="788"/>
       <source>Select a sketch or shape containing points</source>
       <translation>Roghnaigh sceitse nó cruth ina bhfuil pointí</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="792"/>
       <source>Select a rotation axis</source>
       <translation>Roghnaigh ais rothlaithe</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="794"/>
       <source>Select a direction reference</source>
       <translation>Roghnaigh tagairt treo</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="962"/>
       <source>Input Error</source>
       <translation>Earráid Ionchuir</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
       <source>Select an object to link.</source>
       <translation>Roghnaigh réad le nascadh.</translation>
     </message>
@@ -8261,19 +8279,6 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
       <location filename="../../Command.cpp" line="2943"/>
       <source>Creates link arrays</source>
       <translation>Cruthaíonn sé eagair naisc</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternInstanceControls</name>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Athchóiríonn sé an t-eiseamláir seo</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Cuireann sé an t-eiseamláir seo faoi chois</translation>
     </message>
   </context>
   <context>

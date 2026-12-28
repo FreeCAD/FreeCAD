@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation>ໄລຍະຫ່າງ</translation>
     </message>
@@ -170,37 +170,37 @@
       <translation>ສາຍພານ</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>ການເຊື່ອມໂຍງເສຍຢູ່ທີ່: </translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>ແກ້ໄຂຂໍ້ຕໍ່</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>ອັບເດດຕຳແໜ່ງທີ່ບັນທຶກໄວ້</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>ເລືອກ 2 ອົງປະກອບຈາກ 2 ຊິ້ນສ່ວນທີ່ແຍກກັນ</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>ລັດສະໝີ 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
       <translation>ໄລຍະກຽວ</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
       <translation>ລັດສະໝີໄລຍະຫ່າງ</translation>
     </message>
@@ -482,6 +482,11 @@ SLOPE ກຳນົດຄວາມຊັນຂອງການປ່ຽນລະ�
       <translation>ເຊື່ອງການຊ່ວຍເຫຼືອ</translation>
     </message>
     <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation type="unfinished">Frame {0}</translation>
+    </message>
+    <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
       <source>Animation</source>
       <translation>ພາບເຄື່ອນໄຫວ</translation>
@@ -606,6 +611,7 @@ SLOPE ກຳນົດຄວາມຊັນຂອງການປ່ຽນລະ�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
       <translation>ການອ້າງອີງທີໜຶ່ງຂອງຂໍ້ຕໍ່</translation>
     </message>
@@ -621,7 +627,7 @@ SLOPE ກຳນົດຄວາມຊັນຂອງການປ່ຽນລະ�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
       <translation>ນີ້ແມ່ນໄລຍະຫ່າງການຕິດຄັດຂອງຕົວເຊື່ອມຕໍ່ທຳອິດຂອງຂໍ້ຕໍ່</translation>
     </message>
@@ -637,7 +643,7 @@ SLOPE ກຳນົດຄວາມຊັນຂອງການປ່ຽນລະ�
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
       <translation>ນີ້ແມ່ນໄລຍະຫ່າງການຕິດຄັດຂອງຕົວເຊື່ອມຕໍ່ທີສອງຂອງຂໍ້ຕໍ່</translation>
     </message>
@@ -687,7 +693,13 @@ SLOPE ກຳນົດຄວາມຊັນຂອງການປ່ຽນລະ�
       <translation>ນີ້ແມ່ນຂີດຈຳກັດສູງສຸດສຳລັບມຸມລະຫວ່າງສອງລະບົບພິກັດ (ລະຫວ່າງແກນ X)</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>ລາຍການອ້າງອີງເຖິງສ່ວນປະກອບທີ່ຈະຈັດກຸ່ມເຂົ້າກັນ</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
       <translation>ການອ້າງອີງທີສອງຂອງຂໍ້ຕໍ່</translation>
     </message>
@@ -712,17 +724,7 @@ SLOPE ກຳນົດຄວາມຊັນຂອງການປ່ຽນລະ�
       <translation>ນີ້ແມ່ນໄລຍະຫ່າງທີສອງຂອງຂໍ້ຕໍ່. ມັນຖືກໃຊ້ສະເພາະກັບຂໍ້ຕໍ່ເຟືອງເພື່ອເກັບຄ່າລັດສະໝີທີສອງ.</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>ການອ້າງອີງທີ {order} ຂອງຂໍ້ຕໍ່</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>ລາຍການອ້າງອີງເຖິງສ່ວນປະກອບທີ່ຈະຈັດກຸ່ມເຂົ້າກັນ</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>ວັດຖຸທີ່ຈະຍຶດຕິດກັບພື້ນ</translation>
     </message>
@@ -1632,6 +1634,24 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     </message>
   </context>
   <context>
+    <name>Assembly_CreateJointRigidGroup</name>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="413"/>
+      <source>Select at least 2 components to create a rigid group</source>
+      <translation>ເລືອກຢ່າງໜ້ອຍ 2 ສ່ວນປະກອບ ເພື່ອສ້າງກຸ່ມທີ່ຍຶດແໜ້ນ</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="536"/>
+      <source>Create Rigid Group</source>
+      <translation>ສ້າງກຸ່ມທີ່ຍຶດແໜ້ນ</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="542"/>
+      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
+      <translation>&lt;p&gt;ສ້າງກຸ່ມທີ່ຍຶດແໜ້ນ.&lt;/p&gt;&lt;p&gt;ສ້າງກຸ່ມທີ່ຍຶດແໜ້ນ ທີ່ລັອກສ່ວນປະກອບທີ່ເລືອກໄວ້ເຂົ້າກັນແບບຖາວອນ.&lt;/p&gt;</translation>
+    </message>
+  </context>
+  <context>
     <name>Assembly_CreateSnapshot</name>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="49"/>
@@ -1655,24 +1675,6 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
       <location filename="../../../CommandCreateSnapshot.py" line="249"/>
       <source>Restore Snapshot</source>
       <translation>ກູ້ຄືນພາບບັນທຶກສະຖານະ</translation>
-    </message>
-  </context>
-  <context>
-    <name>Assembly_CreateJointRigidGroup</name>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="413"/>
-      <source>Select at least 2 components to create a rigid group</source>
-      <translation>ເລືອກຢ່າງໜ້ອຍ 2 ສ່ວນປະກອບ ເພື່ອສ້າງກຸ່ມທີ່ຍຶດແໜ້ນ</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="536"/>
-      <source>Create Rigid Group</source>
-      <translation>ສ້າງກຸ່ມທີ່ຍຶດແໜ້ນ</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="542"/>
-      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;ສ້າງກຸ່ມທີ່ຍຶດແໜ້ນ.&lt;/p&gt;&lt;p&gt;ສ້າງກຸ່ມທີ່ຍຶດແໜ້ນ ທີ່ລັອກສ່ວນປະກອບທີ່ເລືອກໄວ້ເຂົ້າກັນແບບຖາວອນ.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>

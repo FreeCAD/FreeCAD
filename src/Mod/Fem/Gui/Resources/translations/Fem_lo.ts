@@ -722,8 +722,8 @@
   <context>
     <name>Dialog</name>
     <message>
-      <location filename="../../TaskPanelInitialTemperature.ui" line="14"/>
       <location filename="../../TaskPanelConstraintTemperature.ui" line="14"/>
+      <location filename="../../TaskPanelInitialTemperature.ui" line="14"/>
       <location filename="../ui/MeshGroupXDMFExport.ui" line="14"/>
       <source>Dialog</source>
       <translation>ກ່ອງຂໍ້ຄວາມ</translation>
@@ -764,14 +764,14 @@
       <translation>ເລືອກຈຸດຍອດ, ເສັ້ນ ແລະ ພື້ນຜິວ</translation>
     </message>
     <message>
-      <location filename="../../TaskPanelInitialTemperature.ui" line="42"/>
       <location filename="../../TaskPanelConstraintTemperature.ui" line="39"/>
+      <location filename="../../TaskPanelInitialTemperature.ui" line="42"/>
       <source>Temperature</source>
       <translation>ອຸນຫະພູມ</translation>
     </message>
     <message>
-      <location filename="../../TaskPanelInitialTemperature.ui" line="71"/>
       <location filename="../../TaskPanelConstraintTemperature.ui" line="68"/>
+      <location filename="../../TaskPanelInitialTemperature.ui" line="71"/>
       <source>ºC</source>
       <translation>ºC</translation>
     </message>
@@ -2888,11 +2888,11 @@ that "MAXGS" needs to be increased.</source>
     </message>
     <message>
       <location filename="../ui/ConstraintCentrif.ui" line="26"/>
-      <location filename="../ui/ConstraintTie.ui" line="26"/>
-      <location filename="../ui/ConstraintSectionPrint.ui" line="26"/>
-      <location filename="../ui/MeshRegion.ui" line="26"/>
-      <location filename="../ui/ElementGeometry2D.ui" line="26"/>
       <location filename="../ui/MeshBoundaryLayer.ui" line="26"/>
+      <location filename="../ui/ElementGeometry2D.ui" line="26"/>
+      <location filename="../ui/ConstraintSectionPrint.ui" line="26"/>
+      <location filename="../ui/ConstraintTie.ui" line="26"/>
+      <location filename="../ui/MeshRegion.ui" line="26"/>
       <source>Parameter</source>
       <translation>ພາຣາມີເຕີ</translation>
     </message>
@@ -3017,16 +3017,6 @@ Note: has no effect if a solid was selected</source>
       <translation>ບໍ່ວ່າເງື່ອນໄຂຂອບເຂດຈະກຳນົດສັກຄົງທີ່ຫຼືບໍ່</translation>
     </message>
     <message>
-      <location filename="../ui/Electromagnetic.ui" line="348"/>
-      <source>Far field approximation assuming spherical symmetry</source>
-      <translation>ການປະມານສະໜາມໄກ ໂດຍສົມມຸດຄວາມສົມມາດແບບຊົງກົມ</translation>
-    </message>
-    <message>
-      <location filename="../ui/Electromagnetic.ui" line="351"/>
-      <source>Far field</source>
-      <translation>ສະໜາມໄກ (Far field)</translation>
-    </message>
-    <message>
       <location filename="../ui/Electromagnetic.ui" line="361"/>
       <source>Potential constant</source>
       <translation>ຄ່າສັກຄົງທີ່</translation>
@@ -3040,6 +3030,59 @@ Note: has no effect if a solid was selected</source>
       <location filename="../ui/Electromagnetic.ui" line="388"/>
       <source>Normal component of electric displacement field</source>
       <translation>ອົງປະກອບປົກກະຕິຂອງສະໜາມການຍ້າຍທີ່ທາງໄຟຟ້າ</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="608"/>
+      <source>Capacitance</source>
+      <translation>ຄວາມເກັບປະຈຸ</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="39"/>
+      <source>Dirichlet</source>
+      <translation>ດິຣິເກລ (Dirichlet)</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="81"/>
+      <source>To define scalar potential and magnetic vector potential</source>
+      <translation>ເພື່ອ ກຳນົດສັກສະກາລາ ແລະ ສັກເວັກເຕີແມ່ເຫຼັກ</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="113"/>
+      <location filename="../ui/Electromagnetic.ui" line="432"/>
+      <location filename="../ui/Magnetization.ui" line="39"/>
+      <location filename="../ui/CurrentDensity.ui" line="61"/>
+      <location filename="../ui/CurrentDensity.ui" line="246"/>
+      <source>Real</source>
+      <translation>ຈິງ</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="123"/>
+      <location filename="../ui/Electromagnetic.ui" line="442"/>
+      <location filename="../ui/Magnetization.ui" line="49"/>
+      <location filename="../ui/CurrentDensity.ui" line="71"/>
+      <location filename="../ui/CurrentDensity.ui" line="256"/>
+      <source>Imaginary</source>
+      <translation>ຈິນຕະພາບ</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="130"/>
+      <source>Scalar</source>
+      <translation>ສະກາລາ (Scalar)</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="162"/>
+      <source>Imaginary part of scalar potential</source>
+      <translation>ພາກສ່ວນຈິນຕະພາບຂອງສັກສະກາລາ</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="348"/>
+      <source>Far field approximation assuming spherical symmetry</source>
+      <translation>ການປະມານສະໜາມໄກ ໂດຍສົມມຸດຄວາມສົມມາດແບບຊົງກົມ</translation>
+    </message>
+    <message>
+      <location filename="../ui/Electromagnetic.ui" line="351"/>
+      <source>Far field</source>
+      <translation>ສະໜາມໄກ (Far field)</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="400"/>
@@ -3080,49 +3123,6 @@ Note: has no effect if a solid was selected</source>
       <location filename="../ui/Electromagnetic.ui" line="583"/>
       <source>Imaginary part of magnetic flux density z-component</source>
       <translation>ພາກສ່ວນຈິນຕະພາບຂອງອົງປະກອບ z ຂອງຄວາມໜາແໜ້ນຟລັກແມ່ເຫຼັກ</translation>
-    </message>
-    <message>
-      <location filename="../ui/Electromagnetic.ui" line="608"/>
-      <source>Capacitance</source>
-      <translation>ຄວາມເກັບປະຈຸ</translation>
-    </message>
-    <message>
-      <location filename="../ui/Electromagnetic.ui" line="39"/>
-      <source>Dirichlet</source>
-      <translation>ດິຣິເກລ (Dirichlet)</translation>
-    </message>
-    <message>
-      <location filename="../ui/Electromagnetic.ui" line="81"/>
-      <source>To define scalar potential and magnetic vector potential</source>
-      <translation>ເພື່ອ ກຳນົດສັກສະກາລາ ແລະ ສັກເວັກເຕີແມ່ເຫຼັກ</translation>
-    </message>
-    <message>
-      <location filename="../ui/Magnetization.ui" line="39"/>
-      <location filename="../ui/CurrentDensity.ui" line="61"/>
-      <location filename="../ui/CurrentDensity.ui" line="246"/>
-      <location filename="../ui/Electromagnetic.ui" line="113"/>
-      <location filename="../ui/Electromagnetic.ui" line="432"/>
-      <source>Real</source>
-      <translation>ຈິງ</translation>
-    </message>
-    <message>
-      <location filename="../ui/Magnetization.ui" line="49"/>
-      <location filename="../ui/CurrentDensity.ui" line="71"/>
-      <location filename="../ui/CurrentDensity.ui" line="256"/>
-      <location filename="../ui/Electromagnetic.ui" line="123"/>
-      <location filename="../ui/Electromagnetic.ui" line="442"/>
-      <source>Imaginary</source>
-      <translation>ຈິນຕະພາບ</translation>
-    </message>
-    <message>
-      <location filename="../ui/Electromagnetic.ui" line="130"/>
-      <source>Scalar</source>
-      <translation>ສະກາລາ (Scalar)</translation>
-    </message>
-    <message>
-      <location filename="../ui/Electromagnetic.ui" line="162"/>
-      <source>Imaginary part of scalar potential</source>
-      <translation>ພາກສ່ວນຈິນຕະພາບຂອງສັກສະກາລາ</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="624"/>
@@ -3202,14 +3202,14 @@ Note: has no effect if a solid was selected</source>
       <translation>ຄວາມກວ້າງ</translation>
     </message>
     <message>
+      <location filename="../ui/MeshBoundaryLayer.ui" line="58"/>
+      <location filename="../ui/ElementGeometry2D.ui" line="44"/>
+      <location filename="../ui/MeshRegion.ui" line="44"/>
       <location filename="../ui/ElementGeometry1D.ui" line="48"/>
       <location filename="../ui/ElementGeometry1D.ui" line="74"/>
       <location filename="../ui/ElementGeometry1D.ui" line="111"/>
       <location filename="../ui/ElementGeometry1D.ui" line="148"/>
       <location filename="../ui/ElementGeometry1D.ui" line="174"/>
-      <location filename="../ui/MeshRegion.ui" line="44"/>
-      <location filename="../ui/ElementGeometry2D.ui" line="44"/>
-      <location filename="../ui/MeshBoundaryLayer.ui" line="58"/>
       <source>mm</source>
       <translation>ມມ</translation>
     </message>
@@ -3230,59 +3230,11 @@ Note: has no effect if a solid was selected</source>
       <translation>ເສັ້ນຜ່ານສູນກາງພາຍນອກ</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="38"/>
-      <source>Define mesh size inside and outside of the shape, with possible transition layer thickness</source>
-      <translation>ກຳນົດຂະໜາດຕາໜ່າງທັງພາຍໃນ ແລະ ພາຍນອກຂອງຮູບຊົງ, ພ້ອມທັງຄວາມໜາຂອງຊັ້ນປ່ຽນຖ່າຍທີ່ອາດເປັນໄປໄດ້</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshShape.ui" line="54"/>
-      <location filename="../ui/MeshShape.ui" line="70"/>
-      <source>Mesh size within the shape</source>
-      <translation>ຂະໜາດຕາໜ່າງພາຍໃນຮູບຊົງ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshShape.ui" line="57"/>
-      <source>Size inside</source>
-      <translation>ຂະໜາດພາຍໃນ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshShape.ui" line="80"/>
-      <location filename="../ui/MeshShape.ui" line="96"/>
-      <source>Mesh size outside of the shape</source>
-      <translation>ຂະໜາດຕາໜ່າງພາຍນອກຮູບຊົງ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshShape.ui" line="83"/>
-      <source>Size outside</source>
-      <translation>ຂະໜາດພາຍນອກ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshShape.ui" line="106"/>
-      <location filename="../ui/MeshShape.ui" line="122"/>
-      <source>Thickness of transition layer between in/out mesh sizes (added outside of the shape)</source>
-      <translation>ຄວາມໜາຂອງຊັ້ນປ່ຽນຖ່າຍລະຫວ່າງຂະໜາດຕາໜ່າງ ພາຍໃນ/ພາຍນອກ (ເພີ່ມຢູ່ພາຍນອກຂອງຮູບຊົງ)</translation>
-    </message>
-    <message>
+      <location filename="../ui/ElementGeometry2D.ui" line="37"/>
       <location filename="../ui/MeshShape.ui" line="109"/>
       <location filename="../ui/ElementGeometry1D.ui" line="167"/>
-      <location filename="../ui/ElementGeometry2D.ui" line="37"/>
       <source>Thickness</source>
       <translation>ຄວາມໜາ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshShape.ui" line="145"/>
-      <source>Box</source>
-      <translation>Fem</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshShape.ui" line="150"/>
-      <source>Sphere</source>
-      <translation>ໜ່ວຍມົນ (Sphere)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshShape.ui" line="155"/>
-      <source>Cylinder</source>
-      <translation>ຮູບຊົງກະບອກ (Cylinder)</translation>
     </message>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="204"/>
@@ -3315,40 +3267,40 @@ Note: has no effect if a solid was selected</source>
       <translation>ຄວາມໜາ T4</translation>
     </message>
     <message>
-      <location filename="../ui/InitialFlowVelocity.ui" line="25"/>
-      <location filename="../ui/InitialFlowVelocity.ui" line="73"/>
-      <location filename="../ui/InitialFlowVelocity.ui" line="131"/>
       <location filename="../ui/FlowVelocity.ui" line="25"/>
       <location filename="../ui/FlowVelocity.ui" line="73"/>
       <location filename="../ui/FlowVelocity.ui" line="131"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="25"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="73"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="131"/>
       <source>Formula</source>
       <translation>ສູດຄິດໄລ່</translation>
     </message>
     <message>
-      <location filename="../ui/InitialFlowVelocity.ui" line="32"/>
-      <location filename="../ui/InitialFlowVelocity.ui" line="87"/>
-      <location filename="../ui/InitialFlowVelocity.ui" line="118"/>
       <location filename="../ui/FlowVelocity.ui" line="32"/>
       <location filename="../ui/FlowVelocity.ui" line="87"/>
       <location filename="../ui/FlowVelocity.ui" line="118"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="32"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="87"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="118"/>
       <source>Unspecified</source>
       <translation>ບໍ່ໄດ້ລະບຸ</translation>
     </message>
     <message>
-      <location filename="../ui/InitialFlowVelocity.ui" line="42"/>
       <location filename="../ui/FlowVelocity.ui" line="42"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="42"/>
       <source>Velocity X</source>
       <translation>ຄວາມໄວ X</translation>
     </message>
     <message>
-      <location filename="../ui/InitialFlowVelocity.ui" line="80"/>
       <location filename="../ui/FlowVelocity.ui" line="80"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="80"/>
       <source>Velocity Y</source>
       <translation>ຄວາມໄວ Y</translation>
     </message>
     <message>
-      <location filename="../ui/InitialFlowVelocity.ui" line="138"/>
       <location filename="../ui/FlowVelocity.ui" line="138"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="138"/>
       <source>Velocity Z</source>
       <translation>ຄວາມໄວ Z</translation>
     </message>
@@ -3358,14 +3310,14 @@ Note: has no effect if a solid was selected</source>
       <translation>ຕັ້ງສາກກັບຂອບເຂດ</translation>
     </message>
     <message>
-      <location filename="../ui/Magnetization.ui" line="14"/>
-      <location filename="../ui/ElectricChargeDensity.ui" line="14"/>
+      <location filename="../ui/FlowVelocity.ui" line="14"/>
+      <location filename="../ui/Electromagnetic.ui" line="14"/>
       <location filename="../ui/BodyHeatSource.ui" line="14"/>
+      <location filename="../ui/Magnetization.ui" line="14"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="14"/>
       <location filename="../ui/InitialPressure.ui" line="14"/>
-      <location filename="../ui/FlowVelocity.ui" line="14"/>
+      <location filename="../ui/ElectricChargeDensity.ui" line="14"/>
       <location filename="../ui/CurrentDensity.ui" line="14"/>
-      <location filename="../ui/Electromagnetic.ui" line="14"/>
       <source>Analysis Feature Properties</source>
       <translation>ຄຸນສົມບັດຂອງຄຸນສົມບັດການວິເຄາະ</translation>
     </message>
@@ -3375,8 +3327,8 @@ Note: has no effect if a solid was selected</source>
       <translation>ແຫຼ່ງກຳເນີດຄວາມຮ້ອນ</translation>
     </message>
     <message>
-      <location filename="../ui/ElectricChargeDensity.ui" line="25"/>
       <location filename="../ui/BodyHeatSource.ui" line="35"/>
+      <location filename="../ui/ElectricChargeDensity.ui" line="25"/>
       <location filename="../ui/CurrentDensity.ui" line="29"/>
       <source>Mode</source>
       <translation>ໂໝດ</translation>
@@ -3466,9 +3418,26 @@ with harmonic/oscillating driving current</source>
       <translation>ເລືອກໂໝດກຳນົດເອງເພື່ອເປີດໃຊ້ຄວາມໜາແໜ້ນກະແສແບບເວັກເຕີ</translation>
     </message>
     <message>
+      <location filename="../ui/MeshManipulate.ui" line="43"/>
+      <location filename="../ui/MeshAdvanced.ui" line="121"/>
+      <location filename="../ui/MeshAdvanced.ui" line="526"/>
+      <location filename="../ui/MeshAdvanced.ui" line="646"/>
+      <location filename="../ui/MeshAdvanced.ui" line="682"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="150"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="147"/>
+      <source>Icon</source>
+      <translation>ໄອຄອນ</translation>
+    </message>
+    <message>
       <location filename="../ui/MeshManipulate.ui" line="56"/>
       <source>Drag the refinement that should be altered into the Manipulate object in the document tree</source>
       <translation>ລາກສ່ວນທີ່ປັບປຸງຄຸນນະພາບທີ່ຕ້ອງການປ່ຽນແປງເຂົ້າໃນວັດຖຸ Manipulate ຢູ່ໃນໂຄງສ້າງເອກະສານ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="70"/>
+      <location filename="../ui/MeshAdvanced.ui" line="34"/>
+      <source>Type</source>
+      <translation>ປະເພດ</translation>
     </message>
     <message>
       <location filename="../ui/MeshManipulate.ui" line="84"/>
@@ -3538,12 +3507,6 @@ with harmonic/oscillating driving current</source>
       <translation>ການແຊກຄ່າແບບເສັ້ນຊື່</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="462"/>
-      <location filename="../ui/MeshDistance.ui" line="326"/>
-      <source>Defines if interpolation of mesh size between SizeMinimum and SizeMaximum should be a linear or a sigmoid function</source>
-      <translation>ກຳນົດວ່າການແຊກຄ່າຂອງຂະໜາດຕາໜ່າງລະຫວ່າງ SizeMinimum ແລະ SizeMaximum ຄວນເປັນແບບເສັ້ນຊື່ ຫຼື ຟັງຊັນ sigmoid</translation>
-    </message>
-    <message>
       <location filename="../ui/MeshManipulate.ui" line="472"/>
       <source>Stop at max input</source>
       <translation>ຢຸດຢູ່ທີ່ຄ່າຂາເຂົ້າສູງສຸດ</translation>
@@ -3593,10 +3556,10 @@ F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta
     </message>
     <message>
       <location filename="../ui/MeshManipulate.ui" line="594"/>
-      <location filename="../ui/Magnetization.ui" line="56"/>
-      <location filename="../ui/CurrentDensity.ui" line="78"/>
       <location filename="../ui/Electromagnetic.ui" line="181"/>
       <location filename="../ui/Electromagnetic.ui" line="449"/>
+      <location filename="../ui/Magnetization.ui" line="56"/>
+      <location filename="../ui/CurrentDensity.ui" line="78"/>
       <source>X</source>
       <translation>X</translation>
     </message>
@@ -3612,10 +3575,10 @@ F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta
     </message>
     <message>
       <location filename="../ui/MeshManipulate.ui" line="599"/>
-      <location filename="../ui/Magnetization.ui" line="107"/>
-      <location filename="../ui/CurrentDensity.ui" line="129"/>
       <location filename="../ui/Electromagnetic.ui" line="234"/>
       <location filename="../ui/Electromagnetic.ui" line="500"/>
+      <location filename="../ui/Magnetization.ui" line="107"/>
+      <location filename="../ui/CurrentDensity.ui" line="129"/>
       <source>Y</source>
       <translation>Y</translation>
     </message>
@@ -3631,10 +3594,10 @@ F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta
     </message>
     <message>
       <location filename="../ui/MeshManipulate.ui" line="604"/>
-      <location filename="../ui/Magnetization.ui" line="158"/>
-      <location filename="../ui/CurrentDensity.ui" line="180"/>
       <location filename="../ui/Electromagnetic.ui" line="287"/>
       <location filename="../ui/Electromagnetic.ui" line="551"/>
+      <location filename="../ui/Magnetization.ui" line="158"/>
+      <location filename="../ui/CurrentDensity.ui" line="180"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
@@ -3674,27 +3637,84 @@ F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta
       <translation>ຂະໜາດອົງປະກອບສູງສຸດ</translation>
     </message>
     <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="14"/>
+      <location filename="../ui/MeshDistance.ui" line="14"/>
+      <location filename="../ui/MeshManipulate.ui" line="14"/>
       <location filename="../ui/MeshAdvanced.ui" line="14"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="14"/>
+      <location filename="../ui/PostHistogramIndexAppEdit.ui" line="14"/>
+      <location filename="../ui/MeshShape.ui" line="14"/>
+      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="14"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="14"/>
+      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="14"/>
+      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="14"/>
       <location filename="../ui/MeshPreview.ui" line="14"/>
       <location filename="../ui/MeshPreviewSettings.ui" line="14"/>
-      <location filename="../ui/MeshManipulate.ui" line="14"/>
-      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="14"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="14"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="14"/>
-      <location filename="../ui/MeshShape.ui" line="14"/>
-      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="14"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="14"/>
-      <location filename="../ui/PostHistogramIndexAppEdit.ui" line="14"/>
-      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="14"/>
-      <location filename="../ui/MeshDistance.ui" line="14"/>
       <source>Form</source>
       <translation>ຟອມ</translation>
     </message>
     <message>
-      <location filename="../ui/MeshAdvanced.ui" line="34"/>
-      <location filename="../ui/MeshManipulate.ui" line="70"/>
-      <source>Type</source>
-      <translation>ປະເພດ</translation>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="41"/>
+      <source>Create a defined number of mesh nodes on edges with a structured algorithm.</source>
+      <translation>ສ້າງຈຳນວນໂນດເມຊ (mesh nodes) ທີ່ກຳນົດໄວ້ເທິງເສັ້ນຂອບ ດ້ວຍອັນກໍຣິທຶມແບບມີໂຄງສ້າງ.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="89"/>
+      <source>Number of nodes on the edge</source>
+      <translation>ຈຳນວນໂນດເທິງເສັ້ນຂອບ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="111"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="260"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="283"/>
+      <source>Progression</source>
+      <translation>ການເພີ່ມຂຶ້ນ (Progression)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="124"/>
+      <source>Invert</source>
+      <translation>ປີ້ນຄືນ (Invert)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="137"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="222"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="245"/>
+      <source>Nodes</source>
+      <translation>ໂນດ (Nodes)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="150"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="250"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="273"/>
+      <source>Bump</source>
+      <translation>ນູນ (Bump)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="163"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="245"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="268"/>
+      <source>Constant</source>
+      <translation>ຄົງທີ່</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="185"/>
+      <location filename="../ui/MeshDistance.ui" line="266"/>
+      <location filename="../ui/MeshManipulate.ui" line="434"/>
+      <location filename="../ui/MeshAdvanced.ui" line="257"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="91"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="59"/>
+      <source>Diagram</source>
+      <translation>ແຜນວາດ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="195"/>
+      <source>Coefficient</source>
+      <translation>ສຳປະສິດ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="217"/>
+      <source>Coefficient for bump/progression growth rate</source>
+      <translation>ສຳປະສິດສຳລັບອັດຕາການເຕີບໂຕຂອງ bump/progression</translation>
     </message>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="48"/>
@@ -3712,13 +3732,6 @@ F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta
       <translation>MathEvalAniso</translation>
     </message>
     <message>
-      <location filename="../ui/MeshAdvanced.ui" line="63"/>
-      <location filename="../ui/MeshAdvanced.ui" line="283"/>
-      <location filename="../ui/MeshDistance.ui" line="197"/>
-      <source>Distance</source>
-      <translation>ໄລຍະຫ່າງ</translation>
-    </message>
-    <message>
       <location filename="../ui/MeshAdvanced.ui" line="68"/>
       <location filename="../ui/MeshAdvanced.ui" line="964"/>
       <source>Result</source>
@@ -3730,66 +3743,15 @@ F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta
       <translation>ຄິດໄລ່ໄລຍະທາງໄປຫາເສັ້ນຂອບອ້າງອີງທີ່ເລືອກ ແລະ ກຳນົດຂະໜາດເມຊຢ່າງເປັນເອກະລາດໃນທິດທາງຕັ້ງສາກ ແລະ ຂະໜານກັບເສັ້ນໂຄ້ງທີ່ໃກ້ທີ່ສຸດ. ເພື່ອປະສິດທິພາບ, ແຕ່ລະເສັ້ນໂຄ້ງຈະຖືກປ່ຽນແທນດ້ວຍກຸ່ມຂອງຈຸດສຸ່ມຕົວຢ່າງ (Sampling points), ເຊິ່ງໄລຍະທາງຈະຖືກຄິດໄລ່ຈາກຈຸດເຫຼົ່ານັ້ນ.</translation>
     </message>
     <message>
-      <location filename="../ui/MeshAdvanced.ui" line="121"/>
-      <location filename="../ui/MeshAdvanced.ui" line="526"/>
-      <location filename="../ui/MeshAdvanced.ui" line="646"/>
-      <location filename="../ui/MeshAdvanced.ui" line="682"/>
-      <location filename="../ui/MeshManipulate.ui" line="43"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="150"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="147"/>
-      <source>Icon</source>
-      <translation>ໄອຄອນ</translation>
-    </message>
-    <message>
       <location filename="../ui/MeshAdvanced.ui" line="134"/>
       <location filename="../ui/MeshAdvanced.ui" line="695"/>
       <source>Anisotropic mesh refinements work only with the BAMG (2D) and MMG3D (3D) algorithms</source>
       <translation>ການປັບປຸງຄວາມລະອຽດເມຊແບບອານີໂຊໂທຣປິກ (Anisotropic) ໃຊ້ໄດ້ກັບອັນກໍຣິທຶມ BAMG (2D) ແລະ MMG3D (3D) ເທົ່ານັ້ນ</translation>
     </message>
     <message>
-      <location filename="../ui/MeshAdvanced.ui" line="179"/>
-      <location filename="../ui/MeshManipulate.ui" line="283"/>
-      <location filename="../ui/MeshDistance.ui" line="115"/>
-      <source>Distance at which the mesh size will be SizeMaximum</source>
-      <translation>ໄລຍະທາງທີ່ຂະໜາດເມຊຈະເປັນ SizeMaximum</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshAdvanced.ui" line="210"/>
-      <location filename="../ui/MeshAdvanced.ui" line="399"/>
-      <location filename="../ui/MeshManipulate.ui" line="236"/>
-      <location filename="../ui/MeshDistance.ui" line="68"/>
-      <source>Mesh size when distance = DistanceMaximum</source>
-      <translation>ຂະໜາດເມຊ ເມື່ອໄລຍະທາງ = DistanceMaximum</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshAdvanced.ui" line="257"/>
-      <location filename="../ui/MeshManipulate.ui" line="434"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="91"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="59"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="185"/>
-      <location filename="../ui/MeshDistance.ui" line="266"/>
-      <source>Diagram</source>
-      <translation>ແຜນວາດ</translation>
-    </message>
-    <message>
       <location filename="../ui/MeshAdvanced.ui" line="315"/>
       <source>Size Tangent</source>
       <translation>ຂະໜາດໃນແນວສຳຜັດ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshAdvanced.ui" line="337"/>
-      <location filename="../ui/MeshAdvanced.ui" line="430"/>
-      <location filename="../ui/MeshManipulate.ui" line="346"/>
-      <location filename="../ui/MeshDistance.ui" line="178"/>
-      <source>Mesh size when distance &lt; DistanceMinimum</source>
-      <translation>ຂະໜາດເມຊ ເມື່ອໄລຍະທາງ &lt; DistanceMinimum</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshAdvanced.ui" line="368"/>
-      <location filename="../ui/MeshManipulate.ui" line="387"/>
-      <location filename="../ui/MeshDistance.ui" line="219"/>
-      <source>Distance up to which the mesh size will be SizeMinimum</source>
-      <translation>ໄລຍະທາງທີ່ຂະໜາດເມຊຈະເປັນ SizeMinimum</translation>
     </message>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="449"/>
@@ -3908,14 +3870,14 @@ Example: "F2 + Sin(z)"</source>
     </message>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="971"/>
-      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="34"/>
       <location filename="../ui/PostHistogramIndexAppEdit.ui" line="34"/>
+      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="34"/>
       <source>Field</source>
       <translation>ຟິວ (Field)</translation>
     </message>
     <message>
-      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="61"/>
       <location filename="../ui/PostLineplotFieldAppEdit.ui" line="86"/>
+      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="61"/>
       <source>Frames</source>
       <translation>ເຟຣມ (Frames)</translation>
     </message>
@@ -3925,8 +3887,8 @@ Example: "F2 + Sin(z)"</source>
       <translation>ໜຶ່ງຟິວສຳລັບແຕ່ລະເຟຣມ</translation>
     </message>
     <message>
-      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="59"/>
       <location filename="../ui/PostHistogramIndexAppEdit.ui" line="61"/>
+      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="59"/>
       <source>Index</source>
       <translation>ດັດສະນີ (Index)</translation>
     </message>
@@ -3936,8 +3898,8 @@ Example: "F2 + Sin(z)"</source>
       <translation>ຟິວ X</translation>
     </message>
     <message>
-      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="32"/>
       <location filename="../ui/PostLineplotFieldAppEdit.ui" line="59"/>
+      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="32"/>
       <source>Y field</source>
       <translation>ຟິວ Y</translation>
     </message>
@@ -3945,6 +3907,255 @@ Example: "F2 + Sin(z)"</source>
       <location filename="../ui/PostLineplotFieldAppEdit.ui" line="93"/>
       <source>One Y field for each frame</source>
       <translation>ໜຶ່ງຟິວ Y ສຳລັບແຕ່ລະເຟຣມ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="41"/>
+      <source>Define mesh element size based on the distance to the chosen reference geometries.</source>
+      <translation>ກຳນົດຂະໜາດອົງປະກອບຕາໜ່າງ (mesh) ອີງຕາມໄລຍະຫ່າງຂອງເລຂາຄະນິດອ້າງອີງທີ່ເລືອກ.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="68"/>
+      <location filename="../ui/MeshManipulate.ui" line="236"/>
+      <location filename="../ui/MeshAdvanced.ui" line="210"/>
+      <location filename="../ui/MeshAdvanced.ui" line="399"/>
+      <source>Mesh size when distance = DistanceMaximum</source>
+      <translation>ຂະໜາດເມຊ ເມື່ອໄລຍະທາງ = DistanceMaximum</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="115"/>
+      <location filename="../ui/MeshManipulate.ui" line="283"/>
+      <location filename="../ui/MeshAdvanced.ui" line="179"/>
+      <source>Distance at which the mesh size will be SizeMaximum</source>
+      <translation>ໄລຍະທາງທີ່ຂະໜາດເມຊຈະເປັນ SizeMaximum</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="140"/>
+      <source>Size</source>
+      <translation>ຂະໜາດ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="178"/>
+      <location filename="../ui/MeshManipulate.ui" line="346"/>
+      <location filename="../ui/MeshAdvanced.ui" line="337"/>
+      <location filename="../ui/MeshAdvanced.ui" line="430"/>
+      <source>Mesh size when distance &lt; DistanceMinimum</source>
+      <translation>ຂະໜາດເມຊ ເມື່ອໄລຍະທາງ &lt; DistanceMinimum</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="197"/>
+      <location filename="../ui/MeshAdvanced.ui" line="63"/>
+      <location filename="../ui/MeshAdvanced.ui" line="283"/>
+      <source>Distance</source>
+      <translation>ໄລຍະຫ່າງ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="219"/>
+      <location filename="../ui/MeshManipulate.ui" line="387"/>
+      <location filename="../ui/MeshAdvanced.ui" line="368"/>
+      <source>Distance up to which the mesh size will be SizeMinimum</source>
+      <translation>ໄລຍະທາງທີ່ຂະໜາດເມຊຈະເປັນ SizeMinimum</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="284"/>
+      <source>Interpolation</source>
+      <translation>ການແຊກຄ່າ (Interpolation)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="291"/>
+      <source>Sampling size</source>
+      <translation>ຂະໜາດການຊຸ່ມຕົວຢ່າງ (Sampling size)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="304"/>
+      <source>Number of sampling points used to discretize curves and surfaces. For surfaces, it is the sampling size per direction.</source>
+      <translation>ຈຳນວນຈຸດຊຸ່ມຕົວຢ່າງທີ່ໃຊ້ເພື່ອແຍກເສັ້ນໂຄ້ງ ແລະ ໜ້າພຽງ. ສຳລັບໜ້າພຽງ, ມັນແມ່ນຂະໜາດການຊຸ່ມຕົວຢ່າງຕໍ່ທິດທາງ.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="326"/>
+      <location filename="../ui/MeshManipulate.ui" line="462"/>
+      <source>Defines if interpolation of mesh size between SizeMinimum and SizeMaximum should be a linear or a sigmoid function</source>
+      <translation>ກຳນົດວ່າການແຊກຄ່າຂອງຂະໜາດຕາໜ່າງລະຫວ່າງ SizeMinimum ແລະ SizeMaximum ຄວນເປັນແບບເສັ້ນຊື່ ຫຼື ຟັງຊັນ sigmoid</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshDistance.ui" line="329"/>
+      <source>Linear</source>
+      <translation>ເສັ້ນຊື່ (Linear)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="38"/>
+      <source>Creates a structured mesh in a volume guided by its transfinite surfaces.</source>
+      <translation>ສ້າງເມຊ (Mesh) ແບບມີໂຄງສ້າງໃນບໍລິມາດ ໂດຍໃຊ້ພື້ນຜິວແບບທຣານສ໌ຟີໄນ (transfinite) ເປັນຕົວນຳທາງ.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="116"/>
+      <source>Select any number of 5- or 6-sided volumes</source>
+      <translation>ເລືອກບໍລິມາດທີ່ມີ 5 ຫຼື 6 ດ້ານ ໃນຈຳນວນໃດກໍໄດ້</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="163"/>
+      <source>All volume surfaces must be transfinite. If the surfaces have different mesh types (quads vs. triangles) the volume must also be meshed with mixed elements enabled.</source>
+      <translation>ພື້ນຜິວບໍລິມາດທັງໝົດຕ້ອງເປັນແບບທຣານສ໌ຟີໄນ (transfinite). ຖ້າພື້ນຜິວມີປະເພດເມຊທີ່ແຕກຕ່າງກັນ (ສີ່ຫຼ່ຽມ vs ສາມຫຼ່ຽມ), ບໍລິມາດນັ້ນຕ້ອງຖືກສ້າງເມຊໂດຍເປີດໃຊ້ງານອົງປະກອບແບບປະສົມ.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="183"/>
+      <source>Mixed mesh elements</source>
+      <translation>ອົງປະກອບເມຊແບບປະສົມ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="205"/>
+      <source>If activated, all edges and surfaces belonging to the selected volumes that do not have a transfinite definition already become transfinite automatically.
+Use strategically placed transfinite curve and surface definitions to guide the automatic algorithm.
+
+Notes:
+1. User-defined curves propagate to the opposite edges of faces, over all selected faces.
+2. Works with any number of volumes, either connected or unconnected </source>
+      <translation>ຖ້າເປີດໃຊ້ງານ, ເສັ້ນຂອບ ແລະ ພື້ນຜິວທັງໝົດທີ່ຢູ່ໃນບໍລິມາດທີ່ເລືອກ ເຊິ່ງຍັງບໍ່ມີການກຳນົດແບບທຣານສ໌ຟີໄນ (transfinite) ຈະກາຍເປັນແບບທຣານສ໌ຟີໄນໂດຍອັດຕະໂນມັດ.
+ໃຊ້ການກຳນົດເສັ້ນໂຄ້ງ ແລະ ພື້ນຜິວແບບທຣານສ໌ຟີໄນໃນຕຳແໜ່ງທີ່ເໝາະສົມເພື່ອຊ່ວຍນຳທາງອັນກໍຣິທຶມອັດຕະໂນມັດ.
+
+ໝາຍເຫດ:
+1. ເສັ້ນໂຄ້ງທີ່ຜູ້ໃຊ້ກຳນົດຈະສົ່ງຜົນໄປຍັງເສັ້ນຂອບກົງກັນຂ້າມຂອງໜ້າພຽງ, ໃນທຸກໆໜ້າທີ່ເລືອກ.
+2. ໃຊ້ໄດ້ກັບບໍລິມາດຈຳນວນເທົ່າໃດກໍໄດ້, ບໍ່ວ່າຈະເຊື່ອມຕໍ່ກັນ ຫຼື ບໍ່ກໍຕາມ </translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="213"/>
+      <source>Auto apply transfinite surfaces and curves</source>
+      <translation>ນຳໃຊ້ພື້ນຜິວ ແລະ ເສັ້ນໂຄ້ງແບບທຣານສ໌ຟີໄນໂດຍອັດຕະໂນມັດ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="229"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="252"/>
+      <source>Distribution</source>
+      <translation>ການກະຈາຍ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="255"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="278"/>
+      <source>Bump Inverted</source>
+      <translation>ນູນແບບປີ້ນຄືນ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="265"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="288"/>
+      <source>Progression Inverted</source>
+      <translation>ການເພີ່ມຂຶ້ນແບບປີ້ນຄືນ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="304"/>
+      <source>Surface</source>
+      <translation>ໜ້າພຽງ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="323"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="181"/>
+      <source>Recombine</source>
+      <translation>ລວມຄືນໃໝ່ (Recombine)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="38"/>
+      <source>Define mesh size inside and outside of the shape, with possible transition layer thickness</source>
+      <translation>ກຳນົດຂະໜາດຕາໜ່າງທັງພາຍໃນ ແລະ ພາຍນອກຂອງຮູບຊົງ, ພ້ອມທັງຄວາມໜາຂອງຊັ້ນປ່ຽນຖ່າຍທີ່ອາດເປັນໄປໄດ້</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="54"/>
+      <location filename="../ui/MeshShape.ui" line="70"/>
+      <source>Mesh size within the shape</source>
+      <translation>ຂະໜາດຕາໜ່າງພາຍໃນຮູບຊົງ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="57"/>
+      <source>Size inside</source>
+      <translation>ຂະໜາດພາຍໃນ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="80"/>
+      <location filename="../ui/MeshShape.ui" line="96"/>
+      <source>Mesh size outside of the shape</source>
+      <translation>ຂະໜາດຕາໜ່າງພາຍນອກຮູບຊົງ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="83"/>
+      <source>Size outside</source>
+      <translation>ຂະໜາດພາຍນອກ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="106"/>
+      <location filename="../ui/MeshShape.ui" line="122"/>
+      <source>Thickness of transition layer between in/out mesh sizes (added outside of the shape)</source>
+      <translation>ຄວາມໜາຂອງຊັ້ນປ່ຽນຖ່າຍລະຫວ່າງຂະໜາດຕາໜ່າງ ພາຍໃນ/ພາຍນອກ (ເພີ່ມຢູ່ພາຍນອກຂອງຮູບຊົງ)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="145"/>
+      <source>Box</source>
+      <translation>Fem</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="150"/>
+      <source>Sphere</source>
+      <translation>ໜ່ວຍມົນ (Sphere)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="155"/>
+      <source>Cylinder</source>
+      <translation>ຮູບຊົງກະບອກ (Cylinder)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="95"/>
+      <source>Select multiple faces with 3 or 4 edges, optionally with corner vertices of 3-sided faces.</source>
+      <translation>ເລືອກຫຼາຍໜ້າພຽງທີ່ມີ 3 ຫຼື 4 ເສັ້ນຂອບ, ສາມາດເລືອກຈຸດຈອມມຸມຂອງໜ້າພຽງທີ່ມີ 3 ດ້ານໄດ້.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="108"/>
+      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;or&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ຫຼື&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="124"/>
+      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a single face with more than 4 edges and additionally select the 3 or 4 corner nodes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ເລືອກໜ້າພຽງດຽວທີ່ມີຫຼາຍກວ່າ 4 ເສັ້ນຂອບ ແລະ ເລືອກໂນດມຸມ 3 ຫຼື 4 ຈຸດເພີ່ມເຕີມ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="160"/>
+      <source>The opposite edges (or wires between corner points) must have an equal number of mesh nodes. The easiest way to achieve this is with transfinite curves.</source>
+      <translation>ເສັ້ນຂອບທີ່ຢູ່ກົງກັນຂ້າມ (ຫຼື ເສັ້ນລະຫວ່າງຈຸດມຸມ) ຕ້ອງມີຈຳນວນໂນດເມຊເທົ່າກັນ. ວິທີທີ່ງ່າຍທີ່ສຸດຄືການໃຊ້ເສັ້ນໂຄ້ງແບບທຣານສ໌ຟີໄນ (transfinite curves).</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="178"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="201"/>
+      <source>Define if the triangles on the surface shall be recombined into quads</source>
+      <translation>ກຳນົດວ່າຈະລວມຮູບສາມຫຼ່ຽມເທິງພື້ນຜິວໃຫ້ເປັນຮູບສີ່ຫຼ່ຽມຫຼືບໍ່</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="188"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="217"/>
+      <source>Define how the triangles are oriented within the transfinite mesh (if not recombined)</source>
+      <translation>ກຳນົດທິດທາງຂອງຮູບສາມຫຼ່ຽມພາຍໃນເມຊແບບທຣານສ໌ຟີໄນ (ຖ້າບໍ່ໄດ້ລວມຄືນໃໝ່)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="191"/>
+      <source>Triangle Orientation</source>
+      <translation>ທິດທາງຂອງຮູບສາມຫຼ່ຽມ</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="227"/>
+      <source>If activated, all edges of the selected surfaces that do not have a transfinite curve defined already become transfinite automatically.
+Use strategically placed transfinite curve definitions to guide the automatic algorithm.
+
+Notes:
+1. User defined curves propagate to the opposite edges of faces, over all selected faces.
+2. Works only for 3- or 4-sided faces. Multi-sided faces need to be done manually.
+3. Works with most faces, either connected or unconnected </source>
+      <translation>ຖ້າເປີດໃຊ້ງານ, ເສັ້ນຂອບທັງໝົດຂອງພື້ນຜິວທີ່ເລືອກ ເຊິ່ງຍັງບໍ່ມີການກຳນົດເສັ້ນໂຄ້ງແບບທຣານສ໌ຟີໄນ (transfinite) ຈະກາຍເປັນແບບທຣານສ໌ຟີໄນໂດຍອັດຕະໂນມັດ.
+ໃຊ້ການກຳນົດເສັ້ນໂຄ້ງແບບທຣານສ໌ຟີໄນໃນຕຳແໜ່ງທີ່ເໝາະສົມເພື່ອຊ່ວຍນຳທາງອັນກໍຣິທຶມອັດຕະໂນມັດ.
+
+ໝາຍເຫດ:
+1. ເສັ້ນໂຄ້ງທີ່ຜູ້ໃຊ້ກຳນົດຈະສົ່ງຜົນໄປຍັງເສັ້ນຂອບກົງກັນຂ້າມຂອງໜ້າພຽງ, ໃນທຸກໆໜ້າທີ່ເລືອກ.
+2. ໃຊ້ໄດ້ສະເພາະກັບໜ້າພຽງທີ່ມີ 3 ຫຼື 4 ດ້ານ. ໜ້າພຽງທີ່ມີຫຼາຍດ້ານກວ່າຕ້ອງເຮັດດ້ວຍຕົນເອງ.
+3. ໃຊ້ໄດ້ກັບພື້ນຜິວສ່ວນໃຫຍ່, ບໍ່ວ່າຈະເຊື່ອມຕໍ່ກັນ ຫຼື ບໍ່ກໍຕາມ </translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="236"/>
+      <source>Auto apply transfinite curves</source>
+      <translation>ນຳໃຊ້ເສັ້ນໂຄ້ງ transfinite ແບບອັດຕະໂນມັດ</translation>
     </message>
     <message>
       <location filename="../ui/MeshPreview.ui" line="96"/>
@@ -4018,217 +4229,6 @@ Example: "F2 + Sin(z)"</source>
       <location filename="../ui/MeshPreviewSettings.ui" line="83"/>
       <source>Preview mesh fineness</source>
       <translation>ຄວາມລະອຽດຂອງເມຊຕົວຢ່າງ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="38"/>
-      <source>Creates a structured mesh in a volume guided by its transfinite surfaces.</source>
-      <translation>ສ້າງເມຊ (Mesh) ແບບມີໂຄງສ້າງໃນບໍລິມາດ ໂດຍໃຊ້ພື້ນຜິວແບບທຣານສ໌ຟີໄນ (transfinite) ເປັນຕົວນຳທາງ.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="116"/>
-      <source>Select any number of 5- or 6-sided volumes</source>
-      <translation>ເລືອກບໍລິມາດທີ່ມີ 5 ຫຼື 6 ດ້ານ ໃນຈຳນວນໃດກໍໄດ້</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="163"/>
-      <source>All volume surfaces must be transfinite. If the surfaces have different mesh types (quads vs. triangles) the volume must also be meshed with mixed elements enabled.</source>
-      <translation>ພື້ນຜິວບໍລິມາດທັງໝົດຕ້ອງເປັນແບບທຣານສ໌ຟີໄນ (transfinite). ຖ້າພື້ນຜິວມີປະເພດເມຊທີ່ແຕກຕ່າງກັນ (ສີ່ຫຼ່ຽມ vs ສາມຫຼ່ຽມ), ບໍລິມາດນັ້ນຕ້ອງຖືກສ້າງເມຊໂດຍເປີດໃຊ້ງານອົງປະກອບແບບປະສົມ.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="183"/>
-      <source>Mixed mesh elements</source>
-      <translation>ອົງປະກອບເມຊແບບປະສົມ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="205"/>
-      <source>If activated, all edges and surfaces belonging to the selected volumes that do not have a transfinite definition already become transfinite automatically.
-Use strategically placed transfinite curve and surface definitions to guide the automatic algorithm.
-
-Notes:
-1. User-defined curves propagate to the opposite edges of faces, over all selected faces.
-2. Works with any number of volumes, either connected or unconnected </source>
-      <translation>ຖ້າເປີດໃຊ້ງານ, ເສັ້ນຂອບ ແລະ ພື້ນຜິວທັງໝົດທີ່ຢູ່ໃນບໍລິມາດທີ່ເລືອກ ເຊິ່ງຍັງບໍ່ມີການກຳນົດແບບທຣານສ໌ຟີໄນ (transfinite) ຈະກາຍເປັນແບບທຣານສ໌ຟີໄນໂດຍອັດຕະໂນມັດ.
-ໃຊ້ການກຳນົດເສັ້ນໂຄ້ງ ແລະ ພື້ນຜິວແບບທຣານສ໌ຟີໄນໃນຕຳແໜ່ງທີ່ເໝາະສົມເພື່ອຊ່ວຍນຳທາງອັນກໍຣິທຶມອັດຕະໂນມັດ.
-
-ໝາຍເຫດ:
-1. ເສັ້ນໂຄ້ງທີ່ຜູ້ໃຊ້ກຳນົດຈະສົ່ງຜົນໄປຍັງເສັ້ນຂອບກົງກັນຂ້າມຂອງໜ້າພຽງ, ໃນທຸກໆໜ້າທີ່ເລືອກ.
-2. ໃຊ້ໄດ້ກັບບໍລິມາດຈຳນວນເທົ່າໃດກໍໄດ້, ບໍ່ວ່າຈະເຊື່ອມຕໍ່ກັນ ຫຼື ບໍ່ກໍຕາມ </translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="213"/>
-      <source>Auto apply transfinite surfaces and curves</source>
-      <translation>ນຳໃຊ້ພື້ນຜິວ ແລະ ເສັ້ນໂຄ້ງແບບທຣານສ໌ຟີໄນໂດຍອັດຕະໂນມັດ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="222"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="245"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="137"/>
-      <source>Nodes</source>
-      <translation>ໂນດ (Nodes)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="229"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="252"/>
-      <source>Distribution</source>
-      <translation>ການກະຈາຍ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="245"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="268"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="163"/>
-      <source>Constant</source>
-      <translation>ຄົງທີ່</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="250"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="273"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="150"/>
-      <source>Bump</source>
-      <translation>ນູນ (Bump)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="255"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="278"/>
-      <source>Bump Inverted</source>
-      <translation>ນູນແບບປີ້ນຄືນ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="260"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="283"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="111"/>
-      <source>Progression</source>
-      <translation>ການເພີ່ມຂຶ້ນ (Progression)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="265"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="288"/>
-      <source>Progression Inverted</source>
-      <translation>ການເພີ່ມຂຶ້ນແບບປີ້ນຄືນ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="304"/>
-      <source>Surface</source>
-      <translation>ໜ້າພຽງ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="323"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="181"/>
-      <source>Recombine</source>
-      <translation>ລວມຄືນໃໝ່ (Recombine)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="95"/>
-      <source>Select multiple faces with 3 or 4 edges, optionally with corner vertices of 3-sided faces.</source>
-      <translation>ເລືອກຫຼາຍໜ້າພຽງທີ່ມີ 3 ຫຼື 4 ເສັ້ນຂອບ, ສາມາດເລືອກຈຸດຈອມມຸມຂອງໜ້າພຽງທີ່ມີ 3 ດ້ານໄດ້.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="108"/>
-      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;or&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ຫຼື&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="124"/>
-      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a single face with more than 4 edges and additionally select the 3 or 4 corner nodes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ເລືອກໜ້າພຽງດຽວທີ່ມີຫຼາຍກວ່າ 4 ເສັ້ນຂອບ ແລະ ເລືອກໂນດມຸມ 3 ຫຼື 4 ຈຸດເພີ່ມເຕີມ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="160"/>
-      <source>The opposite edges (or wires between corner points) must have an equal number of mesh nodes. The easiest way to achieve this is with transfinite curves.</source>
-      <translation>ເສັ້ນຂອບທີ່ຢູ່ກົງກັນຂ້າມ (ຫຼື ເສັ້ນລະຫວ່າງຈຸດມຸມ) ຕ້ອງມີຈຳນວນໂນດເມຊເທົ່າກັນ. ວິທີທີ່ງ່າຍທີ່ສຸດຄືການໃຊ້ເສັ້ນໂຄ້ງແບບທຣານສ໌ຟີໄນ (transfinite curves).</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="178"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="201"/>
-      <source>Define if the triangles on the surface shall be recombined into quads</source>
-      <translation>ກຳນົດວ່າຈະລວມຮູບສາມຫຼ່ຽມເທິງພື້ນຜິວໃຫ້ເປັນຮູບສີ່ຫຼ່ຽມຫຼືບໍ່</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="188"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="217"/>
-      <source>Define how the triangles are oriented within the transfinite mesh (if not recombined)</source>
-      <translation>ກຳນົດທິດທາງຂອງຮູບສາມຫຼ່ຽມພາຍໃນເມຊແບບທຣານສ໌ຟີໄນ (ຖ້າບໍ່ໄດ້ລວມຄືນໃໝ່)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="191"/>
-      <source>Triangle Orientation</source>
-      <translation>ທິດທາງຂອງຮູບສາມຫຼ່ຽມ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="227"/>
-      <source>If activated, all edges of the selected surfaces that do not have a transfinite curve defined already become transfinite automatically.
-Use strategically placed transfinite curve definitions to guide the automatic algorithm.
-
-Notes:
-1. User defined curves propagate to the opposite edges of faces, over all selected faces.
-2. Works only for 3- or 4-sided faces. Multi-sided faces need to be done manually.
-3. Works with most faces, either connected or unconnected </source>
-      <translation>ຖ້າເປີດໃຊ້ງານ, ເສັ້ນຂອບທັງໝົດຂອງພື້ນຜິວທີ່ເລືອກ ເຊິ່ງຍັງບໍ່ມີການກຳນົດເສັ້ນໂຄ້ງແບບທຣານສ໌ຟີໄນ (transfinite) ຈະກາຍເປັນແບບທຣານສ໌ຟີໄນໂດຍອັດຕະໂນມັດ.
-ໃຊ້ການກຳນົດເສັ້ນໂຄ້ງແບບທຣານສ໌ຟີໄນໃນຕຳແໜ່ງທີ່ເໝາະສົມເພື່ອຊ່ວຍນຳທາງອັນກໍຣິທຶມອັດຕະໂນມັດ.
-
-ໝາຍເຫດ:
-1. ເສັ້ນໂຄ້ງທີ່ຜູ້ໃຊ້ກຳນົດຈະສົ່ງຜົນໄປຍັງເສັ້ນຂອບກົງກັນຂ້າມຂອງໜ້າພຽງ, ໃນທຸກໆໜ້າທີ່ເລືອກ.
-2. ໃຊ້ໄດ້ສະເພາະກັບໜ້າພຽງທີ່ມີ 3 ຫຼື 4 ດ້ານ. ໜ້າພຽງທີ່ມີຫຼາຍດ້ານກວ່າຕ້ອງເຮັດດ້ວຍຕົນເອງ.
-3. ໃຊ້ໄດ້ກັບພື້ນຜິວສ່ວນໃຫຍ່, ບໍ່ວ່າຈະເຊື່ອມຕໍ່ກັນ ຫຼື ບໍ່ກໍຕາມ </translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="236"/>
-      <source>Auto apply transfinite curves</source>
-      <translation>ນຳໃຊ້ເສັ້ນໂຄ້ງ transfinite ແບບອັດຕະໂນມັດ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="41"/>
-      <source>Create a defined number of mesh nodes on edges with a structured algorithm.</source>
-      <translation>ສ້າງຈຳນວນໂນດເມຊ (mesh nodes) ທີ່ກຳນົດໄວ້ເທິງເສັ້ນຂອບ ດ້ວຍອັນກໍຣິທຶມແບບມີໂຄງສ້າງ.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="89"/>
-      <source>Number of nodes on the edge</source>
-      <translation>ຈຳນວນໂນດເທິງເສັ້ນຂອບ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="124"/>
-      <source>Invert</source>
-      <translation>ປີ້ນຄືນ (Invert)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="195"/>
-      <source>Coefficient</source>
-      <translation>ສຳປະສິດ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="217"/>
-      <source>Coefficient for bump/progression growth rate</source>
-      <translation>ສຳປະສິດສຳລັບອັດຕາການເຕີບໂຕຂອງ bump/progression</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshDistance.ui" line="41"/>
-      <source>Define mesh element size based on the distance to the chosen reference geometries.</source>
-      <translation>ກຳນົດຂະໜາດອົງປະກອບຕາໜ່າງ (mesh) ອີງຕາມໄລຍະຫ່າງຂອງເລຂາຄະນິດອ້າງອີງທີ່ເລືອກ.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshDistance.ui" line="140"/>
-      <source>Size</source>
-      <translation>ຂະໜາດ</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshDistance.ui" line="284"/>
-      <source>Interpolation</source>
-      <translation>ການແຊກຄ່າ (Interpolation)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshDistance.ui" line="291"/>
-      <source>Sampling size</source>
-      <translation>ຂະໜາດການຊຸ່ມຕົວຢ່າງ (Sampling size)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshDistance.ui" line="304"/>
-      <source>Number of sampling points used to discretize curves and surfaces. For surfaces, it is the sampling size per direction.</source>
-      <translation>ຈຳນວນຈຸດຊຸ່ມຕົວຢ່າງທີ່ໃຊ້ເພື່ອແຍກເສັ້ນໂຄ້ງ ແລະ ໜ້າພຽງ. ສຳລັບໜ້າພຽງ, ມັນແມ່ນຂະໜາດການຊຸ່ມຕົວຢ່າງຕໍ່ທິດທາງ.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshDistance.ui" line="329"/>
-      <source>Linear</source>
-      <translation>ເສັ້ນຊື່ (Linear)</translation>
     </message>
   </context>
   <context>
@@ -6650,6 +6650,11 @@ No matching module was found in the current Python path.</source>
       <translation>ສົ່ງອອກເປັນ CSV</translation>
     </message>
     <message>
+      <location filename="../../../femguiutils/vtk_table_view.py" line="185"/>
+      <source>Copy selection to clipboard ({0})</source>
+      <translation type="unfinished">Copy selection to clipboard ({0})</translation>
+    </message>
+    <message>
       <location filename="../../../femguiutils/vtk_table_view.py" line="215"/>
       <source>Save as csv file</source>
       <translation>ບັນທຶກເປັນໄຟລ໌ CSV</translation>
@@ -6690,8 +6695,8 @@ No matching module was found in the current Python path.</source>
       <translation>ສ່ວນໃດຂອງເວັກເຕີຟິວ Y ທີ່ຈະໃຊ້ສຳລັບແກນ Y</translation>
     </message>
     <message>
-      <location filename="../../../femobjects/post_extract1D.py" line="66"/>
       <location filename="../../../femobjects/post_extract2D.py" line="66"/>
+      <location filename="../../../femobjects/post_extract1D.py" line="66"/>
       <source>Specify if the field shall be extracted for every available frame</source>
       <translation>ລະບຸວ່າຈະໃຫ້ສະກັດຟິວສຳລັບທຸກໆເຟຣມທີ່ມີຫຼືບໍ່</translation>
     </message>
@@ -7397,11 +7402,11 @@ No matching module was found in the current Python path.</source>
       <translation>ລຶບອົງປະກອບອອກ</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1481"/>
       <location filename="../../TaskCreateElementSet.cpp" line="242"/>
       <location filename="../../TaskCreateElementSet.cpp" line="253"/>
       <location filename="../../TaskCreateElementSet.cpp" line="512"/>
       <location filename="../../TaskCreateElementSet.cpp" line="609"/>
+      <location filename="../../Command.cpp" line="1481"/>
       <source>Wrong selection</source>
       <translation>ການເລືອກບໍ່ຖືກຕ້ອງ</translation>
     </message>
@@ -8499,9 +8504,9 @@ Leave blank to use default Python executable</source>
   <context>
     <name>PostHistogramEdit</name>
     <message>
-      <location filename="../ui/PostTableFieldViewEdit.ui" line="14"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="14"/>
       <location filename="../ui/PostHistogramFieldViewEdit.ui" line="14"/>
+      <location filename="../ui/PostTableFieldViewEdit.ui" line="14"/>
       <source>Form</source>
       <translation>ຟອມ</translation>
     </message>
@@ -8719,22 +8724,6 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>self.sel_master</name>
-    <message>
-      <location filename="../../../femtaskpanels/task_constraint_tie.py" line="81"/>
-      <source>Master Geometry Reference Selector</source>
-      <translation>ຕົວເລືອກອ້າງອີງເລຂາຄະນິດແມ່</translation>
-    </message>
-  </context>
-  <context>
-    <name>self.sel_slave</name>
-    <message>
-      <location filename="../../../femtaskpanels/task_constraint_tie.py" line="86"/>
-      <source>Slave Geometry Reference Selector</source>
-      <translation>ຕົວເລືອກອ້າງອີງເລຂາຄະນິດລູກ</translation>
-    </message>
-  </context>
-  <context>
     <name>SolverElmer</name>
     <message>
       <location filename="../ui/SolverElmer.ui" line="14"/>
@@ -8828,42 +8817,6 @@ Leave blank to use default Python executable</source>
       <location filename="../ui/SolverZ88.ui" line="129"/>
       <source>Solver Version</source>
       <translation>ເວີຊັນຂອງຕົວແກ້ບັນຫາ</translation>
-    </message>
-  </context>
-  <context>
-    <name>FemToolsCcx</name>
-    <message>
-      <location filename="../../../femtools/ccxtools.py" line="423"/>
-      <source>No or wrong CalculiX binary ccx</source>
-      <translation>ບໍ່ມີ ຫຼື ໄຟລ໌ ccx ຂອງ CalculiX ບໍ່ຖືກຕ້ອງ</translation>
-    </message>
-    <message>
-      <location filename="../../../femtools/ccxtools.py" line="457"/>
-      <source>FEM: wrong ccx binary</source>
-      <translation>FEM: ໄຟລ໌ ccx ບໍ່ຖືກຕ້ອງ</translation>
-    </message>
-    <message>
-      <location filename="../../../femtools/ccxtools.py" line="470"/>
-      <source>FEM: CalculiX binary ccx '{}' not found. Please set the CalculiX binary ccx path in FEM preferences tab CalculiX.</source>
-      <translation>FEM: ບໍ່ພົບໄຟລ໌ ccx ຂອງ CalculiX '{}'. ກະລຸນາຕັ້ງເສັ້ນທາງໄຟລ໌ ccx ໃນແຖບການຕັ້ງຄ່າ FEM ຂອງ CalculiX.</translation>
-    </message>
-    <message>
-      <location filename="../../../femtools/ccxtools.py" line="482"/>
-      <source>FEM: CalculiX ccx '{}' output '{}' doesn't contain expected phrase '{}'. There are some problems when running the ccx binary. Check if ccx runs standalone without FreeCAD.</source>
-      <translation>FEM: ຜົນຈາກ CalculiX ccx '{}' ຄື '{}' ບໍ່ມີຂໍ້ຄວາມທີ່ຕ້ອງການ '{}'. ມີບັນຫາບາງຢ່າງໃນການເປີດໃຊ້ ccx. ກະລຸນາກວດສອບວ່າ ccx ສາມາດເຮັດວຽກເອງໄດ້ໂດຍບໍ່ຜ່ານ FreeCAD ຫຼື ບໍ່.</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_PostVisualization</name>
-    <message>
-      <location filename="../../../femguiutils/post_visualization.py" line="110"/>
-      <source>Data Visualizations</source>
-      <translation>ການສະແດງຜົນຂໍ້ມູນ</translation>
-    </message>
-    <message>
-      <location filename="../../../femguiutils/post_visualization.py" line="114"/>
-      <source>Different visualizations to show post processing data in</source>
-      <translation>ການສະແດງຜົນທີ່ແຕກຕ່າງກັນເພື່ອສະແດງຂໍ້ມູນການປະມວນຜົນຂັ້ນສຸດທ້າຍ</translation>
     </message>
   </context>
   <context>
@@ -9010,9 +8963,116 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgPost</name>
+    <name>self.sel_master</name>
     <message>
-      <location filename="../../TaskPostBoxes.cpp" line="405"/>
+      <location filename="../../../femtaskpanels/task_constraint_tie.py" line="81"/>
+      <source>Master Geometry Reference Selector</source>
+      <translation>ຕົວເລືອກອ້າງອີງເລຂາຄະນິດແມ່</translation>
+    </message>
+  </context>
+  <context>
+    <name>self.sel_slave</name>
+    <message>
+      <location filename="../../../femtaskpanels/task_constraint_tie.py" line="86"/>
+      <source>Slave Geometry Reference Selector</source>
+      <translation>ຕົວເລືອກອ້າງອີງເລຂາຄະນິດລູກ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_PostVisualizationHistogram</name>
+    <message>
+      <location filename="../../../femobjects/post_histogram.py" line="53"/>
+      <source>Create Histogram</source>
+      <translation type="unfinished">Create Histogram</translation>
+    </message>
+    <message>
+      <location filename="../../../femobjects/post_histogram.py" line="56"/>
+      <source>Create a Histogram post processing data visualization</source>
+      <translation type="unfinished">Create a Histogram post processing data visualization</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_PostVisualizationLineplot</name>
+    <message>
+      <location filename="../../../femobjects/post_lineplot.py" line="53"/>
+      <source>Create Lineplot</source>
+      <translation type="unfinished">Create Lineplot</translation>
+    </message>
+    <message>
+      <location filename="../../../femobjects/post_lineplot.py" line="56"/>
+      <source>Create a Lineplot post processing data visualization</source>
+      <translation type="unfinished">Create a Lineplot post processing data visualization</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_PostVisualizationTable</name>
+    <message>
+      <location filename="../../../femobjects/post_table.py" line="53"/>
+      <source>Create Table</source>
+      <translation type="unfinished">Create Table</translation>
+    </message>
+    <message>
+      <location filename="../../../femobjects/post_table.py" line="56"/>
+      <source>Create a Table post processing data visualization</source>
+      <translation type="unfinished">Create a Table post processing data visualization</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemToolsCcx</name>
+    <message>
+      <location filename="../../../femtools/ccxtools.py" line="423"/>
+      <source>No or wrong CalculiX binary ccx</source>
+      <translation>ບໍ່ມີ ຫຼື ໄຟລ໌ ccx ຂອງ CalculiX ບໍ່ຖືກຕ້ອງ</translation>
+    </message>
+    <message>
+      <location filename="../../../femtools/ccxtools.py" line="457"/>
+      <source>FEM: wrong ccx binary</source>
+      <translation>FEM: ໄຟລ໌ ccx ບໍ່ຖືກຕ້ອງ</translation>
+    </message>
+    <message>
+      <location filename="../../../femtools/ccxtools.py" line="470"/>
+      <source>FEM: CalculiX binary ccx '{}' not found. Please set the CalculiX binary ccx path in FEM preferences tab CalculiX.</source>
+      <translation>FEM: ບໍ່ພົບໄຟລ໌ ccx ຂອງ CalculiX '{}'. ກະລຸນາຕັ້ງເສັ້ນທາງໄຟລ໌ ccx ໃນແຖບການຕັ້ງຄ່າ FEM ຂອງ CalculiX.</translation>
+    </message>
+    <message>
+      <location filename="../../../femtools/ccxtools.py" line="482"/>
+      <source>FEM: CalculiX ccx '{}' output '{}' doesn't contain expected phrase '{}'. There are some problems when running the ccx binary. Check if ccx runs standalone without FreeCAD.</source>
+      <translation>FEM: ຜົນຈາກ CalculiX ccx '{}' ຄື '{}' ບໍ່ມີຂໍ້ຄວາມທີ່ຕ້ອງການ '{}'. ມີບັນຫາບາງຢ່າງໃນການເປີດໃຊ້ ccx. ກະລຸນາກວດສອບວ່າ ccx ສາມາດເຮັດວຽກເອງໄດ້ໂດຍບໍ່ຜ່ານ FreeCAD ຫຼື ບໍ່.</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_PostVisualization</name>
+    <message>
+      <location filename="../../../femguiutils/post_visualization.py" line="114"/>
+      <source>Data Visualizations</source>
+      <translation>ການສະແດງຜົນຂໍ້ມູນ</translation>
+    </message>
+    <message>
+      <location filename="../../../femguiutils/post_visualization.py" line="118"/>
+      <source>Different visualizations to show post processing data in</source>
+      <translation>ການສະແດງຜົນທີ່ແຕກຕ່າງກັນເພື່ອສະແດງຂໍ້ມູນການປະມວນຜົນຂັ້ນສຸດທ້າຍ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintPressure</name>
+    <message>
+      <location filename="../../TaskFemConstraintPressure.cpp" line="323"/>
+      <source>Input Error</source>
+      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintContact</name>
+    <message>
+      <location filename="../../TaskFemConstraintContact.cpp" line="645"/>
+      <source>Input Error</source>
+      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintTransform</name>
+    <message>
+      <location filename="../../TaskFemConstraintTransform.cpp" line="651"/>
       <source>Input Error</source>
       <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
     </message>
@@ -9026,9 +9086,17 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintPulley</name>
+    <name>FemGui::TaskDlgFemConstraintTemperature</name>
     <message>
-      <location filename="../../TaskFemConstraintPulley.cpp" line="231"/>
+      <location filename="../../TaskFemConstraintTemperature.cpp" line="408"/>
+      <source>Input Error</source>
+      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintRigidBody</name>
+    <message>
+      <location filename="../../TaskFemConstraintRigidBody.cpp" line="811"/>
       <source>Input Error</source>
       <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
     </message>
@@ -9042,17 +9110,33 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintFluidBoundary</name>
+    <name>FemGui::TaskDlgFemConstraintInitialTemperature</name>
     <message>
-      <location filename="../../TaskFemConstraintFluidBoundary.cpp" line="1158"/>
+      <location filename="../../TaskFemConstraintInitialTemperature.cpp" line="123"/>
       <source>Input Error</source>
       <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintTemperature</name>
+    <name>FemGui::TaskDlgFemConstraintGear</name>
     <message>
-      <location filename="../../TaskFemConstraintTemperature.cpp" line="408"/>
+      <location filename="../../TaskFemConstraintGear.cpp" line="357"/>
+      <source>Input Error</source>
+      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintPulley</name>
+    <message>
+      <location filename="../../TaskFemConstraintPulley.cpp" line="231"/>
+      <source>Input Error</source>
+      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintBearing</name>
+    <message>
+      <location filename="../../TaskFemConstraintBearing.cpp" line="394"/>
       <source>Input Error</source>
       <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
     </message>
@@ -9061,6 +9145,22 @@ Leave blank to use default Python executable</source>
     <name>FemGui::TaskDlgFemConstraintDisplacement</name>
     <message>
       <location filename="../../TaskFemConstraintDisplacement.cpp" line="634"/>
+      <source>Input Error</source>
+      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintFluidBoundary</name>
+    <message>
+      <location filename="../../TaskFemConstraintFluidBoundary.cpp" line="1158"/>
+      <source>Input Error</source>
+      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgPost</name>
+    <message>
+      <location filename="../../TaskPostBoxes.cpp" line="405"/>
       <source>Input Error</source>
       <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
     </message>
@@ -9079,65 +9179,9 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintPressure</name>
-    <message>
-      <location filename="../../TaskFemConstraintPressure.cpp" line="323"/>
-      <source>Input Error</source>
-      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
-    </message>
-  </context>
-  <context>
-    <name>FemGui::TaskDlgFemConstraintRigidBody</name>
-    <message>
-      <location filename="../../TaskFemConstraintRigidBody.cpp" line="811"/>
-      <source>Input Error</source>
-      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
-    </message>
-  </context>
-  <context>
-    <name>FemGui::TaskDlgFemConstraintTransform</name>
-    <message>
-      <location filename="../../TaskFemConstraintTransform.cpp" line="651"/>
-      <source>Input Error</source>
-      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
-    </message>
-  </context>
-  <context>
-    <name>FemGui::TaskDlgFemConstraintBearing</name>
-    <message>
-      <location filename="../../TaskFemConstraintBearing.cpp" line="394"/>
-      <source>Input Error</source>
-      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
-    </message>
-  </context>
-  <context>
-    <name>FemGui::TaskDlgFemConstraintContact</name>
-    <message>
-      <location filename="../../TaskFemConstraintContact.cpp" line="645"/>
-      <source>Input Error</source>
-      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
-    </message>
-  </context>
-  <context>
-    <name>FemGui::TaskDlgFemConstraintInitialTemperature</name>
-    <message>
-      <location filename="../../TaskFemConstraintInitialTemperature.cpp" line="123"/>
-      <source>Input Error</source>
-      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
-    </message>
-  </context>
-  <context>
     <name>FemGui::TaskDlgFemConstraintForce</name>
     <message>
       <location filename="../../TaskFemConstraintForce.cpp" line="471"/>
-      <source>Input Error</source>
-      <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
-    </message>
-  </context>
-  <context>
-    <name>FemGui::TaskDlgFemConstraintGear</name>
-    <message>
-      <location filename="../../TaskFemConstraintGear.cpp" line="357"/>
       <source>Input Error</source>
       <translation>ຂໍ້ຜິດພາດໃນການປ້ອນຂໍ້ມູນ</translation>
     </message>
