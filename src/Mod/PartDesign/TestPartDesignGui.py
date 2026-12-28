@@ -518,6 +518,27 @@ class TestFeaturePreview(unittest.TestCase):
         self.assertEqual(counter.count, 1)
         self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 20, places=3)
 
+    def testDefeaturingPreviewShowsRemovedFaces(self):
+        """Issue 23254: the preview must not need another operation with the whole shape."""
+        body = self.Pad.getParentGeoFeatureGroup()
+        box = body.newObject("PartDesign::SubtractiveBox", "Notch")
+        box.Length = box.Width = box.Height = 2
+        self.Doc.recompute()
+        names = [
+            f"Face{i}"
+            for i, face in enumerate(box.Shape.Faces, 1)
+            if face.BoundBox.DiagonalLength < 4
+        ]
+        self.assertEqual(len(names), 5)
+        defeaturing = body.newObject("PartDesign::Defeaturing", "Defeaturing")
+        defeaturing.Base = (box, names)
+        self.Doc.recompute()
+        self.assertTrue(defeaturing.isValid())
+        defeaturing.ViewObject.showPreview(True)
+        self.assertEqual(len(defeaturing.PreviewShape.Faces), len(names))
+        area = sum(box.Shape.getElement(name).Area for name in names)
+        self.assertAlmostEqual(defeaturing.PreviewShape.Area, area, places=5)
+
     def testPendingPreviewIsDroppedWhenSwitchedOff(self):
         counter = self.startCounting()
         self.Pad.Length = 20
