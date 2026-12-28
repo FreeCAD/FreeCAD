@@ -416,6 +416,24 @@ class TestArchCoveringGui(TestArchBaseGui.TestArchBaseGui):
         # accept() cleans up the panel; prevent tearDown from calling reject() again.
         self.panel = None
 
+    def test_monolithic_dimensions_on_accept(self):
+        """Accepting a Monolithic covering should save both texture repeat intervals."""
+        covering = Arch.makeCovering(self.box)
+        covering.FinishMode = "Monolithic"
+        covering.TileLength = 500.0
+        covering.TileWidth = 600.0
+        self.document.recompute()
+
+        self.panel = ArchCoveringGui.ArchCoveringTaskPanel(obj=covering)
+        self.panel.sb_length_mono.setProperty("rawValue", 1000.0)
+        self.panel.sb_width_mono.setProperty("rawValue", 2000.0)
+        self.pump_gui_events()
+        self.assertTrue(self.panel.accept())
+        self.panel = None
+
+        self.assertAlmostEqual(covering.TileLength.Value, 1000.0)
+        self.assertAlmostEqual(covering.TileWidth.Value, 2000.0)
+
     def test_preference_saving_on_accept(self):
         """Verify that accepting a creation saves the current values to user preferences."""
         self.printTestMessage("preference saving on accept...")

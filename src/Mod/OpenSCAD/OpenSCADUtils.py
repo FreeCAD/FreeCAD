@@ -198,15 +198,14 @@ def call_openscad_with_pipes(input_filename, output_filename, output_extension, 
         openscad_data = datafile.read()
         # On the command line this looks like:
         #   $ cat myfile.scad | openscad --export-format csg -o - -
-        p = subprocess.Popen([getopenscadexe(), "--export-format", "csg", "-o", "-", "-"],
+        p = subprocess.Popen([getopenscadexe(), "--export-format", output_extension, "-o", "-", "-"],
                              stdin=subprocess.PIPE,
                              stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE)
         stdoutd,stderrd = p.communicate (input = openscad_data.encode('utf8'), timeout=15)
-        stdoutd = stdoutd.decode("utf8")
         stderrd = stderrd.decode("utf8")
         if p.returncode != 0:
-            raise OpenSCADError('%s %s\n' % (stdoutd.strip(),stderrd.strip()))
+            raise OpenSCADError('%s %s\n' % (stdoutd.decode("utf8",errors="replace").strip(),stderrd.strip()))
 
         if not output_filename:
             dir1 = transfer_directory
@@ -216,7 +215,7 @@ def call_openscad_with_pipes(input_filename, output_filename, output_extension, 
             else:
                 output_filename=os.path.join(dir1,'%s.%s' % \
                     (next(tempfilenamegen),output_extension))
-        with open(output_filename,"w") as outfile:
+        with open(output_filename,"wb") as outfile:
             outfile.write(stdoutd)
             return output_filename
 

@@ -469,7 +469,7 @@ class TestDegenerateInput(unittest.TestCase):
 # Text glyph tests — uses the font bundled with FreeCAD (osifont)
 # =========================================================================
 
-_FONT_PATH = os.path.join(FreeCAD.getResourceDir(), "Mod", "TechDraw", "Resources", "fonts")
+_FONT_PATH = os.path.join(FreeCAD.getResourceDir(), "fonts")
 _FONT_FILE = "osifont-lgpl3fe.ttf"
 _FONT_AVAILABLE = os.path.isfile(os.path.join(_FONT_PATH, _FONT_FILE))
 

@@ -19,6 +19,7 @@
  *                                                                            *
  ******************************************************************************/
 
+#include <QCoreApplication>
 #include <QSignalBlocker>
 #include <algorithm>
 #include <fastsignals/signal.h>
@@ -138,8 +139,6 @@ DlgDisplayPropertiesImp::DlgDisplayPropertiesImp(QWidget* parent, Qt::WindowFlag
     d->ui.setupUi(this);
     setupConnections();
 
-    d->ui.textLabel1_3->hide();
-    d->ui.changePlot->hide();
     d->ui.buttonLineColor->setModal(false);
     d->ui.buttonPointColor->setModal(false);
 
@@ -196,13 +195,9 @@ void DlgDisplayPropertiesImp::setupFilters()
 void DlgDisplayPropertiesImp::setupConnections()
 {
     connect(d->ui.changeMode,
-            &QComboBox::textActivated,
+            qOverload<int>(&QComboBox::activated),
             this,
             &DlgDisplayPropertiesImp::onChangeModeActivated);
-    connect(d->ui.changePlot,
-            &QComboBox::textActivated,
-            this,
-            &DlgDisplayPropertiesImp::onChangePlotActivated);
     connect(d->ui.spinTransparency,
             qOverload<int>(&QSpinBox::valueChanged),
             this,
@@ -245,6 +240,7 @@ void DlgDisplayPropertiesImp::changeEvent(QEvent* e)
 {
     if (e->type() == QEvent::LanguageChange) {
         d->ui.retranslateUi(this);
+        setDisplayModes(getSelection());
     }
     QDialog::changeEvent(e);
 }
@@ -403,21 +399,17 @@ void DlgDisplayPropertiesImp::onButtonColorPlotClicked()
 /**
  * Sets the 'Display' property of all selected view providers.
  */
-void DlgDisplayPropertiesImp::onChangeModeActivated(const QString& s)
+void DlgDisplayPropertiesImp::onChangeModeActivated(int index)
 {
+    const QString mode = d->ui.changeMode->itemData(index).toString();
     Gui::WaitCursor wc;
     std::vector<Gui::ViewProvider*> Provider = getSelection();
     for (auto it : Provider) {
         if (auto* prop =
                 dynamic_cast<App::PropertyEnumeration*>(it->getPropertyByName("DisplayMode"))) {
-            prop->setValue(static_cast<const char*>(s.toUtf8()));
+            prop->setValue(static_cast<const char*>(mode.toUtf8()));
         }
     }
-}
-
-void DlgDisplayPropertiesImp::onChangePlotActivated(const QString& s)
-{
-    Base::Console().log("Plot = {}\n", s.toStdString());
 }
 
 /**
@@ -528,7 +520,10 @@ void DlgDisplayPropertiesImp::setDisplayModes(const std::vector<Gui::ViewProvide
     }
 
     d->ui.changeMode->clear();
-    d->ui.changeMode->addItems(commonModes);
+    for (const auto& mode : commonModes) {
+        d->ui.changeMode->addItem(
+            QCoreApplication::translate("DisplayModes", mode.toUtf8().constData()), mode);
+    }
     d->ui.changeMode->setDisabled(commonModes.isEmpty());
 
     // find the display mode to activate
@@ -536,7 +531,7 @@ void DlgDisplayPropertiesImp::setDisplayModes(const std::vector<Gui::ViewProvide
         if (auto* prop =
                 dynamic_cast<App::PropertyEnumeration*>(view->getPropertyByName("DisplayMode"))) {
             QString activeMode = QString::fromUtf8(prop->getValueAsString());
-            int index = d->ui.changeMode->findText(activeMode);
+            int index = d->ui.changeMode->findData(activeMode);
             if (index != -1) {
                 d->ui.changeMode->setCurrentIndex(index);
                 break;

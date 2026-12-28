@@ -64,8 +64,7 @@ public:
     void reject() override;
 
 private Q_SLOTS:
-    void onChangeModeActivated(const QString&);
-    void onChangePlotActivated(const QString&);
+    void onChangeModeActivated(int);
     void onSpinTransparencyValueChanged(int);
     void onSpinPointSizeValueChanged(int);
     void onButtonLineColorChanged();

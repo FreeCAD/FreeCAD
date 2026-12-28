@@ -566,7 +566,7 @@ def _create_objects(doc=None, font_file=None, hatch_file=None, hatch_name=None):
 
 
 def create_test_file(
-    font_file=App.getResourceDir() + "Mod/TechDraw/Resources/fonts/osifont-lgpl3fe.ttf",
+    font_file=App.getResourceDir() + "fonts/osifont-lgpl3fe.ttf",
     hatch_file=App.getResourceDir() + "Mod/TechDraw/PAT/FCPAT.pat",
     hatch_name="Horizontal5",
 ):
@@ -578,7 +578,7 @@ def create_test_file(
     Parameters
     ----------
     font_file: str, optional
-        It defaults to `App.getHomePath()+"data/Mod/TechDraw/Resources/fonts/osifont-lgpl3fe.ttf"`
+        It defaults to `App.getResourceDir() + "fonts/osifont-lgpl3fe.ttf"`
         It is the full path of a font file to be used to create a `Draft ShapeString`.
         If the file is not found, this object is not created.
 
