@@ -3,6 +3,7 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <cerrno>
 #include <filesystem>
 #include <sstream>
 
@@ -236,6 +237,35 @@ TEST(ZipWriterTest, closeReportsFailedSeek)
     writer.Stream() << "Some content";
     writer.close();
     EXPECT_TRUE(writer.isBad());
+}
+
+TEST(ZipWriterTest, staleErrnoIsNoError)
+{
+    std::stringstream stream;
+    Base::ZipWriter writer(stream);
+
+    // Left behind by an unrelated call
+    errno = EACCES;
+    writer.putNextEntry("Document.xml");
+    writer.insertText("Some content");
+    errno = ENOSPC;
+    writer.putNextEntry("Other.xml");
+    errno = 0;
+
+    EXPECT_FALSE(writer.hasErrors());
+}
+
+TEST(ZipWriterTest, missingSpaceIsAnError)
+{
+    LimitedBuffer buffer(10);
+    std::ostream stream(&buffer);
+    Base::ZipWriter writer(stream);
+
+    writer.putNextEntry("Document.xml");
+    writer.putNextEntry("Other.xml");
+
+    ASSERT_TRUE(writer.hasErrors());
+    EXPECT_EQ(writer.getErrors().size(), 1U);
 }
 
 TEST(ZipWriterTest, closeSucceedsWithEnoughSpace)
