@@ -72,3 +72,12 @@ endif()
 if(cpptrace_FOUND)
     target_compile_definitions(Base_tests_run PRIVATE FC_HAVE_CPPTRACE)
 endif()
+
+# CrashReporter_tests loads this while it is running, to have a module that wasn't there at startup.
+if(MSVC)
+    add_library(CrashReporterLateModule MODULE CrashReporterLateModule.cpp)
+    add_dependencies(Base_tests_run CrashReporterLateModule)
+    target_compile_definitions(Base_tests_run PRIVATE
+        FC_LATE_MODULE_PATH="$<TARGET_FILE:CrashReporterLateModule>"
+    )
+endif()

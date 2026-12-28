@@ -12,8 +12,13 @@
 #include <src/TempDirectory.h>
 
 #include <algorithm>
+#include <array>
 #include <cstring>  // IWYU pragma: keep
 #include <fstream>
+#include <iterator>
+#include <string>
+#include <string_view>
+#include <vector>
 
 #ifdef FC_OS_WIN32
 # ifndef WIN32_LEAN_AND_MEAN
@@ -611,6 +616,164 @@ TEST_F(CrashReporterTests, FC_REAL_CAPTURE_TEST)  // NOLINT
     EXPECT_FALSE(report.partialWrite);
 }
 
+
+#if defined(_MSC_VER) && defined(FC_HAVE_CPPTRACE)
+// These run without --gtest_catch_exceptions=0, because gtest only handles exceptions that occur on
+// its own thread. A plain Windows thread is used because std::thread is noexcept, which would end
+// the process before the crash reporter sees the crash if compiled with /EHa.
+
+using Function = void (*)();
+
+/// The name of the file that this code is in, as it appears in a crash report
+static std::string thisModule()
+{
+    std::array<char, MAX_PATH> path {};
+    GetModuleFileNameA(nullptr, path.data(), static_cast<DWORD>(path.size()));
+    return Base::FileInfo(path.data()).fileName();
+}
+
+static void installCrashReporter(const std::string& crashDir)
+{
+    SetErrorMode(SEM_NOGPFAULTERRORBOX | SEM_FAILCRITICALERRORS);
+    Base::CrashReporter::Writer::prewarm();
+    Base::CrashReporter::Writer::install(crashDir);
+    Base::CrashReporter::WindowsCrashReporter::install(crashDir);
+}
+
+static void runOnThread(LPTHREAD_START_ROUTINE start)
+{
+    if (HANDLE thread = CreateThread(nullptr, 0, start, nullptr, 0, nullptr)) {
+        WaitForSingleObject(thread, INFINITE);
+    }
+}
+
+static DWORD WINAPI crashThroughLateModule(void* /*unused*/)
+{
+    // Loaded here so that it isn't there yet when the crash reporter is installed
+    if (HMODULE lateModule = LoadLibraryA(FC_LATE_MODULE_PATH)) {
+        const auto callBack = reinterpret_cast<void (*)(Function)>(  // NOLINT
+            GetProcAddress(lateModule, "callBack")
+        );
+        callBack(&crashReporterFaultSite);
+    }
+    return 0;
+}
+
+static DWORD WINAPI callNullFunction(void* /*unused*/)
+{
+    static Function volatile nullFunction = nullptr;
+    nullFunction();
+    std::atomic_signal_fence(std::memory_order_seq_cst);  // defeat tail-call
+    return 0;
+}
+
+static std::vector<std::string> modulesOf(const Base::CrashReporter::ParsedCrashReport& report)
+{
+    std::vector<std::string> modules;
+    for (const auto& frame : report.stackFrames) {
+        if (!frame.isInline) {
+            modules.push_back(frame.modulePath);
+        }
+    }
+    return modules;
+}
+
+TEST_F(CrashReporterTests, realCrashIsFollowedThroughModuleLoadedLater)  // NOLINT
+{
+    const std::string crashDir = resolveCrashDir(tempDir);
+    const auto crash = [&crashDir] {
+        installCrashReporter(crashDir);
+        runOnThread(&crashThroughLateModule);
+    };
+    EXPECT_DEATH(crash(), "");  // NOLINT
+
+    const auto path = findSoleFcrashIn(crashDir);
+    ASSERT_FALSE(path.empty());
+    const auto modules = modulesOf(Base::CrashReporter::parse(path));
+
+    // It starts with the function that crashed, not with the crash reporter
+    ASSERT_GE(modules.size(), 4U);
+    EXPECT_EQ(modules[0], thisModule());
+    EXPECT_EQ(modules[1], Base::FileInfo(FC_LATE_MODULE_PATH).fileName());
+    // It continues on the other side of the module, all the way to the start of the thread
+    EXPECT_EQ(modules[2], thisModule());
+    EXPECT_STRCASEEQ(modules.back().c_str(), "ntdll.dll");
+    EXPECT_EQ(std::ranges::count(modules, std::string {}), 0);
+}
+
+TEST_F(CrashReporterTests, realCrashFindsCallerOfNullFunction)  // NOLINT
+{
+    const std::string crashDir = resolveCrashDir(tempDir);
+    const auto crash = [&crashDir] {
+        installCrashReporter(crashDir);
+        runOnThread(&callNullFunction);
+    };
+    EXPECT_DEATH(crash(), "");  // NOLINT
+
+    const auto path = findSoleFcrashIn(crashDir);
+    ASSERT_FALSE(path.empty());
+    const auto modules = modulesOf(Base::CrashReporter::parse(path));
+
+    ASSERT_GE(modules.size(), 2U);
+    EXPECT_EQ(modules.front(), thisModule());
+    EXPECT_STRCASEEQ(modules.back().c_str(), "ntdll.dll");
+}
+
+# ifdef _M_X64
+/// Report a crash in crashReporterFaultSite(), with this stack pointer
+static void reportCrashWithStackPointer(DWORD64 stackPointer)
+{
+    CONTEXT context {};
+    context.ContextFlags = CONTEXT_FULL;
+    context.Rip = reinterpret_cast<DWORD64>(&crashReporterFaultSite);  // NOLINT
+    context.Rsp = stackPointer;
+    EXCEPTION_RECORD record {};
+    record.ExceptionCode = EXCEPTION_ACCESS_VIOLATION;
+    EXCEPTION_POINTERS pointers {&record, &context};
+    Base::CrashReporter::Writer::handleException(&pointers);
+}
+
+// A damaged stack can hold anything, including the user's data. None of it may be recorded.
+TEST_F(CrashReporterTests, dataOnStackIsNotRecorded)  // NOLINT
+{
+    constexpr double coordinate = 104.2333786769256;
+    const std::string crashDir = resolveCrashDir(tempDir);
+    const auto crash = [&crashDir] {
+        installCrashReporter(crashDir);
+        alignas(16) std::array<double, 512> data {};
+        data.fill(coordinate);
+        reportCrashWithStackPointer(reinterpret_cast<DWORD64>(data.data()));  // NOLINT
+        std::_Exit(3);
+    };
+    EXPECT_EXIT(crash(), testing::ExitedWithCode(3), "");  // NOLINT
+
+    const auto path = findSoleFcrashIn(crashDir);
+    ASSERT_FALSE(path.empty());
+    EXPECT_EQ(modulesOf(Base::CrashReporter::parse(path)), std::vector {thisModule()});
+
+    std::ifstream file(path, std::ios::binary);
+    const std::string content {std::istreambuf_iterator<char>(file), {}};
+    const std::string_view bytes {reinterpret_cast<const char*>(&coordinate), 8};  // NOLINT
+    // Without the lowest byte, which changes if this is mistaken for a return address
+    EXPECT_EQ(content.find(bytes.substr(1)), std::string::npos);
+}
+
+TEST_F(CrashReporterTests, invalidStackPointerStillGivesReport)  // NOLINT
+{
+    const std::string crashDir = resolveCrashDir(tempDir);
+    const auto crash = [&crashDir] {
+        installCrashReporter(crashDir);
+        reportCrashWithStackPointer(0x10);
+        std::_Exit(3);
+    };
+    EXPECT_EXIT(crash(), testing::ExitedWithCode(3), "");  // NOLINT
+
+    const auto path = findSoleFcrashIn(crashDir);
+    ASSERT_FALSE(path.empty());
+    EXPECT_EQ(modulesOf(Base::CrashReporter::parse(path)), std::vector {thisModule()});
+}
+# endif
+#endif
 
 /* This test is always disabled in CI runs: to run it, use a direct manual call:
    Base_tests_run.exe --gtest_also_run_disabled_tests \
