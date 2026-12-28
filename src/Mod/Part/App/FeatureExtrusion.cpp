@@ -366,7 +366,7 @@ void Extrusion::extrudeShape(TopoShape& result, const TopoShape& source, const E
             0,
             &sourceName,
             OpCodes::Extrude
-        ); // TODO: use proper information
+        );  // TODO: use proper information
         if (drafts.empty()) {
             throw Standard_Failure("Drafting shape failed");
         }
