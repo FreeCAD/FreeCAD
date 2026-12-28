@@ -108,12 +108,16 @@ class PropertyContainer(Persistence):
             If the text start with '-' or the integer value is negative, then the status is cleared.
         """
 
-    def getPropertyStatus(self, name: str = "", /) -> list:
+    def getPropertyStatus(self, name: str = "", format: Literal['str', 'old', 'int'] = 'old', /) -> list:
         """
         Get property status.
 
         name : str
             Property name. If empty, returns a list of supported text names of the status.
+
+        format : 'str'|'int'|'old'
+            Output properties as a list of string names, integers, or the legacy mixed list.
+            if not present, use legacy format.
         """
 
     def getDocumentationOfProperty(self, name: str, /) -> str:

@@ -331,9 +331,13 @@ PyObject* PropertyContainerPy::setPropertyStatus(PyObject* args)
 PyObject* PropertyContainerPy::getPropertyStatus(PyObject* args)
 {
     const char* name = "";
-    if (!PyArg_ParseTuple(args, "|s", &name)) {
+    const char* want = "old";
+    if (!PyArg_ParseTuple(args, "|ss", &name, &want)) {
         return nullptr;
     }
+
+    bool wantstr = strstr(want, "str") != nullptr;
+    bool wantold = strstr(want, "old") != nullptr;
 
     Py::List ret;
     const auto& statusMap = getStatusMap();
@@ -360,14 +364,16 @@ PyObject* PropertyContainerPy::getPropertyStatus(PyObject* args)
                 continue;
             }
             bool found = false;
-            for (auto& v : statusMap) {
-                if (v.second == static_cast<int>(i)) {
-                    ret.append(Py::String(v.first.c_str()));
-                    found = true;
-                    break;
+            if ((wantold && i>0 && i<Property::UserEdit) || wantstr) {
+                for (auto& v : statusMap) {
+                    if (v.second == static_cast<int>(i)) {
+                        ret.append(Py::String(v.first.c_str()));
+                        found = true;
+                        break;
+                    }
                 }
             }
-            if (!found) {
+            if (!found && (i>0 || !wantold)) {
                 ret.append(Py::Long(static_cast<long>(i)));
             }
         }
