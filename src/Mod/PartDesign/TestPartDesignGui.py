@@ -617,6 +617,48 @@ class TestFeaturePreview(unittest.TestCase):
         window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(True)
         self.assertAlmostEqual(box.Shape.BoundBox.ZLength, 20, places=3)
 
+    def checkNewFeatureIsNotPainted(self, command, item=0, select=None):
+        """Issue 23505: the views must not be painted until the panel has hidden the result."""
+        body = self.Pad.getParentGeoFeatureGroup()
+        FreeCADGui.activeView().setActiveObject("pdbody", body)
+        FreeCADGui.updateGui()
+        view = FreeCADGui.getMainWindow().centralWidget().activeSubWindow().widget()
+        existing = self.Doc.Objects
+        states = []
+
+        class Observer:
+            def slotCreatedObject(self, obj):
+                states.append(view.updatesEnabled())
+
+            def slotChangedObject(self, obj, prop):
+                if prop == "Shape" and obj not in existing and obj.ViewObject.Visibility:
+                    states.append(view.updatesEnabled())
+
+        observer = Observer()
+        FreeCAD.addDocumentObserver(observer)
+        self.addCleanup(FreeCAD.removeDocumentObserver, observer)
+        FreeCADGui.Selection.clearSelection()
+        if select:
+            FreeCADGui.Selection.addSelection(select)
+        FreeCADGui.runCommand(command, item)
+        self.assertTrue(states)
+        self.assertFalse(any(states))
+        self.assertTrue(view.updatesEnabled())
+        self.assertFalse(body.Tip.ViewObject.Visibility)
+
+    def testNewPadIsNotShownBeforePreview(self):
+        body = self.Pad.getParentGeoFeatureGroup()
+        sketch = body.newObject("Sketcher::SketchObject", "Second")
+        sketch.addGeometry(Part.Circle(FreeCAD.Vector(), FreeCAD.Vector(0, 0, 1), 7), False)
+        self.Doc.recompute()
+        self.checkNewFeatureIsNotPainted("PartDesign_Pad", select=sketch)
+
+    def testNewPrimitiveIsNotShownBeforePreview(self):
+        self.checkNewFeatureIsNotPainted("PartDesign_CompPrimitiveAdditive")
+
+    def testNewPatternIsNotShownBeforePreview(self):
+        self.checkNewFeatureIsNotPainted("PartDesign_PolarPattern", select=self.Pad)
+
     def makePattern(self, inMultiTransform):
         body = self.Pad.getParentGeoFeatureGroup()
         sketch = body.newObject("Sketcher::SketchObject", "Small")

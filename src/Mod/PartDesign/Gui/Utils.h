@@ -24,6 +24,11 @@
 
 #pragma once
 
+#include <vector>
+
+#include <QPointer>
+#include <QWidget>
+
 /** \file PartDesign/Gui/Utils.h
  *  This file contains some utility function used over PartDesignGui module
  */
@@ -47,6 +52,20 @@ class SketchObject;
 
 namespace PartDesignGui
 {
+
+/// Keeps what the 3D views of a document show during the lifetime of an object of this class.
+/// A long recompute handles events, which includes painting.
+class ViewUpdateBlocker
+{
+public:
+    explicit ViewUpdateBlocker(const App::Document* document);
+    ~ViewUpdateBlocker();
+    ViewUpdateBlocker(const ViewUpdateBlocker&) = delete;
+    ViewUpdateBlocker& operator=(const ViewUpdateBlocker&) = delete;
+
+private:
+    std::vector<QPointer<QWidget>> views;
+};
 
 /// Activate edit mode of the given object
 bool setEdit(App::DocumentObject* obj, PartDesign::Body* body = nullptr);

@@ -122,6 +122,8 @@ void CmdPrimtiveCompAdditive::activated(int iMsg)
 
     auto FeatName(getUniqueObjectName(shapeType.c_str(), pcActiveBody));
 
+    PartDesignGui::ViewUpdateBlocker blocker(pcActiveBody->getDocument());
+
     FCMD_OBJ_DOC_CMD(
         pcActiveBody,
         "addObject('PartDesign::Additive" << shapeType << "','" << FeatName << "')"
@@ -314,6 +316,8 @@ void CmdPrimtiveCompSubtractive::activated(int iMsg)
 
     auto shapeType(primitiveIntToName(iMsg));
     auto FeatName(getUniqueObjectName(shapeType, pcActiveBody));
+
+    PartDesignGui::ViewUpdateBlocker blocker(pcActiveBody->getDocument());
 
     openCommand(std::string("Make subtractive ") + shapeType);
     FCMD_OBJ_CMD(
