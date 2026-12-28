@@ -119,7 +119,7 @@ class DraftSVGImportRegression(test_base.DraftTestCaseDoc):
             '<g transform="translate(15,25)">'
             '<ellipse ry="5"/>'
             '<ellipse rx="5"/>'
-            '<ellipse/>'
+            "<ellipse/>"
             '<ellipse rx="0" ry="5"/>'
             '<ellipse rx="5" ry="-2"/>'
             "</g>"
