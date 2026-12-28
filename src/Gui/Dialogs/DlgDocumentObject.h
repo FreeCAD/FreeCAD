@@ -136,7 +136,7 @@ private:
     QPointer<Gui::MDIView> savedActiveView;
     std::vector<App::SubObjectT> savedSelections;
 
-    bool filterOwner;
+    bool filterOwner = false;
     QBrush bgBrush;
 };
 

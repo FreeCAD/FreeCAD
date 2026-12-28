@@ -485,6 +485,87 @@ class TestSubShapeBinder(unittest.TestCase):
 
         self.assertEqual(packed_color, color)
 
+    def updatePropertyView(self):
+        """Wait for the timer that updates the property view after a selection change."""
+        loop = QtCore.QEventLoop()
+        QtCore.QTimer.singleShot(300, loop.quit)
+        loop.exec_()
+
+    def closeSupportDialog(self, dialog):
+        """Close the link dialog and the property editor that owns it."""
+        dialog.close()
+        # Without a selection the property view destroys the editor and its dialog.
+        # A dialog that is only hidden would be found by tests looking for tree widgets.
+        FreeCADGui.Selection.clearSelection()
+        self.updatePropertyView()
+
+    def openSupportDialog(self, binder):
+        """Open the link dialog of the Support property through the property editor."""
+
+        def findSupport(model, parent):
+            for row in range(model.rowCount(parent)):
+                index = model.index(row, 0, parent)
+                if index.data() == "Support":
+                    return model.index(row, 1, parent)
+                found = findSupport(model, index)
+                if found is not None:
+                    return found
+            return None
+
+        def isDialog(widget):
+            return widget.metaObject().className() == "Gui::Dialog::DlgPropertyLink"
+
+        # Support is read-only by default to discourage editing it here
+        binder.setEditorMode("Support", 0)
+        FreeCADGui.Selection.clearSelection()
+        FreeCADGui.Selection.addSelection(binder)
+        self.updatePropertyView()
+
+        for view in FreeCADGui.getMainWindow().findChildren(QtGui.QTreeView):
+            if view.metaObject().className() != "Gui::PropertyEditor::PropertyEditor":
+                continue
+            index = findSupport(view.model(), QtCore.QModelIndex())
+            if index is None:
+                continue
+            view.edit(index)
+            for button in view.findChildren(QtGui.QPushButton):
+                button.click()
+            dialogs = [w for w in view.findChildren(QtGui.QDialog) if isDialog(w)]
+            if dialogs:
+                return dialogs[0]
+        self.fail("The link dialog of the Support property could not be opened")
+
+    def testSupportDialogRejectsCyclicReference(self):
+        """
+        The link dialog must not accept the binder itself or a container of it, because
+        that makes the binder depend on itself. See issue #35144.
+        """
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        body2 = self.Doc.addObject("PartDesign::Body", "Body001")
+        binder = body2.newObject("PartDesign::SubShapeBinder", "Binder")
+        self.Doc.recompute()
+        binder.Support = [(body, ("Box.Face2",))]
+        self.Doc.recompute()
+
+        dialog = self.openSupportDialog(binder)
+        try:
+            doc = self.Doc.Name
+            # Binding the binder to its own face via the body that contains it (the binder)
+            # should be ignored
+            FreeCADGui.Selection.addSelection(doc, body2.Name, binder.Name + ".Face1")
+            # Binding the binder to its own face should be ignored
+            FreeCADGui.Selection.addSelection(doc, binder.Name, "Face1")
+            # A valid reference must still be accepted
+            FreeCADGui.Selection.addSelection(doc, body.Name, box.Name + ".Face3")
+            dialog.accept()
+        finally:
+            self.closeSupportDialog(dialog)
+        self.Doc.recompute()
+
+        self.assertEqual(binder.Support, [(body, ("Box.Face2", "Box.Face3"))])
+        self.assertNotIn("Touched", binder.State)
+
 
 class TestDatumPlane(unittest.TestCase):
     def setUp(self):
