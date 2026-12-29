@@ -47,9 +47,12 @@ constexpr std::size_t defDenominator {8};
 
 using namespace Base::UnitsConvData;
 
-// NOLINTBEGIN
-// clang-format off
-inline const UnitsSchemaSpec s0
+inline const UnitsSchemasDataPack& getUnitSchemasDataPack()
+{
+    static const UnitsSchemasDataPack unitSchemasDataPack = [] {
+        // NOLINTBEGIN
+        // clang-format off
+        UnitsSchemaSpec s0
 { 6, "MmMin", "mm" , false, false , QT_TRANSLATE_NOOP("UnitsApi", "Metric small parts & CNC (mm, mm/min)"), false,
     {
         { "Length",   {{ 0 , "mm"     , 1.0        }}},
@@ -58,7 +61,7 @@ inline const UnitsSchemaSpec s0
     }
 };
 
-inline const UnitsSchemaSpec s1
+        UnitsSchemaSpec s1
 { 9, "MeterDecimal", "m", false, false, QT_TRANSLATE_NOOP("UnitsApi", "Meter decimal (m, m², m³)"), false,
     {
         { "Length",             {{ 0 , "m"    , 1e3 }}},
@@ -73,7 +76,7 @@ inline const UnitsSchemaSpec s1
     }
 };
 
-inline const UnitsSchemaSpec s2
+        UnitsSchemaSpec s2
 { 3, "ImperialDecimal", "in", false, false, QT_TRANSLATE_NOOP("UnitsApi", "Imperial decimal (in, lb)"), false,
     {
         { "Length",       {{ 0 , "in"      , in                }}},
@@ -90,7 +93,7 @@ inline const UnitsSchemaSpec s2
     }
 };
 
-inline const UnitsSchemaSpec s3
+        UnitsSchemaSpec s3
 { 0, "Internal", "mm", false, false, QT_TRANSLATE_NOOP("UnitsApi", "Standard (mm, kg, s, °)"), true,
     {
         { "Length", {
@@ -351,7 +354,7 @@ inline const UnitsSchemaSpec s3
     }
 };
 
-inline const UnitsSchemaSpec s4
+        UnitsSchemaSpec s4
 { 1, "MKS", "m", false, false, QT_TRANSLATE_NOOP("UnitsApi", "MKS (m, kg, s, °)") , false,
     {
         { "Length", {
@@ -590,7 +593,7 @@ inline const UnitsSchemaSpec s4
     }
 };
 
-inline const UnitsSchemaSpec s5
+        UnitsSchemaSpec s5
 { 4, "Centimeter", "cm", false, false, QT_TRANSLATE_NOOP("UnitsApi", "Building Euro (cm, m², m³)") , false,
     {
         { "Length", {
@@ -623,7 +626,7 @@ inline const UnitsSchemaSpec s5
     }
 };
 
-inline const UnitsSchemaSpec s6
+        UnitsSchemaSpec s6
 { 8, "FEM", "mm", false , false , QT_TRANSLATE_NOOP("UnitsApi", "FEM (mm, N, s)"), false,
     {
         { "Length", {
@@ -775,7 +778,7 @@ inline const UnitsSchemaSpec s6
     }
 };
 
-inline const UnitsSchemaSpec s7
+        UnitsSchemaSpec s7
 { 2, "Imperial", "in", false, false, QT_TRANSLATE_NOOP("UnitsApi", "US customary (in, lb)"), false,
     {
         { "Length", {
@@ -822,7 +825,7 @@ inline const UnitsSchemaSpec s7
     }
 };
 
-inline const UnitsSchemaSpec s8
+        UnitsSchemaSpec s8
 { 5, "ImperialBuilding", "ft", true, false , QT_TRANSLATE_NOOP("UnitsApi", "Building US (ft-in, sqft, cft)"), false,
     {
         { "Length"   , {{ 0   , "toFractional"    , 0              }}},  // <== !
@@ -835,7 +838,7 @@ inline const UnitsSchemaSpec s8
     }
 };
 
-inline const UnitsSchemaSpec s9
+        UnitsSchemaSpec s9
 { 7, "ImperialCivil", "ft", false, true, QT_TRANSLATE_NOOP("UnitsApi", "Imperial for Civil Eng (ft, lb, mph)"), false,
     {
         { "Length"   , {{ 0   , "ft"    , ft                       }}},
@@ -852,9 +855,24 @@ inline const UnitsSchemaSpec s9
     }
 };
 
-// clang-format on
-// NOLINTEND
-inline const std::vector schemaSpecs {s3, s4, s5, s6, s7, s8, s9, s0, s1, s2};
+        // clang-format on
+        // NOLINTEND
+        std::vector<UnitsSchemaSpec> schemaSpecs;
+        schemaSpecs.reserve(10);
+        schemaSpecs.push_back(std::move(s3));
+        schemaSpecs.push_back(std::move(s4));
+        schemaSpecs.push_back(std::move(s5));
+        schemaSpecs.push_back(std::move(s6));
+        schemaSpecs.push_back(std::move(s7));
+        schemaSpecs.push_back(std::move(s8));
+        schemaSpecs.push_back(std::move(s9));
+        schemaSpecs.push_back(std::move(s0));
+        schemaSpecs.push_back(std::move(s1));
+        schemaSpecs.push_back(std::move(s2));
+        return UnitsSchemasDataPack {std::move(schemaSpecs), defDecimals, defDenominator};
+    }();
+    return unitSchemasDataPack;
+}
 
 /**
  * Special functions
@@ -953,26 +971,6 @@ inline std::string toDms(const double value)
 /**
  * Special functions caller
  */
-
-// clang-format off
-inline const std::map<std::string, std::function<std::string(double, std::size_t, std::size_t, double&, std::string&)>> specials
-{
-    {
-        { "toDMS"        , [](const double val, [[maybe_unused]] const std::size_t precision, [[maybe_unused]] const std::size_t denominator,
-                              double& factor, std::string& unitString) {
-            factor = 1.0;
-            unitString = "deg";
-            return toDms(val);
-        }},
-        { "toFractional" , [](const double val, [[maybe_unused]] const std::size_t precision, const std::size_t denominator,
-                              double& factor, std::string& unitString) {
-            factor = 25.4;
-            unitString = "in";
-            return toFractional(val, denominator);
-        }}
-    }
-};  // clang-format on
-
 inline std::string runSpecial(
     const std::string& name,
     const double value,
@@ -982,16 +980,29 @@ inline std::string runSpecial(
     std::string& unitString
 )
 {
+    // clang-format off
+    static const std::map<std::string, std::function<std::string(double, std::size_t, std::size_t, double&, std::string&)>> specials
+    {
+        {
+            { "toDMS"        , [](const double val, [[maybe_unused]] const std::size_t precision, [[maybe_unused]] const std::size_t denominator,
+                                  double& factor, std::string& unitString) {
+                factor = 1.0;
+                unitString = "deg";
+                return toDms(val);
+            }},
+            { "toFractional" , [](const double val, [[maybe_unused]] const std::size_t precision, const std::size_t denominator,
+                                  double& factor, std::string& unitString) {
+                factor = 25.4;
+                unitString = "in";
+                return toFractional(val, denominator);
+            }}
+        }
+    };  // clang-format on
+
     return specials.contains(name)
         ? specials.at(name)(value, precision, denominator, factor, unitString)
         : "";
 }
-
-
-/**
- * Build data pack
- */
-inline const UnitsSchemasDataPack unitSchemasDataPack {schemaSpecs, defDecimals, defDenominator};
 
 
 }  // namespace Base::UnitsSchemasData

@@ -263,7 +263,7 @@ void testFindSubShapesForSourceWithTypeAndIndex(
     QT_WARNING_PUSH
     QT_WARNING_DISABLE_MSVC(4834)  // Discarding a [[nodiscard]], which we are about to do...
     // We check that the IndexedName is one of the keys...
-    EXPECT_NO_THROW(elementStdMap.at(indexedName));
+    EXPECT_NO_THROW((void)elementStdMap.at(indexedName));
     // ... that the element name is in the MappedName...
     EXPECT_NE(mappedName.find(shapeName.c_str()), -1);
     EXPECT_EQ(mappedName.toString().back(), shapeTypePrefix);
@@ -289,7 +289,7 @@ void testFindSubShapesForSourceWithType(
     // ... we also check that we don't find shapes that don't exist and therefore don't
     // have either an IndexedName or a MappedName
     IndexedName fakeIndexedName {shapeTypeStr.c_str(), (int)source.countSubElements(shapeType) + 1};
-    EXPECT_THROW(elementStdMap.at(fakeIndexedName), std::out_of_range);
+    EXPECT_THROW((void)elementStdMap.at(fakeIndexedName), std::out_of_range);
     QT_WARNING_POP
 }
 
