@@ -22,6 +22,7 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <QtGlobal>
 #include <Inventor/draggers/SoTrackballDragger.h>
 #include <Inventor/manips/SoTransformerManip.h>
 #include <Inventor/nodes/SoAntiSquish.h>
@@ -204,6 +205,6 @@ const char* ViewProviderMeshTransformDemolding::getDefaultDisplayMode() const
 std::vector<std::string> ViewProviderMeshTransformDemolding::getDisplayModes() const
 {
     std::vector<std::string> StrList = ViewProviderMesh::getDisplayModes();
-    StrList.emplace_back("Demold");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Demold"));
     return StrList;
 }

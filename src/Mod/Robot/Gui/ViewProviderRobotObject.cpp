@@ -142,9 +142,9 @@ void ViewProviderRobotObject::setDisplayMode(const char* ModeName)
 std::vector<std::string> ViewProviderRobotObject::getDisplayModes() const
 {
     std::vector<std::string> StrList;
-    StrList.emplace_back("VRML");
-    StrList.emplace_back("Simple");
-    StrList.emplace_back("Off");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "VRML"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Simple"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Off"));
     return StrList;
 }
 

@@ -475,7 +475,7 @@ std::vector<std::string> ViewProviderInspection::getDisplayModes() const
 {
     // add modes
     std::vector<std::string> StrList;
-    StrList.emplace_back("Visual Inspection");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Visual Inspection"));
     return StrList;
 }
 

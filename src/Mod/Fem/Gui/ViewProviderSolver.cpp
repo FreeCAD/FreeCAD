@@ -49,7 +49,7 @@ ViewProviderSolver::~ViewProviderSolver() = default;
 
 std::vector<std::string> ViewProviderSolver::getDisplayModes() const
 {
-    return {"Solver"};
+    return {QT_TRANSLATE_NOOP("DisplayModes", "Solver")};
 }
 
 bool ViewProviderSolver::onDelete(const std::vector<std::string>&)
