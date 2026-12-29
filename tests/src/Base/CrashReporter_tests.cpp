@@ -772,6 +772,43 @@ TEST_F(CrashReporterTests, invalidStackPointerStillGivesReport)  // NOLINT
     ASSERT_FALSE(path.empty());
     EXPECT_EQ(modulesOf(Base::CrashReporter::parse(path)), std::vector {thisModule()});
 }
+
+/// Report a crash in this function, with a frame pointer that points outside of the stack
+FC_NOINLINE static void reportCrashWithBadFramePointer(std::size_t size)
+{
+    // Something that looks like a return address, wherever it is read from. Modules are at higher
+    // addresses than stacks, so this doesn't look like going back down the stack.
+    static std::array<DWORD64, 512> notTheStack;
+    notTheStack.fill(reinterpret_cast<DWORD64>(&crashReporterFaultSite) + 1);  // NOLINT
+
+    // A function that uses alloca() needs a frame pointer to find its caller
+    auto* volatile data = static_cast<char*>(_alloca(size));
+    data[0] = 0;
+
+    CONTEXT context {};
+    RtlCaptureContext(&context);
+    ASSERT_GT(reinterpret_cast<DWORD64>(notTheStack.data()), context.Rsp);          // NOLINT
+    context.Rbp = reinterpret_cast<DWORD64>(&notTheStack[notTheStack.size() / 2]);  // NOLINT
+    EXCEPTION_RECORD record {};
+    record.ExceptionCode = EXCEPTION_ACCESS_VIOLATION;
+    EXCEPTION_POINTERS pointers {&record, &context};
+    Base::CrashReporter::Writer::handleException(&pointers);
+}
+
+TEST_F(CrashReporterTests, callerFoundOutsideOfStackIsNotRecorded)  // NOLINT
+{
+    const std::string crashDir = resolveCrashDir(tempDir);
+    const auto crash = [&crashDir] {
+        installCrashReporter(crashDir);
+        reportCrashWithBadFramePointer(64);
+        std::_Exit(3);
+    };
+    EXPECT_EXIT(crash(), testing::ExitedWithCode(3), "");  // NOLINT
+
+    const auto path = findSoleFcrashIn(crashDir);
+    ASSERT_FALSE(path.empty());
+    EXPECT_EQ(modulesOf(Base::CrashReporter::parse(path)), std::vector {thisModule()});
+}
 # endif
 #endif
 

@@ -374,6 +374,14 @@ std::size_t walkStack(CONTEXT& context, cpptrace::frame_ptr* addresses) noexcept
     // the part that was already found.
     __try {
         for (std::uint32_t depth = 0; depth < MaxFrames; ++depth) {
+            const DWORD64 previousStackPointer = stackPointer(context);
+            const bool isOnStack = previousStackPointer >= stackLow
+                && previousStackPointer <= stackHigh - sizeof(DWORD64);
+            // The place of the crash doesn't depend on the stack, but all of its callers do
+            if (!isOnStack && depth > 0) {
+                break;
+            }
+
             const DWORD64 pc = programCounter(context);
             // A return address is that of the instruction after the call, which might even belong
             // to the next function
@@ -385,9 +393,7 @@ std::size_t walkStack(CONTEXT& context, cpptrace::frame_ptr* addresses) noexcept
                 ++count;
             }
 
-            const DWORD64 previousStackPointer = stackPointer(context);
-            if (previousStackPointer < stackLow
-                || previousStackPointer > stackHigh - sizeof(DWORD64)) {
+            if (!isOnStack) {
                 break;
             }
 
