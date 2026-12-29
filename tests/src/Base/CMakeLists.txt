@@ -9,6 +9,7 @@ add_executable(Base_tests_run
         Console.cpp
         CoordinateSystem.cpp
         CrashReporter_tests.cpp
+        CrashReporterModules_tests.cpp
         DualNumber.cpp
         DualQuaternion.cpp
         Exception.cpp

@@ -22,6 +22,7 @@
 #include "Reader.h"
 #include "Format.h"
 #include "FaultCodes.h"
+#include "ModuleFile.h"
 
 #include <Base/Version.h>
 
@@ -29,12 +30,15 @@
 #include <array>
 #include <chrono>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>  // IWYU pragma: keep
 #include <iterator>
+#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 #include "Base/Stream.h"
 
@@ -71,6 +75,95 @@ std::optional<std::string> extractStringFromTable(std::span<const char> stringTa
     }
 
     return std::string {stringTable.data() + offset + sizeof(std::uint16_t), length};
+}
+
+/**
+ * Determine where a module was loaded.
+ *
+ * What a frame's `moduleOffset` is relative to depends on how it was captured. On Windows, and in a
+ * signal-safe capture, it is relative to the address the module was linked for, and otherwise it is
+ * relative to the start of the module.
+ */
+std::uint64_t moduleLoadAddress(const Header& header, const Frame& frame, std::uint64_t preferredBase)
+{
+    const std::uint64_t relocation = frame.rawAddress - frame.moduleOffset;
+    const bool offsetIncludesPreferredBase = header.osID == OS::Windows
+        || hasFlag(header.flags, Flags::CaptureWasSignalSafe);
+    return offsetIncludesPreferredBase ? relocation + preferredBase : relocation;
+}
+
+/// Get the current mount point, if FreeCAD is running from an AppImage
+std::string appImageMountPoint()
+{
+    // NOLINTNEXTLINE(concurrency-mt-unsafe)
+    const char* appDir = std::getenv("APPDIR");
+    return appDir ? appDir : "";
+}
+
+/**
+ * Identify the modules in a stack from the files they were loaded from.
+ *
+ * Only call this if the running build of FreeCAD is the one that crashed: that is not checked here.
+ * A module is skipped if its file is missing, has changed since the crash, or doesn't fit the
+ * stack. An AppImage is mounted somewhere else on every launch, so for a module inside one, the
+ * recorded mount point is replaced by the current one.
+ */
+std::vector<ParsedModule> identifyModules(
+    const Header& header,
+    const std::vector<Frame>& frames,
+    std::span<const char> stringTable
+)
+{
+    std::map<std::string, std::vector<Frame>> framesByModule;
+    std::vector<std::string> paths;  // In stack order
+    for (const auto& frame : frames) {
+        const auto path = extractStringFromTable(stringTable, frame.moduleStringOffset);
+        if (!path || path->empty() || frame.moduleOffset == 0) {
+            continue;
+        }
+        auto& moduleFrames = framesByModule[*path];
+        if (moduleFrames.empty()) {
+            paths.push_back(*path);
+        }
+        moduleFrames.push_back(frame);
+    }
+
+    const auto crashTime = std::chrono::system_clock::time_point {
+        std::chrono::seconds {header.timestamp}
+    };
+    const std::string mountPoint = appImageMountPoint();
+
+    std::vector<ParsedModule> modules;
+    for (const auto& recordedPath : paths) {
+        const std::string path = relocateAppImagePath(recordedPath, mountPoint);
+        if (moduleFileChangedSince(path, crashTime)) {
+            continue;
+        }
+        const auto file = readModuleFile(path, header.architectureID);
+        if (!file) {
+            continue;
+        }
+
+        const auto& moduleFrames = framesByModule[recordedPath];
+        const auto loadAddress = moduleLoadAddress(header, moduleFrames.front(), file->preferredBase);
+        const auto isConsistent = [&](const Frame& frame) {
+            return moduleLoadAddress(header, frame, file->preferredBase) == loadAddress
+                && frame.rawAddress >= loadAddress && frame.rawAddress - loadAddress < file->size;
+        };
+        constexpr std::uint64_t smallestPageSize = 4096;
+        if (loadAddress % smallestPageSize != 0 || !std::ranges::all_of(moduleFrames, isConsistent)) {
+            continue;
+        }
+
+        ParsedModule module;
+        module.name = Base::FileInfo(recordedPath).fileName();  // Never the full path: may be PII
+        module.loadAddress = loadAddress;
+        module.size = file->size;
+        module.debugID = file->debugID;
+        module.codeID = file->codeID;
+        modules.push_back(std::move(module));
+    }
+    return modules;
 }
 
 #ifdef FC_HAVE_CPPTRACE
@@ -216,10 +309,22 @@ ParsedCrashReport Base::CrashReporter::parse(const std::string& pathToRawReportF
         throw BadFormatError("Frame count doesn't fit in available storage");
     }
 
-#if defined(FC_HAVE_CPPTRACE)
     // Check to see if the current running version is the same as the one in the fcrash file:
     const auto hash = FCVersionInfo::RepositoryHash();
-    const bool doSymbolication = !hash.empty() && parsedReport.buildID == hash;
+    const bool isSameBuild = !hash.empty() && parsedReport.buildID == hash;
+
+    if (isSameBuild) {
+        std::vector<Frame> rawFrames(header.frameCount);
+        std::memcpy(
+            rawFrames.data(),
+            buffer.data() + header.frameTableOffset,
+            header.frameCount * sizeof(Frame)
+        );
+        parsedReport.modules = identifyModules(header, rawFrames, stringTable);
+    }
+
+#if defined(FC_HAVE_CPPTRACE)
+    const bool doSymbolication = isSameBuild;
 #else
     constexpr bool doSymbolication = false;
 #endif

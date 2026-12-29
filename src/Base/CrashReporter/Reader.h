@@ -51,6 +51,33 @@ struct ParsedFrame
     bool isInline {false};
 };
 
+/**
+ * An executable or shared library from the stack.
+ *
+ * This is everything that's needed to look up a frame's `rawAddress` in debug symbols that are
+ * stored somewhere else (e.g. on a symbol server).
+ */
+struct ParsedModule
+{
+    std::string name {};  // Filename only, the same as ParsedFrame::modulePath: no PII
+
+    /// The address of the start of the module in the process that crashed
+    std::uint64_t loadAddress = 0;
+
+    /// The size of the module in memory
+    std::uint64_t size = 0;
+
+    /// Uniquely identifies this build of the module and its debug symbols, if the linker stored an
+    /// ID in it. All are lowercase hexadecimal:
+    ///   Windows: the PDB GUID and age, "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx-a"
+    ///   Linux: the GNU build ID (usually 40 digits)
+    ///   macOS: the Mach-O UUID, "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    std::optional<std::string> debugID {};
+
+    /// Windows only: the timestamp and size used to look up the module itself on a symbol server
+    std::optional<std::string> codeID {};
+};
+
 struct ParsedCrashReport
 {
     std::string pathToRawReportFile {};
@@ -85,6 +112,12 @@ struct ParsedCrashReport
 
     bool symbolicated = false;
     std::vector<ParsedFrame> stackFrames {};
+
+    /// The modules in the stack that could be identified. This information isn't in the crash
+    /// report file: to keep the crash handler simple it is read from the modules' own files when
+    /// the report is parsed. A module is left out if that can't be done reliably, for example
+    /// because FreeCAD or the module was updated after the crash.
+    std::vector<ParsedModule> modules {};
 };
 
 /**
