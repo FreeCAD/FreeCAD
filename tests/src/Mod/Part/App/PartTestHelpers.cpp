@@ -207,8 +207,9 @@ testing::AssertionResult elementsMatch(const TopoShape& shape, const std::vector
 }
 
 /**
- * Checks that all input names can be matched to any number of names in the shape's element map.  Map can contain additional names.
- * This is necessary because sections in V2 names may sort linked names differently from iteration to iteration
+ * Checks that all input names can be matched to any number of names in the shape's element map. Map
+ * can contain additional names. This is necessary because sections in V2 names may sort linked
+ * names differently from iteration to iteration
  * @param shape The Shape
  * @param names The Names
  * @return A test result, suitable for display by the gtest framework
@@ -222,7 +223,8 @@ testing::AssertionResult allElementsSimilar(const TopoShape& shape, const std::v
                 return testing::AssertionFailure();
             }
         }
-    } else {
+    }
+    else {
         return testing::AssertionFailure();
     }
     return testing::AssertionSuccess();

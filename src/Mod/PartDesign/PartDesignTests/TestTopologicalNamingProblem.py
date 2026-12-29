@@ -1231,7 +1231,7 @@ class TestTopologicalNamingProblem(unittest.TestCase):
         padSketch.addConstraint(constraintList)
         del constraintList
         doc.recompute()
-        
+
         self.assertEqual(body.Shape.BoundBox.XMin, 0)
         self.assertEqual(body.Shape.BoundBox.YMin, 0)
         self.assertEqual(body.Shape.BoundBox.ZMin, 0)
@@ -1315,7 +1315,6 @@ class TestTopologicalNamingProblem(unittest.TestCase):
         doc.recompute()
         area2 = pad.Shape.Area
 
-        
         self.assertAlmostEqual(body.Shape.BoundBox.XMin, 0)
         self.assertAlmostEqual(body.Shape.BoundBox.YMin, 0)
         self.assertAlmostEqual(body.Shape.BoundBox.ZMin, 0)

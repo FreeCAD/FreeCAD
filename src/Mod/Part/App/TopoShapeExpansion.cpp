@@ -1702,7 +1702,8 @@ void NonOverlappingAdjacentElementMap::build()
 
                 if (adjacentName.currentLoopUses == 1) {
                     foundUniqueAdjacentName = true;
-                } else if (adjacentName.currentLoopUses != 1) {
+                }
+                else if (adjacentName.currentLoopUses != 1) {
                     hasElementsToRemove = true;
                     foundElementsToRemove = true;
                 }
