@@ -57,17 +57,16 @@ class CalculiXTools(ObjectTools):
         self.model_file = ""
 
     def prepare(self):
-
-        self._clear_results()
-
         mesh_obj = membertools.get_mesh_to_solve(self.analysis)
-        message = check_member_for_solver_calculix(
+        check_member_for_solver_calculix(
             self.analysis,
             self.obj,
             mesh_obj,
             membertools.AnalysisMember(self.analysis),
+            raise_on_missing_density=True,
         )
 
+        self._clear_results()
         meshdatagetter = meshsetsgetter.MeshSetsGetter(
             self.analysis,
             self.obj,

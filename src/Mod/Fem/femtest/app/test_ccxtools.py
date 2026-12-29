@@ -339,6 +339,100 @@ class TestCcxTools(unittest.TestCase):
         self.input_file_writing_test(get_namefromdef("test_"))
 
     # ********************************************************************************************
+    def _check_material_prerequisites(self):
+        from femtools import checksanalysis, membertools
+
+        analysis = self.document.Analysis
+        return checksanalysis.check_member_for_solver_calculix(
+            analysis,
+            self.document.CalculiXCcxTools,
+            membertools.get_mesh_to_solve(analysis),
+            membertools.AnalysisMember(analysis),
+        ).strip()
+
+    def test_density_for_centrifugal_load(self):
+        import ObjectsFem
+        from femexamples.boxanalysis_static import setup
+
+        doc = self.document
+        setup(doc, "ccxtools", test_mode=True)
+        material = doc.MechanicalMaterial.Material
+        density = material.pop("Density")
+        doc.MechanicalMaterial.Material = material
+        self.assertFalse(self._check_material_prerequisites())
+
+        load = ObjectsFem.makeConstraintCentrif(doc, "CentrifugalForce")
+        load.RotationAxis = [(doc.Box, "Edge1")]
+        load.RotationFrequency = "100 Hz"
+        doc.Analysis.addObject(load)
+        doc.recompute()
+        self.assertEqual(
+            self._check_material_prerequisites(), "No Density defined for at least one material."
+        )
+        material["Density"] = density
+        doc.MechanicalMaterial.Material = material
+        self.assertFalse(self._check_material_prerequisites())
+
+    def test_density_for_transient_thermomech(self):
+        from femexamples.thermomech_bimetal import setup
+
+        doc = self.document
+        setup(doc, "ccxtools", test_mode=True)
+        material = doc.MaterialInvar.Material
+        density = material.pop("Density")
+        doc.MaterialInvar.Material = material
+        doc.CalculiXCcxTools.ThermoMechSteadyState = True
+        self.assertFalse(self._check_material_prerequisites())
+
+        doc.CalculiXCcxTools.ThermoMechSteadyState = False
+        self.assertEqual(
+            self._check_material_prerequisites(), "No Density defined for at least one material."
+        )
+        material["Density"] = density
+        doc.MaterialInvar.Material = material
+        self.assertFalse(self._check_material_prerequisites())
+
+    def test_calculix_missing_density(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import ObjectsFem
+        from femexamples.boxanalysis_base import setup_boxanalysisbase
+        from femsolver.calculix.calculixtools import CalculiXTools
+
+        doc = self.document
+        setup_boxanalysisbase(doc, test_mode=True)
+        solver = ObjectsFem.makeSolverCalculiX(doc)
+        doc.Analysis.addObject(solver)
+        fixed = ObjectsFem.makeConstraintFixed(doc, "Fixed")
+        fixed.References = [(doc.Box, "Face1")]
+        doc.Analysis.addObject(fixed)
+        load = ObjectsFem.makeConstraintCentrif(doc, "CentrifugalForce")
+        load.RotationAxis = [(doc.Box, "Edge1")]
+        load.RotationFrequency = "100 Hz"
+        doc.Analysis.addObject(load)
+        material = doc.MechanicalMaterial.Material
+        density = material.pop("Density")
+        doc.MechanicalMaterial.Material = material
+        doc.recompute()
+
+        with TemporaryDirectory() as directory:
+            solver.WorkingDirectory = directory
+            tool = CalculiXTools(solver)
+            previous = Path(directory, "previous.dat")
+            previous.touch()
+            with self.assertRaisesRegex(RuntimeError, "No Density defined"):
+                tool.prepare()
+            self.assertTrue(previous.is_file())
+            self.assertFalse(list(Path(directory).glob("*.inp")))
+
+            material["Density"] = density
+            doc.MechanicalMaterial.Material = material
+            doc.recompute()
+            tool.prepare()
+            self.assertIn(b"*DENSITY", Path(tool.model_file).read_bytes())
+
+    # ********************************************************************************************
     def test_element_formulation(self):
         from types import SimpleNamespace
 
