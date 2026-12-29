@@ -99,13 +99,8 @@ class ArchReference:
     def onDocumentRestored(self, obj):
 
         ArchReference.setProperties(self, obj)
-        if obj.ReferenceMode == "Lightweight":
-            self.reload = False
-            if obj.ViewObject and obj.ViewObject.Proxy:
-                obj.ViewObject.Proxy.loadInventor(obj)
-        else:
-            self.reload = True
-            self.execute(obj)  # sets self.reload to False again
+        self.reload = True
+        self.execute(obj)  # sets self.reload to False again
 
     def dumps(self):
 
@@ -117,118 +112,124 @@ class ArchReference:
 
     def onChanged(self, obj, prop):
 
-        if prop in ["File", "Part"]:
+        if prop in ["File", "Part", "ReferenceMode"]:
             self.reload = True
-        elif prop == "ReferenceMode":
-            if obj.ReferenceMode == "Normal":
-                if obj.ViewObject and obj.ViewObject.Proxy:
-                    obj.ViewObject.Proxy.unloadInventor(obj)
-                if (not obj.Shape) or obj.Shape.isNull():
-                    self.reload = True
-                    obj.touch()
-            elif obj.ReferenceMode == "Transient":
-                if obj.ViewObject and obj.ViewObject.Proxy:
-                    obj.ViewObject.Proxy.unloadInventor(obj)
-                self.reload = False
-            elif obj.ReferenceMode == "Lightweight":
-                self.reload = False
-                import Part
-
-                pl = obj.Placement
-                obj.Shape = Part.Shape()
-                obj.Placement = pl
-                if obj.ViewObject and obj.ViewObject.Proxy:
-                    obj.ViewObject.Proxy.loadInventor(obj)
 
     def execute(self, obj):
 
         import Part
 
+        if not self.reload:
+            return
         filename = self.getFile(obj)
-        if filename and self.reload and obj.ReferenceMode in ["Normal", "Transient"]:
+        if filename is None:
+            return
+
+        vobj = obj.ViewObject
+
+        if obj.ReferenceMode == "Lightweight" or (
+            obj.ReferenceMode == "Transient" and vobj and not vobj.Visibility
+        ):
+            pl = obj.Placement
+            obj.Shape = Part.Shape()
+            obj.Placement = pl
+
+        # loadInventor must come after changing shape.
+        if vobj and vobj.Proxy:
+            if obj.ReferenceMode == "Lightweight":
+                vobj.Proxy.loadInventor(obj)
+            else:
+                vobj.Proxy.unloadInventor(obj)
+
+        if obj.ReferenceMode == "Lightweight" or (
+            obj.ReferenceMode == "Transient" and vobj and not vobj.Visibility
+        ):
+            self.reload = False
+            return
+
+        if filename.lower().endswith(".fcstd"):
             self.parts = self.getPartsList(obj)
             if self.parts:
-                if filename.lower().endswith(".fcstd"):
-                    zdoc = zipfile.ZipFile(filename)
-                    if zdoc:
-                        pl = obj.Placement
-                        self.shapes = []
-                        if obj.Part:
-                            if obj.Part in self.parts:
-                                if self.parts[obj.Part][1] in zdoc.namelist():
-                                    f = zdoc.open(self.parts[obj.Part][1])
-                                    shapedata = f.read()
-                                    f.close()
-                                    shapedata = shapedata.decode("utf8")
-                                    shape = self.cleanShape(shapedata, obj, self.parts[obj.Part][2])
-                                    self.shapes.append(shape)
-                                    obj.Shape = shape
-                                else:
-                                    t = translate("Arch", "Part not found in file")
-                                    FreeCAD.Console.PrintError(t + "\n")
-                        else:
-                            for part in self.parts.values():
-                                if part[3]:
-                                    # Do not include BuildingParts as their
-                                    # shape is just a copy of their group:
-                                    continue
-                                f = zdoc.open(part[1])
+                zdoc = zipfile.ZipFile(filename)
+                if zdoc:
+                    pl = obj.Placement
+                    self.shapes = []
+                    if obj.Part:
+                        if obj.Part in self.parts:
+                            if self.parts[obj.Part][1] in zdoc.namelist():
+                                f = zdoc.open(self.parts[obj.Part][1])
                                 shapedata = f.read()
                                 f.close()
                                 shapedata = shapedata.decode("utf8")
-                                shape = self.cleanShape(shapedata, obj)
+                                shape = self.cleanShape(shapedata, obj, self.parts[obj.Part][2])
                                 self.shapes.append(shape)
-                            if self.shapes:
-                                obj.Shape = Part.makeCompound(self.shapes)
-                        obj.Placement = pl
-                elif filename.lower().endswith(".ifc"):
-                    ifcfile = self.getIfcFile(filename)
-                    if not ifcfile:
-                        return
-                    try:
-                        from nativeifc import ifc_tools
-                        from nativeifc import ifc_generator
-                    except:
-                        t = translate(
-                            "Arch", "NativeIFC not available - unable to process IFC files"
-                        )
-                        FreeCAD.Console.PrintError(t + "\n")
-                        return
-                    elements = self.getIFCElements(obj, ifcfile)
-                    shape, colors = ifc_generator.generate_shape(ifcfile, elements, cached=True)
-                    if shape:
-                        placement = shape.Placement
-                        obj.Shape = shape
-                        obj.Placement = placement
-                        if colors:
-                            ifc_tools.set_colors(obj, colors)
-            elif filename.lower().endswith(".dxf"):
-                # create a special parameter set to control the DXF importer
-                loc = "User parameter:BaseApp/Preferences/Mod/Arch"
-                hGrp = FreeCAD.ParamGet(loc).GetGroup("RefDxfImport")
-                hGrp.SetBool("dxfUseDraftVisGroups", False)
-                hGrp.SetBool("dxfGetOriginalColors", False)
-                hGrp.SetBool("groupLayers", True)
-                hGrp.SetFloat("dxfScaling", 1.0)
-                hGrp.SetBool("dxftext", False)
-                hGrp.SetBool("dxfImportPoints", True)
-                hGrp.SetBool("dxflayout", False)
-                hGrp.SetBool("dxfstarblocks", False)
-                doc = obj.Document
-                oldobjs = list(doc.Objects)
-                import Import
+                                obj.Shape = shape
+                            else:
+                                t = translate("Arch", "Part not found in file")
+                                FreeCAD.Console.PrintError(t + "\n")
+                    else:
+                        for part in self.parts.values():
+                            if part[3]:
+                                # Do not include BuildingParts as their
+                                # shape is just a copy of their group:
+                                continue
+                            f = zdoc.open(part[1])
+                            shapedata = f.read()
+                            f.close()
+                            shapedata = shapedata.decode("utf8")
+                            shape = self.cleanShape(shapedata, obj)
+                            self.shapes.append(shape)
+                        if self.shapes:
+                            obj.Shape = Part.makeCompound(self.shapes)
+                    obj.Placement = pl
+        elif filename.lower().endswith(".ifc"):
+            ifcfile = self.getIfcFile(filename)
+            if not ifcfile:
+                return
+            try:
+                from nativeifc import ifc_tools
+                from nativeifc import ifc_generator
+            except:
+                t = translate(
+                    "Arch", "NativeIFC not available - unable to process IFC files"
+                )
+                FreeCAD.Console.PrintError(t + "\n")
+                return
+            elements = self.getIFCElements(obj, ifcfile)
+            shape, colors = ifc_generator.generate_shape(ifcfile, elements, cached=True)
+            if shape:
+                placement = shape.Placement
+                obj.Shape = shape
+                obj.Placement = placement
+                if colors:
+                    ifc_tools.set_colors(obj, colors)
+        elif filename.lower().endswith(".dxf"):
+            # create a special parameter set to control the DXF importer
+            loc = "User parameter:BaseApp/Preferences/Mod/Arch"
+            hGrp = FreeCAD.ParamGet(loc).GetGroup("RefDxfImport")
+            hGrp.SetBool("dxfUseDraftVisGroups", False)
+            hGrp.SetBool("dxfGetOriginalColors", False)
+            hGrp.SetBool("groupLayers", True)
+            hGrp.SetFloat("dxfScaling", 1.0)
+            hGrp.SetBool("dxftext", False)
+            hGrp.SetBool("dxfImportPoints", True)
+            hGrp.SetBool("dxflayout", False)
+            hGrp.SetBool("dxfstarblocks", False)
+            doc = obj.Document
+            oldobjs = list(doc.Objects)
+            import Import
 
-                Import.readDXF(filename, doc.Name, True, loc + "/RefDxfImport")
-                newobjs = [o for o in doc.Objects if o not in oldobjs]
-                shapes = [o.Shape for o in newobjs if o.isDerivedFrom("Part::Feature")]
-                if len(shapes) == 1:
-                    obj.Shape = shapes[0]
-                elif len(shapes) > 1:
-                    obj.Shape = Part.makeCompound(shapes)
-                names = [o.Name for o in newobjs]
-                for n in names:
-                    doc.removeObject(n)
-            self.reload = False
+            Import.readDXF(filename, doc.Name, True, loc + "/RefDxfImport")
+            newobjs = [o for o in doc.Objects if o not in oldobjs]
+            shapes = [o.Shape for o in newobjs if o.isDerivedFrom("Part::Feature")]
+            if len(shapes) == 1:
+                obj.Shape = shapes[0]
+            elif len(shapes) > 1:
+                obj.Shape = Part.makeCompound(shapes)
+            names = [o.Name for o in newobjs]
+            for n in names:
+                doc.removeObject(n)
+        self.reload = False
 
     def getIFCElements(self, obj, ifcfile):
         """returns IFC elements for this object"""
@@ -670,19 +671,8 @@ class ViewProviderArchReference:
                 if vobj.DiffuseColor and vobj.UpdateColors:
                     vobj.DiffuseColor = vobj.DiffuseColor
         elif prop == "Visibility":
-            if vobj.Visibility:
-                if (not vobj.Object.Shape) or vobj.Object.Shape.isNull():
-                    vobj.Object.Proxy.reload = True
-                    vobj.Object.Proxy.execute(vobj.Object)
-            else:
-                if hasattr(vobj.Object, "ReferenceMode"):
-                    if vobj.Object.ReferenceMode == "Transient":
-                        vobj.Object.Proxy.reload = False
-                        import Part
-
-                        pl = vobj.Object.Placement
-                        vobj.Object.Shape = Part.Shape()
-                        vobj.Object.Placement = pl
+            vobj.Object.Proxy.reload = True
+            vobj.Object.Proxy.execute(vobj.Object)
 
     def onDelete(self, obj, doc):
 
@@ -716,13 +706,13 @@ class ViewProviderArchReference:
         menu.addAction(actionEdit)
 
         actionOnReload = QtGui.QAction(
-            QtGui.QIcon(":/icons/view-refresh.svg"), translate("Arch", "Reload reference"), menu
+            QtGui.QIcon(":/icons/view-refresh.svg"), translate("Arch", "Reload Reference"), menu
         )
         QtCore.QObject.connect(actionOnReload, QtCore.SIGNAL("triggered()"), self.onReload)
         menu.addAction(actionOnReload)
 
         actionOnOpen = QtGui.QAction(
-            QtGui.QIcon(":/icons/document-open.svg"), translate("Arch", "Open reference"), menu
+            QtGui.QIcon(":/icons/document-open.svg"), translate("Arch", "Open Reference"), menu
         )
         QtCore.QObject.connect(actionOnOpen, QtCore.SIGNAL("triggered()"), self.onOpen)
         menu.addAction(actionOnOpen)
