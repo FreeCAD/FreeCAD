@@ -178,12 +178,12 @@ public:
     static const char* dm_wire;
 };
 
-const char* ViewProviderFemMesh::Private::dm_face_wire =
-    QT_TRANSLATE_NOOP("DisplayModes", "Faces & Wireframe");
-const char* ViewProviderFemMesh::Private::dm_wire_node =
-    QT_TRANSLATE_NOOP("DisplayModes", "Wireframe & Nodes");
-const char* ViewProviderFemMesh::Private::dm_face_wire_node =
-    QT_TRANSLATE_NOOP("DisplayModes", "Faces, Wireframe & Nodes");
+const char* ViewProviderFemMesh::Private::dm_face_wire
+    = QT_TRANSLATE_NOOP("DisplayModes", "Faces & Wireframe");
+const char* ViewProviderFemMesh::Private::dm_wire_node
+    = QT_TRANSLATE_NOOP("DisplayModes", "Wireframe & Nodes");
+const char* ViewProviderFemMesh::Private::dm_face_wire_node
+    = QT_TRANSLATE_NOOP("DisplayModes", "Faces, Wireframe & Nodes");
 const char* ViewProviderFemMesh::Private::dm_face = QT_TRANSLATE_NOOP("DisplayModes", "Faces");
 const char* ViewProviderFemMesh::Private::dm_node = QT_TRANSLATE_NOOP("DisplayModes", "Nodes");
 const char* ViewProviderFemMesh::Private::dm_wire = QT_TRANSLATE_NOOP("DisplayModes", "Wireframe");
