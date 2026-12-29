@@ -197,7 +197,10 @@ class ViewProviderDraftAnnotation(object):
 
     def getDisplayModes(self, vobj):
         """Return the display modes that this viewprovider supports."""
-        return ["World", "Screen"]
+        return [
+            QT_TRANSLATE_NOOP("DisplayModes", "World"),
+            QT_TRANSLATE_NOOP("DisplayModes", "Screen"),
+        ]
 
     def getDefaultDisplayMode(self):
         """Return the default display mode."""

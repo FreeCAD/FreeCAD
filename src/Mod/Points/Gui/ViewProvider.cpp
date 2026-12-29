@@ -24,6 +24,7 @@
 
 #include <boost/math/special_functions/fpclassify.hpp>
 #include <limits>
+#include <QtGlobal>
 
 #include <Inventor/errors/SoDebugError.h>
 #include <Inventor/events/SoMouseButtonEvent.h>
@@ -254,16 +255,16 @@ void ViewProviderPoints::setDisplayMode(const char* ModeName)
 std::vector<std::string> ViewProviderPoints::getDisplayModes() const
 {
     std::vector<std::string> StrList;
-    StrList.emplace_back("Points");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Points"));
 
     // FIXME: This way all display modes are added even if the points feature
     // doesn't support it.
     // For the future a more flexible way is needed to add new display modes
     // at a later time
 #if 1
-    StrList.emplace_back("Color");
-    StrList.emplace_back("Shaded");
-    StrList.emplace_back("Intensity");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Color"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Shaded"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Intensity"));
 
 #else
     if (pcObject) {

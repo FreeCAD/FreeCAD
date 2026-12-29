@@ -119,7 +119,7 @@ void ViewProviderTrajectory::setDisplayMode(const char* ModeName)
 std::vector<std::string> ViewProviderTrajectory::getDisplayModes() const
 {
     std::vector<std::string> StrList;
-    StrList.emplace_back("Waypoints");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Waypoints"));
     return StrList;
 }
 

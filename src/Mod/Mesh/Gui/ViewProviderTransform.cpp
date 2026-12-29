@@ -22,6 +22,7 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <QtGlobal>
 #include <Inventor/manips/SoTransformerManip.h>
 #include <Inventor/nodes/SoDrawStyle.h>
 #include <Inventor/nodes/SoMaterial.h>
@@ -97,6 +98,6 @@ const char* ViewProviderMeshTransform::getDefaultDisplayMode() const
 std::vector<std::string> ViewProviderMeshTransform::getDisplayModes() const
 {
     std::vector<std::string> StrList = ViewProviderMesh::getDisplayModes();
-    StrList.emplace_back("Transform");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Transform"));
     return StrList;
 }

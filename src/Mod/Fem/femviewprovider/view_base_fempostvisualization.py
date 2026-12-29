@@ -33,6 +33,7 @@ __url__ = "https://www.freecad.org"
 
 import FreeCAD
 import FreeCADGui
+from PySide.QtCore import QT_TRANSLATE_NOOP
 
 
 class VPPostVisualization:
@@ -63,7 +64,7 @@ class VPPostVisualization:
         return True
 
     def getDisplayModes(self, obj):
-        return ["Dialog"]
+        return [QT_TRANSLATE_NOOP("DisplayModes", "Dialog")]
 
     def doubleClicked(self, vobj):
 

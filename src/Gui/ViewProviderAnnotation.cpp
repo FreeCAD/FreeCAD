@@ -231,8 +231,8 @@ std::vector<std::string> ViewProviderAnnotation::getDisplayModes() const
 {
     // add modes
     std::vector<std::string> StrList;
-    StrList.emplace_back("Screen");
-    StrList.emplace_back("World");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Screen"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "World"));
     return StrList;
 }
 
@@ -390,8 +390,8 @@ std::vector<std::string> ViewProviderAnnotationLabel::getDisplayModes() const
 {
     // add modes
     std::vector<std::string> StrList;
-    StrList.emplace_back("Line");
-    StrList.emplace_back("Object");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Line"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Object"));
     return StrList;
 }
 

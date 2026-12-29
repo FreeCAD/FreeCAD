@@ -2027,8 +2027,8 @@ void ViewProviderLink::reattach(App::DocumentObject* obj)
 std::vector<std::string> ViewProviderLink::getDisplayModes() const
 {
     std::vector<std::string> StrList = inherited::getDisplayModes();
-    StrList.emplace_back("Link");
-    StrList.emplace_back("ChildView");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Link"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "ChildView"));
     return StrList;
 }
 

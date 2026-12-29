@@ -549,7 +549,7 @@ class _ViewProviderAxis:
 
     def getDisplayModes(self, vobj):
 
-        return ["Default"]
+        return [QT_TRANSLATE_NOOP("DisplayModes", "Default")]
 
     def getDefaultDisplayMode(self):
 
