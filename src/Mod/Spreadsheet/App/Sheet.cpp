@@ -1233,9 +1233,32 @@ DocumentObjectExecReturn* Sheet::execute()
     if (cellErrors.empty()) {
         return DocumentObject::StdReturn;
     }
-    else {
-        return new DocumentObjectExecReturn("One or more cells failed contains errors.", this);
+
+    // Report the failing cells together with their actual cause, so the error is
+    // useful on its own instead of only in the Report view. Cap the number of
+    // listed cells to keep the message from flooding the notification (#35167).
+    std::ostringstream ss;
+    const std::size_t maxReported = 3;
+    std::size_t reported = 0;
+    for (const auto& addr : cellErrors) {
+        if (reported >= maxReported) {
+            ss << " (and " << (cellErrors.size() - reported) << " more)";
+            break;
+        }
+        if (reported) {
+            ss << "; ";
+        }
+        ss << addr.toString() << ": ";
+        Cell* cell = cells.getValue(addr);
+        if (cell && !cell->getException().empty()) {
+            ss << cell->getException();
+        }
+        else {
+            ss << "cell failed";
+        }
+        ++reported;
     }
+    return new DocumentObjectExecReturn(ss.str(), this);
 }
 
 /**
