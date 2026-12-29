@@ -224,6 +224,8 @@ static const std::map<std::string, int>& getStatusMap()
         statusMap["NoMaterialListEdit"] = Property::NoMaterialListEdit;
         statusMap["Output"] = Property::Output;
         statusMap["Input"] = Property::Input;
+        statusMap["Ordered"] = Property::Ordered;
+        statusMap["EvalOnRestore"] = Property::EvalOnRestore;
         statusMap["LockDynamic"] = Property::LockDynamic;
         statusMap["NoModify"] = Property::NoModify;
         statusMap["PartialTrigger"] = Property::PartialTrigger;
@@ -240,12 +242,12 @@ static const std::map<std::string, int>& getStatusMap()
         statusMap["PropHidden"] = Property::PropHidden;
         statusMap["PropOutput"] = Property::PropOutput;
         statusMap["PropInput"] = Property::PropInput;
-        statusMap["PropStaticEnd"] = Property::PropStaticEnd;
+        statusMap["Ordered"] = Property::Ordered;
+        statusMap["EvalOnRestore"] = Property::EvalOnRestore;
         statusMap["Busy"] = Property::Busy;
         statusMap["User1"] = Property::User1;
         statusMap["User2"] = Property::User2;
         statusMap["User3"] = Property::User3;
-        statusMap["StaticBegin"] = Property::PropStaticBegin;
     }
     return statusMap;
 }
@@ -364,7 +366,7 @@ PyObject* PropertyContainerPy::getPropertyStatus(PyObject* args)
                 continue;
             }
             bool found = false;
-            if ((wantold && i>0 && i<Property::UserEdit) || wantstr) {
+            if ((wantold && i>0 && i<=Property::UserEdit) || wantstr) {
                 for (auto& v : statusMap) {
                     if (v.second == static_cast<int>(i)) {
                         ret.append(Py::String(v.first.c_str()));

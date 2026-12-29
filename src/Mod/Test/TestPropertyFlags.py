@@ -35,7 +35,6 @@ class TestPropertyFlags(unittest.TestCase):
             "CopyOnChange",
             "UserEdit",
             "DisableNotify",
-            "PropStaticBegin",
             "Busy",
             "PropDynamic",
             "PropNoPersist",
@@ -45,7 +44,6 @@ class TestPropertyFlags(unittest.TestCase):
             "PropHidden",
             "PropOutput",
             "PropInput",
-            "PropStaticEnd",
             "User1",
             "User2",
             "User3",
@@ -61,7 +59,6 @@ class TestPropertyFlags(unittest.TestCase):
             "PropHidden",
             "PropNoPersist",
             "Busy",
-            "User1",
         ]
 
         SettableFlags = [i for i in FlagList if i not in SpecialFlags]
@@ -91,11 +88,9 @@ class TestPropertyFlags(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             self.obj.setPropertyStatus("Test", ["User4"])
-            raise RuntimeError("Expected FreeCAD failure")
 
         with self.assertRaises(ValueError):
             self.obj.setPropertyStatus("Test", [33])
-            raise RuntimeError("Expected FreeCAD failure")
 
         self.assertEqual(self.obj.getPropertyStatus("Test"), [21])
         self.assertEqual(self.obj.getPropertyStatus("Test", "str"), ["PropDynamic"])
