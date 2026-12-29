@@ -84,6 +84,7 @@ private:
     bool m_tentativeDiscard {false};
     std::shared_ptr<App::Expression> m_savedExpr;
     QString m_textAtDiscard;
+    QObject* focusOutFilter {nullptr};
 
 protected:
     QLineEdit* lineedit;
