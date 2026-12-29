@@ -468,3 +468,16 @@ class TestCommandCreateView(unittest.TestCase):
         args = openPlacementEditor.call_args.args
         self.assertEqual(args[:2], (move, "MovementTransform"))
         self.assertTrue(callable(args[2]))
+
+    def test_task_closes_when_assembly_leaves_edit_mode(self):
+        doc = App.newDocument("TestExplodedView")
+        self.addCleanup(App.closeDocument, doc.Name)
+        assembly = doc.addObject("Assembly::AssemblyObject", "Assembly")
+        assembly.newObject("Part::Box", "Box")
+        doc.recompute()
+
+        Gui.ActiveDocument.setEdit(assembly)
+        CommandCreateView.CommandCreateView().Activated()
+        self.assertTrue(Gui.Control.activeDialog())
+        Gui.ActiveDocument.resetEdit()
+        self.assertFalse(Gui.Control.activeDialog())
