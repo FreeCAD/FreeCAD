@@ -237,9 +237,9 @@ void DlgProjectInformationImp::reject()
 }
 
 /**
- * Stores the creator, the company and the license as defaults for new documents, and
- * suppresses this dialog for future new documents, according to the options the user
- * selected. The two options are applied independently of each other.
+ * Stores the unit system, the creator, the company and the license as defaults for new
+ * documents, and suppresses this dialog for future new documents, according to the options
+ * the user selected. The two options are applied independently of each other.
  */
 void DlgProjectInformationImp::applyNewDocumentOptions()
 {
@@ -261,6 +261,10 @@ void DlgProjectInformationImp::applyNewDocumentOptions()
             paramGrp->SetInt("prefLicenseType", index);
             paramGrp->SetASCII("prefLicenseUrl", ui->lineEditLicenseURL->text().toUtf8());
         }
+
+        App::GetApplication()
+            .GetParameterGroupByPath("User parameter:BaseApp/Preferences/Units")
+            ->SetInt("UserSchema", ui->comboBox_unitSystem->currentIndex());
     }
 
     applyDontShowAgain();

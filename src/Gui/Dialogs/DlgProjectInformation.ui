@@ -391,7 +391,7 @@
       <item>
        <widget class="QCheckBox" name="checkBoxRememberSettings">
         <property name="toolTip">
-         <string>Uses the creator, company/organization, and license entered above as the defaults for new documents</string>
+         <string>Uses the unit system, creator, company/organization, and license entered above as the defaults for new documents</string>
         </property>
         <property name="text">
          <string>Remember these settings for new documents</string>

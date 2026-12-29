@@ -60,8 +60,8 @@ public:
 
     /**
      * @brief Shows the options that are only offered when a document has just been created:
-     * remembering the creator, the company and the license as defaults, and
-     * suppressing the dialog for future new documents. The file section is hidden
+     * remembering the unit system, the creator, the company and the license as defaults,
+     * and suppressing the dialog for future new documents. The file section is hidden
      * because none of it is known until the document has been written.
      */
     void setNewDocumentMode();
