@@ -23,11 +23,14 @@
 
 #include <Standard_Failure.hxx>
 
+#include <set>
+
 #include <App/Application.h>
 #include <App/FeaturePythonPyImp.h>
 #include <Base/Parameter.h>
 #include <Mod/Part/App/modelRefine.h>
 
+#include "Feature.h"
 #include "FeatureRefine.h"
 #include "FeaturePy.h"
 
@@ -38,6 +41,26 @@ namespace PartDesign
 {
 PROPERTY_SOURCE(PartDesign::FeatureRefine, PartDesign::Feature)
 const App::PropertyFloatConstraint::Constraints floatFuzzy = {-1.0, 1.0, 0.0001};
+
+namespace
+{
+// Gather the edges that refinement must preserve from this feature and everything
+// upstream of it (e.g. a Hole's cosmetic thread-end ring). Walks the base-feature
+// chain; edges are matched geometrically by the refiner, so upstream features only
+// need to have computed them once.
+std::vector<TopoDS_Edge> collectPreservedEdges(const PartDesign::Feature* feature)
+{
+    std::vector<TopoDS_Edge> edges;
+    std::set<const PartDesign::Feature*> visited;
+    const PartDesign::Feature* current = feature;
+    while (current && visited.insert(current).second) {
+        auto featureEdges = current->getPreservedEdges();
+        edges.insert(edges.end(), featureEdges.begin(), featureEdges.end());
+        current = dynamic_cast<const PartDesign::Feature*>(current->getBaseObject(/*silent=*/true));
+    }
+    return edges;
+}
+}  // namespace
 
 FeatureRefine::FeatureRefine()
 {
@@ -101,7 +124,8 @@ TopoShape FeatureRefine::refineShapeIfActive(
     }
     TopoShape shape(oldShape);
     try {
-        return shape.makeElementRefine();
+        auto preserveEdges = collectPreservedEdges(this);
+        return shape.makeElementRefine(nullptr, Part::RefineFail::throwException, preserveEdges);
     }
     catch (Standard_Failure& err) {
         if (onError == RefineErrorPolicy::Warn) {

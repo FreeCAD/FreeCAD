@@ -47,9 +47,12 @@
 #include <GeomAdaptor_Surface.hxx>
 #include <GeomAPI_ProjectPointOnSurf.hxx>
 #include <gp_Ax3.hxx>
+#include <gp_Circ.hxx>
 #include <gp_Cylinder.hxx>
 #include <gp_Pln.hxx>
 #include <GProp_GProps.hxx>
+#include <GeomAbs_CurveType.hxx>
+#include <Precision.hxx>
 #include <ShapeAnalysis_Curve.hxx>
 #include <ShapeAnalysis_Shell.hxx>
 #include <ShapeBuild_ReShape.hxx>
@@ -183,6 +186,51 @@ const FaceVectorType& FaceTypeSplitter::getTypedFaceVector(const GeomAbs_Surface
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+namespace
+{
+// A preserved edge is a geometric reference taken from an upstream feature (e.g. a
+// Hole's cosmetic thread-end ring), so it is matched by geometry rather than by
+// topological identity: downstream features rebuild the shape and produce new edges.
+// Here we support circular edges, which is what the thread-end ring is.
+//
+// The match is deliberately conservative: it compares the supporting circle
+// (radius, centre, axis), not the edge's parameter interval. A circular arc lying
+// on the same supporting circle therefore also matches. That is what we want here,
+// because a downstream boolean can split the ring into several edges and every piece
+// must stay protected; the trade-off is that coincident circular geometry which is
+// not actually part of the original ring is preserved too. This is accepted on
+// purpose rather than tightened into interval matching.
+bool isPreservedCircle(const TopoDS_Edge& edge, const std::vector<TopoDS_Edge>& preserved)
+{
+    BRepAdaptor_Curve adapt(edge);
+    if (adapt.GetType() != GeomAbs_Circle) {
+        return false;
+    }
+    gp_Circ edgeCirc = adapt.Circle();
+    gp_Pnt edgeCenter = edgeCirc.Location();
+    gp_Dir edgeAxis = edgeCirc.Axis().Direction();
+    double edgeRadius = edgeCirc.Radius();
+    const double tol = 10.0 * Precision::Confusion();
+    for (const auto& preservedEdge : preserved) {
+        BRepAdaptor_Curve preservedAdapt(preservedEdge);
+        if (preservedAdapt.GetType() != GeomAbs_Circle) {
+            continue;
+        }
+        gp_Circ preservedCirc = preservedAdapt.Circle();
+        if (std::abs(preservedCirc.Radius() - edgeRadius) > tol) {
+            continue;
+        }
+        if (edgeCenter.Distance(preservedCirc.Location()) > tol) {
+            continue;
+        }
+        if (edgeAxis.IsParallel(preservedCirc.Axis().Direction(), Precision::Angular())) {
+            return true;
+        }
+    }
+    return false;
+}
+}  // namespace
+
 FaceAdjacencySplitter::FaceAdjacencySplitter(const TopoDS_Shell& shell)
 {
     TopExp_Explorer shellIt;
@@ -198,7 +246,10 @@ FaceAdjacencySplitter::FaceAdjacencySplitter(const TopoDS_Shell& shell)
 }
 
 
-void FaceAdjacencySplitter::split(const FaceVectorType& facesIn)
+void FaceAdjacencySplitter::split(
+    const FaceVectorType& facesIn,
+    const std::vector<TopoDS_Edge>& preservedEdges
+)
 {
     facesInMap.Clear();
     processedMap.Clear();
@@ -224,20 +275,30 @@ void FaceAdjacencySplitter::split(const FaceVectorType& facesIn)
 
         tempFaces.clear();
         processedMap.Add(*it);
-        recursiveFind(*it, tempFaces);
+        recursiveFind(*it, tempFaces, preservedEdges);
         if (tempFaces.size() > 1) {
             adjacencyArray.push_back(tempFaces);
         }
     }
 }
 
-void FaceAdjacencySplitter::recursiveFind(const TopoDS_Face& face, FaceVectorType& outVector)
+void FaceAdjacencySplitter::recursiveFind(
+    const TopoDS_Face& face,
+    FaceVectorType& outVector,
+    const std::vector<TopoDS_Edge>& preservedEdges
+)
 {
     outVector.push_back(face);
 
     const TopTools_ListOfShape& edges = faceToEdgeMap.FindFromKey(face);
     TopTools_ListIteratorOfListOfShape edgeIt;
     for (edgeIt.Initialize(edges); edgeIt.More(); edgeIt.Next()) {
+        // Do not traverse a preserved edge: the faces on either side must be able to
+        // merge independently so that the edge survives refinement.
+        if (!preservedEdges.empty()
+            && isPreservedCircle(TopoDS::Edge(edgeIt.Value()), preservedEdges)) {
+            continue;
+        }
         const TopTools_ListOfShape& faces = edgeToFaceMap.FindFromKey(edgeIt.Value());
         TopTools_ListIteratorOfListOfShape faceIt;
         for (faceIt.Initialize(faces); faceIt.More(); faceIt.Next()) {
@@ -248,7 +309,7 @@ void FaceAdjacencySplitter::recursiveFind(const TopoDS_Face& face, FaceVectorTyp
                 continue;
             }
             processedMap.Add(faceIt.Value());
-            recursiveFind(TopoDS::Face(faceIt.Value()), outVector);
+            recursiveFind(TopoDS::Face(faceIt.Value()), outVector, preservedEdges);
         }
     }
 }
@@ -1212,13 +1273,13 @@ bool FaceUniter::process()
         ModelRefine::FaceVectorType typedFaces = splitter.getTypedFaceVector((*typeIt)->getType());
         auto faceEqualityGroups = (*typeIt)->splitEqual(typedFaces);
         for (auto& faceEqualityGroup : faceEqualityGroups) {
-            adjacencySplitter.split(faceEqualityGroup);
+            adjacencySplitter.split(faceEqualityGroup, preservedEdges);
             //            std::cout << "      adjacency group count: " <<
             //            adjacencySplitter.getGroupCount() << std::endl;
             for (std::size_t adjacentIndex(0); adjacentIndex < adjacencySplitter.getGroupCount();
                  ++adjacentIndex) {
                 //                    std::cout << "         face count is: " <<
-                //                    adjacencySplitter.getGroup(adjacentIndex).size() << std::endl;
+                //                    adjacencySplitter.getGroup(adjacentIndex).size() << std::endl
                 TopoDS_Face newFace = (*typeIt)->buildFace(adjacencySplitter.getGroup(adjacentIndex));
                 if (!newFace.IsNull()) {
                     // the created face should have the same orientation as the input faces
@@ -1405,9 +1466,13 @@ void FaceUniter::fixOrientation(const TopoDS_Shell& shell)
 
 // BRepBuilderAPI_RefineModel implement a way to log all modifications on the faces
 
-Part::BRepBuilderAPI_RefineModel::BRepBuilderAPI_RefineModel(const TopoDS_Shape& shape)
+Part::BRepBuilderAPI_RefineModel::BRepBuilderAPI_RefineModel(
+    const TopoDS_Shape& shape,
+    const std::vector<TopoDS_Edge>& preserveEdges
+)
 {
     myShape = shape;
+    myPreservedEdges = preserveEdges;
     Build();
 }
 
@@ -1424,6 +1489,7 @@ void Part::BRepBuilderAPI_RefineModel::Build(const Message_ProgressRange&)
         for (it.Init(solid, TopAbs_SHELL); it.More(); it.Next()) {
             const TopoDS_Shell& currentShell = TopoDS::Shell(it.Current());
             ModelRefine::FaceUniter uniter(currentShell);
+            uniter.setPreservedEdges(myPreservedEdges);
             if (uniter.process()) {
                 if (uniter.isModified()) {
                     const TopoDS_Shell& newShell = uniter.getShell();
@@ -1443,6 +1509,7 @@ void Part::BRepBuilderAPI_RefineModel::Build(const Message_ProgressRange&)
     else if (myShape.ShapeType() == TopAbs_SHELL) {
         const TopoDS_Shell& shell = TopoDS::Shell(myShape);
         ModelRefine::FaceUniter uniter(shell);
+        uniter.setPreservedEdges(myPreservedEdges);
         if (uniter.process()) {
             // TODO: Why not check for uniter.isModified()?
             myShape = uniter.getShell();
@@ -1468,6 +1535,7 @@ void Part::BRepBuilderAPI_RefineModel::Build(const Message_ProgressRange&)
                 countShells++;
                 const TopoDS_Shell& currentShell = TopoDS::Shell(it.Current());
                 ModelRefine::FaceUniter uniter(currentShell);
+                uniter.setPreservedEdges(myPreservedEdges);
                 if (uniter.process()) {
                     if (uniter.isModified()) {
                         if (countShells > 1) {
@@ -1485,6 +1553,7 @@ void Part::BRepBuilderAPI_RefineModel::Build(const Message_ProgressRange&)
         for (xp.Init(myShape, TopAbs_SHELL, TopAbs_SOLID); xp.More(); xp.Next()) {
             const TopoDS_Shell& shell = TopoDS::Shell(xp.Current());
             ModelRefine::FaceUniter uniter(shell);
+            uniter.setPreservedEdges(myPreservedEdges);
             if (uniter.process()) {
                 builder.Add(comp, uniter.getShell());
                 LogModifications(uniter);

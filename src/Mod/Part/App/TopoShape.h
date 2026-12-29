@@ -27,6 +27,7 @@
 #include <iosfwd>
 #include <list>
 #include <unordered_map>
+#include <vector>
 
 #include <QVector>
 
@@ -35,6 +36,7 @@
 #include <Mod/Part/PartGlobal.h>
 
 #include <TopoDS_Compound.hxx>
+#include <TopoDS_Edge.hxx>
 #include <TopoDS_Wire.hxx>
 #include <TopTools_ListOfShape.hxx>
 #include <BRepBuilderAPI_MakeShape.hxx>
@@ -922,6 +924,10 @@ public:
      *            the operation
      * @param no_fail: if throwException, throw exception if failed to refine. Or else,
      *                 if shapeUntouched the shape remains untouched if failed.
+     * @param preserveEdges: edges that refinement must not merge away. A co-surface
+     *                       face group whose boundary matches one of these is left
+     *                       unmerged so the edge survives. Used to keep feature-made
+     *                       edges (e.g. a Hole's cosmetic thread-end ring) selectable.
      *
      * @return The original content of this TopoShape is discarded and replaced
      *         with the refined shape. The function returns the TopoShape
@@ -931,7 +937,8 @@ public:
     TopoShape& makeElementRefine(
         const TopoShape& shape,
         const char* op = nullptr,
-        RefineFail no_fail = RefineFail::throwException
+        RefineFail no_fail = RefineFail::throwException,
+        const std::vector<TopoDS_Edge>& preserveEdges = {}
     );
 
     /** Refine the input shape by merging faces/edges that share the same geometry
@@ -941,15 +948,17 @@ public:
      *            the operation
      * @param no_fail: if throwException, throw exception if failed to refine. Or else,
      *                 if shapeUntouched the shape remains untouched if failed.
+     * @param preserveEdges: edges that refinement must not merge away (see above)
      *
      * @return Return a refined shape. The shape itself is not modified
      */
     TopoShape makeElementRefine(
         const char* op = nullptr,
-        RefineFail no_fail = RefineFail::throwException
+        RefineFail no_fail = RefineFail::throwException,
+        const std::vector<TopoDS_Edge>& preserveEdges = {}
     ) const
     {
-        return TopoShape(Tag, Hasher).makeElementRefine(*this, op, no_fail);
+        return TopoShape(Tag, Hasher).makeElementRefine(*this, op, no_fail, preserveEdges);
     }
 
 

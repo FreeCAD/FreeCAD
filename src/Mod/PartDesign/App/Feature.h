@@ -25,12 +25,15 @@
 
 #pragma once
 
+#include <vector>
+
 #include <App/PropertyStandard.h>
 #include <App/PropertyLinks.h>
 #include <App/SuppressibleExtension.h>
 #include <Mod/Part/App/PartFeature.h>
 #include <Mod/Part/App/PreviewExtension.h>
 #include <Mod/PartDesign/PartDesignGlobal.h>
+#include <TopoDS_Edge.hxx>
 
 class gp_Pnt;
 class gp_Pln;
@@ -92,6 +95,18 @@ public:
     virtual Part::Feature* getBaseObject(bool silent = false) const;
     /// Returns the BaseFeature property's shape (if any)
     virtual const TopoDS_Shape& getBaseShape() const;
+
+    /** Returns edges that downstream features' shape-refinement (removeSplitter) must not
+     *  merge away, e.g. the cosmetic thread-end ring produced by a Hole. Subclasses that
+     *  create edges worth preserving in later recomputes override this. The edges are used
+     *  only as a geometric reference: refinement keeps any face boundary that matches one
+     *  of them instead of merging it into a neighbouring co-surface face.
+     *  Default: nothing to preserve.
+     */
+    virtual std::vector<TopoDS_Edge> getPreservedEdges() const
+    {
+        return {};
+    }
     /// Returns the BaseFeature property's TopoShape (if any)
     Part::TopoShape getBaseTopoShape(bool silent = false) const;
     /// Returns a linked shape in this feature's Body coordinate system.

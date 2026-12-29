@@ -31,6 +31,8 @@
 #include <BRep_Builder.hxx>
 #include <Mod/Part/App/FCBRepAlgoAPI_Cut.h>
 #include <Mod/Part/App/FCBRepAlgoAPI_Fuse.h>
+#include <Mod/Part/App/TopoShapeOpCode.h>
+#include <BRepAlgoAPI_Common.hxx>
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepBuilderAPI_MakeSolid.hxx>
@@ -38,6 +40,7 @@
 #include <BRepBuilderAPI_Sewing.hxx>
 #include <BRepBuilderAPI_Transform.hxx>
 #include <BRepClass3d_SolidClassifier.hxx>
+#include <BRepFeat_SplitShape.hxx>
 #include <BRepOffsetAPI_MakePipeShell.hxx>
 #include <BRepPrimAPI_MakeRevol.hxx>
 #include <BRepAdaptor_Curve.hxx>
@@ -50,6 +53,7 @@
 #include <TopoDS_Face.hxx>
 #include <TopoDS_Wire.hxx>
 #include <TopExp.hxx>
+#include <TopTools_SequenceOfShape.hxx>
 
 #include <App/Application.h>
 #include <App/DocumentObject.h>
@@ -1774,6 +1778,9 @@ static gp_Pnt toPnt(gp_Vec dir)
 
 App::DocumentObjectExecReturn* Hole::execute()
 {
+    // Rebuild the preserved-edge list from scratch on every execute so no path
+    // (early returns below, or the Hole's own refine) can observe stale edges.
+    _threadRingEdges.clear();
     TopoShape profileshape = getProfileShape(
         Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
         | Part::ShapeOption::Transform | Part::ShapeOption::DontSimplifyCompound
@@ -2147,6 +2154,88 @@ App::DocumentObjectExecReturn* Hole::execute()
                 "Result has multiple solids: enable 'Allow Compound' in the active body."
             ));
         }
+        if (CosmeticThread.getValue()) {
+            try {
+                double threadDepth = this->ThreadDepth.getValue();
+
+                // Split the hole wall along the ring so it becomes a real edge.
+                // The refine skip-list keeps later refines from merging it.
+                // The ring is a best-effort cosmetic marker: if it does not lie on the
+                // wall the it's simply skipped, so only warn for a genuinely threaded hole.
+                const bool warnOnFailure = Threaded.getValue();
+                BRepFeat_SplitShape splitter(result.getShape());
+                std::vector<TopoDS_Edge> acceptedRings;
+                for (const auto& h : holes) {
+                    if (h.isNull()) {
+                        continue;
+                    }
+
+                    gp_Trsf holeTrsf = h.getShape().Location().Transformation();
+                    gp_Pnt ringCenter = firstPoint.Translated(gp_Vec(zDir) * -threadDepth);
+                    ringCenter.Transform(holeTrsf);
+
+                    gp_Dir localZDir = gp_Dir(zDir);
+                    localZDir.Transform(holeTrsf);
+
+                    // The ring sits at threadDepth from the start. For a tapered
+                    // (conical) wall the radius there is interpolated between the
+                    // start radius and the bottom radius; using the far-end radius
+                    // would place the circle off the wall and the split would fail.
+                    double ringRadius = radius;
+                    if (Tapered.getValue()) {
+                        ringRadius = radius - threadDepth / tan(TaperedAngleVal);
+                    }
+                    if (ringRadius <= Precision::Confusion()) {
+                        continue;
+                    }
+
+                    gp_Ax2 circAx2(ringCenter, localZDir);
+                    gp_Circ circ(circAx2, ringRadius);
+                    TopoDS_Edge ringEdge = BRepBuilderAPI_MakeEdge(circ);
+
+                    // Add the rings one at a time so that a ring which does not lie
+                    // on the wall cannot suppress the rings of the other holes.
+                    TopTools_SequenceOfShape oneRing;
+                    oneRing.Append(ringEdge);
+                    if (!splitter.Add(oneRing)) {
+                        if (warnOnFailure) {
+                            FC_WARN(
+                                getFullName()
+                                << ": Cosmetic thread ring does not lie on the hole wall"
+                            );
+                        }
+                        continue;
+                    }
+                    acceptedRings.push_back(ringEdge);
+                }
+
+                if (!acceptedRings.empty()) {
+                    splitter.Build();
+                    if (splitter.IsDone() && !splitter.Shape().IsNull()) {
+                        // Map the split through the element map so existing sub-element
+                        // references of the hole keep resolving to the same geometry.
+                        Part::MapperMaker mapper(splitter);
+                        result.makeShapeWithElementMap(
+                            splitter.Shape(),
+                            mapper,
+                            {result},
+                            Part::OpCodes::Split
+                        );
+                        _threadRingEdges = std::move(acceptedRings);
+                    }
+                    else if (warnOnFailure) {
+                        FC_WARN(getFullName() << ": Cosmetic thread ring split failed to build");
+                    }
+                }
+            }
+            catch (const std::exception& e) {
+                FC_WARN(getFullName() << ": Cosmetic thread generation failed - " << e.what());
+            }
+            catch (...) {
+                FC_WARN(getFullName() << ": Cosmetic thread generation failed");
+            }
+        }
+
         this->Shape.setValue(result);
 
         return App::DocumentObject::StdReturn;
@@ -2169,6 +2258,11 @@ App::DocumentObjectExecReturn* Hole::execute()
     catch (Base::Exception& e) {
         return new App::DocumentObjectExecReturn(e.what());
     }
+}
+
+std::vector<TopoDS_Edge> Hole::getPreservedEdges() const
+{
+    return _threadRingEdges;
 }
 
 void Hole::rotateToNormal(const gp_Dir& helixAxis, const gp_Dir& normalAxis, TopoDS_Shape& helixShape) const
