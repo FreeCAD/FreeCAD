@@ -2,6 +2,8 @@
 
 #include <regex>
 #include "PartTestHelpers.h"
+#include "App/MappedName.h"
+#include "Mod/Part/App/PartFeature.h"
 
 // NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 
@@ -200,6 +202,28 @@ testing::AssertionResult elementsMatch(const TopoShape& shape, const std::vector
                 return testing::AssertionFailure() << mappedElementVectorToString(elements);
             }
         }
+    }
+    return testing::AssertionSuccess();
+}
+
+/**
+ * Checks that all input names can be matched to any number of names in the shape's element map.  Map can contain additional names.
+ * This is necessary because sections in V2 names may sort linked names differently from iteration to iteration
+ * @param shape The Shape
+ * @param names The Names
+ * @return A test result, suitable for display by the gtest framework
+ */
+testing::AssertionResult allElementsSimilar(const TopoShape& shape, const std::vector<std::string>& names)
+{
+    if (!names.empty()) {
+        for (const std::string& stringName : names) {
+            Data::MappedName mappedName {stringName};
+            if (Part::Feature::findSimilarNames(mappedName, shape).empty()) {
+                return testing::AssertionFailure();
+            }
+        }
+    } else {
+        return testing::AssertionFailure();
     }
     return testing::AssertionSuccess();
 }

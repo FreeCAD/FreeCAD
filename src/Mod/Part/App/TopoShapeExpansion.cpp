@@ -25,6 +25,7 @@
 #include "App/IndexedName.h"
 #include "App/MappedName.h"
 #include "TopoDS_Shape.hxx"
+#include <array>
 #include <cassert>
 #include <cmath>
 #include <cstring>
@@ -1686,22 +1687,30 @@ void NonOverlappingAdjacentElementMap::build()
     success = false;
     built = true;
 
-    bool hasChangedMap = false;
+    bool hasChangedMap;
 
     do {
+        hasChangedMap = false;
+
         for (auto& adjacentNamePair : adjacentNameMap) {
             bool foundUniqueAdjacentName = false;
+            bool hasElementsToRemove = false;
 
             for (const size_t& adjacentNameIdx : adjacentNamePair.second) {
                 RegisteredMappedName& adjacentName = names[adjacentNameIdx];
 
                 if (adjacentName.currentLoopUses == 1) {
                     foundUniqueAdjacentName = true;
+                } else if (adjacentName.currentLoopUses != 1) {
+                    hasElementsToRemove = true;
+                }
+
+                if (foundUniqueAdjacentName && hasElementsToRemove) {
                     break;
                 }
             }
 
-            if (foundUniqueAdjacentName) {
+            if (foundUniqueAdjacentName && hasElementsToRemove) {
                 success = true;
                 hasChangedMap = true;
 
@@ -1725,8 +1734,6 @@ void NonOverlappingAdjacentElementMap::build()
             for (RegisteredMappedName& adjacentName : names) {
                 adjacentName.currentLoopUses = adjacentName.nextLoopUses;
             }
-
-            hasChangedMap = false;
         }
     } while (hasChangedMap);
 }

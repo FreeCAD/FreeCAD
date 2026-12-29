@@ -221,6 +221,25 @@ TEST_F(TopoShapeExpansionTest, makeElementCompoundTwoCubesV1)
          // other TopoNaming logics
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementCompoundTwoCubesV2)
+{
+    auto [cube1TS, cube2TS] = CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V2);
+    // Act
+    TopoShape topoShape {App::HistoryAlgorithm::V2, 3L};
+    topoShape.makeElementCompound({cube1TS, cube2TS});
+    auto elementMap = cube1TS.getElementMap();
+    Base::BoundBox3d bb = topoShape.getBoundBox();
+    // The V2 system should not map unnamed geometry with `makeElementCompound`
+    // This is because `ElementMap::addChildElements` is not allowed to modify V2 names.
+    EXPECT_EQ(
+        0,
+        topoShape.getMappedChildElements().size()
+    );
+    // Assert shape is correct
+    EXPECT_FLOAT_EQ(getVolume(topoShape.getShape()), 2);
+    EXPECT_TRUE(PartTestHelpers::boxesMatch(bb, Base::BoundBox3d(0, 0, 0, 2, 1, 1)));
+}
+
 TEST_F(TopoShapeExpansionTest, MapperMakerModified)
 {
     // Arrange
@@ -1591,6 +1610,70 @@ TEST_F(TopoShapeExpansionTest, makeElementBooleanCutV1)
     ));
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementBooleanCutV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    auto tr {gp_Trsf()};
+    tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
+    cube2.Move(TopLoc_Location(tr));
+    TopoShape topoShape1 {App::HistoryAlgorithm::V2, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V2, cube2, 2L};
+    // Act
+    TopoShape& result = topoShape1.makeElementBoolean(Part::OpCodes::Cut, {topoShape1, topoShape2});
+    auto elements = elementMap(result);
+    // Assert shape is correct
+    EXPECT_FLOAT_EQ(getVolume(result.getShape()), 0.75);
+    // Assert elementMap is correct
+    EXPECT_EQ(elements.size(), 38);
+    EXPECT_EQ(elements.count(IndexedName("Face", 1)), 1);
+    EXPECT_TRUE(allElementsMatch(
+        result,
+        {
+            "1:Edge10;_;1;CUT;0;E;0;IDX,SRC;_",
+            "1:Edge11;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge11;_;2;CUT;0;E;0;IDX,SRC;_",
+            "1:Edge12;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge12;_;2;CUT;0;E;0;IDX,SRC;_",
+            "1:Edge1;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge2;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge2;_;2;CUT;0;E;0;IDX,SRC;_",
+            "1:Edge3;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge3;_;2;CUT;0;E;0;IDX,SRC;_",
+            "1:Edge4;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge4;_;2;CUT;0;E;0;IDX,SRC;_",
+            "1:Edge6;_;1;CUT;0;E;0;IDX,SRC;_",
+            "1:Edge7;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge8;_;1;CUT;0;E;0;IDX,SRC;_",
+            "1:Edge9;_;1;CUT;0;E;0;IDX,SRC;_",
+            "1:Face1;_;1;MKR;0;F;0;IDX,SRC;_",
+            "1:Face1;_;2;CUT;0;F;0;IDX,SRC;_",
+            "1:Face2;_;1;CUT;0;F;0;IDX,SRC;_",
+            "1:Face3;_;1;CUT;0;F;0;IDX,SRC;_",
+            "1:Face4;_;1;MKR;0;F;0;IDX,SRC;_",
+            "1:Face4;_;2;CUT;0;F;0;IDX,SRC;_",
+            "1:Face5;_;1;CUT;0;F;0;IDX,SRC;_",
+            "1:Face6;_;1;CUT;0;F;0;IDX,SRC;_",
+            "1:Vertex1;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex2;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex3;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex3;_;2;CUT;0;V;0;IDX,SRC;_",
+            "1:Vertex4;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex4;_;2;CUT;0;V;0;IDX,SRC;_",
+            "1:Vertex7;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex8;_;1;MKR;0;V;0;IDX,SRC;_",
+            // should be downgraded names, E -> V
+            // these are created as the result of merging edges, so there should also be two linked names
+            "_:_;1^:Edge10^;_^;1^;CUT^;0^;E^;0^;IDX^,SRC^;_,1^:Edge2^;_^;2^;CUT^;0^;E^;0^;IDX^,SRC^;_;1;CUT;0;V;0;GEN;_",
+            "_:_;1^:Edge6^;_^;1^;CUT^;0^;E^;0^;IDX^,SRC^;_,1^:Edge12^;_^;2^;CUT^;0^;E^;0^;IDX^,SRC^;_;1;CUT;0;V;0;GEN;_",
+            "_:_;1^:Edge8^;_^;1^;CUT^;0^;E^;0^;IDX^,SRC^;_,1^:Edge11^;_^;2^;CUT^;0^;E^;0^;IDX^,SRC^;_;1;CUT;0;V;0;GEN;_",
+            "_:_;1^:Edge9^;_^;1^;CUT^;0^;E^;0^;IDX^,SRC^;_,1^:Edge4^;_^;2^;CUT^;0^;E^;0^;IDX^,SRC^;_;1;CUT;0;V;0;GEN;_",
+            "_:_;1^:Face2^;_^;1^;CUT^;0^;F^;0^;IDX^,SRC^;_,1^:Face4^;_^;2^;CUT^;0^;F^;0^;IDX^,SRC^;_;1;CUT;0;E;0;GEN;_",
+            "_:_;1^:Face3^;_^;1^;CUT^;0^;F^;0^;IDX^,SRC^;_,1^:Face1^;_^;2^;CUT^;0^;F^;0^;IDX^,SRC^;_;1;CUT;0;E;0;GEN;_",
+        }
+    ));
+}
+
 TEST_F(TopoShapeExpansionTest, makeElementBooleanFuseV1)
 {
     // Arrange
@@ -1677,6 +1760,98 @@ TEST_F(TopoShapeExpansionTest, makeElementBooleanFuseV1)
             "Vertex7;:H2,V",
             "Vertex8",
             "Vertex8;:H2,V",
+        }
+    ));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementBooleanFuseV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    auto tr {gp_Trsf()};
+    tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
+    cube2.Move(TopLoc_Location(tr));
+    TopoShape topoShape1 {App::HistoryAlgorithm::V2, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V2, cube2, 2L};
+    // Act
+    TopoShape& result = topoShape1.makeElementBoolean(Part::OpCodes::Fuse, {topoShape1, topoShape2});
+    auto elements = elementMap(result);
+    // Assert shape is correct
+    EXPECT_FLOAT_EQ(getVolume(result.getShape()), 1.75);
+    // Assert element map is correct
+    EXPECT_EQ(elements.size(), 66);
+    EXPECT_EQ(elements.count(IndexedName("Face", 1)), 1);
+    EXPECT_TRUE(allElementsMatch(
+        result,
+        {
+            "1:Edge10;_;1;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex1^;_^;1^;MKR^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge10;_;1;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex5^;_^;1^;FUS^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge10;_;2;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge11;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge11;_;2;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex4^;_^;2^;FUS^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge11;_;2;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex8^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge12;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge12;_;2;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex3^;_^;2^;FUS^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge12;_;2;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex7^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge1;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge1;_;2;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge2;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge2;_;2;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex1^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge2;_;2;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex3^;_^;2^;FUS^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge3;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge4;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge4;_;2;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex2^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge4;_;2;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex4^;_^;2^;FUS^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge5;_;2;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge6;_;1;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex5^;_^;1^;FUS^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge6;_;1;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex7^;_^;1^;MKR^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge6;_;2;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge7;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge7;_;2;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge8;_;1;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex6^;_^;1^;FUS^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge8;_;1;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex8^;_^;1^;MKR^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge8;_;2;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge9;_;1;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex2^;_^;1^;MKR^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge9;_;1;FUS;0;E;0;IDX,SRC;_|_;_;1;FUS;0;E;0;MOD;1^:Vertex6^;_^;1^;FUS^;0^;V^;0^;IDX^,SRC^;_",
+            "1:Edge9;_;2;MKR;0;E;0;IDX,SRC;_",
+            "1:Face1;_;1;MKR;0;F;0;IDX,SRC;_",
+            "1:Face1;_;2;FUS;0;F;0;IDX,SRC;_",
+            "1:Face2;_;1;FUS;0;F;0;IDX,SRC;_",
+            "1:Face2;_;2;MKR;0;F;0;IDX,SRC;_",
+            "1:Face3;_;1;FUS;0;F;0;IDX,SRC;_",
+            "1:Face3;_;2;MKR;0;F;0;IDX,SRC;_",
+            "1:Face4;_;1;MKR;0;F;0;IDX,SRC;_",
+            "1:Face4;_;2;FUS;0;F;0;IDX,SRC;_",
+            "1:Face5;_;1;FUS;0;F;0;IDX,SRC;_|_;_;1;FUS;0;F;0;MOD;1^:Edge4^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge11^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_",
+            "1:Face5;_;1;FUS;0;F;0;IDX,SRC;_|_;_;1;FUS;0;F;0;MOD;1^:Edge9^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge8^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge11^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge4^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_",
+            "1:Face5;_;2;FUS;0;F;0;IDX,SRC;_|_;_;1;FUS;0;F;0;MOD;1^:Edge9^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge8^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge11^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge4^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_",
+            "1:Face5;_;2;FUS;0;F;0;IDX,SRC;_|_;_;1;FUS;0;F;0;MOD;1^:Edge9^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge8^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_",
+            "1:Face6;_;1;FUS;0;F;0;IDX,SRC;_|_;_;1;FUS;0;F;0;MOD;1^:Edge10^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge6^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge12^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge2^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_",
+            "1:Face6;_;1;FUS;0;F;0;IDX,SRC;_|_;_;1;FUS;0;F;0;MOD;1^:Edge2^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge12^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_",
+            "1:Face6;_;2;FUS;0;F;0;IDX,SRC;_|_;_;1;FUS;0;F;0;MOD;1^:Edge10^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge6^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge12^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge2^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_",
+            "1:Face6;_;2;FUS;0;F;0;IDX,SRC;_|_;_;1;FUS;0;F;0;MOD;1^:Edge10^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge6^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_",
+            "1:Vertex1;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex1;_;2;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex2;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex2;_;2;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex3;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex3;_;2;FUS;0;V;0;IDX,SRC;_",
+            "1:Vertex4;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex4;_;2;FUS;0;V;0;IDX,SRC;_",
+            "1:Vertex5;_;1;FUS;0;V;0;IDX,SRC;_",
+            "1:Vertex5;_;2;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex6;_;1;FUS;0;V;0;IDX,SRC;_",
+            "1:Vertex6;_;2;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex7;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex7;_;2;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex8;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex8;_;2;MKR;0;V;0;IDX,SRC;_",
+            "_:_;1^:Edge10^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge2^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_;1;FUS;0;V;0;GEN;_",
+            "_:_;1^:Edge6^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge12^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_;1;FUS;0;V;0;GEN;_",
+            "_:_;1^:Edge8^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge11^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_;1;FUS;0;V;0;GEN;_",
+            "_:_;1^:Edge9^;_^;1^;FUS^;0^;E^;0^;IDX^,SRC^;_,1^:Edge4^;_^;2^;FUS^;0^;E^;0^;IDX^,SRC^;_;1;FUS;0;V;0;GEN;_",
+            "_:_;1^:Face2^;_^;1^;FUS^;0^;F^;0^;IDX^,SRC^;_,1^:Face4^;_^;2^;FUS^;0^;F^;0^;IDX^,SRC^;_;1;FUS;0;E;0;GEN;_",
+            "_:_;1^:Face3^;_^;1^;FUS^;0^;F^;0^;IDX^,SRC^;_,1^:Face1^;_^;2^;FUS^;0^;F^;0^;IDX^,SRC^;_;1;FUS;0;E;0;GEN;_"
         }
     ));
 }
@@ -1909,6 +2084,40 @@ TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceEdgesV1)
     ));
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceEdgesV2)
+{
+    // Arrange
+    auto edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(0.0, 0.0, 8.0)).Edge();
+    auto edge2 = BRepBuilderAPI_MakeEdge(gp_Pnt(2.5, 0.0, 0.0), gp_Pnt(2.5, 0.0, 8.0)).Edge();
+    TopoShape edge1ts {App::HistoryAlgorithm::V2, edge1, 2L};
+    TopoShape edge2ts {App::HistoryAlgorithm::V2, edge2, 3L};
+    TopoShape topoShape {App::HistoryAlgorithm::V2, 1L};
+    // Act
+    topoShape.makeElementRuledSurface({edge1ts, edge2ts}, 0);  // TODO: orientation as enum?
+    auto elements = elementMap(topoShape);
+    // Assert shape is correct
+    EXPECT_EQ(topoShape.countSubElements("Wire"), 1);
+    EXPECT_FLOAT_EQ(getArea(topoShape.getShape()), 20);
+    // Assert that we're creating a correct element map
+    EXPECT_TRUE(topoShape.getMappedChildElements().empty());
+    EXPECT_EQ(elements.size(), 9);
+    EXPECT_EQ(elements.count(IndexedName("Edge", 1)), 1);
+    EXPECT_TRUE(allElementsMatch(
+        topoShape,
+        {
+            "1:Edge1;_;0;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge1;_;0;MKR;0;E;1;IDX,SRC;_",
+            "1:Vertex1;_;0;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex1;_;0;MKR;0;V;1;IDX,SRC;_",
+            "1:Vertex2;_;0;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex2;_;0;MKR;0;V;1;IDX,SRC;_",
+            "_:_;1^:Edge1^;_^;0^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge1^;_^;0^;MKR^;0^;E^;1^;IDX^,SRC^;_;1;RSF;0;F;0;LOW;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;0^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge1^^;_^^;0^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_;1;RSF;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;0^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge1^^;_^^;0^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_;1;RSF;1;E;0;UPP;_"
+        }
+    ));
+}
+
 TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceWiresV1)
 {
     // Arrange
@@ -1959,6 +2168,59 @@ TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceWiresV1)
             "Vertex4",
             "Vertex4;:L(Vertex4;D1);RSF",
             "Vertex4;D1",
+        }));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementRuledSurfaceWiresV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape cube1TS {App::HistoryAlgorithm::V2, cube1, 1L};
+    std::vector<TopoShape> subWires = cube1TS.getSubTopoShapes(TopAbs_WIRE);
+
+    EXPECT_EQ(subWires[0].getHistoryAlgorithm(), App::HistoryAlgorithm::V2);
+    EXPECT_EQ(subWires[1].getHistoryAlgorithm(), App::HistoryAlgorithm::V2);
+
+    // Act
+    auto surface = cube1TS.makeElementRuledSurface(
+        {subWires[0], subWires[1]},
+        0
+    );  // TODO: orientation as enum?
+    auto elements = elementMap(surface);
+    // Assert
+    EXPECT_EQ(surface.countSubElements("Wire"), 4);
+    EXPECT_NEAR(getArea(surface.getShape()), 4, 1e-7);
+    // Assert that we're creating a correct element map
+    EXPECT_TRUE(surface.getMappedChildElements().empty());
+    // EXPECT_EQ(elements.size(), 24);
+    // EXPECT_EQ(elements.count(IndexedName("Edge", 1)), 1);
+    EXPECT_TRUE(elementsMatch(  // Depending on OCCT versions can get 24 or 28 entries here.
+        surface,
+        {
+            "1:Edge1;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge1;_;1;MKR;0;E;1;IDX,SRC;_",
+            "1:Edge2;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge2;_;1;MKR;0;E;1;IDX,SRC;_",
+            "1:Edge3;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge3;_;1;MKR;0;E;1;IDX,SRC;_",
+            "1:Edge4;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Edge4;_;1;MKR;0;E;1;IDX,SRC;_",
+            "1:Vertex1;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex1;_;1;MKR;0;V;1;IDX,SRC;_",
+            "1:Vertex2;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex2;_;1;MKR;0;V;1;IDX,SRC;_",
+            "1:Vertex3;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex3;_;1;MKR;0;V;1;IDX,SRC;_",
+            "1:Vertex4;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex4;_;1;MKR;0;V;1;IDX,SRC;_",
+            "_:_;1^:Edge1^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge1^;_^;1^;MKR^;0^;E^;1^;IDX^,SRC^;_;1;RSF;0;F;0;LOW;_",
+            "_:_;1^:Edge2^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge2^;_^;1^;MKR^;0^;E^;1^;IDX^,SRC^;_;1;RSF;0;F;0;LOW;_",
+            "_:_;1^:Edge3^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge3^;_^;1^;MKR^;0^;E^;1^;IDX^,SRC^;_;1;RSF;0;F;0;LOW;_",
+            "_:_;1^:Edge4^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_,1^:Edge4^;_^;1^;MKR^;0^;E^;1^;IDX^,SRC^;_;1;RSF;0;F;0;LOW;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge1^^;_^^;1^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_,_^:_^;1^^:Edge2^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge2^^;_^^;1^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_;1;RSF;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge1^^;_^^;1^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_,_^:_^;1^^:Edge4^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge4^^;_^^;1^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_;1;RSF;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge2^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge2^^;_^^;1^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_,_^:_^;1^^:Edge3^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge3^^;_^^;1^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_;1;RSF;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge3^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge3^^;_^^;1^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_,_^:_^;1^^:Edge4^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^,1^^:Edge4^^;_^^;1^^;MKR^^;0^^;E^^;1^^;IDX^^,SRC^^;_^;1^;RSF^;0^;F^;0^;LOW^;_;1;RSF;0;E;0;UPP;_"
         }));
 }
 
@@ -2015,6 +2277,79 @@ TEST_F(TopoShapeExpansionTest, makeElementLoftV1)
             "Vertex2;:G(Vertex2;K-1;:H2:4,V);LFT;:H1:1c,E", "Vertex2;:H1,V", "Vertex2;:H2,V",
             "Vertex3;:G(Vertex3;K-1;:H2:4,V);LFT;:H1:1c,E", "Vertex3;:H1,V", "Vertex3;:H2,V",
             "Vertex4;:G(Vertex4;K-1;:H2:4,V);LFT;:H1:1c,E", "Vertex4;:H1,V", "Vertex4;:H2,V",
+        }
+    ));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementLoftV2)
+{
+    // Loft must have either all open or all closed sections to work, we'll do two closed.
+    // Arrange
+    const float Len = 5;
+    const float Wid = 5;
+    auto [face1, wire1, edge1, edge2, edge3, edge4] = CreateRectFace(Len, Wid);
+    auto transform {gp_Trsf()};
+    transform.SetTranslation(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(0.0, 0.0, 10.0));
+    auto wire2 = wire1;  // Shallow copy
+    wire2.Move(TopLoc_Location(transform));
+    TopoShape wire1ts {App::HistoryAlgorithm::V2, wire1, 1L};  // One of these shapes should have a
+                                                               // tag or else we won't get an
+                                                               // Element Map
+    TopoShape wire2ts {App::HistoryAlgorithm::V2, wire2, 2L};  // If you change either tag or
+                                                               // eliminate one it changes the
+                                                               // resulting name.
+    std::vector<TopoShape> shapes = {wire1ts, wire2ts};
+    // Act
+    auto& topoShape = (new TopoShape(App::HistoryAlgorithm::V2))
+                          ->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::notRuled);
+    auto& topoShape2 = (new TopoShape(App::HistoryAlgorithm::V2))
+                           ->makeElementLoft(shapes, IsSolid::solid, IsRuled::notRuled);
+    auto& topoShape3 = (new TopoShape(App::HistoryAlgorithm::V2))
+                           ->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::ruled);
+    auto& topoShape4 = (new TopoShape(App::HistoryAlgorithm::V2))
+                           ->makeElementLoft(shapes, IsSolid::solid, IsRuled::ruled);
+    auto& topoShape5
+        = (new TopoShape(App::HistoryAlgorithm::V2))
+              ->makeElementLoft(shapes, IsSolid::notSolid, IsRuled::notRuled, IsClosed::closed);
+    auto elements = elementMap((topoShape));
+    // Assert that we haven't broken the basic Loft functionality
+    EXPECT_EQ(topoShape.countSubElements("Wire"), 4);
+    EXPECT_DOUBLE_EQ(getArea(topoShape.getShape()), 200);
+    EXPECT_NEAR(getVolume(topoShape.getShape()), 166.66667, 1e-5);
+    EXPECT_DOUBLE_EQ(getVolume(topoShape2.getShape()), 250);
+    EXPECT_NEAR(getVolume(topoShape3.getShape()), 166.66667, 1e-5);
+    EXPECT_DOUBLE_EQ(getVolume(topoShape4.getShape()), 250);
+    EXPECT_NEAR(getVolume(topoShape5.getShape()), 0, 1e-07);
+    // Assert that we're creating a correct element map
+    EXPECT_TRUE(topoShape.getMappedChildElements().empty());
+    EXPECT_EQ(elements.size(), 24);
+    EXPECT_TRUE(allElementsMatch(
+        topoShape,
+        {
+            "0:Edge1;_;1;MKR;0;E;0;IDX,SRC;_",
+            "0:Edge1;_;2;MKR;0;E;0;IDX,SRC;_",
+            "0:Edge2;_;1;MKR;0;E;0;IDX,SRC;_",
+            "0:Edge2;_;2;MKR;0;E;0;IDX,SRC;_",
+            "0:Edge3;_;1;MKR;0;E;0;IDX,SRC;_",
+            "0:Edge3;_;2;MKR;0;E;0;IDX,SRC;_",
+            "0:Edge4;_;1;MKR;0;E;0;IDX,SRC;_",
+            "0:Edge4;_;2;MKR;0;E;0;IDX,SRC;_",
+            "0:Vertex1;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex1;_;2;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex2;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex2;_;2;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex3;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex3;_;2;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex4;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex4;_;2;MKR;0;V;0;IDX,SRC;_",
+            "_:_;1^:Edge1^;_^;1^;LFT^;0^;E^;0^;IDX^,SRC^;_,1^:Edge1^;_^;2^;LFT^;0^;E^;0^;IDX^,SRC^;_;1;LFT;0;F;0;GEN;_",
+            "_:_;1^:Edge2^;_^;1^;LFT^;0^;E^;0^;IDX^,SRC^;_,1^:Edge2^;_^;2^;LFT^;0^;E^;0^;IDX^,SRC^;_;1;LFT;0;F;0;GEN;_",
+            "_:_;1^:Edge3^;_^;1^;LFT^;0^;E^;0^;IDX^,SRC^;_,1^:Edge3^;_^;2^;LFT^;0^;E^;0^;IDX^,SRC^;_;1;LFT;0;F;0;GEN;_",
+            "_:_;1^:Edge4^;_^;1^;LFT^;0^;E^;0^;IDX^,SRC^;_,1^:Edge4^;_^;2^;LFT^;0^;E^;0^;IDX^,SRC^;_;1;LFT;0;F;0;GEN;_",
+            "_:_;1^:Vertex1^;_^;1^;LFT^;0^;V^;0^;IDX^,SRC^;_,1^:Vertex1^;_^;2^;LFT^;0^;V^;0^;IDX^,SRC^;_;1;LFT;0;E;0;GEN;_",
+            "_:_;1^:Vertex2^;_^;1^;LFT^;0^;V^;0^;IDX^,SRC^;_,1^:Vertex2^;_^;2^;LFT^;0^;V^;0^;IDX^,SRC^;_;1;LFT;0;E;0;GEN;_",
+            "_:_;1^:Vertex3^;_^;1^;LFT^;0^;V^;0^;IDX^,SRC^;_,1^:Vertex3^;_^;2^;LFT^;0^;V^;0^;IDX^,SRC^;_;1;LFT;0;E;0;GEN;_",
+            "_:_;1^:Vertex4^;_^;1^;LFT^;0^;V^;0^;IDX^,SRC^;_,1^:Vertex4^;_^;2^;LFT^;0^;V^;0^;IDX^,SRC^;_;1;LFT;0;E;0;GEN;_"
         }
     ));
 }
@@ -2151,6 +2486,32 @@ TEST_F(TopoShapeExpansionTest, makeElementPipeShellV1)
     EXPECT_EQ(elements.size(), 24);
     EXPECT_EQ(elements.count(IndexedName("Edge", 1)), 1);
     EXPECT_EQ(elements[IndexedName("Edge", 1)], MappedName("Vertex1;:G;PSH;:H2:7,E"));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementPipeShellV2)
+{
+    // Arrange
+    const float Len = 5;
+    const float Wid = 5;
+    auto [face1, wire1, edge1, edge2, edge3, edge4] = CreateRectFace(Len, Wid);
+    auto edge5 = BRepBuilderAPI_MakeEdge(gp_Pnt(0.0, 0.0, 0.0), gp_Pnt(0.0, 0.0, -8.0)).Edge();
+    auto wire2 = BRepBuilderAPI_MakeWire({edge5}).Wire();
+    TopoShape face1ts {App::HistoryAlgorithm::V2, face1, 1L};
+    TopoShape edge5ts {App::HistoryAlgorithm::V2, edge5, 2L};
+    std::vector<TopoShape> shapes = {face1ts, edge5ts};
+    // Act
+    auto& topoShape = (new TopoShape(App::HistoryAlgorithm::V2))
+                          ->makeElementPipeShell(shapes, MakeSolid::noSolid, false);
+    auto elements = elementMap((topoShape));
+    // Assert that we haven't broken the basic Loft functionality
+    EXPECT_EQ(topoShape.countSubElements("Wire"), 4);
+    EXPECT_DOUBLE_EQ(getArea(topoShape.getShape()), 160);
+    EXPECT_NEAR(getVolume(topoShape.getShape()), 133.33334, 1e-5);
+    // Assert that we're creating a correct element map
+    EXPECT_TRUE(topoShape.getMappedChildElements().empty());
+    EXPECT_EQ(elements.size(), 24);
+    EXPECT_EQ(elements.count(IndexedName("Edge", 1)), 1);
+    EXPECT_EQ(elements[IndexedName("Edge", 1)], MappedName("_:_;1^:Vertex1^;_^;2^;PSH^;0^;V^;0^;IDX^,SRC^;_;1;PSH;0;E;0;GEN;_"));
 }
 
 TEST_F(TopoShapeExpansionTest, makeElementThickSolid)
@@ -2683,6 +3044,133 @@ TEST_F(TopoShapeExpansionTest, makeElementFilletV1)
     ));
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementFilletV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape cube1TS {App::HistoryAlgorithm::V2, cube1, 1L};
+    auto edges = cube1TS.getSubTopoShapes(TopAbs_EDGE);
+    // Act
+    cube1TS.makeElementFillet({cube1TS}, edges, .05, .05);
+    auto elements = elementMap(cube1TS);
+    // Assert shape is correct
+    EXPECT_EQ(cube1TS.countSubElements("Wire"), 26);
+    EXPECT_NEAR(getArea(cube1TS.getShape()), 5.739646, 1e-6);
+    // Assert that we're creating a correct element map
+    EXPECT_TRUE(cube1TS.getMappedChildElements().empty());
+    EXPECT_TRUE(elementsMatch(
+        cube1TS,
+        {
+            "1:Face1;_;1;FLT;0;F;0;IDX,SRC;_",
+            "1:Face2;_;1;FLT;0;F;0;IDX,SRC;_",
+            "1:Face3;_;1;FLT;0;F;0;IDX,SRC;_",
+            "1:Face4;_;1;FLT;0;F;0;IDX,SRC;_",
+            "1:Face5;_;1;FLT;0;F;0;IDX,SRC;_",
+            "1:Face6;_;1;FLT;0;F;0;IDX,SRC;_",
+            "_:_;1^:Edge10^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge11^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge12^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge1^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge2^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge3^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge4^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge5^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge6^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge7^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge8^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Edge9^;_^;1^;FLT^;0^;E^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Face1^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge1^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge2^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex1^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face1^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge1^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge4^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex2^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face1^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge1^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face1^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge2^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge3^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex3^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face1^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge2^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face1^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge3^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face1^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge4^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge3^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex4^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face1^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge4^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face3^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge10^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge5^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex5^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face3^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge10^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face3^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge5^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face3^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge9^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge5^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex6^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face3^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge9^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face4^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge11^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge7^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex8^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face4^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge11^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face4^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge12^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge7^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex7^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face4^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge12^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face4^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge7^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face5^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge11^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge8^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex8^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face5^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge11^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face5^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge8^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face5^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge9^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge8^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex6^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face5^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge9^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face6^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge10^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge6^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex5^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face6^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge10^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face6^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge12^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge6^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex7^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;1^:Face6^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge12^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Face6^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge6^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;1^:Vertex1^;_^;1^;FLT^;0^;V^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Vertex2^;_^;1^;FLT^;0^;V^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Vertex3^;_^;1^;FLT^;0^;V^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Vertex4^;_^;1^;FLT^;0^;V^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Vertex5^;_^;1^;FLT^;0^;V^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Vertex6^;_^;1^;FLT^;0^;V^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Vertex7^;_^;1^;FLT^;0^;V^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;1^:Vertex8^;_^;1^;FLT^;0^;V^;0^;IDX^,SRC^;_;1;FLT;0;F;0;GEN;_",
+            "_:_;_^:_^;1^^:Edge10^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex5^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge11^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex8^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge12^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex7^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face3^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex1^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face3^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge10^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex1^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex2^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face3^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge9^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge1^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex2^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge2^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face6^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Vertex3^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge12^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge2^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face6^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge2^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex1^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face6^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge10^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge2^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex1^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge2^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex3^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge3^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face4^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge3^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex3^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face4^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge12^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge3^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex3^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge3^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex4^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face4^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge11^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge3^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex4^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge4^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face5^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Vertex4^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge11^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge4^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face5^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge4^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex2^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face5^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Edge9^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge4^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex2^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge4^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex4^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge5^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face2^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge5^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge6^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex5^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face2^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge5^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge8^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex6^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face2^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge5^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex5^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge5^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex6^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge6^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face2^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge6^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge7^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face2^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Vertex7^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge6^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex5^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge6^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex7^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge7^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face2^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge7^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex7^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge7^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex8^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge8^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face2^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge8^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge7^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,1^:Face2^;_^;1^;FLT^;0^;F^;0^;IDX^,SRC^;_,_^:_^;1^^:Vertex8^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;V;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge8^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex6^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge8^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex8^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Edge9^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Vertex6^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex1^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge10^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex1^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex2^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge9^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex2^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex3^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge12^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex3^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex4^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_,_^:_^;1^^:Edge11^^;_^^;1^^;FLT^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex4^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex5^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex6^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex7^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_",
+            "_:_;_^:_^;1^^:Vertex8^^;_^^;1^^;FLT^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;FLT^;0^;F^;0^;GEN^;_;1;FLT;0;E;0;UPP;_"
+        }
+    ));
+}
+
 TEST_F(TopoShapeExpansionTest, makeElementSliceV1)
 {
     // Arrange
@@ -2710,6 +3198,37 @@ TEST_F(TopoShapeExpansionTest, makeElementSliceV1)
             "Face1;:G7;SLC;:H1:8,E;SLC;:H1:4,E",
             "Face1;:G8;SLC;:H1:8,E;SLC;:H1:4,E",
             "Face1;:G;SLC;:H1:7,V;SLC;:H1:4,V",
+        }
+    ));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementSliceV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape cube1TS {App::HistoryAlgorithm::V2, cube1};
+
+    auto faces = cube1TS.getSubShapes(TopAbs_FACE);
+    TopoShape slicer {App::HistoryAlgorithm::V2, faces[0]};
+    Base::Vector3d direction {1.0, 0.0, 0.0};
+    // Act
+    auto& result = slicer.makeElementSlice(cube1TS, direction, 0.5);
+    // Assert shape is correct
+    EXPECT_FLOAT_EQ(getLength(result.getShape()), 4);
+    EXPECT_EQ(TopAbs_ShapeEnum::TopAbs_WIRE, result.getShape().ShapeType());
+    // Assert that we're creating a correct element map
+    EXPECT_TRUE(result.getMappedChildElements().empty());
+    EXPECT_TRUE(elementsMatch(
+        result,
+        {
+            "_:_;1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;V;0;GEN;_",
+            "_:_;1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;1;V;0;GEN;_",
+            "_:_;1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;2;V;0;GEN;_",
+            "_:_;1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;3;V;0;GEN;_",
+            "_:_;1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;4;V;0;GEN;_",
+            "_:_;1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;5;V;0;GEN;_",
+            "_:_;1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;6;V;0;GEN;_",
+            "_:_;1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;7;V;0;GEN;_"
         }
     ));
 }
@@ -2769,6 +3288,61 @@ TEST_F(TopoShapeExpansionTest, makeElementSlicesV1)
                                                              // TopoNaming logics
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementSlicesV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape cube1TS {App::HistoryAlgorithm::V2, cube1, 1L};
+    auto faces = cube1TS.getSubShapes(TopAbs_FACE);
+    TopoShape slicer {App::HistoryAlgorithm::V2, faces[0]};
+    Base::Vector3d direction {1.0, 0.0, 0.0};
+    // Act
+    auto& result = slicer.makeElementSlices(cube1TS, direction, {0.25, 0.5, 0.75});
+    auto subTopoShapes = result.getSubTopoShapes(TopAbs_WIRE);
+    // Assert shape is correct
+    EXPECT_EQ(result.countSubElements("Wire"), 3);
+    EXPECT_FLOAT_EQ(getLength(result.getShape()), 12);
+    EXPECT_FLOAT_EQ(getLength(subTopoShapes[0].getShape()), 4);
+    EXPECT_EQ(TopAbs_ShapeEnum::TopAbs_COMPOUND, result.getShape().ShapeType());
+    EXPECT_EQ(TopAbs_ShapeEnum::TopAbs_WIRE, subTopoShapes[0].getShape().ShapeType());
+    EXPECT_EQ(TopAbs_ShapeEnum::TopAbs_WIRE, subTopoShapes[1].getShape().ShapeType());
+    EXPECT_EQ(TopAbs_ShapeEnum::TopAbs_WIRE, subTopoShapes[2].getShape().ShapeType());
+    // Assert that we're creating a correct element map
+    EXPECT_TRUE(result.getMappedChildElements().empty());
+    EXPECT_TRUE(elementsMatch(
+        result,
+        {
+            "_:_;1^:Edge10^;_^;1^;SLC^;0^;E^;0^;IDX^,SRC^;_,1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;V;0;GEN;_",
+            "_:_;1^:Edge10^;_^;1^;SLC_2^;0^;E^;0^;IDX^,SRC^;_,2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_2;0;V;0;GEN;_",
+            "_:_;1^:Edge10^;_^;1^;SLC_3^;0^;E^;0^;IDX^,SRC^;_,3^:Face1^;_^;3^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_3;0;V;0;GEN;_",
+            "_:_;1^:Edge11^;_^;1^;SLC^;0^;E^;0^;IDX^,SRC^;_,1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;V;0;GEN;_",
+            "_:_;1^:Edge11^;_^;1^;SLC_2^;0^;E^;0^;IDX^,SRC^;_,2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_2;0;V;0;GEN;_",
+            "_:_;1^:Edge11^;_^;1^;SLC_3^;0^;E^;0^;IDX^,SRC^;_,3^:Face1^;_^;3^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_3;0;V;0;GEN;_",
+            "_:_;1^:Edge12^;_^;1^;SLC^;0^;E^;0^;IDX^,SRC^;_,1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;V;0;GEN;_",
+            "_:_;1^:Edge12^;_^;1^;SLC_2^;0^;E^;0^;IDX^,SRC^;_,2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_2;0;V;0;GEN;_",
+            "_:_;1^:Edge12^;_^;1^;SLC_3^;0^;E^;0^;IDX^,SRC^;_,3^:Face1^;_^;3^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_3;0;V;0;GEN;_",
+            "_:_;1^:Edge9^;_^;1^;SLC^;0^;E^;0^;IDX^,SRC^;_,1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;V;0;GEN;_",
+            "_:_;1^:Edge9^;_^;1^;SLC_2^;0^;E^;0^;IDX^,SRC^;_,2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_2;0;V;0;GEN;_",
+            "_:_;1^:Edge9^;_^;1^;SLC_3^;0^;E^;0^;IDX^,SRC^;_,3^:Face1^;_^;3^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_3;0;V;0;GEN;_",
+            "_:_;1^:Face3^;_^;1^;SLC^;0^;F^;0^;IDX^,SRC^;_,1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;E;0;GEN;_",
+            "_:_;1^:Face3^;_^;1^;SLC_2^;0^;F^;0^;IDX^,SRC^;_,2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_2;0;E;0;GEN;_",
+            "_:_;1^:Face3^;_^;1^;SLC_3^;0^;F^;0^;IDX^,SRC^;_,3^:Face1^;_^;3^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_3;0;E;0;GEN;_",
+            "_:_;1^:Face4^;_^;1^;SLC^;0^;F^;0^;IDX^,SRC^;_,1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;E;0;GEN;_",
+            "_:_;1^:Face4^;_^;1^;SLC_2^;0^;F^;0^;IDX^,SRC^;_,2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_2;0;E;0;GEN;_",
+            "_:_;1^:Face4^;_^;1^;SLC_3^;0^;F^;0^;IDX^,SRC^;_,3^:Face1^;_^;3^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_3;0;E;0;GEN;_",
+            "_:_;1^:Face5^;_^;1^;SLC^;0^;F^;0^;IDX^,SRC^;_,1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;E;0;GEN;_",
+            "_:_;1^:Face5^;_^;1^;SLC_2^;0^;F^;0^;IDX^,SRC^;_,2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_2;0;E;0;GEN;_",
+            "_:_;1^:Face5^;_^;1^;SLC_3^;0^;F^;0^;IDX^,SRC^;_,3^:Face1^;_^;3^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_3;0;E;0;GEN;_",
+            "_:_;1^:Face6^;_^;1^;SLC^;0^;F^;0^;IDX^,SRC^;_,1^:Face1^;_^;1^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC;0;E;0;GEN;_",
+            "_:_;1^:Face6^;_^;1^;SLC_2^;0^;F^;0^;IDX^,SRC^;_,2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_2;0;E;0;GEN;_",
+            "_:_;1^:Face6^;_^;1^;SLC_3^;0^;F^;0^;IDX^,SRC^;_,3^:Face1^;_^;3^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;SLC_3;0;E;0;GEN;_"
+        }
+    ));
+    EXPECT_FALSE(subTopoShapes[0].getElementMap().empty());  // Changed with PR#12471. Probably will
+                                                             // change again after importing other
+                                                             // TopoNaming logics
+}
+
 TEST_F(TopoShapeExpansionTest, makeElementMirrorV1)
 {
     // Arrange
@@ -2798,6 +3372,57 @@ TEST_F(TopoShapeExpansionTest, makeElementMirrorV1)
          "Vertex1;:M;MIR;:H1:7,V", "Vertex2;:M;MIR;:H1:7,V", "Vertex3;:M;MIR;:H1:7,V",
          "Vertex4;:M;MIR;:H1:7,V", "Vertex5;:M;MIR;:H1:7,V", "Vertex6;:M;MIR;:H1:7,V",
          "Vertex7;:M;MIR;:H1:7,V", "Vertex8;:M;MIR;:H1:7,V"}
+    ));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementMirrorV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape cube1TS {App::HistoryAlgorithm::V2, cube1, 1L};
+    auto edges = cube1TS.getSubTopoShapes(TopAbs_EDGE);
+    gp_Ax2 axis {gp_Pnt {0, 0, 0}, gp_Dir {1, 0, 0}};
+    // Act
+    auto& result = cube1TS.makeElementMirror(cube1TS, axis);
+    auto elements = elementMap(cube1TS);
+    Base::BoundBox3d bb = result.getBoundBox();
+    // Assert shape is correct
+    EXPECT_TRUE(PartTestHelpers::boxesMatch(bb, Base::BoundBox3d(-1, 0, 0, 0, 1, 1)));
+    EXPECT_EQ(result.countSubElements("Wire"), 6);
+    EXPECT_FLOAT_EQ(getVolume(result.getShape()), 1);
+    EXPECT_EQ(TopAbs_ShapeEnum::TopAbs_SOLID, result.getShape().ShapeType());
+    // Assert that we're creating a correct element map
+    EXPECT_TRUE(result.getMappedChildElements().empty());
+    EXPECT_TRUE(elementsMatch(
+        result,
+        {
+            "1:Edge10;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge11;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge12;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge1;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge2;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge3;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge4;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge5;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge6;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge7;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge8;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Edge9;_;1;MIR;0;E;0;IDX,SRC;_",
+            "1:Face1;_;1;MIR;0;F;0;IDX,SRC;_",
+            "1:Face2;_;1;MIR;0;F;0;IDX,SRC;_",
+            "1:Face3;_;1;MIR;0;F;0;IDX,SRC;_",
+            "1:Face4;_;1;MIR;0;F;0;IDX,SRC;_",
+            "1:Face5;_;1;MIR;0;F;0;IDX,SRC;_",
+            "1:Face6;_;1;MIR;0;F;0;IDX,SRC;_",
+            "1:Vertex1;_;1;MIR;0;V;0;IDX,SRC;_",
+            "1:Vertex2;_;1;MIR;0;V;0;IDX,SRC;_",
+            "1:Vertex3;_;1;MIR;0;V;0;IDX,SRC;_",
+            "1:Vertex4;_;1;MIR;0;V;0;IDX,SRC;_",
+            "1:Vertex5;_;1;MIR;0;V;0;IDX,SRC;_",
+            "1:Vertex6;_;1;MIR;0;V;0;IDX,SRC;_",
+            "1:Vertex7;_;1;MIR;0;V;0;IDX,SRC;_",
+            "1:Vertex8;_;1;MIR;0;V;0;IDX,SRC;_"
+        }
     ));
 }
 
@@ -3117,6 +3742,52 @@ TEST_F(TopoShapeExpansionTest, makeElementRevolveV1)
     ));
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementRevolveV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape topoShape1 {App::HistoryAlgorithm::V2, cube1, 1L};
+    gp_Ax1 axis {gp_Pnt {0, 0, 0}, gp_Dir {0, 1, 0}};
+    double angle = 45;
+    auto subTopoFaces = topoShape1.getSubTopoShapes(TopAbs_FACE);
+    subTopoFaces[0].Tag = 2L;
+    // Act
+    TopoShape result = subTopoFaces[0].makeElementRevolve(axis, angle);
+    auto elements = elementMap(result);
+    Base::BoundBox3d bb = result.getBoundBox();
+    // Assert shape is correct
+    EXPECT_TRUE(
+        PartTestHelpers::boxesMatch(bb, Base::BoundBox3d(0.0, 0.0, 0.0, 0.85090352453411933, 1.0, 1.0))
+    );
+    EXPECT_NEAR(getVolume(result.getShape()), 0.50885141, 1e-6);
+    // Assert elementMap is correct
+    EXPECT_TRUE(elementsMatch(
+        result,
+        {
+            "2:Edge1;_;2;MKR;0;E;0;IDX,SRC;_",
+            "2:Edge2;_;2;MKR;0;E;0;IDX,SRC;_",
+            "2:Edge3;_;2;MKR;0;E;0;IDX,SRC;_",
+            "2:Edge4;_;2;MKR;0;E;0;IDX,SRC;_",
+            "2:Face1;_;2;MKR;0;F;0;IDX,SRC;_",
+            "2:Vertex1;_;2;MKR;0;V;0;IDX,SRC;_",
+            "2:Vertex2;_;2;MKR;0;V;0;IDX,SRC;_",
+            "2:Vertex3;_;2;MKR;0;V;0;IDX,SRC;_",
+            "2:Vertex4;_;2;MKR;0;V;0;IDX,SRC;_",
+            "_:_;2^:Edge1^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;2;RVL;0;F;0;GEN;_",
+            "_:_;2^:Edge2^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;2;RVL;0;E;0;PRJ;_",
+            "_:_;2^:Edge2^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;2;RVL;0;F;0;GEN;_",
+            "_:_;2^:Edge3^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;2;RVL;0;F;0;GEN;_",
+            "_:_;2^:Edge4^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;2;RVL;0;F;0;LOW;_",
+            "_:_;2^:Vertex1^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;2;RVL;0;E;0;GEN;_",
+            "_:_;2^:Vertex1^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;2;RVL;0;V;0;PRJ;_",
+            "_:_;2^:Vertex3^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;2;RVL;0;E;0;GEN;_",
+            "_:_;2^:Vertex3^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;2;RVL;0;V;0;PRJ;_",
+            "_:_;_^:_^;2^^:Edge1^^;_^^;2^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;2^;RVL^;0^;F^;0^;GEN^;_,_^:_^;2^^:Edge4^^;_^^;2^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;2^;RVL^;0^;F^;0^;LOW^;_;2;RVL;0;E;0;UPP;_",
+            "_:_;_^:_^;2^^:Edge3^^;_^^;2^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;2^;RVL^;0^;F^;0^;GEN^;_,_^:_^;2^^:Edge4^^;_^^;2^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;2^;RVL^;0^;F^;0^;LOW^;_;2;RVL;0;E;0;UPP;_"
+        }
+    ));
+}
+
 TEST_F(TopoShapeExpansionTest, makeElementPrismV1)
 {
     // Arrange
@@ -3160,6 +3831,54 @@ TEST_F(TopoShapeExpansionTest, makeElementPrismV1)
             "Vertex3;:H2,V",
             "Vertex4;:G;XTR;:H2:7,E",
             "Vertex4;:H2,V",
+        }
+    ));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementPrismV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape topoShape1 {App::HistoryAlgorithm::V2, cube1, 1L};
+    auto subTopoFaces = topoShape1.getSubTopoShapes(TopAbs_FACE);
+    subTopoFaces[0].Tag = 2L;
+    // Act
+    TopoShape& result = topoShape1.makeElementPrism(subTopoFaces[0], {0.75, 0, 0});
+    auto elements = elementMap(result);
+    Base::BoundBox3d bb = result.getBoundBox();
+    // Assert shape is correct
+    EXPECT_TRUE(PartTestHelpers::boxesMatch(bb, Base::BoundBox3d(0.0, 0.0, 0.0, 0.75, 1.0, 1.0)));
+    EXPECT_FLOAT_EQ(getVolume(result.getShape()), 0.75);
+    // Assert elementMap is correct
+    EXPECT_TRUE(elementsMatch(
+        result,
+        {
+            "2:Edge1;_;2;MKR;0;E;0;IDX,SRC;_",
+            "2:Edge2;_;2;MKR;0;E;0;IDX,SRC;_",
+            "2:Edge3;_;2;MKR;0;E;0;IDX,SRC;_",
+            "2:Edge4;_;2;MKR;0;E;0;IDX,SRC;_",
+            "2:Face1;_;2;MKR;0;F;0;IDX,SRC;_",
+            "2:Vertex1;_;2;MKR;0;V;0;IDX,SRC;_",
+            "2:Vertex2;_;2;MKR;0;V;0;IDX,SRC;_",
+            "2:Vertex3;_;2;MKR;0;V;0;IDX,SRC;_",
+            "2:Vertex4;_;2;MKR;0;V;0;IDX,SRC;_",
+            "_:_;2^:Edge1^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;XTR;0;E;0;PRJ;_",
+            "_:_;2^:Edge1^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;XTR;0;F;0;GEN;_",
+            "_:_;2^:Edge2^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;XTR;0;E;0;PRJ;_",
+            "_:_;2^:Edge2^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;XTR;0;F;0;GEN;_",
+            "_:_;2^:Edge3^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;XTR;0;E;0;PRJ;_",
+            "_:_;2^:Edge3^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;XTR;0;F;0;GEN;_",
+            "_:_;2^:Edge4^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;XTR;0;E;0;PRJ;_",
+            "_:_;2^:Edge4^;_^;2^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;XTR;0;F;0;GEN;_",
+            "_:_;2^:Face1^;_^;2^;MKR^;0^;F^;0^;IDX^,SRC^;_;1;XTR;0;F;0;PRJ;_",
+            "_:_;2^:Vertex1^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;XTR;0;E;0;GEN;_",
+            "_:_;2^:Vertex1^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;XTR;0;V;0;PRJ;_",
+            "_:_;2^:Vertex2^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;XTR;0;E;0;GEN;_",
+            "_:_;2^:Vertex2^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;XTR;0;V;0;PRJ;_",
+            "_:_;2^:Vertex3^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;XTR;0;E;0;GEN;_",
+            "_:_;2^:Vertex3^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;XTR;0;V;0;PRJ;_",
+            "_:_;2^:Vertex4^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;XTR;0;E;0;GEN;_",
+            "_:_;2^:Vertex4^;_^;2^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;XTR;0;V;0;PRJ;_"
         }
     ));
 }
@@ -3223,6 +3942,38 @@ TEST_F(TopoShapeExpansionTest, makeElementFilledFaceV1)
             //                                     "Vertex2;:G;FFC;:H2:7,V",
             //                                     "Vertex3;:G;FFC;:H2:7,V",
             //                                     "Vertex4;:G;FFC;:H2:7,V",
+        }
+    ));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementFilledFaceV2)
+{
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    TopoShape topoShape1 {App::HistoryAlgorithm::V2, cube1, 1L};
+    auto wires = topoShape1.getSubShapes(TopAbs_WIRE);
+    TopoShape topoShape2 {App::HistoryAlgorithm::V2, wires[0], 2L};
+    // Act
+    auto params = TopoShape::BRepFillingParams();
+    TopoShape& result = topoShape1.makeElementFilledFace({topoShape2}, params);
+    auto elements = elementMap(result);
+    Base::BoundBox3d bb = result.getBoundBox();
+    // Assert shape is correct
+    EXPECT_TRUE(PartTestHelpers::boxesMatch(bb, Base::BoundBox3d(0.0, -0.6, -0.6, 0, 1.6, 1.6)));
+    EXPECT_FLOAT_EQ(getArea(result.getShape()), 1);
+    // Assert elementMap is correct
+    EXPECT_TRUE(elementsMatch(
+        result,
+        {
+            "_:_;1^:Edge1^;_^;2^;FFC^;0^;E^;0^;IDX^,SRC^;_;1;FFC;0;E;0;GEN;_",
+            "_:_;1^:Edge2^;_^;2^;FFC^;0^;E^;0^;IDX^,SRC^;_;1;FFC;0;E;0;GEN;_",
+            "_:_;1^:Edge3^;_^;2^;FFC^;0^;E^;0^;IDX^,SRC^;_;1;FFC;0;E;0;GEN;_",
+            "_:_;1^:Edge4^;_^;2^;FFC^;0^;E^;0^;IDX^,SRC^;_;1;FFC;0;E;0;GEN;_",
+            "_:_;1^:Vertex1^;_^;2^;FFC^;0^;V^;0^;IDX^,SRC^;_;1;FFC;0;V;0;GEN;_",
+            "_:_;1^:Vertex2^;_^;2^;FFC^;0^;V^;0^;IDX^,SRC^;_;1;FFC;0;V;0;GEN;_",
+            "_:_;1^:Vertex3^;_^;2^;FFC^;0^;V^;0^;IDX^,SRC^;_;1;FFC;0;V;0;GEN;_",
+            "_:_;1^:Vertex4^;_^;2^;FFC^;0^;V^;0^;IDX^,SRC^;_;1;FFC;0;V;0;GEN;_",
+            "_:_;_^:_^;1^^:Edge4^^;_^^;2^^;FFC^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FFC^;0^;E^;0^;GEN^;_,_^:_^;1^^:Edge1^^;_^^;2^^;FFC^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FFC^;0^;E^;0^;GEN^;_,_^:_^;1^^:Edge2^^;_^^;2^^;FFC^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FFC^;0^;E^;0^;GEN^;_,_^:_^;1^^:Edge3^^;_^^;2^^;FFC^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;FFC^;0^;E^;0^;GEN^;_;1;FFC;0;F;0;LOW;_"
         }
     ));
 }
@@ -3435,7 +4186,7 @@ TEST_F(TopoShapeExpansionTest, makeElementEvolve)
     EXPECT_EQ(spine.getElementMap().size(), 0);
 }
 
-TEST_F(TopoShapeExpansionTest, traceElementV1)
+TEST_F(TopoShapeExpansionTest, traceElement)
 {
     // Arrange
     auto [cube1, cube2] = CreateTwoCubes();
@@ -3649,6 +4400,139 @@ TEST_F(TopoShapeExpansionTest, makeElementOffsetV1)
     ));
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementOffsetV2)
+{
+    // Arrange
+    // Arrange
+    auto [cube1, cube2] = CreateTwoCubes();
+    auto tr {gp_Trsf()};
+    tr.SetTranslation(gp_Vec(gp_XYZ(-0.5, -0.5, 0)));
+    cube2.Move(TopLoc_Location(tr));
+    TopoShape topoShape1 {App::HistoryAlgorithm::V2, cube1, 1L};
+    TopoShape topoShape2 {App::HistoryAlgorithm::V2, cube2, 2L};
+    // Act
+    //    TopoShape topoShape3 {6L};
+    TopoShape result {App::HistoryAlgorithm::V2, 3L};
+    //    topoShape1.makeElementFuse({topoShape2,topoShape2});  // op, tolerance
+    result.makeElementOffset(topoShape1, 0.25, 1e-07);
+    auto elements = elementMap(result);
+    Base::BoundBox3d bb = result.getBoundBox();
+    // Assert shape is correct
+    EXPECT_TRUE(
+        PartTestHelpers::boxesMatch(bb, Base::BoundBox3d(-0.25, -0.25, -0.25, 1.25, 1.25, 1.25))
+    );
+    EXPECT_NEAR(getVolume(result.getShape()), 3.1544986, 1e-6);
+    // Assert elementMap is correct
+    //    EXPECT_EQ(elements.size(), 98);
+    //    EXPECT_EQ(elements.count(IndexedName("Face", 1)), 1);
+    //    EXPECT_EQ(
+    //        elements[IndexedName("Face", 1)],
+    //        MappedName("Face2;:G;OFS;:H1:7,F"));
+    EXPECT_TRUE(allElementsSimilar(
+        result,
+        {
+            "_:_;3^:Edge10^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge11^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge12^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge1^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge2^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge3^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge4^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge5^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge6^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge7^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge8^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Edge9^;_^;1^;OFS^;0^;E^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Face1^;_^;1^;OFS^;0^;F^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Face2^;_^;1^;OFS^;0^;F^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Face3^;_^;1^;OFS^;0^;F^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Face4^;_^;1^;OFS^;0^;F^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Face5^;_^;1^;OFS^;0^;F^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Face6^;_^;1^;OFS^;0^;F^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Vertex1^;_^;1^;OFS^;0^;V^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Vertex2^;_^;1^;OFS^;0^;V^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Vertex3^;_^;1^;OFS^;0^;V^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Vertex4^;_^;1^;OFS^;0^;V^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Vertex5^;_^;1^;OFS^;0^;V^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Vertex6^;_^;1^;OFS^;0^;V^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Vertex7^;_^;1^;OFS^;0^;V^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;3^:Vertex8^;_^;1^;OFS^;0^;V^;0^;IDX^,SRC^;_;3;OFS;0;F;0;GEN;_",
+            "_:_;_^:_^;3^^:Edge10^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face6^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge10^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex5^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face6^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge6^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge10^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex5^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge1^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face1^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge2^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge3^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex3^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face1^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge2^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face1^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge2^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face6^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge2^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex1^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge10^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face6^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge2^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex1^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge1^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face1^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge2^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex1^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge2^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex3^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face6^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge12^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge2^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex3^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge3^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face1^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge3^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex3^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge3^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex4^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge4^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face1^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge3^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex4^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge4^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face1^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge4^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face5^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge9^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex2^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge4^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face5^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge4^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex2^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge1^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face1^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge4^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex2^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge5^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex5^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge6^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex7^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge8^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face2^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex6^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge5^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge8^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face2^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex8^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge7^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge8^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face2^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge8^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex6^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge8^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex8^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge9^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex2^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Edge9^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex6^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face2^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge5^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex5^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge6^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face2^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge5^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face2^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge6^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex7^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge7^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face2^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge6^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face2^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge7^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face3^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge10^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge5^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex5^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face3^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge10^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face3^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge1^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face3^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge5^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face3^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge9^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex2^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge1^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face3^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge9^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex6^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge5^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face3^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge9^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face4^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge11^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face4^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge12^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face4^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge3^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex3^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge12^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face4^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge3^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex4^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge11^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face4^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge3^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face4^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge7^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face4^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex7^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge7^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge12^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face4^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex8^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge11^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge7^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face5^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge11^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face5^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge8^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge9^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex6^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face5^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge8^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex8^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge11^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face5^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge8^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face5^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge9^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face6^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge12^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Face6^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge6^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Vertex7^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge12^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Face6^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge6^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex1^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge10^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex1^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge1^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex1^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face3^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge10^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge1^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex2^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge1^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex3^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge12^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex4^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge11^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex4^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge4^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Face5^^;_^^;1^^;OFS^^;0^^;F^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge11^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;V;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex4^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge4^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex5^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge6^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex6^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge5^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex7^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge12^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex7^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge7^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex8^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge11^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_",
+            "_:_;_^:_^;3^^:Vertex8^^;_^^;1^^;OFS^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_,_^:_^;3^^:Edge7^^;_^^;1^^;OFS^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;3^;OFS^;0^;F^;0^;GEN^;_;3;OFS;0;E;0;UPP;_"
+        }
+    ));
+}
+
 TEST_F(TopoShapeExpansionTest, makeElementOffsetFaceV1)
 {
     // Arrange
@@ -3693,6 +4577,45 @@ TEST_F(TopoShapeExpansionTest, makeElementOffsetFaceV1)
     ));
 }
 
+TEST_F(TopoShapeExpansionTest, makeElementOffsetFaceV2)
+{
+    // Arrange
+    const float Len = 3, Wid = 2, Rad = 1;
+    auto [face1, wire1, wire2] = CreateFaceWithRoundHole(Len, Wid, Rad);
+    // Act
+    TopoShape result {App::HistoryAlgorithm::V2, face1, 1L};
+    result.makeElementOffsetFace(result, 0.25, 0);
+    auto elements = elementMap(result);
+    Base::BoundBox3d bb = result.getBoundBox();
+    // Assert shape is correct
+    EXPECT_TRUE(PartTestHelpers::boxesMatch(bb, Base::BoundBox3d(-0.25, -0.25, 0.0, 3.25, 2.25, 0.0)));
+    // Assert elementMap is correct
+    EXPECT_TRUE(elementsMatch(
+        result,
+        {
+            "0:Vertex1;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex2;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex3;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex4;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex5;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex6;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex7;_;1;MKR;0;V;0;IDX,SRC;_",
+            "0:Vertex8;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Edge5;_;1;MKR;0;E;0;IDX,SRC;_",
+            "1:Vertex5;_;1;MKR;0;V;0;IDX,SRC;_",
+            "_:_;1^:Edge1^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Edge2^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Edge3^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Edge4^;_^;1^;MKR^;0^;E^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Vertex1^;_^;1^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Vertex2^;_^;1^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Vertex3^;_^;1^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Vertex4^;_^;1^;MKR^;0^;V^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;_^:_^;1^^:Vertex1^^;_^^;1^^;MKR^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;OFF^;0^;E^;0^;GEN^;_,_^:_^;1^^:Edge4^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;OFF^;0^;E^;0^;GEN^;_,_^:_^;1^^:Vertex4^^;_^^;1^^;MKR^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;OFF^;0^;E^;0^;GEN^;_,_^:_^;1^^:Edge3^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;OFF^;0^;E^;0^;GEN^;_,_^:_^;1^^:Vertex3^^;_^^;1^^;MKR^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;OFF^;0^;E^;0^;GEN^;_,_^:_^;1^^:Edge2^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;OFF^;0^;E^;0^;GEN^;_,_^:_^;1^^:Vertex2^^;_^^;1^^;MKR^^;0^^;V^^;0^^;IDX^^,SRC^^;_^;1^;OFF^;0^;E^;0^;GEN^;_,_^:_^;1^^:Edge1^^;_^^;1^^;MKR^^;0^^;E^^;0^^;IDX^^,SRC^^;_^;1^;OFF^;0^;E^;0^;GEN^;_;0;FAC;0;F;0;LOW,NDU;_"
+        }
+    ));
+}
+
 TEST_F(TopoShapeExpansionTest, makeElementOffset2DV1)
 {
     // Arrange
@@ -3725,6 +4648,42 @@ TEST_F(TopoShapeExpansionTest, makeElementOffset2DV1)
             "Vertex1;:G;OFF;:H1:7,E;OFF;:H1:4,E",
             "Vertex3;:G;OFF;:H1:7,E;:U;OFF;:H1:7,V;OFF;:H1:4,V",
             "Vertex3;:G;OFF;:H1:7,E;OFF;:H1:4,E",
+        }
+    ));
+}
+
+TEST_F(TopoShapeExpansionTest, makeElementOffset2DV2)
+{
+    // Arrange
+    const float Len = 3, Wid = 2, Rad = 1;
+    auto [face1, wire1, wire2] = CreateFaceWithRoundHole(Len, Wid, Rad);
+    // Act
+    TopoShape result {App::HistoryAlgorithm::V2, wire1, 1L};
+    result.makeElementOffset2D(result, 0.25);
+    auto elements = elementMap(result);
+    Base::BoundBox3d bb = result.getBoundBox();
+    // Assert shape is correct
+    EXPECT_TRUE(PartTestHelpers::boxesMatch(bb, Base::BoundBox3d(-0.25, -0.25, 0.0, 3.25, 2.25, 0.0)));
+    // Assert elementMap is correct
+    //    EXPECT_EQ(elements.size(), 10);
+    //    EXPECT_EQ(elements.count(IndexedName("Edge", 1)), 1);
+    //    EXPECT_EQ(
+    //        elements[IndexedName("Edge", 1)],
+    //        MappedName("Edge1;:G;OFF;:H1:7,E;OFF;:H1:4,E"));
+    EXPECT_TRUE(elementsMatch(
+        result,
+
+        {
+            "1:Vertex1;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex2;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex3;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex4;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex5;_;1;MKR;0;V;0;IDX,SRC;_",
+            "1:Vertex6;_;1;MKR;0;V;0;IDX,SRC;_",
+            "_:_;1^:Edge1^;_^;1^;OFF^;0^;E^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Edge2^;_^;1^;OFF^;0^;E^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Vertex1^;_^;1^;OFF^;0^;V^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_",
+            "_:_;1^:Vertex3^;_^;1^;OFF^;0^;V^;0^;IDX^,SRC^;_;1;OFF;0;E;0;GEN;_"
         }
     ));
 }

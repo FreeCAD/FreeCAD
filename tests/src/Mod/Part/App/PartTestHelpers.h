@@ -80,6 +80,14 @@ std::map<IndexedName, MappedName> elementMap(const TopoShape& shape);
 testing::AssertionResult elementsMatch(const TopoShape& shape, const std::vector<std::string>& names);
 
 /**
+ * Checks that all input names can be matched to any number of names in the shape's element map.  Map can contain additional names
+ * @param shape The Shape
+ * @param names The Names
+ * @return A test result, suitable for display by the gtest framework
+ */
+testing::AssertionResult allElementsSimilar(const TopoShape& shape, const std::vector<std::string>& names);
+
+/**
  * Checks that all the names occur in the shape's element map and that there are no additional names
  * @param shape The Shape
  * @param names The Names
