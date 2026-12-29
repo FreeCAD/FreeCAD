@@ -190,9 +190,7 @@ class ArchReference:
                 from nativeifc import ifc_tools
                 from nativeifc import ifc_generator
             except:
-                t = translate(
-                    "Arch", "NativeIFC not available - unable to process IFC files"
-                )
+                t = translate("Arch", "NativeIFC not available - unable to process IFC files")
                 FreeCAD.Console.PrintError(t + "\n")
                 return
             elements = self.getIFCElements(obj, ifcfile)
