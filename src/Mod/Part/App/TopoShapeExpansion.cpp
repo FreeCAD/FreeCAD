@@ -1684,6 +1684,7 @@ void NonOverlappingAdjacentElementMap::build()
 {
     ZoneScoped;
 
+    bool foundElementsToRemove = false;
     success = false;
     built = true;
 
@@ -1703,6 +1704,7 @@ void NonOverlappingAdjacentElementMap::build()
                     foundUniqueAdjacentName = true;
                 } else if (adjacentName.currentLoopUses != 1) {
                     hasElementsToRemove = true;
+                    foundElementsToRemove = true;
                 }
 
                 if (foundUniqueAdjacentName && hasElementsToRemove) {
@@ -1736,6 +1738,10 @@ void NonOverlappingAdjacentElementMap::build()
             }
         }
     } while (hasChangedMap);
+
+    if (!foundElementsToRemove) {
+        success = true;
+    }
 }
 
 void NonOverlappingAdjacentElementMap::reserve(size_t sizeToReserve)
