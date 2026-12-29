@@ -738,7 +738,7 @@ TEST_F(CrashReporterTests, dataOnStackIsNotRecorded)  // NOLINT
 {
     constexpr double coordinate = 104.2333786769256;
     const std::string crashDir = resolveCrashDir(tempDir);
-    const auto crash = [&crashDir] {
+    const auto crash = [&crashDir, coordinate] {
         installCrashReporter(crashDir);
         alignas(16) std::array<double, 512> data {};
         data.fill(coordinate);
