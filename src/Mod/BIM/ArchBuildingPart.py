@@ -919,7 +919,7 @@ class ViewProviderBuildingPart:
             colors = self.getColors(obj)
             if hasattr(obj.ViewObject, "DiffuseColor") and colors != obj.ViewObject.DiffuseColor:
                 obj.ViewObject.DiffuseColor = colors
-                self.writeInventor(obj)
+            self.writeInventor(obj)
         elif prop == "Group":
             self.onChanged(obj.ViewObject, "ChildrenOverride")
         elif prop == "Label":
