@@ -16,7 +16,7 @@
 
 TEST(TechDrawBezier, RationalQuarterCircleProducesCircularBezierSegments)
 {
-    // Create a rational Bézier curve 
+    // Create a rational Bézier curve
     tests::initApplication();
     constexpr double radius = 20.0;
     NCollection_Array1<gp_Pnt> poles(1, 3);
