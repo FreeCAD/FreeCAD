@@ -2335,6 +2335,31 @@ class DocumentObserverCases(unittest.TestCase):
         self.Obs = self.Observer()
         FreeCAD.addDocumentObserver(self.Obs)
 
+    def testRemoveObjectWhileBreakingLinks(self):
+        doc = FreeCAD.newDocument("Observer")
+        self.addCleanup(FreeCAD.closeDocument, doc.Name)
+        sub = doc.addObject("App::DocumentObjectGroup", "sub")
+
+        doc.openTransaction("Insert Component")
+        sub.newObject("App::FeaturePython", "Cube")
+        doc.addObject("App::FeaturePython", "CubeCopy")
+
+        # Deletes CubeCopy while breakLinks() is still running.
+        def removeCubeCopy(obj, prop):
+            if obj == sub and prop == "Group":
+                doc.removeObject("CubeCopy")
+
+        # register so the new handler is used.
+        FreeCAD.removeDocumentObserver(self.Obs)
+        self.Obs.slotChangedObject = removeCubeCopy
+        FreeCAD.addDocumentObserver(self.Obs)
+
+        doc.removeObject("Cube")
+        doc.commitTransaction()
+
+        self.assertEqual(sub.Group, [])
+        self.assertEqual(doc.Objects, [sub])
+
     def testRemoveObserver(self):
         FreeCAD.removeDocumentObserver(self.Obs)
         self.Obs.clear()
