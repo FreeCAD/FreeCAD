@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileNotice: Part of the FreeCAD project.
 
+import gc
 import math
 import unittest
+import weakref
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
@@ -481,3 +483,57 @@ class TestCommandCreateView(unittest.TestCase):
         self.assertTrue(Gui.Control.activeDialog())
         Gui.ActiveDocument.resetEdit()
         self.assertFalse(Gui.Control.activeDialog())
+
+    def test_task_released_when_assembly_leaves_edit_mode(self):
+        doc = App.newDocument("TestExplodedViewLifetime")
+        self.addCleanup(App.closeDocument, doc.Name)
+        assembly = doc.addObject("Assembly::AssemblyObject", "Assembly")
+        assembly.newObject("Part::Box", "Box")
+        doc.recompute()
+        guiDoc = Gui.getDocument(doc.Name)
+        Gui.addModule("CommandCreateView")
+
+        for _ in range(3):
+            guiDoc.setEdit(assembly)
+            task = CommandCreateView.TaskAssemblyCreateView()
+            dialog = Gui.Control.showDialog(task)
+            dialog.setAutoCloseOnResetEdit(True)
+            dialog.setDocumentName(doc.Name)
+            taskRef = weakref.ref(task)
+
+            guiDoc.resetEdit()
+            self.assertFalse(Gui.Control.activeDialog(guiDoc))
+            del task, dialog
+            gc.collect()
+
+            self.assertIsNone(taskRef())
+
+    def test_task_released_after_accept_or_reject(self):
+        doc = App.newDocument("TestExplodedViewCleanup")
+        self.addCleanup(App.closeDocument, doc.Name)
+        assembly = doc.addObject("Assembly::AssemblyObject", "Assembly")
+        assembly.newObject("Part::Box", "Box")
+        doc.recompute()
+        guiDoc = Gui.getDocument(doc.Name)
+        Gui.addModule("CommandCreateView")
+
+        for action in ("accept", "reject"):
+            with self.subTest(action=action):
+                guiDoc.setEdit(assembly)
+                task = CommandCreateView.TaskAssemblyCreateView()
+                dialog = Gui.Control.showDialog(task)
+                dialog.setAutoCloseOnResetEdit(True)
+                dialog.setDocumentName(doc.Name)
+                taskRef = weakref.ref(task)
+                dragger = task.asmDragger
+                refCount = dragger.getRefCount()
+
+                getattr(task, action)()
+                self.assertFalse(Gui.Control.activeDialog(guiDoc))
+                self.assertEqual(dragger.getRefCount(), refCount - 1)
+                del task, dialog
+                gc.collect()
+                self.assertIsNone(taskRef())
+
+                # Ending edit mode after normal cleanup must remain safe.
+                guiDoc.resetEdit()

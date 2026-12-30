@@ -754,6 +754,8 @@ class TaskAssemblyCreateView(QtCore.QObject):
         self.assembly.ViewObject.EnableMovement = False
         self.com, self.size = UtilsAssembly.getComAndSize(self.assembly)
         self.asmDragger = self.assembly.ViewObject.getDragger()
+        self.asmDragger.ref()
+        self.removeDraggerCallback = self.view.removeDraggerCallback
         self.cbFin = self.view.addDraggerCallback(
             self.asmDragger, "addFinishCallback", self.draggerFinished
         )
@@ -849,16 +851,22 @@ class TaskAssemblyCreateView(QtCore.QObject):
         App.activeDocument().recompute()
         return True
 
+    def removeDraggerCallbacks(self):
+        if self.asmDragger is None:
+            return
+
+        self.removeDraggerCallback(self.asmDragger, "addFinishCallback", self.cbFin)
+        self.removeDraggerCallback(self.asmDragger, "addMotionCallback", self.cbMov)
+        self.asmDragger.unref()
+        self.asmDragger = None
+
     def deactivate(self):
         pref = Preferences.preferences()
         pref.SetBool("PartsAsSingleSolid", self.form.CheckBox_PartsAsSingleSolid.isChecked())
 
         viewIsOpen = self.view in self.guiDoc.mdiViewsOfType("Gui::View3DInventor")
-        # the assembly deletes its dragger when it leaves edit mode
+        self.removeDraggerCallbacks()
         if self.assembly.ViewObject.isInEditMode():
-            if viewIsOpen:
-                self.view.removeDraggerCallback(self.asmDragger, "addFinishCallback", self.cbFin)
-                self.view.removeDraggerCallback(self.asmDragger, "addMotionCallback", self.cbMov)
             self.assembly.ViewObject.DraggerVisibility = False
         self.assembly.ViewObject.EnableMovement = True
 
