@@ -139,7 +139,7 @@ class BIM_Tutorial:
 
         # setup description texts and goals
         self.descriptions = [""] + re.findall(
-            "<p><br /> </p><p><br /> </p> (.*?)<p><b>Tutorial step", html
+            "<p><br ?/?> </p><p><br ?/?> </p> (.*?)<p><b>Tutorial step", html
         )
         self.goal1 = re.findall(r'goal1">(.*?)</div', html)
         self.goal2 = re.findall(r'goal2">(.*?)</div', html)

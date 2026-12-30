@@ -441,11 +441,11 @@ std::vector<std::string> ViewProviderMeshCurvature::getDisplayModes() const
     std::vector<std::string> StrList = inherited::getDisplayModes();
 
     // add modes
-    StrList.emplace_back("Absolute curvature");
-    StrList.emplace_back("Mean curvature");
-    StrList.emplace_back("Gaussian curvature");
-    StrList.emplace_back("Maximum curvature");
-    StrList.emplace_back("Minimum curvature");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Absolute curvature"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Mean curvature"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Gaussian curvature"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Maximum curvature"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Minimum curvature"));
 
     return StrList;
 }

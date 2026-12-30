@@ -327,6 +327,10 @@ def classifyPostProcessor(name):
     """
     global _post_type_cache, _post_type_cache_keys
 
+    # The name can come from a document; a path would run a file outside the search paths
+    if os.path.basename(name) != name:
+        return "unknown"
+
     # Invalidate cache if the available post list has changed
     current_keys = tuple(allAvailablePostProcessors())
     if current_keys != _post_type_cache_keys:

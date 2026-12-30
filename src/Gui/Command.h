@@ -531,7 +531,7 @@ public:
      *
      * @sa Command::_doCommand()
      */
-#ifdef _MSC_VER
+#if defined(_MSC_VER) && !defined(__clang__)
 # define doCommand(_type, ...) _doCommand(__FILE__, __LINE__, _type, ##__VA_ARGS__)
 #else
 # define doCommand(...) _doCommand(__FILE__, __LINE__, __VA_ARGS__)

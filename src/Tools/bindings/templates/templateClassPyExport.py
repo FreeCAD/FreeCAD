@@ -381,15 +381,15 @@ public:
 using Base::streq;
 using namespace @self.export.Namespace@;
 
-#if defined(__GNUC__)
+#if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push
-// Ignore -Wmissing-field-initializers (GCC only):
+// Ignore -Wmissing-field-initializers:
 // - C++20 guarantees omitted fields are zero-initialized.
 // - Python C API changes fields across versions.
-// - Clang does not warn; GCC does unnecessarily.
+// - GCC and newer Clang warn unnecessarily on designated initializers.
 // See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96868
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
-#endif // __GNUC__
+#endif // __GNUC__ || __clang__
 /// Type structure of @self.export.Name@
 PyTypeObject @self.export.Name@::Type = {
     .ob_base = PyVarObject_HEAD_INIT(&PyType_Type,0)
@@ -433,9 +433,9 @@ PyTypeObject @self.export.Name@::Type = {
     .tp_init = __PyInit,
     .tp_new = @self.export.Namespace@::@self.export.Name@::PyMake
 };
-#if defined(__GNUC__)
+#if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic pop
-#endif // __GNUC__
+#endif // __GNUC__ || __clang__
 
 /// Methods structure of @self.export.Name@
 PyMethodDef @self.export.Name@::Methods[] = {

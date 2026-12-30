@@ -281,19 +281,6 @@ void yyerror(const char* errorinfo)
     ActFilter->addError(errorinfo);
 }
 
-
-// for VC9 (isatty and fileno not supported anymore)
-#ifdef _MSC_VER
-int isatty(int i)
-{
-    return _isatty(i);
-}
-int fileno(FILE* stream)
-{
-    return _fileno(stream);
-}
-#endif
-
 namespace SelectionParser
 {
 
@@ -346,7 +333,17 @@ int SelectionFilterlex();
 #  pragma GCC diagnostic push
 #  pragma GCC diagnostic ignored "-Wsign-compare"
 # endif
+# ifdef _MSC_VER
+#  include <io.h>
+#  include <stdio.h>
+#  define isatty _isatty
+#  define fileno _fileno
+# endif
 # include "SelectionFilter.lex.cpp"
+# ifdef _MSC_VER
+#  undef isatty
+#  undef fileno
+# endif
 # if defined(__clang__)
 #  pragma clang diagnostic pop
 # elif defined(__GNUC__)

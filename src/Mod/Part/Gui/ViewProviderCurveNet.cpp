@@ -23,6 +23,7 @@
  ***************************************************************************/
 
 
+#include <QtGlobal>
 #include <BRep_Tool.hxx>
 #include <Geom_Curve.hxx>
 #include <TopExp_Explorer.hxx>
@@ -135,7 +136,7 @@ std::vector<std::string> ViewProviderCurveNet::getDisplayModes() const
     std::vector<std::string> StrList;
 
     // add your own modes
-    StrList.emplace_back("Edge");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Edge"));
 
     return StrList;
 }

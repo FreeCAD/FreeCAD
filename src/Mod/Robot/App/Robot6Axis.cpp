@@ -54,6 +54,12 @@ AxisDefinition KukaIR500[6] = {
 
 TYPESYSTEM_SOURCE(Robot::Robot6Axis, Base::Persistence)
 
+Robot6Axis::Robot6Axis(const Robot6Axis&) = default;
+Robot6Axis& Robot6Axis::operator=(const Robot6Axis&) = default;
+Robot6Axis::Robot6Axis(Robot6Axis&&) = default;
+Robot6Axis& Robot6Axis::operator=(Robot6Axis&&) = default;
+Robot6Axis::~Robot6Axis() = default;
+
 Robot6Axis::Robot6Axis()
     : Actual(KDL::JntArray(6))
     , Min(KDL::JntArray(6))

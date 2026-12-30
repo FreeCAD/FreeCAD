@@ -612,9 +612,13 @@ class CAMSanity:
                 machine = MachineFactory.get_machine(self.job.Machine)
                 postprocessor_name = getattr(machine, "postprocessor_file_name", None)
                 if postprocessor_name:
-                    postprocessor = PostProcessorFactory.get_post_processor(
-                        self.job, postprocessor_name
-                    )
+                    try:
+                        postprocessor = PostProcessorFactory.get_post_processor(
+                            self.job, postprocessor_name
+                        )
+                    except ValueError as e:
+                        postprocessor = None
+                        all_squawks.append(self.squawk("CAMSanity", str(e), squawkType="WARNING"))
                     if postprocessor and hasattr(postprocessor, "get_sanity_checks"):
                         if hasattr(postprocessor, "apply_configuration_bundle"):
                             postprocessor.apply_configuration_bundle(overrides=overrides)
