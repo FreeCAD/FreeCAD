@@ -68,7 +68,9 @@ class TestPropertyFlags(unittest.TestCase):
         self.assertEqual(self.obj.getPropertyStatus("Test", format="str"), ["PropDynamic"])
         self.obj.Test = False
 
-        self.assertEqual(self.obj.getPropertyStatus("Test", format="str"), ["Touched", "PropDynamic"])
+        self.assertEqual(
+            self.obj.getPropertyStatus("Test", format="str"), ["Touched", "PropDynamic"]
+        )
         self.assertEqual(self.obj.getPropertyStatus("Test"), [21])
         self.assertEqual(self.obj.getPropertyStatus("Test", format="int"), [0, 21])
         self.obj.setPropertyStatus("Test", ["-Touched"])
@@ -119,10 +121,12 @@ class TestPropertyFlags(unittest.TestCase):
         self.assertEqual(ret, ret2)
 
         with self.assertRaises(TypeError):
-            self.obj.getPropertyStatus("Test", 'str')
+            self.obj.getPropertyStatus("Test", "str")
 
         with self.assertRaises(ValueError):
-            self.obj.getPropertyStatus("Test", format='string')
-        self.obj.getPropertyStatus("Test", format='int')
+            self.obj.getPropertyStatus("Test", format="string")
+        self.obj.getPropertyStatus("Test", format="int")
 
-        self.assertEqual( self.obj.getPropertyStatus("Test"), self.obj.getPropertyStatus("Test", format='legacy'))
+        self.assertEqual(
+            self.obj.getPropertyStatus("Test"), self.obj.getPropertyStatus("Test", format="legacy")
+        )
