@@ -9,6 +9,15 @@
 #  MATPLOTLIB_VERSION_PATCH    - the patch version number of matplotlib
 #  MATPLOTLIB_PATH_DIRS        - path to the matplotlib include files
 
+include(FindPackageHandleStandardArgs)
+
+# A failed probe must not reuse a previous result or a cached path.
+set(MATPLOTLIB_PATH_DIRS "")
+set(MATPLOTLIB_VERSION "")
+set(MATPLOTLIB_VERSION_MAJOR "")
+set(MATPLOTLIB_VERSION_MINOR "")
+set(MATPLOTLIB_VERSION_PATCH "")
+
 IF(Python3_Interpreter_FOUND)
     # Try to import matplotlib into Python interpreter. Python
     # interpreter was found previously as required package, so
@@ -20,9 +29,7 @@ IF(Python3_Interpreter_FOUND)
         ERROR_VARIABLE _MATPLOTLIB_ERROR_VALUE
         OUTPUT_STRIP_TRAILING_WHITESPACE)
 
-    IF(_MATPLOTLIB_SEARCH_SUCCESS MATCHES 0)
-        set(MATPLOTLIB_FOUND TRUE)
-
+    IF(_MATPLOTLIB_SEARCH_SUCCESS STREQUAL "0")
         # Convert the process output into a list
         string(REGEX REPLACE ";" "\\\\;" _MATPLOTLIB_VALUES ${_MATPLOTLIB_VALUES})
         string(REGEX REPLACE "\n" ";" _MATPLOTLIB_VALUES ${_MATPLOTLIB_VALUES})
@@ -37,9 +44,10 @@ IF(Python3_Interpreter_FOUND)
         list(GET _MATPLOTLIB_VERSION_LIST 0 MATPLOTLIB_VERSION_MAJOR)
         list(GET _MATPLOTLIB_VERSION_LIST 1 MATPLOTLIB_VERSION_MINOR)
         list(GET _MATPLOTLIB_VERSION_LIST 2 MATPLOTLIB_VERSION_PATCH)
-    ELSE()
-        set(MATPLOTLIB_FOUND FALSE)
     ENDIF()
-ELSE()
-    set(MATPLOTLIB_FOUND FALSE)
 ENDIF()
+
+find_package_handle_standard_args(Matplotlib
+    REQUIRED_VARS MATPLOTLIB_PATH_DIRS
+    VERSION_VAR MATPLOTLIB_VERSION
+)
