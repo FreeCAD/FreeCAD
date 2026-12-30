@@ -1,4 +1,4 @@
-// SPDX - License - Identifier: LGPL - 2.1 - or -later
+// SPDX-License-Identifier: LGPL-2.1-or-later
 /****************************************************************************
  *                                                                          *
  *   Copyright (c) 2025 Pierre-Louis Boyer                                  *
@@ -111,6 +111,14 @@ TaskNewPage::TaskNewPage(QWidget* parent)
 
     ui->svgPreviewWidget->show();
     populateStandards();
+
+    m_browsedTemplateFile = QString::fromStdString(
+        TechDraw::Preferences::getPreferenceGroup("Files")->GetASCII("TemplateFile", ""));
+    if (!m_browsedTemplateFile.isEmpty()) {
+        // Select "choose template manually"
+        ui->standardComboBox->setCurrentIndex(ui->standardComboBox->findData(true));
+        updatePreviewAndPath();
+    }
 }
 
 void TaskNewPage::changeEvent(QEvent* e)

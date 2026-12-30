@@ -217,7 +217,7 @@ def findParentJob(obj):
             return i
 
         if (
-            (i.isDerivedFrom("App::DocumentObjectGroup") and obj in i.Group)
+            obj in getattr(i, "Group", [])
             or (i.isDerivedFrom("Path::Feature") and obj == getattr(i, "Base", None))
             or (
                 i.isDerivedFrom("Path::Feature")

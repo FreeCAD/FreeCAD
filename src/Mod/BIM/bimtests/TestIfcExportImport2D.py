@@ -25,13 +25,24 @@
 import os
 import shutil
 import tempfile
+import unittest
 
 import Draft
 from bimtests import TestArchBase
-from importers import exportIFC
-from nativeifc import ifc_import
+
+# The IFC importer and exporter need ifcopenshell, which is an optional dependency
+try:
+    import ifcopenshell
+
+    from importers import exportIFC
+    from nativeifc import ifc_import
+
+    _HAS_IFCOPENSHELL = True
+except ImportError:
+    _HAS_IFCOPENSHELL = False
 
 
+@unittest.skipUnless(_HAS_IFCOPENSHELL, "ifcopenshell not available")
 class TestIfcExportImport2D(TestArchBase.TestArchBase):
     """
     Unit test to check the export and import of 2D geometry.

@@ -165,7 +165,7 @@ bool ViewProviderDatum::onDelete(const std::vector<std::string>&)
 
 std::vector<std::string> ViewProviderDatum::getDisplayModes() const
 {
-    return {"Base"};
+    return {QT_TRANSLATE_NOOP("DisplayModes", "Base")};
 }
 
 void ViewProviderDatum::setDisplayMode(const char* ModeName)

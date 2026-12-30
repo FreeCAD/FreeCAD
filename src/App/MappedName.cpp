@@ -40,20 +40,17 @@ void MappedName::compact() const
     auto self = const_cast<MappedName*>(
         this);  // FIXME this is a workaround for a single call in ElementMap::addName()
 
-    if (this->raw) {
-        self->data = QByteArray(self->data.constData(), self->data.size());
-        self->raw = false;
-    }
+    self->data.makeOwning();
+    self->postfix.makeOwning();
 }
 
 
 MappedName::MappedName(std::string_view name)
-    : raw(false)
 {
     if (name.starts_with(ELEMENT_MAP_PREFIX)) {
         name.remove_prefix(ELEMENT_MAP_PREFIX_SIZE);
     }
-    data = QByteArray(name.data(), static_cast<int>(name.size()));
+    data = Base::ByteBuffer::copy(Base::asBytes(name));
 }
 
 int MappedName::findTagInElementName(long* tagOut,
@@ -89,8 +86,8 @@ int MappedName::findTagInElementName(long* tagOut,
 
     // The tag may start in data and continue in postfix, so get it in one piece.
     // It may borrow without a terminating NUL, so never read past size.
-    const QByteArray tagBytes = this->toRawBytes(offset);
-    const char* nameAsChars = tagBytes.constData();
+    const Base::ByteBuffer tagBytes = this->toRawBytes(offset);
+    const char* nameAsChars = reinterpret_cast<const char*>(tagBytes.data());
     int size = static_cast<int>(tagBytes.size());
     if (size <= 0) {
         return -1;

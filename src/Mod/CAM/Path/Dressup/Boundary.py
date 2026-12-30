@@ -171,13 +171,13 @@ class DressupPathBoundary(object):
 
     def onDelete(self, obj, args):
         if obj.Base:
-            job = PathUtils.findParentJob(obj)
-            if job:
-                job.Proxy.addOperation(obj.Base, obj)
+            if job := PathUtils.findParentJob(obj):
+                before = None if "group_recursive_deletion" in args else obj
+                job.Proxy.addOperation(obj.Base, before=before)
             if obj.Base.ViewObject:
                 obj.Base.ViewObject.Visibility = True
             obj.Base = None
-        if hasattr(obj, "Stock") and obj.Stock:
+        if getattr(obj, "Stock", None):
             obj.Document.removeObject(obj.Stock.Name)
             obj.Stock = None
         return True
@@ -377,8 +377,8 @@ class PathBoundary:
                             hSpeed=tc.HorizFeed.Value,
                             vSpeed=tc.VertFeed.Value,
                         )
-                        # restore G0 movement
-                        edgeCommands[-1].Name = cmd.Name
+                        if cmd.Name in Path.Geom.CmdMoveRapid:  # restore G0 movement
+                            edgeCommands[-1].Name = cmd.Name
                         if cmd.Annotations:
                             # keep linking moves recognizable for other dressups
                             for edgeCommand in edgeCommands:

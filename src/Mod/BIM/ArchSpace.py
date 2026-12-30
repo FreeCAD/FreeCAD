@@ -406,12 +406,20 @@ class _Space(ArchComponent.Component):
         obj.Boundaries = bounds
 
     def addObject(self, obj, child):
-        "Adds an object to this Space"
+        "adds an object to the space group"
+        grp = obj.Group
+        if child in grp:
+            return
+        grp.append(child)
+        obj.Group = grp
 
-        if not child in obj.Group:
-            g = obj.Group
-            g.append(child)
-            obj.Group = g
+    def removeObject(self, obj, child):
+        "removes an object from the space group"
+        grp = obj.Group
+        if not child in grp:
+            return
+        grp.remove(child)
+        obj.Group = grp
 
     def getShape(self, obj):
         "computes a shape from a base shape and/or boundary faces"
@@ -718,6 +726,12 @@ class _ViewProviderSpace(ArchComponent.ViewProviderComponent):
         sep.addChild(self.fset)
         vobj.RootNode.addChild(sep)
 
+    def claimChildren(self):
+
+        if hasattr(self, "Object") and hasattr(self.Object, "Group"):
+            return self.Object.Group
+        return []
+
     def updateData(self, obj, prop):
 
         if prop in ["Shape", "Label", "Tag", "Area"]:
@@ -906,6 +920,28 @@ class _ViewProviderSpace(ArchComponent.ViewProviderComponent):
                     self.fset.coordIndex.setValues(0, len(fdata), fdata)
             return "Points"
         return ArchComponent.ViewProviderComponent.setDisplayMode(self, mode)
+
+    def canDragObject(self, child):
+        return True
+
+    def canDragObjects(self):
+        return True
+
+    def canDropObject(self, child):
+        return True
+
+    def canDropObjects(self):
+        return True
+
+    def dragObject(self, vobj, child):
+        "remove a dragged object from the space group"
+        obj = vobj.Object
+        obj.Proxy.removeObject(obj, child)
+
+    def dropObject(self, vobj, child):
+        "add a dropped object to the space group"
+        obj = vobj.Object
+        obj.Proxy.addObject(obj, child)
 
 
 class SpaceTaskPanel(ArchComponent.ComponentOptionsTaskPanel):

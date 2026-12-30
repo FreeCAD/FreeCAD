@@ -49,7 +49,7 @@ concurrency:
 jobs:
   build:
     name: Build package
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository_owner == 'FreeCAD' && 'incredibuild-ubuntu-latest' || 'ubuntu-latest' }}
     permissions:
       contents: read
     outputs:
@@ -60,7 +60,7 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -68,12 +68,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Determine target index
         id: target
@@ -154,7 +154,7 @@ jobs:
   publish:
     name: Publish to ${{ needs.build.outputs.index_name }}
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository_owner == 'FreeCAD' && 'incredibuild-ubuntu-latest' || 'ubuntu-latest' }}
     environment: ${{ needs.build.outputs.environment }}
     permissions:
       id-token: write
@@ -162,7 +162,7 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 

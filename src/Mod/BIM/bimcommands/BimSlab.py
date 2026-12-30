@@ -75,13 +75,15 @@ class BIM_Slab:
             obj = sel[0] if len(sel) == 1 else None
         if obj:
             FreeCADGui.addModule("Arch")
+            FreeCADGui.addModule("Draft")
             FreeCAD.ActiveDocument.openTransaction("Create Slab")
             FreeCADGui.doCommand(
-                "s = Arch.makeStructure(FreeCAD.ActiveDocument." + obj.Name + ",height=200)"
+                "slab = Arch.makeStructure(FreeCAD.ActiveDocument." + obj.Name + ",height=200)"
             )
-            FreeCADGui.doCommand("s.Label = " + repr(translate("BIM", "Slab")))
-            FreeCADGui.doCommand('s.IfcType = "Slab"')
-            FreeCADGui.doCommand("s.Normal = FreeCAD.Vector(0,0,-1)")
+            FreeCADGui.doCommand("slab.Label = " + repr(translate("BIM", "Slab")))
+            FreeCADGui.doCommand('slab.IfcType = "Slab"')
+            FreeCADGui.doCommand("slab.Normal = FreeCAD.Vector(0,0,-1)")
+            FreeCADGui.doCommand("Draft.autogroup(slab)")
             FreeCAD.ActiveDocument.commitTransaction()
             FreeCAD.ActiveDocument.recompute()
         self.finish()

@@ -124,6 +124,8 @@ protected:
     void nextStep(bool canAbort) override;
     /** Sets the progress indicator to a certain position. */
     void setProgress(size_t) override;
+    /** Processes pending events on behalf of a nested operation. */
+    void refresh() override;
     /** Resets the sequencer */
     void resetData() override;
     void showRemainingTime();

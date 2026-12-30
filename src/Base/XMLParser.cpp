@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
+
 #include "XMLParser.h"
 
 #include <iostream>
@@ -111,11 +113,6 @@ private:
 };
 
 
-void InitXercesC()
-{
-    XMLPlatformUtils::Initialize();
-}
-
 std::unique_ptr<Base::XMLElement> toXMLElement(DOMNode* document)
 {
     auto element = std::make_unique<Base::XMLElement>();
@@ -157,7 +154,7 @@ void toDOMDocument(const Base::XMLElement& source, DOMElement* root)
         );
     }
     if (!source.content.empty()) {
-        root->setTextContent(XStr(source.content.c_str()).unicodeForm());
+        root->setTextContent(XUTF8Str(source.content.c_str()).unicodeForm());
     }
     for (const auto& child : source.children) {
         auto* childNode = root->getOwnerDocument()->createElement(
@@ -230,7 +227,7 @@ std::unique_ptr<XMLElement> XMLElement::clone() const
 std::unique_ptr<XMLElement> ParseXMLFile(const fs::path& path)
 {
     try {
-        InitXercesC();
+        XMLTools::initialize();
 
 #if defined(FC_OS_WIN32)
         std::wstring name = path.wstring();
@@ -241,6 +238,7 @@ std::unique_ptr<XMLElement> ParseXMLFile(const fs::path& path)
 #endif
 
         XercesDOMParser parser;
+        XMLTools::disableEntities(parser);
         DOMTreeErrorReporter errReporter {};
         parser.setErrorHandler(&errReporter);
         parser.parse(inputSource);
@@ -283,7 +281,7 @@ std::unique_ptr<XMLElement> ParseXMLFile(const fs::path& path)
 void SaveXMLFile(const fs::path& path, const XMLElement& xmlTree)
 {
     try {
-        InitXercesC();
+        XMLTools::initialize();
 
         DOMImplementation* impl = DOMImplementationRegistry::getDOMImplementation(
             XUTF8StrLiteral("Core LS").unicodeForm()
@@ -319,7 +317,7 @@ std::optional<std::vector<std::string>> CheckXMLDocument(
 )
 {
     try {
-        InitXercesC();
+        XMLTools::initialize();
 
         DOMImplementation* impl = DOMImplementationRegistry::getDOMImplementation(
             XUTF8StrLiteral("Core LS").unicodeForm()

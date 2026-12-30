@@ -393,12 +393,15 @@ class ViewProviderDressup:
     def loads(self, state):
         return None
 
-    def onDelete(self, arg1=None, arg2=None):
+    def onDelete(self, vobj=None, args=None):
         """this makes sure that the base operation is added back to the project and visible"""
-        FreeCADGui.ActiveDocument.getObject(arg1.Object.Base.Name).Visibility = True
-        job = PathUtils.findParentJob(arg1.Object)
-        job.Proxy.addOperation(arg1.Object.Base)
-        arg1.Object.Base = None
+        Path.Log.debug("Deleting Dressup")
+        if base := getattr(vobj.Object, "Base", None):
+            base.Visibility = True
+            if job := PathUtils.findParentJob(self.obj):
+                before = None if "group_recursive_deletion" in args else vobj.Object
+                job.Proxy.addOperation(base, before=before)
+            vobj.Object.Base = None
         return True
 
     def getIcon(self):

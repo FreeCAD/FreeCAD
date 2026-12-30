@@ -24,25 +24,43 @@ import FreeCAD
 from FreeCAD import Vector
 from draftutils.translate import translate
 
-WindowPresets = [
+AllPresets = [
     "Fixed",
     "Open 1-pane",
     "Open 2-pane",
     "Sash 2-pane",
     "Sliding 2-pane",
+    "Sliding 4-pane",
+    "Awning",
     "Simple door",
     "Sliding door",
     "Glass door",
-    "Sliding 4-pane",
-    "Awning",
     "Opening only",
 ]
+WindowPresets = AllPresets[0:7] + [AllPresets[-1]]
+DoorPresets = AllPresets[7:]
+
+# fmt: off
+WindowImages = {
+    "Fixed":          ":/ui/ParametersWindowFixed.svg",
+    "Open 1-pane":    ":/ui/ParametersWindowSimple.svg",
+    "Open 2-pane":    ":/ui/ParametersWindowDouble.svg",
+    "Sash 2-pane":    ":/ui/ParametersWindowStash.svg",
+    "Sliding 2-pane": ":/ui/ParametersWindowDouble.svg",
+    "Sliding 4-pane": ":/ui/ParametersWindowDouble.svg",
+    "Awning":         ":/ui/ParametersWindowSimple.svg",
+    "Simple door":    ":/ui/ParametersDoorSimple.svg",
+    "Sliding door":   ":/ui/ParametersDoorSimple.svg",
+    "Glass door":     ":/ui/ParametersDoorGlass.svg",
+    "Opening only":   ":/ui/ParametersOpening.svg",
+}
+# fmt: on
 
 
 def makeWindowPreset(windowtype, width, height, h1, h2, h3, w1, w2, o1, o2, placement=None):
     """makeWindowPreset(windowtype,width,height,h1,h2,h3,w1,w2,o1,o2,[placement]): makes a
     window object based on the given data. windowtype must be one of the names
-    defined in Arch.WindowPresets"""
+    defined in AllPresets"""
 
     if not FreeCAD.ActiveDocument:
         FreeCAD.Console.PrintError("No active document. Aborting\n")
@@ -540,7 +558,7 @@ def makeWindowPreset(windowtype, width, height, h1, h2, h3, w1, w2, o1, o2, plac
 
         return (s, wp)
 
-    if windowtype in WindowPresets:
+    if windowtype in AllPresets:
         import Arch
 
         default = makeSketch(windowtype, width, height, h1, h2, h3, w1, w2, o1, o2)
@@ -550,7 +568,7 @@ def makeWindowPreset(windowtype, width, height, h1, h2, h3, w1, w2, o1, o2, plac
                 default[0].Placement = placement
                 FreeCAD.ActiveDocument.recompute()
             obj = Arch.makeWindow(default[0], width, height, default[1])
-            obj.Preset = WindowPresets.index(windowtype) + 1
+            obj.Preset = AllPresets.index(windowtype) + 1
             obj.Frame = w2
             obj.Offset = o1
             obj.Placement = FreeCAD.Placement()  # unable to find where this bug comes from...

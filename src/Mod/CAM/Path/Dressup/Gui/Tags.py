@@ -268,12 +268,12 @@ class PathDressupTagTaskPanel:
         # the base operation's frame.
         if point:
             point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
-        if point and obj and self.obj.Proxy.pointIsOnPath(self.obj, point):
+        if point and self.obj.Proxy.pointIsOnPath(self.obj, point):
             Path.Log.info(f"addNewTagAt({point.x:.2f}, {point.y:.2f})")
             self.Positions.append(FreeCAD.Vector(point.x, point.y, 0))
             self.updateTagsView()
         else:
-            Path.Log.notice(f"ignore new tag at {point} (obj={obj}, on-path=0")
+            Path.Log.notice(f"ignore new tag at {point}")
 
     def addNewTag(self):
         self.tags = self.getTags(True)
@@ -460,15 +460,15 @@ class PathDressupTagViewProvider:
         #    return [self.obj.Base, self.vobj.Debug]
         return [self.obj.Base]
 
-    def onDelete(self, arg1=None, arg2=None):
-        """this makes sure that the base operation is added back to the job and visible"""
-        Path.Log.track()
-        if self.obj.Base and self.obj.Base.ViewObject:
-            self.obj.Base.ViewObject.Visibility = True
-        job = PathUtils.findParentJob(self.obj)
-        if arg1.Object and arg1.Object.Base and job:
-            job.Proxy.addOperation(arg1.Object.Base, arg1.Object)
-            arg1.Object.Base = None
+    def onDelete(self, vobj=None, args=None):
+        """this makes sure that the base operation is added back to the project and visible"""
+        Path.Log.debug("Deleting Dressup")
+        if base := getattr(vobj.Object, "Base", None):
+            base.Visibility = True
+            if job := PathUtils.findParentJob(self.obj):
+                before = None if "group_recursive_deletion" in args else vobj.Object
+                job.Proxy.addOperation(base, before=before)
+            vobj.Object.Base = None
         # if self.debugDisplay():
         #    self.vobj.Debug.removeObjectsFromDocument()
         #    self.vobj.Debug.Document.removeObject(self.vobj.Debug.Name)

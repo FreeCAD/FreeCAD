@@ -30,8 +30,8 @@ class DressupArrayViewProvider(object):
         return [self.obj.Base]
 
     def onDelete(self, vobj, args=None):
-        if vobj.Object and vobj.Object.Proxy:
-            vobj.Object.Proxy.onDelete(vobj.Object, args)
+        if proxy := getattr(vobj.Object, "Proxy", None):
+            proxy.onDelete(vobj.Object, args)
         return True
 
     def setEdit(self, vobj, mode=0):

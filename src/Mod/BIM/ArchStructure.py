@@ -299,8 +299,7 @@ class _CommandStructure:
     def _loadDimensions(self):
         """Load Width/Height/Length from mode-specific params.
 
-        Each mode persists its own set of dimensions so that switching between beam and column
-        doesn't pollute one mode's values with the other's.
+        Beam and Column each persist their own dimensions.
         """
         prefix = "Beam" if self.mode == StructureMode.BEAM else "Column"
         self.Width = params.get_param_arch(prefix + "Width")
@@ -436,7 +435,6 @@ class _CommandStructure:
     def getPoint(self, point=None, obj=None):
         "this function is called by the snapper when it has a 3D point"
 
-        self.mode = StructureMode.BEAM if self.modeb.isChecked() else StructureMode.COLUMN
         if point is None:
             self.wp._restore()
             FreeCAD.activeDraftCommand = None
@@ -571,19 +569,8 @@ class _CommandStructure:
         w.setWindowTitle(translate("Arch", "Structure Options"))
         grid = QtGui.QGridLayout(w)
 
-        # mode box
-        labelmode = QtGui.QLabel(translate("Arch", "Parameters of the structure") + ":")
-        self.modeb = QtGui.QRadioButton(translate("Arch", "Beam"))
-        self.modec = QtGui.QRadioButton(translate("Arch", "Column"))
-        if self.bpoint or self.mode == StructureMode.BEAM:
-            self.modeb.setChecked(True)
-        else:
-            self.modec.setChecked(True)
-        grid.addWidget(labelmode, 0, 0, 1, 2)
-        grid.addWidget(self.modeb, 1, 0, 1, 1)
-        grid.addWidget(self.modec, 1, 1, 1, 1)
-        self.modeb.toggled.connect(lambda checked: self.update_hints())
-        self.modec.toggled.connect(lambda checked: self.update_hints())
+        label = QtGui.QLabel(translate("Arch", "Parameters of the structure") + ":")
+        grid.addWidget(label, 0, 0, 1, 2)
 
         # categories box
         labelc = QtGui.QLabel(translate("Arch", "Category"))
@@ -640,16 +627,12 @@ class _CommandStructure:
         QtCore.QObject.connect(self.vHeight, QtCore.SIGNAL("valueChanged(double)"), self.setHeight)
         QtCore.QObject.connect(value4, QtCore.SIGNAL("pressed()"), self.rotateLH)
         QtCore.QObject.connect(value5, QtCore.SIGNAL("pressed()"), self.rotateLW)
-        QtCore.QObject.connect(self.modeb, QtCore.SIGNAL("toggled(bool)"), self.switchLH)
 
         # restore preset
-        stored = params.get_param_arch("StructurePreset")
+        stored = params.get_param_arch(self._paramPrefix() + "Preset")
         if stored:
             if stored.lower().startswith("precast_"):
                 self.valuec.setCurrentIndex(1)
-                tp = stored.split("_")[1]
-                if tp and (tp in self.precast.PrecastTypes):
-                    self.vPresets.setCurrentIndex(self.precast.PrecastTypes.index(tp))
             elif ";" in stored:
                 stored = stored.split(";")
                 if len(stored) >= 3:
@@ -744,30 +727,44 @@ class _CommandStructure:
 
     def setCategory(self, i):
 
-        self.vPresets.clear()
-        if i > 1:
+        preset_key = self._paramPrefix() + "Preset"
+        preset_index = 0
+        if i == 1:
+            self.precast.form.show()
+            if self.mode == StructureMode.COLUMN:
+                self.pSelect = ["Pillar"]
+            else:
+                self.pSelect = [
+                    preset for preset in self.precast.PrecastTypes if preset != "Pillar"
+                ]
+            stored = params.get_param_arch(preset_key)
+            if stored.lower().startswith("precast_"):
+                preset = stored.split("_", 1)[1]
+                if preset in self.pSelect:
+                    preset_index = self.pSelect.index(preset)
+            fpresets = self.pSelect
+        elif i > 1:
             self.precast.form.hide()
             self.pSelect = [p for p in Presets if p[1] == Categories[i - 2]]
             fpresets = self._createItemlist(self.pSelect)
-            self.vPresets.addItems(fpresets)
-            self.setPreset(0)
-        elif i == 1:
-            self.precast.form.show()
-            self.pSelect = self.precast.PrecastTypes
-            fpresets = self.precast.PrecastTypes
-            self.vPresets.addItems(fpresets)
-            self.setPreset(0)
         else:
             self.precast.form.hide()
             self.pSelect = [None]
             fpresets = [" "]
+            params.set_param_arch(preset_key, "")
+
+        # Apply only the intended preset when rebuilding the combo box.
+        with QtCore.QSignalBlocker(self.vPresets):
+            self.vPresets.clear()
             self.vPresets.addItems(fpresets)
-            params.set_param_arch("StructurePreset", "")
+            self.vPresets.setCurrentIndex(preset_index)
+        self.setPreset(preset_index)
 
     def setPreset(self, i):
 
         self.Profile = None
         self.shape_kind = ShapeKind.PLAIN
+        self.dents.form.hide()
         elt = self.pSelect[i]
         if elt:
             if elt in self.precast.PrecastTypes:
@@ -776,9 +773,7 @@ class _CommandStructure:
                 self.shape_kind = ShapeKind.PRECAST
                 if elt in ["Pillar", "Beam"]:
                     self.dents.form.show()
-                else:
-                    self.dents.form.hide()
-                params.set_param_arch("StructurePreset", self.Profile)
+                params.set_param_arch(self._paramPrefix() + "Preset", self.Profile)
             else:
                 # elt[4] is the profile's width (along its local X), elt[5] its
                 # height (along its local Y). A beam's profile height is its
@@ -802,20 +797,9 @@ class _CommandStructure:
                 self.setWidth(width)
                 self.Profile = elt
                 self.shape_kind = ShapeKind.PROFILE
-                params.set_param_arch("StructurePreset", ";".join([str(i) for i in self.Profile]))
-
-    def switchLH(self, beam_toggled):
-
-        self.mode = StructureMode.BEAM if beam_toggled else StructureMode.COLUMN
-        self._loadDimensions()
-        self.vWidth.setText(FreeCAD.Units.Quantity(self.Width, FreeCAD.Units.Length).UserString)
-        self.vHeight.setText(FreeCAD.Units.Quantity(self.Height, FreeCAD.Units.Length).UserString)
-        self.vLength.setText(FreeCAD.Units.Quantity(self.Length, FreeCAD.Units.Length).UserString)
-        self.tracker.width(self.Width)
-        self.tracker.height(self.Height)
-        self.tracker.length(self.Length)
-        if self.mode == StructureMode.COLUMN:
-            self.tracker.setRotation(FreeCAD.Rotation())
+                params.set_param_arch(
+                    self._paramPrefix() + "Preset", ";".join([str(i) for i in self.Profile])
+                )
 
     def rotateLH(self):
 

@@ -512,6 +512,7 @@ SET(FemTestsGMSH_SRCS
     femtest/data/gmsh/Cube_Volume.vtk
     femtest/data/gmsh/Wedge_Volume_Recombined.vtk
     femtest/data/gmsh/Wedge_Volume_Mixed.vtk
+    femtest/data/gmsh/Wedge_Volume_Mixed_Prisms.vtu
     femtest/data/gmsh/Wedge_Volume.vtk
     femtest/data/gmsh/Multiface_Surface_Oriented_Bumped.vtk
     femtest/data/gmsh/Multiface_Surface_Oriented.vtk
@@ -753,6 +754,7 @@ endif(BUILD_FEM_VTK_PYTHON)
 
 SET(FemGuiTests_SRCS
     femtest/gui/__init__.py
+    femtest/gui/test_material_task_panel.py
     femtest/gui/test_open.py
 )
 

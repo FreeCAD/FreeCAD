@@ -65,7 +65,9 @@ public:
         const Base::Vector3d& center
     ) override
     {
-        Arc arc {id, center, {last}};
+        Arc arc {id, center, {}};
+        arc.points.reserve(pts.size() + 2);
+        arc.points.push_back(last);
         arc.points.insert(arc.points.end(), pts.begin(), pts.end());
         arc.points.push_back(next);
         arcs.push_back(std::move(arc));

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: BSD-3-Clause
-
-// AreaClipper.cpp
+// SPDX-FileNotice: Part of the FreeCAD project.
 
 // implements CArea methods using Angus Johnson's "Clipper"
 

@@ -23,6 +23,7 @@
  ***************************************************************************/
 
 #include <cmath>
+#include <cstddef>
 
 #include <Python.h>
 #include <vtkAppendFilter.h>
@@ -255,7 +256,7 @@ void FemPostPipeline::read(
     TimeInfo->InsertNextValue(unit.getString());
 
     auto multiblock = vtkSmartPointer<vtkMultiBlockDataSet>::New();
-    for (ulong i = 0; i < files.size(); i++) {
+    for (std::size_t i = 0; i < files.size(); i++) {
 
 
         // add time information
@@ -361,7 +362,7 @@ void FemPostPipeline::onChanged(const Property* prop)
         // Update all children with the new frame
         double value = 0;
         auto frames = m_source_algorithm->getFrameValues();
-        if (!frames.empty() && frames.size() > ulong(Frame.getValue())) {
+        if (!frames.empty() && frames.size() > std::size_t(Frame.getValue())) {
             value = frames[Frame.getValue()];
         }
         for (const auto& obj : Group.getValues()) {
@@ -657,7 +658,7 @@ void FemPostPipeline::load(
     TimeInfo->InsertNextValue(unit.getString());
 
     auto multiblock = vtkSmartPointer<vtkMultiBlockDataSet>::New();
-    for (ulong i = 0; i < res.size(); i++) {
+    for (std::size_t i = 0; i < res.size(); i++) {
 
         if (!res[i]->Mesh.getValue()->isDerivedFrom<FemMeshObject>()) {
             throw Base::ValueError("Result mesh object is not derived from Fem::FemMeshObject");

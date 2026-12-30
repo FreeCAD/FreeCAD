@@ -37,7 +37,6 @@ import DraftVecUtils
 import WorkingPlane
 from draftgeoutils import edges as geo_edges
 from draftgeoutils import general as geo_general
-from draftutils import params
 from draftutils import utils
 from draftutils.messages import _msg, _wrn
 
@@ -91,38 +90,6 @@ def getProj(vec, plane=None):
     return get_proj(vec, plane)
 
 
-def get_discretized(edge, plane):
-    """Get a discretized edge on a plane."""
-    pieces = params.get_param("svgDiscretization")
-
-    if pieces == 0:
-        pieces = 10
-
-    d = int(edge.Length / pieces)
-    if d == 0:
-        d = 1
-
-    edata = ""
-    for i in range(d + 1):
-        _length = edge.LastParameter - edge.FirstParameter
-        _point = edge.FirstParameter + float(i) / d * _length
-        _vec = edge.valueAt(_point)
-        v = get_proj(_vec, plane)
-
-        if not edata:
-            edata += "M " + str(v.x) + " " + str(v.y) + " "
-        else:
-            edata += "L " + str(v.x) + " " + str(v.y) + " "
-
-    return edata
-
-
-def getDiscretized(edge, plane):
-    """Get a discretized edge on a plane. DEPRECATED."""
-    utils.use_instead("get_discretized")
-    return get_discretized(edge, plane)
-
-
 def _get_path_circ_ellipse(
     plane, edge, verts, edata, iscircle, isellipse, fill, stroke, linewidth, lstyle, allow_final_svg
 ):
@@ -138,7 +105,8 @@ def _get_path_circ_ellipse(
     # The angle between the curve axis and the plane is not 0 nor 180 degrees
     _angle = math.degrees(ax.getAngle(drawing_plane_normal))
     if round(_angle, 2) not in (0, 180):
-        edata += get_discretized(edge, plane)
+        # Projected circles and ellipses are exported as Bezier curves
+        edata = _get_path_bspline(plane, edge, edata, verts[0].Point)
         return "edata", edata
 
     # The angle is 0 or 180, coplanar
@@ -230,9 +198,15 @@ def _get_path_circ_ellipse(
     return "edata", edata
 
 
-def _get_path_bspline(plane, edge, edata):
-    """Convert the edge to a BSpline and discretize it."""
+def _get_path_bspline(plane, edge, edata, start=None):
+    """Convert the edge to a BSpline and discretize it.
+
+    If `start` is given, the BSpline is reversed if required so that
+    it starts at that point.
+    """
     bspline = edge.Curve.toBSpline(edge.FirstParameter, edge.LastParameter)
+    if start is not None and not bspline.StartPoint.isEqual(start, 1e-6):
+        bspline.reverse()
     if bspline.Degree > 3 or bspline.isRational():
         try:
             bspline = bspline.approximateBSpline(0.05, 50, 3, "C0")
@@ -284,7 +258,10 @@ def get_circle(plane, fill, stroke, linewidth, lstyle, edge):
         svg += 'cx="{}" cy="{}" r="{}" '.format(cen.x, cen.y, rad)
     else:
         # Any other projection: ellipse
-        svg = '<path d="{}" '.format(get_discretized(edge, plane))
+        start = edge.Vertexes[0].Point
+        v = get_proj(start, plane)
+        edata = _get_path_bspline(plane, edge, "M {} {} ".format(v.x, v.y), start)
+        svg = '<path d="{}" '.format(edata)
 
     svg += 'stroke="{}" '.format(stroke)
     # Editor: why is stroke-width repeated? Is this really necessary

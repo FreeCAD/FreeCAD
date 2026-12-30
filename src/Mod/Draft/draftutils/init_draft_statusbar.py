@@ -46,8 +46,8 @@ from draftutils.translate import translate
 
 # Order keys within MainWindow's status-bar registry (Right slot). Workbench
 # widgets use the 550-699 band so they sit just left of the Bottom Panel Toggle.
-_SNAP_ORDER = 550
-_SCALE_ORDER = 560
+_SNAP_ORDER = 650
+_SCALE_ORDER = 660
 
 
 def _register_status_item(widget, item_id, title, order):

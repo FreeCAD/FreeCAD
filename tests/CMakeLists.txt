@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
+if(FREECAD_CXX_WARNING_FLAGS)
+    set(CMAKE_CXX_FLAGS "${FREECAD_CXX_WARNING_FLAGS} ${CMAKE_CXX_FLAGS}")
+endif()
+
 if(WIN32)
     add_definitions(-DCOIN_DLL)
 endif(WIN32)
@@ -140,12 +144,33 @@ add_subdirectory(src)
 include(GoogleTest)
 set(CMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE PRE_TEST)
 
+set(_command_line_characterization_args
+    --freecadcmd "$<TARGET_FILE:FreeCADMainCmd>"
+)
+if(BUILD_GUI)
+    list(APPEND _command_line_characterization_args
+        --freecad "$<TARGET_FILE:FreeCADMain>"
+    )
+endif()
+add_test(
+    NAME CommandLine_characterization
+    COMMAND
+        "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/command_line_characterization.py"
+        ${_command_line_characterization_args}
+)
+unset(_command_line_characterization_args)
+if(WIN32)
+    set_tests_properties(CommandLine_characterization PROPERTIES
+        ENVIRONMENT_MODIFICATION "${_test_env_mod}")
+endif()
+
 foreach (exe ${TestExecutables})
     keep_python_linked(${exe})
     if(WIN32)
         if(CMAKE_CONFIGURATION_TYPES)
             set(OUTPUT_DIR ${CMAKE_BINARY_DIR}/bin)
-            foreach(OUTPUT_CONFIG Debug Release RelWithDebInfo MinSizeRel)
+            foreach(OUTPUT_CONFIG Coverage Debug Release RelWithDebInfo MinSizeRel)
                 string(TOUPPER "${OUTPUT_CONFIG}" UPPER_CONFIG)
                 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_${UPPER_CONFIG} ${OUTPUT_DIR}/${OUTPUT_CONFIG})
             endforeach()

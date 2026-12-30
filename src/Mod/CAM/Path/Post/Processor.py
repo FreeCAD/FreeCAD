@@ -61,6 +61,7 @@ from Machine.models.machine import (
     PrecisionOptions,
     ToolheadType,
 )
+from PathScripts.PathUtils import getOperations
 
 translate = FreeCAD.Qt.translate
 
@@ -438,6 +439,10 @@ class PostProcessorFactory:
     def get_post_processor(job, postname):
         # Log initial debug message
         Path.Log.debug("PostProcessorFactory.get_post_processor()")
+
+        # The name can come from a document; a path would run a file outside the search paths
+        if os.path.basename(postname) != postname:
+            raise ValueError(f"Invalid post processor name '{postname}'")
 
         # Posts have to be in a place we can find them
         paths = Path.Preferences.searchPathsPost()
@@ -989,9 +994,7 @@ class PostProcessor:
             self._operations = job["operations"]
         if not self._operations:
             # get all operations from 'Operations' group
-            self._operations = (
-                getattr(self._job.Operations, "Group", []) if self._job is not None else []
-            )
+            self._operations = getOperations(self._job)
 
     @classmethod
     def exists(cls, processor):
@@ -3708,7 +3711,7 @@ class PostProcessor:
             list: List of (label, speed) tuples, without duplicates.
         """
         sources = list(getattr(getattr(job, "Tools", None), "Group", None) or [])
-        sources += list(getattr(getattr(job, "Operations", None), "Group", None) or [])
+        sources += getOperations(job)
 
         seen = []
         for source in sources:

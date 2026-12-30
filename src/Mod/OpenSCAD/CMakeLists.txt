@@ -40,7 +40,7 @@ SET(OpenSCADTestsApp_SRCS
 
 SET(OpenSCADTestsGui_SRCS
     OpenSCADTest/gui/__init__.py
-    OpenSCADTest/gui/test_dummy.py
+    OpenSCADTest/gui/test_add_element.py
 )
 
 SET(OpenSCADTestsFiles_SRCS

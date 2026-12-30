@@ -130,7 +130,12 @@ class TestGMSHBase(unittest.TestCase):
 
         # load the sample mesh we want to compare to
         name = mesh_obj.getParentGroup().Label
-        path = join(testtools.get_fem_test_home_dir(), "gmsh", name + ".vtk")
+        extension = ".vtk"
+        # Gmsh 5 ignores TransfQuadTri and fills this volume with prisms instead of pyramids
+        if name == "Wedge_Volume_Mixed" and mesh_obj.FemMesh.PyramidCount == 0:
+            name += "_Prisms"
+            extension = ".vtu"
+        path = join(testtools.get_fem_test_home_dir(), "gmsh", name + extension)
         sample = Fem.FemMesh()
         sample.read(path)
 

@@ -24,10 +24,23 @@
 
 #include "PreCompiled.h"
 
+#include <algorithm>
+
 #include "ProgressIndicator.h"
 
 
 using namespace Part;
+
+namespace
+{
+// A shorter operation neither shows progress nor handles input, which keeps the
+// application from repainting in the middle of the many short operations of a
+// recompute. This matches the delay after which the progress bar appears.
+constexpr std::chrono::seconds minimumDuration {2};
+// Input has to be handled also while the position does not change.
+constexpr std::chrono::milliseconds updateInterval {100};
+}  // namespace
+
 /*!
   \code
   #include <XSControl_WorkSession.hxx>
@@ -43,6 +56,7 @@ using namespace Part;
  */
 
 ProgressIndicator::ProgressIndicator()
+    : startTime(std::chrono::steady_clock::now())
 {
     progress = std::make_unique<Base::SequencerLauncher>("Processing...", 100);
 }
@@ -52,11 +66,19 @@ ProgressIndicator::~ProgressIndicator() = default;
 void ProgressIndicator::Show(const Message_ProgressScope& theScope, const Standard_Boolean isForce)
 {
     (void)isForce;
-    const char* name = theScope.Name();
-    progress->setText(name ? name : "Processing...");
-    std::size_t current = static_cast<std::size_t>(100. * theScope.Value() / theScope.MaxValue());
-    if (current != currentStep) {
+    // Checked before the position is recorded, so the first update after the
+    // delay is forwarded even if the position has not changed in the meantime.
+    const auto now = std::chrono::steady_clock::now();
+    if (now - startTime < minimumDuration) {
+        return;
+    }
+    // theScope is the sub-scope being advanced; its value says nothing about the whole operation
+    auto current = static_cast<std::size_t>(100.0 * std::clamp(GetPosition(), 0.0, 1.0));
+    if (current != currentStep || now - lastUpdate >= updateInterval) {
         currentStep = current;
+        lastUpdate = now;
+        const char* name = theScope.Name();
+        progress->setText(name ? name : "Processing...");
         progress->setProgress(currentStep);
     }
 }

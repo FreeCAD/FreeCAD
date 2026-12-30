@@ -309,8 +309,6 @@ la.addWidget(l7)
 c1 = QtGui.QCheckBox("Create as a Mesh")
 la.addWidget(c1)
 e1 = QtGui.QLabel("(for faster rendering)")
-commentFont = QtGui.QFont("Times", 8, True)
-e1.setFont(commentFont)
 la.addWidget(e1)
 
 okbox = QtGui.QDialogButtonBox(dialog)

@@ -10,6 +10,7 @@
 !/.gitignore
 !/.gitmodules
 !/.packit.yaml
+!/.pr_agent.toml
 !/.pre-commit-config.yaml
 !/.pylintrc
 !/contrib/.vscode/

@@ -25,11 +25,15 @@ Unit tests for Gui WebGL export functionality. Tests both the template handling 
 the main export function. Non-gui tests are in `TestWebGLExport.py`.
 """
 
+import json
 import os
 import tempfile
 import unittest
 from unittest.mock import patch, MagicMock, mock_open
 
+import Arch
+import FreeCAD as App
+import Part
 from BIM.importers import importWebGL
 from .TestArchBase import TestArchBase
 
@@ -153,6 +157,70 @@ class TestWebGLExportGui(TestArchBase):
                                 [], os.path.join(self.test_dir, "test.html")
                             )
                             self.assertTrue(result)
+
+    def make_colored_boxes(self):
+        """Create two boxes that touch at an edge, with red top faces and blue other faces"""
+        obj = self.document.addObject("Part::Feature", "Boxes")
+        obj.Shape = Part.makeCompound(
+            [Part.makeBox(10, 10, 10), Part.makeBox(10, 10, 10, App.Vector(10, 10, 0))]
+        )
+        red, blue = (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)
+        obj.ViewObject.DiffuseColor = [
+            red if face.CenterOfMass.z > 9 else blue for face in obj.Shape.Faces
+        ]
+        return obj
+
+    def export_objects(self, objects):
+        """Export without compression and return the data written for each object"""
+        path = os.path.join(self.test_dir, "test.html")
+        with (
+            patch("BIM.importers.importWebGL.getHTMLTemplate", return_value="$data"),
+            patch("BIM.importers.importWebGL.disableCompression", True),
+        ):
+            self.assertTrue(importWebGL.export(objects, path))
+        with open(path, encoding="utf-8") as file:
+            return json.load(file)["objects"]
+
+    def test_export_face_colors(self):
+        """Test that each face is exported with its own color"""
+        self.printTestMessage("Testing export of face colors")
+        (data,) = self.export_objects([self.make_colored_boxes()])
+        self.assertEqual(data["faceColors"].count("#ff0000"), 2)
+        self.assertEqual(len(data["facesToFacets"]), 12)
+        for color, indices in zip(data["faceColors"], data["facesToFacets"]):
+            points = [i for index in indices for i in data["facets"][3 * index : 3 * index + 3]]
+            self.assertEqual(len(points), 6)
+            on_top = all(float(data["verts"][3 * i + 2]) == 10 for i in points)
+            self.assertEqual(color, "#ff0000" if on_top else "#0000ff")
+
+    def test_export_link_color_override(self):
+        """Test that the color of a link replaces the face colors of the linked object"""
+        self.printTestMessage("Testing export of a link with its own color")
+        link = self.document.addObject("App::Link", "Link")
+        link.LinkedObject = self.make_colored_boxes()
+        self.document.recompute()
+        (data,) = self.export_objects([link])
+        self.assertEqual(len(data["faceColors"]), 12)
+
+        link.ViewObject.OverrideMaterial = True
+        material = link.ViewObject.ShapeAppearance[0]
+        material.DiffuseColor = (0.0, 1.0, 0.0)
+        link.ViewObject.ShapeAppearance = (material,)
+        (data,) = self.export_objects([link])
+        self.assertEqual(data["color"], "#00ff00")
+        self.assertEqual(data["faceColors"], [])
+
+    def test_export_skips_links_without_geometry(self):
+        """Test that links to a level and to an empty part do not block the export"""
+        self.printTestMessage("Testing export of links without geometry")
+        box = self.document.addObject("Part::Box", "Box")
+        level_link = self.document.addObject("App::Link", "LevelLink")
+        level_link.LinkedObject = Arch.makeFloor()
+        part_link = self.document.addObject("App::Link", "PartLink")
+        part_link.LinkedObject = self.document.addObject("App::Part", "Part")
+        self.document.recompute()
+        data = self.export_objects([level_link, part_link, box])
+        self.assertEqual([obj["name"] for obj in data], ["Box"])
 
 
 if __name__ == "__main__":

@@ -77,7 +77,7 @@ LONG __stdcall MyCrashHandlerExceptionFilter(EXCEPTION_POINTERS* pEx)
 
 namespace Base::CrashReporter
 {
-void WindowsCrashReporter::install(const std::string& crashReportDirectory)
+void WindowsCrashReporter::install([[maybe_unused]] const std::string& crashReportDirectory)
 {
     FileInfo fcrash(Writer::crashReportFilePath());
     std::string minidumpFilename = FileInfo::pathToString(

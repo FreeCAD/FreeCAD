@@ -389,7 +389,7 @@ void MillSimulation::SweepsToDraw(int first, int firstStep, bool fromScratch)
             }
         }
         // what is new: segment first past firstStep, on to the current step
-        SweepBox box;
+        SweepBox box {};
         for (int i = first; i <= mPathStep; i++) {
             const MillPathSegment* p = MillPathSegments[i];
             const int to = i == mPathStep ? mSubStep : p->numSimSteps;

@@ -81,9 +81,9 @@ void ViewProviderInventorObject::setDisplayMode(const char* ModeName)
 std::vector<std::string> ViewProviderInventorObject::getDisplayModes() const
 {
     std::vector<std::string> StrList;
-    StrList.emplace_back("File+Buffer");
-    StrList.emplace_back("Buffer");
-    StrList.emplace_back("File");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "File+Buffer"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Buffer"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "File"));
     return StrList;
 }
 

@@ -158,8 +158,8 @@ const char* ViewProviderFace::getDefaultDisplayMode() const
 std::vector<std::string> ViewProviderFace::getDisplayModes() const
 {
     std::vector<std::string> modes;
-    modes.emplace_back("Marker");
-    modes.emplace_back("Face");
+    modes.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Marker"));
+    modes.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Face"));
     return modes;
 }
 

@@ -143,6 +143,13 @@ except ModuleNotFoundError:
 order_face = {order_face}
 order_volume = {order_volume}
 
+def node_counts(elements):
+    # netgen 6.2.2608 replaced the "np" field of the element arrays by "type"
+    if "np" in elements.dtype.names:
+        return elements["np"]
+    return meshing.ElementNP[elements["type"]]
+
+
 def run_netgen(
     brep_file,
     threads,
@@ -230,15 +237,16 @@ def run_netgen(
     nod_volumes = volumes["nodes"]
 
     np_edges = (nod_edges != 0).sum(axis=1).tolist()
-    np_faces = faces["np"].tolist()
-    np_volumes = volumes["np"].tolist()
+    np_faces = node_counts(faces).tolist()
+    np_volumes = node_counts(volumes).tolist()
 
-    # set smesh node order
-    for i in range(faces.size):
-        nod_faces[i] = nod_faces[i][order_face[np_faces[i]]]
+    # set smesh node order (since netgen 6.2.2608 the node arrays are only as wide
+    # as the largest element, so reorder the first n nodes only)
+    for i, n in enumerate(np_faces):
+        nod_faces[i, :n] = nod_faces[i, order_face[n][:n]]
 
-    for i in range(volumes.size):
-        nod_volumes[i] = nod_volumes[i][order_volume[np_volumes[i]]]
+    for i, n in enumerate(np_volumes):
+        nod_volumes[i, :n] = nod_volumes[i, order_volume[n][:n]]
 
     flat_edges = nod_edges[nod_edges != 0].tolist()
     flat_faces = nod_faces[nod_faces != 0].tolist()

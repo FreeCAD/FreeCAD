@@ -13,11 +13,11 @@ permissions:
 
 jobs:
   update-crowdin:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository_owner == 'FreeCAD' && 'incredibuild-ubuntu-latest' || 'ubuntu-latest' }}
     if: github.repository_owner == 'FreeCAD' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -28,7 +28,7 @@ jobs:
           ref: ${{ env.TRANSLATION_REF }}
 
       - name: Install Qt ≥ 6.8
-        uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06
         with:
           aqtversion: "==3.1.*"
           version: "6.8.3"
@@ -37,7 +37,7 @@ jobs:
           arch: "linux_gcc_64"
 
       - name: Setup Python & dependencies
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.13"
       - name: Install Python packages

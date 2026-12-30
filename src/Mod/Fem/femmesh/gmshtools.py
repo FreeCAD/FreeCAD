@@ -247,6 +247,9 @@ class GmshTools(ObjectTools):
 
             command_list = [
                 os.path.join(self.obj.WorkingDirectory, vtk_file),
+                # the appended element data uses the MSH 4.1 layout, and Gmsh 5 defaults to 4.2
+                "-format",
+                "msh41",
                 "-save",
                 os.path.join(self.obj.WorkingDirectory, file_name + ".msh"),
             ]
@@ -1611,7 +1614,7 @@ class GmshTools(ObjectTools):
 
     def write_geo(self):
         temp_dir = os.path.dirname(self.model_file)
-        geo = open(self.model_file, "w")
+        geo = open(self.model_file, "w", encoding="utf-8")
         geo.write("// geo file for meshing with Gmsh meshing software created by FreeCAD\n")
         geo.write("\n")
 

@@ -29,7 +29,10 @@ private Q_SLOTS:
         const bool wasActive = QAccessible::isActive();
         QAccessible::setActive(true);
         const auto restore = qScopeGuard([wasActive] { QAccessible::setActive(wasActive); });
-        QVERIFY(QAccessible::isActive());
+        // Some platforms report the activation only after processing events, some never.
+        if (!QTest::qWaitFor([] { return QAccessible::isActive(); }, 1000)) {
+            QSKIP("Accessibility cannot be activated on this platform");
+        }
 
         auto& app = App::GetApplication();
         const auto name = app.getUniqueDocumentName("property_accessibility_test");

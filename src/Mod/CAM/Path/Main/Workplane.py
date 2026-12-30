@@ -32,6 +32,7 @@ object a user picked to the Job's own copy of it.
 import FreeCAD
 import Path
 import Path.Base.Util as PathUtil
+from PathScripts.PathUtils import getOperations
 
 translate = FreeCAD.Qt.translate
 QT_TRANSLATE_NOOP = FreeCAD.Qt.QT_TRANSLATE_NOOP
@@ -307,7 +308,7 @@ def showFromZero(job):
                 view.StartPosition = start
         show(getattr(obj, "Base", None))
 
-    for op in job.Operations.Group:
+    for op in getOperations(job):
         show(op)
 
 
@@ -373,8 +374,10 @@ def setZeroFromTemplate(job, attrs):
 
 def operationsUsing(job, workplane):
     """operationsUsing(job, workplane) ... operations of job linked to workplane."""
+    from PathScripts.PathUtils import getOperations
+
     return [
         op
-        for op in job.Operations.Group
+        for op in getOperations(job)
         if getattr(op, "Workplane", None) is not None and op.Workplane == workplane
     ]

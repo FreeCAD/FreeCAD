@@ -88,6 +88,7 @@ packages=(
   python3-ply
   python3-pybind11
   python3-pivy
+  python3-pyshp
   python3-pyside6.qtcore
   python3-pyside6.qtgui
   python3-pyside6.qtnetwork

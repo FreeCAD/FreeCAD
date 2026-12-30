@@ -27,6 +27,8 @@ __url__ = "https://www.freecad.org"
 #  \ingroup FEM
 #  \brief view provider for mesh shape objects
 
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 from femtaskpanels import task_mesh_shape
 from . import view_base_femmeshelement
 
@@ -47,7 +49,11 @@ class VPMeshShape(view_base_femmeshelement.VPBaseFemMeshElement):
 
     def getDisplayModes(self, obj):
         """Return a list of display modes."""
-        modes = ["Box", "Sphere", "Cylinder"]
+        modes = [
+            QT_TRANSLATE_NOOP("DisplayModes", "Box"),
+            QT_TRANSLATE_NOOP("DisplayModes", "Sphere"),
+            QT_TRANSLATE_NOOP("DisplayModes", "Cylinder"),
+        ]
         return modes
 
     def getDefaultDisplayMode(self):

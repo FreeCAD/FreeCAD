@@ -37,6 +37,7 @@ from Path.Post.Processor import PostProcessor, SCOPE_JOB, SCOPE_MACHINE, _tool_a
 from Path.Post.TiltedWorkPlane import PlaneCommand
 import Constants
 from Machine.models.machine import OutputUnits, RotationStrategy
+from PathScripts.PathUtils import getOperations
 
 DEBUG = False
 if DEBUG:
@@ -238,7 +239,7 @@ class Linuxcnc(PostProcessor):
     def _job_has_tilted_operation(self):
         import Path.Dressup.Utils as PathDressup
 
-        for op in self._job.Operations.Group:
+        for op in getOperations(self._job):
             placement = getattr(PathDressup.baseOp(op), "Placement", None)
             if placement is not None and _tool_axis_tilted(placement):
                 return True
@@ -414,7 +415,7 @@ class Linuxcnc(PostProcessor):
         Path.Log.track(f"supported_commands: {supported_commands}")
 
         # Check operations for potentially problematic commands
-        operations = getattr(job.Operations, "Group", [])
+        operations = getOperations(job)
         Path.Log.track(f"Found {len(operations)} operations to check")
         for i, op in enumerate(operations):
             Path.Log.track(f"Checking operation {i}: {getattr(op, 'Label', 'unnamed')}")

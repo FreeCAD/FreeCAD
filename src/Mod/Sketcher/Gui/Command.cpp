@@ -237,6 +237,39 @@ void CmdSketcherNewSketch::activated(int iMsg)
         std::vector<Gui::SelectionObject> objects = Gui::Selection().getSelectionEx();
         App::PropertyLinkSubList support;
         Gui::Selection().getAsPropertyLinkSubList(support);
+
+        if(!objects.empty() && objects[0].getObject() && support.getValue() != nullptr) {
+            // check if selected object is attached under any Link object
+            // if yes, then set support of created Sketch to this Link object
+            if (const auto linkParentName = objects[0].getLinkParent(); linkParentName && !linkParentName.value().empty()) {
+                const auto linkParentObj = objects[0].getObject()->getDocument()->getObject(linkParentName.value().c_str());
+                if(!linkParentObj)
+                    return;
+
+                const auto prependDot = [](std::vector<std::string>& values, const std::string& prefix) {
+                    const std::string fullPrefix = prefix + ".";
+                    std::transform(values.begin(), values.end(), values.begin(), [&fullPrefix](const std::string& val) {
+                        return fullPrefix + val;
+                    });
+                };
+
+                std::vector<std::string> subValues;
+                if(const auto linkParentSelection = Gui::Selection().getSelectionIn(linkParentObj); !linkParentSelection.empty()) {
+                    subValues = linkParentSelection[0].getSubNames();
+                    if(const std::string featName = linkParentSelection[0].getFeatName(); !featName.empty()) {
+                        prependDot(subValues, featName);
+                    }
+                } else {
+                    subValues = support.getSubValues();
+                    if(const std::string linkedObjName = support.getValue()->getNameInDocument(); linkedObjName != linkParentName) {
+                        prependDot(subValues, linkedObjName);
+                    }
+                }
+
+                support.setValue(linkParentObj, subValues);
+            }
+        }
+
         std::string supportString = support.getPyReprString();
 
         // create Sketch on Face

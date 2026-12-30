@@ -39,6 +39,11 @@ if(CMAKE_COMPILER_IS_GNUCXX)
 
 # Suppress clang warnings
 elseif(CMAKE_COMPILER_IS_CLANGXX)
+    if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+        # SMESH::Controls::Volume uses virtual inheritance with header-only methods;
+        # StdMeshers imports its vbtable from SMESH.
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /Zc:dllexportInlines")
+    endif()
     set(CMAKE_CXX_FLAGS " ${CMAKE_CXX_FLAGS} -Wno-self-assign -Wno-sign-compare -Wno-logical-op-parentheses -Wno-reorder -Wno-switch -Wno-switch-enum -Wno-unknown-pragmas -Wno-unused-variable -Wno-unused-private-field")
     set(CMAKE_CXX_FLAGS " ${CMAKE_CXX_FLAGS} -Wno-unused-function -Wno-sometimes-uninitialized -Wno-overloaded-virtual -Wno-dynamic-class-memaccess -Wno-comment -Wno-unused-parameter -Wno-extra-semi")
 

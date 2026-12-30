@@ -113,7 +113,13 @@ void Gui::GuiNativeEvent::initSpaceball(QMainWindow* window)
         );
     }
     else {
-        spnav_client_name("FreeCAD");
+        // Work around a libspnav bug: it sends the client name even on protocol v0,
+        // where the daemon interprets it as sensitivity updates.
+        // https://github.com/FreeSpacenav/libspnav/issues/29
+        if (spnav_protocol() >= 1) {
+            spnav_client_name("FreeCAD");
+        }
+
         Base::Console().log("Connected to spacenav daemon\n");
         spnavNotifier = new QSocketNotifier(spnav_fd(), QSocketNotifier::Read, this);
         connect(spnavNotifier, SIGNAL(activated(int)), this, SLOT(pollSpacenav()));

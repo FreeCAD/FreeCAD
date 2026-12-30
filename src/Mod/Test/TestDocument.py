@@ -1609,6 +1609,37 @@ class DocumentGroupCases(unittest.TestCase):
         self.Doc.removeObject("Label_2")
         self.Doc.removeObject("Label_3")
 
+    def testRemoveObjectsFromDocumentDuringRecompute(self):
+        class GroupRemover:
+            def execute(self, obj):
+                obj.Document.Group.removeObjectsFromDocument()
+
+        class NoOp:
+            def execute(self, obj):
+                pass
+
+        remover = self.Doc.addObject("App::FeaturePython", "Remover")
+        remover.Proxy = GroupRemover()
+        group = self.Doc.addObject("App::DocumentObjectGroup", "Group")
+
+        def add_child(name):
+            child = self.Doc.addObject("App::FeaturePython", name)
+            child.Proxy = NoOp()
+            child.addProperty("App::PropertyLink", "Dependency")
+            child.Dependency = remover
+            group.addObject(child)
+            child.touch()
+            return child.Name
+
+        child_names = [add_child("Child1"), add_child("Child2")]
+
+        remover.touch()
+        self.Doc.recompute()
+
+        for child_name in child_names:
+            self.assertIsNone(self.Doc.getObject(child_name))
+        self.assertEqual(group.Group, [])
+
     def testGroupAndGeoFeatureGroup(self):
 
         # an object can only be in one group at once, that must be enforced
@@ -2303,6 +2334,31 @@ class DocumentObserverCases(unittest.TestCase):
     def setUp(self):
         self.Obs = self.Observer()
         FreeCAD.addDocumentObserver(self.Obs)
+
+    def testRemoveObjectWhileBreakingLinks(self):
+        doc = FreeCAD.newDocument("Observer")
+        self.addCleanup(FreeCAD.closeDocument, doc.Name)
+        sub = doc.addObject("App::DocumentObjectGroup", "sub")
+
+        doc.openTransaction("Insert Component")
+        sub.newObject("App::FeaturePython", "Cube")
+        doc.addObject("App::FeaturePython", "CubeCopy")
+
+        # Deletes CubeCopy while breakLinks() is still running.
+        def removeCubeCopy(obj, prop):
+            if obj == sub and prop == "Group":
+                doc.removeObject("CubeCopy")
+
+        # register so the new handler is used.
+        FreeCAD.removeDocumentObserver(self.Obs)
+        self.Obs.slotChangedObject = removeCubeCopy
+        FreeCAD.addDocumentObserver(self.Obs)
+
+        doc.removeObject("Cube")
+        doc.commitTransaction()
+
+        self.assertEqual(sub.Group, [])
+        self.assertEqual(doc.Objects, [sub])
 
     def testRemoveObserver(self):
         FreeCAD.removeDocumentObserver(self.Obs)

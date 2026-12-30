@@ -35,12 +35,6 @@
 
 using namespace Base;
 
-Rotation::Rotation()
-    : quat {0.0, 0.0, 0.0, 1.0}
-    , _axis {0.0, 0.0, 1.0}
-    , _angle {0.0}
-{}
-
 /** Construct a rotation by rotation axis and angle */
 Rotation::Rotation(const Vector3d& axis, const double fAngle)
     : Rotation()

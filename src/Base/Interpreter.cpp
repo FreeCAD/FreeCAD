@@ -958,7 +958,7 @@ void InterpreterSingleton::runFile(const char* pxFileName, bool local)
     if (!fp) {
         throw FileException("Unknown file", pxFileName);
     }
-    const std::unique_ptr<FILE, decltype(&fclose)> file(fp, &fclose);
+    const std::unique_ptr<FILE, decltype([](FILE* handle) { fclose(handle); })> file(fp);
 
     ensureInterpreterInitialized();
     PyGILStateLocker locker;

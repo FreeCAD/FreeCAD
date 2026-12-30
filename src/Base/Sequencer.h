@@ -238,6 +238,12 @@ protected:
      */
     virtual void setProgress(size_t);
     /**
+     * Reports that a nested operation makes progress. The display belongs to the
+     * outermost operation and must not be changed, but a re-implementation can
+     * handle pending input. The default implementation does nothing.
+     */
+    virtual void refresh();
+    /**
      * Resets internal data.
      * If you want to reimplement this method, it is very important to call it in
      * the re-implemented method.

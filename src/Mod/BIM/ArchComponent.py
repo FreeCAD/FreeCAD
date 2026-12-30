@@ -1805,7 +1805,7 @@ class ViewProviderComponent:
             List containing the names of the new display modes.
         """
 
-        modes = ["HiRes"]
+        modes = [QT_TRANSLATE_NOOP("DisplayModes", "HiRes")]
         return modes
 
     def setDisplayMode(self, mode):
