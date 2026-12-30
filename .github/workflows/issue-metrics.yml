@@ -41,7 +41,7 @@ jobs:
         SEARCH_QUERY: 'repo:FreeCAD/FreeCAD is:issue created:${{ env.last_month }}'
 
     - name: Create issue
-      uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
+      uses: peter-evans/create-issue-from-file@5e825b443e5030d175b69ded68a4ad8c08df6a8d # v6.1.1
       with:
         title: Monthly issue metrics report
         token: ${{ secrets.GITHUB_TOKEN }}
