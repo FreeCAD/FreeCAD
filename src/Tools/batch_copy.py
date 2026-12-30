@@ -13,7 +13,9 @@ from pathlib import Path
 def main() -> None:
     parser = argparse.ArgumentParser(description="Batch copy or symlink files from a manifest.")
     parser.add_argument("--mode", choices=("copy", "symlink"), required=True)
-    parser.add_argument("manifest", help="Path to manifest with alternating source/destination lines")
+    parser.add_argument(
+        "manifest", help="Path to manifest with alternating source/destination lines"
+    )
     args = parser.parse_args()
 
     lines = Path(args.manifest).read_text(encoding="utf-8").splitlines()
