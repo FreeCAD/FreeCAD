@@ -317,6 +317,14 @@ endif(WIN32)
     set_target_properties(NETGENPlugin PROPERTIES CXX_STANDARD 17) # Standard std=c++1y could work as well
 endif (BUILD_FEM_NETGEN)
 
+if(FREECAD_USE_PCH)
+    foreach(_smesh_target SMDS SMESH StdMeshers)
+        target_precompile_headers(${_smesh_target} PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/PreCompiled.h>"
+        )
+    endforeach()
+endif()
+
 if(WIN32)
     INSTALL(TARGETS SMDS Driver DriverSTL DriverDAT DriverUNV SMESHDS SMESH MEFISTO2 StdMeshers
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
