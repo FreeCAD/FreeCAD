@@ -20,6 +20,7 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <QtGlobal>
 #include <Inventor/nodes/SoAnnotation.h>
 #include <Inventor/nodes/SoDrawStyle.h>
 #include <Inventor/nodes/SoFont.h>
@@ -161,7 +162,7 @@ std::vector<std::string> ViewProviderDatum::getDisplayModes() const
 {
     // add modes
     std::vector<std::string> StrList;
-    StrList.emplace_back("Base");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Base"));
     return StrList;
 }
 

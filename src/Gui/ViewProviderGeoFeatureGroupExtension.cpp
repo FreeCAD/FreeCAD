@@ -23,6 +23,7 @@
  ***************************************************************************/
 
 
+#include <QtGlobal>
 #include <Inventor/nodes/SoSeparator.h>
 
 
@@ -149,7 +150,7 @@ std::vector<std::string> ViewProviderGeoFeatureGroupExtension::extensionGetDispl
     std::vector<std::string> StrList = ViewProviderGroupExtension::extensionGetDisplayModes();
 
     // add your own modes
-    StrList.emplace_back("Group");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Group"));
 
     return StrList;
 }

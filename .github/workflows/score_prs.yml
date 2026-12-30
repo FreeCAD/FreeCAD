@@ -23,7 +23,7 @@ concurrency:
 jobs:
   score-prs:
     name: Score open PRs and update project
-    runs-on: ubuntu-latest
+    runs-on: incredibuild-ubuntu-latest
     if: github.repository_owner == 'FreeCAD'
     timeout-minutes: 30
 
@@ -33,7 +33,7 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -45,7 +45,7 @@ jobs:
           sparse-checkout-cone-mode: true
 
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v6.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v6.0.0
         with:
           python-version: '3.12'
 

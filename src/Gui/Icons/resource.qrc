@@ -423,9 +423,6 @@
         <file>image-plane.svg</file>
         <file>image-scaling.svg</file>
     </qresource>
-    <qresource prefix="/fonts">
-        <file alias="URWGothic-Demi.ttf">../Fonts/URWGothic-Demi.ttf</file>
-    </qresource>
     <qresource prefix="/doc">
         <file alias="CONTRIBUTORS">../../Doc/CONTRIBUTORS</file>
         <file alias="PRIVACY_POLICY">../../../PRIVACY_POLICY.md</file>

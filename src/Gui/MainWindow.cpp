@@ -1937,13 +1937,13 @@ void MainWindow::delayedStartup()
         safeModePopup.exec();
     }
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     // Register QuickLook extensions on first launch
     registerQuickLookExtensions();
 #endif
 }
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 void MainWindow::registerQuickLookExtensions()
 {
     // Only check once per session

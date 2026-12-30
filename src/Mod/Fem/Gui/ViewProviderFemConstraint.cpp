@@ -142,7 +142,7 @@ std::vector<std::string> ViewProviderFemConstraint::getDisplayModes() const
 {
     // add modes
     std::vector<std::string> StrList;
-    StrList.emplace_back("Base");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Base"));
     return StrList;
 }
 

@@ -230,7 +230,7 @@ class ViewProviderSimulation:
 
     def getDisplayModes(self, vpDoc):
         """Return a list of display modes."""
-        return ["Wireframe"]
+        return [QT_TRANSLATE_NOOP("DisplayModes", "Wireframe")]
 
     def getDefaultDisplayMode(self):
         """Return the name of the default display mode. It must be defined in getDisplayModes."""

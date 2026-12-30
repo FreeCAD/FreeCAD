@@ -7,8 +7,11 @@
 
 #include <App/Application.h>
 #include <App/Document.h>
+#include <App/DocumentObjectGroup.h>
 #include <App/Expression.h>
+#include <App/Link.h>
 #include <App/ObjectIdentifier.h>
+#include <App/Part.h>
 #include <Base/Console.h>
 #include <Base/Interpreter.h>
 #include <Mod/Assembly/App/AssemblyObject.h>
@@ -55,6 +58,38 @@ TEST_F(AssemblyObjectTest, createAssemblyObject)  // NOLINT
     // Act
 
     // Assert
+}
+
+TEST_F(AssemblyObjectTest, groupingGroundedPartPreservesDegreesOfFreedom)
+{
+    auto* assembly = getObject();
+    auto* part = assembly->addObject<App::Part>("Part");
+    part->Placement.setReadOnly(true);
+    auto* group = assembly->addObject<App::DocumentObjectGroup>("Group");
+
+    ASSERT_EQ(assembly->solve(), 0);
+    ASSERT_EQ(assembly->getLastDoF(), 0);
+
+    group->addObject(part);
+    ASSERT_TRUE(group->hasObject(part));
+    ASSERT_EQ(assembly->solve(), 0);
+    EXPECT_EQ(assembly->getLastDoF(), 0);
+}
+
+TEST_F(AssemblyObjectTest, groupedLinksToSamePartRemainIndependent)
+{
+    auto* assembly = getObject();
+    auto* source = assembly->getDocument()->addObject<App::Part>("Source");
+    auto* first = assembly->addObject<App::Link>("First");
+    auto* second = assembly->addObject<App::Link>("Second");
+    first->setLink(-1, source);
+    second->setLink(-1, source);
+
+    auto* group = assembly->addObject<App::DocumentObjectGroup>("Group");
+    group->addObjects({first, second});
+    ASSERT_EQ(group->getObjects().size(), 2U);
+    ASSERT_EQ(assembly->solve(), 0);
+    EXPECT_EQ(assembly->getLastDoF(), 12);
 }
 
 namespace

@@ -41,6 +41,7 @@
 # include <utility>
 # include <set>
 # include <string>
+# include <string_view>
 # include <list>
 # include <algorithm>
 # include <iostream>
@@ -105,6 +106,7 @@
 #include <Base/UnitsApi.h>
 #include <Base/UnitsModulePy.h>
 #include <Base/VectorPy.h>
+#include <Base/XMLTools.h>
 
 #include "Annotation.h"
 #include "Application.h"
@@ -621,6 +623,7 @@ Document* Application::newDocument(const char * proposedName, const char * propo
     // create the FreeCAD document
     auto doc = new Document(name.c_str());
     doc->setStatus(Document::TempDoc, CreateFlags.temporary);
+    doc->setStatus(Document::HiddenDoc, !CreateFlags.createView);
 
     // add the document to the internal list
     DocMap[name] = doc;
@@ -1503,7 +1506,7 @@ ParameterManager * Application::GetParameterSet(const char* sName) const
     return it != mpcPramManager.end() ? it->second : nullptr;
 }
 
-const std::map<std::string,Base::Reference<ParameterManager>> &
+const std::map<std::string,Base::Reference<ParameterManager>,std::less<>> &
 Application::GetParameterSetList() const
 {
     return mpcPramManager;
@@ -1528,24 +1531,28 @@ void Application::RemoveParameterSet(const char* sName)
 
 Base::Reference<ParameterGrp>  Application::GetParameterGroupByPath(const char* sName)
 {
-    std::string cName = sName, cTemp;
+    if (!sName) {
+        throw Base::ValueError("Application::GetParameterGroupByPath() called with null parameter name");
+    }
 
-    const std::string::size_type pos = cName.find(':');
+    const std::string_view cName = sName;
+
+    const std::string_view::size_type pos = cName.find(':');
 
     // is there a path separator ?
     if (pos == std::string::npos) {
         throw Base::ValueError("Application::GetParameterGroupByPath() no parameter set name specified");
     }
     // assigning the parameter set name
-    cTemp.assign(cName,0,pos);
-    cName.erase(0,pos+1);
+    const std::string_view cTemp = cName.substr(0, pos);
 
     // test if name is valid
     const auto It = mpcPramManager.find(cTemp);
     if (It == mpcPramManager.end())
         throw Base::ValueError("Application::GetParameterGroupByPath() unknown parameter set name specified");
 
-    return It->second->GetGroup(cName.c_str());
+    const std::string cPath(cName.substr(pos + 1));
+    return It->second->GetGroup(cPath.c_str());
 }
 
 void Application::addImportType(const char* filter, const char* moduleName)
@@ -2044,7 +2051,7 @@ void Application::destruct()
     auto& paramMgr = _pcSingleton->mpcPramManager;
     for (const auto &it : paramMgr) {
         if ((it.second != _pcSysParamMngr) && (it.second != _pcUserParamMngr)) {
-            if (it.second->HasSerializer() && !it.second->IgnoreSave()) {
+            if (it.second->HasFileName() && !it.second->IgnoreSave()) {
                 Base::Console().log("Saving {}...\n", it.first);
                 it.second->SaveDocument();
                 Base::Console().log("Saving {}...done\n", it.first);
@@ -2075,7 +2082,7 @@ void Application::destruct()
     Base::ScriptFactorySingleton::Destruct();
     Base::InterpreterSingleton::Destruct();
     Base::Type::destruct();
-    ParameterManager::Terminate();
+    XMLTools::terminate();
     SafeMode::Destruct();
 }
 
@@ -2174,6 +2181,8 @@ StartupResult Application::init(const StartupOptions& options, ProcessArguments&
 
         initTypes();
 
+        XMLTools::initialize();
+
         StartupResult result = initConfig(options, arguments);
         if (result.shouldExit()) {
             return result;
@@ -2186,7 +2195,6 @@ StartupResult Application::init(const StartupOptions& options, ProcessArguments&
         initCrashReporter(!isPythonModule);
 
         initApplication();
-        initExceptions();
         return {};
     }
     catch (...) {
@@ -2429,41 +2437,6 @@ void Application::initTypes()
     // register transaction type
     new App::TransactionProducer<TransactionDocumentObject>
             (DocumentObject::getClassTypeId());
-
-    // register exception producer types
-    // NOLINTBEGIN
-    new Base::ExceptionProducer<Base::AbortException>;
-    new Base::ExceptionProducer<Base::XMLBaseException>;
-    new Base::ExceptionProducer<Base::XMLParseException>;
-    new Base::ExceptionProducer<Base::XMLAttributeError>;
-    new Base::ExceptionProducer<Base::FileException>;
-    new Base::ExceptionProducer<Base::FileSystemError>;
-    new Base::ExceptionProducer<Base::BadFormatError>;
-    new Base::ExceptionProducer<Base::MemoryException>;
-    new Base::ExceptionProducer<Base::AccessViolation>;
-    new Base::ExceptionProducer<Base::AbnormalProgramTermination>;
-    new Base::ExceptionProducer<Base::UnknownProgramOption>;
-    new Base::ExceptionProducer<Base::TypeError>;
-    new Base::ExceptionProducer<Base::ValueError>;
-    new Base::ExceptionProducer<Base::IndexError>;
-    new Base::ExceptionProducer<Base::NameError>;
-    new Base::ExceptionProducer<Base::ImportError>;
-    new Base::ExceptionProducer<Base::AttributeError>;
-    new Base::ExceptionProducer<Base::RuntimeError>;
-    new Base::ExceptionProducer<Base::BadGraphError>;
-    new Base::ExceptionProducer<Base::NotImplementedError>;
-    new Base::ExceptionProducer<Base::ZeroDivisionError>;
-    new Base::ExceptionProducer<Base::ReferenceError>;
-    new Base::ExceptionProducer<Base::ExpressionError>;
-    new Base::ExceptionProducer<Base::ParserError>;
-    new Base::ExceptionProducer<Base::UnicodeError>;
-    new Base::ExceptionProducer<Base::OverflowError>;
-    new Base::ExceptionProducer<Base::UnderflowError>;
-    new Base::ExceptionProducer<Base::UnitsMismatchError>;
-    new Base::ExceptionProducer<Base::CADKernelError>;
-    new Base::ExceptionProducer<Base::RestoreError>;
-    new Base::ExceptionProducer<Base::PropertyError>;
-    // NOLINTEND
 
     Base::registerServiceImplementation<CenterOfMassProvider>(new NullCenterOfMass);
 }
@@ -2786,6 +2759,9 @@ void Application::initApplication()
         Base::Console().log("Create Application\n");
     Application::_pcSingleton = new Application(mConfig);
 
+    // needs the Python exception types created by the constructor above
+    initExceptions();
+
     // set up Unit system default
     const ParameterGrp::handle hGrp = GetApplication().GetParameterGroupByPath
        ("User parameter:BaseApp/Preferences/Units");
@@ -3051,10 +3027,10 @@ void Application::LoadParameters()
 
     // create standard parameter sets
     _pcSysParamMngr = ParameterManager::Create();
-    _pcSysParamMngr->SetSerializer(new ParameterSerializer(mConfig["SystemParameter"]));
+    _pcSysParamMngr->SetFileName(mConfig["SystemParameter"]);
 
     _pcUserParamMngr = ParameterManager::Create();
-    _pcUserParamMngr->SetSerializer(new ParameterSerializer(mConfig["UserParameter"]));
+    _pcUserParamMngr->SetFileName(mConfig["UserParameter"]);
 
     try {
         if (_pcSysParamMngr->LoadOrCreateDocument() && mConfig["Verbose"] != "Strict") {

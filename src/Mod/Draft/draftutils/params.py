@@ -593,23 +593,21 @@ def _get_param_dictionary():
         "CoveringThickness":           ("float",     10.0),
         "CoveringRotation":            ("float",     0.0),
         "CoveringWidth":               ("float",     300.0),
-        "CustomIfcSchema":             ("string",    ""),     # importIFClegacy.py
-        "createIfcGroups":             ("bool",      False),  # importIFClegacy.py
+        "DoorH1":                      ("float",     50.0),
+        "DoorH2":                      ("float",     100.0),
+        "DoorH3":                      ("float",     200.0),
         "DoorHeight":                  ("float",     2100.0),
-        "DoorPreset":                  ("int",       5),
+        "DoorO1":                      ("float",     0.0),
+        "DoorO2":                      ("float",     50.0),
+        "DoorPreset":                  ("int",       0),
         "DoorSill":                    ("float",     0.0),
+        "DoorW1":                      ("float",     100.0),
+        "DoorW2":                      ("float",     50.0),
         "DoorWidth":                   ("float",     1000.0),
         "FreeLinking":                 ("bool",      False),
-        "forceIfcPythonParser":        ("bool",      False),  # importIFClegacy.py
         "getStandardType":             ("bool",      False),
-        "ifcAggregateWindows":         ("bool",      False),  # importIFClegacy.py
-        "ifcAsMesh":                   ("string",    ""),     # importIFClegacy.py
-        "IfcExportList":               ("bool",      False),  # importIFClegacy.py
         "ifcImportLayer":              ("bool",      True),
-        "ifcJoinSolids":               ("bool",      False),  # importIFClegacy.py
         "ifcMergeProfiles":            ("bool",      False),
-        "IfcScalingFactor":            ("float",     1.0),    # importIFClegacy.py
-        "ifcSeparatePlacements":       ("bool",      False),  # importIFClegacy.py
         "MultiMaterialColumnWidth0":   ("int",       120),
         "MultiMaterialColumnWidth1":   ("int",       120),
         "PanelLength":                 ("float",     1000.0),

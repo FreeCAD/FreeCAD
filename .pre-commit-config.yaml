@@ -76,7 +76,7 @@ repos:
             args: ['--line-length', '100']
             exclude: ^src/Tools/typing/generated/
 -   repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: ce4bd7270237e95464b37d808b942f02785192c4  # frozen: v23.1.5
+    rev: 83fd2c08b5d8d02b304bb024983c775927ca13b3  # frozen: v23.1.8
     hooks:
         -   id: clang-format
 -   repo: local

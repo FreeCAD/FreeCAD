@@ -645,7 +645,7 @@ public:
     int getVertexIndexGeoPos(int GeoId, PointPos PosId) const;
 
     // retrieves an array of maps, each map containing the points that are coincidence by virtue of
-    // any number of direct or indirect coincidence constraints
+    // any number of direct or indirect coincidence or endpoint-to-endpoint tangency constraints
     const std::vector<std::map<int, Sketcher::PointPos>> getCoincidenceGroups();
     // returns if the given geoId is fixed (coincident) with external geometry on any of the
     // possible relevant points

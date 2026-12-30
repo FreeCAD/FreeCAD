@@ -72,9 +72,6 @@
 
 static std::atomic_flag writing;
 static std::string resolvedCrashFilePath;  // Stored in UTF-8 (so on Windows, convert first)
-#ifdef FC_HAVE_CPPTRACE
-static bool canCaptureSignalSafely = false;  // Determined during the prewarm phase
-#endif
 
 // Cygwin is a POSIX layer, so it uses the signal handlers rather than the Windows path.
 #if defined(FC_OS_LINUX) || defined(FC_OS_MACOSX) || defined(FC_OS_BSD) || defined(FC_OS_CYGWIN)
@@ -89,6 +86,9 @@ static bool canCaptureSignalSafely = false;  // Determined during the prewarm ph
 # include <fcntl.h>
 # include <pthread.h>
 # include <unistd.h>
+# ifdef FC_HAVE_CPPTRACE
+static bool canCaptureSignalSafely = false;  // Determined during the prewarm phase
+# endif
 constexpr size_t MaxPathLength = PATH_MAX;
 static char crashReportFilePOSIX[MaxPathLength];
 static char alternateStack[64 * 1024];  // Used in the event of a SIGSEGV stack overrun

@@ -59,6 +59,17 @@ Assisted-by: GPT-4o-2024-08-06
 
 We ask the contributor in the Pull Request template to mark a required checkbox that says “This PR is not unverified AI output, I take responsibility for it, and all communication from my side in this PR, including **PR description, comments and commit messages** is done by me personally.”. Don't be afraid that your English is not perfect - we are mostly non-native speakers. We don't recommend using machine translation, but if you do - add original text too.
 
+### AI review tools
+
+The author of a PR may opt in to a review by an AI review tool that the project has configured. This is a choice, not a requirement, and declining it does not affect how a PR is treated.
+
+- A tool is only used on a PR when its author has asked for it or agreed to it in the PR. A maintainer then adds the label that starts the tool. The same consent applies to running a tool with a comment.
+- A tool may only post review findings and answers to questions, clearly recognizable as AI output. It must not edit the PR or its description, approve it, or merge it.
+- An AI review does not replace review by a person or change what a PR needs before it can be merged. A reviewer who raises an AI finding is expected to have verified it first.
+- The author decides which findings are valid and does not have to answer the tool. Changes made in response follow the rest of this policy, including disclosure.
+
+This does not allow anyone to post the output of other AI tools in issues or PRs.
+
 ### New contributors
 
 For new contributors wanting to participate in FreeCAD development, we tolerate but discourage the use of AI tools for generating code, which will not help you build a good mental model of the code and help you learn. AI agents are an expert tool that require a good pre-existing knowledge of programming concepts and of the current architecture of the app to be used effectively.

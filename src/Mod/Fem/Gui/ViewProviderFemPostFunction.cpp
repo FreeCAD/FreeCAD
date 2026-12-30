@@ -139,7 +139,7 @@ bool ViewProviderFemPostFunction::doubleClicked()
 std::vector<std::string> ViewProviderFemPostFunction::getDisplayModes() const
 {
     std::vector<std::string> StrList;
-    StrList.emplace_back("Default");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Default"));
     return StrList;
 }
 

@@ -2,6 +2,11 @@
 
 add_subdirectory(Build)
 add_subdirectory(3rdParty)
+
+if(FREECAD_CXX_WARNING_FLAGS)
+    set(CMAKE_CXX_FLAGS "${FREECAD_CXX_WARNING_FLAGS} ${CMAKE_CXX_FLAGS}")
+endif()
+
 add_subdirectory(Base)
 add_subdirectory(App)
 add_subdirectory(Main)

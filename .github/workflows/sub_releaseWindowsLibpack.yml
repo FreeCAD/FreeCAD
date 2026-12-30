@@ -32,11 +32,11 @@ on:
       libpackDownloadUrl:
         required: false
         type: string
-        default: "https://github.com/FreeCAD/FreeCAD-LibPack/releases/download/3.5.7/LibPack-26.3.0-v3.5.7-x64-Release.7z"
+        default: "https://github.com/FreeCAD/FreeCAD-LibPack/releases/download/3.6.1/LibPack-27.1.0-v3.6.1-x64-Release.7z"
       libpackName:
         required: false
         type: string
-        default: "LibPack-26.3.0-v3.5.7-x64-Release"
+        default: "LibPack-27.1.0-v3.6.1-x64-Release"
       makeInstaller:
         description: "Whether to also build the NSIS installer (x64 only for now)"
         required: false
@@ -62,7 +62,7 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -162,9 +162,9 @@ jobs:
       # primary conda release uses (package/rattler-build/pixi.toml: nsis build "*_log*").
       - name: Setup pixi (for log-enabled NSIS)
         if: inputs.makeInstaller == 'true'
-        uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
+        uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
         with:
-          pixi-version: v0.82.1
+          pixi-version: v0.87.0
           cache: false
           locked: true
 
@@ -186,7 +186,7 @@ jobs:
       - name: Azure login for code signing
         id: azure_login
         continue-on-error: true
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           creds: '{"clientId":"${{ secrets.AZURE_CLIENT_ID }}","clientSecret":"${{ secrets.AZURE_CLIENT_SECRET }}","subscriptionId":"${{ secrets.AZURE_SUBSCRIPTION_ID }}","tenantId":"${{ secrets.AZURE_TENANT_ID }}"}'
 

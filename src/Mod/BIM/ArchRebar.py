@@ -661,7 +661,7 @@ class _ViewProviderRebar(ArchComponent.ViewProviderComponent):
 
     def getDisplayModes(self, vobj):
 
-        modes = ["Centerline"]
+        modes = [QT_TRANSLATE_NOOP("DisplayModes", "Centerline")]
         return modes + ArchComponent.ViewProviderComponent.getDisplayModes(self, vobj)
 
 

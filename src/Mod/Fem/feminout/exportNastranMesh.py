@@ -36,10 +36,13 @@ import FreeCAD
 # we need to import FreeCAD before the non FreeCAD library because of the print
 try:
     from pyNastran.bdf.bdf import BDF
-except Exception:
-    FreeCAD.Console.PrintError(
-        "Module pyNastran not found. Writing Mystran solver input will not work.\n"
-    )
+except Exception as exc:
+    if isinstance(exc, ModuleNotFoundError) and exc.name == "pyNastran":
+        FreeCAD.Console.PrintError(
+            "Module pyNastran not found. Writing Mystran solver input will not work.\n"
+        )
+    else:
+        FreeCAD.Console.PrintError(f"Could not import pyNastran BDF: {exc}\n")
 
 from FreeCAD import Console
 

@@ -464,23 +464,12 @@ SET(TechDrawGuiIcon_SVG
     Resources/icons/preferences-techdraw.svg
 )
 
-##install OSIFONT
-SET(TechDrawGuiFonts
-    Resources/fonts/osifont-lgpl3fe.ttf
-    Resources/fonts/osifont-italic.ttf
-    Resources/fonts/osifont.license
-    Resources/fonts/Y14.5-2018.ttf
-    Resources/fonts/Y14.5Font.license
-    Resources/fonts/Y14.5-FreeCAD.ttf
-)
-
 add_library(TechDrawGui SHARED
     ${TechDrawGui_SRCS}
     ${TechDrawGuiView_SRCS}
     ${TechDrawGuiViewProvider_SRCS}
     ${TechDrawGuiNav_SRCS}
     ${TechDrawGuiIcon_SVG}
-    ${TechDrawGuiFonts}
     ${MRTE_SRCS}
 )
 
@@ -509,9 +498,6 @@ target_compile_warn_error(TechDrawGui)
 
 fc_copy_sources(TechDrawGui "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_DATADIR}/Mod/TechDraw/" ${TechDrawGuiIcon_SVG})
 INSTALL(FILES ${TechDrawGuiIcon_SVG} DESTINATION "${CMAKE_INSTALL_DATADIR}/Mod/TechDraw/Resources/icons")
-
-fc_copy_sources(TechDrawGui "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_DATADIR}/Mod/TechDraw" ${TechDrawGuiFonts})
-INSTALL(FILES ${TechDrawGuiFonts} DESTINATION "${CMAKE_INSTALL_DATADIR}/Mod/TechDraw/Resources/fonts")
 
 SET_BIN_DIR(TechDrawGui)
 SET_PYTHON_PREFIX_SUFFIX(TechDrawGui)

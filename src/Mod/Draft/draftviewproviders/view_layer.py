@@ -185,7 +185,7 @@ class ViewProviderLayer:
 
     def getDisplayModes(self, vobj):
         """Return the display modes that this viewprovider supports."""
-        return ["Default"]
+        return [QT_TRANSLATE_NOOP("DisplayModes", "Default")]
 
     def getDefaultDisplayMode(self):
         """Return the default display mode."""

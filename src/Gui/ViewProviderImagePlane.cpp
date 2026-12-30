@@ -148,8 +148,8 @@ void ViewProviderImagePlane::setDisplayMode(const char* ModeName)
 std::vector<std::string> ViewProviderImagePlane::getDisplayModes() const
 {
     std::vector<std::string> StrList;
-    StrList.emplace_back("Shading");
-    StrList.emplace_back("No shading");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Shading"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "No shading"));
     return StrList;
 }
 

@@ -2,6 +2,11 @@
 
 #include <gtest/gtest.h>
 
+#include <filesystem>
+#include <fstream>
+
+#include <zipios++/zipoutputstream.h>
+
 #include "InitApplication.h"
 #include <App/ProjectFile.h>
 #include <App/InventorObject.h>
@@ -19,7 +24,11 @@ protected:
     void SetUp() override
     {}
     void TearDown() override
-    {}
+    {
+        for (const auto& file : craftedFiles) {
+            std::filesystem::remove(file);
+        }
+    }
     std::string fileName() const
     {
         std::string resDir(DATADIR);
@@ -34,10 +43,30 @@ protected:
     {
         return {"Body"};
     }
+    std::string fileWithExternalDtd(const std::string& body)
+    {
+        const std::filesystem::path dtd = Base::FileInfo::getTempFileName();
+        std::ofstream(dtd) << R"(<!ELEMENT Document ANY><!ENTITY leak "secret">)";
+        const std::string path = dtd.generic_string();
+        const std::string url = (path.starts_with('/') ? "file://" : "file:///") + path;
+
+        const std::string project = Base::FileInfo::getTempFileName() + ".FCStd";
+        zipios::ZipOutputStream stream(project);
+        stream.putNextEntry("Document.xml");
+        stream << R"(<!DOCTYPE Document SYSTEM ")" << url << R"(">)" << body;
+        stream.closeEntry();
+        stream.close();
+
+        craftedFiles = {dtd, project};
+        return project;
+    }
     Base::Type getInventorId() const
     {
         return App::InventorObject::getClassTypeId();
     }
+
+private:
+    std::vector<std::filesystem::path> craftedFiles;
 };
 
 TEST_F(ProjectFileTest, loadInvalid)
@@ -84,6 +113,21 @@ TEST_F(ProjectFileTest, getMetadata)
     EXPECT_EQ(std::string("https://en.wikipedia.org/wiki/Public_domain"), metadata.licenseURL);
     EXPECT_EQ(std::string("0.22R36329 (Git)"), metadata.programVersion);
     EXPECT_EQ(std::string("6847155d-dcc3-4dea-92c9-c4d32d6a3055"), metadata.uuid);
+}
+
+TEST_F(ProjectFileTest, loadDocumentRejectsExternalDtd)
+{
+    App::ProjectFile proj(fileWithExternalDtd("<Document>&leak;</Document>"));
+    EXPECT_FALSE(proj.loadDocument());
+}
+
+TEST_F(ProjectFileTest, getMetadataIgnoresExternalDtd)
+{
+    App::ProjectFile proj(fileWithExternalDtd(
+        R"(<Document><Properties><Property name="Label"><String value="&leak;"/></Property>)"
+        "</Properties></Document>"
+    ));
+    EXPECT_EQ(proj.getMetadata().label, "");
 }
 
 TEST_F(ProjectFileTest, getObjectsOfType)

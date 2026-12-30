@@ -73,7 +73,6 @@ SET(Arch_SRCS
 SET(importers_SRCS
     importers/__init__.py
     importers/importIFC.py
-    importers/importIFClegacy.py
     importers/importIFCHelper.py
     importers/importIFCmulticore.py
     importers/importDAE.py
@@ -262,6 +261,7 @@ SET(bimtests_SRCS
     bimtests/TestArchFence.py
     bimtests/TestArchEquipment.py
     bimtests/TestArchFrame.py
+    bimtests/TestArchIfc.py
     bimtests/TestArchReference.py
     bimtests/TestArchSchedule.py
     bimtests/TestArchSiteGui.py

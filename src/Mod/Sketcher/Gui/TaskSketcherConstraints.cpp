@@ -693,7 +693,7 @@ void ConstraintView::contextMenuEvent(QContextMenuEvent* event)
                  true)
 
     QAction* rename = menu.addAction(tr("Rename"), this, &ConstraintView::renameCurrentItem);
-#ifndef Q_OS_MAC// on Mac F2 doesn't seem to trigger an edit signal
+#ifndef Q_OS_MACOS// on Mac F2 doesn't seem to trigger an edit signal
     rename->setShortcut(QKeySequence(Qt::Key_F2));
 #endif
     rename->setEnabled(item != nullptr);
