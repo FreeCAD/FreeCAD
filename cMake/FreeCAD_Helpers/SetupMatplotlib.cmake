@@ -1,7 +1,7 @@
 macro(SetupMatplotlib)
 # ------------------------------ Matplotlib ------------------------------
 
-    find_package(Matplotlib)
+    find_package(Matplotlib QUIET)
     if (MATPLOTLIB_FOUND)
         message(STATUS "Found Matplotlib: ${MATPLOTLIB_PATH_DIRS} (found version \"${MATPLOTLIB_VERSION}\")")
     else(MATPLOTLIB_FOUND)
