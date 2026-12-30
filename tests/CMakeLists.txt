@@ -167,6 +167,11 @@ endif()
 
 foreach (exe ${TestExecutables})
     keep_python_linked(${exe})
+    if(FREECAD_USE_PCH)
+        target_precompile_headers(${exe} PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/PreCompiled.h>"
+        )
+    endif()
     if(WIN32)
         if(CMAKE_CONFIGURATION_TYPES)
             set(OUTPUT_DIR ${CMAKE_BINARY_DIR}/bin)
