@@ -104,14 +104,14 @@ class ifc_vp_object:
             action_activate = QtGui.QAction(icon, t, menu)
             action_activate.triggered.connect(self.activate)
             menu.addAction(action_activate)
-        if self.hasChildren(vobj.Object):
-            action_expand = QtGui.QAction(icon, translate("BIM", "Expand Children"), menu)
-            action_expand.triggered.connect(self.expandChildren)
-            actions.append(action_expand)
         if vobj.Object.Group:
             action_shrink = QtGui.QAction(icon, translate("BIM", "Collapse Children"), menu)
             action_shrink.triggered.connect(self.collapseChildren)
             actions.append(action_shrink)
+        elif self.hasChildren(vobj.Object):
+            action_expand = QtGui.QAction(icon, translate("BIM", "Expand Children"), menu)
+            action_expand.triggered.connect(self.expandChildren)
+            actions.append(action_expand)
         if vobj.Object.ShapeMode == "Shape":
             t = translate("BIM", "Remove Shape")
         else:
