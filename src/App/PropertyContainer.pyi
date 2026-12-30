@@ -108,7 +108,7 @@ class PropertyContainer(Persistence):
             If the text start with '-' or the integer value is negative, then the status is cleared.
         """
 
-    def getPropertyStatus(self, name: str = "", format: Literal['str', 'old', 'int'] = 'old', /) -> list:
+    def getPropertyStatus(self, name: str = "", /, *, format: Literal['str', 'legacy', 'int'] = 'legacy' ) -> list:
         """
         Get property status.
 

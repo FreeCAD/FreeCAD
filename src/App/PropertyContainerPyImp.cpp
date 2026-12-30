@@ -330,16 +330,27 @@ PyObject* PropertyContainerPy::setPropertyStatus(PyObject* args)
     Py_Return;
 }
 
-PyObject* PropertyContainerPy::getPropertyStatus(PyObject* args)
+PyObject* PropertyContainerPy::getPropertyStatus(PyObject* args, PyObject* kwds)
 {
     const char* name = "";
-    const char* want = "old";
-    if (!PyArg_ParseTuple(args, "|ss", &name, &want)) {
+    const char* want = "legacy";
+    static const std::array<const char*, 3> kwds_def {"", "format", nullptr};
+
+    if (!Base::Wrapped_ParseTupleAndKeywords(args,
+                                             kwds,
+                                             "|s$s",
+                                             kwds_def,
+                                             &name,
+                                             &want)) {
         return nullptr;
     }
+    bool wantstr = !strcmp(want, "str");
+    bool wantold = !strcmp(want, "legacy");
 
-    bool wantstr = strstr(want, "str") != nullptr;
-    bool wantold = strstr(want, "old") != nullptr;
+    if (!wantstr && !wantold && strcmp(want,"int")) {
+        PyErr_SetString(PyExc_ValueError, "'format' must be 'int', 'str', or 'legacy'");
+        return nullptr;
+    }
 
     Py::List ret;
     const auto& statusMap = getStatusMap();
