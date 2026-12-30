@@ -202,6 +202,10 @@ App::DocumentObjectExecReturn* Revolution::execute()
         TopoShape sourceShape
             = Feature::getTopoShape(link, ShapeOption::ResolveLink | ShapeOption::Transform);
 
+        if (getSelectedHistoryAlgorithm() == App::HistoryAlgorithm::V2) {
+            sourceShape.markOwnership(getID());
+        }
+
         TopoDS_Shape shape = sourceShape.getShape();
         if (shape.IsNull()) {
             return new App::DocumentObjectExecReturn("Cannot revolve null shape");
@@ -218,7 +222,7 @@ App::DocumentObjectExecReturn* Revolution::execute()
             TopLoc_Location loc(mov);
             sourceShape.setShape(sourceShape.getShape().Moved(loc));
         }
-        TopoShape revolve(0, getDocument()->getStringHasher());
+        TopoShape revolve = makeTopoShape();
         revolve.makeElementRevolve(
             sourceShape,
             revAx,

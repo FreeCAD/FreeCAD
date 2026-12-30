@@ -36,6 +36,8 @@
 #include <App/MappedElement.h>
 #include "TopoShape.h"
 #include "TopoShapeOpCode.h"
+#include <App/ElementNamingUtils.h>
+#include <unordered_set>
 
 
 TYPESYSTEM_SOURCE_ABSTRACT(Part::FaceMaker, Base::BaseClass)
@@ -100,6 +102,12 @@ void Part::FaceMaker::useTopoCompound(const TopoShape& comp)
         this->addTopoShape(s);
     }
 }
+
+void Part::FaceMaker::setHistoryAlgorithm(const App::HistoryAlgorithm& newAlgorithm)
+{
+    MyHistoryAlgorithm = newAlgorithm;
+    MyHistoryAlgorithmUpdated = true;
+};
 
 const TopoDS_Face& Part::FaceMaker::Face()
 {
@@ -205,13 +213,19 @@ struct ElementName
 
 void Part::FaceMaker::postBuild()
 {
+    if (!MyHistoryAlgorithmUpdated) {
+        setHistoryAlgorithm(this->mySourceShapes.front().getHistoryAlgorithm());
+    }
+
     this->myTopoShape.setShape(this->myShape);
+    this->myTopoShape.setHistoryAlgorithm(this->MyHistoryAlgorithm);
     if (this->MyElementMapPolicy == ElementMapPolicy::Drop) {
         this->myTopoShape.dropElementNaming();
         this->Done();
         return;
     }
 
+    this->myTopoShape.Tag = MyTag;
     this->myTopoShape.Hasher = this->MyHasher;
     this->myTopoShape.mapSubElement(this->mySourceShapes);
 
@@ -223,6 +237,8 @@ void Part::FaceMaker::postBuild()
     if (!myPreSplitHistory.IsNull()) {
         MapperHistory mapper(myPreSplitHistory);
         TopoShape preSplitShape(myTopoShape.Tag);
+        preSplitShape.setHistoryAlgorithm(MyHistoryAlgorithm);
+
         preSplitShape.makeShapeWithElementMap(myPreSplitCompound, mapper, mySourceShapes);
         preSplitSources.push_back(std::move(preSplitShape));
     }
@@ -234,58 +250,124 @@ void Part::FaceMaker::postBuild()
     if (mySplitter.IsDone()) {
         MapperMaker mapper(mySplitter);
         TopoShape splitInputShape(myTopoShape.Tag);
+        splitInputShape.setHistoryAlgorithm(MyHistoryAlgorithm);
+
         splitInputShape.makeShapeWithElementMap(mySplitter.Shape(), mapper, splitterSources);
         myTopoShape.mapSubElement(splitInputShape);
     }
-    int index = 0;
     const char* op = this->MyOp;
     if (!op) {
         op = Part::OpCodes::Face;
     }
-    const auto& faces = this->myTopoShape.getSubTopoShapes(TopAbs_FACE);
-    std::set<Data::MappedName> namesUsed;
+
+    const std::vector<TopoShape>& faces = this->myTopoShape.getSubTopoShapes(TopAbs_FACE);
+
     // name the face using the edges of its outer wire
-    for (auto& face : faces) {
-        ++index;
-        TopoShape wire = face.splitWires();
-        wire.mapSubElement(face);
-        std::set<ElementName> edgeNames;
-        int count = wire.countSubShapes(TopAbs_EDGE);
-        for (int index2 = 1; index2 <= count; ++index2) {
-            Data::ElementIDRefs sids;
-            Data::MappedName name
-                = face.getMappedName(Data::IndexedName::fromConst("Edge", index2), false, &sids);
-            if (!name) {
+    if (MyHistoryAlgorithm == App::HistoryAlgorithm::V1) {
+        int index = 0;
+        std::set<Data::MappedName> namesUsed;
+
+        for (auto& face : faces) {
+            ++index;
+            TopoShape wire = face.splitWires();
+            wire.mapSubElement(face);
+
+            std::set<ElementName> edgeNames;
+            int count = wire.countSubShapes(TopAbs_EDGE);
+            for (int index2 = 1; index2 <= count; ++index2) {
+                Data::ElementIDRefs sids;
+                Data::MappedName name
+                    = face.getMappedName(Data::IndexedName::fromConst("Edge", index2), false, &sids);
+                if (!name) {
+                    continue;
+                }
+                edgeNames.emplace(wire.getElementHistory(name), name, sids);
+            }
+            if (edgeNames.empty()) {
                 continue;
             }
-            edgeNames.emplace(wire.getElementHistory(name), name, sids);
-        }
-        if (edgeNames.empty()) {
-            continue;
-        }
 
-        std::vector<Data::MappedName> names;
-        Data::ElementIDRefs sids;
-        // To avoid name collision, we keep track of any used names to make sure
-        // to use at least 'minElementNames' number of unused element names to
-        // generate the face name.
-        int nameCount = 0;
-        for (const auto& e : edgeNames) {
-            names.push_back(e.name);
-            sids.insert(sids.end(), e.sids.begin(), e.sids.end());
-            if (namesUsed.insert(e.name).second) {
-                if (++nameCount >= minElementNames) {
-                    break;
+            std::vector<Data::MappedName> names;
+            Data::ElementIDRefs sids;
+            // To avoid name collision, we keep track of any used names to make sure
+            // to use at least 'minElementNames' number of unused element names to
+            // generate the face name.
+            int nameCount = 0;
+            for (const auto& e : edgeNames) {
+                names.push_back(e.name);
+                sids.insert(sids.end(), e.sids.begin(), e.sids.end());
+                if (namesUsed.insert(e.name).second) {
+                    if (++nameCount >= minElementNames) {
+                        break;
+                    }
                 }
             }
+            this->myTopoShape.setElementComboName(
+                Data::IndexedName::fromConst("Face", index),
+                names,
+                op,
+                nullptr,
+                &sids
+            );
         }
-        this->myTopoShape.setElementComboName(
-            Data::IndexedName::fromConst("Face", index),
-            names,
-            op,
-            nullptr,
-            &sids
-        );
+    }
+    else if (MyHistoryAlgorithm == App::HistoryAlgorithm::V2) {
+        NonOverlappingAdjacentElementMap linkedNameMap;
+
+        for (size_t faceIndex = 0; faceIndex < faces.size(); faceIndex++) {
+            Data::IndexedName faceIndexName = Data::IndexedName::fromConst("Face", faceIndex + 1);
+            const TopoShape& face = faces[faceIndex];
+
+            // inner wires subtract from faces, instead of adding to them. we only want to include
+            // data that adds to a face, so pick the outer wire and only map with that.
+            TopoShape outerWire = face.splitWires();
+
+            for (unsigned long edgeIndex = 1; edgeIndex <= outerWire.countSubShapes(TopAbs_EDGE);
+                 edgeIndex++) {
+                Data::IndexedName edgeIndexedName = Data::IndexedName::fromConst("Edge", edgeIndex);
+                Data::MappedName edgeMappedName = outerWire.getMappedName(edgeIndexedName);
+
+                if (!edgeMappedName) {
+                    edgeMappedName = Data::MappedName::makeUnmappedName(
+                        {edgeIndexedName.toString()},
+                        this->myTopoShape.Tag,
+                        outerWire.Tag,
+                        op,
+                        'E'
+                    );
+                }
+
+                linkedNameMap.addAdjacentName(faceIndexName, edgeMappedName);
+            }
+        }
+
+        linkedNameMap.build();
+        std::vector<std::string> mapperFlags {Data::MAPPER_FLAG_LOWER};
+
+        if (linkedNameMap.isSuccess()) {
+            mapperFlags.push_back(Data::MAPPER_FLAG_NON_DUPLICATE);
+        }
+
+        for (const auto& linkedNameEntry : linkedNameMap.getInternalMap()) {
+            if (linkedNameEntry.second.size()) {
+                this->myTopoShape.setElementName(
+                    linkedNameEntry.first,
+                    Data::MappedName::fromEncodedMappedSection(
+                        Data::MappedName::makeEncodedSection(
+                            {},
+                            linkedNameMap.getAdjacentElementNames(linkedNameEntry.second),
+                            this->myTopoShape.Tag,
+                            op,
+                            0,
+                            'F',
+                            0,
+                            mapperFlags
+                        )
+                    ),
+                    this->myTopoShape.Tag
+                );
+            }
+        }
     }
     this->myTopoShape.initCache(true);
     this->Done();

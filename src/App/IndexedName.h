@@ -30,6 +30,7 @@
 
 #include <Base/BytesView.h>
 
+#include "Base/Tools.h"
 #include "FCGlobal.h"
 
 namespace Data
@@ -399,6 +400,37 @@ protected:
 private:
     const char* type;
     int index;
+};
+
+class AppExport IndexedNameHasher {
+    public:
+        std::size_t operator()(const IndexedName& name) const {
+            size_t stringLength = strlen(name.getType());
+            
+            if (stringLength > 1) {
+                // the second to last character should be unique for each type. (including types
+                // with `Internal` prefix)
+                std::size_t seed = characterHasher(name.getType()[stringLength - 2]);
+                Base::hash_combine(seed, name.getIndex());
+            
+                return seed;
+            }
+
+            // last ditch backup. why is the type one or less bytes?
+            return stringLength;
+        };
+
+        std::size_t operator()(const std::vector<IndexedName>& names) const {
+            std::size_t seed = names.size();
+
+            for (const IndexedName& name : names) {
+                Base::hash_combine(seed, operator()(name));
+            }
+
+            return seed;
+        };
+    private:
+        std::hash<char> characterHasher { };
 };
 
 }  // namespace Data

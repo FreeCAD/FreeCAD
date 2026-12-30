@@ -144,7 +144,7 @@ TEST_F(TopoShapeTest, TestTypeNull)
 TEST_F(TopoShapeTest, TestGetSubshape)
 {
     // Arrange
-    auto [cube1, cube2] = PartTestHelpers::CreateTwoTopoShapeCubes();
+    auto [cube1, cube2] = PartTestHelpers::CreateTwoTopoShapeCubes(App::HistoryAlgorithm::V1);
     // Act
     auto face = cube1.getSubShape("Face2");
     auto vertex = cube2.getSubShape(TopAbs_VERTEX,2);

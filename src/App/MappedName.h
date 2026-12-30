@@ -23,7 +23,9 @@
 #pragma once
 
 #include <algorithm>
+#include <cstddef>
 #include <cstring>
+#include <functional>
 #include <memory>
 #include <ranges>
 #include <string>
@@ -33,7 +35,10 @@
 #include <Base/ByteBuffer.h>
 #include <Base/BytesView.h>
 #include <utility>
+#include <boost/algorithm/string/predicate.hpp>
+#include <Base/Profiler.h>
 
+#include "Base/Tools.h"
 #include "ElementNamingUtils.h"
 #include "IndexedName.h"
 #include "StringHasher.h"
@@ -43,6 +48,54 @@ namespace Data
 {
 
 // NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+
+class AppExport DecodedMappedSection {
+    public:
+        /// Definitions for these entries can be found in `ElementNamingUtils.h`
+        std::vector<std::string> referenceIDs;
+        std::vector<std::string> linkedNames;
+        std::string iterationTag = Data::EMPTY_VALUE;
+        std::string opCode = Data::EMPTY_VALUE;
+        std::string index = Data::EMPTY_VALUE;
+        char elementType = (*Data::EMPTY_VALUE);
+        std::string duplicateCount = Data::EMPTY_VALUE;
+        std::vector<std::string> mapperFlags;
+        std::vector<std::string> connectedElements;
+    
+        inline bool hasMapperFlag(std::string flag) const {
+            return (std::find(mapperFlags.begin(), mapperFlags.end(), flag) != mapperFlags.end());
+        };
+
+        inline bool operator==(const DecodedMappedSection& other) const {
+            return (
+                referenceIDs == other.referenceIDs &&
+                linkedNames == other.linkedNames &&
+                iterationTag == other.iterationTag &&
+                opCode == other.opCode &&
+                index == other.index &&
+                elementType == other.elementType &&
+                duplicateCount == other.duplicateCount &&
+                mapperFlags == other.mapperFlags &&
+                connectedElements == other.connectedElements
+            );
+        };
+};
+
+class AppExport DecodedMappedName {
+    public:
+        /// Definitions for these entries can be found in `ElementNamingUtils.h`
+        std::string ownerTag = Data::EMPTY_VALUE;
+        std::vector<DecodedMappedSection> sections;
+    
+        inline bool operator==(const DecodedMappedName& other) const {
+            return (
+                ownerTag == other.ownerTag &&
+                sections == other.sections
+            );
+        };
+};
+
+static std::unordered_map<std::string, DecodedMappedName> decodedMappedNameCache;
 
 /**
  * @brief A class for managing element map names.
@@ -54,7 +107,17 @@ namespace Data
  * (see the fromRawData() members). Despite storing data and postfix
  * separately, they can be accessed via calls to size(), operator[], etc. as
  * though they were a single array.
+ * 
+ * MappedNames can utilize either the V1 or the V2 Topological Naming system.
+ * If it uses the V1 system, it has no methods to simply and efficiently decode
+ * its contents into a datatype which is easy to use and
+ * understand in the FreeCAD codebase.
+ * 
+ * The V2 includes a method to do so: `getDecodedMappedName()`.
+ * This returns a `DecodedMappedName` (or a `std::vector<DecodedMappedSection>`).
+ * 
  */
+
 class AppExport MappedName
 {
 public:
@@ -577,6 +640,8 @@ public:
      */
     const char* appendToBuffer(std::string& buffer, int startPosition = 0, int len = -1) const
     {
+        ZoneScoped;
+
         std::size_t offset = buffer.size();
         int count = this->size();
         if (startPosition < 0) {
@@ -775,28 +840,7 @@ public:
      * @return < 0 if this is less than other, 0 if they are equal and > 0 if
      * this is greater than other.
      */
-    int compare(const MappedName& other) const
-    {
-        int thisSize = this->size();
-        int otherSize = other.size();
-        for (int i = 0, count = std::min(thisSize, otherSize); i < count; ++i) {
-            char thisChar = this->operator[](i);
-            char otherChar = other[i];
-            if (thisChar < otherChar) {
-                return -1;
-            }
-            if (thisChar > otherChar) {
-                return 1;
-            }
-        }
-        if (thisSize < otherSize) {
-            return -1;
-        }
-        if (thisSize > otherSize) {
-            return 1;
-        }
-        return 0;
-    }
+    int compare(const MappedName& other) const;
 
     /// Check if this mapped name is less than @p other.
     bool operator<(const MappedName& other) const
@@ -1147,10 +1191,185 @@ private:
             && Base::startsWithBytes(postfixView, text.subspan(inData));
     }
 
+public:
+    // we use a static here for caching reasons.
+    static DecodedMappedName& getDecodedMappedName(const std::string& mappedNameString);
+
+    DecodedMappedName& getDecodedMappedName();
+
+    static std::string escapeString(const std::string& stringToEscape);
+
+    static DecodedMappedSection makeDecodedSection(
+        const std::vector<std::string>& referenceIDs = {},
+        const std::vector<std::string>& linkedNames = {},
+        const std::string& iterationTag = "0",
+        const char* opCode = "MKR",
+        const std::string& index = "0",
+        const char& elementType = 'E',
+        const std::string& duplicateCount = "0",
+        const std::vector<std::string>& mapperFlags = {},
+        const std::vector<std::string>& connectedElements = {}
+    );
+
+    static DecodedMappedSection makeDecodedSection(
+        const std::vector<std::string>& referenceIDs = {},
+        const std::vector<MappedName>& linkedNames = {},
+        const long& iterationTag = 0,
+        const char* opCode = "MKR",
+        const int& index = 0,
+        const char& elementType = 'E',
+        const int& duplicateCount = 0,
+        const std::vector<std::string>& mapperFlags = {},
+        const std::vector<MappedName>& connectedElements = {}
+    );
+
+    static std::string makeEncodedSection(
+        const std::vector<std::string>& referenceIDs = {},
+        const std::vector<MappedName>& linkedNames = {},
+        const int&  iterationTag = 0,
+        const char* opCode = "MKR",
+        const int& index = 0,
+        const char& elementType = 'E',
+        const int& duplicateCount = 0,
+        const std::vector<std::string>& mapperFlags = {},
+        const std::vector<MappedName>& connectedElements = {}
+    );
+    
+    static std::string makeEncodedSection(
+        const std::vector<std::string>& referenceIDs = {},
+        const std::vector<MappedName>& linkedNames = {},
+        const std::string& iterationTag = "0",
+        const char* opCode = "MKR",
+        const std::string& index = "0",
+        const char& elementType = 'E',
+        const std::string& duplicateCount = "0",
+        const std::vector<std::string>& mapperFlags = {},
+        const std::vector<MappedName>& connectedElements = {}
+    );
+
+    static std::string makeEncodedSection(
+        const std::vector<std::string>& referenceIDs = {},
+        const std::vector<std::string>& linkedNames = {},
+        const std::string& iterationTag = "0",
+        const char* opCode = "MKR",
+        const std::string& index = "0",
+        const char& elementType = 'E',
+        const std::string& duplicateCount = "0",
+        const std::vector<std::string>& mapperFlags = {},
+        const std::vector<std::string>& connectedElements = {}
+    );
+
+    static MappedName fromEncodedMappedSection(
+        const std::string& section,
+        const std::string& ownerTag = Data::EMPTY_VALUE
+    );
+
+    static MappedName fromDecodedMappedSection(
+        const DecodedMappedSection& section,
+        const std::string& ownerTag = Data::EMPTY_VALUE
+    );
+
+    static std::string makeEncodedName(
+        const std::string& section,
+        const std::string& ownerTag = Data::EMPTY_VALUE
+    );
+
+    static std::string makeEncodedName(const DecodedMappedName& name);
+
+    static MappedName fromDecodedMappedName(const DecodedMappedName& name);
+
+    static std::string makeEncodedSection(const DecodedMappedSection& decodedSection);
+
+    static MappedName makeUnmappedName(
+        const std::vector<std::string>& indexedNames = {},
+        const long& iterationTag = 0,
+        const long& ownerTag = 0,
+        const char* opCode = "MKR",
+        const char& elementType = 'E'
+    );
+
+    /// This method splices a V2 name by the provided section and sub-section indexes.
+    /// Inputting a number less than 0 into `sectionIndex` will cause a wrap-around
+    /// (e.g. `-1` will select the last section of a name)
+    void spliceNameBySubSections(
+        int sectionIndex,
+        int subSectionIndex,
+        std::string* beforeSubSectionString,
+        std::string* subSectionDataString,
+        std::string* afterSubSectionString
+    ) const;
+
+    /// This method splices a V2 name by the provided section and sub-section indexes.
+    /// Inputting a number less than 0 into `sectionIndex` will cause a wrap-around
+    /// (e.g. `-1` will select the last section of a name)
+    void spliceNameBySubSections(
+        int sectionIndex,
+        int subSectionIndex,
+        Base::BytesView* dataBeforeSubSectionString,
+        Base::BytesView* postfixBeforeSubSectionString,
+        Base::BytesView* subSectionString,
+        Base::BytesView* dataAfterSubSectionString,
+        Base::BytesView* postfixAfterSubSectionString
+    ) const;
+
+    /// This method sets the data of a sub-section. Only use this with V2 names.
+    /// 'sectionIndex' is needed to determine where to find the `subSectionIndex`.
+    /// Inputting a number less than 0 into `sectionIndex` will cause a wrap-around
+    /// (e.g. `-1` will select the last section of a name)
+    void setSubSectionData(
+        int sectionIndex,
+        int subSectionIndex,
+        const std::string& newData
+    );
+
+    /// This method sets the owner tag of a V2 name.
+    void setOwnerTag(
+        const std::string& newTag
+    );
+
+    /// This method gets the owner tag of a V2 name.
+    std::string getOwnerTag() const;
+
+    void setNameBySplicedData(
+        const Base::BytesView& dataBeforeSubSectionString,
+        const Base::BytesView& postfixBeforeSubSectionString,
+        const Base::BytesView& subSectionString,
+        const Base::BytesView& dataAfterSubSectionString,
+        const Base::BytesView& postfixAfterSubSectionString
+    );
+    
+private:
     Base::ByteBuffer data;
     Base::ByteBuffer postfix;
 };
 
+class AppExport MappedNameHasher {
+public:
+    std::size_t operator()(const MappedName& name) const {
+        // not performant :/ ?
+        std::size_t seed = 2;
+
+        Base::hash_combine(seed, hashByteBuffer(name.dataBuffer()));
+        Base::hash_combine(seed, hashByteBuffer(name.postfixBuffer()));
+
+        return seed;
+    };
+
+    std::size_t operator()(const std::vector<MappedName>& names) const {
+        std::size_t seed = names.size();
+
+        for (const MappedName& name : names) {
+            Base::hash_combine(seed, this->operator()(name));
+        }
+
+        return seed;
+    };
+private:
+    static std::size_t hashByteBuffer(const Base::ByteBuffer& buffer) {
+        // don't want to use `Base::asStringView(buffer.view())` to avoid unnecessary construction
+        return std::hash<std::string_view>{}({reinterpret_cast<const char*>(buffer.data()), buffer.size()});
+    }
+};
 
 using ElementIDRefs = std::vector<::App::StringIDRef>;
 

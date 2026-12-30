@@ -19,6 +19,7 @@ protected:
     void SetUp() override
     {
         createTestDoc();
+        _doc->HistoryAlgorithm.setValue(0L);
     }
 
     void TearDown() override

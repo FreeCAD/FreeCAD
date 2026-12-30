@@ -20,6 +20,7 @@ protected:
     void SetUp() override
     {
         createTestDoc();
+        _doc->HistoryAlgorithm.setValue(0L);
         _fuse = _doc->addObject<Part::Fuse>();
         _multiFuse = _doc->addObject<Part::MultiFuse>();
     }

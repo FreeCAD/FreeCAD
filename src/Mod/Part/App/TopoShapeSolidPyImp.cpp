@@ -41,7 +41,8 @@
 #include <gp_Pnt.hxx>
 #include <Standard_Failure.hxx>
 #include <Standard_Version.hxx>
-
+#include <App/Document.h>
+#include <App/Application.h>
 
 #include <Base/GeometryPyCXX.h>
 #include <Base/VectorPy.h>
@@ -76,6 +77,10 @@ PyObject* TopoShapeSolidPy::PyMake(struct _typeobject*, PyObject*, PyObject*)
 // constructor method
 int TopoShapeSolidPy::PyInit(PyObject* args, PyObject* /*kwd*/)
 {
+    if (App::Document* activeDocument = App::GetApplication().getActiveDocument()) {
+        getTopoShapePtr()->setHistoryAlgorithm(activeDocument->getSelectedHistoryAlgorithm());
+    }
+
     if (PyArg_ParseTuple(args, "")) {
         // Undefined Solid
         getTopoShapePtr()->setShape(TopoDS_Solid());
@@ -191,6 +196,9 @@ Py::Object TopoShapeSolidPy::getOuterShell() const
         shell = BRepClass3d::OuterShell(TopoDS::Solid(shape));
     }
     TopoShape res;
+    if (App::Document* activeDocument = App::GetApplication().getActiveDocument()) {
+        res.setHistoryAlgorithm(activeDocument->getSelectedHistoryAlgorithm());
+    }
     res.setShape(shell);
     res.mapSubElement(*getTopoShapePtr());
     return shape2pyshape(res);

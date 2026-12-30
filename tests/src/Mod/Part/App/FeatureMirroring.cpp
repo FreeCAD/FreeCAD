@@ -21,6 +21,7 @@ protected:
     void SetUp() override
     {
         createTestDoc();
+        _doc->HistoryAlgorithm.setValue(0L);
         _mirror = _doc->addObject<Part::Mirroring>();
         _mirror->Source.setValue(_boxes[0]);
         _mirror->Base.setValue(1, 0, 0);

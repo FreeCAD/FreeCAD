@@ -149,7 +149,8 @@ void FeatureAddSub::updatePreviewShape()
 
         if (!tool.isEmpty()) {
             try {
-                TopoShape common;
+                // Compute removed volume preview (for display)
+                TopoShape common = makeTopoShape(false);
                 common.makeElementBoolean(
                     Part::OpCodes::Common,
                     {base, tool},

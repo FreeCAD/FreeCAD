@@ -2,6 +2,8 @@
 
 #include <regex>
 #include "PartTestHelpers.h"
+#include "App/MappedName.h"
+#include "Mod/Part/App/PartFeature.h"
 
 // NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 
@@ -204,6 +206,30 @@ testing::AssertionResult elementsMatch(const TopoShape& shape, const std::vector
     return testing::AssertionSuccess();
 }
 
+/**
+ * Checks that all input names can be matched to any number of names in the shape's element map. Map
+ * can contain additional names. This is necessary because sections in V2 names may sort linked
+ * names differently from iteration to iteration
+ * @param shape The Shape
+ * @param names The Names
+ * @return A test result, suitable for display by the gtest framework
+ */
+testing::AssertionResult allElementsSimilar(const TopoShape& shape, const std::vector<std::string>& names)
+{
+    if (!names.empty()) {
+        for (const std::string& stringName : names) {
+            Data::MappedName mappedName {stringName};
+            if (Part::Feature::findSimilarNames(mappedName, shape).empty()) {
+                return testing::AssertionFailure();
+            }
+        }
+    }
+    else {
+        return testing::AssertionFailure();
+    }
+    return testing::AssertionSuccess();
+}
+
 testing::AssertionResult allElementsMatch(const TopoShape& shape, const std::vector<std::string>& names)
 {
     auto elements = shape.getElementMap();
@@ -230,22 +256,22 @@ std::pair<TopoDS_Shape, TopoDS_Shape> CreateTwoCubes()
     return {box1, box2};
 }
 
-std::pair<TopoShape, TopoShape> CreateTwoTopoShapeCubes()
+std::pair<TopoShape, TopoShape> CreateTwoTopoShapeCubes(App::HistoryAlgorithm historyAlgorithm)
 {
     auto [box1, box2] = CreateTwoCubes();
     std::vector<TopoShape> vec;
     long tag = 1L;
     for (TopExp_Explorer exp(box1, TopAbs_FACE); exp.More(); exp.Next()) {
-        vec.emplace_back(TopoShape(exp.Current(), tag++));
+        vec.emplace_back(TopoShape(historyAlgorithm, exp.Current(), tag++));
     }
-    TopoShape box1ts;
+    TopoShape box1ts {historyAlgorithm};
     box1ts.makeElementCompound(vec);
     box1ts.Tag = tag++;
     vec.clear();
     for (TopExp_Explorer exp(box2, TopAbs_FACE); exp.More(); exp.Next()) {
-        vec.emplace_back(TopoShape(exp.Current(), tag++));
+        vec.emplace_back(TopoShape(historyAlgorithm, exp.Current(), tag++));
     }
-    TopoShape box2ts;
+    TopoShape box2ts {historyAlgorithm};
     box2ts.Tag = tag++;
     box2ts.makeElementCompound(vec);
 

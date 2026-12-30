@@ -31,6 +31,8 @@
 #include <TopoDS_Shape.hxx>
 
 #include <Mod/Part/PartGlobal.h>
+#include "App/ElementNamingUtils.h"
+#include "App/MappedName.h"
 #include "TopoShape.h"
 
 
@@ -110,12 +112,17 @@ public:
         TopoDS_Wire& result
     );
     /** Same as makeDraft() with support of element mapping
+     * `sourceFaceName` is the current working face's name, unless the original input is a wire.
      */
     static void makeElementDraft(
         const ExtrusionParameters& params,
         const TopoShape&,
         std::vector<TopoShape>&,
-        App::StringHasherRef hasher
+        App::StringHasherRef hasher,
+        App::HistoryAlgorithm historyAlgorithm,
+        long tag,
+        Data::MappedName* sourceFaceName,
+        const char* op = nullptr
     );
 };
 

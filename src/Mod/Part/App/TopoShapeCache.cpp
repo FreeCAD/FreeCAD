@@ -46,7 +46,7 @@ TopoShape TopoShapeCache::Ancestry::_getTopoShape(const TopoShape& parent, int i
         return parent;
     }
 
-    TopoShape res(subShape, parent.Tag, parent.Hasher);
+    TopoShape res(parent.Tag, parent.Hasher, subShape, parent.getHistoryAlgorithm());
     res.initCache();
     res._cache->subLocation = subShape.Location();
 

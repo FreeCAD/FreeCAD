@@ -157,7 +157,7 @@ App::DocumentObjectExecReturn* MultiCommon::execute()
         }
     }
     else {
-        res = TopoShape(0);
+        res = makeTopoShape(false);
         res.makeElementBoolean(OpCodes::Common, shapes);
     }
 

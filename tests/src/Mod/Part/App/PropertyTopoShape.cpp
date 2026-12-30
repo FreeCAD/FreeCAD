@@ -23,6 +23,7 @@ protected:
     void SetUp() override
     {
         createTestDoc();
+        _doc->HistoryAlgorithm.setValue(0L);
         _common = _doc->addObject<Common>();
         _common->Base.setValue(_boxes[0]);
         _common->Tool.setValue(_boxes[1]);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
+#include "App/ElementNamingUtils.h"
 #include <gtest/gtest.h>
 
 #include <sstream>
@@ -26,7 +27,12 @@ static Base::ByteBuffer bb(const char* s)
 class LessComplexPart
 {
 public:
-    LessComplexPart(long tag, const std::string& nameStr, App::StringHasherRef hasher)
+    LessComplexPart(
+        long tag,
+        const std::string& nameStr,
+        App::StringHasherRef hasher,
+        App::HistoryAlgorithm historyAlgorithm
+    )
         : elementMapPtr(std::make_shared<Data::ElementMap>())
         , Tag(tag)
         , name(nameStr)
@@ -41,6 +47,7 @@ public:
         Data::IndexedName face5("Face", 5);
         Data::IndexedName face6("Face", 6);
         elementMapPtr->hasher = hasher;
+        elementMapPtr->setHistoryAlgorithm(historyAlgorithm);
         elementMapPtr->setElementName(face1, Data::MappedName(face1), Tag);
         elementMapPtr->setElementName(face2, Data::MappedName(face2), Tag);
         elementMapPtr->setElementName(face3, Data::MappedName(face3), Tag);
@@ -370,7 +377,7 @@ TEST_F(ElementMapTest, mimicOnePart)
     //   for a single part, there is no "naming algo" to speak of
     std::ostringstream ss;
     auto docName = "Unnamed";
-    LessComplexPart cube(1L, "Box", _hasher);
+    LessComplexPart cube(1L, "Box", _hasher, App::HistoryAlgorithm::V1);
 
     // Act
     auto children = cube.elementMapPtr->getAll();
@@ -402,10 +409,10 @@ TEST_F(ElementMapTest, mimicSimpleUnion)
     std::ostringstream finalSs;
     const char* docName = "Unnamed";
 
-    LessComplexPart cube(1L, "Box", _hasher);
-    LessComplexPart cylinder(2L, "Cylinder", _hasher);
+    LessComplexPart cube(1L, "Box", _hasher, App::HistoryAlgorithm::V1);
+    LessComplexPart cylinder(2L, "Cylinder", _hasher, App::HistoryAlgorithm::V1);
     // Union (Fusion) operation via the Part Workbench
-    LessComplexPart unionPart(3L, "Fusion", _hasher);
+    LessComplexPart unionPart(3L, "Fusion", _hasher, App::HistoryAlgorithm::V1);
 
     // we are only going to simulate one face for testing purpose
     Data::IndexedName uface3("Face", 3);
@@ -473,7 +480,7 @@ TEST_F(ElementMapTest, mimicOperationAgainstSelf)
     // Arrange
     //   pattern: new doc, create Cube, Mystery Op with self as target
     std::ostringstream ss;
-    LessComplexPart finalPart(99L, "MysteryOp", _hasher);
+    LessComplexPart finalPart(99L, "MysteryOp", _hasher, App::HistoryAlgorithm::V1);
     // we are only going to simulate one face for testing purpose
     Data::IndexedName uface3("Face", 3);
     auto PartOp = "MYS";
@@ -527,10 +534,10 @@ TEST_F(ElementMapTest, hasChildElementMapTest)
     Data::ElementMap::MappedChildElements child
         = {Data::IndexedName("face", 1), 2, 7, 4L, Data::ElementMapPtr(), bb(""), _sid};
     std::vector<Data::ElementMap::MappedChildElements> children = {child};
-    LessComplexPart cubeFull(3L, "FullBox", _hasher);
+    LessComplexPart cubeFull(3L, "FullBox", _hasher, App::HistoryAlgorithm::V1);
     cubeFull.elementMapPtr->addChildElements(cubeFull.Tag, children);
     //
-    LessComplexPart cubeWithoutChildren(2L, "EmptyBox", _hasher);
+    LessComplexPart cubeWithoutChildren(2L, "EmptyBox", _hasher, App::HistoryAlgorithm::V1);
 
     // Act
     bool resultFull = cubeFull.elementMapPtr->hasChildElementMap();
@@ -544,7 +551,7 @@ TEST_F(ElementMapTest, hasChildElementMapTest)
 TEST_F(ElementMapTest, hashChildMapsTest)
 {
     // Arrange
-    LessComplexPart cube(1L, "Box", _hasher);
+    LessComplexPart cube(1L, "Box", _hasher, App::HistoryAlgorithm::V1);
     auto childOneName = Data::IndexedName("Ping", 1);
     Data::ElementMap::MappedChildElements childOne = {
         childOneName,
@@ -571,7 +578,7 @@ TEST_F(ElementMapTest, hashChildMapsTest)
 TEST_F(ElementMapTest, addAndGetChildElementsTest)
 {
     // Arrange
-    LessComplexPart cube(1L, "Box", _hasher);
+    LessComplexPart cube(1L, "Box", _hasher, App::HistoryAlgorithm::V1);
     Data::ElementMap::MappedChildElements childOne = {
         Data::IndexedName("Ping", 1),
         2,

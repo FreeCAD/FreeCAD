@@ -40,7 +40,7 @@ FeatureGeometrySet::FeatureGeometrySet()
 
 App::DocumentObjectExecReturn* FeatureGeometrySet::execute()
 {
-    TopoShape result;
+    TopoShape result = makeTopoShape(false);
 
     const std::vector<Geometry*>& Geoms = GeometrySet.getValues();
 

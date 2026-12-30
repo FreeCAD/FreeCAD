@@ -45,6 +45,8 @@
 #include <Base/Tools.h>
 
 #include "FeatureExtrusion.h"
+#include "App/MappedName.h"
+#include "TopoShapeOpCode.h"
 #include "ExtrusionHelper.h"
 #include "Part2DObject.h"
 
@@ -345,6 +347,7 @@ void Extrusion::extrudeShape(TopoShape& result, const TopoShape& source, const E
 
     // #0000910: Circles Extrude Only Surfaces, thus use BRepBuilderAPI_Copy
     TopoShape myShape(source.makeElementCopy());
+    myShape.Tag = result.Tag;
 
     if (std::fabs(params.taperAngleFwd) >= Precision::Angular()
         || std::fabs(params.taperAngleRev) >= Precision::Angular()) {
@@ -353,7 +356,17 @@ void Extrusion::extrudeShape(TopoShape& result, const TopoShape& source, const E
         Base::SignalException se;
 #endif
         std::vector<TopoShape> drafts;
-        ExtrusionHelper::makeElementDraft(params, myShape, drafts, result.Hasher);
+        Data::MappedName sourceName;
+        ExtrusionHelper::makeElementDraft(
+            params,
+            myShape,
+            drafts,
+            result.Hasher,
+            source.getHistoryAlgorithm(),
+            0,
+            &sourceName,
+            OpCodes::Extrude
+        );  // TODO: use proper information
         if (drafts.empty()) {
             throw Standard_Failure("Drafting shape failed");
         }
@@ -390,7 +403,7 @@ void Extrusion::extrudeShape(TopoShape& result, const TopoShape& source, const E
         }
 
         // extrude!
-        result.makeElementPrism(myShape, vec);
+        result.makeElementPrism(myShape, vec, OpCodes::Extrude);
     }
 }
 
@@ -403,13 +416,15 @@ App::DocumentObjectExecReturn* Extrusion::execute()
 
     try {
         ExtrusionParameters params = computeFinalParameters();
-        TopoShape result(0, getDocument()->getStringHasher());
+        TopoShape result = makeTopoShape(getID());
+        TopoShape source
+            = Feature::getTopoShape(link, ShapeOption::ResolveLink | ShapeOption::Transform);
 
-        extrudeShape(
-            result,
-            Feature::getTopoShape(link, ShapeOption::ResolveLink | ShapeOption::Transform),
-            params
-        );
+        if (getSelectedHistoryAlgorithm() == App::HistoryAlgorithm::V2) {
+            source.markOwnership(getID());
+        }
+
+        extrudeShape(result, source, params);
         this->Shape.setValue(result);
         return App::DocumentObject::StdReturn;
     }

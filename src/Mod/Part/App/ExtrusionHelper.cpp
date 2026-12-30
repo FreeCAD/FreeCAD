@@ -45,8 +45,15 @@
 #include <Base/Exception.h>
 #include <BRepClass3d_SolidClassifier.hxx>
 #include <ShapeFix_Wire.hxx>
+#include <TopTools_IndexedMapOfShape.hxx>
 
 #include "ExtrusionHelper.h"
+#include "App/ElementNamingUtils.h"
+#include "App/IndexedName.h"
+#include "App/MappedName.h"
+#include "Standard_TypeDef.hxx"
+#include "TopAbs_ShapeEnum.hxx"
+#include "TopoDS_Shape.hxx"
 #include "TopoShape.h"
 #include "BRepOffsetAPI_MakeOffsetFix.h"
 #include "Geometry.h"
@@ -575,7 +582,11 @@ void ExtrusionHelper::makeElementDraft(
     const ExtrusionParameters& params,
     const TopoShape& _shape,
     std::vector<TopoShape>& drafts,
-    App::StringHasherRef hasher
+    App::StringHasherRef hasher,
+    App::HistoryAlgorithm historyAlgorithm,
+    long tag,
+    Data::MappedName* sourceFaceName,
+    const char* op
 )
 {
     double distanceFwd = tan(params.taperAngleFwd) * params.lengthFwd;
@@ -595,13 +606,18 @@ void ExtrusionHelper::makeElementDraft(
         throw Standard_Failure("Not a valid shape");
     }
 
-    if (params.solid && !shape.hasSubShape(TopAbs_FACE)) {
+    // we don't need to make a face out of a single wire, doing so increases computation time and
+    // mangles names
+    if (shape.shapeType() == TopAbs_COMPOUND && params.solid && !shape.hasSubShape(TopAbs_FACE)) {
         shape = shape.makeElementFace(nullptr, params.faceMakerClass.c_str());
     }
 
     if (shape.shapeType() == TopAbs_FACE) {
         std::vector<TopoShape> wires;
         TopoShape outerWire = shape.splitWires(&wires, TopoShape::ReorientForward);
+        if (historyAlgorithm == App::HistoryAlgorithm::V2) {
+            *sourceFaceName = shape.getMappedName(Data::IndexedName::fromConst("Face", 1));
+        }
         if (outerWire.isNull()) {
             throw Standard_Failure("Missing outer wire");
         }
@@ -610,7 +626,7 @@ void ExtrusionHelper::makeElementDraft(
         }
         else {
             unsigned pos = drafts.size();
-            makeElementDraft(params, outerWire, drafts, hasher);
+            makeElementDraft(params, outerWire, drafts, hasher, historyAlgorithm, tag, sourceFaceName, op);
             if (drafts.size() != pos + 1) {
                 throw Standard_Failure("Failed to make drafted extrusion");
             }
@@ -623,7 +639,16 @@ void ExtrusionHelper::makeElementDraft(
                     innerParams.taperAngleFwd = -params.taperAngleFwd;
                     innerParams.taperAngleRev = -params.taperAngleRev;
                 }
-                makeElementDraft(innerParams, innerWire, inner, hasher);
+                makeElementDraft(
+                    innerParams,
+                    innerWire,
+                    inner,
+                    hasher,
+                    historyAlgorithm,
+                    tag,
+                    sourceFaceName,
+                    op
+                );
             }
             if (inner.empty()) {
                 throw Standard_Failure("Failed to make drafted extrusion with inner hole");
@@ -642,11 +667,12 @@ void ExtrusionHelper::makeElementDraft(
         aFix.FixClosed();
         sourceWire.setShape(aFix.Wire());
         sourceWire.Tag = shape.Tag;
+        sourceWire.setHistoryAlgorithm(historyAlgorithm);
         sourceWire.mapSubElement(shape);
     }
     else if (shape.shapeType() == TopAbs_COMPOUND) {
         for (auto& s : shape.getSubTopoShapes()) {
-            makeElementDraft(params, s, drafts, hasher);
+            makeElementDraft(params, s, drafts, hasher, historyAlgorithm, tag, sourceFaceName, op);
         }
     }
     else {
@@ -664,7 +690,7 @@ void ExtrusionHelper::makeElementDraft(
                 false,
                 offsetWire
             );
-            list_of_sections.push_back(TopoShape(offsetWire, sourceWire.Tag));
+            list_of_sections.push_back(TopoShape(historyAlgorithm, offsetWire, sourceWire.Tag));
         }
 
         // next. Add source wire as middle section. Order is important.
@@ -682,7 +708,7 @@ void ExtrusionHelper::makeElementDraft(
                 false,
                 offsetWire
             );
-            list_of_sections.push_back(TopoShape(offsetWire, sourceWire.Tag));
+            list_of_sections.push_back(TopoShape(historyAlgorithm, offsetWire, sourceWire.Tag));
         }
 
         try {
@@ -698,9 +724,55 @@ void ExtrusionHelper::makeElementDraft(
             for (auto& s : list_of_sections) {
                 mkGenerator.AddWire(TopoDS::Wire(s.getShape()));
             }
+            TopoShape resultShape {0, hasher, historyAlgorithm};
 
             mkGenerator.Build();
-            drafts.push_back(TopoShape(0, hasher).makeElementShape(mkGenerator, list_of_sections));
+
+            if (historyAlgorithm == App::HistoryAlgorithm::V1) {
+                drafts.push_back(resultShape.makeElementShape(mkGenerator, list_of_sections));
+            }
+            else if (historyAlgorithm == App::HistoryAlgorithm::V2) {
+                resultShape.Tag = tag;
+                TopoDS_Shape builtShape = mkGenerator.Shape();
+                TopoShape mappedSourceShape {shape.getHistoryAlgorithm(), shape.Tag};
+
+                TopTools_IndexedMapOfShape builtShapeFaceMap;
+                TopExp::MapShapes(builtShape, TopAbs_FACE, builtShapeFaceMap);
+
+                if (sourceFaceName && *sourceFaceName) {
+                    for (int faceIdx = 1; faceIdx <= builtShapeFaceMap.Extent(); faceIdx++) {
+                        const TopoDS_Shape& face = builtShapeFaceMap(faceIdx);
+
+                        TopTools_IndexedMapOfShape faceWireMap;
+                        TopExp::MapShapes(face, TopAbs_WIRE, faceWireMap);
+
+                        if (faceWireMap.Extent() == 1
+                            && faceWireMap(1).IsSame(sourceWire.getShape())) {
+                            mappedSourceShape.setShape(face, false);
+                            mappedSourceShape.mapSubElement(sourceWire);
+                            mappedSourceShape.setElementName(
+                                Data::IndexedName::fromConst("Face", 1),
+                                *sourceFaceName,
+                                mappedSourceShape.Tag
+                            );
+
+                            break;
+                        }
+                    }
+                }
+                else {
+                    mappedSourceShape = sourceWire;
+                }
+
+                std::vector<TopoShape> sources {mappedSourceShape};
+
+                drafts.push_back(resultShape.makeShapeWithElementMap(
+                    builtShape,
+                    MapperExtrude {builtShape, sources},
+                    sources,
+                    op
+                ));
+            }
         }
         catch (Standard_Failure&) {
             throw;

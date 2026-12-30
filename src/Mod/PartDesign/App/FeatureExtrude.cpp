@@ -42,12 +42,14 @@
 #include <TopoDS_Shape.hxx>
 
 #include <App/Document.h>
+#include <App/ElementNamingUtils.h>
 #include <App/ObjectIdentifier.h>
 #include <Base/Converter.h>
 #include <Base/ProgramVersion.h>
 #include <Base/Tools.h>
 #include <Mod/Part/App/ExtrusionHelper.h>
 #include <Mod/Part/App/Tools.h>
+#include "App/MappedElement.h"
 #include "Mod/Part/App/TopoShapeOpCode.h"
 #include <Mod/Part/App/PartFeature.h>
 
@@ -375,6 +377,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
         return App::DocumentObject::StdReturn;
     }
 
+    // const App::HistoryAlgorithm& selectedHistoryVersion = getSelectedHistoryAlgorithm();
 
     bool makeface = options.testFlag(ExtrudeOption::MakeFace);
     bool fuse = options.testFlag(ExtrudeOption::MakeFuse);
@@ -416,6 +419,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
         obj = getVerifiedObject();
         if (makeface) {
             sketchshape = getTopoShapeVerifiedFace();
+            sketchshape.markOwnership(getID());
         }
         else {
             std::vector<TopoShape> shapes;
@@ -764,7 +768,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
         }
 
         // --- Combine generated prisms (all in global CS) ---
-        TopoShape prism(0, getDocument()->getStringHasher());
+        TopoShape prism = makeTopoShape();
         if (prisms.empty()) {
             return new App::DocumentObjectExecReturn(
                 QT_TRANSLATE_NOOP("Exception", "No extrusion geometry was generated.")
@@ -805,7 +809,7 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
             prism.Tag = -this->getID();
 
             // Let's call algorithm computing a fuse operation:
-            TopoShape result(0, getDocument()->getStringHasher());
+            TopoShape result = makeTopoShape();
             try {
                 result.makeElementBoolean(
                     getBooleanMaker(),
@@ -906,7 +910,7 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
     TopLoc_Location& invObjLoc
 )
 {
-    TopoShape prism(0, getDocument()->getStringHasher());
+    TopoShape prism = makeTopoShape();
 
     if (method == "UpToFirst" || method == "UpToLast" || method == "UpToFace"
         || method == "UpToShape") {
@@ -915,10 +919,10 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
         supportface.move(invObjLoc);
 
         if (!supportface.hasSubShape(TopAbs_WIRE)) {
-            supportface = TopoShape();
+            supportface = makeTopoShape();
         }
 
-        TopoShape upToShape;
+        TopoShape upToShape = makeTopoShape();
         int faceCount = 1;
         // Find a valid shape, face or datum plane to extrude up to
         if (method == "UpToFace") {
@@ -947,7 +951,7 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
         }
 
         try {
-            TopoShape _base;
+            TopoShape _base = makeTopoShape();
             if (addSubType != FeatureAddSub::Type::Subtractive) {
                 _base = base;  // avoid issue #16690
             }
@@ -958,7 +962,8 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
                 upToShape,
                 dir,
                 TopoShape::PrismMode::None,
-                true /*CheckUpToFaceLimits.getValue()*/
+                true /*CheckUpToFaceLimits.getValue()*/,
+                Part::OpCodes::Extrude
             );
         }
         catch (Base::Exception&) {
@@ -987,11 +992,16 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
             params.lengthFwd = length;
 
             std::vector<TopoShape> drafts;
+            Data::MappedName sourceName;
             Part::ExtrusionHelper::makeElementDraft(
                 params,
                 sketchshape,
                 drafts,
-                getDocument()->getStringHasher()
+                getDocument()->getStringHasher(),
+                getSelectedHistoryAlgorithm(),
+                getID(),
+                &sourceName,
+                Part::OpCodes::Extrude
             );
             if (drafts.empty()) {
                 return prism;
@@ -1010,7 +1020,7 @@ TopoShape FeatureExtrude::generateSingleExtrusionSide(
             // BRepFeat_MakePrism here even if we have a support because the resulting shape
             // creates problems with Pocket
             try {
-                prism.makeElementPrism(sketchshape, length * gp_Vec(dir));
+                prism.makeElementPrism(sketchshape, length * gp_Vec(dir), Part::OpCodes::Extrude);
             }
             catch (Standard_Failure&) {
                 throw Base::RuntimeError("FeatureExtrusion: Length: Could not extrude the sketch!");
