@@ -20,6 +20,7 @@
  ******************************************************************************/
 
 #include <limits>
+#include <string_view>
 
 #include <zlib.h>
 #include <App/License.h>
@@ -84,8 +85,46 @@ DlgSettingsDocumentImp::DlgSettingsDocumentImp(QWidget* parent)
  */
 DlgSettingsDocumentImp::~DlgSettingsDocumentImp() = default;
 
+namespace
+{
+bool isValidStrftimeFormat(std::string_view fmt)
+{
+    constexpr std::string_view validSpecifiers = "aAbBcCdDeFgGhHIjmMnprRStTuUVwWxXyYzZ%";
+    for (std::size_t i = 0; i < fmt.size(); ++i) {
+        if (fmt[i] != '%') {
+            continue;
+        }
+        if (++i >= fmt.size()) {
+            return false;
+        }
+        if (fmt[i] == 'E' || fmt[i] == 'O') {
+            if (++i >= fmt.size()) {
+                return false;
+            }
+        }
+        if (validSpecifiers.find(fmt[i]) == std::string_view::npos) {
+            return false;
+        }
+    }
+    return true;
+}
+}  // namespace
+
 void DlgSettingsDocumentImp::onDateFormatChanged(const QString& text)
 {
+    const QByteArray utf8Format = text.toUtf8();
+    if (!isValidStrftimeFormat(
+            std::string_view(utf8Format.constData(), static_cast<std::size_t>(utf8Format.size()))
+        )) {
+        ui->prefSaveBackupDateFormat->setToolTip(
+            tr("Warning: The format '%1' is not a valid date/time format.").arg(text)
+        );
+        ui->prefSaveBackupDateFormat->setStyleSheet(
+            QStringLiteral("QLineEdit { background-color: yellow; color: black; }")
+        );
+        return;
+    }
+
     std::time_t now = std::time(nullptr);
     std::tm local_tm {};
 #if defined(_WIN32)
@@ -95,7 +134,7 @@ void DlgSettingsDocumentImp::onDateFormatChanged(const QString& text)
 #endif
     constexpr size_t bufferLength = 128;
     std::array<char, bufferLength> buffer {};
-    std::strftime(buffer.data(), bufferLength, text.toUtf8().constData(), &local_tm);
+    std::strftime(buffer.data(), bufferLength, utf8Format.constData(), &local_tm);
     QString preview = QString::fromUtf8(buffer.data());
 
     QString invalidChars;
@@ -120,7 +159,7 @@ void DlgSettingsDocumentImp::onDateFormatChanged(const QString& text)
                 .arg(text, preview)
         );
         ui->prefSaveBackupDateFormat->setStyleSheet(
-            QStringLiteral("QLineEdit { background-color:yellow }")
+            QStringLiteral("QLineEdit { background-color: yellow; color: black; }")
         );
     }
     else {
