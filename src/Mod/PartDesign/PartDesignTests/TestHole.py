@@ -266,6 +266,74 @@ class TestHole(unittest.TestCase):
         self.Doc.recompute()
         self.assertEqual(len(self.Hole.Shape.Faces), 7)
 
+    def testMetricFineThreadDimensions(self):
+        self.Hole.ThreadType = "ISOMetricFineProfile"
+        self.Hole.Threaded = True
+        self.Hole.Depth = 10
+        self.Hole.ThreadDepthType = "Tapped (DIN76)"
+
+        for size, diameter, drill in (("M26x1.5", 26, 24.5), ("M38x1.5", 38, 36.5)):
+            with self.subTest(size=size):
+                self.Hole.ThreadSize = size
+                self.assertAlmostEqual(self.Hole.ThreadDiameter.Value, diameter)
+                self.assertAlmostEqual(self.Hole.Diameter.Value, drill)
+                # A 1.5 mm pitch leaves 7.3 mm of thread runout.
+                self.assertAlmostEqual(self.Hole.ThreadDepth.Value, 10 - 7.3)
+
+    def testMetricFineHoleSelection(self):
+        # Enlarge the box around the existing hole center at (5, 5).
+        self.Box.Length = 50
+        self.Box.Width = 50
+        self.Box.Placement.Base = App.Vector(-20, -20, 0)
+        self.Hole.DepthType = "ThroughAll"
+        self.Hole.ThreadType = "ISOMetricFineProfile"
+        self.Hole.ThreadFit = "Medium"
+
+        for size, threaded, bore in (
+            ("M27x1.0", True, 26),
+            ("M1x0.2", True, 0.8),
+            ("M27x1.5", True, 25.5),
+            ("M39x1.5", True, 37.5),
+            ("M27x1.0", False, 30),
+            ("M1x0.2", False, 1.2),
+            ("M39x1.5", False, 42),
+        ):
+            with self.subTest(size=size, threaded=threaded):
+                self.Hole.Threaded = threaded
+                self.Hole.ThreadSize = size
+                # Accepting the Hole dialog reapplies the thread type.
+                self.Hole.ThreadType = "ISOMetricFineProfile"
+                self.Doc.recompute()
+                self.assertEqual(self.Hole.ThreadSize, size)
+                self.assertAlmostEqual(self.Hole.Diameter.Value, bore)
+                self.assertTrue(self.Hole.Shape.isValid())
+                removed = self.Box.Shape.Volume - self.Hole.Shape.Volume
+                self.assertAlmostEqual(removed, pi * (bore / 2) ** 2 * self.Box.Height.Value)
+
+    def testFirstThreadSizeSelection(self):
+        for thread_type in self.Hole.getEnumerationsOfProperty("ThreadType"):
+            if thread_type == "None":
+                continue
+            with self.subTest(thread_type=thread_type):
+                self.Hole.ThreadType = thread_type
+                sizes = self.Hole.getEnumerationsOfProperty("ThreadSize")
+                self.Hole.ThreadSize = sizes[-1]
+                self.Hole.ThreadSize = sizes[0]
+                self.Hole.ThreadType = thread_type
+                self.assertEqual(self.Hole.ThreadSize, sizes[0])
+
+    def testSwitchMetricThreadProfile(self):
+        self.Hole.Diameter = 6
+        self.Hole.ThreadType = "ISOMetricProfile"
+        self.assertEqual(self.Hole.ThreadSize, "M6x1.0")
+        self.Hole.ThreadType = "ISOMetricFineProfile"
+        self.assertEqual(self.Hole.ThreadSize, "M6x0.75")
+
+        self.Hole.ThreadSize = "M1x0.2"
+        self.assertAlmostEqual(self.Hole.ThreadDiameter.Value, 1)
+        self.Hole.ThreadType = "ISOMetricProfile"
+        self.assertEqual(self.Hole.ThreadSize, "M1x0.25")
+
     def testThreadEnums(self):
         """Test thread enums for correct order"""
         # Due to the savefile use of indexes and not strings

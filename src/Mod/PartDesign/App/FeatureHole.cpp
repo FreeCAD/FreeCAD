@@ -168,7 +168,7 @@ const std::vector<Hole::ThreadDescription> Hole::threadDescription[] = {
      {"M22x2.0", 22.0, 2.00, 20.00},   {"M24x1.0", 24.0, 1.00, 23.00},
      {"M24x1.5", 24.0, 1.50, 22.50},   {"M24x2.0", 24.0, 2.00, 22.00},
      {"M25x1.0", 25.0, 1.00, 24.00},   {"M25x1.5", 25.0, 1.50, 23.50},
-     {"M25x2.0", 25.0, 2.00, 23.00},   {"M26x1.5", 27.0, 1.00, 24.50},
+     {"M25x2.0", 25.0, 2.00, 23.00},   {"M26x1.5", 26.0, 1.50, 24.50},
      {"M27x1.0", 27.0, 1.00, 26.00},   {"M27x1.5", 27.0, 1.50, 25.50},
      {"M27x2.0", 27.0, 2.00, 25.00},   {"M28x1.0", 28.0, 1.00, 27.00},
      {"M28x1.5", 28.0, 1.50, 26.50},   {"M28x2.0", 28.0, 2.00, 26.00},
@@ -178,7 +178,7 @@ const std::vector<Hole::ThreadDescription> Hole::threadDescription[] = {
      {"M33x1.5", 33.0, 1.50, 31.50},   {"M33x2.0", 33.0, 2.00, 31.00},
      {"M33x3.0", 33.0, 3.00, 30.00},   {"M35x1.5", 35.0, 1.50, 33.50},
      {"M36x1.5", 36.0, 1.50, 34.50},   {"M36x2.0", 36.0, 2.00, 34.00},
-     {"M36x3.0", 36.0, 3.00, 33.00},   {"M38x1.5", 39.0, 1.50, 36.50},
+     {"M36x3.0", 36.0, 3.00, 33.00},   {"M38x1.5", 38.0, 1.50, 36.50},
      {"M39x1.5", 39.0, 1.50, 37.50},   {"M39x2.0", 39.0, 2.00, 37.00},
      {"M39x3.0", 39.0, 3.00, 36.00},   {"M40x1.5", 40.0, 1.50, 38.50},
      {"M40x2.0", 40.0, 2.00, 38.00},   {"M40x3.0", 40.0, 3.00, 37.00},
@@ -1247,7 +1247,7 @@ void Hole::updateDiameterParam()
 {
     int threadType = ThreadType.getValue();
     int threadSize = ThreadSize.getValue();
-    if (threadType > 0 && threadSize > 0) {
+    if (threadType > 0 && threadSize >= 0) {
         ThreadDiameter.setValue(threadDescription[threadType][threadSize].diameter);
     }
     if (auto opt = determineDiameter()) {
@@ -1261,7 +1261,7 @@ double Hole::getThreadProfileAngle()
     return 90 - 1.79;
 }
 
-void Hole::findClosestDesignation()
+void Hole::updateThreadSize()
 {
     int threadType = ThreadType.getValue();
     const int numTypes = static_cast<int>(std::size(threadDescription));
@@ -1270,9 +1270,15 @@ void Hole::findClosestDesignation()
         throw Base::IndexError(QT_TRANSLATE_NOOP("Exception", "Thread type is invalid"));
     }
 
+    // Save the target diameter before setEnums() can reset the size to the first entry.
     double diameter = ThreadDiameter.getValue();
     if (diameter == 0.0) {
         diameter = Diameter.getValue();
+    }
+
+    ThreadSize.setEnums(getThreadDesignations(threadType));
+    if (threadType == 0) {
+        return;
     }
 
     int oldSizeIndex = ThreadSize.getValue();
@@ -1322,10 +1328,7 @@ void Hole::onChanged(const App::Property* prop)
 
         if (ThreadType.isValid()) {
             type = ThreadType.getValueAsString();
-            ThreadSize.setEnums(getThreadDesignations(ThreadType.getValue()));
-            if (type != "None") {
-                findClosestDesignation();
-            }
+            updateThreadSize();
         }
 
         if (type == "None") {
