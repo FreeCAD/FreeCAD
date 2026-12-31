@@ -92,6 +92,19 @@ class TestHole(unittest.TestCase):
         self.assertAlmostEqual(self.Hole.AddSubShape.BoundBox.ZMin, 3)
         self.assertAlmostEqual(self.Hole.AddSubShape.BoundBox.ZMax, 8)
 
+    def testNegativeStartOffset(self):
+        self.Hole.Diameter = 6
+        self.Hole.Depth = 5
+        self.Hole.DepthType = 0
+        self.Hole.DrillPoint = 0
+        self.Hole.StartType = "Offset"
+        self.Hole.StartOffset = -1
+        self.Doc.recompute()
+
+        self.assertAlmostEqual(self.Hole.StartOffset.Value, -1)
+        self.assertAlmostEqual(self.Hole.AddSubShape.BoundBox.ZMin, -1)
+        self.assertAlmostEqual(self.Hole.Shape.Volume, 10**3 - pi * 3**2 * 4)
+
     def testStartReferenceOffsetForPointProfile(self):
         self.HoleSketch.deleteAllGeometry()
         self.HoleSketch.AttachmentOffset.Base.z = 10

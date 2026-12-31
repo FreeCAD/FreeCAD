@@ -658,6 +658,7 @@ Hole::Hole()
     ADD_PROPERTY_TYPE(StartType, (0L), "Start", App::Prop_None, "How to define the start plane");
     StartType.setEnums(StartTypesEnums);
     ADD_PROPERTY_TYPE(StartOffset, (0.0), "Start", App::Prop_None, "Offset from the start plane");
+    StartOffset.enableNegative(true);
     ADD_PROPERTY_TYPE(
         StartReference,
         (nullptr),
