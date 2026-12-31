@@ -147,6 +147,7 @@ echo -e "\nCreate the appimage"
 chmod a+x ./AppDir/AppRun
 export VERSION="${BUILD_TAG}"
 ./appimagetool-$(uname -m).AppImage \
+  --appimage-extract-and-run \
   --comp zstd \
   --mksquashfs-opt -Xcompression-level \
   --mksquashfs-opt 22 \
