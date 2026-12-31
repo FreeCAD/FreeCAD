@@ -492,6 +492,87 @@ class TestDatumPlane(unittest.TestCase):
     def tearDown(self):
         FreeCAD.closeDocument(self.Doc.Name)
 
+    datumTypes = ("Plane", "Line", "Point", "CoordinateSystem")
+
+    def copyDatumFromOtherBody(self, datumType, option, subElement=""):
+        other = self.Doc.addObject("PartDesign::Body", "Other")
+        source = other.newObject("PartDesign::" + datumType, "Source")
+        source.Placement = App.Placement(App.Vector(1, 2, 3), App.Rotation(10, 20, 30))
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        datum = body.newObject("PartDesign::CoordinateSystem", "Datum")
+        datum.AttachmentSupport = [(source, subElement)]
+        datum.MapMode = "ObjectXY"
+        self.Doc.recompute()
+
+        def choose():
+            dialog = QApplication.activeModalWidget()
+            if dialog is not None:
+                button = dialog.findChild(QtGui.QRadioButton, option)
+                if button is not None:
+                    button.setChecked(True)
+                QtCore.QTimer.singleShot(0, dialog, QtCore.SLOT("accept()"))
+
+        Gui.getDocument(self.Doc.Name).setEdit(datum.Name)
+        QtCore.QTimer.singleShot(500, choose)
+        Gui.Control.activeTaskDialog().accept()
+        self.Doc.recompute()
+
+        copy = datum.AttachmentSupport[0][0]
+        self.assertEqual(copy.TypeId, source.TypeId)
+        self.assertIn(copy, body.Group)
+        self.assertTrue(copy.isValid())
+        self.assertTrue(copy.Placement.isSame(source.Placement, 1e-7))
+        self.assertTrue(datum.Placement.isSame(source.Placement, 1e-7))
+        return source, copy
+
+    def testCopyDatumFromOtherBodyIndependent(self):
+        for datumType in self.datumTypes:
+            with self.subTest(datumType):
+                _, copy = self.copyDatumFromOtherBody(datumType, "radioIndependent")
+                self.assertEqual(copy.AttachmentSupport, [])
+
+    def testCopyDatumFromOtherBodyDependent(self):
+        for datumType in self.datumTypes:
+            with self.subTest(datumType):
+                source, copy = self.copyDatumFromOtherBody(datumType, "radioDependent")
+                self.assertEqual(copy.AttachmentSupport[0][0], source)
+                source.Placement = App.Placement(App.Vector(7, 8, 9), App.Rotation(5, 6, 7))
+                self.Doc.recompute()
+                self.assertTrue(copy.Placement.isSame(source.Placement, 1e-7))
+
+    def testCopyDatumFromOtherBodySubElement(self):
+        for datumType, subElement in (
+            ("Plane", "Face1"),
+            ("Line", "Edge1"),
+            ("Point", "Vertex1"),
+            ("CoordinateSystem", "X"),
+        ):
+            for option in ("radioIndependent", "radioDependent"):
+                with self.subTest(datumType, option=option):
+                    self.copyDatumFromOtherBody(datumType, option, subElement)
+
+    def testCopyDatumFromOtherBodyReopen(self):
+        pairs = []
+        for datumType in self.datumTypes:
+            for option in ("radioIndependent", "radioDependent"):
+                source, copy = self.copyDatumFromOtherBody(datumType, option)
+                pairs.append((source.Name, copy.Name))
+
+        with tempfile.TemporaryDirectory() as tempDir:
+            fileName = os.path.join(tempDir, "DatumCopy.FCStd")
+            self.Doc.saveAs(fileName)
+            FreeCAD.closeDocument(self.Doc.Name)
+            self.Doc = FreeCAD.openDocument(fileName)
+
+        for sourceName, copyName in pairs:
+            with self.subTest(copyName):
+                source = self.Doc.getObject(sourceName)
+                copy = self.Doc.getObject(copyName)
+                copy.touch()
+                self.Doc.recompute()
+                self.assertTrue(copy.isValid())
+                self.assertTrue(copy.Placement.isSame(source.Placement, 1e-7))
+
     def testDefaultColor(self):
         """
         A datum object uses a different default color than a Part feature.
