@@ -579,6 +579,61 @@ G0 X50.000 Y50.000 Z5.000
             "Should have more tool comments when list_tools_in_header=True",
         )
 
+    def _export_lines_with_tool_label(self, label, symbol="("):
+        """Name the tool controller, export, and return the lines of G-code."""
+        self.tc1.Label = label
+        # The tool change comment is in the tool controller's Path: rebuild it
+        self.tc1.Proxy.execute(self.tc1)
+
+        config = self._get_full_machine_config()
+        config["output"]["comments"]["symbol"] = symbol
+        results = self._run_export2(Machine.from_dict(config))
+        return self._get_all_gcode(results).splitlines()
+
+    def test_tool_label_line_break_in_middle(self):
+        """A line break inside a tool name does not split its comments."""
+        for line_break in ("\n", "\r", "\r\n"):
+            with self.subTest(line_break=line_break):
+                lines = self._export_lines_with_tool_label(f"TC: 14mm{line_break}flat")
+
+                self.assertIn("(T1=TC: 14mm flat)", lines)
+                self.assertIn("(TC: 14mm flat)", lines)
+                self.assertNotIn("flat)", lines)
+
+    def test_tool_label_line_break_at_end(self):
+        """A line break at the end of a tool name leaves no space before the )."""
+        for line_break in ("\n", "\r", "\r\n"):
+            with self.subTest(line_break=line_break):
+                lines = self._export_lines_with_tool_label(f"TC: 14mm flat{line_break}")
+
+                self.assertIn("(T1=TC: 14mm flat)", lines)
+                self.assertIn("(TC: 14mm flat)", lines)
+
+    def test_tool_label_without_line_break(self):
+        """A normal tool name is written unchanged."""
+        lines = self._export_lines_with_tool_label("TC: 14mm flat")
+
+        self.assertIn("(T1=TC: 14mm flat)", lines)
+        self.assertIn("(TC: 14mm flat)", lines)
+
+    def test_tool_label_line_break_semicolon_comments(self):
+        """With ; comments, text after a line break never becomes its own line."""
+        lines = self._export_lines_with_tool_label("TC: 14mm (flat)\nG0 Z-50\n", symbol=";")
+
+        self.assertIn("; T1=TC: 14mm [flat] G0 Z-50", lines)
+        self.assertFalse(
+            [line for line in lines if line.startswith("G0 Z-50")],
+            "Text after the line break must not become a G-code line",
+        )
+
+        # The tool change comment keeps its round brackets. The opening one is
+        # lost in Path.Command, so only the closing one can be checked.
+        tool_change = [line for line in lines if line.startswith("; TC: 14mm")]
+        self.assertEqual(len(tool_change), 1)
+        self.assertIn("flat) G0 Z-50", tool_change[0])
+        self.assertNotIn("[", tool_change[0])
+        self.assertNotIn("]", tool_change[0])
+
 
 class TestEmptyMoveSuppression(unittest.TestCase):
     """Test that move commands with no parameters after formatting are suppressed.
