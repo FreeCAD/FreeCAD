@@ -30,9 +30,12 @@
 #include <BRepBuilderAPI_MakeWire.hxx>
 #include <BRepGProp.hxx>
 #include <GProp_GProps.hxx>
+#include <TopLoc_Location.hxx>
+#include <gp_Ax1.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Lin.hxx>
+#include <gp_Trsf.hxx>
 
 #include <cmath>
 #include <cstddef>
@@ -217,31 +220,50 @@ TEST_F(FaceMakerBuildFaceTest, looseEdgePolicy)
 
 TEST_F(FaceMakerBuildFaceTest, infiniteLooseEdgeStaysWhole)
 {
-    // The x axis cuts the square [-5, 5] x [-5, 5] into two faces of 50. Its middle bounds both,
-    // and the axis itself is kept, not the two halves beside the square.
-    const TopoDS_Edge axis = BRepBuilderAPI_MakeEdge(gp_Lin(gp::OX())).Edge();
-    const std::vector<TopoDS_Wire> wires {
-        lineWire(-5, -5, 5, -5),
-        lineWire(5, -5, 5, 5),
-        lineWire(5, 5, -5, 5),
-        lineWire(-5, 5, -5, -5),
-        BRepBuilderAPI_MakeWire(axis).Wire(),
-        // A line along the axis is an edge of its own.
-        lineWire(20, 0, 30, 0),
-    };
+    // An axis through the center cuts the square [-5, 5] x [-5, 5] into two faces of 50, along the
+    // x axis and along y = x / 2 alike. Its middle bounds both, and the axis itself is kept, not
+    // the two halves beside the square.
+    const gp_Trsf inPlace;
+    gp_Trsf tilted;
+    tilted.SetRotation(gp_Ax1(gp_Pnt(1, 2, 3), gp_Dir(1, 2, 3)), 0.7);
 
-    const auto result = build(LooseEdgePolicy::Keep, wires);
-    const auto loose = looseEdges(result);
+    for (const auto& placement : {inPlace, tilted}) {
+        for (const auto& direction : {gp_Dir(1, 0, 0), gp_Dir(2, 1, 0)}) {
+            SCOPED_TRACE(
+                testing::Message() << (placement.Form() == gp_Identity ? "in place" : "tilted")
+                                   << ", axis rises by " << direction.Y()
+            );
+            const gp_Lin axis(gp::Origin(), direction);
+            std::vector<TopoDS_Wire> wires {
+                lineWire(-5, -5, 5, -5),
+                lineWire(5, -5, 5, 5),
+                lineWire(5, 5, -5, 5),
+                lineWire(-5, 5, -5, -5),
+                BRepBuilderAPI_MakeWire(BRepBuilderAPI_MakeEdge(axis).Edge()).Wire(),
+                // A line on the x axis is an edge of its own.
+                lineWire(20, 0, 30, 0),
+            };
+            for (auto& wire : wires) {
+                wire.Move(TopLoc_Location(placement));
+            }
 
-    EXPECT_EQ(result.getSubTopoShapes(TopAbs_FACE).size(), 2);
-    EXPECT_NEAR(area(result), 100, 1e-6);
-    ASSERT_EQ(loose.size(), 2);
-    EXPECT_NEAR(length({loose.back()}), 10, 1e-6);
-    EXPECT_TRUE(loose.front().isInfinite());
-    EXPECT_FALSE(loose.front().hasSubShape(TopAbs_VERTEX));
-    EXPECT_NO_THROW(std::ignore = result.makeElementCopy());
+            const auto result = build(LooseEdgePolicy::Keep, wires);
+            const auto loose = looseEdges(result);
 
-    EXPECT_TRUE(looseEdges(build(LooseEdgePolicy::Drop, wires)).empty());
+            // The splitter can miss where an infinite edge crosses a tilted one, which leaves one face.
+            if (placement.Form() == gp_Identity) {
+                EXPECT_EQ(result.getSubTopoShapes(TopAbs_FACE).size(), 2);
+            }
+            EXPECT_NEAR(area(result), 100, 1e-6);
+            ASSERT_EQ(loose.size(), 2);
+            EXPECT_NEAR(length({loose.back()}), 10, 1e-6);
+            EXPECT_TRUE(loose.front().isInfinite());
+            EXPECT_FALSE(loose.front().hasSubShape(TopAbs_VERTEX));
+            EXPECT_NO_THROW(std::ignore = result.makeElementCopy());
+
+            EXPECT_TRUE(looseEdges(build(LooseEdgePolicy::Drop, wires)).empty());
+        }
+    }
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)

@@ -4264,14 +4264,6 @@ bool TopoShape::findPlane(gp_Pln& pln, double tol, double atol) const
     if (atol < 0.0) {
         atol = Precision::Angular();
     }
-    TopoDS_Shape shape;
-    if (countSubShapes(TopAbs_EDGE) == 1) {
-        // To deal with OCCT bug of wrong edge transformation
-        shape = BRepBuilderAPI_Copy(_Shape).Shape();
-    }
-    else {
-        shape = _Shape;
-    }
     try {
         bool found = false;
         // BRepLib_FindSurface only really works on edges. We'll deal face first
@@ -4304,15 +4296,11 @@ bool TopoShape::findPlane(gp_Pln& pln, double tol, double atol) const
 
         // Check if there is free edges (i.e. edges does not belong to any face)
         if (TopExp_Explorer(getShape(), TopAbs_EDGE, TopAbs_FACE).More()) {
-            // Copy shape to work around OCC transformation bug, that is, if
-            // edge has transformation, but underlying geometry does not (or the
-            // other way round), BRepLib_FindSurface returns a plane with the
-            // wrong transformation
-            BRepLib_FindSurface finder(BRepBuilderAPI_Copy(shape).Shape(), tol, Standard_True);
-            if (!finder.Found()) {
+            const auto plane = Tools::findPlaneOfEdges(_Shape, tol);
+            if (!plane) {
                 return false;
             }
-            pln = GeomAdaptor_Surface(finder.Surface()).Plane();
+            pln = *plane;
             found = true;
         }
 
@@ -4352,7 +4340,7 @@ bool TopoShape::findPlane(gp_Pln& pln, double tol, double atol) const
         // To make the returned plane normal more stable, if the shape has any
         // face, use the normal of the first face.
         if (hasSubShape(TopAbs_FACE)) {
-            shape = getSubShape(TopAbs_FACE, 1);
+            const TopoDS_Shape shape = getSubShape(TopAbs_FACE, 1);
             BRepAdaptor_Surface adapt(TopoDS::Face(shape));
             double u = adapt.FirstUParameter()
                 + (adapt.LastUParameter() - adapt.FirstUParameter()) / 2.;

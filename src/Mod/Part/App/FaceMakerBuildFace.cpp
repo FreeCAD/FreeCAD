@@ -29,17 +29,14 @@
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepBndLib.hxx>
-#include <BRepBuilderAPI_Copy.hxx>
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepGProp.hxx>
 #include <BRepLib.hxx>
-#include <BRepLib_FindSurface.hxx>
 #include <Geom2dAPI_InterCurveCurve.hxx>
 #include <Geom2dAPI_ProjectPointOnCurve.hxx>
 #include <Geom_Conic.hxx>
 #include <Geom_Line.hxx>
-#include <GeomAdaptor_Surface.hxx>
 #include <GeomAPI.hxx>
 #include <GProp_GProps.hxx>
 #include <Precision.hxx>
@@ -52,6 +49,8 @@
 #include <cmath>
 
 #include <Base/Console.h>
+
+#include "Tools.h"
 
 FC_LOG_LEVEL_INIT("FaceMakerBuildFace", true, true)
 
@@ -232,18 +231,17 @@ bool Part::FaceMakerBuildFace::findPlane(const TopTools_ListOfShape& edges, gp_P
         plane = myPlane;
         return true;
     }
-    // Copy edges to strip cached surface info that can mislead FindSurface.
     BRep_Builder builder;
     TopoDS_Compound comp;
     builder.MakeCompound(comp);
     for (TopTools_ListIteratorOfListOfShape it(edges); it.More(); it.Next()) {
-        builder.Add(comp, BRepBuilderAPI_Copy(it.Value()).Shape());
+        builder.Add(comp, it.Value());
     }
-    BRepLib_FindSurface planeFinder(comp, -1, Standard_True);
-    if (!planeFinder.Found()) {
+    const auto found = Tools::findPlaneOfEdges(comp, -1);
+    if (!found) {
         return false;
     }
-    plane = GeomAdaptor_Surface(planeFinder.Surface()).Plane();
+    plane = *found;
     return true;
 }
 

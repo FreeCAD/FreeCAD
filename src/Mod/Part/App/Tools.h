@@ -43,6 +43,7 @@
 #include <TopLoc_Location.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
+#include <optional>
 #include <vector>
 
 
@@ -389,6 +390,18 @@ public:
      * \return The computed deflection value.
      */
     static Standard_Real getDeflection(const TopoDS_Shape& shape, double deviation);
+
+    /**
+     * @brief Finds the plane that all edges of a shape lie in.
+     *
+     * An infinite edge, such as a datum axis, counts like any other.
+     *
+     * @param shape The shape whose edges are checked.
+     * @param tolerance How far an edge may be off the plane. A negative value stands for the
+     * tolerances of the edges themselves, with the margin BRepLib_FindSurface adds to them.
+     * @return The plane, or nothing if the edges share none, or more than one.
+     */
+    static std::optional<gp_Pln> findPlaneOfEdges(const TopoDS_Shape& shape, double tolerance);
 };
 
 }  // namespace Part

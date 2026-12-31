@@ -22,17 +22,24 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <algorithm>
 #include <cassert>
+#include <cmath>
+#include <Bnd_Box.hxx>
+#include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepAdaptor_Curve.hxx>
 #include <BRepAdaptor_Surface.hxx>
 #include <BRepBndLib.hxx>
+#include <BRepBuilderAPI_Copy.hxx>
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepIntCurveSurface_Inter.hxx>
+#include <BRepLib_FindSurface.hxx>
 #include <BRepLProp_SLProps.hxx>
 #include <BRepMesh_IncrementalMesh.hxx>
 #include <CSLib.hxx>
+#include <ElCLib.hxx>
 #include <Geom_BSplineSurface.hxx>
 #include <Geom_Line.hxx>
 #include <Geom_Plane.hxx>
@@ -40,6 +47,7 @@
 #include <GeomAPI_IntSS.hxx>
 #include <GeomAPI_ProjectPointOnSurf.hxx>
 #include <GeomAdaptor_Curve.hxx>
+#include <GeomAdaptor_Surface.hxx>
 #include <GeomLib.hxx>
 #include <GeomLProp_SLProps.hxx>
 #include <GeomPlate_BuildPlateSurface.hxx>
@@ -61,6 +69,7 @@
 #include <TColStd_Array1OfInteger.hxx>
 #include <TColgp_Array1OfPnt.hxx>
 #include <TopoDS.hxx>
+#include <TopoDS_Compound.hxx>
 
 #include <Base/Exception.h>
 #include <Base/Vector3D.h>
@@ -779,4 +788,90 @@ Standard_Real Part::Tools::getDeflection(const Bnd_Box& bounds, double deviation
 Standard_Real Part::Tools::getDeflection(const TopoDS_Shape& shape, double deviation)
 {
     return getDeflection(getBounds(shape), deviation);
+}
+
+namespace
+{
+bool isInfinite(const TopoDS_Edge& edge)
+{
+    double first {};
+    double last {};
+    BRep_Tool::Range(edge, first, last);
+    return Precision::IsInfinite(first) || Precision::IsInfinite(last);
+}
+
+// The part of an infinite edge that lies across `extent`, or the part next to it.
+TopoDS_Edge pieceAcross(const Bnd_Box& extent, const TopoDS_Edge& edge)
+{
+    double first {};
+    double last {};
+    const Handle(Geom_Curve) curve = BRep_Tool::Curve(edge, first, last);
+
+    // A parabola or a hyperbola has a plane of its own, which any piece of it gives.
+    double middle = 0.0;
+    double reach = 1.0;
+    if (const GeomAdaptor_Curve adaptor(curve); adaptor.GetType() == GeomAbs_Line) {
+        const gp_XYZ center = (extent.CornerMin().XYZ() + extent.CornerMax().XYZ()) / 2.0;
+        middle = ElCLib::Parameter(adaptor.Line(), gp_Pnt(center));
+        // The extent of lines that start in one point is that point.
+        reach = std::max(reach, std::sqrt(extent.SquareExtent()) / 2.0);
+    }
+    middle = std::clamp(middle, first, last);
+    return BRepBuilderAPI_MakeEdge(curve, std::max(first, middle - reach), std::min(last, middle + reach))
+        .Edge();
+}
+
+// `shape` itself if all its edges are finite, else its edges, with a piece in place of each
+// infinite one.
+TopoDS_Shape withFiniteEdges(const TopoDS_Shape& shape)
+{
+    std::vector<TopoDS_Edge> infinite;
+    for (TopExp_Explorer it(shape, TopAbs_EDGE); it.More(); it.Next()) {
+        if (const TopoDS_Edge& edge = TopoDS::Edge(it.Current()); isInfinite(edge)) {
+            infinite.push_back(edge);
+        }
+    }
+    if (infinite.empty()) {
+        return shape;
+    }
+
+    BRep_Builder builder;
+    TopoDS_Compound edges;
+    builder.MakeCompound(edges);
+    Bnd_Box extent;
+    for (TopExp_Explorer it(shape, TopAbs_EDGE); it.More(); it.Next()) {
+        if (const TopoDS_Edge& edge = TopoDS::Edge(it.Current()); !isInfinite(edge)) {
+            builder.Add(edges, edge);
+            BRepBndLib::Add(edge, extent);
+        }
+    }
+    if (extent.IsVoid()) {
+        for (const auto& edge : infinite) {
+            double first {};
+            double last {};
+            const Handle(Geom_Curve) curve = BRep_Tool::Curve(edge, first, last);
+            extent.Add(curve->Value(std::clamp(0.0, first, last)));
+        }
+    }
+    for (const auto& edge : infinite) {
+        builder.Add(edges, pieceAcross(extent, edge));
+    }
+    return edges;
+}
+}  // namespace
+
+std::optional<gp_Pln> Part::Tools::findPlaneOfEdges(const TopoDS_Shape& shape, double tolerance)
+{
+    // Copied, as BRepLib_FindSurface can apply the location of an edge wrongly, and can be misled
+    // by a surface an edge was once on.
+    const TopoDS_Shape copy = BRepBuilderAPI_Copy(shape).Shape();
+
+    // BRepLib_FindSurface fits the plane to the ends of the edges, weighted by their lengths, and
+    // checks how far those ends are off it. The ends of an infinite edge, at 2e100, would leave
+    // nothing of the others but rounding errors.
+    const BRepLib_FindSurface finder(withFiniteEdges(copy), tolerance, Standard_True);
+    if (!finder.Found()) {
+        return std::nullopt;
+    }
+    return GeomAdaptor_Surface(finder.Surface()).Plane();
 }
