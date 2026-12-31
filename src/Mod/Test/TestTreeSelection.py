@@ -38,8 +38,56 @@ from FreeCADGui import Selection
 import Draft
 import Part
 
-from PySide6 import QtWidgets
+from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QModelIndex, QItemSelectionModel
+
+
+class TestTreeSearch(unittest.TestCase):
+    def setUp(self):
+        self.doc = FreeCAD.newDocument("TreeSearch")
+        self.addCleanup(FreeCAD.closeDocument, self.doc.Name)
+        self.addCleanup(Selection.clearSelection)
+        for name, label in (("Front", "Front Motor"), ("Rear", "Rear Motor"), ("Motor", "Cover")):
+            self.doc.addObject("App::DocumentObjectGroup", name).Label = label
+        self.doc.recompute()
+        FreeCADGui.updateGui()
+
+        trees = FreeCADGui.getMainWindow().findChildren(QtWidgets.QTreeWidget)
+        self.tree = next(t for t in trees if t.inherits("Gui::TreeWidget") and t.isVisible())
+        self.tree.emitSearchObjects.emit()
+        self.panel = self.tree.parentWidget()
+        fields = self.panel.findChildren(QtWidgets.QLineEdit)
+        self.field = next(f for f in fields if f.inherits("Gui::ExpressionLineEdit"))
+        self.addCleanup(self.press, QtCore.Qt.Key_Escape)
+
+    def press(self, key, modifiers=QtCore.Qt.NoModifier):
+        event = QtGui.QKeyEvent(QtCore.QEvent.KeyPress, key, modifiers)
+        QtWidgets.QApplication.sendEvent(self.field, event)
+        FreeCADGui.updateGui()
+
+    def test_select_matching_labels(self):
+        self.field.setText("mOtOr")
+        self.press(QtCore.Qt.Key_Return, QtCore.Qt.ControlModifier)
+        self.assertCountEqual([obj.Name for obj in Selection.getSelection()], ["Front", "Rear"])
+
+    def test_no_match_preserves_selection(self):
+        Selection.addSelection(self.doc.Motor)
+        self.field.setText("NoSuchLabel")
+        self.press(QtCore.Qt.Key_Return, QtCore.Qt.ControlModifier)
+        self.assertEqual(Selection.getSelection(), [self.doc.Motor])
+
+    def test_enter_selects_one_object_by_name(self):
+        # Single-object navigation needs the rows normally created by the status timer.
+        self.tree.onUpdateStatus()
+        self.field.setText("Motor")
+        self.press(QtCore.Qt.Key_Return)
+        self.assertEqual(Selection.getSelection(), [self.doc.Motor])
+
+    def test_cancel_preserves_selection(self):
+        Selection.addSelection(self.doc.Motor)
+        self.field.setText("Motor")
+        self.press(QtCore.Qt.Key_Escape)
+        self.assertEqual(Selection.getSelection(), [self.doc.Motor])
 
 
 class TestSelectAllInstances(unittest.TestCase):
