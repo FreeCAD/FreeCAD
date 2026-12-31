@@ -45,6 +45,7 @@ if FreeCAD.GuiUp:
         def _fromUtf8(s):
             return s
 
+
 translate = FreeCAD.Qt.translate
 # --------------------------/translation-related code --------------------------
 

@@ -643,7 +643,9 @@ void CmdPartCompJoinFeatures::languageChange()
         QAction* cmd0 = a[0];
         cmd0->setText(QApplication::translate(joinConnect->getName(), joinConnect->getMenuText()));
         cmd0->setToolTip(Gui::Action::createToolTip(cmd0, joinConnect));
-        cmd0->setStatusTip(QApplication::translate(joinConnect->getName(), joinConnect->getStatusTip()));
+        cmd0->setStatusTip(
+            QApplication::translate(joinConnect->getName(), joinConnect->getStatusTip())
+        );
     }
 
     Gui::Command* joinEmbed = rcCmdMgr.getCommandByName("Part_JoinEmbed");
