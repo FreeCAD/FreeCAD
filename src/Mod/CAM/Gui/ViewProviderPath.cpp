@@ -20,6 +20,7 @@
  ******************************************************************************/
 
 #include <limits>
+#include <QtGlobal>
 #include <boost/algorithm/string/replace.hpp>
 
 #include <Inventor/SbVec3f.h>
@@ -318,7 +319,7 @@ void ViewProviderPath::setDisplayMode(const char* ModeName)
 std::vector<std::string> ViewProviderPath::getDisplayModes() const
 {
     std::vector<std::string> StrList;
-    StrList.emplace_back("Waypoints");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Waypoints"));
     return StrList;
 }
 

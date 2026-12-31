@@ -440,6 +440,10 @@ class PostProcessorFactory:
         # Log initial debug message
         Path.Log.debug("PostProcessorFactory.get_post_processor()")
 
+        # The name can come from a document; a path would run a file outside the search paths
+        if os.path.basename(postname) != postname:
+            raise ValueError(f"Invalid post processor name '{postname}'")
+
         # Posts have to be in a place we can find them
         paths = Path.Preferences.searchPathsPost()
         paths.extend(sys.path)

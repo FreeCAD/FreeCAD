@@ -38,7 +38,7 @@ using Base::UnitsSchema;
 using Base::UnitsSchemas;
 
 std::unique_ptr<UnitsSchemas> UnitsApi::schemas = std::make_unique<UnitsSchemas>(
-    Base::UnitsSchemasData::unitSchemasDataPack
+    Base::UnitsSchemasData::getUnitSchemasDataPack()
 );
 
 std::vector<std::string> UnitsApi::getDescriptions()

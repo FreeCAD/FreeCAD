@@ -21,6 +21,8 @@
 ################################################################################
 
 import json
+import os
+import tempfile
 
 import unittest
 from unittest.mock import patch, Mock
@@ -192,6 +194,18 @@ class TestPostProcessorFactory(unittest.TestCase):
         else:
             # For refactored posts, check the class module name
             self.assertEqual(post.__class__.__module__, "linuxcnc_legacy_post")
+
+    def test050(self):
+        """Test that a path is refused as a postprocessor name and its file is not run."""
+        with tempfile.TemporaryDirectory() as folder:
+            marker = os.path.join(folder, "marker")
+            with open(os.path.join(folder, "mill_post.py"), "w") as script:
+                script.write(f"open({marker!r}, 'w').close()\n")
+            for path in (os.path.join(folder, "mill"), "../mill"):
+                with self.assertRaises(ValueError):
+                    PostProcessorFactory.get_post_processor(None, path)
+                self.assertEqual(Path.Preferences.classifyPostProcessor(path), "unknown")
+            self.assertFalse(os.path.exists(marker))
 
 
 class TestHeaderBuilder(unittest.TestCase):

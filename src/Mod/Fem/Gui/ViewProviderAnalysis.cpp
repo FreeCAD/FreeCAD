@@ -151,7 +151,7 @@ std::vector<App::DocumentObject*> ViewProviderFemAnalysis::claimChildren() const
 
 std::vector<std::string> ViewProviderFemAnalysis::getDisplayModes() const
 {
-    return {"Analysis"};
+    return {QT_TRANSLATE_NOOP("DisplayModes", "Analysis")};
 }
 
 void ViewProviderFemAnalysis::hide()

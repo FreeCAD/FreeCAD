@@ -36,10 +36,10 @@
 # endif
 # include "PyExport.h"
 # include "Exception.h"
-namespace Swig_python
-{
 # define SWIG_PYTHON_NO_BUILD_NONE
 # include <swigpyrun.h>
+namespace Swig_python
+{
 # include "swigpyrun.inl"
 }  // namespace Swig_python
 # if defined(__clang__)

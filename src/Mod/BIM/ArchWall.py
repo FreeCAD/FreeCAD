@@ -2013,7 +2013,9 @@ class _ViewProviderWall(ArchComponent.ViewProviderComponent):
             List containing the names of the new display modes.
         """
 
-        modes = ArchComponent.ViewProviderComponent.getDisplayModes(self, vobj) + ["Footprint"]
+        modes = ArchComponent.ViewProviderComponent.getDisplayModes(self, vobj) + [
+            QT_TRANSLATE_NOOP("DisplayModes", "Footprint")
+        ]
         return modes
 
     def setDisplayMode(self, mode):

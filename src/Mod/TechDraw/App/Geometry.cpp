@@ -503,10 +503,12 @@ BaseGeomPtr BaseGeom::baseFactory(TopoDS_Edge edge, bool isCosmetic)
         }
       } break;
       case GeomAbs_BezierCurve: {
-          Handle(Geom_BezierCurve) bez = adapt.Bezier();
-          //if (bez->Degree() < 4) {
-          result = std::make_shared<BezierSegment>(edge);
-          //    OCC is quite happy with Degree > 3 but QtGui handles only 2, 3
+          // Qt cannot draw rational weights directly.
+          if (adapt.IsRational()) {
+              result = std::make_shared<BSpline>(edge);
+          } else {
+              result = std::make_shared<BezierSegment>(edge);
+          }
       } break;
       case GeomAbs_BSplineCurve: {
         TopoDS_Edge circEdge;
@@ -1128,7 +1130,7 @@ BSpline::BSpline(const TopoDS_Edge &e)
 
     // Non-rational curves of degree <= 3 can be drawn directly by Qt.
     Handle(BRepAdaptor_Curve) hCurve = new BRepAdaptor_Curve(edgeCurve);
-    Handle(Geom_BSplineCurve) splineOut = hCurve->BSpline();   // the bspline from the edge
+    Handle(Geom_BSplineCurve) splineOut;
     if (hCurve->Degree() > 3 || hCurve->IsRational()) {
         // Qt cannot draw higher degrees or rational weights, so approximate these curves
         // as non-rational Bezier segments with degree <= 3.
