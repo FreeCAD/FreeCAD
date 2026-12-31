@@ -33,15 +33,106 @@
     </layout>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayoutSideMode">
-     <item>
+    <layout class="QGridLayout" name="startLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="labelStart">
+       <property name="text">
+        <string>Start</string>
+       </property>
+       <property name="buddy">
+        <cstring>startMode</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QComboBox" name="startMode">
+       <item>
+        <property name="text">
+         <string>Profile plane</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Offset</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Reference</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="labelStartReference">
+       <property name="text">
+        <string>Reference</string>
+       </property>
+       <property name="buddy">
+        <cstring>lineStartReference</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLineEdit" name="lineStartReference">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QPushButton" name="buttonStartReference">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string>Pick Reference</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="labelStartOffset">
+       <property name="text">
+        <string>Offset</string>
+       </property>
+       <property name="buddy">
+        <cstring>startOffsetEdit</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="Gui::QuantitySpinBox" name="startOffsetEdit">
+       <property name="keyboardTracking" stdset="0">
+        <bool>false</bool>
+       </property>
+       <property name="unit" stdset="0">
+        <string notr="true">deg</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="0">
       <widget class="QLabel" name="labelSideMode">
        <property name="text">
         <string>Direction</string>
        </property>
+       <property name="buddy">
+        <cstring>sidesMode</cstring>
+       </property>
       </widget>
      </item>
-     <item>
+     <item row="4" column="1">
       <widget class="QComboBox" name="sidesMode"/>
      </item>
     </layout>
@@ -383,6 +474,10 @@
   </customwidget>
  </customwidgets>
  <tabstops>
+  <tabstop>startMode</tabstop>
+  <tabstop>lineStartReference</tabstop>
+  <tabstop>buttonStartReference</tabstop>
+  <tabstop>startOffsetEdit</tabstop>
   <tabstop>sidesMode</tabstop>
   <tabstop>axis</tabstop>
   <tabstop>inputMode</tabstop>
