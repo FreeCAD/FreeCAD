@@ -54,8 +54,18 @@ class PartDesignExport Helix: public ProfileBased
 public:
     Helix();
 
+    enum class StartMode
+    {
+        ProfilePlane,
+        Offset,
+        Reference
+    };
+
     App::PropertyVector Base;
     App::PropertyVector Axis;
+    App::PropertyEnumeration StartType;
+    App::PropertyAngle StartOffset;
+    App::PropertyLinkSub StartReference;
     App::PropertyLength Pitch;
     App::PropertyLength Height;
     App::PropertyLength Height2;
@@ -92,6 +102,8 @@ public:
 
     void proposeParameters(bool force = false);
     double safePitch();
+    /// Effective angular offset from the profile in degrees about the directed axis.
+    double getStartOffset(const TopoShape& profile) const;
 
     void onDocumentRestored() override;
 
@@ -134,6 +146,8 @@ private:
 
     // Sets the read-only status bit for properties depending on the input mode.
     void setReadWriteStatusForMode(HelixMode inputMode);
+    void updateStartProperties();
+    gp_Ax1 getStartAxis() const;
 };
 
 

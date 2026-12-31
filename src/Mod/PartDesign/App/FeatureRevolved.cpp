@@ -22,14 +22,10 @@
  *                                                                         *
  ***************************************************************************/
 
-#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <numbers>
-#include <optional>
-#include <ranges>
 #include <utility>
-#include <BRepAdaptor_Surface.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Lin.hxx>
 #include <gp_Pln.hxx>
@@ -73,69 +69,6 @@ bool usesBRepFeatRevolution(Revolved::RevolMethod method, Part::RevolMode revolM
 bool isLegacyTwoAngles(const std::string& method)
 {
     return method == "?TwoAngles" || method == "TwoAngles";
-}
-
-bool getProfileOrbit(const TopoShape& profileShape, const gp_Ax1& axis, gp_Pnt& center, gp_Vec& radial)
-{
-    Base::Vector3d profileCenter;
-    if (!profileShape.getCenterOfGravity(profileCenter)) {
-        return false;
-    }
-
-    const gp_Pnt profilePoint = Base::convertTo<gp_Pnt>(profileCenter);
-    const gp_Vec axisVector(axis.Direction());
-    const double parameter = gp_Vec(axis.Location(), profilePoint).Dot(axisVector);
-    center = axis.Location();
-    center.Translate(axisVector * parameter);
-    radial = gp_Vec(center, profilePoint);
-    return radial.Magnitude() > Precision::Confusion();
-}
-
-std::optional<double> getPlanarStartReferenceAngle(
-    const TopoShape& profileShape,
-    const TopoShape& referenceShape,
-    const gp_Ax1& axis
-)
-{
-    TopoShape referenceFace = referenceShape;
-    if (referenceFace.shapeType(true) != TopAbs_FACE) {
-        referenceFace = referenceFace.getSubTopoShape(TopAbs_FACE, 1);
-    }
-
-    BRepAdaptor_Surface surface(TopoDS::Face(referenceFace.getShape()));
-    if (surface.GetType() != GeomAbs_Plane) {
-        return std::nullopt;
-    }
-
-    gp_Pnt orbitCenter;
-    gp_Vec radial;
-    if (!getProfileOrbit(profileShape, axis, orbitCenter, radial)) {
-        return std::nullopt;
-    }
-
-    const gp_Pln plane = surface.Plane();
-    const gp_Vec normal(plane.Axis().Direction());
-    const gp_Vec tangent = gp_Vec(axis.Direction()).Crossed(radial);
-    const double cosineCoefficient = radial.Dot(normal);
-    const double sineCoefficient = tangent.Dot(normal);
-    const double constant = gp_Vec(plane.Location(), orbitCenter).Dot(normal);
-    const double amplitude = std::hypot(cosineCoefficient, sineCoefficient);
-
-    if (amplitude <= Precision::Confusion()) {
-        if (std::fabs(constant) <= Precision::Confusion()) {
-            return 0.0;
-        }
-        return std::nullopt;
-    }
-
-    const double solution = -constant / amplitude;
-    if (solution < -1.0 - Precision::Confusion() || solution > 1.0 + Precision::Confusion()) {
-        return std::nullopt;
-    }
-
-    const double phase = std::atan2(sineCoefficient, cosineCoefficient);
-    const double delta = std::acos(std::clamp(solution, -1.0, 1.0));
-    return std::min(normalizeAngleRadians(phase + delta), normalizeAngleRadians(phase - delta));
 }
 
 }  // namespace
@@ -762,58 +695,6 @@ double Revolved::getStartOffset() const
         Base::toRadians(StartOffset.getValue()),
         identity
     ));
-}
-
-double Revolved::getStartReferenceAngle(
-    const TopoShape& profileShape,
-    const App::PropertyLinkSub& reference,
-    const gp_Ax1& axis,
-    double offset,
-    const TopLoc_Location& invObjLoc
-) const
-{
-    if (!reference.getValue()) {
-        return 0.0;
-    }
-
-    TopoShape referenceShape;
-    const auto& subValues = reference.getSubValues();
-    if (reference.getValue()->isDerivedFrom<Part::Part2DObject>()) {
-        if (!subValues.empty()) {
-            const Part::ShapeOptions options = Part::ShapeOption::NeedSubElement
-                | Part::ShapeOption::ResolveLink | Part::ShapeOption::Transform;
-            referenceShape = Part::Feature::getTopoShape(
-                reference.getValue(),
-                options,
-                subValues.front().c_str()
-            );
-        }
-        if (!referenceShape.hasSubShape(TopAbs_FACE)) {
-            referenceShape = getTopoShapeVerifiedFace(false, false, reference.getValue(), subValues);
-        }
-    }
-    else {
-        getUpToFaceFromLinkSub(referenceShape, reference);
-    }
-    referenceShape.move(invObjLoc);
-
-    if (const auto angle = getPlanarStartReferenceAngle(profileShape, referenceShape, axis)) {
-        return *angle + offset;
-    }
-
-    gp_Pnt orbitCenter;
-    gp_Vec radial;
-    if (!getProfileOrbit(profileShape, axis, orbitCenter, radial)) {
-        throw Base::ValueError("Revolved: Cannot determine the profile path around the axis");
-    }
-
-    const auto faces = Part::findAllFacesCutBy(referenceShape, profileShape, axis);
-    if (faces.empty()) {
-        throw Base::ValueError("Revolved: Start reference does not intersect the profile path");
-    }
-
-    const auto nearest = std::ranges::min_element(faces, {}, &Part::cutTopoShapeFaces::distsq);
-    return nearest->distsq / radial.Magnitude() + offset;
 }
 
 TopoShape Revolved::rotateProfileToStart(const TopoShape& profileShape, const gp_Ax1& axis, double angle)

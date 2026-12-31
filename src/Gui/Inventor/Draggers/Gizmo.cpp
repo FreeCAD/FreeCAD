@@ -259,8 +259,12 @@ void LinearGizmo::setDragLength(double dragLength)
 void LinearGizmo::setGeometryScale(float scale)
 {
     dragger->geometryScale = SbVec3f(scale, scale, scale);
-    // Scales the dragger increment in exponents of 10 based on the zoom level (scale)
-    constexpr float base = 10.0F;
+    // For a dimensionless input (e.g. turns), convert the zoom scale to input units
+    // before rounding to a power of ten so a large multiplier doesn't cause large jumps.
+    if (property->unit() == Base::Unit::One && multFactor > 0.0) {
+        scale = static_cast<float>(scale / multFactor);
+    }
+    constexpr double base = 10.0;
     dragger->translationIncrement = multFactor * std::pow(base, std::floor(std::log10(scale)));
 }
 
