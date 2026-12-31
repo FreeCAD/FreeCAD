@@ -1,6 +1,6 @@
-/*
+﻿/*
 FreeCAD Installer for Windows
-Author: Uwe Stöhr
+Author: Uwe Stoehr
 Compatible with NSIS 3.x
 */
 
