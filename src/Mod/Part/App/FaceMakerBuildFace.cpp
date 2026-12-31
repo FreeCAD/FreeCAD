@@ -85,16 +85,36 @@ void Part::FaceMakerBuildFace::appendLooseEdges(const TopTools_ListOfShape& edge
     if (myLooseEdgePolicy == LooseEdgePolicy::Drop) {
         return;
     }
-    // Faces are built from these very edges, so an edge a face uses is in the map. The
-    // splitter merges coincident input edges, so one edge can also be listed twice.
+    // Faces are built from the very fragments the splitter made, so one a face uses is in the map.
+    // The splitter merges coincident edges, so one fragment can also come from two of them.
     TopTools_IndexedMapOfShape seen;
     for (const TopoDS_Shape& shape : myShapesToReturn) {
         TopExp::MapShapes(shape, TopAbs_EDGE, seen);
     }
+    auto append = [&](const TopoDS_Shape& edge) {
+        if (!seen.Contains(edge)) {
+            seen.Add(edge);
+            myShapesToReturn.push_back(edge);
+        }
+    };
     for (TopTools_ListIteratorOfListOfShape it(edges); it.More(); it.Next()) {
-        if (!seen.Contains(it.Value())) {
-            seen.Add(it.Value());
-            myShapesToReturn.push_back(it.Value());
+        const TopoDS_Shape& edge = it.Value();
+        // An infinite edge, such as a datum axis, is kept whole. Its outer fragments end in a
+        // vertex at infinity, and OCCT can neither copy nor transform such an edge.
+        if (!mySplitter.IsDone() || TopoShape(edge).isInfinite()) {
+            append(edge);
+            continue;
+        }
+        if (mySplitter.IsDeleted(edge)) {
+            continue;
+        }
+        const TopTools_ListOfShape& fragments = mySplitter.Modified(edge);
+        if (fragments.IsEmpty()) {
+            append(edge);
+        }
+        for (TopTools_ListIteratorOfListOfShape fragment(fragments); fragment.More();
+             fragment.Next()) {
+            append(fragment.Value());
         }
     }
 }
@@ -331,9 +351,8 @@ void Part::FaceMakerBuildFace::Build_Essence()
     }
 
     edges = splitSelfIntersecting(edges, plane);
-    edges = splitAtIntersections(edges);
 
-    for (const TopoDS_Face& f : collectBoundedFaces(edges, plane)) {
+    for (const TopoDS_Face& f : collectBoundedFaces(splitAtIntersections(edges), plane)) {
         myShapesToReturn.push_back(f);
     }
     appendLooseEdges(edges);

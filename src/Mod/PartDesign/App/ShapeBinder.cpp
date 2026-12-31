@@ -60,16 +60,29 @@ extern bool getPDRefineModelParameter();
 
 namespace
 {
-struct FacesAndLooseWires
+// The shape of `obj` that `sub` names. A compound with a single solid, face or edge is reduced to
+// it, unless that would drop edges, such as the ones another binder keeps beside its only face.
+// A single solid still displaces them: a boolean operation rejects a solid with edges beside it.
+Part::TopoShape getShapeKeepingLooseEdges(const App::DocumentObject* obj, const char* sub)
 {
-    Part::TopoShape faces;
-    /// Null when every edge bounds a face.
-    Part::TopoShape looseWires;
-};
+    auto shape = Part::Feature::getTopoShape(
+        obj,
+        Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
+            | Part::ShapeOption::Transform | Part::ShapeOption::DontSimplifyCompound,
+        sub
+    );
+    if (shape.isNull() || shape.shapeType() != TopAbs_COMPOUND) {
+        return shape;
+    }
+    auto simplified = Part::Feature::simplifyCompound(shape);
+    const bool dropsEdges = !simplified.hasSubShape(TopAbs_SOLID)
+        && simplified.countSubShapes(TopAbs_EDGE) != shape.countSubShapes(TopAbs_EDGE);
+    return dropsEdges ? shape : simplified;
+}
 
-// The faces FaceMakerBuildFace finds in `wires`, and the edges of `wires` that bound no face,
-// joined into wires. Without any face, `wires` alone, unchanged, stand in for the faces.
-FacesAndLooseWires makeFacesKeepingLooseEdges(const Part::TopoShape& wires)
+// The faces FaceMakerBuildFace finds in `wires`, followed by the edges of `wires` that bound no
+// face, joined into wires. Without any face, `wires` unchanged.
+Part::TopoShape makeFacesKeepingLooseEdges(const Part::TopoShape& wires)
 {
     Part::FaceMakerBuildFace maker;
     maker.setLooseEdgePolicy(Part::FaceMakerBuildFace::LooseEdgePolicy::Keep);
@@ -78,21 +91,36 @@ FacesAndLooseWires makeFacesKeepingLooseEdges(const Part::TopoShape& wires)
 
     std::vector<Part::TopoShape> faces = made.getSubTopoShapes(TopAbs_FACE);
     if (faces.empty()) {
-        return {wires, {}};
+        return wires;
     }
     std::vector<Part::TopoShape> looseEdges = made.getSubTopoShapes(TopAbs_EDGE, TopAbs_FACE);
     if (looseEdges.empty()) {
-        return {made, {}};
+        return made;
     }
-    return {
-        Part::TopoShape(0, wires.Hasher)
-            .makeElementCompound(
-                faces,
-                nullptr,
-                Part::TopoShape::SingleShapeCompoundCreationPolicy::returnShape
-            ),
-        Part::TopoShape(0, wires.Hasher).makeElementWires(looseEdges)
-    };
+    auto looseWires = Part::TopoShape(0, wires.Hasher).makeElementWires(looseEdges);
+    for (const auto& wire : looseWires.getSubTopoShapes(TopAbs_WIRE)) {
+        faces.push_back(wire);
+    }
+    return Part::TopoShape(0, wires.Hasher).makeElementCompound(faces);
+}
+
+// Moves the open wires that lie beside the faces of `shape` out of it.
+std::vector<Part::TopoShape> takeOpenWires(Part::TopoShape& shape)
+{
+    const auto looseEdges = shape.getSubTopoShapes(TopAbs_EDGE, TopAbs_FACE);
+    std::vector<Part::TopoShape> members = shape.getSubTopoShapes(TopAbs_FACE);
+    std::vector<Part::TopoShape> openWires;
+    if (members.empty() || looseEdges.empty()) {
+        return openWires;
+    }
+    const auto looseWires = Part::TopoShape(0, shape.Hasher).makeElementWires(looseEdges);
+    for (const auto& wire : looseWires.getSubTopoShapes(TopAbs_WIRE)) {
+        (wire.isClosed() ? members : openWires).push_back(wire);
+    }
+    if (!openWires.empty()) {
+        shape = Part::TopoShape(0, shape.Hasher).makeElementCompound(members);
+    }
+    return openWires;
 }
 }  // namespace
 
@@ -830,12 +858,14 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
         for (const auto& sub : subs) {
             ++subidx;
             try {
-                auto shape = Part::Feature::getTopoShape(
-                    obj,
-                    Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
-                        | Part::ShapeOption::Transform,
-                    sub.c_str()
-                );
+                auto shape = _Version.getValue() >= 4
+                    ? getShapeKeepingLooseEdges(obj, sub.c_str())
+                    : Part::Feature::getTopoShape(
+                          obj,
+                          Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
+                              | Part::ShapeOption::Transform,
+                          sub.c_str()
+                      );
                 if (!shape.isNull()) {
                     shapes.push_back(shape);
                     shapeOwners.emplace_back(sidx, subidx);
@@ -961,7 +991,6 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
             }
         }
 
-        Part::TopoShape looseWires;
         if (!fused && (MakeFace.getValue() || Offset.getValue() != 0.0)
             && !result.hasSubShape(TopAbs_FACE) && result.hasSubShape(TopAbs_EDGE)) {
             result = result.makeElementWires();
@@ -974,9 +1003,7 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
                     // silently changing their generated topology on reopen.
                     // Loose edges are kept from _Version 4 on, for the same reason.
                     if (_Version.getValue() >= 4) {
-                        FacesAndLooseWires made = makeFacesKeepingLooseEdges(result);
-                        result = made.faces;
-                        looseWires = made.looseWires;
+                        result = makeFacesKeepingLooseEdges(result);
                     }
                     else {
                         const char* faceMaker = _Version.getValue() >= 3
@@ -992,7 +1019,12 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
 
         if (!fused && result.hasSubShape(TopAbs_WIRE) && Offset.getValue() != 0.0) {
             try {
-                result = result.makeElementOffset2D(
+                // Open wires beside faces are kept as bound from _Version 4 on: an offset rejects a
+                // mix of faces and wires, and a lone straight line has no plane to be offset in.
+                Part::TopoShape source = result;
+                auto openWires = _Version.getValue() >= 4 ? takeOpenWires(source)
+                                                          : std::vector<Part::TopoShape>();
+                Part::TopoShape offsetShape = source.makeElementOffset2D(
                     Offset.getValue(),
                     (Part::JoinType)OffsetJoinType.getValue(),
                     OffsetFill.getValue() ? Part::FillType::fill : Part::FillType::noFill,
@@ -1000,18 +1032,21 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
                                                 : Part::OpenResult::noOpenResult,
                     OffsetIntersection.getValue()
                 );
+                if (!openWires.empty()) {
+                    openWires.insert(openWires.begin(), offsetShape);
+                    offsetShape = Part::TopoShape(0, result.Hasher).makeElementCompound(openWires);
+                }
+                result = offsetShape;
             }
             catch (...) {
+                // Older binders stay valid without the offset, as their documents were saved.
+                if (_Version.getValue() >= 4 && (options & UpdateForced)) {
+                    FC_THROWM(Base::RuntimeError, "Failed to make 2D offset");
+                }
                 std::ostringstream msg;
                 msg << Label.getValue() << ": failed to make 2D offset" << std::endl;
                 Base::Console().error("{}", msg.str());
             }
-        }
-        // Loose wires are kept as bound, not offset: an offset rejects a mix of faces and wires,
-        // and a lone straight line has no plane to be offset in. They come after the faces, so
-        // the faces keep the element indices they have in a binder without loose wires.
-        if (!looseWires.isNull()) {
-            result = Part::TopoShape(0, result.Hasher).makeElementCompound({result, looseWires});
         }
 
         if (Refine.getValue()) {

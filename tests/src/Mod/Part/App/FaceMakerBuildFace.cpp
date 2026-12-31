@@ -32,10 +32,12 @@
 #include <GProp_GProps.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Circ.hxx>
+#include <gp_Lin.hxx>
 
 #include <cmath>
 #include <cstddef>
 #include <numbers>
+#include <tuple>
 #include <vector>
 
 // NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
@@ -211,6 +213,35 @@ TEST_F(FaceMakerBuildFaceTest, looseEdgePolicy)
             EXPECT_EQ(mapped, again.getMappedName(indexed)) << "Edge" << i << " name differs";
         }
     }
+}
+
+TEST_F(FaceMakerBuildFaceTest, infiniteLooseEdgeStaysWhole)
+{
+    // The x axis cuts the square [-5, 5] x [-5, 5] into two faces of 50. Its middle bounds both,
+    // and the axis itself is kept, not the two halves beside the square.
+    const TopoDS_Edge axis = BRepBuilderAPI_MakeEdge(gp_Lin(gp::OX())).Edge();
+    const std::vector<TopoDS_Wire> wires {
+        lineWire(-5, -5, 5, -5),
+        lineWire(5, -5, 5, 5),
+        lineWire(5, 5, -5, 5),
+        lineWire(-5, 5, -5, -5),
+        BRepBuilderAPI_MakeWire(axis).Wire(),
+        // A line along the axis is an edge of its own.
+        lineWire(20, 0, 30, 0),
+    };
+
+    const auto result = build(LooseEdgePolicy::Keep, wires);
+    const auto loose = looseEdges(result);
+
+    EXPECT_EQ(result.getSubTopoShapes(TopAbs_FACE).size(), 2);
+    EXPECT_NEAR(area(result), 100, 1e-6);
+    ASSERT_EQ(loose.size(), 2);
+    EXPECT_NEAR(length({loose.back()}), 10, 1e-6);
+    EXPECT_TRUE(loose.front().isInfinite());
+    EXPECT_FALSE(loose.front().hasSubShape(TopAbs_VERTEX));
+    EXPECT_NO_THROW(std::ignore = result.makeElementCopy());
+
+    EXPECT_TRUE(looseEdges(build(LooseEdgePolicy::Drop, wires)).empty());
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)

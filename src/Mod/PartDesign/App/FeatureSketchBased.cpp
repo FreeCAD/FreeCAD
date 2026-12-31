@@ -222,6 +222,17 @@ Part::Feature* ProfileBased::getVerifiedObject(bool silent) const
 
     return static_cast<Part::Feature*>(result);
 }
+
+// The faces of `shape` alone, if edges lie beside them, such as the ones a SubShapeBinder keeps.
+static TopoShape dropEdgesBesideFaces(const TopoShape& shape)
+{
+    const auto faces = shape.getSubTopoShapes(TopAbs_FACE);
+    if (faces.empty() || shape.getSubTopoShapes(TopAbs_EDGE, TopAbs_FACE).empty()) {
+        return shape;
+    }
+    return TopoShape(0, shape.Hasher).makeElementCompound(faces);
+}
+
 TopoShape ProfileBased::getTopoShapeVerifiedFace(
     bool silent,
     bool allowOpen,
@@ -369,13 +380,7 @@ TopoShape ProfileBased::getTopoShapeVerifiedFace(
         }
         if (count > 1) {
             if (AllowMultiFace.getValue() || obj->isDerivedFrom<Part::Part2DObject>()) {
-                // The profile may hold edges beside its faces, such as the ones a SubShapeBinder
-                // keeps when they bound no face; extruding them would add sheets to the solid.
-                if (allowOpen || shape.getSubTopoShapes(TopAbs_EDGE, TopAbs_FACE).empty()) {
-                    return shape;
-                }
-                return TopoShape(shape.Tag, shape.Hasher)
-                    .makeElementCompound(shape.getSubTopoShapes(TopAbs_FACE));
+                return allowOpen ? shape : dropEdgesBesideFaces(shape);
             }
             FC_WARN("Found more than one face from profile");
         }
@@ -1014,7 +1019,9 @@ int ProfileBased::getUpToShapeFromLinkSubList(
 
     // early returns if only one full shape is selected
     if (subSets.size() == 1 && (subSets[0].second.empty() || subSets[0].second[0].empty())) {
-        upToShape = Part::Feature::getTopoShape(subSets[0].first, Part::ShapeOption::ResolveLink);
+        upToShape = dropEdgesBesideFaces(
+            Part::Feature::getTopoShape(subSets[0].first, Part::ShapeOption::ResolveLink)
+        );
         return 2;  // 0 and 1 have special treatment but true face count isn't relevant
     }
 

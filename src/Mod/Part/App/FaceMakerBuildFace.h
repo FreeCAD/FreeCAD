@@ -49,7 +49,8 @@ class PartExport FaceMakerBuildFace: public FaceMakerPublic
     TYPESYSTEM_HEADER_WITH_OVERRIDE();
 
 public:
-    /// Whether the result also holds the input edges, split at intersections, that bound no face.
+    /// Whether the result also holds the input edges that bound no face. They are split at
+    /// intersections, except for infinite ones, which are kept whole.
     /// Only this maker's own build honours Keep: subclasses and the makers built for nested
     /// compounds return faces only.
     enum class LooseEdgePolicy
@@ -82,7 +83,8 @@ protected:
     bool planeSupplied = false;
 
 private:
-    /// Under LooseEdgePolicy::Keep, adds to the result each of `edges` that no result face uses.
+    /// Under LooseEdgePolicy::Keep, adds to the result what the splitter made of each of `edges`,
+    /// save for the fragments a result face uses.
     void appendLooseEdges(const TopTools_ListOfShape& edges);
 
     LooseEdgePolicy myLooseEdgePolicy = LooseEdgePolicy::Drop;

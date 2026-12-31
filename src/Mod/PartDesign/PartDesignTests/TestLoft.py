@@ -692,6 +692,49 @@ class TestLoft(unittest.TestCase):
         self.assertGreater(body.Shape.Volume, 9220.0)  # 9221.776241582389 post-Loft
         self.Doc.recompute()
 
+    def testLoftWithBinderHoldingOpenEdges(self):
+        """The line a binder keeps beside its discs is no part of a loft profile or section."""
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        body.AllowCompound = True
+
+        def sketch(z, centers, geometry):
+            obj = body.newObject("Sketcher::SketchObject", "Sketch")
+            obj.Placement.Base.z = z
+            for x in centers:
+                circle = Part.Circle(Base.Vector(x, 0, 0), Base.Vector(0, 0, 1), 5)
+                obj.addGeometry(circle, False)
+            obj.addGeometry(geometry, False)
+            return obj
+
+        line = Part.LineSegment(Base.Vector(0, 20, 0), Base.Vector(10, 20, 0))
+        for centers in ((0,), (0, 30)):
+            source = sketch(10, centers, [line])
+            binder = body.newObject("PartDesign::SubShapeBinder", "Binder")
+            binder.Support = [(source, tuple(f"Edge{i + 1}" for i in range(len(centers) + 1)))]
+            other = sketch(0, centers, [])
+            self.Doc.recompute()
+            self.assertEqual(len(binder.Shape.Faces), len(centers))
+            self.assertEqual(len(binder.Shape.Edges), len(centers) + 1)
+
+            for profile, section in ((other, binder), (binder, other), (binder, binder)):
+                with self.subTest(faces=len(centers), profile=profile.Name, section=section.Name):
+                    loft = body.newObject("PartDesign::AdditiveLoft", "Loft")
+                    loft.Profile = profile
+                    if section is profile:
+                        # The same binder again, 10 higher.
+                        section = body.newObject("PartDesign::SubShapeBinder", "Binder")
+                        section.Support = binder
+                        section.Placement.Base.z = 10
+                    loft.Sections = [section]
+                    self.Doc.recompute()
+                    self.assertTrue(loft.isValid(), loft.getStatusString())
+                    # Cylinders of radius 5 and height 10.
+                    self.assertAlmostEqual(
+                        loft.AddSubShape.Volume, 250 * math.pi * len(centers), places=5
+                    )
+                    body.removeObject(loft)
+                    self.Doc.removeObject(loft.Name)
+
     def tearDown(self):
         # closing doc
         FreeCAD.closeDocument("PartDesignTestLoft")

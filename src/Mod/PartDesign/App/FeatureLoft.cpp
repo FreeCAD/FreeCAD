@@ -185,6 +185,10 @@ std::vector<Part::TopoShape> Loft::getSectionShape(
         auto extra = TopoShape(0).makeElementWires(edges).getSubTopoShapes(TopAbs_WIRE);
         wires.insert(wires.end(), extra.begin(), extra.end());
     }
+    if (compound.hasSubShape(TopAbs_FACE)) {
+        // An open wire beside the faces of a section has no counterpart to be lofted to.
+        std::erase_if(wires, [](const TopoShape& wire) { return !wire.isClosed(); });
+    }
     const char* msg
         = "Sections need to have the same amount of wires or vertices as the base section";
     if (!wires.empty()) {
