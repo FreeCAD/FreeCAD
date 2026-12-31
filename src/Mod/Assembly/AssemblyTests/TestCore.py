@@ -176,6 +176,56 @@ class TestCore(AssemblyTestBase):
         self.assertEqual(local_joint.Reference1, (local_array, ["1." + sub]))
         self.assertIsNotNone(local_array.getSubObject("1." + sub))
 
+    def _create_nested_instance(self, count):
+        """Link an assembly holding a part and `count` instances of self.assembly."""
+        source = self.doc.addObject("Part::Box", "Source")
+        self.assembly.newObject("App::Link", "Component").LinkedObject = source
+        sub_assembly = self.doc.addObject("Assembly::AssemblyObject", "SubAssembly")
+        sub_assembly.newObject("App::Link", "Sibling").LinkedObject = source
+        for _ in range(count):
+            nested = sub_assembly.newObject("Assembly::AssemblyLink", "Nested")
+            nested.LinkedObject = self.assembly
+        main_assembly = self.doc.addObject("Assembly::AssemblyObject", "MainAssembly")
+        self.doc.recompute()
+
+        names_before = {obj.Name for obj in self.doc.Objects}
+        instance = main_assembly.newObject("Assembly::AssemblyLink", "Instance")
+        instance.LinkedObject = sub_assembly
+        self.doc.recompute()
+        self.assertEqual(self._nested_component_counts(instance), [1] * count)
+        return instance, names_before
+
+    def _nested_component_counts(self, instance):
+        return [len(o.Group) for o in instance.Group if o.TypeId == "Assembly::AssemblyLink"]
+
+    def _check_delete_nested_instance(self, count):
+        instance, names_before = self._create_nested_instance(count)
+
+        instance.removeObjectsFromDocument()
+        self.assertEqual([obj.Name for obj in instance.Group], [])
+        self.doc.removeObject(instance.Name)
+        self.doc.recompute()
+
+        self.assertEqual({obj.Name for obj in self.doc.Objects}, names_before)
+
+    def test_delete_assembly_link_with_one_nested_assembly_link(self):
+        """Emptying an assembly link must not re-create the removed children."""
+        self._check_delete_nested_instance(1)
+
+    def test_delete_assembly_link_with_two_nested_assembly_links(self):
+        """Removing one nested instance must not re-create the other one (issue #35377)."""
+        self._check_delete_nested_instance(2)
+
+    def test_nested_assembly_links_follow_source_change(self):
+        """A component added to the source assembly must reach instances at every level."""
+        instance, _ = self._create_nested_instance(2)
+
+        source = self.doc.getObject("Source")
+        self.assembly.newObject("App::Link", "SecondComponent").LinkedObject = source
+
+        # No recompute: the change has to propagate through the Group property alone.
+        self.assertEqual(self._nested_component_counts(instance), [2, 2])
+
     def test_create_assembly(self):
         """Create an assembly."""
         operation = "Create Assembly Object"
