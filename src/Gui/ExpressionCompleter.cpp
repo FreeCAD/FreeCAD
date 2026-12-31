@@ -993,8 +993,11 @@ private:
                 documentName,
                 QString::fromUtf8(doc->Label.getValue()),
                 QString(),
-                QLatin1Char('#')
+                QStringLiteral("#")
             );
+            if (noProperty && !isCurrentDoc) {
+                continue;
+            }
             const QString docPrefix = isCurrentDoc ? QString() : documentName + u'#';
 
             for (auto obj : doc->getObjects()) {
@@ -1007,8 +1010,11 @@ private:
                     objectName,
                     QString::fromUtf8(obj->Label.getValue()),
                     docPrefix,
-                    QLatin1Char('.')
+                    noProperty ? QString() : QStringLiteral(".")
                 );
+                if (noProperty) {
+                    continue;
+                }
 
                 const bool isCurrentObject = isCurrentDoc && currentObj == obj->getNameInDocument();
                 const QString propertyPrefix = isCurrentObject ? QString()
@@ -1023,7 +1029,7 @@ private:
         const QString& name,
         const QString& label,
         const QString& prefix,
-        QLatin1Char separator
+        const QString& separator
     )
     {
         Candidate candidate;
@@ -1158,7 +1164,7 @@ void ExpressionCompleter::updateCompletionModel(const QString& completionPrefix)
 
     const bool containsSeparator = completionPrefix.contains(u'.') || completionPrefix.contains(u'#');
     const bool hasPathSeparator = containsSeparator && splitPath(completionPrefix).size() > 1;
-    const bool useFuzzyModel = !noProperty && !hasPathSeparator
+    const bool useFuzzyModel = (!noProperty || fuzzyObjectSearch) && !hasPathSeparator
         && filterMode() != Qt::MatchStartsWith && !completionPrefix.isEmpty();
     m->setPathContext(
         currentObj.getObject(),

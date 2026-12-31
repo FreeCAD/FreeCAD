@@ -89,6 +89,11 @@ public:
 
     void setNoProperty(bool enabled = true);
 
+    void setFuzzyObjectSearch(bool enabled)
+    {
+        fuzzyObjectSearch = enabled;
+    }
+
 public Q_SLOTS:
     void slotUpdate(const QString& prefix, int pos);
 
@@ -105,6 +110,7 @@ private:
     App::ExpressionTokenizer tokenizer;
     bool noProperty;
     bool checkInList;
+    bool fuzzyObjectSearch = false;
 };
 
 class GuiExport ExpressionLineEdit: public QLineEdit

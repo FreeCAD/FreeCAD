@@ -1020,7 +1020,9 @@ void TreeWidget::startItemSearch(QLineEdit* edit)
     }
 
     if (obj) {
-        static_cast<ExpressionLineEdit*>(edit)->setDocumentObject(obj);
+        auto search = static_cast<ExpressionLineEdit*>(edit);
+        search->setDocumentObject(obj);
+        search->getCompleter()->setFuzzyObjectSearch(true);
     }
 }
 
