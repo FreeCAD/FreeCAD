@@ -52,6 +52,7 @@
 #include <Precision.hxx>
 #include <cmath>
 #include <numeric>
+#include <unordered_set>
 
 
 using namespace SketcherGui;
@@ -389,7 +390,11 @@ void EditDatumDialog::formEditorOpened(bool state)
 // assuming that lastParent (if provided) is visible
 bool isVisibleUpTo(App::DocumentObject* obj, Gui::Document* doc, App::DocumentObject* lastParent)
 {
+    std::unordered_set<App::DocumentObject*> visited;
     while (obj && obj != lastParent) {
+        if (!visited.insert(obj).second) {
+            break;
+        }
         auto parentviewprovider = doc->getViewProvider(obj);
 
         if (!parentviewprovider || !parentviewprovider->isVisible()) {
