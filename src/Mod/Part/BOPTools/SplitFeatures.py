@@ -45,7 +45,7 @@ if FreeCAD.GuiUp:
         def _fromUtf8(s):
             return s
 
-    translate = FreeCAD.Qt.translate
+translate = FreeCAD.Qt.translate
 # --------------------------/translation-related code --------------------------
 
 
@@ -106,9 +106,10 @@ class FeatureBooleanFragments:
             shapes = shapes[0].childShapes()
         if len(shapes) < 2:
             raise ValueError(
-                "At least two shapes are needed for computing boolean fragments. Got only {num}.".format(
-                    num=len(shapes)
-                )
+                translate(
+                    "Part_SplitFeatures",
+                    "At least two shapes are needed for computing boolean fragments. Got only {num}.",
+                ).format(num=len(shapes))
             )
         selfobj.Shape = SplitAPI.booleanFragments(shapes, selfobj.Mode, selfobj.Tolerance)
 
@@ -555,9 +556,10 @@ class FeatureXOR:
             shapes = shapes[0].childShapes()
         if len(shapes) < 2:
             raise ValueError(
-                "At least two shapes are needed for computing XOR. Got only {num}.".format(
-                    num=len(shapes)
-                )
+                translate(
+                    "Part_SplitFeatures",
+                    "At least two shapes are needed for computing XOR. Got only {num}.",
+                ).format(num=len(shapes))
             )
         selfobj.Shape = SplitAPI.xor(shapes, selfobj.Tolerance)
 
