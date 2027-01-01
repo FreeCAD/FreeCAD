@@ -152,13 +152,14 @@ class ObjectDressup:
         else:
             boundaryShapes = [boundary]
 
-        baseOp = PathDressup.baseOp(obj)
         job = PathUtils.findParentJob(obj)
-        clearanceHeight = baseOp.ClearanceHeight.Value
-        safeHeight = baseOp.SafeHeight.Value
-        collision_clearance = 0.1
-        if hasattr(baseOp, "CollisionClearance"):
-            collision_clearance = baseOp.CollisionClearance.Value
+        clearanceHeight = float(PathUtil.opProperty(obj, "ClearanceHeight"))
+        if clearanceHeight is None:
+            clearanceHeight = max(
+                obj.Base.Path.Commands, key=lambda c: c.Parameters.get("Z", -999999)
+            ).z
+        safeHeight = float(PathUtil.opProperty(obj, "SafeHeight", clearanceHeight))
+        collision_clearance = float(PathUtil.opProperty(obj, "CollisionClearance", 0.1))
 
         wires = Path.Geom.wiresForPath(obj.Base.Path)
         boundaryWires = []
@@ -185,8 +186,13 @@ class ObjectDressup:
         commands = []
         first = True
         for wire in boundaryWires:
+            # vertical edges can give incorrect sorting
+            edges = [e for e in wire.Edges if not Path.Geom.isVertical(e)]
             # get clusters, because Edges order in Wire may changed while cutting
-            for cluster in Part.getSortedClusters(wire.Edges):
+            clusters = [c for c in Part.getSortedClusters(edges)]
+            # get correct vertical order
+            clusters.sort(key=lambda c: round(min(e.BoundBox.ZMin for e in c), 6), reverse=True)
+            for cluster in clusters:
                 sortedEdges = Part.__sortEdges__(cluster)
                 p = sortedEdges[0].valueAt(sortedEdges[0].FirstParameter)
                 if first:
@@ -213,7 +219,7 @@ class ObjectDressup:
                     machinestate.addCommands(commands[-1])
 
         commands.append(Path.Command("G0", {"Z": clearanceHeight}))
-        FeedRate.setFeedRate(commands, baseOp.ToolController)
+        FeedRate.setFeedRate(commands, PathUtil.toolControllerForOp(obj))
         obj.Path = Path.Path(commands)
 
 
@@ -312,11 +318,7 @@ class CommandPathDressup:
         }
 
     def IsActive(self):
-        op = PathDressup.selection()
-        if not op:
-            return False
-        baseOp = PathDressup.baseOp(op)
-        return hasattr(baseOp, "ClearanceHeight") and hasattr(baseOp, "SafeHeight")
+        return bool(PathDressup.selection())
 
     def Activated(self):
         # check that the selection contains exactly what we want
