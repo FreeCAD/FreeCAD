@@ -1246,7 +1246,9 @@ def export(exportList, filename, colors=None, preferences=None):
                 None,
             )
             sites = [default_site]
-        if default_building is None and (preferences["ADD_DEFAULT_BUILDING"] or preferences["ADD_DEFAULT_STOREY"]):
+        if default_building is None and (
+            preferences["ADD_DEFAULT_BUILDING"] or preferences["ADD_DEFAULT_STOREY"]
+        ):
             if preferences["DEBUG"]:
                 print("No building found. Adding default building")
             default_building = ifcfile.createIfcBuilding(
@@ -1305,16 +1307,20 @@ def export(exportList, filename, colors=None, preferences=None):
     untreated = []
     for k, v in products.items():
         if k not in treated:
-            if (
-                Draft.getType(FreeCAD.ActiveDocument.getObject(k))
-                not in ["Site", "Building", "Floor", "BuildingPart"]
-            ):
+            if Draft.getType(FreeCAD.ActiveDocument.getObject(k)) not in [
+                "Site",
+                "Building",
+                "Floor",
+                "BuildingPart",
+            ]:
                 untreated.append(v)
             elif Draft.getType(FreeCAD.ActiveDocument.getObject(k)) == "BuildingPart":
-                if (
-                    FreeCAD.ActiveDocument.getObject(k).IfcType
-                    not in ["Building", "Building Storey", "Site", "Space"]
-                ):
+                if FreeCAD.ActiveDocument.getObject(k).IfcType not in [
+                    "Building",
+                    "Building Storey",
+                    "Site",
+                    "Space",
+                ]:
                     # if ifc type is "Undefined" the object is added to untreated
                     untreated.append(v)
     if untreated:

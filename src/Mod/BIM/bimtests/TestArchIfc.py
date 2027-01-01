@@ -132,7 +132,7 @@ class TestArchIfc(TestArchBase.TestArchBase):
             sites.append(Arch.makeSite(buildings, name=f"Site{site_i}"))
         loose = Arch.makeFloor(name="Loose")
         self.document.recompute()
-        
+
         self.assertEqual(
             self._export_objects("sites", sites, "IfcBuilding"),
             {
@@ -158,5 +158,5 @@ class TestArchIfc(TestArchBase.TestArchBase):
                 "Level100": "Building10",
                 "Level101": "Building10",
                 "Loose": "Building10",
-            }
+            },
         )
