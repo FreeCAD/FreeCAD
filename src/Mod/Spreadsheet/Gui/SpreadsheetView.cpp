@@ -720,48 +720,50 @@ Py::Object SheetViewPy::selectedCells(const Py::Tuple& args)
     return list;
 }
 
+namespace
+{
+/// Accepts plain integers as well as PySide6 enums, which do not convert to int implicitly.
+QItemSelectionModel::SelectionFlags selectionFlagsFromPython(PyObject* object)
+{
+    Py::Object value(object);
+    if (value.hasAttr("value")) {
+        value = value.getAttr("value");
+    }
+    int flags {0};
+    if (!PyArg_Parse(value.ptr(), "i", &flags)) {
+        throw Py::Exception();
+    }
+    return QItemSelectionModel::SelectionFlags::fromInt(flags);
+}
+}  // namespace
+
 Py::Object SheetViewPy::select(const Py::Tuple& _args)
 {
     SheetView* sheetView = getSheetViewPtr();
 
     Py::Sequence args(_args.ptr());
 
-    const char* cell;
-    const char* topLeft;
-    const char* bottomRight;
-    int flags = 0;
-    if (args.size() == 2 && PyArg_ParseTuple(_args.ptr(), "si", &cell, &flags)) {
-        sheetView->select(
-            App::CellAddress(cell),
-            static_cast<QItemSelectionModel::SelectionFlags>(flags)
-        );
+    const char* cell {nullptr};
+    const char* topLeft {nullptr};
+    const char* bottomRight {nullptr};
+    PyObject* flagsObj {nullptr};
+    if (args.size() == 2 && PyArg_ParseTuple(_args.ptr(), "sO", &cell, &flagsObj)) {
+        sheetView->select(App::CellAddress(cell), selectionFlagsFromPython(flagsObj));
     }
-    else if (args.size() == 3 && PyArg_ParseTuple(_args.ptr(), "ssi", &topLeft, &bottomRight, &flags)) {
+    else if (
+        args.size() == 3 && PyArg_ParseTuple(_args.ptr(), "ssO", &topLeft, &bottomRight, &flagsObj)
+    ) {
         sheetView->select(
             App::CellAddress(topLeft),
             App::CellAddress(bottomRight),
-            static_cast<QItemSelectionModel::SelectionFlags>(flags)
+            selectionFlagsFromPython(flagsObj)
         );
     }
     else {
-        if (args.size() == 2) {
-            throw Base::TypeError(
-                "Expects the arguments to be a cell name (e.g. 'A1') and "
-                "QItemSelectionModel.SelectionFlags"
-            );
-        }
-        else if (args.size() == 3) {
-            throw Base::TypeError(
-                "Expects the arguments to be a cell name (e.g. 'A1'), a second "
-                "cell name (e.g. 'B5'), and QItemSelectionModel.SelectionFlags"
-            );
-        }
-        else {
-            throw Base::TypeError(
-                "Wrong arguments to select: specify either a cell, or two cells "
-                "(for a range), and QItemSelectionModel.SelectionFlags"
-            );
-        }
+        throw Base::TypeError(
+            "Wrong arguments to select: specify either a cell, or two cells "
+            "(for a range), and QItemSelectionModel.SelectionFlags"
+        );
     }
     return Py::None();
 }

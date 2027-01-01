@@ -19,6 +19,7 @@ exit code.
 
 from __future__ import annotations
 import sys
+import shutil
 import subprocess
 import os
 from pathlib import Path
@@ -78,17 +79,32 @@ def validate_executable(path: str) -> tuple[bool, str]:
     return True, ""
 
 
-def run_and_capture(cmd: list[str]) -> tuple[int, str]:
+def run_and_capture(cmd: list[str], timeout: int = 300) -> tuple[int, str]:
     """Run `cmd` and return (returncode, combined stdout+stderr string).
 
     If the executable is not found a return code of 127 is returned and a small error string is
-    provided as output to aid diagnosis.
+    provided as output to aid diagnosis. If the process does not complete within `timeout` seconds
+    it is killed and a return code of 126 is returned.
     """
+    # Buffered output is lost when a process crashes or is killed, hiding which test was running
+    if shutil.which("stdbuf"):
+        cmd = ["stdbuf", "-o0", *cmd]
     try:
         proc = subprocess.run(
-            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            check=False,
+            timeout=timeout,
         )
         return proc.returncode, proc.stdout
+    except subprocess.TimeoutExpired as e:
+        output = e.stdout or ""
+        # On POSIX the captured output is bytes even when text=True
+        if isinstance(output, bytes):
+            output = output.decode(errors="replace")
+        return 126, output + f"\nProcess timed out after {timeout} seconds\n"
     except FileNotFoundError:
         return 127, f"Executable not found: {cmd[0]}\n"
 
@@ -140,6 +156,10 @@ def main(argv: list[str]) -> int:
         )
 
     tests = parse_registered_tests(out)
+    if not tests and code != 0:
+        print(out)
+        print("Aborting: could not list the registered tests", file=sys.stderr)
+        return code
     if not tests:
         print("No registered tests found; exiting with success.")
         return 0
@@ -155,9 +175,9 @@ def main(argv: list[str]) -> int:
 
     last_rc = 0
     for mod in gui_tests:
-        print(f"\nRunning GUI tests for module: {mod}")
+        print(f"\nRunning GUI tests for module: {mod}", flush=True)
         rc, out = run_and_capture([freecad_exec, "-t", mod])
-        print(out)
+        print(out, flush=True)
         if rc != 0:
             print(f"Module {mod} exited with code {rc}", file=sys.stderr)
             last_rc = rc

@@ -39,6 +39,11 @@ class SpreadsheetGuiCases(unittest.TestCase):
     def getTableView(self):
         return self.view_provider.getView()
 
+    def openTableView(self):
+        self.view_provider.doubleClicked()
+        FreeCADGui.updateGui()
+        return self.getTableView()
+
     def tearDown(self):
         FreeCAD.closeDocument(self.doc.Name)
 
@@ -75,11 +80,26 @@ class SpreadsheetGuiCases(unittest.TestCase):
         FreeCADGui.updateGui()
 
         view = self.getTableView()
-        view.select("A1", QtCore.QItemSelectionModel.ClearAndSelect.value)
+        view.select("A1", QtCore.QItemSelectionModel.ClearAndSelect)
         view.setCurrentIndex("A1")
         FreeCAD.Gui.runCommand("Std_Copy", 0)
-        view.select("E5", QtCore.QItemSelectionModel.ClearAndSelect.value)
+        view.select("E5", QtCore.QItemSelectionModel.ClearAndSelect)
         view.setCurrentIndex("E5")
         FreeCAD.Gui.runCommand("Std_Paste", 0)
         self.doc.recompute()
         self.assertEqual(self.sheet.get("A1"), self.sheet.get("E5"))
+
+    def testSelectAcceptsEnumsAndIntegers(self):
+        view = self.openTableView()
+        flag = QtCore.QItemSelectionModel.SelectionFlag
+
+        view.select("A1", "B2", flag.ClearAndSelect | flag.Current)
+        self.assertCountEqual(view.selectedCells(), ["A1", "A2", "B1", "B2"])
+
+        view.select("C3", flag.ClearAndSelect.value)
+        self.assertEqual(view.selectedCells(), ["C3"])
+
+    def testSelectRejectsInvalidFlags(self):
+        view = self.openTableView()
+        with self.assertRaises(TypeError):
+            view.select("A1", "ClearAndSelect")
