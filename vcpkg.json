@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "freecad",
+  "version-string": "0",
+  "description": "Dependencies for the minimal headless FreeCAD build",
+  "builtin-baseline": "66627352a6f9913c1e29d5776c1df82d8730e824",
+  "dependencies": [
+    "boost-bimap",
+    "boost-convert",
+    "boost-date-time",
+    "boost-dynamic-bitset",
+    "boost-format",
+    "boost-geometry",
+    "boost-graph",
+    {
+      "name": "boost-iostreams",
+      "default-features": false
+    },
+    "boost-math",
+    "boost-multi-index",
+    "boost-polygon",
+    "boost-program-options",
+    "boost-random",
+    "boost-regex",
+    "boost-scope-exit",
+    "boost-signals2",
+    "boost-thread",
+    "boost-uuid",
+    "eigen3",
+    "icu",
+    "nlohmann-json",
+    {
+      "name": "opencascade",
+      "default-features": false,
+      "features": [
+        "rapidjson"
+      ]
+    },
+    "python3",
+    {
+      "name": "qtbase",
+      "default-features": false,
+      "features": [
+        "concurrent",
+        "network",
+        "thread",
+        "zstd"
+      ]
+    },
+    {
+      "name": "qttools",
+      "default-features": false
+    },
+    {
+      "name": "xerces-c",
+      "default-features": false
+    },
+    "yaml-cpp",
+    "zlib"
+  ]
+}
