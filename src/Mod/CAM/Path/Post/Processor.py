@@ -88,10 +88,22 @@ def trim_trailing_zeros(value: str) -> str:
     return value
 
 
+def _clean_line_breaks(string: str) -> str:
+    """Put a comment's text on one line: each line break becomes one space.
+
+    Text after a line break would be written as its own line of G-code, and
+    the machine would run it. Text without line breaks is returned unchanged.
+    """
+    if "\n" not in string and "\r" not in string:
+        return string
+    # \r\n first, so that it gives one space and not two
+    return string.replace("\r\n", " ").replace("\r", " ").replace("\n", " ").strip()
+
+
 def _sanitize_comment(string) -> str:
     """shared sanitizer"""
     # extra () could be confusing
-    return string.replace("(", "[").replace(")", "]")
+    return _clean_line_breaks(string).replace("(", "[").replace(")", "]")
 
 
 class _HeaderBuilder:
@@ -4151,6 +4163,9 @@ class PostProcessor:
             if command.Name.startswith("(") and command.Name.endswith(")")
             else command.Name[1:]
         )
+
+        # For every comment symbol: a line break would end the comment early
+        comment_text = _clean_line_breaks(comment_text)
 
         # Sanitize nested parentheses when using parenthesis comment symbol
         # Note: Path.Command truncates at first ) after opening (, so (text (nested)) becomes (text nested))
