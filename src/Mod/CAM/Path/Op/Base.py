@@ -91,7 +91,7 @@ def deprecationNotice(subject, replacement, stage=DeprecationStage.Warning):
 FeatureTool = 0x0001  # ToolController
 FeatureDepths = 0x0002  # FinalDepth, StartDepth
 FeatureHeights = 0x0004  # ClearanceHeight, SafeHeight
-FeatureStartPoint = 0x0008  # StartPoint
+FeatureSorting = 0x0008  # Sorting
 FeatureFinishDepth = 0x0010  # FinishDepth
 FeatureStepDown = 0x0020  # StepDown
 FeatureNoFinalDepth = 0x0040  # edit or not edit FinalDepth
@@ -178,7 +178,7 @@ class ObjectOp:
         FeatureTool          ... Use of a ToolController
         FeatureDepths        ... Depths, for start, final
         FeatureHeights       ... Heights, safe and clearance
-        FeatureStartPoint    ... Supports setting a start point
+        FeatureSorting       ... Supports sorting
         FeatureFinishDepth   ... Operation supports a finish depth
         FeatureStepDown      ... Support for step down
         FeatureNoFinalDepth  ... Disable support for final depth modifications
@@ -274,6 +274,51 @@ class ObjectOp:
             "Linking",
             QT_TRANSLATE_NOOP("App::Property", "Distance for collision detection"),
         )
+
+    def addSorting(self, obj):
+        if not hasattr(obj, "SortingMode"):
+            obj.addProperty(
+                "App::PropertyEnumeration",
+                "SortingMode",
+                "Sorting",
+                QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "Order processing of the shapes"
+                    "\nAutomatic: uses nearest neighbour algorithm to sort shapes"
+                    "\nManual: uses order of shapes selection",
+                ),
+            )
+            obj.SortingMode = ("Automatic", "Manual")
+        if not hasattr(obj, "StartPoint"):
+            obj.addProperty(
+                "App::PropertyVectorDistance",
+                "StartPoint",
+                "Sorting",
+                QT_TRANSLATE_NOOP(
+                    "App::Property", "The start point of this path and for automatic sorting"
+                ),
+            )
+        if not hasattr(obj, "UseStartPoint"):
+            obj.addProperty(
+                "App::PropertyBool",
+                "UseStartPoint",
+                "Sorting",
+                QT_TRANSLATE_NOOP("App::Property", "Make True, if specifying a Start Point"),
+            )
+        if not hasattr(obj, "EndPoint"):
+            obj.addProperty(
+                "App::PropertyVectorDistance",
+                "EndPoint",
+                "Sorting",
+                QT_TRANSLATE_NOOP("App::Property", "End point for automatic sorting"),
+            )
+        if not hasattr(obj, "UseEndPoint"):
+            obj.addProperty(
+                "App::PropertyBool",
+                "UseEndPoint",
+                "Sorting",
+                QT_TRANSLATE_NOOP("App::Property", "Enable to use end point for automatic sorting"),
+            )
 
     def __init__(self, obj, name, parentJob=None):
         Path.Log.track()
@@ -419,19 +464,8 @@ class ObjectOp:
                 QT_TRANSLATE_NOOP("App::Property", "Rapid Safety Height between locations."),
             )
 
-        if FeatureStartPoint & features:
-            obj.addProperty(
-                "App::PropertyVectorDistance",
-                "StartPoint",
-                "Start Point",
-                QT_TRANSLATE_NOOP("App::Property", "The start point of this path"),
-            )
-            obj.addProperty(
-                "App::PropertyBool",
-                "UseStartPoint",
-                "Start Point",
-                QT_TRANSLATE_NOOP("App::Property", "Make True, if specifying a Start Point"),
-            )
+        if FeatureSorting & features:
+            self.addSorting(obj)
 
         if FeatureDiameters & features:
             obj.addProperty(
@@ -708,6 +742,18 @@ class ObjectOp:
             obj.CollisionAvoidanceStrategy = "Clearance Height"
             self.applyExpression(obj, "CollisionClearance", "OpToolDiameter")
 
+        if FeatureSorting & features and (
+            not hasattr(obj, "StartPoint")
+            or not hasattr(obj, "UseStartPoint")
+            or not hasattr(obj, "EndPoint")
+            or not hasattr(obj, "UseEndPoint")
+            or not hasattr(obj, "SortingMode")
+        ):
+            self.addSorting(obj)
+            for prop in ("SortingMode", "StartPoint", "UseStartPoint", "EndPoint", "UseEndPoint"):
+                if obj.getGroupOfProperty(prop) != "Sorting":
+                    obj.setGroupOfProperty(prop, "Sorting")
+
         self._migrateWorkplane(obj)
 
         self.setEditorModes(obj, features)
@@ -729,13 +775,13 @@ class ObjectOp:
 
     def opFeatures(self, obj):
         """opFeatures(obj) ... returns the OR'ed list of features used and supported by the operation.
-        The default implementation returns "FeatureTool | FeatureDepths | FeatureHeights | FeatureStartPoint"
+        The default implementation returns "FeatureTool | FeatureDepths | FeatureHeights | FeatureSorting"
         Should be overwritten by subclasses."""
         return (
             FeatureTool
             | FeatureDepths
             | FeatureHeights
-            | FeatureStartPoint
+            | FeatureSorting
             | FeatureBaseGeometry
             | FeatureFinishDepth
             | FeatureCoolant
@@ -949,9 +995,6 @@ class ObjectOp:
             obj.MaxDiameter = "0 mm"
             if job.Stock:
                 obj.MaxDiameter = job.Stock.Shape.BoundBox.XLength
-
-        if FeatureStartPoint & features:
-            obj.UseStartPoint = False
 
         if FeatureLinking & features:
             obj.CollisionAvoidanceStrategy = job.SetupSheet.CollisionAvoidanceStrategy

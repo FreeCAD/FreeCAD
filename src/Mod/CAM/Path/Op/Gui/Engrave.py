@@ -126,9 +126,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         self.form.cutPattern.setToolTip(
             translate("App::Property", self.obj.getDocumentationOfProperty("CutPattern"))
         )
-        self.form.sorting.setToolTip(
-            translate("App::Property", self.obj.getDocumentationOfProperty("SortingMode"))
-        )
         self.form.startVertex.setToolTip(
             translate("App::Property", self.obj.getDocumentationOfProperty("StartVertex"))
         )
@@ -143,7 +140,7 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         """getForm() ... returns UI"""
         form = FreeCADGui.PySideUic.loadUi(":/panels/PageOpEngraveEdit.ui")
 
-        comboToPropertyMap = [("cutPattern", "CutPattern"), ("sorting", "SortingMode")]
+        comboToPropertyMap = [("cutPattern", "CutPattern")]
         enumTups = PathEngrave.ObjectEngrave.engraveOpPropertyEnumerations(dataType="raw")
         self.populateCombobox(form, enumTups, comboToPropertyMap)
 
@@ -153,8 +150,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         """getFields(obj) ... transfers values from UI to obj's properties"""
         if obj.CutPattern != str(self.form.cutPattern.currentData()):
             obj.CutPattern = str(self.form.cutPattern.currentData())
-        if obj.SortingMode != str(self.form.sorting.currentData()):
-            obj.SortingMode = str(self.form.sorting.currentData())
         if obj.StartVertex != self.form.startVertex.value():
             obj.StartVertex = self.form.startVertex.value()
         if obj.Reverse != self.form.chkReverse.isChecked():
@@ -166,7 +161,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         """setFields(obj) ... transfers obj's property values to UI"""
         self.form.startVertex.setValue(obj.StartVertex)
         self.selectInComboBox(obj.CutPattern, self.form.cutPattern)
-        self.selectInComboBox(obj.SortingMode, self.form.sorting)
         self.form.chkReverse.setChecked(obj.Reverse)
         self.form.chkApproximation.setChecked(obj.Approximation)
 
@@ -175,7 +169,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         signals = []
         signals.append(self.form.startVertex.editingFinished)
         signals.append(self.form.cutPattern.currentIndexChanged)
-        signals.append(self.form.sorting.currentIndexChanged)
         signals.append(self.form.chkReverse.checkStateChanged)
         signals.append(self.form.chkApproximation.checkStateChanged)
         return signals

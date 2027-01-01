@@ -414,6 +414,7 @@ class TaskPanelPage:
         Do not overwrite, implement initPage(obj) instead."""
         self.obj = obj
         self.job = PathUtils.findParentJob(obj)
+        self.features = features
         self.form = self.getForm()
         self.setToolTips(obj)
         self.setToolControllerMinWidth(self.form)
@@ -421,7 +422,6 @@ class TaskPanelPage:
         self.setClean()
         self.setTitle("-")
         self.setIcon(None)
-        self.features = features
         self.isdirty = False
         self.parent = None
         self.panelTitle = "Operation"
@@ -815,10 +815,20 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
         self.modifyPanel(panel)
         return panel
 
+    def initPage(self, obj):
+        if self.supportsSorting():
+            for mode in ("Automatic", "Manual"):
+                self.form.sortingMode.addItem(translate("CAM_Operation", mode), mode)
+
     def modifyPanel(self, panel):
         """modifyPanel(self, panel) ...
         Helper method to modify the current form immediately after
         it is loaded."""
+
+        if not self.supportsSorting():
+            panel.label_sortingMode.hide()
+            panel.sortingMode.hide()
+
         # Determine if Job operations are available with Base Geometry
         ops = PathUtils.getOperations(self.job)
         availableOps = []
@@ -851,9 +861,15 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
         return translate("PathOp", "Base Geometry")
 
     def getFields(self, obj):
-        pass
+        if self.supportsSorting():
+            mode = self.form.sortingMode.currentData()
+            if mode and obj.SortingMode != mode:
+                obj.SortingMode = mode
 
     def setFields(self, obj):
+        if self.supportsSorting():
+            self.selectInComboBox(obj.SortingMode, self.form.sortingMode)
+
         self.form.baseList.blockSignals(True)
         self.form.baseList.clear()
         for base in self.obj.Base:
@@ -865,6 +881,12 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
         self.form.baseList.blockSignals(False)
         self.resizeBaseList()
 
+    def getSignalsForUpdate(self, obj):
+        signals = []
+        if self.supportsSorting():
+            signals.append(self.form.sortingMode.currentIndexChanged)
+        return signals
+
     def itemActivated(self):
         FreeCADGui.Selection.clearSelection()
         for item in self.form.baseList.selectedItems():
@@ -875,6 +897,9 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
             else:
                 FreeCADGui.Selection.addSelection(obj)
         # FreeCADGui.updateGui()
+
+    def supportsSorting(self):
+        return self.features & PathOp.FeatureSorting
 
     def supportsVertexes(self):
         return self.features & PathOp.FeatureBaseVertexes

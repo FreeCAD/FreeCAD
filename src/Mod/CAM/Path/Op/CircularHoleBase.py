@@ -70,6 +70,7 @@ class ObjectOp(PathOp.ObjectOp):
             | self.circularHoleFeatures(obj)
             | PathOp.FeatureCoolant
             | PathOp.FeatureLinking
+            | PathOp.FeatureSorting
         )
 
     def circularHoleFeatures(self, obj):
@@ -85,40 +86,6 @@ class ObjectOp(PathOp.ObjectOp):
             "Disabled",
             "Base",
             QT_TRANSLATE_NOOP("App::Property", "List of disabled features"),
-        )
-        # Handle SortingMode property with migration support
-        obj.addProperty(
-            "App::PropertyEnumeration",
-            "SortingMode",
-            "Sorting",
-            QT_TRANSLATE_NOOP("App::Property", "Manual or Automatic mode sorting of holes"),
-        )
-        obj.SortingMode = ("Automatic", "Manual")  # Set available options
-        obj.SortingMode = "Automatic"  # Set default value
-
-        obj.addProperty(
-            "App::PropertyVectorDistance",
-            "StartPoint",
-            "Sorting",
-            QT_TRANSLATE_NOOP(
-                "App::Property", "Start point for automatic sorting (x,y used, z ignored)"
-            ),
-        )
-
-        obj.addProperty(
-            "App::PropertyBool",
-            "UseEndPoint",
-            "Sorting",
-            QT_TRANSLATE_NOOP("App::Property", "Enable to use end point for automatic sorting"),
-        )
-
-        obj.addProperty(
-            "App::PropertyVectorDistance",
-            "EndPoint",
-            "Sorting",
-            QT_TRANSLATE_NOOP(
-                "App::Property", "End point for automatic sorting (x,y used, z ignored)"
-            ),
         )
 
         self.initCircularHoleOperation(obj)
@@ -259,7 +226,7 @@ class ObjectOp(PathOp.ObjectOp):
             if obj.SortingMode == "Automatic":
                 # Use the c++ implementation of the TSP sorting algorithm for better performance
                 start = self.startPoint(obj)
-                startPoint = [start.x, start.y]
+                startPoint = [start.x, start.y] if obj.UseStartPoint else None
                 end = self.toFrame(obj.EndPoint)
                 endPoint = [end.x, end.y] if obj.UseEndPoint else None
                 holes = PathUtils.sort_locations_tsp(
@@ -300,49 +267,3 @@ class ObjectOp(PathOp.ObjectOp):
             )
         obj.Base = features
         obj.Disabled = []
-
-    def onDocumentRestored(self, obj):
-        super().onDocumentRestored(obj)
-        # Migration logic for SortingMode
-        if not hasattr(obj, "SortingMode"):
-            obj.addProperty(
-                "App::PropertyEnumeration",
-                "SortingMode",
-                "Sorting",
-                QT_TRANSLATE_NOOP("App::Property", "Manual or Automatic mode sorting of holes"),
-            )
-            obj.SortingMode = ("Automatic", "Manual")
-            obj.SortingMode = "Automatic"
-
-        # Migration logic for StartPoint
-        if not hasattr(obj, "StartPoint"):
-            obj.addProperty(
-                "App::PropertyVectorDistance",
-                "StartPoint",
-                "Sorting",
-                QT_TRANSLATE_NOOP(
-                    "App::Property",
-                    "Start point for automatic sorting (x,y used, z ignored)",
-                ),
-            )
-
-        # Migration logic for UseEndPoint
-        if not hasattr(obj, "UseEndPoint"):
-            obj.addProperty(
-                "App::PropertyBool",
-                "UseEndPoint",
-                "Sorting",
-                QT_TRANSLATE_NOOP("App::Property", "Enable to use end point for automatic sorting"),
-            )
-
-        # Migration logic for EndPoint
-        if not hasattr(obj, "EndPoint"):
-            obj.addProperty(
-                "App::PropertyVectorDistance",
-                "EndPoint",
-                "Sorting",
-                QT_TRANSLATE_NOOP(
-                    "App::Property",
-                    "End point for automatic sorting (x,y used, z ignored)",
-                ),
-            )

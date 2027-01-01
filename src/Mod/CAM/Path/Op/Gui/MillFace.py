@@ -54,7 +54,6 @@ class TaskPanelOpPage(PathPocketBaseGui.TaskPanelOpPage):
             ("clearingPattern", "ClearingPattern"),
             ("boundaryShape", "BoundaryShape"),
             ("startAt", "StartAt"),
-            ("sorting", "SortingMode"),
             ("handleMultipleFeatures", "HandleMultipleFeatures"),
         ]
 

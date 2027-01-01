@@ -61,7 +61,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         tuples.append(("cutSide", "Side"))
         tuples.append(("direction", "Direction"))
         tuples.append(("startAt", "StartAt"))
-        tuples.append(("sorting", "SortingMode"))
         tuples.append(("handleMultipleFeatures", "HandleMultipleFeatures"))
         tuples.append(("extraOffset", "OffsetExtra"))
         tuples.append(("threshold", "RetractThreshold"))
@@ -95,7 +94,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
             ("cutSide", "Side"),
             ("direction", "Direction"),
             ("startAt", "StartAt"),
-            ("sorting", "SortingMode"),
             ("handleMultipleFeatures", "HandleMultipleFeatures"),
         ]
         enumTups = PathProfile.ObjectProfile.areaOpPropertyEnumerations(dataType="raw")
@@ -117,8 +115,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
             obj.Direction = str(self.form.direction.currentData())
         if obj.StartAt != str(self.form.startAt.currentData()):
             obj.StartAt = str(self.form.startAt.currentData())
-        if obj.SortingMode != str(self.form.sorting.currentData()):
-            obj.SortingMode = str(self.form.sorting.currentData())
         if obj.HandleMultipleFeatures != str(self.form.handleMultipleFeatures.currentData()):
             obj.HandleMultipleFeatures = str(self.form.handleMultipleFeatures.currentData())
 
@@ -153,7 +149,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         self.selectInComboBox(obj.Side, self.form.cutSide)
         self.selectInComboBox(obj.Direction, self.form.direction)
         self.selectInComboBox(obj.StartAt, self.form.startAt)
-        self.selectInComboBox(obj.SortingMode, self.form.sorting)
         self.selectInComboBox(obj.HandleMultipleFeatures, self.form.handleMultipleFeatures)
         self.form.numPasses.setValue(obj.NumPasses)
         self.form.finishingPasses.setValue(obj.FinishingPasses)
@@ -171,7 +166,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         signals.append(self.form.cutSide.currentIndexChanged)
         signals.append(self.form.direction.currentIndexChanged)
         signals.append(self.form.startAt.currentIndexChanged)
-        signals.append(self.form.sorting.currentIndexChanged)
         signals.append(self.form.handleMultipleFeatures.currentIndexChanged)
 
         signals.append(self.form.extraOffset.editingFinished)
@@ -204,7 +198,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
 
         isIndividually = obj.HandleMultipleFeatures == "Individually"
         self.form.useLongestEdge.setEnabled(not obj.UseStartPoint and isIndividually)
-        self.form.sorting.setEnabled(isIndividually)
 
     def registerSignalHandlers(self, obj):
         self.form.setStartPoint.clicked.connect(self.setStartPoint)

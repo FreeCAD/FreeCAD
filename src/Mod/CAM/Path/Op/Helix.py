@@ -595,7 +595,7 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
     # Automatic calculation angle of direction
     def getDirAngle(self, obj, holes, i):
         p1 = FreeCAD.Vector(holes[i]["x"], holes[i]["y"], 0)
-        p2 = Path.Geom.xy(self.startPoint(obj))
+        p2 = Path.Geom.xy(self.startPoint(obj) if obj.UseStartPoint else FreeCAD.Vector())
 
         def neighborHole(step):
             """the next hole along the list, past the other steps of this one"""
