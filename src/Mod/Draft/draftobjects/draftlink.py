@@ -51,6 +51,7 @@ from draftutils.messages import _log
 
 # Delay import of module until first use because it is heavy
 Part = lz.LazyLoader("Part", globals(), "Part")
+DraftUtils = lz.LazyLoader("DraftUtils", globals(), "DraftUtils")
 
 ## \addtogroup draftobjects
 # @{
@@ -205,6 +206,13 @@ class DraftLink(DraftObject):
 
     def buildShape(self, obj, pl, pls):
         """Build the shape of the link object."""
+        fuse = getattr(obj, "Fuse", False)
+        name_polar_instances = (
+            not self.use_link and not fuse and getattr(obj, "ArrayType", None) == "polar"
+        )
+        if name_polar_instances:
+            previous_placements = getattr(obj, "PlacementList", [])
+
         if self.use_link:
             if not getattr(obj, "ExpandArray", False) or obj.Count != len(pls):
                 obj.setPropertyStatus("PlacementList", "-Immutable")
@@ -236,18 +244,19 @@ class DraftLink(DraftObject):
                 place = shape.Placement
                 shape = shape.copy()
                 shape.transformShape(place.Matrix.inverse())
-                base = []
-                for i, pla in enumerate(pls):
-                    vis = getattr(obj, "VisibilityList", [])
-                    if len(vis) > i and not vis[i]:
-                        continue
-
-                    base.append(shape.transformed(pla.toMatrix()))
-
-                if getattr(obj, "Fuse", False) and len(base) > 1:
-                    obj.Shape = base[0].multiFuse(base[1:]).removeSplitter()
+                vis = getattr(obj, "VisibilityList", [])
+                if name_polar_instances:
+                    DraftUtils._setPolarArrayShape(obj, shape, pls, previous_placements, vis)
                 else:
-                    obj.Shape = Part.makeCompound(base)
+                    base = [
+                        shape.transformed(pla.toMatrix())
+                        for i, pla in enumerate(pls)
+                        if i >= len(vis) or vis[i]
+                    ]
+                    if fuse and len(base) > 1:
+                        obj.Shape = base[0].multiFuse(base[1:]).removeSplitter()
+                    else:
+                        obj.Shape = Part.makeCompound(base)
 
                 if not geo_general.isNull(pl):
                     obj.Placement = pl

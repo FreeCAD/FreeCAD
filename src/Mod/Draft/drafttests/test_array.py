@@ -36,6 +36,7 @@ from tempfile import TemporaryDirectory
 
 import Draft
 import FreeCAD as App
+import Part
 from FreeCAD import Placement, Rotation, Vector
 from drafttests import test_base
 
@@ -75,6 +76,54 @@ class DraftArray(test_base.DraftTestCaseDoc):
 
         self.doc.recompute(None, True, True)
         self.assertEqual(array.Count, array.NumberX)
+
+    def test_polar_array_keeps_external_sketch_edge_after_count_change(self):
+        """Keep the reference as the angle between array copies changes."""
+        source = self.doc.addObject("Sketcher::SketchObject", "Source")
+        source.addGeometry(Part.LineSegment(Vector(12, 3, 0), Vector(23, 7, 0)))
+        self.doc.recompute()
+        array = Draft.make_polar_array(source, number=4, angle=360, use_link=False)
+        self.doc.recompute()
+        dependent = self.doc.addObject("Sketcher::SketchObject", "Dependent")
+        dependent.addExternal(array.Name, "Edge2", False, False)
+        self.doc.recompute()
+        mapped_name = array.resolveSubElement("Edge2")[1]
+        original_center = array.Shape.Edge2.CenterOfMass
+
+        def check_projection(current_array, current_sketch):
+            self.assertEqual(current_array.resolveSubElement(mapped_name)[2], "Edge2")
+            linked_names = [
+                current_array.resolveSubElement(name)[2]
+                for target, names in current_sketch.ExternalGeometry
+                if target == current_array
+                for name in names
+            ]
+            self.assertEqual(linked_names, ["Edge2"])
+            edge = current_sketch.ExternalGeo[-1]
+            midpoint = (edge.StartPoint + edge.EndPoint) * 0.5
+            center = current_array.Shape.Edge2.CenterOfMass
+            self.assertFalse(center.isEqual(original_center, 1e-7))
+            self.assertTrue(midpoint.isEqual(center, 1e-7), (midpoint, center))
+
+        for count in (5, 3, 5):
+            with self.subTest(count=count):
+                array.NumberPolar = count
+                self.doc.recompute()
+                check_projection(array, dependent)
+
+        with TemporaryDirectory() as directory:
+            path = str(Path(directory) / "PolarArray.FCStd")
+            self.doc.saveCopy(path)
+            reopened = App.openDocument(path)
+            try:
+                current_array = reopened.getObject(array.Name)
+                current_sketch = reopened.getObject(dependent.Name)
+                check_projection(current_array, current_sketch)
+                current_array.NumberPolar = 6
+                reopened.recompute()
+                check_projection(current_array, current_sketch)
+            finally:
+                App.closeDocument(reopened.Name)
 
     def test_link_array_synced_elements_are_clean_after_recompute(self):
         """Keep expanded link elements synchronized without re-touching them."""
