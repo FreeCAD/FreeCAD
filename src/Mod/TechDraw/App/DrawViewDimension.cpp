@@ -25,6 +25,7 @@
 
 #include <limits>
 #include <sstream>
+#include <algorithm>
 
 #include <QLocale>
 #include <QRegularExpression>
@@ -247,6 +248,14 @@ DrawViewDimension::DrawViewDimension()
 
     ADD_PROPERTY_TYPE(ShowUnits, (Preferences::showUnits()), "Format", App::Prop_None,
                                           "Show or hide the units.");
+    ADD_PROPERTY_TYPE(UnitSystemOverride, (UNIT_OVERRIDE_NONE), "Format", App::Prop_None,
+                                          "Unit system to use for this dimension instead of the global setting");
+    std::vector<std::string> unitSystemNames { "None" };
+    const std::vector<std::string>& unitsApiNames = Base::UnitsApi::getDefaultDescriptions();
+    std::for_each(unitsApiNames.cbegin(), unitsApiNames.cend(), [&unitSystemNames](const std::string& name) {
+        unitSystemNames.push_back(name);
+    });
+    UnitSystemOverride.setEnums(unitSystemNames);
     measurement = new Measure::Measurement();
     // TODO: should have better initial datumLabel position than (0, 0) in the DVP?? something
     // closer to the object being measured?
@@ -407,6 +416,12 @@ void DrawViewDimension::onChanged(const App::Property* prop)
             FormatSpecOverTolerance.setValue(FormatSpecUnderTolerance.getValue());
         }
     }
+    else if (prop == &UnitSystemOverride) {
+        if (UnitSystemOverride.getValue() != UNIT_OVERRIDE_NONE) {
+            ShowUnits.setValue(true);
+        }
+    }
+
 
     DrawView::onChanged(prop);
 }
@@ -2173,6 +2188,16 @@ bool DrawViewDimension::hasOverUnderTolerance() const
 bool DrawViewDimension::showUnits() const
 {
     return ShowUnits.getValue();
+}
+
+long DrawViewDimension::getUnitSystemOverride() const
+{
+    return UnitSystemOverride.getValue();
+}
+
+const char* DrawViewDimension::getUnitSystemOverrideDescription() const
+{
+    return UnitSystemOverride.getValueAsString();
 }
 
 bool DrawViewDimension::useDecimals() const

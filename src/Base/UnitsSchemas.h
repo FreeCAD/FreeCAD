@@ -50,11 +50,13 @@ public:
     /** Get a schema specification*/
     UnitsSchemaSpec spec();  // default, or the first spec
     UnitsSchemaSpec spec(const std::string_view& name);
+    UnitsSchemaSpec specFromDescription(const std::string_view& description);
     UnitsSchemaSpec spec(std::size_t num);
 
     size_t count() const;
     std::vector<std::string> names();
     std::vector<std::string> descriptions();
+    std::vector<std::string> defaultDescriptions();
     std::size_t getDecimals() const;
     std::size_t defFractDenominator() const;
     void setdefFractDenominator(std::size_t size);
