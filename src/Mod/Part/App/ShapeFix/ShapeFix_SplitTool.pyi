@@ -11,8 +11,6 @@ from Part.TopoShapeVertex import TopoShapeVertex
 @export(
     PythonName="Part.ShapeFix.SplitTool",
     Include="ShapeFix_SplitTool.hxx",
-    FatherInclude="Base/PyObjectBase.h",
-    Constructor=True,
     Delete=True,
 )
 class ShapeFix_SplitTool(PyObjectBase):
@@ -23,6 +21,7 @@ class ShapeFix_SplitTool(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     @overload
     def splitEdge(
         self,

@@ -11,10 +11,6 @@ from typing import Final, List, Tuple, Union, overload
 
 @export(
     PythonName="Part.Shape",
-    Include="Mod/Part/App/TopoShape.h",
-    FatherInclude="App/ComplexGeoDataPy.h",
-    FatherNamespace="Data",
-    Constructor=True,
     Hash=True,
 )
 class TopoShape(ComplexGeoData):
@@ -25,6 +21,8 @@ class TopoShape(ComplexGeoData):
     * Edge#, where # is in range(1, number of edges)
     * Face#, where # is in range(1, number of faces)
     """
+
+    def __init__(self) -> None: ...
 
     ShapeType: Final[str] = ""
     """Returns the type of the shape."""

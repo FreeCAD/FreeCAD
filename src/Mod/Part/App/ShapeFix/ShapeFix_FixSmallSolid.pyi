@@ -7,8 +7,6 @@ from Part.TopoShape import TopoShape
 @export(
     PythonName="Part.ShapeFix.FixSmallSolid",
     Include="ShapeFix_FixSmallSolid.hxx",
-    FatherInclude="Mod/Part/App/ShapeFix/ShapeFix_RootPy.h",
-    Constructor=True,
 )
 class ShapeFix_FixSmallSolid(ShapeFix_Root):
     """
@@ -18,6 +16,7 @@ class ShapeFix_FixSmallSolid(ShapeFix_Root):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def setFixMode(self, theMode: int, /) -> None:
         """
         Set working mode for operator:

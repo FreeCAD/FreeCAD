@@ -7,7 +7,6 @@ from typing import Any, overload
 
 
 @export(
-    Constructor=True,
     Delete=True,
     RichCompare=True,
 )
@@ -22,6 +21,8 @@ class Material(PyObjectBase):
     Licence: LGPL
     UserDocu: This is the Material class
     """
+
+    def __init__(self) -> None: ...
 
     def set(self, string: str, /) -> None:
         """

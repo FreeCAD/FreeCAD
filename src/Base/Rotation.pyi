@@ -7,7 +7,6 @@ from Matrix import Matrix
 from typing import Final, List, Sequence, Tuple, overload
 
 @export(
-    Constructor=True,
     Delete=True,
     NumberProtocol=True,
     RichCompare=True,

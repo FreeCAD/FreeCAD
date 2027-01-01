@@ -6,12 +6,7 @@ from Base.Metadata import export
 from Base.Vector import Vector
 from TechDraw.DrawViewPart import DrawViewPart
 
-
-@export(
-    Include="Mod/TechDraw/App/DrawBrokenView.h",
-    Namespace="TechDraw",
-    FatherInclude="Mod/TechDraw/App/DrawViewPartPy.h",
-)
+@export()
 class DrawBrokenView(DrawViewPart):
     """
     Feature for creating and manipulating Technical Drawing broken views

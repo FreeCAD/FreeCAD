@@ -3,12 +3,7 @@
 from Base.Metadata import export
 from DrawView import DrawView
 
-
-@export(
-    Include="Mod/TechDraw/App/DrawLeaderLine.h",
-    Namespace="TechDraw",
-    FatherInclude="Mod/TechDraw/App/DrawViewPy.h",
-)
+@export()
 class DrawLeaderLine(DrawView):
     """
     Feature for adding leaders to Technical Drawings

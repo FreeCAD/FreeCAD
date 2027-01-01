@@ -11,7 +11,6 @@ from Part.TopoShapeFace import TopoShapeFace
 @export(
     PythonName="Part.ShapeFix.Edge",
     Include="ShapeFix_Edge.hxx",
-    Constructor=True,
 )
 @class_declarations("""
 private:
@@ -31,6 +30,7 @@ class ShapeFix_Edge(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     @overload
     def fixRemovePCurve(self, edge: TopoShapeEdge, face: TopoShapeFace, /) -> bool: ...
     @overload

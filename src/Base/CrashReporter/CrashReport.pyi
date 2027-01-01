@@ -11,7 +11,6 @@ from CrashFrame import CrashFrame
     Twin="ParsedCrashReport",
     TwinPointer="ParsedCrashReport",
     Include="Base/CrashReporter/Reader.h",
-    Constructor=False,
     Delete=True,
 )
 @forward_declarations("""

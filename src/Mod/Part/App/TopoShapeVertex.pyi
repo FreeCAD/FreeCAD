@@ -8,10 +8,6 @@ from typing import Final, overload
 
 @export(
     Twin="TopoShape",
-    TwinPointer="TopoShape",
-    FatherInclude="Mod/Part/App/TopoShapePy.h",
-    Include="Mod/Part/App/TopoShape.h",
-    Constructor=True,
     RichCompare=True,
     Hash=True,
 )

@@ -13,10 +13,7 @@ from Part.App.TopoShape import TopoShape
 from CAM.App.Command import Command
 
 @export(
-    Include="Mod/CAM/PathSimulator/AppGL/CAMSim.h",
-    FatherInclude="Base/BaseClassPy.h",
     Namespace="CAMSimulator",
-    Constructor=True,
     Delete=True,
 )
 class CAMSim(BaseClass):
@@ -31,6 +28,7 @@ class CAMSim(BaseClass):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     def BeginSimulation(self, stock: TopoShape, resolution: float) -> None:
         """
         Start a simulation process on a box shape stock with given resolution

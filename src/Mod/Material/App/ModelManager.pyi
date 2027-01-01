@@ -7,7 +7,7 @@ from Model import Model
 from typing import Final, List, Dict
 
 
-@export(Include="Mod/Material/App/ModelManager.h", Namespace="Materials", Constructor=True)
+@export(Namespace="Materials")
 class ModelManager(BaseClass):
     """
     Material model descriptions.
@@ -15,6 +15,8 @@ class ModelManager(BaseClass):
     Author: DavidCarter (dcarter@davidcarter.ca)
     Licence: LGPL
     """
+
+    def __init__(self) -> None: ...
 
     ModelLibraries: Final[List] = ...
     """List of model libraries."""

@@ -7,7 +7,6 @@ from Part.TopoShapeWire import TopoShapeWire
 @export(
     PythonName="Part.ShapeFix.WireVertex",
     Include="ShapeFix_WireVertex.hxx",
-    Constructor=True,
     Delete=True,
 )
 class ShapeFix_WireVertex(PyObjectBase):
@@ -18,6 +17,7 @@ class ShapeFix_WireVertex(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def init(self, wire: TopoShapeWire, precision: float, /) -> None:
         """
         Loads the wire, ininializes internal analyzer with the given precision

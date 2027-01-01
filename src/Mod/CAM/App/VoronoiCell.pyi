@@ -7,9 +7,7 @@ from Base.BaseClass import BaseClass
 from Base.Metadata import constmethod, export
 
 @export(
-    Include="Mod/CAM/App/VoronoiCell.h",
     Namespace="Path",
-    Constructor=True,
     RichCompare=True,
     Delete=True,
 )
@@ -21,6 +19,7 @@ class VoronoiCell(BaseClass):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     @constmethod
     def containsPoint(self) -> Any:
         """Returns true if the cell contains a point site"""
