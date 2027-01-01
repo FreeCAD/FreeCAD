@@ -389,6 +389,60 @@ class TestArchCoveringGui(TestArchBaseGui.TestArchBaseGui):
             if os.path.exists(tmp_path):
                 os.remove(tmp_path)
 
+    def test_custom_stagger_texture_continues_across_rows(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import Part
+        from pivy import coin
+        from PySide import QtGui
+
+        feature = self.document.addObject("Part::Feature", "TextureTestPlane")
+        feature.Shape = Part.makePlane(4000, 3300)
+        self.document.recompute()
+        covering = Arch.makeCovering((feature, ["Face1"]))
+        covering.FinishMode = "Monolithic"
+        covering.TileLength = 895.0
+        covering.TileWidth = 145.0
+        covering.JointWidth = 3.175
+        covering.StaggerType = "Custom"
+        covering.StaggerCustom = 273.05
+        covering.TileAlignment = "Bottom Left"
+        pitch_v = 148.175
+        covering.AlignmentOffset = App.Vector(0, 2 * pitch_v, 0)
+        self.document.recompute()
+
+        image_width = 64
+        image = QtGui.QImage(image_width, 1, QtGui.QImage.Format_RGBA8888)
+        image.fill(QtGui.QColor("black"))
+        image.setPixelColor(0, 0, QtGui.QColor("white"))
+        with TemporaryDirectory() as directory:
+            filename = str(Path(directory) / "tile.png")
+            self.assertTrue(image.save(filename))
+            covering.TextureImage = filename
+
+            proxy = covering.ViewObject.Proxy
+            proxy.updateTexture(covering)
+            flat_root = proxy._find_flat_root(covering.ViewObject)
+            nodes = {type(node): node for node in flat_root.getChildren()}
+            texture = nodes[coin.SoTexture2]
+            self.assertEqual(texture.wrapT.getValue(), coin.SoTexture2.CLAMP)
+
+            # Coin's ASCII representation contains dimensions and one RGBA value per pixel.
+            values = texture.image.get().getString().split()
+            width, height, components = map(int, values[:3])
+            self.assertEqual((width, components), (image_width, 4))
+            pixels = [int(value, 0) for value in values[3:]]
+            dir_v = nodes[coin.SoTextureCoordinatePlane].directionT.getValue().getValue()
+            offset_v = nodes[coin.SoTexture2Transform].translation.getValue()[1]
+
+            for row in (-2, -1, 0, 7, 8, 9, 16, 17, 19):
+                y = (row + 2) * pitch_v + 145.0 / 2
+                image_row = int((dir_v[1] * y + offset_v) * height)
+                self.assertEqual(image_row, row + 2)
+                column = round(row * 273.05 / 898.175 * width) % width
+                self.assertEqual(pixels[image_row * width + column], 0xFFFFFFFF)
+
     def test_edit_mode_accept(self):
         """Verify that accepting in edit mode writes panel values back to the covering."""
         self.printTestMessage("edit mode accept...")

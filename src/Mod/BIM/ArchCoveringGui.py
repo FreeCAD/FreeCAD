@@ -20,6 +20,9 @@
 ################################################################################
 
 import os
+from collections import OrderedDict
+from math import floor, isclose
+
 import FreeCAD
 import Arch
 import ArchCovering
@@ -48,11 +51,9 @@ if FreeCAD.GuiUp:
         DEFAULT_ROTATION_STEP = 15.0
         DEFAULT_TEXTURE_PERIOD = 1000.0
         BUTTON_ICON_SIZE = 16
-        # Static cache to store loaded images (path -> SbImage).
-        # This prevents reloading the same file from disk for every object.
-        # No eviction: entries accumulate for the session lifetime. Acceptable for typical
-        # use (a handful of texture files), but will grow if many distinct files are loaded.
-        _texture_cache = {}
+        MAX_TEXTURE_ATLAS_SIZE = 2048
+        MAX_TEXTURE_CACHE_SIZE = 8
+        _texture_cache = OrderedDict()
 
         def __init__(self, vobj):
             super().__init__(vobj)
@@ -211,13 +212,26 @@ if FreeCAD.GuiUp:
             if not obj.TextureImage or not os.path.exists(obj.TextureImage):
                 return
 
-            mapping = self._compute_texture_mapping(obj)
-            if not mapping:
+            frame = ArchCovering.build_tiling_frame(obj)
+            if frame is None:
                 return
 
-            cycle, shift_per_row = self._resolve_stagger(obj)
+            dir_u, dir_v, s_offset, t_offset = self._compute_texture_mapping(obj, frame)
+            rows, shift_per_row, first_row = self._texture_stagger(
+                obj, frame[0].BoundBox, dir_v, t_offset
+            )
+            if first_row is not None:
+                t_offset += first_row
             self._attach_texture_nodes(
-                target_node, obj.TextureImage, cycle, shift_per_row, *mapping
+                target_node,
+                obj.TextureImage,
+                rows,
+                shift_per_row,
+                dir_u,
+                dir_v.multiply(1.0 / rows),
+                s_offset,
+                t_offset / rows,
+                first_row,
             )
 
         def _find_flat_root(self, vobj):
@@ -264,7 +278,16 @@ if FreeCAD.GuiUp:
             return bool(found_indices)
 
         def _attach_texture_nodes(
-            self, target_node, image_path, cycle, shift_per_row, dir_u, dir_v, s_offset, t_offset
+            self,
+            target_node,
+            image_path,
+            rows,
+            shift_per_row,
+            dir_u,
+            dir_v,
+            s_offset,
+            t_offset,
+            first_row,
         ):
             """Build and insert the SoTexture2 / SoTextureCoordinatePlane / SoTexture2Transform
             triple that applies the texture image to ``target_node``.
@@ -272,9 +295,11 @@ if FreeCAD.GuiUp:
             import pivy.coin as coin
 
             texture_node = coin.SoTexture2()
-            img = self._get_cached_image(image_path, cycle, shift_per_row)
+            img = self._get_cached_image(image_path, rows, shift_per_row, first_row)
             if img:
                 texture_node.image = img
+                if first_row is not None:
+                    texture_node.wrapT = coin.SoTexture2.CLAMP
             else:
                 texture_node.filename = image_path
 
@@ -293,60 +318,80 @@ if FreeCAD.GuiUp:
             target_node.insertChild(texcoords, 0)
             target_node.insertChild(textrans, 0)
 
-        def _resolve_stagger(self, obj):
-            """Return ``(cycle, shift_per_row)`` for the object's current stagger settings.
-
-            ``shift_per_row`` is expressed as a fraction of the U period (tile length + joint).
-            Delegates to ``ArchTessellation.resolve_stagger`` for the cycle and mm offset, then
-            converts the offset to a fraction for texture image pre-baking.
-            """
+        def _texture_stagger(self, obj, bbox, dir_v, t_offset):
+            """Return the image row count, U shift fraction, and first row of a finite atlas."""
             period_u = obj.TileLength.Value + obj.JointWidth.Value
-            cycle, offset_u = ArchTessellation.resolve_stagger(
+            if period_u <= 0:
+                return 1, 0.0, None
+
+            cycle, offset = ArchTessellation.resolve_stagger(
                 obj.StaggerType, obj.StaggerCustom.Value, obj.TileLength.Value, obj.JointWidth.Value
             )
-            shift_per_row = (offset_u / period_u) if period_u > 0 else 0.0
-            return (cycle, shift_per_row)
+            if obj.StaggerType == "Custom":
+                shift_per_row = (obj.StaggerCustom.Value / period_u) % 1.0
+                if shift_per_row == 0.0:
+                    return 1, 0.0, None
 
-        def _get_cached_image(self, file_path, cycle, shift_per_row):
-            """Return an SoSFImage for ``file_path``, optionally pre-composed to bake a stagger
-            pattern of ``cycle`` rows each shifted by ``shift_per_row`` of the image width.
+                # A short cycle that closes to floating-point precision can use a repeating image.
+                turns = cycle * shift_per_row
+                if cycle > 1 and isclose(turns, round(turns), rel_tol=0, abs_tol=1e-12):
+                    return cycle, shift_per_row, None
 
-            Cache entries are keyed by (path, cycle, rounded shift) so different coverings sharing a
-            texture file and bond pattern share the baked image, while dimension edits that change
-            the derived shift fraction produce a fresh entry.
-            """
-            cache_key = (file_path, cycle, round(shift_per_row, 4))
-            cached = _ViewProviderCovering._texture_cache.get(cache_key)
+                # Bounds are in world coordinates, as is the texture projection. Keep the
+                # signed row indices so the atlas starts at the same grid phase as the tiles.
+                row_coordinates = [bbox.getPoint(i).dot(dir_v) - t_offset for i in range(8)]
+                first_row = floor(min(row_coordinates))
+                rows = floor(max(row_coordinates)) - first_row + 1
+                if rows <= self.MAX_TEXTURE_ATLAS_SIZE:
+                    return rows, shift_per_row, first_row
+
+                # Keep the periodic approximation when the projected span exceeds the atlas
+                # height even at one pixel per row.
+
+            return cycle, offset / period_u, None
+
+        def _get_cached_image(self, file_path, rows, shift_per_row, first_row):
+            """Return a Coin image for a repeated bond or a finite range of custom rows."""
+            shift_key = round(shift_per_row, 4) if first_row is None else shift_per_row
+            cache_key = (file_path, rows, shift_key, first_row)
+            cache = self._texture_cache
+            cached = cache.get(cache_key)
             if cached is not None:
+                cache.move_to_end(cache_key)
                 return cached
 
             qimage = QtGui.QImage(file_path)
             if qimage.isNull():
                 return None
-            if cycle > 1 and shift_per_row > 0:
-                qimage = self._compose_staggered_qimage(qimage, cycle, shift_per_row)
+            if first_row is not None:
+                # Reducing image resolution keeps the physical pitch defined by the projection.
+                width = min(qimage.width(), self.MAX_TEXTURE_ATLAS_SIZE)
+                height = min(qimage.height(), self.MAX_TEXTURE_ATLAS_SIZE // rows)
+                qimage = qimage.scaled(width, height, mode=QtCore.Qt.SmoothTransformation)
+                qimage = qimage.convertToFormat(QtGui.QImage.Format_RGBA8888)
+                qimage = self._compose_staggered_qimage(qimage, rows, shift_per_row, first_row)
+            elif rows > 1 and shift_per_row > 0:
+                qimage = self._compose_staggered_qimage(qimage, rows, shift_per_row)
 
             img = self._qimage_to_sosfimage(qimage)
             if img is not None:
-                _ViewProviderCovering._texture_cache[cache_key] = img
+                cache[cache_key] = img
+                if len(cache) > self.MAX_TEXTURE_CACHE_SIZE:
+                    cache.popitem(last=False)
             return img
 
         @staticmethod
-        def _compose_staggered_qimage(src, cycle, shift_per_row):
-            """Stack ``cycle`` copies of ``src`` vertically, shifting each by ``k * shift_per_row``
-            of the width (with horizontal wrap-around). The result is tileable in both axes and,
-            when projected with ``period_v = cycle * (tile_width + joint)``, reproduces the
-            geometric bond pattern.
-            """
+        def _compose_staggered_qimage(src, rows, shift_per_row, first_row=0):
+            """Stack image rows and shift each by its grid phase, wrapping horizontally."""
             width = src.width()
             height = src.height()
-            composed = QtGui.QImage(width, height * cycle, src.format())
+            composed = QtGui.QImage(width, height * rows, src.format())
             composed.fill(QtCore.Qt.transparent)
 
             painter = QtGui.QPainter(composed)
             try:
-                for k in range(cycle):
-                    shift_px = int(round(k * shift_per_row * width)) % width
+                for k in range(rows):
+                    shift_px = int(round((first_row + k) * shift_per_row * width)) % width
                     y = k * height
                     painter.drawImage(shift_px, y, src)
                     if shift_px > 0:
@@ -368,6 +413,11 @@ if FreeCAD.GuiUp:
             height = qimage.height()
             if width == 0 or height == 0:
                 return None
+
+            if qimage.format() == QtGui.QImage.Format_RGBA8888:
+                img = coin.SoSFImage()
+                img.setValue(coin.SbVec2s(width, height), 4, bytes(qimage.constBits()))
+                return img
 
             buffer_size = qimage.sizeInBytes()
             components = int(buffer_size / (width * height))
@@ -392,7 +442,7 @@ if FreeCAD.GuiUp:
             img.setValue(size, components, bytes(buf))
             return img
 
-        def _compute_texture_mapping(self, obj):
+        def _compute_texture_mapping(self, obj, frame=None):
             """
             Calculates the projection vectors and origin offset that align a texture image with
             the physical tile grid.
@@ -401,13 +451,16 @@ if FreeCAD.GuiUp:
             ----------
             obj : App::FeaturePython
                 The Covering object containing dimensional, alignment, and placement data.
+            frame : tuple or None
+                An already resolved tiling frame, when available.
 
             Returns
             -------
             tuple or None
                 A tuple containing (dir_u, dir_v, s_offset, t_offset) where dir_* are normalized
                 FreeCAD.Vectors and *_offset are floats representing the normalized texture
-                coordinate shift. Returns None if the geometry basis cannot be resolved.
+                coordinate shift for a single image row. Returns None if the geometry basis cannot
+                be resolved.
 
             Notes
             -----
@@ -420,7 +473,8 @@ if FreeCAD.GuiUp:
             """
             # Use the same tiling face, frame, and grid origin as execute(), so that the texture
             # projection stays aligned with the physical tile grid.
-            frame = ArchCovering.build_tiling_frame(obj)
+            if frame is None:
+                frame = ArchCovering.build_tiling_frame(obj)
             if frame is None:
                 return None
             _, u_vec, v_vec, normal, origin = frame
@@ -434,12 +488,9 @@ if FreeCAD.GuiUp:
             scale_u = obj.TextureScale.x if obj.TextureScale.x != 0 else 1.0
             scale_v = obj.TextureScale.y if obj.TextureScale.y != 0 else 1.0
 
-            # Period = tile + joint, so the texture repeats in sync with the tile grid. For
-            # non-stacked bonds the baked texture spans ``cycle`` rows, so period_v is stretched
-            # accordingly to keep one texture repeat aligned with one full stagger cycle.
-            cycle, _ = self._resolve_stagger(obj)
+            # Period = tile + joint, so the texture repeats in sync with the tile grid.
             period_u = (obj.TileLength.Value + joint_width) * scale_u
-            period_v = (obj.TileWidth.Value + joint_width) * scale_v * cycle
+            period_v = (obj.TileWidth.Value + joint_width) * scale_v
 
             if period_u == 0:
                 period_u = self.DEFAULT_TEXTURE_PERIOD
