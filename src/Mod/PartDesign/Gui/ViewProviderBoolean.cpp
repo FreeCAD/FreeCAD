@@ -25,40 +25,30 @@
  ***************************************************************************/
 
 #include <QMenu>
-#include <Inventor/nodes/SoTransform.h>
 
 #include <algorithm>
 #include <set>
-#include <utility>
 
 #include "ViewProviderBoolean.h"
+#include "ViewProviderBody.h"
 
 #include "StyleParameters.h"
 #include "TaskBooleanParameters.h"
 
 #include <Base/ServiceProvider.h>
 #include <Mod/PartDesign/App/FeatureBoolean.h>
-#include <App/Document.h>
 #include <App/GeoFeatureGroupExtension.h>
 #include <App/GroupExtension.h>
-#include <Gui/ActiveObjectList.h>
 #include <Gui/Application.h>
-#include <Gui/Control.h>
-#include <Gui/Command.h>
 #include <Gui/Document.h>
-#include <Gui/MainWindow.h>
 #include <Gui/MDIView.h>
 #include <Gui/Utilities.h>
-#include <Gui/View3DInventor.h>
-#include <Gui/View3DInventorViewer.h>
 #include <Gui/ViewProviderDocumentObject.h>
-#include <Mod/PartDesign/App/Body.h>
-#include <Mod/Sketcher/Gui/TaskDlgEditSketch.h>
 
 
 using namespace PartDesignGui;
 
-PROPERTY_SOURCE_WITH_EXTENSIONS(PartDesignGui::ViewProviderBoolean, PartDesignGui::ViewProvider)
+PROPERTY_SOURCE(PartDesignGui::ViewProviderBoolean, PartDesignGui::ViewProvider)
 
 const char* PartDesignGui::ViewProviderBoolean::DisplayEnum[] = {"Result", "Tools", nullptr};
 
@@ -118,7 +108,6 @@ ViewProviderBoolean::ViewProviderBoolean()
 {
     sPixmap = "PartDesign_Boolean.svg";
 
-    ViewProviderGeoFeatureGroupExtension::initExtension(this);
     addDisplayMaskMode(pcToolsDisplay, "BooleanTools");
 
     ADD_PROPERTY(Display, ((long)0));
@@ -135,11 +124,6 @@ void ViewProviderBoolean::attach(App::DocumentObject* pcObject)
             onBodyActivated(vp, name);
         }
     );
-}
-
-void ViewProviderBoolean::update(const App::Property* prop)
-{
-    Gui::ViewProviderDocumentObject::update(prop);
 }
 
 const char* ViewProviderBoolean::getConfiguredDisplayMode()
@@ -166,110 +150,35 @@ static void setTemporaryVisible(Gui::ViewProvider* vp, bool visible)
     }
 }
 
-static void removeFromTopLevelSceneGraph(Gui::Document* document, Gui::ViewProvider* viewProvider)
+void ViewProviderBoolean::exposeViewProvider(App::DocumentObject* object)
 {
-    if (!document || !viewProvider) {
-        return;
-    }
-
-    for (auto* view : document->getMDIViewsOfType(Gui::View3DInventor::getClassTypeId(), true)) {
-        if (auto* view3d = freecad_cast<Gui::View3DInventor*>(view)) {
-            view3d->getViewer()->removeViewProvider(viewProvider);
-        }
-    }
-}
-
-static bool addToTopLevelSceneGraph(Gui::Document* document, Gui::ViewProvider* viewProvider)
-{
-    if (!document || !viewProvider) {
-        return false;
-    }
-
-    bool added = false;
-    for (auto* view : document->getMDIViewsOfType(Gui::View3DInventor::getClassTypeId(), true)) {
-        if (auto* view3d = freecad_cast<Gui::View3DInventor*>(view)) {
-            auto* viewer = view3d->getViewer();
-            if (!viewer->hasViewProvider(viewProvider)) {
-                viewer->addViewProvider(viewProvider);
-                added = true;
-            }
-        }
-    }
-    return added;
-}
-
-void ViewProviderBoolean::exposeViewProvider(
-    ActiveBodyExposure& exposure,
-    App::DocumentObject* object,
-    bool groupMode,
-    bool topLevel
-)
-{
-    if (!object) {
-        return;
-    }
-
-    auto* vp = Gui::Application::Instance->getViewProvider(object);
-    if (!vp) {
-        return;
-    }
-
-    const auto alreadyStored
-        = std::ranges::any_of(exposure.viewProviders, [object](const ViewProviderExposure& state) {
-              return state.object.get<App::DocumentObject>() == object;
-          });
-    if (!alreadyStored) {
-        exposure.viewProviders.push_back(
-            ViewProviderExposure {
-                .object = App::DocumentObjectWeakPtrT(object),
-                .mode = vp->getActualMode(),
-                .wasVisible = vp->Gui::ViewProvider::isShow(),
-                .topLevelExposed = false,
-            }
-        );
-    }
-    if (groupMode) {
+    if (auto* vp = Gui::Application::Instance->getViewProvider(object)) {
+        const int mode = vp->getActualMode();
+        const bool wasVisible = vp->Gui::ViewProvider::isShow();
         vp->setDisplayMaskMode("Group");
-    }
-    setTemporaryVisible(vp, true);
-    if (topLevel) {
-        auto state = std::ranges::find_if(
-            exposure.viewProviders,
-            [object](const ViewProviderExposure& stored) {
-                return stored.object.get<App::DocumentObject>() == object;
-            }
-        );
-        if (state != exposure.viewProviders.end()) {
-            const bool added = addToTopLevelSceneGraph(getDocument(), vp);
-            state->topLevelExposed = state->topLevelExposed || added;
+        if (!wasVisible || mode != vp->getActualMode()) {
+            _exposedProviders.push_back(
+                {App::DocumentObjectWeakPtrT(object), mode, wasVisible, object->Visibility.getValue()}
+            );
+            setTemporaryVisible(vp, true);
         }
     }
 }
 
 void ViewProviderBoolean::restoreActiveBodyExposure()
 {
-    if (!_activeBodyExposure) {
-        return;
-    }
-
-    auto exposure = std::move(*_activeBodyExposure);
-    _activeBodyExposure.reset();
-
-    for (auto it = exposure.viewProviders.rbegin(); it != exposure.viewProviders.rend(); ++it) {
-        auto* object = it->object.get<App::DocumentObject>();
-        if (object) {
+    for (auto it = _exposedProviders.rbegin(); it != _exposedProviders.rend(); ++it) {
+        if (auto* object = it->object.get<App::DocumentObject>()) {
             if (auto* vp = Gui::Application::Instance->getViewProvider(object)) {
-                if (it->topLevelExposed) {
-                    removeFromTopLevelSceneGraph(getDocument(), vp);
-                }
                 vp->setDefaultMode(it->mode);
-                setTemporaryVisible(vp, it->wasVisible);
+                const bool visible = object->Visibility.getValue();
+                setTemporaryVisible(vp, visible == it->visibilityProperty ? it->wasVisible : visible);
             }
         }
     }
-
-    setDefaultMode(exposure.booleanMode);
-    setTemporaryVisible(this, exposure.booleanWasVisible);
+    _exposedProviders.clear();
+    _activeBody.reset();
+    _activeMember.reset();
 }
 
 void ViewProviderBoolean::syncActiveBodyVisibility()
@@ -305,45 +214,28 @@ void ViewProviderBoolean::onBodyActivated(const Gui::ViewProviderDocumentObject*
         }
     }
 
-    const bool indirectActivation = matchingMember && matchingMember != activatedBody;
-    const bool sameExposure = matchingMember && _activeBodyExposure
-        && _activeBodyExposure->body.get<App::DocumentObject>() == matchingMember
-        && _activeBodyExposure->indirect == indirectActivation;
-    if (!sameExposure) {
-        restoreActiveBodyExposure();
+    if (activatedBody == _activeBody.get<App::DocumentObject>()
+        && matchingMember == _activeMember.get<App::DocumentObject>()) {
+        return;
     }
+
+    restoreActiveBodyExposure();
     if (!matchingMember) {
         return;
     }
 
-    if (!sameExposure) {
-        _activeBodyExposure.emplace(
-            ActiveBodyExposure {
-                .body = App::DocumentObjectWeakPtrT(matchingMember),
-                .booleanMode = getActualMode(),
-                .booleanWasVisible = Gui::ViewProvider::isShow(),
-                .indirect = indirectActivation,
-                .viewProviders = {},
-            }
-        );
-    }
-
-    auto& exposure = *_activeBodyExposure;
-    std::set<App::DocumentObject*> exposedGroups;
-    std::vector<App::DocumentObject*> groups;
-
-    auto* placementOwner = activatedBody ? activatedBody : matchingMember;
-    for (auto* group = App::GeoFeatureGroupExtension::getGroupOfObject(placementOwner);
-         group && exposedGroups.insert(group).second;
+    _activeBody = activatedBody;
+    _activeMember = matchingMember;
+    std::set<App::DocumentObject*> groups;
+    for (auto* group = App::GeoFeatureGroupExtension::getGroupOfObject(activatedBody);
+         group && groups.insert(group).second;
          group = App::GeoFeatureGroupExtension::getGroupOfObject(group)) {
-        groups.push_back(group);
+        exposeViewProvider(group);
     }
 
-    for (auto it = groups.rbegin(); it != groups.rend(); ++it) {
-        exposeViewProvider(exposure, *it, true, it == groups.rbegin());
+    if (!groups.contains(matchingMember)) {
+        exposeViewProvider(matchingMember);
     }
-
-    exposeViewProvider(exposure, matchingMember, true, groups.empty());
 }
 
 void ViewProviderBoolean::setupContextMenu(QMenu* menu, QObject* receiver, const char* member)
@@ -360,10 +252,8 @@ bool ViewProviderBoolean::onDelete(const std::vector<std::string>& s)
     restoreActiveBodyExposure();
 
     // if abort command deleted the object the bodies are visible again
-    for (auto body : feature->Group.getValues()) {
-        if (auto vp = Gui::Application::Instance->getViewProvider(body)) {
-            vp->show();
-        }
+    for (auto* tool : feature->Group.getValues()) {
+        Gui::Application::Instance->showViewProvider(tool);
     }
 
     return ViewProvider::onDelete(s);
@@ -371,36 +261,13 @@ bool ViewProviderBoolean::onDelete(const std::vector<std::string>& s)
 
 void ViewProviderBoolean::beforeDelete()
 {
-    auto* feature = getObject<PartDesign::Boolean>();
-    const bool removing = feature && feature->testStatus(App::ObjectStatus::Remove);
-    const auto members = removing ? feature->Group.getValues() : std::vector<App::DocumentObject*> {};
-
     restoreActiveBodyExposure();
-
-    // Object removal unclaims the tools before this callback. Put each member back at its real
-    // scene-graph location after restoring the temporary exposure.
-    for (auto* member : members) {
-        auto* memberVP = Gui::Application::Instance->getViewProvider(member);
-        if (App::GeoFeatureGroupExtension::getGroupOfObject(member)) {
-            removeFromTopLevelSceneGraph(getDocument(), memberVP);
-        }
-        else {
-            addToTopLevelSceneGraph(getDocument(), memberVP);
-        }
-    }
-
     ViewProvider::beforeDelete();
 }
 
 const char* ViewProviderBoolean::getDefaultDisplayMode() const
 {
     return "Flat Lines";
-}
-
-std::vector<App::DocumentObject*> ViewProviderBoolean::claimChildren3D() const
-{
-    auto* feature = getObject<PartDesign::Boolean>();
-    return feature ? feature->Group.getValues() : std::vector<App::DocumentObject*> {};
 }
 
 void ViewProviderBoolean::onChanged(const App::Property* prop)
@@ -411,17 +278,10 @@ void ViewProviderBoolean::onChanged(const App::Property* prop)
     if (prop == &Display) {
         updateToolsDisplay();
         setDisplayMode(getConfiguredDisplayMode());
-        if (_activeBodyExposure) {
-            _activeBodyExposure->booleanMode = getActualMode();
-        }
     }
 
     if (prop == &Visibility) {
         updateBasePreviewVisibility();
-        if (_activeBodyExposure) {
-            _activeBodyExposure->booleanWasVisible = Visibility.getValue();
-        }
-        syncActiveBodyVisibility();
     }
 }
 

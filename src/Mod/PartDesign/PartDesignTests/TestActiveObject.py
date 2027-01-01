@@ -88,12 +88,58 @@ class TestActiveObject(unittest.TestCase):
     def _countActiveSceneGraphPaths(viewObject):
         from pivy import coin
 
+        switch = viewObject.SwitchNode
+        mode = switch.whichChild.getValue()
+        if mode < 0:
+            return 0
         search = coin.SoSearchAction()
-        search.setNode(viewObject.RootNode)
+        search.setNode(switch.getChild(mode))
         search.setInterest(coin.SoSearchAction.ALL)
         search.setSearchingAll(False)
         search.apply(FreeCADGui.activeView().getSceneGraph())
         return search.getPaths().getLength()
+
+    def testBooleanLinkToolHasIndependentVisibility(self):
+        from PySide import QtCore, QtWidgets
+
+        FreeCADGui.activateView("Gui::View3DInventor", True)
+        result = self.doc.addObject("PartDesign::Body", "ResultBody")
+        result.newObject("PartDesign::AdditiveBox", "Base")
+        boolean = result.newObject("PartDesign::Boolean", "Boolean")
+        source = self.doc.addObject("Part::Box", "LinkSource")
+        container = self.doc.addObject("App::Part", "ToolPart")
+        link = self.doc.addObject("App::Link", "ToolLink")
+        link.setLink(source)
+        container.addObject(link)
+        boolean.setObjects([link])
+        self.doc.recompute()
+        self.assertTrue(boolean.isValid())
+        source.ViewObject.hide()
+
+        # Expand both paths through the document so pending tree items are created first.
+        gui_doc = FreeCADGui.getDocument(self.doc.Name)
+        for obj in (container, result, boolean):
+            gui_doc.toggleTreeItem(obj, 3)  # Expand path
+        FreeCADGui.updateGui()
+        flags = QtCore.Qt.MatchExactly | QtCore.Qt.MatchRecursive
+        trees = FreeCADGui.getMainWindow().findChildren(QtWidgets.QTreeWidget)
+        self.assertEqual(
+            {
+                item.parent().text(0)
+                for tree in trees
+                for item in tree.findItems(link.Label, flags, 0)
+            },
+            {container.Label},
+        )
+
+        link.ViewObject.show()
+        self.assertEqual(link.getParentGeoFeatureGroup(), container)
+        self.assertEqual(self._countActiveSceneGraphPaths(link.ViewObject), 1)
+        boolean.ViewObject.hide()
+        self.assertEqual(self._countActiveSceneGraphPaths(link.ViewObject), 1)
+        link.ViewObject.hide()
+        self.assertEqual(self._countActiveSceneGraphPaths(link.ViewObject), 0)
+        self.assertEqual(boolean.Group, [link])
 
     def _nestInParts(self, documentObject, count):
         outerPart = self.doc.addObject("App::Part", "ToolPart0")
