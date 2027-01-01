@@ -33,6 +33,31 @@ class TestPad(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignTestPad")
 
+    def testZeroLengthExtrusions(self):
+        """Reject zero total length and recover for Pad and Pocket."""
+        for kind in ("Pad", "Pocket"):
+            body = self.Doc.addObject("PartDesign::Body", "Body")
+            if kind == "Pocket":
+                box = body.newObject("PartDesign::AdditiveBox", "Box")
+                box.Length, box.Width, box.Height = 40, 40, 20
+                self.Doc.recompute()
+            sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+            if kind == "Pocket":
+                sketch.Placement = FreeCAD.Placement(FreeCAD.Vector(0, 0, 20), FreeCAD.Rotation())
+            center = FreeCAD.Vector(20, 20, 0) if kind == "Pocket" else FreeCAD.Vector()
+            sketch.addGeometry(Part.Circle(center, FreeCAD.Vector(0, 0, 1), 5), False)
+            feature = body.newObject("PartDesign::" + kind, kind)
+            feature.Profile = sketch
+            for length in (10, 0, 0.01, 10):
+                feature.Length = length
+                self.Doc.recompute()
+                if length == 0:
+                    self.assertFalse(feature.isValid())
+                    self.assertIn("total length of zero", feature.getStatusString())
+                else:
+                    self.assertTrue(feature.isValid(), feature.getStatusString())
+                    self.assertTrue(feature.Shape.isValid())
+
     def testBoxCase(self):
         self.PadSketch = self.Doc.addObject("Sketcher::SketchObject", "SketchPad")
         TestSketcherApp.CreateSlotPlateSet(self.PadSketch)

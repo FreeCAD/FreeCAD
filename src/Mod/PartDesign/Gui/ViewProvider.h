@@ -121,7 +121,6 @@ protected:
 
     bool isSetTipIcon {false};
 
-private:
     Gui::CoinPtr<PartGui::SoPreviewShape> pcToolPreview;
 };
 

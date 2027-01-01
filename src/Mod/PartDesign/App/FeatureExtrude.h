@@ -68,6 +68,7 @@ public:
     static App::PropertyAngle::Constraints floatAngle;
 
     double getStartOffset() const;
+    bool hasZeroLength() const;
 
     /** @name methods override feature */
     //@{
