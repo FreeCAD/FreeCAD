@@ -52,6 +52,23 @@
 #include <Base/Version.h>
 #include <FCConfig.h>
 
+#ifdef FC_OS_EMSCRIPTEN
+// Disable crash reporting for WebAssembly builds,
+// as traps are reported by the JS runtime
+void Base::CrashReporter::Writer::prewarm()
+{}
+
+void Base::CrashReporter::Writer::install(const std::string&)
+{
+    Base::Console().warning("Native crash capture is unavailable on WebAssembly\n");
+}
+
+std::string Base::CrashReporter::Writer::crashReportFilePath()
+{
+    return {};
+}
+#else
+
 #if HAVE_CONFIG_H
 # include <config.h>
 #endif
@@ -492,3 +509,4 @@ std::string Writer::crashReportFilePath()
 
 // NOLINTEND(modernize-avoid-c-arrays,cppcoreguidelines-avoid-c-arrays,cppcoreguidelines-pro-bounds-constant-array-index,readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,clang-diagnostic-unsafe-buffer-usage)
 // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-pro-bounds-array-to-pointer-decay,hicpp-no-array-decay)
+#endif  // FC_OS_EMSCRIPTEN

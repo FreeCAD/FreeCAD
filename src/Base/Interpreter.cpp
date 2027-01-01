@@ -69,6 +69,7 @@ namespace
 constexpr std::size_t pythonErrorTextSize = 2024;
 using PythonErrorText = std::array<char, pythonErrorTextSize>;
 
+#ifndef FC_OS_EMSCRIPTEN
 #ifdef FC_OS_WIN32
 /// Text of a Win32 error code, for diagnostics.
 std::string formatWin32Error(DWORD error)
@@ -195,6 +196,13 @@ std::optional<fs::path> getPythonExecutablePath()
 
     return std::nullopt;
 }
+#elif defined(FC_OS_EMSCRIPTEN)
+std::optional<fs::path> getPythonExecutablePath()
+{
+    // In WebAssembly, Python is statically embedded
+    return std::nullopt;
+}
+#endif
 
 void copyErrorText(std::span<char> dest, std::string_view text)
 {
