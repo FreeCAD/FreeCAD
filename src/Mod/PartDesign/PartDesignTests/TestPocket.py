@@ -262,6 +262,30 @@ class TestPocket(unittest.TestCase):
             self.Doc.recompute()
         self.assertAlmostEqual(self.Pocket001.Shape.Volume, 50.0)
 
+    def testPocketCompleteFace(self):
+        sphere = self.Doc.addObject("Part::Feature", "Sphere")
+        sphere.Shape = Part.makeSphere(10)
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        box.Length, box.Width, box.Height = 27, 10, 10
+        box.Placement.Base = FreeCAD.Vector(-15, -5, -5)
+        sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        sketch.AttachmentSupport = (body.Origin.OriginFeatures[5], [""])  # YZ plane
+        sketch.MapMode = "FlatFace"
+        sketch.AttachmentOffset.Base.z = 12
+        TestSketcherApp.CreateRectangleSketch(sketch, (-2, -2), (4, 4))
+        self.Doc.recompute()
+        pocket = body.newObject("PartDesign::Pocket", "Pocket")
+        self.assertFalse(pocket.CompleteFace)
+        self.assertFalse(pocket.CompleteFace2)
+        pocket.Profile = sketch
+        pocket.Type = "UpToFace"
+        pocket.UpToFace = (sphere, ["Face1"])
+        pocket.CompleteFace = True
+        self.Doc.recompute()
+        self.assertTrue(pocket.Shape.isValid())
+        self.assertAlmostEqual(pocket.Shape.Volume, 2700 - 349.846, delta=0.001)
+
     def tearDown(self):
         # closing doc
         FreeCAD.closeDocument("PartDesignTestPocket")

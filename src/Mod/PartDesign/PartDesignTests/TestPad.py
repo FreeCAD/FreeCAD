@@ -357,6 +357,114 @@ class TestPad(unittest.TestCase):
         self.Doc.recompute()
         self.assertAlmostEqual(self.Pad.Shape.Volume, 1.5)
 
+    def makePadToSphere(self, profileX=12, size=4, centers=(0,)):
+        """Pad a centred square on the plane x=profileX toward -X, up to a sphere R10."""
+        self.Body = self.Doc.addObject("PartDesign::Body", "Body")
+        binders = []
+        for center in centers:
+            sphere = self.Doc.addObject("Part::Feature", "Sphere")
+            sphere.Shape = Part.makeSphere(10, Base.Vector(center, 0, 0))
+            binder = self.Body.newObject("PartDesign::SubShapeBinder", "Binder")
+            binder.Support = [(sphere, ("Face1",))]
+            binders.append(binder)
+        sketch = self.Body.newObject("Sketcher::SketchObject", "Sketch")
+        sketch.AttachmentSupport = (self.Body.Origin.OriginFeatures[5], [""])  # YZ plane
+        sketch.MapMode = "FlatFace"
+        sketch.AttachmentOffset.Base.z = profileX
+        TestSketcherApp.CreateRectangleSketch(sketch, (-size / 2, -size / 2), (size, size))
+        self.Doc.recompute()
+        pad = self.Body.newObject("PartDesign::Pad", "Pad")
+        pad.Profile = sketch
+        pad.Type = "UpToFace"
+        pad.UpToFace = (binders[0], ["Face1"])
+        pad.Reversed = True
+        pad.Refine = False
+        return pad, binders
+
+    def assertExtrusion(self, shape, volume, xMin, xMax):
+        self.assertTrue(shape.isValid())
+        self.assertAlmostEqual(shape.Volume, volume, delta=0.001)
+        box = shape.optimalBoundingBox(False)
+        self.assertAlmostEqual(box.XMin, xMin, places=5)
+        self.assertAlmostEqual(box.XMax, xMax, places=5)
+
+    def testCompleteFaceDefaultsAndReadOnly(self):
+        pad, binders = self.makePadToSphere(centers=(0, 24))
+        self.assertFalse(pad.CompleteFace)
+        self.assertFalse(pad.CompleteFace2)
+
+        def assertEditable(side1, side2):
+            self.Doc.recompute()  # read-only states are refreshed by a recompute
+            for name, editable in (("CompleteFace", side1), ("CompleteFace2", side2)):
+                self.assertEqual("ReadOnly" not in pad.getPropertyStatus(name), editable, name)
+
+        pad.UpToFace2 = (binders[1], ["Face1"])
+        pad.Type2 = "UpToFace"
+        assertEditable(True, False)  # side 2 is not in use with one side
+        pad.SideType = "Two sides"
+        assertEditable(True, True)
+        pad.SideType = "Symmetric"
+        assertEditable(True, False)
+        pad.SideType = "Two sides"
+        pad.Type = "Length"
+        assertEditable(False, True)
+        pad.Type2 = "Length"
+        assertEditable(False, False)
+
+    def testPadCompleteFace(self):
+        pad, _ = self.makePadToSphere()
+        self.Doc.recompute()
+        self.assertExtrusion(pad.Shape, 315.693, -10, 10)
+
+        pad.CompleteFace = True
+        self.Doc.recompute()
+        self.assertExtrusion(pad.Shape, 349.846, -10, 12)
+        self.assertEqual(len(pad.Shape.Solids), 1)
+        # four unsplit sides, the profile and the spherical end
+        self.assertEqual(len(pad.Shape.Faces), 6)
+
+        pad.Offset = 1  # moves the sphere 1 further along -X
+        self.Doc.recompute()
+        self.assertExtrusion(pad.Shape, 365.846, -11, 12)
+
+    def testPadCompleteFaceFromInside(self):
+        pad, _ = self.makePadToSphere(profileX=0)
+        pad.CompleteFace = True
+        self.Doc.recompute()
+        self.assertExtrusion(pad.Shape, 157.846, -10, 0)
+
+    def testPadCompleteFaceTwoSidesAndSymmetric(self):
+        pad, binders = self.makePadToSphere(centers=(0, 24))
+        pad.SideType = "Two sides"
+        pad.Type2 = "UpToFace"
+        pad.UpToFace2 = (binders[1], ["Face1"])
+        pad.CompleteFace2 = True
+        self.Doc.recompute()
+        self.assertExtrusion(pad.Shape, 315.693 + 349.846, -10, 34)
+
+        pad.SideType = "Symmetric"
+        pad.CompleteFace = True
+        pad.CompleteFace2 = False
+        self.Doc.recompute()
+        self.assertExtrusion(pad.Shape, 2 * 349.846, -10, 34)
+
+    def testPadCompleteFaceProfileMissesFace(self):
+        pad, _ = self.makePadToSphere(size=24)
+        pad.CompleteFace = True
+        self.Doc.recompute()
+        self.assertIn("Invalid", pad.State)
+        self.assertEqual(pad.getStatusString(), "Up to face: Profile does not fully hit the face")
+
+    def testPadUpToPlanarFaceIgnoresCompleteFace(self):
+        pad, _ = self.makePadToSphere()
+        box = self.Doc.addObject("Part::Feature", "Box")
+        box.Shape = Part.makeBox(2, 2, 2, Base.Vector(0, -1, -1))  # face smaller than the profile
+        pad.UpToFace = (box, ["Face2"])  # the face at x=2
+        for completeFace in (False, True):
+            pad.CompleteFace = completeFace
+            self.Doc.recompute()
+            self.assertExtrusion(pad.Shape, 160, 2, 12)
+
     def tearDown(self):
         # closing doc
         FreeCAD.closeDocument("PartDesignTestPad")

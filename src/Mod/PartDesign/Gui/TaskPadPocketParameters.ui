@@ -341,6 +341,16 @@
          </property>
         </widget>
        </item>
+       <item row="1" column="0" colspan="2">
+        <widget class="QCheckBox" name="checkBoxCompleteFace">
+         <property name="toolTip">
+          <string>Extends through the selected face to its farthest surface. Only applies to curved faces.</string>
+         </property>
+         <property name="text">
+          <string>Complete face</string>
+         </property>
+        </widget>
+       </item>
       </layout>
      </item>
      <item row="12" column="0" colspan="2">
@@ -567,6 +577,16 @@
          </property>
          <property name="checkable">
           <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0" colspan="2">
+        <widget class="QCheckBox" name="checkBoxCompleteFace2">
+         <property name="toolTip">
+          <string>Extends through the selected face to its farthest surface. Only applies to curved faces.</string>
+         </property>
+         <property name="text">
+          <string>Complete face</string>
          </property>
         </widget>
        </item>
@@ -828,6 +848,7 @@ the sketch plane's normal vector will be used</string>
   <tabstop>listWidgetReferences</tabstop>
   <tabstop>buttonFace</tabstop>
   <tabstop>lineFaceName</tabstop>
+  <tabstop>checkBoxCompleteFace</tabstop>
   <tabstop>changeMode2</tabstop>
   <tabstop>lengthEdit2</tabstop>
   <tabstop>offsetEdit2</tabstop>
@@ -839,6 +860,7 @@ the sketch plane's normal vector will be used</string>
   <tabstop>listWidgetReferences2</tabstop>
   <tabstop>buttonFace2</tabstop>
   <tabstop>lineFaceName2</tabstop>
+  <tabstop>checkBoxCompleteFace2</tabstop>
   <tabstop>checkBoxReversed</tabstop>
   <tabstop>directionCB</tabstop>
   <tabstop>XDirectionEdit</tabstop>

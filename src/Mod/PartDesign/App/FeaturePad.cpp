@@ -95,6 +95,20 @@ Pad::Pad()
         App::Prop_None,
         "Faces or shape(s) where pad will end on side2"
     );
+    ADD_PROPERTY_TYPE(
+        CompleteFace,
+        (false),
+        "Side1",
+        App::Prop_None,
+        "Extend up to the far side of the face"
+    );
+    ADD_PROPERTY_TYPE(
+        CompleteFace2,
+        (false),
+        "Side2",
+        App::Prop_None,
+        "Extend up to the far side of the face on side 2"
+    );
     ADD_PROPERTY_TYPE(Offset, (0.0), "Side1", App::Prop_None, "Offset from face in which pad will end");
     ADD_PROPERTY_TYPE(
         Offset2,

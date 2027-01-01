@@ -27,6 +27,7 @@
 #include <QSignalBlocker>
 
 
+#include <App/Datums.h>
 #include <App/Document.h>
 #include <Base/Tools.h>
 #include <Base/UnitsApi.h>
@@ -37,6 +38,7 @@
 #include <Gui/Inventor/Draggers/SoRotationDragger.h>
 #include <Mod/PartDesign/App/FeatureExtrude.h>
 #include <Mod/Part/App/GizmoHelper.h>
+#include <Mod/Part/App/PartFeature.h>
 
 #include "ui_TaskPadPocketParameters.h"
 #include "TaskExtrudeParameters.h"
@@ -156,6 +158,7 @@ void TaskExtrudeParameters::setupSideDialog(SideController& side)
     side.taperEdit->setMaximum(side.TaperAngle->getMaximum());
     side.taperEdit->setSingleStep(side.TaperAngle->getStepSize());
     side.taperEdit->setValue(taper);
+    side.checkBoxCompleteFace->setChecked(side.CompleteFace->getValue());
 
     // --- Bind UI widgets to the correct properties ---
     side.lengthEdit->bind(*side.Length);
@@ -241,6 +244,7 @@ void TaskExtrudeParameters::createSideControllers()
     m_side1.taperEdit = ui->taperEdit;
     m_side1.lineFaceName = ui->lineFaceName;
     m_side1.buttonFace = ui->buttonFace;
+    m_side1.checkBoxCompleteFace = ui->checkBoxCompleteFace;
     m_side1.lineShapeName = ui->lineShapeName;
     m_side1.buttonShape = ui->buttonShape;
     m_side1.listWidgetReferences = ui->listWidgetReferences;
@@ -256,6 +260,7 @@ void TaskExtrudeParameters::createSideControllers()
     m_side1.TaperAngle = &extrude->TaperAngle;
     m_side1.UpToFace = &extrude->UpToFace;
     m_side1.UpToShape = &extrude->UpToShape;
+    m_side1.CompleteFace = &extrude->CompleteFace;
 
     // --- Initialize Side 2 Controller ---
     m_side2.changeMode = ui->changeMode2;
@@ -267,6 +272,7 @@ void TaskExtrudeParameters::createSideControllers()
     m_side2.taperEdit = ui->taperEdit2;
     m_side2.lineFaceName = ui->lineFaceName2;
     m_side2.buttonFace = ui->buttonFace2;
+    m_side2.checkBoxCompleteFace = ui->checkBoxCompleteFace2;
     m_side2.lineShapeName = ui->lineShapeName2;
     m_side2.buttonShape = ui->buttonShape2;
     m_side2.listWidgetReferences = ui->listWidgetReferences2;
@@ -282,6 +288,7 @@ void TaskExtrudeParameters::createSideControllers()
     m_side2.TaperAngle = &extrude->TaperAngle2;
     m_side2.UpToFace = &extrude->UpToFace2;
     m_side2.UpToShape = &extrude->UpToShape2;
+    m_side2.CompleteFace = &extrude->CompleteFace2;
 }
 
 void TaskExtrudeParameters::readValuesFromHistory()
@@ -332,6 +339,9 @@ void TaskExtrudeParameters::connectSlots()
         });
         connect(side.checkBoxAllFaces, &QCheckBox::toggled, this, [this, sideEnum](bool checked) {
             onAllFacesToggled(checked, sideEnum);
+        });
+        connect(side.checkBoxCompleteFace, &QCheckBox::toggled, this, [this, sideEnum](bool checked) {
+            onCompleteFaceToggled(checked, sideEnum);
         });
         connect(side.buttonShape, &QToolButton::toggled, this, [this, sideEnum](bool checked) {
             onSelectShapeToggle(checked, sideEnum);
@@ -605,6 +615,7 @@ void PartDesignGui::TaskExtrudeParameters::selectedFace(
         clearFaceName(side.lineFaceName);
     }
 
+    updateCompleteFaceEnabled(side);
     setSelectionMode(None);
 }
 
@@ -736,6 +747,32 @@ void TaskExtrudeParameters::onTaperChanged(double angle, Side side)
 {
     getSideController(side).TaperAngle->setValue(angle);
     tryRecomputeFeature();
+}
+
+void TaskExtrudeParameters::onCompleteFaceToggled(bool checked, Side side)
+{
+    getSideController(side).CompleteFace->setValue(checked);
+    tryRecomputeFeature();
+}
+
+// The option only changes the result for a curved face
+void TaskExtrudeParameters::updateCompleteFaceEnabled(const SideController& side)
+{
+    const QByteArray name = side.lineFaceName->property("FeatureName").toByteArray();
+    const QByteArray sub = side.lineFaceName->property("FaceName").toByteArray();
+    auto* obj = name.isEmpty() ? nullptr : getObject()->getDocument()->getObject(name.constData());
+
+    bool isCurved = false;
+    if (obj && !obj->isDerivedFrom<App::Plane>()) {
+        const Part::TopoShape face = Part::Feature::getTopoShape(
+            obj,
+            Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
+                | Part::ShapeOption::Transform,
+            sub.constData()
+        );
+        isCurved = face.hasSubShape(TopAbs_FACE) && !face.isPlanarFace();
+    }
+    side.checkBoxCompleteFace->setEnabled(isCurved);
 }
 
 bool TaskExtrudeParameters::hasProfileFace(PartDesign::ProfileBased* profile) const
@@ -943,6 +980,8 @@ void TaskExtrudeParameters::updateSideUI(
 
     s.buttonFace->setVisible(isParentVisible && isFaceVisible);
     s.lineFaceName->setVisible(isParentVisible && isFaceVisible);
+    s.checkBoxCompleteFace->setVisible(isParentVisible && isFaceVisible);
+    updateCompleteFaceEnabled(s);
     if (!isFaceVisible) {
         s.buttonFace->setChecked(false);  // Ensure button is unchecked when hidden
     }
@@ -1199,6 +1238,7 @@ void TaskExtrudeParameters::onFaceName(const QString& text, Side side)
 {
     auto& sideCtrl = getSideController(side);
     changeFaceName(sideCtrl.lineFaceName, text);
+    updateCompleteFaceEnabled(sideCtrl);
 }
 
 void TaskExtrudeParameters::changeFaceName(QLineEdit* lineEdit, const QString& text)
@@ -1425,6 +1465,8 @@ void TaskExtrudeParameters::applyParameters()
     FCMD_OBJ_CMD(obj, "Reversed = " << (getReversed() ? 1 : 0));
     FCMD_OBJ_CMD(obj, "Offset = " << getOffset());
     FCMD_OBJ_CMD(obj, "Offset2 = " << getOffset2());
+    FCMD_OBJ_CMD(obj, "CompleteFace = " << (ui->checkBoxCompleteFace->isChecked() ? 1 : 0));
+    FCMD_OBJ_CMD(obj, "CompleteFace2 = " << (ui->checkBoxCompleteFace2->isChecked() ? 1 : 0));
     FCMD_OBJ_CMD(obj, "StartOffset = " << ui->startOffsetEdit->value().getValue());
     FCMD_OBJ_CMD(obj, "StartType = " << ui->startMode->currentIndex());
     FCMD_OBJ_CMD(obj, "StartReference = " << getFaceName(ui->lineStartReference).toUtf8().data());
