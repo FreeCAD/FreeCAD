@@ -215,6 +215,7 @@ static const std::map<std::string, int>& getStatusMap()
 {
     static std::map<std::string, int> statusMap;
     if (statusMap.empty()) {
+        statusMap["Touched"] = Property::Touched;
         statusMap["Immutable"] = Property::Immutable;
         statusMap["ReadOnly"] = Property::ReadOnly;
         statusMap["Hidden"] = Property::Hidden;
@@ -223,12 +224,30 @@ static const std::map<std::string, int>& getStatusMap()
         statusMap["NoMaterialListEdit"] = Property::NoMaterialListEdit;
         statusMap["Output"] = Property::Output;
         statusMap["Input"] = Property::Input;
+        statusMap["Ordered"] = Property::Ordered;
+        statusMap["EvalOnRestore"] = Property::EvalOnRestore;
         statusMap["LockDynamic"] = Property::LockDynamic;
         statusMap["NoModify"] = Property::NoModify;
         statusMap["PartialTrigger"] = Property::PartialTrigger;
         statusMap["NoRecompute"] = Property::NoRecompute;
         statusMap["CopyOnChange"] = Property::CopyOnChange;
         statusMap["UserEdit"] = Property::UserEdit;
+        statusMap["DisableNotify"] = Property::DisableNotify;
+        statusMap["PropStaticBegin"] = Property::PropStaticBegin;
+        statusMap["PropDynamic"] = Property::PropDynamic;
+        statusMap["PropNoPersist"] = Property::PropNoPersist;
+        statusMap["PropNoRecompute"] = Property::PropNoRecompute;
+        statusMap["PropReadOnly"] = Property::PropReadOnly;
+        statusMap["PropTransient"] = Property::PropTransient;
+        statusMap["PropHidden"] = Property::PropHidden;
+        statusMap["PropOutput"] = Property::PropOutput;
+        statusMap["PropInput"] = Property::PropInput;
+        statusMap["Ordered"] = Property::Ordered;
+        statusMap["EvalOnRestore"] = Property::EvalOnRestore;
+        statusMap["Busy"] = Property::Busy;
+        statusMap["User1"] = Property::User1;
+        statusMap["User2"] = Property::User2;
+        statusMap["User3"] = Property::User3;
     }
     return statusMap;
 }
@@ -295,7 +314,7 @@ PyObject* PropertyContainerPy::setPropertyStatus(PyObject* args)
                 value = false;
                 v = -v;
             }
-            if (v == 0 || v > 31) {
+            if (v < 0 || v > 31) {
                 PyErr_Format(PyExc_ValueError, "Status value out of range '%d'", v);
                 return nullptr;
             }
@@ -311,10 +330,25 @@ PyObject* PropertyContainerPy::setPropertyStatus(PyObject* args)
     Py_Return;
 }
 
-PyObject* PropertyContainerPy::getPropertyStatus(PyObject* args)
+PyObject* PropertyContainerPy::getPropertyStatus(PyObject* args, PyObject* kwds)
 {
     const char* name = "";
-    if (!PyArg_ParseTuple(args, "|s", &name)) {
+    const char* want = "legacy";
+    static const std::array<const char*, 3> kwds_def {"", "format", nullptr};
+
+    if (!Base::Wrapped_ParseTupleAndKeywords(args,
+                                             kwds,
+                                             "|s$s",
+                                             kwds_def,
+                                             &name,
+                                             &want)) {
+        return nullptr;
+    }
+    bool wantstr = !strcmp(want, "str");
+    bool wantold = !strcmp(want, "legacy");
+
+    if (!wantstr && !wantold && strcmp(want,"int")) {
+        PyErr_SetString(PyExc_ValueError, "'format' must be 'int', 'str', or 'legacy'");
         return nullptr;
     }
 
@@ -338,19 +372,21 @@ PyObject* PropertyContainerPy::getPropertyStatus(PyObject* args)
         }
 
         std::bitset<32> bits(prop->getStatus());
-        for (size_t i = 1; i < bits.size(); ++i) {
+        for (size_t i = 0; i < bits.size(); ++i) {
             if (!bits[i]) {
                 continue;
             }
             bool found = false;
-            for (auto& v : statusMap) {
-                if (v.second == static_cast<int>(i)) {
-                    ret.append(Py::String(v.first.c_str()));
-                    found = true;
-                    break;
+            if ((wantold && i>0 && i<=Property::UserEdit) || wantstr) {
+                for (auto& v : statusMap) {
+                    if (v.second == static_cast<int>(i)) {
+                        ret.append(Py::String(v.first.c_str()));
+                        found = true;
+                        break;
+                    }
                 }
             }
-            if (!found) {
+            if (!found && (i>0 || !wantold)) {
                 ret.append(Py::Long(static_cast<long>(i)));
             }
         }
