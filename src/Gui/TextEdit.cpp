@@ -51,16 +51,6 @@ TextEdit::TextEdit(QWidget* parent)
     , cursorPosition(0)
     , listBox(nullptr)
 {
-    // create the window for call tips
-    callTipsList = new CallTipsList(this);
-    callTipsList->setFrameStyle(QFrame::Box);
-    callTipsList->setFrameShadow(QFrame::Raised);
-    callTipsList->setLineWidth(2);
-    installEventFilter(callTipsList);
-    viewport()->installEventFilter(callTipsList);
-    callTipsList->setSelectionMode(QAbstractItemView::SingleSelection);
-    callTipsList->hide();
-
     // Note: Set the correct context to this shortcut as we may use several instances of this
     // class at a time
     auto shortcut = new QShortcut(this);
@@ -114,6 +104,10 @@ void TextEdit::keyPressEvent(QKeyEvent* e)
         cursor.clearSelection();
     }
 
+
+    if (!callTipsList || isReadOnly()) {
+        return;
+    }
 
     if (e->key() == Qt::Key_Period) {
         // QTextCursor cursor = this->textCursor();
@@ -218,6 +212,10 @@ bool TextEdit::hasCompletion() const
  */
 void TextEdit::complete()
 {
+    if (isReadOnly()) {
+        return;
+    }
+
     QTextBlock block = textCursor().block();
     if (!block.isValid()) {
         return;
@@ -322,7 +320,8 @@ namespace Gui
 struct TextEditorP
 {
     bool highlightLine = true;
-    bool visibleMarker = true;
+    bool lineNumbersRequested = true;
+    bool lineNumbersEnabled = true;
     QMap<QString, QColor> colormap;  // Color map
     TextEditorP()
     {
@@ -385,13 +384,13 @@ TextEditor::~TextEditor()
 
 void TextEditor::setVisibleLineNumbers(bool value)
 {
-    lineNumberArea->setVisible(value);
-    d->visibleMarker = value;
+    d->lineNumbersRequested = value;
+    updateLineNumberAreaWidth(0);
 }
 
 bool TextEditor::isVisibleLineNumbers() const
 {
-    return d->visibleMarker;
+    return d->lineNumbersRequested && d->lineNumbersEnabled;
 }
 
 void TextEditor::setEnabledHighlightCurrentLine(bool value)
@@ -406,13 +405,18 @@ bool TextEditor::isEnabledHighlightCurrentLine() const
 
 int TextEditor::lineNumberAreaWidth()
 {
-    return QtTools::horizontalAdvance(fontMetrics(), QLatin1String("0000")) + 10;
+    const auto digits = qMax<qsizetype>(2, QString::number(blockCount()).size());
+    return QtTools::horizontalAdvance(fontMetrics(), QString(digits, QLatin1Char('0'))) + 10;
 }
 
 void TextEditor::updateLineNumberAreaWidth(int /* newBlockCount */)
 {
-    int left = isVisibleLineNumbers() ? lineNumberAreaWidth() : 0;
-    setViewportMargins(left, 0, 0, 0);
+    const bool visible = isVisibleLineNumbers();
+    const int width = visible ? lineNumberAreaWidth() : 0;
+    const auto rect = contentsRect();
+    lineNumberArea->setGeometry(rect.left(), rect.top(), width, rect.height());
+    lineNumberArea->setVisible(visible);
+    setViewportMargins(width, 0, 0, 0);
 }
 
 void TextEditor::updateLineNumberArea(const QRect& rect, int dy)
@@ -435,11 +439,7 @@ void TextEditor::resizeEvent(QResizeEvent* e)
 {
     QPlainTextEdit::resizeEvent(e);
 
-    if (isVisibleLineNumbers()) {
-        QRect cr = contentsRect();
-        int width = lineNumberAreaWidth();
-        lineNumberArea->setGeometry(QRect(cr.left(), cr.top(), width, cr.height()));
-    }
+    updateLineNumberAreaWidth(0);
 }
 
 void TextEditor::highlightCurrentLine()
@@ -470,8 +470,12 @@ void TextEditor::lineNumberAreaPaintEvent(QPaintEvent* event)
     if (!isVisibleLineNumbers()) {
         return;
     }
+    const auto colors = palette();
+    const auto base = colors.base().color();
     QPainter painter(lineNumberArea);
-    // painter.fillRect(event->rect(), Qt::lightGray);
+    painter.fillRect(event->rect(), base.darker(base.lightness() < 128 ? 145 : 108));
+    painter.setFont(font());
+    painter.setPen(colors.placeholderText().color());
 
     QTextBlock block = firstVisibleBlock();
     int blockNumber = block.blockNumber();
@@ -480,11 +484,14 @@ void TextEditor::lineNumberAreaPaintEvent(QPaintEvent* event)
 
     while (block.isValid() && top <= event->rect().bottom()) {
         if (block.isVisible() && bottom >= event->rect().top()) {
-            QString number = QString::number(blockNumber + 1);
-            QPalette pal = palette();
-            QColor color = pal.windowText().color();
-            painter.setPen(color);
-            painter.drawText(0, top, lineNumberArea->width(), fontMetrics().height(), Qt::AlignRight, number);
+            painter.drawText(
+                0,
+                top,
+                lineNumberArea->width() - 5,
+                fontMetrics().height(),
+                Qt::AlignRight,
+                QString::number(blockNumber + 1)
+            );
         }
 
         block = block.next();
@@ -518,7 +525,7 @@ void TextEditor::OnChange(Base::Subject<const char*>& rCaller, const char* sReas
         }
         font.setPointSize(fontSize);
         setFont(font);
-        lineNumberArea->setFont(font);
+        updateLineNumberAreaWidth(0);
     }
     else {
         QMap<QString, QColor>::Iterator it = d->colormap.find(QString::fromLatin1(sReason));
@@ -542,14 +549,9 @@ void TextEditor::OnChange(Base::Subject<const char*>& rCaller, const char* sReas
         setTabStopDistance(tabWidth * fontSize);
     }
 
-    // Enables/Disables Line number in the Macro Editor from Edit->Preferences->Editor menu.
     if (strcmp(sReason, "EnableLineNumber") == 0) {
-        int width = 0;
-        QRect cr = contentsRect();
-        if (hPrefGrp->GetBool("EnableLineNumber", true)) {
-            width = lineNumberAreaWidth();
-        }
-        lineNumberArea->setGeometry(QRect(cr.left(), cr.top(), width, cr.height()));
+        d->lineNumbersEnabled = hPrefGrp->GetBool("EnableLineNumber", true);
+        updateLineNumberAreaWidth(0);
     }
 }
 
@@ -557,7 +559,16 @@ void TextEditor::OnChange(Base::Subject<const char*>& rCaller, const char* sReas
 
 PythonTextEditor::PythonTextEditor(QWidget* parent)
     : TextEditor(parent)
-{}
+{
+    callTipsList = new CallTipsList(this);
+    callTipsList->setFrameStyle(QFrame::Box);
+    callTipsList->setFrameShadow(QFrame::Raised);
+    callTipsList->setLineWidth(2);
+    installEventFilter(callTipsList);
+    viewport()->installEventFilter(callTipsList);
+    callTipsList->setSelectionMode(QAbstractItemView::SingleSelection);
+    callTipsList->hide();
+}
 
 PythonTextEditor::~PythonTextEditor() = default;
 
@@ -838,6 +849,10 @@ bool CompletionList::eventFilter(QObject* watched, QEvent* event)
 void CompletionList::completionItem(QListWidgetItem* item)
 {
     hide();
+    if (textEdit->isReadOnly()) {
+        return;
+    }
+
     QString text = item->text();
     QTextCursor cursor = textEdit->textCursor();
     cursor.movePosition(QTextCursor::StartOfWord);

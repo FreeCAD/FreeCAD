@@ -96,6 +96,7 @@ class SyntaxHighlighter;
 class GuiExport TextEditor: public TextEdit, public WindowParameter
 {
     Q_OBJECT
+    Q_PROPERTY(bool lineNumbersVisible READ isVisibleLineNumbers WRITE setVisibleLineNumbers)
 
 public:
     explicit TextEditor(QWidget* parent = nullptr);

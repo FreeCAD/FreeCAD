@@ -25,7 +25,8 @@ These are common functions and classes for creating custom post processors.
 """
 
 from Path.Base.MachineState import MachineState
-from Path.Main.Gui.Editor import CodeEditor
+from Path.Main.Gui.Editor import CodeEditor as CodeEditor
+from Path.Main.Gui.Editor import create_code_editor
 from Path.Geom import CmdMoveDrill
 from Constants import ANNOT_RIGID_TAP_SPEED, GCODE_DRILL_EXTENDED, GCODE_MOVE_TAP
 
@@ -221,7 +222,7 @@ class GCodeEditorDialog(QtGui.QDialog):
         self.setWindowTitle(translate("CAM", "CAM Export Gcode"))
         layout = QtGui.QVBoxLayout(self)
 
-        self.editor = CodeEditor()
+        self.editor = create_code_editor(self)
         self.editor.setPlainText(text)
         layout.addWidget(self.editor)
 
@@ -319,8 +320,7 @@ def fmt(num, dec, units):
 
 def editor(gcode):
     """Pops up a handy little editor to look at the code output."""
-    dia = GCodeEditorDialog()
-    dia.editor.setText(gcode)
+    dia = GCodeEditorDialog(gcode)
     dia.buttons.button(QtGui.QDialogButtonBox.Ok).setDisabled(True)
     if dia.exec_():  # If user selected 'OK' get modified G Code
         final = dia.editor.toPlainText()
