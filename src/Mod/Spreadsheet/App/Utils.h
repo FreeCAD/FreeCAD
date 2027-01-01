@@ -26,6 +26,8 @@
 #include <set>
 #include <string>
 
+#include <QString>
+
 #include <Mod/Spreadsheet/SpreadsheetGlobal.h>
 
 
@@ -41,5 +43,9 @@ SpreadsheetExport void createRectangles(
 );
 SpreadsheetExport std::string quote(const std::string& input);
 SpreadsheetExport std::string unquote(const std::string& input);
+
+/// Format a number for display in a cell: the current locale's decimal separator, no digit
+/// grouping, and \a decimals decimals (the user's preference when negative), like a quantity.
+SpreadsheetExport QString formatNumber(double value, int decimals = -1);
 
 }  // namespace Spreadsheet
