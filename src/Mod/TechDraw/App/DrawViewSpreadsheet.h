@@ -43,6 +43,9 @@ public:
     // SVG positions text by its baseline. Keep this ratio shared with the in-view editor so its
     // text does not move when edit mode is toggled.
     static constexpr double TextBaselineHeightRatio = 0.75;
+    // Cell sizes come from the Spreadsheet in pixels, and the view draws one pixel as 1/96 inch
+    // on the page. TextSize and LineWidth are in mm and are converted with this factor.
+    static constexpr double PixelsPerMM = 96.0 / 25.4;
 
     DrawViewSpreadsheet();
     ~DrawViewSpreadsheet() override;
@@ -51,8 +54,8 @@ public:
     App::PropertyString       CellEnd;
     App::PropertyFont         Font;
     App::PropertyColor        TextColor;
-    App::PropertyFloat        LineWidth;
-    App::PropertyFloat        TextSize;
+    App::PropertyLength       LineWidth;
+    App::PropertyLength       TextSize;
 
     App::PropertyLink         Owner;
 
@@ -62,6 +65,8 @@ public:
     App::PropertyLink *getOwnerProperty() override { return &Owner; }
 
     std::string getSheetImage();
+    double getTextSizePx() const;
+    double getLineWidthPx() const;
 
     const char* getViewProviderName() const override {
         return "TechDrawGui::ViewProviderSpreadsheet";
@@ -69,6 +74,9 @@ public:
 
 protected:
     void onChanged(const App::Property* prop) override;
+    void handleChangedPropertyType(Base::XMLReader& reader,
+                                   const char* TypeName,
+                                   App::Property* prop) override;
     std::vector<std::string> getAvailColumns();
     std::string getSVGHead();
     std::string getSVGTail();

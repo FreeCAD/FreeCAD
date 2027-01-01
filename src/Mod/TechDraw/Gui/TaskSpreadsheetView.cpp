@@ -99,15 +99,24 @@ TaskSpreadsheetView::TaskSpreadsheetView(TechDraw::DrawViewSpreadsheet* viewToEd
 {
     ui->setupUi(this);
 
+    ui->qsbTextSize->setUnit(Base::Unit::Length);
+    ui->qsbTextSize->setMinimum(0.1);
+    ui->qsbTextSize->setMaximum(100.0);
+
+    ui->qsbLineWidth->setUnit(Base::Unit::Length);
+    ui->qsbLineWidth->setSingleStep(0.05);
+    ui->qsbLineWidth->setMinimum(0.01);
+    ui->qsbLineWidth->setMaximum(5.0);
+
     // Connect signals
     connect(ui->lineEdit_StartCell, &QLineEdit::editingFinished, this, &TaskSpreadsheetView::onStartCellEditingFinished);
     connect(ui->lineEdit_EndCell, &QLineEdit::editingFinished, this, &TaskSpreadsheetView::onEndCellEditingFinished);
 
     connect(ui->fontComboBox_Font, &QFontComboBox::currentFontChanged, this, &TaskSpreadsheetView::onFontChanged);
-    connect(ui->doubleSpinBox_TextSize, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &TaskSpreadsheetView::onTextSizeChanged);
+    connect(ui->qsbTextSize, qOverload<double>(&Gui::QuantitySpinBox::valueChanged), this, &TaskSpreadsheetView::onTextSizeChanged);
     connect(ui->doubleSpinBox_Scale, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &TaskSpreadsheetView::onScaleChanged);
     connect(ui->cpFrameColor, &Gui::ColorButton::changed, this, &TaskSpreadsheetView::onTextColorChanged);
-    connect(ui->doubleSpinBox_LineWidth, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &TaskSpreadsheetView::onLineWidthChanged);
+    connect(ui->qsbLineWidth, qOverload<double>(&Gui::QuantitySpinBox::valueChanged), this, &TaskSpreadsheetView::onLineWidthChanged);
     connect(ui->checkBox_ClaimSpreadsheet, &QCheckBox::toggled, this, &TaskSpreadsheetView::onClaimSpreadsheetToggled);
 
     // Initial placeholder text - will be overwritten by loadGuiFrom*
@@ -170,10 +179,10 @@ void TaskSpreadsheetView::loadGuiFromView()
     parseCellAddress(ui->lineEdit_EndCell->text(), m_endCol, m_endRow);
 
     ui->fontComboBox_Font->setCurrentFont(QFont(QString::fromStdString(m_viewObject->Font.getValue())));
-    ui->doubleSpinBox_TextSize->setValue(m_viewObject->TextSize.getValue());
+    ui->qsbTextSize->setValue(m_viewObject->TextSize.getValue());
     ui->doubleSpinBox_Scale->setValue(m_viewObject->Scale.getValue());
     ui->cpFrameColor->setColor(m_viewObject->TextColor.getValue().asValue<QColor>());
-    ui->doubleSpinBox_LineWidth->setValue(m_viewObject->LineWidth.getValue());
+    ui->qsbLineWidth->setValue(m_viewObject->LineWidth.getValue());
 
     auto* vps = getVps();
     if (vps) {
