@@ -308,6 +308,148 @@ void writeRawBufferWindows(std::uint32_t fileSize)
     fcrashFile.write(fileBuffer, fileSize);
     fcrashFile.close();
 }
+
+# ifdef FC_HAVE_CPPTRACE
+// The Format only has names for these two architectures, and they are unwound in the same way: only
+// the registers differ.
+#  if defined(_M_X64)
+DWORD64 programCounter(const CONTEXT& context)
+{
+    return context.Rip;
+}
+
+DWORD64 stackPointer(const CONTEXT& context)
+{
+    return context.Rsp;
+}
+
+void returnFromLeafFunction(CONTEXT& context)
+{
+    context.Rip = *reinterpret_cast<const DWORD64*>(context.Rsp);  // NOLINT
+    context.Rsp += sizeof(DWORD64);
+}
+#  elif defined(_M_ARM64)
+DWORD64 programCounter(const CONTEXT& context)
+{
+    return context.Pc;
+}
+
+DWORD64 stackPointer(const CONTEXT& context)
+{
+    return context.Sp;
+}
+
+void returnFromLeafFunction(CONTEXT& context)
+{
+    context.Pc = context.Lr;
+}
+#  endif
+
+/**
+ * Walk the stack of the current thread, starting from the given context.
+ *
+ * This does not use cpptrace, which walks the stack with DbgHelp. DbgHelp works from a list of
+ * modules that is made when it is initialized, so it loses its way at the first module that was
+ * loaded later, such as a workbench. It then continues with whatever values it finds on the stack.
+ * The functions used here ask the system's loader instead, which always knows every module.
+ *
+ * Only addresses that are inside a module are stored. Any other value could be a piece of the
+ * user's data, which must not end up in a crash report.
+ *
+ * @param[in,out] context Where to start. Used as working storage, because there might not be much
+ *                        stack left to store another one on.
+ * @param[out] addresses Storage for at least MaxFrames addresses. The first is the instruction the
+ *                       context points to, the others are inside the call instructions.
+ * @return The number of addresses that were stored
+ */
+std::size_t walkStack(CONTEXT& context, cpptrace::frame_ptr* addresses) noexcept
+{
+    std::size_t count = 0;
+#  if defined(_M_X64) || defined(_M_ARM64)
+    ULONG_PTR stackLow = 0;
+    ULONG_PTR stackHigh = 0;
+    GetCurrentThreadStackLimits(&stackLow, &stackHigh);
+
+    // The stack might be corrupt, so be prepared for a fault while reading it. In that case, keep
+    // the part that was already found.
+    __try {
+        for (std::uint32_t depth = 0; depth < MaxFrames; ++depth) {
+            const DWORD64 previousStackPointer = stackPointer(context);
+            const bool isOnStack = previousStackPointer >= stackLow
+                && previousStackPointer <= stackHigh - sizeof(DWORD64);
+            // The place of the crash doesn't depend on the stack, but all of its callers do
+            if (!isOnStack && depth > 0) {
+                break;
+            }
+
+            const DWORD64 pc = programCounter(context);
+            // A return address is that of the instruction after the call, which might even belong
+            // to the next function
+            const DWORD64 address = depth == 0 ? pc : pc - 1;
+
+            void* moduleBase = nullptr;
+            if (RtlPcToFileHeader(reinterpret_cast<void*>(address), &moduleBase)) {  // NOLINT
+                addresses[count] = address;
+                ++count;
+            }
+
+            if (!isOnStack) {
+                break;
+            }
+
+            DWORD64 imageBase = 0;
+            if (auto* function = RtlLookupFunctionEntry(address, &imageBase, nullptr)) {
+                void* handlerData = nullptr;
+                DWORD64 establisherFrame = 0;
+                RtlVirtualUnwind(
+                    UNW_FLAG_NHANDLER,
+                    imageBase,
+                    pc,
+                    function,
+                    &context,
+                    &handlerData,
+                    &establisherFrame,
+                    nullptr
+                );
+            }
+            else if (depth == 0) {
+                // Either a leaf function, which doesn't need an entry, or a call to an address that
+                // isn't a function at all. The return address is in the same place for both.
+                returnFromLeafFunction(context);
+            }
+            else {
+                break;  // Every function that calls another one has an entry, so this isn't one
+            }
+
+            if (programCounter(context) == 0 || stackPointer(context) < previousStackPointer) {
+                break;
+            }
+        }
+    }
+    __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+#  endif
+    return count;
+}
+
+/// Find the modules that the frames of the current thread are in, starting from the given context.
+cpptrace::object_trace captureStack(const CONTEXT& start)
+{
+    // Not on the stack, because that might be what we have run out of
+    static CONTEXT context;
+    static cpptrace::frame_ptr addresses[MaxFrames];
+
+    context = start;
+    const std::size_t count = walkStack(context, addresses);
+    try {
+        return cpptrace::raw_trace {{addresses, addresses + count}}.resolve_object_trace();
+    }
+    catch (...) {
+        // There might not be any memory left. A report without a stack is still worth writing.
+        return {};
+    }
+}
+# endif
 }  // namespace
 
 void Writer::handleException(_EXCEPTION_POINTERS* exceptionInfo)
@@ -318,7 +460,7 @@ void Writer::handleException(_EXCEPTION_POINTERS* exceptionInfo)
     const auto* record = exceptionInfo->ExceptionRecord;
     header.code = record->ExceptionCode;
     // The faulting data address is only defined for these two codes; the faulting instruction is
-    // frame 0 of the captured stack.
+    // frame 0 of the captured stack, unless it is outside of any module.
     if (record->ExceptionCode == EXCEPTION_ACCESS_VIOLATION
         || record->ExceptionCode == EXCEPTION_IN_PAGE_ERROR) {
         header.faultAddress = record->ExceptionInformation[1];
@@ -329,8 +471,9 @@ void Writer::handleException(_EXCEPTION_POINTERS* exceptionInfo)
     std::uint32_t frameCount = 0;
 # ifdef FC_HAVE_CPPTRACE
     // Windows SEH is NOT async-signal-safe anyway, so no need to take the long path we do on POSIX:
-    constexpr std::size_t skip {0};  // Don't skip any frames at this stage
-    auto trace = cpptrace::generate_object_trace(skip);
+    // Start from the crash, not from here: this function can be called by way of another module's
+    // exception filter (.NET's, for example), and none of that is of any interest.
+    const auto trace = captureStack(*exceptionInfo->ContextRecord);
     for (const auto& objectFrame : trace) {
         Frame extractedFrame;
         extractedFrame.rawAddress = objectFrame.raw_address;
@@ -376,9 +519,11 @@ void Writer::prewarm()
     // any needed dynamic loading mechanism is run (we can't let those loads run during a signal
     // handler).
 
-# ifdef FC_CRASHREPORTER_WINDOWS
-    [[maybe_unused]] auto trace = cpptrace::generate_object_trace();
-# else
+# if defined(_MSC_VER)  // Must match the guard on Writer::handleException in Writer.h
+    CONTEXT context;
+    RtlCaptureContext(&context);
+    [[maybe_unused]] auto trace = captureStack(context);
+# elif defined(FC_CRASHREPORTER_POSIX)
     cpptrace::frame_ptr buffer[MaxFrames];
     auto frameCount = cpptrace::safe_generate_raw_trace(buffer, MaxFrames, 0);
 
