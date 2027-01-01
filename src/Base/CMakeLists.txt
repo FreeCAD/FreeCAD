@@ -170,6 +170,11 @@ endif(SWIG_FOUND)
 
 SOURCE_GROUP("pycxx" FILES ${PYCXX_SOURCES})
 
+# PyCXX headers provided by some distributions uses deprecated Python APIs
+set_property(SOURCE ${PYCXX_SOURCES} APPEND PROPERTY COMPILE_OPTIONS
+    "$<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang>:-Wno-error=deprecated-declarations>"
+)
+
 SET(FreeCADBase_Pyi_SRCS
     Axis.pyi
     BaseClass.pyi

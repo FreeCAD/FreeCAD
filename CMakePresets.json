@@ -78,6 +78,10 @@
           "CMAKE_BUILD_TYPE": {
             "type": "STRING",
             "value": "Release"
+          },
+          "FREECAD_WARN_ERROR": {
+            "type": "BOOL",
+            "value": "ON"
           }
         }
       },
@@ -265,13 +269,7 @@
         "inherits": [
           "release",
           "conda"
-        ],
-        "cacheVariables": {
-            "FREECAD_WARN_ERROR": {
-            "type": "BOOL",
-            "value": "ON"
-          }
-        }
+        ]
       },
       {
         "name": "conda-linux-debug",
