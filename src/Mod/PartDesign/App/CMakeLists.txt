@@ -140,7 +140,7 @@ SET(PartDesign_SRCS
     ${Python_SRCS}
 )
 
-add_library(PartDesign SHARED ${PartDesign_SRCS})
+freecad_add_app_library(PartDesign ${PartDesign_SRCS})
 target_include_directories(
     PartDesign
     PRIVATE

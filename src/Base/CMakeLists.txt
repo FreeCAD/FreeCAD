@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
-add_library(FreeCADBase SHARED)
+freecad_add_app_library(FreeCADBase)
 add_dependencies(FreeCADBase fc_version)
 
 check_cxx_source_compiles(
@@ -118,7 +118,7 @@ if(cpptrace_FOUND)
 endif()
 
 if (BUILD_DYNAMIC_LINK_PYTHON)
-    list(APPEND FreeCADBase_LIBS ${Python3_LIBRARIES})
+    list(APPEND FreeCADBase_LIBS Python3::Python)
 endif (BUILD_DYNAMIC_LINK_PYTHON)
 
 # needed for OpenSUSE

@@ -1,5 +1,14 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
+# Build everything in a single static executable for WebAssembly builds
+function(freecad_add_app_library target)
+    if(EMSCRIPTEN)
+        add_library(${target} STATIC ${ARGN})
+    else()
+        add_library(${target} SHARED ${ARGN})
+    endif()
+endfunction()
+
 add_subdirectory(Build)
 add_subdirectory(3rdParty)
 

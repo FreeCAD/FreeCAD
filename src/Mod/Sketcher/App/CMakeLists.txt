@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileNotice: Part of the FreeCAD project.
 
-add_library(Sketcher SHARED)
+freecad_add_app_library(Sketcher)
 
 # Uncomment this code if you want to try Eigen's multithread
 #find_package(OpenMP)

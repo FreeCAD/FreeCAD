@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileNotice: Part of the FreeCAD project.
 
-add_library(FreeCADApp SHARED)
+freecad_add_app_library(FreeCADApp)
 
 if(WIN32)
     add_definitions(-DFCApp)

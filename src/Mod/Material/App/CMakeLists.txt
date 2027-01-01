@@ -135,7 +135,7 @@ if(BUILD_MATERIAL_EXTERNAL)
     )
 endif(BUILD_MATERIAL_EXTERNAL)
 
-add_library(Materials SHARED ${Materials_SRCS})
+freecad_add_app_library(Materials ${Materials_SRCS})
 
 if(FREECAD_USE_PCH)
     target_precompile_headers(Materials PRIVATE
