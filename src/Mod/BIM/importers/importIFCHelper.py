@@ -478,6 +478,18 @@ def getColorFromMaterial(material):
     return None
 
 
+def getTransparency(color_data):
+    """Return the ViewObject.Transparency value of a color tuple, or None.
+
+    `color_data` is (r, g, b, transparency) as returned by `getColorFromStyledItem`,
+    where the transparency is already a percentage from 0 (opaque) to 100.
+    `ViewObject.Transparency` is a percentage property that only accepts integers."""
+
+    if not color_data or len(color_data) < 4 or color_data[3] is None:
+        return None
+    return max(0, min(100, int(round(color_data[3]))))
+
+
 def color2colorRGB(color_data):
 
     if color_data is None:
@@ -1148,8 +1160,9 @@ def applyColorDict(doc, colordict=None):
                 color = colordict[obj.Name]
                 if hasattr(obj.ViewObject, "ShapeColor"):
                     obj.ViewObject.ShapeColor = tuple(color[0:3])
-                if hasattr(obj.ViewObject, "Transparency") and (len(color) >= 4):
-                    obj.ViewObject.Transparency = 1.0 - color[3]
+                transparency = getTransparency(color)
+                if hasattr(obj.ViewObject, "Transparency") and transparency is not None:
+                    obj.ViewObject.Transparency = transparency
     else:
         print("No valid color dict to apply")
 
