@@ -114,7 +114,9 @@ class TestBimPsetEnumerationsIfc(unittest.TestCase):
 
     def test_get_enumeration(self):
         get = self.ifcbin.getEnumeration
-        self.assertEqual(get("Pset_WallCommon", "Status", "IfcLabel", "NEW")[0], "PEnum_ElementStatus")
+        self.assertEqual(
+            get("Pset_WallCommon", "Status", "IfcLabel", "NEW")[0], "PEnum_ElementStatus"
+        )
         self.assertIsNone(get("Pset_WallCommon", "Status", "IfcLabel", "not in the list"))
         self.assertIsNone(get("Pset_WallCommon", "Status", "IfcText", "NEW"))
         self.assertIsNone(get("Pset_WallCommon", "Reference", "IfcLabel", "NEW"))
@@ -130,7 +132,9 @@ class TestBimPsetEnumerationsIfc(unittest.TestCase):
         # the enumeration is shared and holds all the allowed values
         self.assertIs(p1.EnumerationReference, p2.EnumerationReference)
         self.assertEqual(p1.EnumerationReference.Name, "PEnum_ElementStatus")
-        self.assertEqual([v.wrappedValue for v in p1.EnumerationReference.EnumerationValues], values)
+        self.assertEqual(
+            [v.wrappedValue for v in p1.EnumerationReference.EnumerationValues], values
+        )
 
     def test_import_enumerated_value(self):
         from importers import importIFCHelper
