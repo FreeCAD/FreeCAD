@@ -186,6 +186,13 @@ public:
     static FaceFinderVersion faceFinderVersion();
     static void setFaceFinderVersion(FaceFinderVersion version);
 
+    static double auxiliaryTailLengthMM();
+    static double auxiliaryArrowheadSizeMM();
+    static double auxiliarySymbolTextSizeMM();
+    static double auxiliaryWhiteSpaceMM();
+    static double auxiliaryViewSeparationMM();
+    static bool auxiliaryAutoPlace();
+
 };
 
 
