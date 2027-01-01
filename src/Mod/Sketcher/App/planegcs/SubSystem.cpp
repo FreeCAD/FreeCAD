@@ -54,18 +54,25 @@ void SubSystem::initialize(VEC_pD& params, MAP_pD_pD& reductionmap)
     csize = static_cast<int>(clist.size());
 
     // tmpplist will contain the subset of parameters from params that are
-    // relevant for the constraints listed in clist
+    // relevant for the constraints listed in clist, in the order of params.
+    // (Ordering by pointer value would make the order of the unknowns, and
+    // hence the solution, depend on the heap layout.)
     VEC_pD tmpplist;
     {
-        SET_pD s1(params.begin(), params.end());
-        SET_pD s2;
+        SET_pD s2;  // membership test only, never iterated
         for (std::vector<Constraint*>::iterator constr = clist.begin(); constr != clist.end();
              ++constr) {
             (*constr)->revertParams();  // ensure that the constraint points to the original parameters
             VEC_pD constr_params = (*constr)->params();
             s2.insert(constr_params.begin(), constr_params.end());
         }
-        std::set_intersection(s1.begin(), s1.end(), s2.begin(), s2.end(), std::back_inserter(tmpplist));
+        SET_pD seen;
+        tmpplist.reserve(params.size());
+        for (double* param : params) {
+            if (s2.count(param) != 0 && seen.insert(param).second) {
+                tmpplist.push_back(param);
+            }
+        }
     }
 
     plist.clear();
@@ -134,8 +141,12 @@ void SubSystem::initialize(VEC_pD& params, MAP_pD_pD& reductionmap)
 void SubSystem::redirectParams()
 {
     // copying values to pvals
-    for (MAP_pD_pD::const_iterator p = pmap.begin(); p != pmap.end(); ++p) {
-        *(p->second) = *(p->first);
+    // Each entry of pvals is seeded from the parameter kept by the equality
+    // reduction (plist[j]). Copying over all of pmap instead visits the
+    // parameters in address order, so a merged group would start from the
+    // value of whichever member has the highest heap address.
+    for (int j = 0; j < psize; j++) {
+        pvals[j] = *plist[j];
     }
 
     // redirect constraints to point to pvals
