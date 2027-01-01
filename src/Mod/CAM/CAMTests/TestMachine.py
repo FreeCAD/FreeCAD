@@ -722,7 +722,9 @@ class TestPostSwapValidation(PathTestUtils.PathTestBase):
         """An enum field takes a member, a raw value, or a member name."""
         default = ToolChangeFormat.M6_T
         self.assertIs(self.processing("f", default, ToolChangeFormat.T_M6), ToolChangeFormat.T_M6)
-        self.assertIs(self.processing("f", default, ToolChangeFormat.T_M6.value), ToolChangeFormat.T_M6)
+        self.assertIs(
+            self.processing("f", default, ToolChangeFormat.T_M6.value), ToolChangeFormat.T_M6
+        )
         # A post author writing the name instead of the value is an easy mistake
         self.assertIs(self.processing("f", default, "T_M6"), ToolChangeFormat.T_M6)
 
@@ -905,7 +907,10 @@ class TestPostSwapPlan(PathTestUtils.PathTestBase):
         """Setting up the popup never modifies the machine."""
         self.machine.processing.split_arcs = True
         self.machine.postprocessor_properties = {"a": 1}
-        before = (copy.deepcopy(self.machine.processing), dict(self.machine.postprocessor_properties))
+        before = (
+            copy.deepcopy(self.machine.processing),
+            dict(self.machine.postprocessor_properties),
+        )
         schema = [{"name": "a", "type": "int", "default": 2}]
         self.build(
             self.machine,
@@ -990,7 +995,9 @@ class TestPostSwapApply(PathTestUtils.PathTestBase):
         self.machine = Machine()
 
     def _processing(self, key, target):
-        return self.Change("processing", key, key, getattr(self.machine.processing, key), target, "post")
+        return self.Change(
+            "processing", key, key, getattr(self.machine.processing, key), target, "post"
+        )
 
     def _property(self, key, current, target, stored=True):
         return self.Change("property", key, key, current, target, "post", stored=stored)
@@ -1037,6 +1044,7 @@ class TestPostSwapApply(PathTestUtils.PathTestBase):
             [self._property("bad", 1, 2), self._property("good", 1, 2)],
         )
         self.assertEqual(dict(self.machine.postprocessor_properties), {"good": 2})
+
 
 class TestPostSwapDialog(PathTestUtils.PathTestBase):
     """The checkbox logic of the swap dialog (needs a Qt application)."""
