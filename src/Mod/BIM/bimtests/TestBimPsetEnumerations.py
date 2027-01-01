@@ -97,7 +97,9 @@ class TestBimPsetEnumerations(unittest.TestCase):
         self.assertEqual(lines, sorted(lines))
 
     def test_known_enumeration(self):
-        data = BimIfcPsetData.readPsetEnumerationData(os.path.join(PRESETS, "pset_enumerations.csv"))
+        data = BimIfcPsetData.readPsetEnumerationData(
+            os.path.join(PRESETS, "pset_enumerations.csv")
+        )
         name, values = data[("Pset_ConcreteElementGeneral", "AssemblyPlace")]
         self.assertEqual(name, "PEnum_AssemblyPlace")
         self.assertIn("FACTORY", values)
