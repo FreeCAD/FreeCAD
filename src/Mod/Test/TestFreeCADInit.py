@@ -109,6 +109,18 @@ class FreeCADInitContractTest(unittest.TestCase):
         self.assertIs(getattr(main, "IntEnum"), IntEnum)
         self.assertIs(getattr(main, "datetime"), datetime)
 
+    def test_bootstrap_helpers_are_removed(self) -> None:
+        main = sys.modules["__main__"]
+        for name in (
+            "dataclasses",
+            "platform",
+            "Transient",
+            "transient",
+            "_globals_before_init",
+            "_globals_before_gui_init",
+        ):
+            self.assertFalse(hasattr(main, name), name)
+
 
 if __name__ == "__main__":
     unittest.main()
