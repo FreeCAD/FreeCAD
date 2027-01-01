@@ -565,6 +565,7 @@ void TaskMultiTransformParameters::finishAdd(std::string& newFeatName)
     // This means that in order to insert at the beginning, the user has to use "Move Up" in the
     // menu
     App::DocumentObject* newFeature = pcMultiTransform->getDocument()->getObject(newFeatName.c_str());
+    setDefaultReference(newFeature, pcMultiTransform->TransformMode.isValue("Features"));
     std::vector<App::DocumentObject*> transformFeatures = pcMultiTransform->Transformations.getValues();
     if (row == ui->listTransformFeatures->model()->rowCount() - 1) {
         // Note: Inserts always happen before the specified iterator so in order to append at the

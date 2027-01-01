@@ -13,7 +13,13 @@ PROPERTY_SOURCE_WITH_EXTENSIONS(PartDesign::CircularPattern, PartDesign::Transfo
 
 CircularPattern::CircularPattern()
 {
+    enableFeatureReferences();
     Part::CircularPatternExtension::initExtension(this);
+}
+
+Base::Vector3d CircularPattern::featureCenter() const
+{
+    return patternFeatureCenter(*this);
 }
 
 const std::list<gp_Trsf> CircularPattern::getTransformations(const std::vector<App::DocumentObject*>)

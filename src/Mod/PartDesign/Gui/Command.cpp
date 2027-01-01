@@ -65,6 +65,7 @@
 #include "ReferenceSelection.h"
 #include "SketchWorkflow.h"
 #include "TaskFeaturePick.h"
+#include "TaskTransformedParameters.h"
 #include "Utils.h"
 #include "WorkflowManager.h"
 #include "ViewProvider.h"
@@ -2323,7 +2324,7 @@ void prepareTransformed(
             FCMD_OBJ_CMD(Feat, str.str().c_str());
         }
 
-        // TODO What is this function supposed to do? (2015-08-05, Fat-Zer)
+        PartDesignGui::TaskTransformedParameters::setDefaultReference(Feat, !features.empty());
         func(Feat, features);
 
         // Set the tip of the body
@@ -2581,8 +2582,6 @@ void CmdPartDesignPathPattern::activated(int iMsg)
 
     auto worker =
         [cmd = this](App::DocumentObject* feat, std::vector<App::DocumentObject*> /*features*/) {
-            FCMD_OBJ_CMD(feat, "RelativeToFirst = True");
-
             finishTransformed(cmd, feat);
         };
     prepareTransformed(pcActiveBody, this, "PathPattern", worker);

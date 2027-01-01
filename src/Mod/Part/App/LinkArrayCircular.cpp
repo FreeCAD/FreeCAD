@@ -43,6 +43,7 @@ void LinkArrayCircular::onDocumentRestored()
 void LinkArrayCircular::setAxisLinkScope()
 {
     Axis.setScope(App::LinkScope::Global);
+    Reference.setScope(App::LinkScope::Global);
 }
 
 std::vector<Base::Placement> LinkArrayCircular::getElementPlacements()

@@ -8,15 +8,20 @@
 #include <cmath>
 #include <limits>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <BRepAdaptor_Curve.hxx>
+#include <BRepBuilderAPI_MakeVertex.hxx>
+#include <BRepExtrema_DistShapeShape.hxx>
+#include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepTools_WireExplorer.hxx>
 #include <GCPnts_AbscissaPoint.hxx>
 #include <Precision.hxx>
 #include <TopExp.hxx>
 #include <TopoDS.hxx>
+#include <TopoDS_Compound.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Vertex.hxx>
 #include <gp_Mat.hxx>
@@ -38,7 +43,7 @@
 
 using namespace Part;
 
-EXTENSION_PROPERTY_SOURCE(Part::PathPatternExtension, App::DocumentObjectExtension)
+EXTENSION_PROPERTY_SOURCE(Part::PathPatternExtension, Part::PatternReferenceExtension)
 
 const App::PropertyIntegerConstraint::Constraints PathPatternExtension::intCount
     = {1, std::numeric_limits<int>::max(), 1};
@@ -161,6 +166,28 @@ std::vector<TopoDS_Edge> getPathEdges(const App::PropertyLinkSub& pathProperty)
     return result;
 }
 
+gp_Pnt closestPointOnPath(
+    const gp_Pnt& reference,
+    const std::vector<TopoDS_Edge>& edges,
+    const gp_Trsf& pathToBody
+)
+{
+    // Use only the selected, bounded edges so end points are candidates too.
+    BRep_Builder builder;
+    TopoDS_Compound path;
+    builder.MakeCompound(path);
+    for (const auto& edge : edges) {
+        builder.Add(path, edge);
+    }
+
+    const auto point = reference.Transformed(pathToBody.Inverted());
+    BRepExtrema_DistShapeShape distance(BRepBuilderAPI_MakeVertex(point).Vertex(), path);
+    if (!distance.IsDone() || distance.NbSolution() == 0) {
+        throw Base::ValueError("Cannot project the reference point onto the path");
+    }
+    return distance.PointOnShape2(1).Transformed(pathToBody);
+}
+
 double edgeLength(const TopoDS_Edge& edge)
 {
     BRepAdaptor_Curve curve(edge);
@@ -267,7 +294,7 @@ std::vector<double> calculateDistances(
  * perpendicular to X to define Z. If they are parallel, a world axis supplies a stable fallback. Y
  * completes a right-handed frame.
  */
-std::tuple<gp_Trsf, gp_Pnt, gp_Vec> frameAt(
+std::pair<gp_Trsf, gp_Vec> frameAt(
     const std::vector<TopoDS_Edge>& edges,
     const std::vector<double>& ends,
     double distance,
@@ -363,7 +390,7 @@ std::tuple<gp_Trsf, gp_Pnt, gp_Vec> frameAt(
     // toOrigin -> rotationTransform -> toTarget
     const gp_Trsf frame = toTarget * rotationTransform * toOrigin;
 
-    return {frame, position, currentTangent};
+    return {frame, currentTangent};
 }
 
 }  // namespace
@@ -425,6 +452,13 @@ PathPatternExtension::PathPatternExtension()
         "Traverses the path in reverse."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
+        ProjectPoint,
+        (false),
+        "PathPattern",
+        App::Prop_None,
+        "Projects the reference point onto the closest point on the path to preserve its offset."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
         Align,
         (false),
         "PathPattern",
@@ -459,20 +493,6 @@ PathPatternExtension::PathPatternExtension()
         App::Prop_None,
         "Reverse the tangent axis' direction."
     );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        RelativeToFirst,
-        (false),
-        "PathPattern",
-        App::Prop_None,
-        "Moves all transformations relative to the first one."
-    );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        OriginPointIndex,
-        (0),
-        "PathPattern",
-        App::Prop_None,
-        "The origin point index, used for the identity transformation."
-    );
     updatePropertyStatus();
 }
 
@@ -481,7 +501,22 @@ bool PathPatternExtension::identityTransformSuppressed() const
     return true;
 }
 
+std::optional<PatternReferenceExtension::Positions> PathPatternExtension::getReferencePositions() const
+{
+    if (!Path.getValue()) {
+        return std::nullopt;
+    }
+    Positions positions;
+    evaluatePattern(&positions);
+    return positions;
+}
+
 std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
+{
+    return evaluatePattern(nullptr);
+}
+
+std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) const
 {
     if (!Path.getValue()) {
         return {};
@@ -496,11 +531,21 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
         : localPlacement(target);
     const gp_Trsf targetToBody = Base::convertTo<gp_Trsf>(targetPlacement);
     const gp_Trsf bodyToTarget = targetToBody.Inverted();
+    const gp_Pnt reference = referencePoint(bodyGlobal).value_or(gp_Pnt());
+    if (positions) {
+        *positions = Positions {
+            Base::convertTo<Base::Vector3d>(reference.Transformed(bodyToTarget)),
+            std::nullopt
+        };
+        return {};
+    }
 
     auto edges = getPathEdges(Path);
     const gp_Trsf pathToBody = Base::convertTo<gp_Trsf>(
         bodyGlobal.inverse() * parentGlobalPlacement(Path.getValue())
     );
+    const gp_Pnt anchor = ProjectPoint.getValue() ? closestPointOnPath(reference, edges, pathToBody)
+                                                  : reference;
     if (reversed) {
         std::reverse(edges.begin(), edges.end());
         for (auto& edge : edges) {
@@ -578,17 +623,8 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
         wantedVertical.Reverse();
     }
 
-    const bool relative = RelativeToFirst.getValue();
-    const int originIndex = relative
-        ? ((OriginPointIndex.getValue() % distances.size()) + distances.size()) % distances.size()
-        : 0;
-
-    if (originIndex < 0 || static_cast<std::size_t>(originIndex) >= distances.size()) {
-        throw Base::ValueError("Origin point index is out of range");
-    }
-
-    auto [originFrame, originPosition, originTangent]
-        = frameAt(edges, ends, distances[originIndex], Align.getValue(), wantedVertical, pathToBody);
+    auto [originFrame, originTangent]
+        = frameAt(edges, ends, distances.front(), Align.getValue(), wantedVertical, pathToBody);
 
     const auto wantedTangentOpt = getWantedDirection(TangentAxis);
     auto wantedTangent = wantedTangentOpt.value_or(originTangent);
@@ -603,11 +639,9 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
     );
     const gp_Quaternion tangentCorrection(wantedVertical, angle);
 
-    const gp_Pnt* anchor = relative ? &originPosition : nullptr;
-
     std::list<gp_Trsf> transformations;
     for (std::size_t i = 0; i < distances.size(); ++i) {
-        auto [frame, position, tangent] = frameAt(
+        auto [frame, tangent] = frameAt(
             edges,
             ends,
             distances[i],
@@ -616,7 +650,7 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
             pathToBody,
             Align.getValue() ? &originTangent : nullptr,
             Align.getValue() ? &tangentCorrection : nullptr,
-            anchor
+            &anchor
         );
 
         transformations.push_back(bodyToTarget * frame * targetToBody);
@@ -647,17 +681,17 @@ short PathPatternExtension::extensionMustExecute()
 {
     return Path.isTouched() || Count.isTouched() || SpacingMode.isTouched() || Spacing.isTouched()
         || StartOffset.isTouched() || EndOffset.isTouched() || ReversePath.isTouched()
-        || Align.isTouched() || VerticalAxis.isTouched() || FlipVerticalAxis.isTouched()
-        || TangentAxis.isTouched() || FlipTangentAxis.isTouched() || OriginPointIndex.isTouched()
-        || RelativeToFirst.isTouched();
+        || ProjectPoint.isTouched() || Align.isTouched() || VerticalAxis.isTouched()
+        || FlipVerticalAxis.isTouched() || TangentAxis.isTouched() || FlipTangentAxis.isTouched()
+        || PatternReferenceExtension::extensionMustExecute();
 }
 
 void PathPatternExtension::extensionOnChanged(const App::Property* prop)
 {
-    if (prop == &SpacingMode || prop == &Align || prop == &RelativeToFirst) {
+    if (prop == &SpacingMode || prop == &Align) {
         updatePropertyStatus();
     }
-    App::DocumentObjectExtension::extensionOnChanged(prop);
+    PatternReferenceExtension::extensionOnChanged(prop);
 }
 
 void PathPatternExtension::updatePropertyStatus()
@@ -669,7 +703,6 @@ void PathPatternExtension::updatePropertyStatus()
     FlipVerticalAxis.setStatus(App::Property::Hidden, !Align.getValue());
     TangentAxis.setStatus(App::Property::Hidden, !Align.getValue());
     FlipTangentAxis.setStatus(App::Property::Hidden, !Align.getValue());
-    OriginPointIndex.setStatus(App::Property::Hidden, !RelativeToFirst.getValue());
 }
 
 std::optional<gp_Ax2> PathPatternExtension::getAxis(const App::PropertyLinkSub& property) const

@@ -56,6 +56,7 @@
 
 #include <Mod/Part/App/Datums.h>
 #include <Mod/Part/App/Part2DObject.h>
+#include <Mod/Part/App/PatternReferenceExtension.h>
 
 #include "BoxSelection.h"
 #include "CrossSections.h"
@@ -2590,6 +2591,10 @@ void activateLinkArrayCommand(
     if (!array) {
         command.abortCommand();
         return;
+    }
+
+    if (array->getExtension<Part::PatternReferenceExtension>()) {
+        Gui::Command::_doCommand(__FILE__, __LINE__, Gui::Command::Doc, "obj.ReferenceMode = 'Whole shape'");
     }
 
     if (source && array->getDocument()->recomputeFeature(array)) {

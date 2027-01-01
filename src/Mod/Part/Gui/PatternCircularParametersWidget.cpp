@@ -21,7 +21,7 @@ PatternCircularParametersWidget::PatternCircularParametersWidget(QWidget* parent
 {
     ui->setupUi(this);
     axisWidget->setupReferenceCombo(ui->axisCombo);
-    binormalAxisWidget->setSelectionIndex(AXIS_INDEX);
+    axisWidget->setSelectionIndex(AXIS_INDEX);
     binormalAxisWidget->setupReferenceCombo(ui->tangentAxisCombo);
     binormalAxisWidget->setSelectionIndex(BINORMAL_AXIS_INDEX);
 
@@ -91,7 +91,6 @@ void PatternCircularParametersWidget::bindProperties(
         const QSignalBlocker tangentialBlocker(ui->tangentialDistance);
         const QSignalBlocker circleCountBlocker(ui->numberCircles);
         const QSignalBlocker symmetryBlocker(ui->symmetry);
-        const QSignalBlocker centerAroundFeatureBlocker(ui->centerAroundFeature);
         const QSignalBlocker flipBinormalAxisBlocker(ui->flipTangentDirection);
         ui->radialDistance->setUnit(Base::Unit::Length);
         ui->tangentialDistance->setUnit(Base::Unit::Length);
@@ -104,7 +103,6 @@ void PatternCircularParametersWidget::bindProperties(
         ui->symmetry->setRange(symmetryProperty->getMinimum(), symmetryProperty->getMaximum());
         ui->numberCircles->bind(*numberCirclesProperty);
         ui->symmetry->bind(*symmetryProperty);
-        ui->centerAroundFeature->setChecked(startAtShape->getValue());
         ui->flipTangentDirection->setChecked(flipBinormalAxis->getValue());
     }
 
@@ -118,12 +116,18 @@ void PatternCircularParametersWidget::updateUI()
     }
 
     Base::StateLocker locker(blockUpdate, true);
+    ui->centerAroundFeature->setChecked(startAtShapeProperty->getValue());
     axisWidget->updateReferenceUI();
     binormalAxisWidget->updateReferenceUI();
     ui->radialDistance->setValue(radialDistanceProperty->getValue());
     ui->tangentialDistance->setValue(tangentialDistanceProperty->getValue());
     ui->numberCircles->setValue(numberCirclesProperty->getValue());
     ui->symmetry->setValue(symmetryProperty->getValue());
+}
+
+QComboBox* PatternCircularParametersWidget::referenceCombo() const
+{
+    return ui->referenceCombo;
 }
 
 bool PatternCircularParametersWidget::startAtShape() const

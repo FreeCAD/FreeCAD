@@ -144,6 +144,12 @@ void PatternInstanceControls::updatePositions()
     }
 
     const QSize hostSize = hostWidget->size();
+    std::vector<QPoint> markers;
+    for (const auto& position : markerPositions) {
+        markers.push_back(
+            viewer->toQPoint(viewer->getPointOnViewport(Base::convertTo<SbVec3f>(position)))
+        );
+    }
     for (auto& info : buttons) {
         if (!info.button) {
             continue;
@@ -158,6 +164,13 @@ void PatternInstanceControls::updatePositions()
         QPoint pxCoord = viewer->toQPoint(
             viewer->getPointOnViewport(Base::convertTo<SbVec3f>(info.instance.center))
         );
+        // Keep the suppression button clear of the reference and target markers.
+        for (const auto& marker : markers) {
+            if ((pxCoord - marker).manhattanLength() < buttonSize.width()) {
+                const int gap = buttonSize.height();
+                pxCoord.setY(marker.y() + (marker.y() > gap * 2 ? -gap : gap));
+            }
+        }
         if (hostWidget.data() != viewer.data()) {
             pxCoord = viewer->mapTo(hostWidget.data(), pxCoord);
         }

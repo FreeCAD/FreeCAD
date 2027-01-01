@@ -63,6 +63,11 @@ public:
     void setInstances(const std::vector<Instance>& instances);
     void clear();
 
+    void setMarkerPositions(const std::vector<Base::Vector3d>& positions)
+    {
+        markerPositions = positions;
+    }
+
 public Q_SLOTS:
     void updatePositions();
 
@@ -87,6 +92,7 @@ private:
 
     QPointer<Gui::View3DInventorViewer> viewer;
     QPointer<QWidget> hostWidget;
+    std::vector<Base::Vector3d> markerPositions;
     SoNodeSensor* cameraSensor = nullptr;
     std::vector<ButtonInfo> buttons;
 };

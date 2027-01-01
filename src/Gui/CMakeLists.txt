@@ -1296,6 +1296,8 @@ SET(FreeCADGui_CPP_SRCS
     DocumentPyImp.cpp
     DocumentObserver.cpp
     DocumentObserverPython.cpp
+    PointMarkers.cpp
+    PointMarkers.h
     EditableDatumLabel.cpp
     EditableDatumLabelPyImp.cpp
     ExpressionBinding.cpp

@@ -93,6 +93,8 @@ public:
     /// Exit the selection mode of the associated task panel
     void exitSelectionMode();
 
+    static void setDefaultReference(App::DocumentObject* pattern, bool usesFeatures);
+
     static void removeItemFromListWidget(QListWidget* widget, const QString& itemstr);
 
 protected:

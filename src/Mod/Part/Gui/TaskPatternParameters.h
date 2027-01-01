@@ -26,13 +26,16 @@
 #include <QCoreApplication>
 
 #include <Mod/Part/App/LinearPatternExtension.h>
+#include <Mod/Part/App/PatternReferenceExtension.h>
 #include <Mod/Part/PartGlobal.h>
 
 #include <Base/Vector3D.h>
 
+#include <memory>
 #include <string>
 #include <vector>
 
+class QComboBox;
 class QObject;
 class QWidget;
 class QTimer;
@@ -51,6 +54,7 @@ class PropertyLinkSub;
 namespace Gui
 {
 class ComboLinks;
+class PointMarkers;
 class View3DInventorViewer;
 }  // namespace Gui
 
@@ -62,6 +66,7 @@ class PatternCircularParametersWidget;
 class PatternPathParametersWidget;
 class PatternPointParametersWidget;
 class PatternReferenceWidget;
+class PatternInstanceControls;
 
 /**
  * Reusable implementation for task panels editing Part pattern extensions.
@@ -111,24 +116,32 @@ protected:
         App::PropertyLength* endOffset,
         App::PropertyDistance* cyclicOffset,
         App::PropertyBool* reversePath,
+        App::PropertyBool* projectPoint,
         App::PropertyBool* align,
         App::PropertyLinkSub* tangentAxis,
         App::PropertyBool* flipTangentAxis,
         App::PropertyLinkSub* verticalAxis,
-        App::PropertyBool* flipVerticalAxis,
-        App::PropertyInteger* originPointIndex,
-        App::PropertyBool* relativeToFirst
+        App::PropertyBool* flipVerticalAxis
     );
     void setupPointPatternParameterUI(
         QWidget* parent,
         QWidget* placeholder,
         QObject* signalContext,
         App::PropertyLinkSub* pointObject,
-        App::PropertyBool* relativeToFirst,
-        App::PropertyInteger* originPointIndex,
         App::PropertyBool* distanceBasedIndex
     );
 
+    void updateReferenceMarkers(
+        Gui::View3DInventorViewer* viewer,
+        const Base::Matrix4D& location,
+        PatternInstanceControls* controls
+    );
+    using ReferenceType = Part::PatternReferenceExtension::ReferenceType;
+    std::optional<ReferenceType> pendingReference;
+    bool selectPatternReference(App::DocumentObject* object, const std::string& subname);
+    virtual void cancelPatternSelection() = 0;
+    void updateReferenceCombo();
+    virtual bool patternUsesFeatures() const;
     void updatePatternParameterUI();
     void updatePatternSpacingLabels();
     void kickUpdateViewTimer() const;
@@ -171,6 +184,7 @@ protected:
     ) const;
 
 private:
+    void setupReferenceCombo(QComboBox* combo, QObject* context);
     void bindPatternProperties();
     void onUpdateViewTimer();
     void setupUpdateViewTimer(QObject* signalContext);
@@ -181,6 +195,8 @@ private:
     PatternCircularParametersWidget* circularParametersWidget = nullptr;
     PatternPathParametersWidget* pathParametersWidget = nullptr;
     PatternPointParametersWidget* pointParametersWidget = nullptr;
+    std::unique_ptr<Gui::PointMarkers> markers;
+    QComboBox* referenceCombo = nullptr;
     PatternReferenceWidget* activeDirectionWidget = nullptr;
     QTimer* updateViewTimer = nullptr;
 };

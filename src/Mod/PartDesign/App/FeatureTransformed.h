@@ -33,6 +33,11 @@
 #include "FeatureRefine.h"
 
 
+namespace Part
+{
+class PatternReferenceExtension;
+}
+
 namespace PartDesign
 {
 
@@ -80,6 +85,8 @@ public:
 
     /// Return true if this feature is a child of a MultiTransform
     bool isMultiTransformChild() const;
+
+    Base::Vector3d patternFeatureCenter(const Part::PatternReferenceExtension& reference) const;
 
     /// Get the list of transformations describing the members of the pattern
     // Note: Only the Scaled feature requires the originals
