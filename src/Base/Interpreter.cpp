@@ -70,7 +70,7 @@ constexpr std::size_t pythonErrorTextSize = 2024;
 using PythonErrorText = std::array<char, pythonErrorTextSize>;
 
 #ifndef FC_OS_EMSCRIPTEN
-#ifdef FC_OS_WIN32
+# ifdef FC_OS_WIN32
 /// Text of a Win32 error code, for diagnostics.
 std::string formatWin32Error(DWORD error)
 {
@@ -96,25 +96,25 @@ std::string formatWin32Error(DWORD error)
     }
     return text.empty() ? std::format("error {}", error) : std::format("{} (error {})", text, error);
 }
-#endif
+# endif
 
 /// Throw with the reason the python library location could not be determined.
 [[noreturn]] void throwPythonEnvironmentError()
 {
     constexpr const char* messageFormat = "Failed to configure python environment: {}";
-#ifdef FC_OS_WIN32
+# ifdef FC_OS_WIN32
     throw Base::RuntimeError(std::format(messageFormat, formatWin32Error(GetLastError())));
-#else
+# else
     throw Base::RuntimeError(
         std::format(messageFormat, "dladdr found no shared object for Py_Initialize")
     );
-#endif
+# endif
 }
 
 /// Locate libpython.so/dll/dylib dynamic library path on disk based on dynamic linking.
 fs::path getLibPythonDir()
 {
-#ifdef FC_OS_WIN32
+# ifdef FC_OS_WIN32
     constexpr DWORD flags = GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
         | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT;
     LPCWSTR moduleName = reinterpret_cast<LPCWSTR>(&Py_Initialize);  // NOLINT
@@ -129,14 +129,14 @@ fs::path getLibPythonDir()
         path.resize(length);
         return fs::path(path).parent_path();
     }
-#else
+# else
     // NOLINTNEXTLINE
     auto initAddr = reinterpret_cast<void*>(&Py_Initialize);
     Dl_info info;
     if (dladdr(initAddr, &info)) {
         return fs::path(info.dli_fname).parent_path().lexically_normal();
     }
-#endif
+# endif
     throwPythonEnvironmentError();
 }
 
@@ -148,12 +148,12 @@ bool isExecutableFile(const fs::path& path)
     if (ec || !fs::is_regular_file(status)) {
         return false;
     }
-#ifdef FC_OS_WIN32
+# ifdef FC_OS_WIN32
     return true;
-#else
+# else
     constexpr auto exec_bits = fs::perms::owner_exec | fs::perms::group_exec | fs::perms::others_exec;
     return (status.permissions() & exec_bits) != fs::perms::none;
-#endif
+# endif
 }
 
 /// Locate the python interpreter belonging to the loaded libpython. All candidates are
@@ -165,7 +165,7 @@ std::optional<fs::path> getPythonExecutablePath()
 {
     const fs::path base_path = getLibPythonDir();
 
-#ifdef FC_OS_WIN32
+# ifdef FC_OS_WIN32
     // The interpreter lives in the installation directory of the loaded pythonXY.dll
     // whose name already pins the version.
     const auto candidates = std::to_array({
@@ -173,7 +173,7 @@ std::optional<fs::path> getPythonExecutablePath()
         base_path.parent_path() / "python.exe",
         base_path / "DLLs" / "python.exe",
     });
-#else
+# else
     const std::string versioned = std::format("python{}.{}", PY_MAJOR_VERSION, PY_MINOR_VERSION);
     std::vector<fs::path> candidates {
         base_path.parent_path() / "bin" / versioned,  // conda/venv, homebrew framework
@@ -186,7 +186,7 @@ std::optional<fs::path> getPythonExecutablePath()
     if (lib_dir.filename() == "lib" || lib_dir.filename() == "lib64") {
         candidates.emplace_back(lib_dir.parent_path() / "bin" / versioned);
     }
-#endif
+# endif
 
     for (const auto& candidate : candidates) {
         if (isExecutableFile(candidate)) {

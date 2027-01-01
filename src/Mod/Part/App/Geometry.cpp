@@ -123,12 +123,12 @@
 
 // FreeType Headers
 #ifdef FCUseFreeType
-#include <ft2build.h>
-#include FT_FREETYPE_H
-#include FT_GLYPH_H
-#include FT_OUTLINE_H
+# include <ft2build.h>
+# include FT_FREETYPE_H
+# include FT_GLYPH_H
+# include FT_OUTLINE_H
 
-#include <hb.h>
+# include <hb.h>
 #endif
 
 // headers to scale text correctly
@@ -7631,13 +7631,13 @@ std::vector<TopoDS_Shape> makeTextWires(
     }
 
     if (fontFile.empty()) {
-#if defined(FC_OS_LINUX)
+# if defined(FC_OS_LINUX)
         fontFile = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
-#elif defined(FC_OS_WIN32)
+# elif defined(FC_OS_WIN32)
         fontFile = "C:/Windows/Fonts/Arial.ttf";
-#elif defined(FC_OS_MAC)
+# elif defined(FC_OS_MAC)
         fontFile = "/System/Library/Fonts/Helvetica.ttc";  // Common system default
-#endif
+# endif
     }
 
     std::vector<TopoDS_Shape> allWires;
