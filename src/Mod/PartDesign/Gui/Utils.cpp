@@ -23,6 +23,8 @@
  ***************************************************************************/
 
 
+#include <algorithm>
+
 #include <QMessageBox>
 #include <gp_Pln.hxx>
 #include <Precision.hxx>
@@ -30,6 +32,7 @@
 
 #include <App/Origin.h>
 #include <App/Datums.h>
+#include <App/Link.h>
 #include <App/Part.h>
 #include <Gui/Application.h>
 #include <Gui/CommandT.h>
@@ -168,17 +171,32 @@ PartDesign::Body* makeBodyActive(
 {
     App::DocumentObject* parent = nullptr;
     std::string sub;
+    std::ptrdiff_t fewestLinks = 0;
+    bool ambiguous = false;
 
+    // Copies shown by links have more links in their path than the body itself
     for (auto& v : body->getParents()) {
         if (v.first->getDocument() != doc) {
             continue;
         }
-        if (parent) {
-            body = nullptr;
-            break;
+        auto links = std::ranges::count_if(
+            v.first->getSubObjectList(v.second.c_str()),
+            [](const App::DocumentObject* obj) {
+                auto link = obj->getExtensionByType<App::LinkBaseExtension>(true);
+                return link && link->getLinkedObjectValue();
+            }
+        );
+        if (parent && (links > fewestLinks || (v.first == parent && v.second == sub))) {
+            continue;
         }
+        ambiguous = parent && links == fewestLinks;
         parent = v.first;
         sub = v.second;
+        fewestLinks = links;
+    }
+
+    if (ambiguous) {
+        body = nullptr;
     }
 
     if (body) {
