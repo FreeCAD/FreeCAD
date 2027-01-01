@@ -261,6 +261,32 @@ class FanucPost(GenericMultiAxisIndustrial):
                 ):
                     item.path = Path.Path(commands)
 
+    def _expand_postprocessor_commands(self, postables):
+        """Convert tapping feed and remove S before modal optimisation."""
+        super()._expand_postprocessor_commands(postables)
+
+        for section_name, sublist in postables:
+            for item in sublist:
+                if not item.path:
+                    continue
+
+                commands = []
+                changed = False
+
+                for cmd in item.path.Commands:
+                    if cmd.Name in Constants.GCODE_MOVE_TAP:
+                        cmd = self._tapping_to_speed(cmd)
+
+                        if "S" in cmd.Parameters:
+                            params = {k: v for k, v in cmd.Parameters.items() if k != "S"}
+                            cmd = Path.Command(cmd.Name, params, cmd.Annotations)
+                            changed = True
+
+                    commands.append(cmd)
+
+                if changed:
+                    item.path = Path.Path(commands)
+
     # ------------------------------------------------------------------
     # Command conversion
     # ------------------------------------------------------------------
@@ -277,6 +303,19 @@ class FanucPost(GenericMultiAxisIndustrial):
                 command.Annotations,
             )
         return super().convert_command_to_gcode(command)
+
+    def _convert_drill_cycle(self, command: Path.Command) -> str:
+        """Fanuc tapping cycles use the spindle speed set before the cycle."""
+        if command.Name in Constants.GCODE_MOVE_TAP and "S" in command.Parameters:
+            params = {k: v for k, v in command.Parameters.items() if k != "S"}
+            command = Path.Command(command.Name, params, command.Annotations)
+
+        doubles = self.values["OUTPUT_DOUBLES"]
+        self.values["OUTPUT_DOUBLES"] = True
+        try:
+            return self._convert_move(command)
+        finally:
+            self.values["OUTPUT_DOUBLES"] = doubles
 
     def _convert_move(self, command: Path.Command) -> str:
         """G0 G43 Z<clearance> H<n>: the offset block always carries its Z."""
