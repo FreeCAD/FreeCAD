@@ -46,9 +46,6 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include <QCryptographicHash>
-#include <QCoreApplication>
-
 #include <FCConfig.h>
 
 #include <App/DocumentPy.h>
@@ -56,7 +53,10 @@
 #include <Base/Console.h>
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
+#include <Base/PathUtils.h>
+#include <Base/Sha1.h>
 #include <Base/TimeInfo.h>
+#include <Base/Translation.h>
 #include <Base/Reader.h>
 #include <Base/Writer.h>
 #include <Base/Profiler.h>
@@ -1093,14 +1093,10 @@ std::string Document::getTransientDirectoryName(const std::string& uuid,
 {
     // Create a directory name of the form: {ExeName}_Doc_{UUID}_{HASH}_{PID}
     std::stringstream out;
-    QCryptographicHash hash(QCryptographicHash::Sha1);
-#if QT_VERSION < QT_VERSION_CHECK(6, 3, 0)
-    hash.addData(filename.c_str(), filename.size());
-#else
-    hash.addData(QByteArrayView(filename.c_str(), filename.size()));
-#endif
+    const std::string hashPrefix =
+        Base::sha1HexDigest(Base::asBytes(filename.data(), filename.size())).substr(0, 6);
     out << Application::getUserCachePath() << Application::getExecutableName() << "_Doc_"
-        << uuid << "_" << hash.result().toHex().left(6).constData() << "_"
+        << uuid << "_" << hashPrefix << "_"
         << Application::uniqueInstanceId();
     return out.str();
 }
@@ -1976,32 +1972,21 @@ bool Document::saveToFile(const char* filename) const
                       ->GetBool("BackupPolicy", true);
 
     auto canonical_path = [](const char* filename) {
-        try {
-#ifdef FC_OS_WIN32
-            QString utf8Name = QString::fromUtf8(filename);
-            auto realpath = fs::weakly_canonical(fs::absolute(fs::path(utf8Name.toStdWString())));
-            std::string nativePath = QString::fromStdWString(realpath.native()).toStdString();
-#else
-            auto realpath = fs::weakly_canonical(fs::absolute(fs::path(filename)));
-            std::string nativePath = realpath.native();
-#endif
-            // In case some folders in the path do not exist
-            auto parentPath = realpath.parent_path();
-            fs::create_directories(parentPath);
+        Base::NormalizePathOptions options;
+        options.makeAbsolute = true;
+        options.weaklyCanonical = true;
+        options.createParentDirectories = true;
 
-            return nativePath;
+        const auto path = Base::pathFromUtf8(filename ? std::string_view(filename) : std::string_view());
+        const auto normalized = Base::normalizePath(path, options);
+        if (!normalized) {
+            // Canonicalization can fail, e.g. on some network drives (#7277).
+            // Still create missing folders so that the file can be written.
+            options.weaklyCanonical = false;
+            Base::normalizePath(path, options);
+            return std::string(filename ? filename : "");
         }
-        catch (const std::exception&) {
-#ifdef FC_OS_WIN32
-            QString utf8Name = QString::fromUtf8(filename);
-            auto parentPath = fs::absolute(fs::path(utf8Name.toStdWString())).parent_path();
-#else
-            auto parentPath = fs::absolute(fs::path(filename)).parent_path();
-#endif
-            fs::create_directories(parentPath);
-
-            return std::string(filename);
-        }
+        return Base::FileInfo::pathToString(*normalized);
     };
 
     // realpath is canonical filename i.e. without symlink
@@ -2027,6 +2012,14 @@ bool Document::saveToFile(const char* filename) const
     // open extra scope to close ZipWriter properly
     {
         Base::FileInfo tmp(fn);
+
+        bool saved = false;
+        Base::ScopeGuard removeTemporaryFile([&] {
+            if (policy && !saved) {
+                tmp.deleteFile();
+            }
+        });
+
         Base::ofstream file(tmp, std::ios::out | std::ios::binary);
 
         Base::ZipWriter writer(file);
@@ -2034,6 +2027,7 @@ bool Document::saveToFile(const char* filename) const
             throw Base::FileException("Failed to open file", tmp);
         }
 
+        writer.setDocumentFileName(filename);
         writer.setComment("FreeCAD Document");
         writer.setLevel(compression);
         writer.putNextEntry("Document.xml");
@@ -2061,6 +2055,13 @@ bool Document::saveToFile(const char* filename) const
             message << writer.getErrors().front();
             throw Base::FileException(message.str().c_str(), tmp);
         }
+
+        writer.close();
+        file.close();
+        if (writer.isBad() || !file) {
+            throw Base::FileException("Failed to write all data to file", tmp);
+        }
+        saved = true;
 
         GetApplication().signalSaveDocument(*this);
     }

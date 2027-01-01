@@ -21,12 +21,13 @@
  ******************************************************************************/
 
 #include <array>
+#include <cstdlib>
 #include <format>
+#include <optional>
+#include <string_view>
+#include <system_error>
 #include <utility>
-#include <QDir>
-#include <QProcessEnvironment>
-#include <QStandardPaths>
-#include <QCoreApplication>
+#include <boost/version.hpp>
 
 #include "ApplicationDirectories.h"
 
@@ -36,12 +37,18 @@
 #include <pwd.h>
 #endif
 
+#if defined(FC_OS_WIN32)
+#include <windows.h>
+#endif
+
 #include <Base/FileInfo.h>
 #include <Base/Exception.h>
+#include <Base/PathUtils.h>
+#include <Base/PlatformPaths.h>
+#include <Base/Tools.h>
 #include "SafeMode.h"
 
 #include <Python.h>
-#include <QString>
 
 #include "Base/Console.h"
 
@@ -49,14 +56,19 @@
 using namespace App;
 namespace fs = std::filesystem;
 
-fs::path qstringToPath(const QString& path)
+FC_LOG_LEVEL_INIT("App", true, true)
+
+namespace
 {
+
 #if defined(FC_OS_WIN32)
-    return {path.toStdWString()};
-#else
-    return {path.toStdString()};
-#endif
+bool hasDllExtension(const char* name)
+{
+    return name && std::string_view(name).ends_with(".dll");
 }
+#endif
+
+}  // namespace
 
 ApplicationDirectories::ApplicationDirectories(std::map<std::string,std::string> &config)
 {
@@ -79,6 +91,11 @@ const fs::path& ApplicationDirectories::getUserHomePath() const
 
 const fs::path& ApplicationDirectories::getTempPath() const {
     return this->_temp;
+}
+
+void ApplicationDirectories::setTempPath(const fs::path& path)
+{
+    _temp = normalizeDirectory(path);
 }
 
 fs::path ApplicationDirectories::getTempFileName(const std::string & filename) const
@@ -151,12 +168,13 @@ fs::path ApplicationDirectories::findPath(const fs::path& stdHome, const fs::pat
     }
 
     // To write to our data path, we must create some directories, first.
-    if (create && !fs::exists(appData) && !Py_IsInitialized()) {
+    std::error_code ignored;  // create_directories() reports an inaccessible path
+    if (create && !fs::exists(appData, ignored) && !Py_IsInitialized()) {
         try {
             fs::create_directories(appData);
         } catch (const fs::filesystem_error& e) {
             THROWM(Base::FileSystemError,
-                   "Could not create directories in " + appData.string() + ". "
+                   "Could not create directories in " + Base::FileInfo::pathToString(appData) + ". "
                    "Failed with: " + e.code().message());
         }
     }
@@ -180,11 +198,9 @@ void ApplicationDirectories::appendVersionIfPossible(const fs::path& basePath,
         auto [major, minor] = _currentVersion;
         auto versionString = versionStringForPath(major, minor);
         subdirs.emplace_back(versionString);
-        auto versionedDir = pathToCheck / versionString;
-        if (!fs::exists(versionedDir)) {
-            fs::create_directories(versionedDir);
-        }
-    } else if (fs::exists(pathToCheck)) {
+        std::error_code ignored;  // findPath() reports a directory that can't be created
+        fs::create_directories(pathToCheck / versionString, ignored);
+    } else if (std::error_code ignored; fs::exists(pathToCheck, ignored)) {
         std::string version = mostRecentAvailableConfigVersion(pathToCheck);
         if (!version.empty()) {
             subdirs.emplace_back(std::move(version));
@@ -200,7 +216,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     bool keepDeprecatedPaths = mConfig.contains("KeepDeprecatedPaths");
 
     // std paths
-    _home = Base::FileInfo::stringToPath(mConfig.at("AppHomePath"));
+    _home = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")));
     mConfig["BinPath"] = mConfig.at("AppHomePath") + "bin" + PATHSEP;
     mConfig["DocPath"] = mConfig.at("AppHomePath") + "doc" + PATHSEP;
 
@@ -208,20 +224,32 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     auto [customHome, customData, customTemp] = getCustomPaths();
     _usingCustomDirectories = !customHome.empty() || !customData.empty();
 
-    // get the system standard paths
-    auto [configHome, dataHome, cacheHome, tempPath] = getStandardPaths();
+    // Base provides platform defaults; this class applies FreeCAD-specific
+    // overrides, versioning, and directory creation policy on top.
+    const auto standardPaths = Base::standardPaths();
+    auto configHome = standardPaths.config;
+    auto dataHome = standardPaths.data;
+    auto cacheHome = standardPaths.cache;
+    auto tempPath = standardPaths.temp;
+
+#if defined(FC_OS_WIN32) && (BOOST_VERSION < 107600)
+    // Keep the old behaviour for old Boost versions. On systems with
+    // non-7-bit-ASCII application data directories, GetTempPathW returns a path
+    // accepted by boost's narrow file_lock API. Boost 1.76 added wide path support.
+    tempPath = Base::FileInfo::stringToPath(Base::FileInfo::getTempPath());
+    cacheHome = tempPath;
+#endif
 
     if (mConfig.contains("SafeMode")) {
-        if (startSafeMode(mConfig)) {
-            // If we're in safe mode, don't try to set any directories here, they've been overridden
-            // by temp directories in the SafeMode setup.
-            return;
-        }
+        // If we're in safe mode, don't try to set any directories here, they've been overridden
+        // by temp directories in the SafeMode setup.
+        startSafeMode(mConfig);
+        return;
     }
 
     // User home path
     //
-    fs::path homePath = findUserHomePath(customHome);
+    fs::path homePath = normalizeDirectory(findUserHomePath(customHome));
     mConfig["UserHomePath"] = Base::FileInfo::pathToString(homePath);
     _userHome = homePath;
 
@@ -241,61 +269,68 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     // User data path
     //
     auto dataSubdirs = subdirs;
-    appendVersionIfPossible(dataHome, dataSubdirs, MissingDirectoryBehavior::doNotAppend);
-    fs::path data = findPath(dataHome, customData, dataSubdirs, true);
+    if (customData.empty()) {
+        appendVersionIfPossible(dataHome, dataSubdirs, MissingDirectoryBehavior::doNotAppend);
+    }
+    fs::path data = normalizeDirectory(findPath(dataHome, customData, dataSubdirs, true));
     _userAppData = data;
-    mConfig["UserAppData"] = Base::FileInfo::pathToString(data) + PATHSEP;
+    mConfig["UserAppData"] = Base::FileInfo::directoryToString(data);
 
 
     // User config path
     //
     auto configSubdirs = subdirs;
-    appendVersionIfPossible(configHome, configSubdirs, MissingDirectoryBehavior::doNotAppend);
-    fs::path config = findPath(configHome, customHome, configSubdirs, true);
+    if (customHome.empty()) {
+        appendVersionIfPossible(configHome, configSubdirs, MissingDirectoryBehavior::doNotAppend);
+    }
+    fs::path config = normalizeDirectory(findPath(configHome, customHome, configSubdirs, true));
     _userConfig = config;
-    mConfig["UserConfigPath"] = Base::FileInfo::pathToString(config) + PATHSEP;
+    mConfig["UserConfigPath"] = Base::FileInfo::directoryToString(config);
 
 
     // User cache path
     //
     std::vector<std::string> cacheDirs = subdirs;
-    appendVersionIfPossible(cacheHome, cacheDirs, MissingDirectoryBehavior::create);
+    if (customTemp.empty()) {
+        appendVersionIfPossible(cacheHome, cacheDirs, MissingDirectoryBehavior::create);
+    }
     cacheDirs.emplace_back("Cache");
-    fs::path cache = findPath(cacheHome, customTemp, cacheDirs, true);
+    fs::path cache = normalizeDirectory(findPath(cacheHome, customTemp, cacheDirs, true));
     _userCache = cache;
-    mConfig["UserCachePath"] = Base::FileInfo::pathToString(cache) + PATHSEP;
+    mConfig["UserCachePath"] = Base::FileInfo::directoryToString(cache);
 
 
     // Set application temporary directory
     //
     std::vector<std::string> empty;
-    fs::path tmp = findPath(tempPath, customTemp, empty, true);
+    fs::path tmp = normalizeDirectory(findPath(tempPath, customTemp, empty, true));
     _temp = tmp;
-    mConfig["AppTempPath"] = Base::FileInfo::pathToString(tmp) + PATHSEP;
+    mConfig["AppTempPath"] = Base::FileInfo::directoryToString(tmp);
 
 
     // Set the default macro directory
     //
     std::vector<std::string> macrodirs{"Macro"};
-    fs::path macro = findPath(_userAppData, customData, macrodirs, true);
+    fs::path macro = normalizeDirectory(findPath(_userAppData, customData, macrodirs, true));
     _userMacro = macro;
-    mConfig["UserMacroPath"] = Base::FileInfo::pathToString(macro) + PATHSEP;
+    mConfig["UserMacroPath"] = Base::FileInfo::directoryToString(macro);
 }
 
-bool ApplicationDirectories::startSafeMode(std::map<std::string,std::string>& mConfig)
+void ApplicationDirectories::startSafeMode(std::map<std::string,std::string>& mConfig)
 {
     SafeMode::StartSafeMode();
-    if (SafeMode::SafeModeEnabled()) {
-        _userAppData = mConfig["UserAppData"];
-        _userConfig = mConfig["UserConfigPath"];
-        _userCache = mConfig["UserCachePath"];
-        _temp = mConfig["AppTempPath"];
-        _userMacro = mConfig["UserMacroPath"];
-        _userHome = mConfig["UserHomePath"];
-        _usingCustomDirectories = true;
-        return true;
+    if (!SafeMode::SafeModeEnabled()) {
+        THROWM(Base::FileSystemError,
+               "Could not create Safe Mode directories in "
+                   + Base::FileInfo::pathToString(Base::standardPaths().temp));
     }
-    return false;
+    _userAppData = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserAppData"]));
+    _userConfig = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserConfigPath"]));
+    _userCache = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserCachePath"]));
+    _temp = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["AppTempPath"]));
+    _userMacro = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserMacroPath"]));
+    _userHome = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserHomePath"]));
+    _usingCustomDirectories = true;
 }
 
 std::filesystem::path ApplicationDirectories::sanitizePath(const std::string& pathAsString)
@@ -307,17 +342,25 @@ std::filesystem::path ApplicationDirectories::sanitizePath(const std::string& pa
     return {pathAsString};
 }
 
+fs::path ApplicationDirectories::normalizeDirectory(const fs::path& path)
+{
+    fs::path dir = path.has_filename() || !path.has_relative_path() ? path : path.parent_path();
+    return dir.make_preferred();
+}
+
 void ApplicationDirectories::configureResourceDirectory(const std::map<std::string,std::string>& mConfig) {
 #ifdef RESOURCEDIR
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(RESOURCEDIR);
     if (path.is_absolute()) {
-        _resource = path;
+        _resource = normalizeDirectory(path);
     } else {
-        _resource = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _resource = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _resource = Base::FileInfo::stringToPath(mConfig.at("AppHomePath"));
+    _resource = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")));
 #endif
 }
 
@@ -326,12 +369,14 @@ void ApplicationDirectories::configureLibraryDirectory(const std::map<std::strin
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(LIBRARYDIR);
     if (path.is_absolute()) {
-        _library = path;
+        _library = normalizeDirectory(path);
     } else {
-        _library = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _library = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _library = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / "lib";
+    _library = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / "lib");
 #endif
 }
 
@@ -342,12 +387,14 @@ void ApplicationDirectories::configureHelpDirectory(const std::map<std::string,s
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(DOCDIR);
     if (path.is_absolute()) {
-        _help = path;
+        _help = normalizeDirectory(path);
     } else {
-        _help = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _help = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _help = Base::FileInfo::stringToPath(mConfig.at("DocPath"));
+    _help = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("DocPath")));
 #endif
 }
 
@@ -362,13 +409,22 @@ fs::path ApplicationDirectories::getUserHome()
     constexpr std::size_t bufferLength = 16384;
     std::vector<char> buffer(bufferLength);
     const int error = getpwuid_r(getuid(), &pwd, buffer.data(), buffer.size(), &result);
-    if (!result || error != 0) {
+    const char* home = nullptr;
+    if (result && error == 0) {
+        home = pwd.pw_dir;
+    }
+    else {
+        home = std::getenv("HOME");
+    }
+    if (Base::Tools::isNullOrEmpty(home)) {
         throw Base::RuntimeError("Getting HOME path from system failed!");
     }
-    std::string sanitizedPath = sanitizePath(pwd.pw_dir);
-    path = Base::FileInfo::stringToPath(sanitizedPath);
+    path = sanitizePath(home);
 #else
-    path = Base::FileInfo::stringToPath(QStandardPaths::writableLocation(QStandardPaths::HomeLocation).toStdString());
+    path = Base::standardPaths().home;
+    if (path.empty()) {
+        throw Base::RuntimeError("Getting HOME path from system failed!");
+    }
 #endif
     return path;
 }
@@ -377,20 +433,6 @@ bool ApplicationDirectories::usingCustomDirectories() const
 {
     return _usingCustomDirectories;
 }
-
-#if defined(FC_OS_WIN32)  // This is ONLY used on Windows now, so don't even compile it elsewhere
-#include <codecvt>
-#include "ShlObj.h"
-QString ApplicationDirectories::getOldGenericDataLocation()
-{
-    WCHAR szPath[MAX_PATH];
-    std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
-    if (SUCCEEDED(SHGetFolderPathW(NULL, CSIDL_APPDATA, NULL, 0, szPath))) {
-        return QString::fromStdString(converter.to_bytes(szPath));
-    }
-    return {};
-}
-#endif
 
 void ApplicationDirectories::getSubDirectories(const std::map<std::string,std::string>& mConfig,
                                                std::vector<std::string>& appData)
@@ -430,74 +472,39 @@ fs::path ApplicationDirectories::findUserHomePath(const fs::path& userHome)
 
 std::tuple<fs::path, fs::path, fs::path> ApplicationDirectories::getCustomPaths()
 {
-    const QProcessEnvironment env(QProcessEnvironment::systemEnvironment());
-    QString userHome = env.value(QStringLiteral("FREECAD_USER_HOME"));
-    QString userData = env.value(QStringLiteral("FREECAD_USER_DATA"));
-    QString userTemp = env.value(QStringLiteral("FREECAD_USER_TEMP"));
-
-    auto toNativePath = [](QString& path) {
-        if (!path.isEmpty()) {
-            if (const QDir dir(path); dir.exists()) {
-                path = QDir::toNativeSeparators(dir.canonicalPath());
-            }
-            else {
-                path.clear();
-            }
+    const auto normalizeDir = [](const std::optional<fs::path>& value) -> fs::path {
+        if (!value || value->empty()) {
+            return {};
         }
+        std::error_code error;
+        if (!fs::is_directory(*value, error) || error) {
+            return {};
+        }
+        return Base::canonicalIfExists(*value);
     };
 
-    // verify env. variables
-    toNativePath(userHome);
-    toNativePath(userData);
-    toNativePath(userTemp);
+    fs::path userHome = normalizeDir(Base::pathFromEnv("FREECAD_USER_HOME"));
+    fs::path userData = normalizeDir(Base::pathFromEnv("FREECAD_USER_DATA"));
+    fs::path userTemp = normalizeDir(Base::pathFromEnv("FREECAD_USER_TEMP"));
 
-    // if FREECAD_USER_HOME is set but not FREECAD_USER_DATA
-    if (!userHome.isEmpty() && userData.isEmpty()) {
+    if (!userHome.empty() && userData.empty()) {
         userData = userHome;
     }
 
-    // if FREECAD_USER_HOME is set but not FREECAD_USER_TEMP
-    if (!userHome.isEmpty() && userTemp.isEmpty()) {
-        const QDir dir(userHome);
-        dir.mkdir(QStringLiteral("temp"));
-        const QFileInfo fi(dir, QStringLiteral("temp"));
-        userTemp = fi.absoluteFilePath();
+    if (!userHome.empty() && userTemp.empty()) {
+        userTemp = userHome / "temp";
+        std::error_code error;
+        fs::create_directory(userTemp, error);
+        if (error) {
+            FC_WARN("Unable to create custom temporary directory '"
+                    << Base::FileInfo::pathToString(userTemp) << "': " << error.message());
+            // Let the normal platform temporary directory fallback handle this case.
+            userTemp.clear();
+        }
     }
 
-    return {qstringToPath(userHome),
-            qstringToPath(userData),
-            qstringToPath(userTemp)};
+    return {userHome, userData, userTemp};
 }
-
-std::tuple<fs::path, fs::path, fs::path, fs::path> ApplicationDirectories::getStandardPaths()
-{
-    QString configHome = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
-    QString dataHome = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
-    QString cacheHome = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation);
-    QString tempPath = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
-
-    // Keep the old behaviour
-#if defined(FC_OS_WIN32)
-    configHome = getOldGenericDataLocation();
-    dataHome = configHome;
-
-    // On systems with non-7-bit-ASCII application data directories,
-    // GetTempPathW will return a path in DOS format. This path will be
-    // accepted by boost's file_lock class.
-    // Since boost 1.76, there is now a version that accepts a wide string.
-#if (BOOST_VERSION < 107600)
-    tempPath = QString::fromStdString(Base::FileInfo::getTempPath());
-    cacheHome = tempPath;
-#endif
-#endif
-
-    return {qstringToPath(configHome),
-            qstringToPath(dataHome),
-            qstringToPath(cacheHome),
-            qstringToPath(tempPath)};
-}
-
-
 
 std::string ApplicationDirectories::versionStringForPath(int major, int minor)
 {
@@ -531,7 +538,7 @@ std::string ApplicationDirectories::mostRecentAvailableConfigVersion(const fs::p
         }
         for (int minor = startingMinor; minor >= 0; --minor) {
             auto version = startingPath / versionStringForPath(major, minor);
-            if (fs::is_directory(version)) {
+            if (std::error_code ignored; fs::is_directory(version, ignored)) {
                 return versionStringForPath(major, minor);
             }
         }
@@ -662,7 +669,6 @@ ApplicationDirectories::MigrationResult ApplicationDirectories::migrateAllPaths(
 #include <cstdio>
 #include <cstdlib>
 #include <sys/param.h>
-#include <QCoreApplication>
 
 fs::path ApplicationDirectories::findHomePath(const char* sCall)
 {
@@ -682,9 +688,8 @@ fs::path ApplicationDirectories::findHomePath(const char* sCall)
             absPath = path;
     }
     else {
-        int argc = 1;
-        QCoreApplication app(argc, (char**)(&sCall));
-        absPath = QCoreApplication::applicationFilePath().toStdString();
+        fs::path exe = Base::resolveExecutablePath(sCall);
+        absPath = exe.empty() ? std::string(sCall) : exe.string();
     }
 
     // should be an absolute path now
@@ -834,8 +839,7 @@ fs::path ApplicationDirectories::findHomePath(const char* sCall)
     //   In this case the calling name should be set to FreeCADBase.dll or FreeCADApp.dll in order
     //   to locate the correct home directory
     std::wstring Call;
-    QString dll(QString::fromUtf8(sCall));
-    if (Py_IsInitialized() || dll.endsWith(QLatin1String(".dll"))) {
+    if (Py_IsInitialized() || hasDllExtension(sCall)) {
         wchar_t szFileName[MAX_PATH];
         GetModuleFileNameW(GetModuleHandleA(sCall), szFileName, MAX_PATH - 1);
         Call = szFileName;
@@ -855,13 +859,7 @@ fs::path ApplicationDirectories::findHomePath(const char* sCall)
     binPath += L"bin";
     SetDllDirectoryW(binPath.c_str());
 
-    // https://stackoverflow.com/questions/5625884/conversion-of-stdwstring-to-qstring-throws-linker-error
-#ifdef _MSC_VER
-    QString str = QString::fromUtf16(reinterpret_cast<const ushort *>(homePath.c_str()));
-#else
-    QString str = QString::fromStdWString(homePath);
-#endif
-    return qstringToPath(str);
+    return fs::path(homePath);
 }
 
 #else

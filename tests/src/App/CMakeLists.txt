@@ -3,18 +3,16 @@
 add_executable(App_tests_run
         AsyncRecompute.cpp
         Application.cpp
-        ApplicationDirectories.cpp
         ApplicationExportTypes.cpp
         BackupPolicy.cpp
         Branding.cpp
         ComplexGeoData.cpp
-        CommandLine.cpp
         Document.cpp
         DocumentObject.cpp
         DocumentObserver.cpp
         Expression.cpp
         ExpressionParser.cpp
-        QuantityInput.cpp
+        ExpressionTokenizer.cpp
         ElementMap.cpp
         ElementNamingUtils.cpp
         IndexedName.cpp
@@ -25,14 +23,24 @@ add_executable(App_tests_run
         Metadata.cpp
         ProjectFile.cpp
         PropertyFile.cpp
+        PropertyLinks.cpp
         Property.h
         Property.cpp
         PropertyExpressionEngine.cpp
-        StringHasher.cpp
+        ProgramInformation.cpp
+        QuantityInput.cpp
         StartupConfiguration.cpp
+        StringHasher.cpp
         VarSet.cpp
         VRMLObject.cpp
 )
+
+if(FREECAD_HAS_QT)
+    target_sources(App_tests_run PRIVATE
+        ApplicationDirectories.cpp
+        CommandLine.cpp
+    )
+endif()
 
 target_compile_definitions(App_tests_run PRIVATE DATADIR="${CMAKE_SOURCE_DIR}/data")
 

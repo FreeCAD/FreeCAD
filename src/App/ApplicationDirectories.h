@@ -30,10 +30,6 @@
 #include <string>
 #include <vector>
 
-#ifdef FC_OS_WIN32
-#include <QString>
-#endif
-
 namespace App {
 
     /// A helper class to handle application-wide directory management on behalf of the main
@@ -75,6 +71,9 @@ namespace App {
         /// information between runs of the program, but *is* guaranteed to exist for the duration
         /// of a single program execution (that is, files are not deleted from it *during* the run).
         const std::filesystem::path& getTempPath() const;
+
+        /// Use another existing directory for temporary files.
+        void setTempPath(const std::filesystem::path& path);
 
         /// Get a file in the temp directory. WARNING: NOT THREAD-SAFE! Currently just forwards to
         /// the FileInfo class.  TODO: Rewrite to be thread safe
@@ -122,6 +121,13 @@ namespace App {
 
         /// Get the user's home directory
         static std::filesystem::path getUserHome();
+
+        /// Bring a directory into the form all members are stored in: with native separators (Qt
+        /// and CMake provide '/' on Windows) and without trailing ones; see
+        /// Base::FileInfo::directoryToString() to get them back. Root directories keep theirs.
+        /// \param path The directory to normalize
+        /// \returns The normalized directory
+        static std::filesystem::path normalizeDirectory(const std::filesystem::path& path);
 
         /// Returns true if the current active directory set is custom, and false if it's the
         /// standard system default.
@@ -179,10 +185,6 @@ namespace App {
         static MigrationResult migrateConfig(const std::filesystem::path& oldPath,
                                               const std::filesystem::path& newPath);
 
-#ifdef FC_OS_WIN32
-        /// On Windows, gets the location of the user's "AppData" directory. Invalid on other OSes.
-        QString getOldGenericDataLocation();
-#endif
         /// Adds subdirectory information to the appData vector for use in constructing full paths to config files, etc.
         static void getSubDirectories(const std::map<std::string,std::string>& mConfig,
                                       std::vector<std::string>& appData);
@@ -196,9 +198,9 @@ namespace App {
 
     protected:
 
-        /// Override all application directories with temp directories. Returns true on success and
-        /// false if the temp directory creation failed.
-        bool startSafeMode(std::map<std::string,std::string>& mConfig);
+        /// Override all application directories with temp directories. Throws an exception if they
+        /// can't be created, so that the user's configuration is not used by accident.
+        void startSafeMode(std::map<std::string,std::string>& mConfig);
 
         enum class MissingDirectoryBehavior : uint8_t {
             create,
@@ -235,17 +237,6 @@ namespace App {
          * \endlist
          */
         static std::tuple<std::filesystem::path, std::filesystem::path, std::filesystem::path> getCustomPaths();
-
-        /*!
-         * Returns a tuple of XDG-compliant standard paths names where to store config, data and cached files.
-         * The method therefore reads the environment variables:
-         * \list
-         * \li XDG_CONFIG_HOME
-         * \li XDG_DATA_HOME
-         * \li XDG_CACHE_HOME
-         * \endlist
-         */
-        std::tuple<std::filesystem::path, std::filesystem::path, std::filesystem::path, std::filesystem::path> getStandardPaths();
 
         /// Find the BuildVersionMajor, BuildVersionMinor pair in the config map, convert them to an int tuple, and
         /// return it. If the pair is not found, or cannot be converted to integers, a RuntimeError is raised.

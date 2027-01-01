@@ -9,7 +9,9 @@
 #include <App/Document.h>
 #include <App/DocumentObject.h>
 #include <App/GeoFeatureGroupExtension.h>
+#include <Base/Exception.h>
 #include <Base/Interpreter.h>
+#include <Base/Type.h>
 
 using namespace App;
 
@@ -25,6 +27,9 @@ protected:
 
     void SetUp() override
     {
+        if (!isPartAvailable()) {
+            GTEST_SKIP() << "Part module is unavailable";
+        }
         _docName = App::GetApplication().getUniqueDocumentName("test");
         _doc = App::GetApplication().newDocument(_docName.c_str(), "testUser");
     }
@@ -32,6 +37,17 @@ protected:
     void TearDown() override
     {
         App::GetApplication().closeDocument(_docName.c_str());
+    }
+
+    static bool isPartAvailable()
+    {
+        try {
+            const auto parent = App::DocumentObject::getClassTypeId();
+            return !Base::Type::getTypeIfDerivedFrom("Part::Box", parent, true).isBad();
+        }
+        catch (const Base::Exception&) {
+            return false;
+        }
     }
 
     // NOLINTBEGIN(cppcoreguidelines-non-private-member-variables-in-classes)

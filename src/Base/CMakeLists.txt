@@ -108,6 +108,11 @@ endif()
 
 list(APPEND FreeCADBase_LIBS libfastsignals)
 
+if (APPLE)
+    find_library(COREFOUNDATION_LIBRARY CoreFoundation REQUIRED)
+    list(APPEND FreeCADBase_LIBS ${COREFOUNDATION_LIBRARY})
+endif()
+
 if(cpptrace_FOUND)
     list(APPEND FreeCADBase_LIBS cpptrace::cpptrace)
     target_compile_definitions(FreeCADBase PRIVATE FC_HAVE_CPPTRACE)
@@ -254,6 +259,8 @@ SET(FreeCADBase_CPP_SRCS
     FileLock.cpp
     GeometryPyCXX.cpp
     Handle.cpp
+    PathUtils.cpp
+    PlatformPaths.cpp
     InputSource.cpp
     Interpreter.cpp
     Matrix.cpp
@@ -336,6 +343,8 @@ SET(FreeCADBase_HPP_SRCS
     FileLock.h
     GeometryPyCXX.h
     Handle.h
+    PathUtils.h
+    PlatformPaths.h
     InputSource.h
     Interpreter.h
     Matrix.h

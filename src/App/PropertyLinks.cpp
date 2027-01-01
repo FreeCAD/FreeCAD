@@ -20,15 +20,16 @@
  ******************************************************************************/
 
 #include <algorithm>
+#include <filesystem>
 #include <set>
-
-#include <QDir>
-#include <QFileInfo>
+#include <string_view>
+#include <system_error>
 #include <boost/algorithm/string/predicate.hpp>
 
 #include <Base/Console.h>
 #include <Base/Exception.h>
 #include <Base/FileInfo.h>
+#include <Base/PathUtils.h>
 #include <Base/Reader.h>
 #include <Base/Writer.h>
 #include <Base/Tools.h>
@@ -3369,7 +3370,7 @@ bool PropertyLinkSubList::adjustLink(const std::set<App::DocumentObject*>& inLis
 // has now been changed to simply use the absoluteFilePath(), and rely on user
 // to be aware of possible duplicated file location. The reason being that
 // some user (especially Linux user) use symlink to organize file tree.
-using DocInfoMap = std::map<QString, DocInfoPtr>;
+using DocInfoMap = std::map<std::string, DocInfoPtr>;
 DocInfoMap _DocInfoMap;
 
 class App::DocInfo: public std::enable_shared_from_this<App::DocInfo>
@@ -3389,58 +3390,79 @@ public:
     bool remoteOpenRefused {false};
 
     static std::string getDocPath(const char* filename,
-                                  App::Document* pDoc,
+                                  const char* docPath,
                                   bool relative,
-                                  QString* fullPath = nullptr)
+                                  std::string* fullPath = nullptr)
     {
-        bool absolute;
+        namespace fs = std::filesystem;
+
+        if (!filename) {
+            return {};
+        }
+
         // The path could be an URI, in that case
         // TODO: build a far much more resilient approach to test for an URI
-        QString path = QString::fromUtf8(filename);
-        if (path.startsWith(QLatin1String("https://"))) {
-            // We do have an URI
+        const std::string_view fileView(filename);
+        if (boost::algorithm::starts_with(fileView, "https://")) {
             if (fullPath) {
-                *fullPath = path;
+                *fullPath = std::string(fileView);
             }
-            return std::string(filename);
+            return std::string(fileView);
         }
 
         // make sure the filename is absolute path
-        path = QDir::cleanPath(path);
-        if ((absolute = QFileInfo(path).isAbsolute())) {
+        fs::path input = Base::lexicallyNormal(Base::FileInfo::stringToPath(filename));
+        const bool absolute = Base::isAbsolute(input);
+        if (absolute) {
+            input = Base::absolutePath(input);
+            const std::string path = Base::pathToGenericUtf8(input);
             if (fullPath) {
                 *fullPath = path;
             }
             if (!relative) {
-                return std::string(path.toUtf8().constData());
+                return path;
             }
         }
 
-        const char* docPath = pDoc->getFileName();
         if (!docPath || *docPath == 0) {
             throw Base::RuntimeError("Owner document not saved");
         }
 
-        QFileInfo docFileInfo{QString::fromUtf8(docPath)};
-        QDir docDir(docFileInfo.canonicalPath());
+        // Resolve against the canonical directory of the owner document
+        const fs::path docFile = Base::absolutePath(Base::FileInfo::stringToPath(docPath));
+        std::error_code error;
+        fs::path docDir;
+        if (fs::exists(docFile, error)) {
+            docDir = Base::canonicalIfExists(docFile).parent_path();
+        }
+        else {
+            docDir = Base::canonicalIfExists(docFile.parent_path());
+        }
+
+        fs::path full = input;
         if (!absolute) {
-            path = QDir::cleanPath(docDir.absoluteFilePath(path));
+            full = Base::lexicallyNormal(docDir / input);
             if (fullPath) {
-                *fullPath = path;
+                *fullPath = Base::pathToGenericUtf8(full);
             }
         }
 
         if (relative) {
-            return std::string(docDir.relativeFilePath(path).toUtf8().constData());
+            // Purely lexical, so that symlinks inside the project tree are kept.
+            // Empty if there is no relative path, e.g. on another drive.
+            const fs::path relativePath = Base::lexicallyRelative(full, docDir);
+            if (!relativePath.empty()) {
+                return Base::pathToGenericUtf8(relativePath);
+            }
         }
-        return std::string(path.toUtf8().constData());
+        return Base::pathToGenericUtf8(full);
     }
 
     static DocInfoPtr
     get(const char* filename, App::Document* pDoc, PropertyXLink* l, const char* objName)
     {
-        QString path;
-        l->filePath = getDocPath(filename, pDoc, true, &path);
+        std::string path;
+        l->filePath = getDocPath(filename, pDoc->getFileName(), true, &path);
 
         FC_LOG("finding doc " << filename);
 
@@ -3449,8 +3471,8 @@ public:
         if (it != _DocInfoMap.end()) {
             info = it->second;
             if (!info->pcDoc) {
-                QString fullpath(info->getFullPath());
-                if (fullpath.size() && info->addPendingDocument(pDoc, objName, l) == 0) {
+                const std::string fullpath(info->getFullPath());
+                if (!fullpath.empty() && info->addPendingDocument(pDoc, objName, l) == 0) {
                     for (App::Document* doc : App::GetApplication().getDocuments()) {
                         if (getFullPath(doc->getFileName()) == fullpath) {
                             info->attach(doc);
@@ -3478,26 +3500,23 @@ public:
         return info;
     }
 
-    static QString getFullPath(const char* p)
+    static std::string getFullPath(const char* p)
     {
-        QString path = QString::fromUtf8(p);
-        if (path.isEmpty()) {
-            return path;
+        if (!p || !*p) {
+            return {};
         }
 
-        if (path.startsWith(QLatin1String("https://"))) {
-            return path;
+        const std::string_view view(p);
+        if (boost::algorithm::starts_with(view, "https://")) {
+            return std::string(view);
         }
-        return QFileInfo(path).absoluteFilePath();
+
+        return Base::pathToGenericUtf8(Base::absolutePath(Base::FileInfo::stringToPath(p)));
     }
 
-    QString getFullPath() const
+    std::string getFullPath() const
     {
-        QString path = myPos->first;
-        if (path.startsWith(QLatin1String("https://"))) {
-            return path;
-        }
-        return QFileInfo(myPos->first).absoluteFilePath();
+        return getFullPath(myPos->first.c_str());
     }
 
     const char* filePath() const
@@ -3525,7 +3544,7 @@ public:
     void init(DocInfoMap::iterator pos, const App::Document* owner, const char* objName, PropertyXLink* l)
     {
         myPos = pos;
-        myPath = myPos->first.toUtf8().constData();
+        myPath = myPos->first;
         App::Application& app = App::GetApplication();
         // NOLINTBEGIN
         connFinishRestoreDocument = app.signalFinishRestoreDocument.connect(
@@ -3538,8 +3557,8 @@ public:
             app.signalSaveDocument.connect(std::bind(&DocInfo::slotSaveDocument, this, sp::_1));
         // NOLINTEND
 
-        QString fullpath(getFullPath());
-        if (fullpath.isEmpty()) {
+        const std::string fullpath(getFullPath());
+        if (fullpath.empty()) {
             FC_ERR("document not found " << filePath());
         }
         else {
@@ -3567,28 +3586,28 @@ public:
      */
     int addPendingDocument(const App::Document* owner, const char* objName, const PropertyXLink* l)
     {
-        const QString fullpath(getFullPath());
+        const std::string fullpath(getFullPath());
         if (!isOnPermittedHost(fullpath, owner)) {
             if (!remoteOpenRefused && App::GetApplication().isRestoring()) {
                 remoteOpenRefused = true;
                 FC_WARN(
                     "Not automatically opening linked document '"
-                    << fullpath.toUtf8().constData()
+                    << fullpath
                     << "' on a different network host; open it manually to restore its links"
                 );
             }
             return 0;
         }
         return App::GetApplication().addPendingDocument(
-            fullpath.toUtf8().constData(),
+            fullpath.c_str(),
             objName,
             l->testFlag(PropertyLinkBase::LinkAllowPartial)
         );
     }
 
-    static bool isOnPermittedHost(const QString& fullpath, const App::Document* owner)
+    static bool isOnPermittedHost(const std::string& fullpath, const App::Document* owner)
     {
-        const Base::FileInfo target(fullpath.toUtf8().constData());
+        const Base::FileInfo target(fullpath);
         if (!target.isNetworkPath()) {
             return true;
         }
@@ -3679,8 +3698,8 @@ public:
         if (pcDoc) {
             return;
         }
-        QString fullpath(getFullPath());
-        if (!fullpath.isEmpty() && getFullPath(doc.getFileName()) == fullpath) {
+        const std::string fullpath(getFullPath());
+        if (!fullpath.empty() && getFullPath(doc.getFileName()) == fullpath) {
             attach(const_cast<App::Document*>(&doc));
         }
     }
@@ -3695,12 +3714,10 @@ public:
             return;
         }
 
-        QFileInfo info(myPos->first);
-        QString path(info.absoluteFilePath());
-        const char* filename = doc.getFileName();
-        QString docPath(getFullPath(filename));
+        const std::string path(getFullPath());
+        const std::string docPath(getFullPath(doc.getFileName()));
 
-        if (path.isEmpty() || path != docPath) {
+        if (path.empty() || path != docPath) {
             FC_LOG("document '" << doc.getName() << "' path changed");
             auto me = shared_from_this();
             auto ret = _DocInfoMap.insert(std::make_pair(docPath, me));
@@ -3712,13 +3729,17 @@ public:
             }
             _DocInfoMap.erase(myPos);
             myPos = ret.first;
+            myPath = myPos->first;
 
             std::set<PropertyXLink*> tmp;
             tmp.swap(links);
             for (auto link : tmp) {
                 auto owner = static_cast<DocumentObject*>(link->getContainer());
                 // adjust file path for each PropertyXLink
-                DocInfo::get(filename, owner->getDocument(), link, link->objectName.c_str());
+                DocInfo::get(docPath.c_str(),
+                             owner->getDocument(),
+                             link,
+                             link->objectName.c_str());
             }
         }
 
@@ -4030,7 +4051,8 @@ void PropertyXLink::setValue(App::DocumentObject* lValue,
                     throw Base::RuntimeError("Linked document not saved");
                 }
                 FC_LOG("xlink set to new document " << lValue->getDocument()->getName());
-                info = DocInfo::get(filename, owner->getDocument(), this, name);
+                const std::string path = DocInfo::getFullPath(filename);
+                info = DocInfo::get(path.c_str(), owner->getDocument(), this, name);
                 assert(info && info->pcDoc == lValue->getDocument());
             }
             else {
@@ -4284,7 +4306,7 @@ void PropertyXLink::Save(Base::Writer& writer) const
                 const char* docPath = pDoc->getFileName();
                 if (!Base::Tools::isNullOrEmpty(docPath)) {
                     if (!filePath.empty()) {
-                        _path = DocInfo::getDocPath(filePath.c_str(), pDoc, false);
+                        _path = DocInfo::getDocPath(filePath.c_str(), docPath, false);
                     }
                     else {
                         _path = docPath;
@@ -4294,9 +4316,17 @@ void PropertyXLink::Save(Base::Writer& writer) const
                     FC_WARN("PropertyXLink export without saving the document");
                 }
             }
-            if (!_path.empty()) {
-                path = _path.c_str();
+        }
+        else if (docInfo) {
+            const std::string& target = writer.getDocumentFileName();
+            const char* docPath =
+                target.empty() ? owner->getDocument()->getFileName() : target.c_str();
+            if (!Base::Tools::isNullOrEmpty(docPath)) {
+                _path = DocInfo::getDocPath(docInfo->filePath(), docPath, true);
             }
+        }
+        if (!_path.empty()) {
+            path = _path.c_str();
         }
         writer.Stream() << writer.ind() << "<XLink file=\"" << encodeAttribute(path)
                         << "\" stamp=\""
@@ -4859,7 +4889,7 @@ void PropertyXLink::setAllowPartial(bool enable)
     if (!App::GetApplication().isRestoring() && !owner->getDocument()->isPerformingTransaction()
         && !_pcLink && docInfo && !filePath.empty() && !objectName.empty()
         && (!docInfo->pcDoc || docInfo->pcDoc->testStatus(Document::PartialDoc))) {
-        auto path = docInfo->getDocPath(filePath.c_str(), owner->getDocument(), false);
+        auto path = docInfo->getDocPath(filePath.c_str(), owner->getDocument()->getFileName(), false);
         if (!path.empty()) {
             App::GetApplication().openDocument(path.c_str());
         }

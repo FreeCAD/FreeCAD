@@ -30,16 +30,17 @@
 
 #ifdef FC_OS_MACOSX
 # include <mach-o/dyld.h>
-# include <string>
 #endif
 
 #if HAVE_CONFIG_H
 # include <config.h>
 #endif  // HAVE_CONFIG_H
 
+#include <cstdlib>
 #include <cstdio>
 #include <iostream>
-#include <QByteArray>
+#include <string>
+#include <vector>
 
 // FreeCAD Base header
 #include <Base/ConsoleObserver.h>
@@ -86,7 +87,7 @@ PyMOD_INIT_FUNC(FreeCAD)
     App::Application::Config()["ExeVendor"] = "FreeCAD";
     App::Application::Config()["AppDataSkipVendor"] = "true";
 
-    QByteArray path;
+    std::string path;
 
 #if defined(FC_OS_WIN32)
     path = App::Application::Config()["AppHomePath"].c_str();
@@ -135,6 +136,11 @@ PyMOD_INIT_FUNC(FreeCAD)
                 continue;
             }
 
+            if (!basePath) {
+                PyErr_Clear();
+                continue;
+            }
+
             if (sz + sizeof(libName) > PATH_MAX) {
                 continue;
             }
@@ -142,7 +148,7 @@ PyMOD_INIT_FUNC(FreeCAD)
             path = basePath;
 
             // append libName to the path
-            if (access(path + libName, R_OK | X_OK) == 0) {
+            if (access((path + libName).c_str(), R_OK | X_OK) == 0) {
 
                 // The FreeCAD "home" path is one level up from
                 // libName, so replace libName with upDir.
@@ -152,7 +158,7 @@ PyMOD_INIT_FUNC(FreeCAD)
         }
     }
 
-    if (path.isEmpty()) {
+    if (path.empty()) {
         PyErr_SetString(PyExc_ImportError, "Cannot get path of the FreeCAD module!");
         return nullptr;
     }
@@ -160,7 +166,7 @@ PyMOD_INIT_FUNC(FreeCAD)
 #else
 # error "Implement: Retrieve the path of the module for your platform."
 #endif
-    App::ProcessArguments processArguments(std::vector<std::string> {path.toStdString()});
+    App::ProcessArguments processArguments(std::vector<std::string> {path});
 
     try {
         // Importing FreeCAD has no command line of its own, but historically loads FreeCAD.cfg.
@@ -173,6 +179,10 @@ PyMOD_INIT_FUNC(FreeCAD)
                   << e.what() << "'\n\n";
         std::cout << "Please contact the application's support team for more information."
                   << std::endl;
+    }
+    catch (const std::exception& e) {
+        PyErr_SetString(PyExc_ImportError, e.what());
+        return nullptr;
     }
 
     Base::EmptySequencer* seq = new Base::EmptySequencer();

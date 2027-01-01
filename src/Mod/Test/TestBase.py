@@ -683,3 +683,38 @@ class FileSystem(unittest.TestCase):
         if not os.environ.get("APPIMAGE"):
             self.assertTrue(sys.pycache_prefix)
         self.assertEqual(sys.pycache_prefix, os.environ.get("PYTHONPYCACHEPREFIX"))
+
+    def assertDirectoryFormat(self, path):
+        self.assertTrue(path.endswith(os.sep), path)
+        self.assertFalse(path.endswith(2 * os.sep), path)
+        if os.sep == "\\":
+            self.assertNotIn("/", path)
+
+    def testDirectoryFormat(self):
+        for getter in (
+            "getHelpDir",
+            "getHomePath",
+            "getLibraryDir",
+            "getResourceDir",
+            "getTempPath",
+            "getUserAppDataDir",
+            "getUserCachePath",
+            "getUserConfigDir",
+            "getUserMacroDir",
+        ):
+            with self.subTest(getter=getter):
+                self.assertDirectoryFormat(getattr(FreeCAD, getter)())
+
+    def testCustomMacroDirFormat(self):
+        param = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Macro")
+        if "MacroPath" in param.GetStrings():
+            self.addCleanup(param.SetString, "MacroPath", param.GetString("MacroPath"))
+        else:
+            self.addCleanup(param.RemString, "MacroPath")
+
+        for path in ("/some/macros", "/some/macros/", "/some/macros//"):
+            with self.subTest(path=path):
+                param.SetString("MacroPath", path)
+                macro_dir = FreeCAD.getUserMacroDir(True)
+                self.assertDirectoryFormat(macro_dir)
+                self.assertEqual(os.path.normpath(macro_dir), os.path.normpath(path))

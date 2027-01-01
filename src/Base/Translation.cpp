@@ -86,6 +86,34 @@ std::string translate(
     return translator()->translate(context, sourceText, disambiguation, n);
 }
 
+std::string substitute(std::string_view text, const std::vector<std::string>& args)
+{
+    const auto isDigit = [](char ch) {
+        return ch >= '0' && ch <= '9';
+    };
+
+    std::string result;
+    result.reserve(text.size());
+    for (std::size_t pos = 0; pos < text.size();) {
+        std::size_t end = pos + 1;
+        std::size_t number = 0;
+        if (text[pos] == '%') {
+            while (end < text.size() && end < pos + 3 && isDigit(text[end])) {
+                number = number * 10 + static_cast<std::size_t>(text[end] - '0');
+                ++end;
+            }
+        }
+        if (number >= 1 && number <= args.size()) {
+            result += args[number - 1];
+        }
+        else {
+            result.append(text.substr(pos, end - pos));
+        }
+        pos = end;
+    }
+    return result;
+}
+
 bool installTranslator(std::string_view filename)
 {
     return translator()->installTranslator(filename);

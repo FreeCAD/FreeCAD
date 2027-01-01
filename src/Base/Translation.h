@@ -25,12 +25,17 @@
 #ifndef BASE_TRANSLATION_H
 #define BASE_TRANSLATION_H
 
+#include <format>
 #include <string>
 #include <string_view>
 #include <vector>
 
 #ifndef FC_GLOBAL_H
 # include <FCGlobal.h>
+#endif
+
+#ifndef QT_TRANSLATE_NOOP
+# define QT_TRANSLATE_NOOP(scope, x) x
 #endif
 
 namespace Base::Translation
@@ -61,6 +66,16 @@ BaseExport std::string translate(
     std::string_view disambiguation = {},
     int n = -1
 );
+
+/// Replaces the placeholders %1, %2, ... by the arguments; those without an argument are kept
+BaseExport std::string substitute(std::string_view text, const std::vector<std::string>& args);
+
+/// Translates the pattern and fills in its placeholders %1, %2, ... as used by the catalogs
+template<typename... Args>
+std::string format(std::string_view context, std::string_view pattern, const Args&... args)
+{
+    return substitute(translate(context, pattern), {std::format("{}", args)...});
+}
 
 BaseExport bool installTranslator(std::string_view filename);
 BaseExport bool removeTranslators(const std::vector<std::string>& filenames);

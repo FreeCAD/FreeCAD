@@ -5,8 +5,8 @@
 
 #include <cmath>
 
-#include "Base/Quantity.h"
 #include "Base/NumericFormatting.h"
+#include "Base/Quantity.h"
 
 #include "App/Application.h"
 #include "App/Document.h"

@@ -17,22 +17,21 @@
 #include <array>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
-
-#include <QByteArray>
 
 namespace
 {
 
-Base::ByteBuffer toByteBuffer(const QByteArray& bytes)
+Base::ByteBuffer toByteBuffer(std::string_view bytes)
 {
-    return Base::ByteBuffer::copy(Base::asBytes(bytes.constData(), bytes.size()));
+    return Base::ByteBuffer::copy(Base::asBytes(bytes));
 }
 
-QByteArray toQByteArray(const Base::ByteBuffer& bytes)
+std::string toStdString(const Base::ByteBuffer& bytes)
 {
-    return QByteArray(reinterpret_cast<const char*>(bytes.data()), static_cast<int>(bytes.size()));
+    return {reinterpret_cast<const char*>(bytes.data()), bytes.size()};
 }
 
 }  // namespace
@@ -228,7 +227,7 @@ TEST_F(StringIDTest, getHasher)  // NOLINT
 TEST_F(StringIDTest, data)  // NOLINT
 {
     // Arrange
-    QByteArray expectedData {"data", 4};
+    std::string expectedData {"data", 4};
     auto id = App::StringID(1, toByteBuffer(expectedData));
 
     // Act
@@ -395,11 +394,10 @@ TEST_F(StringIDTest, fromStringNotHex)  // NOLINT
 TEST_F(StringIDTest, fromStringQByteArray)  // NOLINT
 {
     // Arrange
-    const QByteArray testString {"#1:fcad", 7};
+    const std::string testString {"#1:fcad", 7};
 
     // Act
-    auto result
-        = App::StringID::fromString(Base::asBytes(testString.constData(), testString.size()), true);
+    auto result = App::StringID::fromString(Base::asBytes(testString), true);
 
     // Assert
     EXPECT_EQ(result.id, 1);
@@ -409,33 +407,33 @@ TEST_F(StringIDTest, fromStringQByteArray)  // NOLINT
 TEST_F(StringIDTest, dataToTextHashed)  // NOLINT
 {
     // Arrange
-    QByteArray buffer {"120ca87015d849dbea060eaf2295fcc4ee981427", 40};  // NOLINT
+    std::string buffer {"120ca87015d849dbea060eaf2295fcc4ee981427", 40};  // NOLINT
     auto id = App::StringID(1, toByteBuffer(buffer), App::StringID::Flag::Hashed);
 
     // Act
     auto result = id.dataToText(0);
 
     // Assert
-    EXPECT_EQ(result, Base::base64_encode(buffer.constData(), buffer.size()));
+    EXPECT_EQ(result, Base::base64_encode(buffer.data(), buffer.size()));
 }
 
 TEST_F(StringIDTest, dataToTextBinary)  // NOLINT
 {
     // Arrange
-    QByteArray buffer {"120ca87015d849dbea060eaf2295fcc4ee981427", 40};  // NOLINT
+    std::string buffer {"120ca87015d849dbea060eaf2295fcc4ee981427", 40};  // NOLINT
     auto id = App::StringID(1, toByteBuffer(buffer), App::StringID::Flag::Binary);
 
     // Act
     auto result = id.dataToText(0);
 
     // Assert
-    EXPECT_EQ(result, Base::base64_encode(buffer.constData(), buffer.size()));
+    EXPECT_EQ(result, Base::base64_encode(buffer.data(), buffer.size()));
 }
 
 TEST_F(StringIDTest, dataToTextNoIndex)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
+    std::string data {"data", 4};
     auto id = App::StringID(1, toByteBuffer(data));
 
     // Act
@@ -448,7 +446,7 @@ TEST_F(StringIDTest, dataToTextNoIndex)  // NOLINT
 TEST_F(StringIDTest, dataToTextWithIndex)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
+    std::string data {"data", 4};
     auto id = App::StringID(1, toByteBuffer(data));
 
     // Act
@@ -463,8 +461,8 @@ TEST_F(StringIDTest, dataToTextWithIndex)  // NOLINT
 TEST_F(StringIDTest, dataToTextWithPostfix)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
-    QByteArray postfix {"postfix", 7};  // NOLINT
+    std::string data {"data", 4};
+    std::string postfix {"postfix", 7};  // NOLINT
     auto id = App::StringID(1, toByteBuffer(data));
     id.setPostfix(toByteBuffer(postfix));
 
@@ -491,20 +489,20 @@ TEST_F(StringIDTest, dataToTextStopsAtEmbeddedNul)  // NOLINT
 TEST_F(StringIDTest, dataToBytesNoIndex)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
+    std::string data {"data", 4};
     auto id = App::StringID(1, toByteBuffer(data));
 
     // Act
     auto result = id.dataToBytes();
 
     // Assert
-    EXPECT_EQ(data, toQByteArray(result));
+    EXPECT_EQ(data, toStdString(result));
 }
 
 TEST_F(StringIDTest, dataToBytesWithIndex)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
+    std::string data {"data", 4};
     const int index {1234};
     auto id = App::StringID(1, toByteBuffer(data));
 
@@ -512,14 +510,14 @@ TEST_F(StringIDTest, dataToBytesWithIndex)  // NOLINT
     auto result = id.dataToBytes(index);
 
     // Assert
-    EXPECT_EQ(data + QByteArray::number(index), toQByteArray(result));
+    EXPECT_EQ(data + std::to_string(index), toStdString(result));
 }
 
 TEST_F(StringIDTest, dataToBytesWithPostfix)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
-    QByteArray postfix {"postfix", 7};  // NOLINT
+    std::string data {"data", 4};
+    std::string postfix {"postfix", 7};  // NOLINT
     auto id = App::StringID(1, toByteBuffer(data));
     id.setPostfix(toByteBuffer(postfix));
 
@@ -527,14 +525,14 @@ TEST_F(StringIDTest, dataToBytesWithPostfix)  // NOLINT
     auto result = id.dataToBytes();
 
     // Assert
-    EXPECT_EQ(data + postfix, toQByteArray(result));
+    EXPECT_EQ(data + postfix, toStdString(result));
 }
 
 TEST_F(StringIDTest, dataToBytesWithIndexAndPostfix)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
-    QByteArray postfix {"postfix", 7};  // NOLINT
+    std::string data {"data", 4};
+    std::string postfix {"postfix", 7};  // NOLINT
     const int index {1234};
     auto id = App::StringID(1, toByteBuffer(data));
     id.setPostfix(toByteBuffer(postfix));
@@ -543,13 +541,13 @@ TEST_F(StringIDTest, dataToBytesWithIndexAndPostfix)  // NOLINT
     auto result = id.dataToBytes(index);
 
     // Assert
-    EXPECT_EQ(data + QByteArray::number(index) + postfix, toQByteArray(result));
+    EXPECT_EQ(data + std::to_string(index) + postfix, toStdString(result));
 }
 
 TEST_F(StringIDTest, mark)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
+    std::string data {"data", 4};
     auto id = App::StringID(1, toByteBuffer(data));
     ASSERT_FALSE(id.isMarked());
 
@@ -563,7 +561,7 @@ TEST_F(StringIDTest, mark)  // NOLINT
 TEST_F(StringIDTest, setPersistent)  // NOLINT
 {
     // Arrange
-    QByteArray data {"data", 4};
+    std::string data {"data", 4};
     auto id = App::StringID(1, toByteBuffer(data));
     ASSERT_FALSE(id.isPersistent());
 
@@ -1259,33 +1257,27 @@ TEST_F(StringHasherTest, RestoreDocFileDecodesBase64LikeQt)  // NOLINT
     // skips any character outside the Base64 alphabet. Raw data saved by them
     // must keep restoring to the same bytes. They passed a C string, so decoding
     // stopped at an embedded NUL.
-    const std::vector<std::string> inputs {
-        "YQ=",
-        "Y!",
-        "YQ==A",
-        "A",
-        "YW=Jj",
-        "Y\x01W\xffJj",
-        "-_.,~",
-        std::string("\x9a\x02\x7f\xc3\x88\x10\xee\x41", 8),
-        std::string("YQ\0YWJj", 7),
+    // The expected bytes are what QByteArray::fromBase64() returned, in Qt 5 and Qt 6 alike.
+    const std::vector<std::pair<std::string, std::string>> cases {
+        {"YQ=", "a"},
+        {"Y!", ""},
+        {"YQ==A", std::string("a\0", 2)},
+        {"A", ""},
+        {"YW=Jj", "abc"},
+        {"Y\x01W\xffJj", "abc"},
+        {"-_.,~", ""},
+        {std::string("\x9a\x02\x7f\xc3\x88\x10\xee\x41", 8), ""},
+        {std::string("YQ\0YWJj", 7), "a"},
     };
 
-    for (const auto& encoded : inputs) {
+    for (const auto& [encoded, expected] : cases) {
         std::stringstream stream("StringTableStart v1 1\n1.1 0:" + encoded + "\n");
         Base::Reader reader(stream, "StringTable", 2);
 
         ASSERT_NO_THROW(Hasher()->RestoreDocFile(reader));
         const auto id = Hasher()->getID(1);
         ASSERT_TRUE(id);
-        const QByteArray expected = QByteArray::fromBase64(encoded.c_str());
-        EXPECT_EQ(
-            std::string(
-                reinterpret_cast<const char*>(id.deref().data().data()),
-                id.deref().data().size()
-            ),
-            std::string(expected.constData(), expected.size())
-        ) << encoded;
+        EXPECT_EQ(toStdString(id.deref().data()), expected) << encoded;
     }
 }
 
@@ -1399,20 +1391,18 @@ TEST_F(StringHasherTest, getIDFromQByteArrayShort)  // NOLINT
 {
     // Arrange
     const std::array<char, 5> string {"data"};
-    QByteArray qba(string.data(), string.size());
+    std::string qba(string.data(), string.size());
     Hasher()->setThreshold(string.size() + 1);
 
     // Act
-    auto id = Hasher()->getID(
-        Base::asBytes(qba.constData(), qba.size()),
-        App::StringHasher::Option::Hashable
-    );
+    auto id
+        = Hasher()->getID(Base::asBytes(qba.data(), qba.size()), App::StringHasher::Option::Hashable);
 
     // Assert
     const Base::ByteBuffer idBytes = id.toBytes();
     EXPECT_TRUE(Base::equalBytes(idBytes.view(), Base::asBytes(string.data(), string.size())));
     EXPECT_FALSE(id.isHashed());
-    EXPECT_NE(Base::asBytes(qba.constData(), qba.size()).data(), id.deref().data().data());
+    EXPECT_NE(Base::asBytes(qba.data(), qba.size()).data(), id.deref().data().data());
     EXPECT_EQ(2, id.getRefCount());
 }
 
@@ -1420,72 +1410,64 @@ TEST_F(StringHasherTest, getIDFromQByteArrayLongHashable)  // NOLINT
 {
     // Arrange
     const std::array<char, 47> string {"data that is longer than our hasher threshold"};
-    QByteArray qba(string.data(), string.size());
+    std::string qba(string.data(), string.size());
     Hasher()->setThreshold(string.size() - 1);
 
     // Act
-    auto id = Hasher()->getID(
-        Base::asBytes(qba.constData(), qba.size()),
-        App::StringHasher::Option::Hashable
-    );
+    auto id
+        = Hasher()->getID(Base::asBytes(qba.data(), qba.size()), App::StringHasher::Option::Hashable);
 
     // Assert
     const Base::ByteBuffer idBytes = id.toBytes();
     EXPECT_FALSE(Base::equalBytes(idBytes.view(), Base::asBytes(string.data(), string.size())));
     EXPECT_TRUE(id.isHashed());
-    EXPECT_NE(Base::asBytes(qba.constData(), qba.size()).data(), id.deref().data().data());
+    EXPECT_NE(Base::asBytes(qba.data(), qba.size()).data(), id.deref().data().data());
 }
 
 TEST_F(StringHasherTest, getIDFromQByteArrayLongUnhashable)  // NOLINT
 {
     // Arrange
     const std::array<char, 47> string {"data that is longer than our hasher threshold"};
-    QByteArray qba(string.data(), string.size());
+    std::string qba(string.data(), string.size());
     Hasher()->setThreshold(string.size() - 1);
 
     // Act
-    auto id = Hasher()->getID(
-        Base::asBytes(qba.constData(), qba.size()),
-        App::StringHasher::Option::None
-    );
+    auto id = Hasher()->getID(Base::asBytes(qba.data(), qba.size()), App::StringHasher::Option::None);
 
     // Assert
     const Base::ByteBuffer idBytes = id.toBytes();
     EXPECT_TRUE(Base::equalBytes(idBytes.view(), Base::asBytes(string.data(), string.size())));
     EXPECT_FALSE(id.isHashed());
-    EXPECT_NE(Base::asBytes(qba.constData(), qba.size()).data(), id.deref().data().data());
+    EXPECT_NE(Base::asBytes(qba.data(), qba.size()).data(), id.deref().data().data());
 }
 
 TEST_F(StringHasherTest, getIDFromQByteArrayNoCopy)  // NOLINT
 {
     // Arrange
     const std::array<char, 5> string {"data"};
-    QByteArray qba(string.data(), string.size());
+    std::string qba(string.data(), string.size());
     Hasher()->setThreshold(string.size() + 1);
 
     // Act
-    auto id = Hasher()->getID(
-        Base::asBytes(qba.constData(), qba.size()),
-        App::StringHasher::Option::NoCopy
-    );
+    auto id = Hasher()->getID(Base::asBytes(qba.data(), qba.size()), App::StringHasher::Option::NoCopy);
 
     // Assert
     const Base::ByteBuffer idBytes = id.toBytes();
     EXPECT_TRUE(Base::equalBytes(idBytes.view(), Base::asBytes(string.data(), string.size())));
-    EXPECT_EQ(Base::asBytes(qba.constData(), qba.size()).data(), id.deref().data().data());
+    EXPECT_EQ(Base::asBytes(qba.data(), qba.size()).data(), id.deref().data().data());
 }
 
 TEST_F(StringHasherTest, getIDFromQByteArrayTwoDifferentStrings)  // NOLINT
 {
     // Arrange
     const std::array<char, 6> stringA {"dataA"};
-    QByteArray qbaA(stringA.data(), stringA.size());
+    std::string qbaA(stringA.data(), stringA.size());
     const std::array<char, 6> stringB {"dataB"};
-    QByteArray qbaB(stringB.data(), stringB.size());
+    std::string qbaB(stringB.data(), stringB.size());
 
     // Act
-    auto idA = Hasher()->getID(Base::asBytes(qbaA.constData(), qbaA.size()));
-    auto idB = Hasher()->getID(Base::asBytes(qbaB.constData(), qbaB.size()));
+    auto idA = Hasher()->getID(Base::asBytes(qbaA.data(), qbaA.size()));
+    auto idB = Hasher()->getID(Base::asBytes(qbaB.data(), qbaB.size()));
 
     // Assert
     EXPECT_NE(idA.dataToText(), idB.dataToText());
@@ -1495,13 +1477,13 @@ TEST_F(StringHasherTest, getIDFromQByteArrayTwoIdenticalStrings)  // NOLINT
 {
     // Arrange
     const std::array<char, 5> stringA {"data"};
-    QByteArray qbaA(stringA.data(), stringA.size());
+    std::string qbaA(stringA.data(), stringA.size());
     const std::array<char, 5> stringB {"data"};
-    QByteArray qbaB(stringB.data(), stringB.size());
+    std::string qbaB(stringB.data(), stringB.size());
 
     // Act
-    auto idA = Hasher()->getID(Base::asBytes(qbaA.constData(), qbaA.size()));
-    auto idB = Hasher()->getID(Base::asBytes(qbaB.constData(), qbaB.size()));
+    auto idA = Hasher()->getID(Base::asBytes(qbaA.data(), qbaA.size()));
+    auto idB = Hasher()->getID(Base::asBytes(qbaB.data(), qbaB.size()));
 
     // Assert
     EXPECT_EQ(idA.dataToText(), idB.dataToText());
@@ -1511,13 +1493,10 @@ TEST_F(StringHasherTest, getIDFromQByteArrayBinaryFlag)  // NOLINT
 {
     // Arrange
     const std::array<char, 5> string {"data"};
-    QByteArray qba(string.data(), string.size());
+    std::string qba(string.data(), string.size());
 
     // Act
-    auto id = Hasher()->getID(
-        Base::asBytes(qba.constData(), qba.size()),
-        App::StringHasher::Option::Binary
-    );
+    auto id = Hasher()->getID(Base::asBytes(qba.data(), qba.size()), App::StringHasher::Option::Binary);
 
     // Assert
     EXPECT_TRUE(id.isBinary());
@@ -1546,7 +1525,7 @@ TEST_F(StringHasherTest, getIDFromMappedNameWithoutPostfixWithoutIndex)  // NOLI
 {
     // Arrange
     const char* name {"Face"};
-    QByteArray expectedPrefix {name, static_cast<int>(std::strlen(name))};
+    std::string expectedPrefix {name};
     Data::MappedName mappedName1(name);
     std::vector<App::StringIDRef> sids;
 
@@ -1561,7 +1540,7 @@ TEST_F(StringHasherTest, getIDFromMappedNameWithoutPostfixWithIndex)  // NOLINT
 {
     // Arrange
     const char* expectedName {"Face"};
-    QByteArray expectedPrefix {expectedName, static_cast<int>(std::strlen(expectedName))};
+    std::string expectedPrefix {expectedName};
     const char* name {"Face3"};
     Data::MappedName mappedName1(name);
     std::vector<App::StringIDRef> sids;
@@ -1577,9 +1556,9 @@ TEST_F(StringHasherTest, getIDFromMappedNameWithoutIndexWithPostfix)  // NOLINT
 {
     // Arrange
     const char* name {"Face"};
-    QByteArray expectedPrefix {name, static_cast<int>(std::strlen(name))};
+    std::string expectedPrefix {name};
     const char* postfix {";:M;FUS;:Hb:7,F"};
-    QByteArray expectedPostfix {postfix, static_cast<int>(std::strlen(postfix))};
+    std::string expectedPostfix {postfix};
     Data::MappedName mappedName1(name);
     Data::MappedName mappedName2(mappedName1, postfix);
     std::vector<App::StringIDRef> sids;
@@ -1588,17 +1567,17 @@ TEST_F(StringHasherTest, getIDFromMappedNameWithoutIndexWithPostfix)  // NOLINT
     auto id = Hasher()->getID(mappedName2, sids);
 
     // Assert
-    EXPECT_EQ(expectedPrefix, toQByteArray(id.deref().data()));
-    EXPECT_EQ(expectedPostfix, toQByteArray(id.deref().postfix()));
+    EXPECT_EQ(expectedPrefix, toStdString(id.deref().data()));
+    EXPECT_EQ(expectedPostfix, toStdString(id.deref().postfix()));
 }
 
 TEST_F(StringHasherTest, getIDFromMappedNameWithIndexWithPostfix)  // NOLINT
 {
     // Arrange
     const char* name {"Face3"};
-    QByteArray expectedPrefix {name, static_cast<int>(std::strlen(name))};
+    std::string expectedPrefix {name};
     const char* postfix {";:M;FUS;:Hb:7,F"};
-    QByteArray expectedPostfix {postfix, static_cast<int>(std::strlen(postfix))};
+    std::string expectedPostfix {postfix};
     Data::MappedName mappedName1(name);
     Data::MappedName mappedName2(mappedName1, postfix);
     std::vector<App::StringIDRef> sids;
