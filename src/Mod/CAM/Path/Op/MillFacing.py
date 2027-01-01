@@ -64,8 +64,10 @@ class ObjectMillFacing(PathOp.ObjectOp):
         return (
             PathOp.FeatureTool
             | PathOp.FeatureDepths
+            | PathOp.FeatureFinishDepth
             | PathOp.FeatureHeights
             | PathOp.FeatureStepDown
+            | PathOp.FeatureUserDepths
             | PathOp.FeatureCoolant
             | PathOp.FeatureLinking
         )
@@ -303,7 +305,6 @@ class ObjectMillFacing(PathOp.ObjectOp):
             linkingArgs["tool_shape"] = obj.ToolController.Tool.BitBody.Shape
 
         # Determine the step-downs
-        finish_step = 0.0  # No finish step for facing
         final_depth = obj.FinalDepth.Value + obj.AxialStockToLeave.Value
         Path.Log.debug(
             f"Depth parameters: clearance={obj.ClearanceHeight.Value}, safe={obj.SafeHeight.Value}, start={obj.StartDepth.Value}, step={obj.StepDown.Value}, final={final_depth}"
@@ -313,9 +314,9 @@ class ObjectMillFacing(PathOp.ObjectOp):
             safe_height=obj.SafeHeight.Value,
             start_depth=obj.StartDepth.Value,
             step_down=obj.StepDown.Value,
-            z_finish_step=finish_step,
+            z_finish_step=obj.FinishDepth.Value,
             final_depth=final_depth,
-            user_depths=None,
+            user_depths=obj.UserDepths,
         )
         Path.Log.debug(f"Depth params object: {depthparams}")
 
