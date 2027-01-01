@@ -41,6 +41,13 @@ public:
         std::vector<Base::Vector3d>& points,
         std::vector<Facet>& faces
     );
+    // Collect faces and merge vertices with identical coordinates.
+    // Does not perform the subsequent tolerance-based merge.
+    void getFacesFromDomainsWithoutToleranceMerge(
+        const std::vector<Domain>& domains,
+        std::vector<Base::Vector3d>& points,
+        std::vector<Facet>& faces
+    );
     std::vector<Segment> createSegments() const;
 
 private:
