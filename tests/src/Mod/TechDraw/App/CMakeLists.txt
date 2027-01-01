@@ -4,4 +4,5 @@ add_executable(TechDraw_tests_run
         CosmeticExtension.cpp
         Geometry.cpp
         LineFormat.cpp
+        HLRExtractor.cpp
 )
