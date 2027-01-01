@@ -33,7 +33,6 @@ import re
 import tempfile
 
 import FreeCAD
-
 import Path
 import Path.Base.SetupSheet as PathSetupSheet
 import Path.Main.Job as PathJob
@@ -42,17 +41,17 @@ import Path.Main.Workplane as PathWorkplane
 import Path.Op.Custom as PathCustom
 import Path.Op.Drilling as PathDrilling
 import Path.Op.Profile as PathProfile
-import CAMTests.PathTestUtils as PathTestUtils
-
 from FreeCAD import Vector
-from CAMTests.TestPathWorkplaneFrame import _machineCA
-from CAMTests.TestPathTiltedWorkPlane import _PlaneFixture, _gcode
-from CAMTests.TestPathTiltedWorkPlane import _machineCA as _tiltedMachine
-import Path.Base.Generator.rotation as rotation
+from Path.Base.Generator import rotation
 from Path.Base.Util import applyPlacementToPath
 from Path.Post.CAMErrors import CAMValueError
 from Path.Post.PostList import Postable
 from Path.Post.Processor import PostProcessor, WrapperPost
+
+from CAMTests import PathTestUtils
+from CAMTests.TestPathTiltedWorkPlane import _gcode, _PlaneFixture
+from CAMTests.TestPathTiltedWorkPlane import _machineCA as _tiltedMachine
+from CAMTests.TestPathWorkplaneFrame import _machineCA
 
 
 class _Op:
@@ -276,15 +275,12 @@ class TestJobZeroOperations(_Job):
 
     def test_z_correction_is_looked_up_in_the_program(self):
         """A probe file is in the coordinates the machine measured it in."""
-        import Path.Dressup.Gui.ZCorrect as PathZCorrect
+        from Path.Dressup.Gui import ZCorrect
 
         self.moveZero(100, 200, 0)
         op = PathCustom.Create("Op", parentJob=self.job)
         op.Gcode = ["G0 X0 Y0 Z5", "G1 X0 Y0 Z0 F100", "G1 X10 Y0 Z0"]
-        dressup = self.doc.addObject("Path::FeaturePython", "ZCorrect")
-        PathZCorrect.ObjectDressup(dressup)
-        dressup.Base = op
-        self.job.Proxy.addOperation(dressup, op)
+        dressup = ZCorrect.Create(op)
         with tempfile.TemporaryDirectory() as folder:
             dressup.probefile = os.path.join(folder, "probe.txt")
             with open(dressup.probefile, "w") as file:

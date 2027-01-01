@@ -3,6 +3,7 @@
 
 import FreeCAD
 import FreeCADGui
+from Path.Base.Gui.Util import QuantitySpinBox
 from PySide import QtGui
 
 translate = FreeCAD.Qt.translate
@@ -29,25 +30,42 @@ class SimpleEditPanel:
     _ui_file = ""
 
     def __init__(self, obj, view):
+        self.deleteOnReject = view.deleteOnReject
         self.obj = obj
         self.viewProvider = view
         FreeCAD.ActiveDocument.openTransaction(self._transaction_name)
         self.form = FreeCADGui.PySideUic.loadUi(self._ui_file)
         self._fc = {}
+        self._fc_qsb = {}  # QuantitySpinBox widgets
+        self.buttonBox = None
+        self.isDirty = True
         self.setupUi()
 
     def getFields(self):
-        for prop_name, (get_field, set_field) in self._fc.items():
+        self.setDirty()
+        for prop_name, (_, get_field, _) in self._fc.items():
             val = get_field()
             if isinstance(getattr(self.obj, prop_name), int):
                 val = int(val)
             setattr(self.obj, prop_name, val)
+        for prop in self._fc_qsb.values():
+            prop.updateProperty()
 
-    def setFields(self):
-        for prop_name, (get_field, set_field) in self._fc.items():
+    def setFields(self, blockSignals=False):
+        for prop_name, (widget, _, set_field) in self._fc.items():
+            if blockSignals:
+                widget.blockSignals(blockSignals)
             set_field(getattr(self.obj, prop_name))
+            if blockSignals:
+                widget.blockSignals(False)
+        for qsb in self._fc_qsb.values():
+            if blockSignals:
+                qsb.widget.blockSignals(blockSignals)
+            qsb.updateWidget()
+            if blockSignals:
+                qsb.widget.blockSignals(False)
 
-    def connectWidget(self, prop_name, widget, custom_lbls=None):
+    def connectWidget(self, prop_name, widget, custom_lbls=None, signal=None):
         """Connect a widget to a proxy object property
 
         This registers a connection between a UI widget and an object property,
@@ -63,6 +81,11 @@ class SimpleEditPanel:
         """
         if custom_lbls is None:
             custom_lbls = {}
+
+        widget.blockSignals(True)
+        if signal:
+            getattr(widget, signal).connect(self.getFields)
+
         prop_type = self.obj.getTypeIdOfProperty(prop_name)
         widget_type = type(widget).__name__
         if prop_type == "App::PropertyEnumeration" and widget_type == "QComboBox":
@@ -80,13 +103,18 @@ class SimpleEditPanel:
             def _setter(val):
                 widget.setCurrentIndex(enum.index(val))
 
-            self._fc[prop_name] = _getter, _setter
-        elif prop_type == "App::PropertyBool" and widget_type == "QCheckBox":
-            self._fc[prop_name] = widget.isChecked, widget.setChecked
+            self._fc[prop_name] = widget, _getter, _setter
+
+        elif prop_type in PROP_TYPE_NUMERIC and widget_type == "QAbstractSpinBox":
+            self._fc_qsb[prop_name] = QuantitySpinBox(widget, self.obj, prop_name)
+        elif prop_type == "App::PropertyBool" and widget_type in ("QCheckBox", "QGroupBox"):
+            self._fc[prop_name] = widget, widget.isChecked, widget.setChecked
         elif prop_type in PROP_TYPE_NUMERIC and widget_type == "QDoubleSpinBox":
-            self._fc[prop_name] = widget.value, widget.setValue
+            self._fc[prop_name] = widget, widget.value, widget.setValue
         elif prop_type in PROP_TYPE_QTYES and widget_type == "QLineEdit":
-            self._fc[prop_name] = widget.text, lambda v: widget.setText(v.UserString)
+            self._fc[prop_name] = widget, widget.text, lambda v: widget.setText(v.UserString)
+        elif prop_type == "App::PropertyFile" and widget_type == "QLineEdit":
+            self._fc[prop_name] = widget, widget.text, lambda v: widget.setText(v)
         else:
             raise ValueError(
                 f"Unsupported connection between '{prop_type}' property and '{widget_type}' widget"
@@ -95,46 +123,71 @@ class SimpleEditPanel:
         widget.setToolTip(
             translate("App::Property", self.obj.getDocumentationOfProperty(prop_name))
         )
+        widget.blockSignals(False)
 
     def getStandardButtons(self):
         return (
             QtGui.QDialogButtonBox.Ok | QtGui.QDialogButtonBox.Apply | QtGui.QDialogButtonBox.Cancel
         )
 
+    def modifyStandardButtons(self, buttonBox):
+        self.buttonBox = buttonBox
+        if not self.deleteOnReject:
+            self.setClean()  # disactive Apply button for old dressup while opening Task panel
+
+    def setDirty(self):
+        self.isDirty = True
+        self.buttonBox.button(QtGui.QDialogButtonBox.Apply).setEnabled(True)
+
+    def setClean(self):
+        self.isDirty = False
+        self.buttonBox.button(QtGui.QDialogButtonBox.Apply).setEnabled(False)
+
     def clicked(self, button):
-        # callback for standard buttons
+        """Callback for standard buttons"""
         if button == QtGui.QDialogButtonBox.Apply:
             self.updateModel()
-            FreeCAD.ActiveDocument.recompute()
-        if button == QtGui.QDialogButtonBox.Cancel:
-            self.abort()
 
     def abort(self):
+        """Calling by viewProvider.unsetEdit()"""
         FreeCAD.ActiveDocument.abortTransaction()
-        self.cleanup(True)
+        self.cleanup(False)
 
     def reject(self):
+        """Cancel button pressed"""
         FreeCAD.ActiveDocument.abortTransaction()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
+        if self.deleteOnReject:
+            FreeCAD.ActiveDocument.openTransaction("Uncreate Dressup")
+            self.viewProvider.onDelete(self.viewProvider.vobj)  # return dressup base to the group
+            FreeCAD.ActiveDocument.removeObject(self.obj.Name)  # will run viewProvider unset
+        self.cleanup(True)
+        FreeCAD.ActiveDocument.commitTransaction()
 
     def accept(self):
-        self.getFields()
+        """Ok button pressed"""
         FreeCAD.ActiveDocument.commitTransaction()
-        FreeCADGui.ActiveDocument.resetEdit()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
+        self.cleanup(True)
 
     def cleanup(self, gui):
         self.viewProvider.clearTaskPanel()
         if gui:
+            FreeCADGui.ActiveDocument.resetEdit()
             FreeCADGui.Control.closeDialog()
-            FreeCAD.ActiveDocument.recompute()
+            if self.isDirty:
+                FreeCAD.ActiveDocument.recompute()
 
     def updateModel(self):
         self.getFields()
         self.obj.Proxy.execute(self.obj)
-        FreeCAD.ActiveDocument.recompute()
+        self.setClean()
 
     def open(self):
         pass
+
+    def getWidgetByProp(self, prop):
+        """Returns widget by given property name"""
+        if prop in self._fc:
+            return self._fc[prop][0]
+        if prop in self._fc_qsb:
+            return self._fc_qsb[prop].widget
+        return

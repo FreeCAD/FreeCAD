@@ -1,58 +1,46 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2014 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2014 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
-import FreeCAD
-import Path
-import Path.Base.Gui.Util as PathGuiUtil
-from PySide import QtCore
 import math
-import PathScripts.PathUtils as PathUtils
-import Path.Dressup.Utils as PathDressup
+
+import Constants
+import FreeCAD
+from lazy_loader.lazy_loader import LazyLoader
+from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
-# lazily loaded modules
-from lazy_loader.lazy_loader import LazyLoader
+import Path
+import Path.Dressup.Gui.Base as PathDressupGui
+import Path.Dressup.Utils as PathDressup
 
 D = LazyLoader("DraftVecUtils", globals(), "DraftVecUtils")
 
 __doc__ = """Dragknife Dressup object and FreeCAD command"""
 
-if FreeCAD.GuiUp:
-    import FreeCADGui
-
 
 translate = FreeCAD.Qt.translate
 
 
-movecommands = ["G1", "G01", "G2", "G02", "G3", "G03"]
-rapidcommands = ["G0", "G00"]
-arccommands = ["G2", "G3", "G02", "G03"]
-
-currLocation = {}
-
-
 class ObjectDressup:
-    def __init__(self, obj):
+    def __init__(self, obj, base):
         obj.addProperty(
             "App::PropertyLink",
             "Base",
@@ -69,19 +57,23 @@ class ObjectDressup:
             ),
         )
         obj.addProperty(
-            "App::PropertyFloat",
+            "App::PropertyDistance",
             "offset",
             "Path",
             QT_TRANSLATE_NOOP("App::Property", "Distance the point trails behind the spindle"),
         )
         obj.addProperty(
-            "App::PropertyFloat",
+            "App::PropertyDistance",
             "pivotheight",
             "Path",
             QT_TRANSLATE_NOOP("App::Property", "Height to raise during corner action"),
         )
 
+        obj.filterAngle = 20
+        obj.offset = 2
+        obj.pivotheight = 4
         obj.Proxy = self
+        obj.Base = base
 
     def dumps(self):
         return None
@@ -98,9 +90,9 @@ class ObjectDressup:
         the next move"""
         # get the vector of the last move
 
-        if queue[1].Name in arccommands:
+        if queue[1].Name in Constants.GCODE_MOVE_ARC:
             arcLoc = FreeCAD.Vector(
-                queue[2].x + queue[1].I, queue[2].y + queue[1].J, currLocation["Z"]
+                queue[2].x + queue[1].I, queue[2].y + queue[1].J, self.currLoc["Z"]
             )
             radvector = arcLoc.sub(queue[1].Placement.Base)  # end point to center
             # tangent at the end of the arc, CCW; reverse it for a CW arc
@@ -111,9 +103,9 @@ class ObjectDressup:
             v1 = queue[1].Placement.Base.sub(queue[2].Placement.Base)
 
         # get the vector of the current move
-        if queue[0].Name in arccommands:
+        if queue[0].Name in Constants.GCODE_MOVE_ARC:
             arcLoc = FreeCAD.Vector(
-                (queue[1].x + queue[0].I), (queue[1].y + queue[0].J), currLocation["Z"]
+                (queue[1].x + queue[0].I), (queue[1].y + queue[0].J), self.currLoc["Z"]
             )
             radvector = queue[1].Placement.Base.sub(arcLoc)  # center to start point
             # tangent at the start of the arc, CW; reverse it for a CCW arc
@@ -133,7 +125,7 @@ class ObjectDressup:
         requires the previous command in order to calculate arcs correctly
         if endpos = True, return the angle at the end of the segment."""
 
-        if currCommand.Name in arccommands:
+        if currCommand.Name in Constants.GCODE_MOVE_ARC:
             arcLoc = FreeCAD.Vector(
                 (prevCommand.x + currCommand.I),
                 (prevCommand.y + currCommand.J),
@@ -160,8 +152,8 @@ class ObjectDressup:
     def getIncidentAngle(self, queue):
         # '''returns in the incident angle in degrees between the current and previous moves'''
 
-        angleatend = float(math.degrees(self.segmentAngleXY(queue[2], queue[1], True)))
-        angleatstart = float(math.degrees(self.segmentAngleXY(queue[1], queue[0])))
+        angleatend = math.degrees(self.segmentAngleXY(queue[2], queue[1], True))
+        angleatstart = math.degrees(self.segmentAngleXY(queue[1], queue[0]))
 
         incident_angle = (angleatstart - angleatend + 360) % 360
 
@@ -174,12 +166,11 @@ class ObjectDressup:
 
     def arcExtension(self, obj, queue):
         """returns gcode for arc extension"""
-        global currLocation
         results = []
 
-        offset = obj.offset
+        offset = float(obj.offset)
         # Find the center of the old arc
-        C = FreeCAD.Base.Vector(queue[2].x + queue[1].I, queue[2].y + queue[1].J, currLocation["Z"])
+        C = FreeCAD.Base.Vector(queue[2].x + queue[1].I, queue[2].y + queue[1].J, self.currLoc["Z"])
 
         # Find radius of old arc
         R = math.hypot(queue[1].I, queue[1].J)
@@ -195,7 +186,7 @@ class ObjectDressup:
         Bx = C.x + R * math.cos(theta)
         By = C.y + R * math.sin(theta)
 
-        # endpoint = FreeCAD.Base.Vector(Bx, By, currLocation["Z"])
+        # endpoint = FreeCAD.Base.Vector(Bx, By, self.currLoc["Z"])
         startpoint = queue[1].Placement.Base
         offsetvector = C.sub(startpoint)
 
@@ -204,7 +195,7 @@ class ObjectDressup:
 
         extend = Path.Command(queue[1].Name, {"I": I, "J": J, "X": Bx, "Y": By})
         results.append(extend)
-        currLocation.update(extend.Parameters)
+        self.currLoc.update(extend.Parameters)
 
         replace = None
         return (results, replace)
@@ -213,9 +204,8 @@ class ObjectDressup:
         """returns gcode to do an arc move toward an arc to perform
         a corner action twist. Includes lifting and plungeing the knife"""
 
-        global currLocation
-        pivotheight = obj.pivotheight
-        offset = obj.offset
+        pivotheight = float(obj.pivotheight)
+        offset = float(obj.offset)
         results = []
 
         # set the correct twist command
@@ -225,14 +215,14 @@ class ObjectDressup:
             arcdir = "G2"
 
         # move to the pivot height
-        zdepth = currLocation["Z"]
+        zdepth = self.currLoc["Z"]
         retract = Path.Command("G0", {"Z": pivotheight})
         results.append(retract)
-        currLocation.update(retract.Parameters)
+        self.currLoc.update(retract.Parameters)
 
         # get the center of the destination arc
         arccenter = FreeCAD.Base.Vector(
-            queue[1].x + queue[0].I, queue[1].y + queue[0].J, currLocation["Z"]
+            queue[1].x + queue[0].I, queue[1].y + queue[0].J, self.currLoc["Z"]
         )
 
         # The center of the twist arc is the old line end point.
@@ -259,7 +249,7 @@ class ObjectDressup:
         # calculate endpoints
         Bx = arccenter.x + R * math.cos(newangle)
         By = arccenter.y + R * math.sin(newangle)
-        endpointvector = FreeCAD.Base.Vector(Bx, By, currLocation["Z"])
+        endpointvector = FreeCAD.Base.Vector(Bx, By, self.currLoc["Z"])
 
         # calculate IJ offsets of twist arc from current position.
         offsetvector = C.sub(lastXY)
@@ -275,12 +265,12 @@ class ObjectDressup:
             },
         )
         results.append(arcmove)
-        currLocation.update(arcmove.Parameters)
+        self.currLoc.update(arcmove.Parameters)
 
         # plunge back to depth
         plunge = Path.Command("G1", {"Z": zdepth})
         results.append(plunge)
-        currLocation.update(plunge.Parameters)
+        self.currLoc.update(plunge.Parameters)
 
         # The old arc move won't work so calculate a replacement command
         offsetv = arccenter.sub(endpointvector)
@@ -293,7 +283,6 @@ class ObjectDressup:
 
     def lineExtension(self, obj, queue):
         """returns gcode for line extension"""
-        global currLocation
 
         offset = float(obj.offset)
         results = []
@@ -305,13 +294,13 @@ class ObjectDressup:
         xoffset = math.cos(segAngle) * offset
         yoffset = math.sin(segAngle) * offset
 
-        newX = currLocation["X"] + xoffset
-        newY = currLocation["Y"] + yoffset
+        newX = self.currLoc["X"] + xoffset
+        newY = self.currLoc["Y"] + yoffset
 
         extendcommand = Path.Command("G1", {"X": newX, "Y": newY})
         results.append(extendcommand)
 
-        currLocation.update(extendcommand.Parameters)
+        self.currLoc.update(extendcommand.Parameters)
 
         replace = None
         return (results, replace)
@@ -319,9 +308,9 @@ class ObjectDressup:
     def lineTwist(self, obj, queue, lastXY, twistCW=False):
         """returns gcode to do an arc move toward a line to perform
         a corner action twist. Includes lifting and plungeing the knife"""
-        global currLocation
-        pivotheight = obj.pivotheight
-        offset = obj.offset
+
+        pivotheight = float(obj.pivotheight)
+        offset = float(obj.offset)
 
         results = []
 
@@ -332,10 +321,10 @@ class ObjectDressup:
             arcdir = "G2"
 
         # move to pivot height
-        zdepth = currLocation["Z"]
+        zdepth = self.currLoc["Z"]
         retract = Path.Command("G0", {"Z": pivotheight})
         results.append(retract)
-        currLocation.update(retract.Parameters)
+        self.currLoc.update(retract.Parameters)
 
         C = queue[1].Placement.Base
 
@@ -357,19 +346,19 @@ class ObjectDressup:
         arcmove = Path.Command(arcdir, {"X": newX, "Y": newY, "I": I, "J": J})  # add G2/G3 move
         results.append(arcmove)
 
-        currLocation.update(arcmove.Parameters)
+        self.currLoc.update(arcmove.Parameters)
 
         # plunge back to depth
         plunge = Path.Command("G1", {"Z": zdepth})
         results.append(plunge)
-        currLocation.update(plunge.Parameters)
+        self.currLoc.update(plunge.Parameters)
 
         replace = None
         return (results, replace)
 
     def execute(self, obj):
+        self.currLoc = {}
         newpath = []
-        global currLocation
 
         if not obj.Base:
             return
@@ -382,27 +371,27 @@ class ObjectDressup:
         if obj.Base.Path.Commands:
 
             firstmove = Path.Command("G0", {"X": 0, "Y": 0, "Z": 0})
-            currLocation.update(firstmove.Parameters)
+            self.currLoc.update(firstmove.Parameters)
 
             queue = []
 
             for curCommand in obj.Base.Path.Commands:
                 replace = None
                 # don't worry about non-move commands, just add to output
-                if curCommand.Name not in movecommands + rapidcommands:
+                if curCommand.Name not in Constants.GCODE_MOVE_MILL + Constants.GCODE_MOVE_RAPID:
                     newpath.append(curCommand)
                     continue
 
                 if curCommand.x is None:
-                    curCommand.x = currLocation["X"]
+                    curCommand.x = self.currLoc["X"]
                 if curCommand.y is None:
-                    curCommand.y = currLocation["Y"]
+                    curCommand.y = self.currLoc["Y"]
                 if curCommand.z is None:
-                    curCommand.z = currLocation["Z"]
+                    curCommand.z = self.currLoc["Z"]
 
                 # rapid retract triggers exit move, else just add to output
-                if curCommand.Name in rapidcommands:
-                    if (curCommand.z > obj.pivotheight) and (len(queue) == 3):
+                if curCommand.Name in Constants.GCODE_MOVE_RAPID:
+                    if (curCommand.z > float(obj.pivotheight)) and (len(queue) == 3):
                         # Process the exit move
                         tempqueue = queue
                         tempqueue.insert(0, curCommand)
@@ -411,18 +400,18 @@ class ObjectDressup:
                             temp = self.lineExtension(obj, tempqueue)
                             newpath.extend(temp[0])
                             lastxy = temp[0][-1].Placement.Base
-                        elif queue[1].Name in arccommands:
+                        elif queue[1].Name in Constants.GCODE_MOVE_ARC:
                             temp = self.arcExtension(obj, tempqueue)
                             newpath.extend(temp[0])
                             lastxy = temp[0][-1].Placement.Base
 
                     newpath.append(curCommand)
-                    currLocation.update(curCommand.Parameters)
+                    self.currLoc.update(curCommand.Parameters)
                     queue = []
                     continue
 
                 # keep a queue of feed moves and check for needed corners
-                if curCommand.Name in movecommands:
+                if curCommand.Name in Constants.GCODE_MOVE_MILL:
                     changedXYFlag = False
                     if queue:
                         if (curCommand.x != queue[0].x) or (curCommand.y != queue[0].y):
@@ -434,9 +423,9 @@ class ObjectDressup:
                         queue = [curCommand]
 
                     # vertical feeding to depth
-                    if curCommand.z != currLocation["Z"]:
+                    if curCommand.z != self.currLoc["Z"]:
                         newpath.append(curCommand)
-                        currLocation.update(curCommand.Parameters)
+                        self.currLoc.update(curCommand.Parameters)
                         continue
 
                     # Corner possibly needed
@@ -445,7 +434,7 @@ class ObjectDressup:
                         # check if the inciden angle incident exceeds the filter
                         incident_angle = self.getIncidentAngle(queue)
 
-                        if abs(incident_angle) >= obj.filterAngle:
+                        if abs(incident_angle) >= float(obj.filterAngle):
                             if self.shortcut(queue) == "CW":
                                 # if incident_angle >= 0:
                                 twistCW = True
@@ -459,7 +448,7 @@ class ObjectDressup:
                                 newpath.extend(temp[0])
                                 replace = temp[1]
                                 lastxy = temp[0][-1].Placement.Base
-                            elif queue[1].Name in arccommands:
+                            elif queue[1].Name in Constants.GCODE_MOVE_ARC:
                                 temp = self.arcExtension(obj, queue)
                                 newpath.extend(temp[0])
                                 replace = temp[1]
@@ -473,7 +462,7 @@ class ObjectDressup:
                                 temp = self.lineTwist(obj, queue, lastxy, twistCW)
                                 replace = temp[1]
                                 newpath.extend(temp[0])
-                            elif queue[0].Name in arccommands:
+                            elif queue[0].Name in Constants.GCODE_MOVE_ARC:
                                 temp = self.arcTwist(obj, queue, lastxy, twistCW)
                                 replace = temp[1]
                                 newpath.extend(temp[0])
@@ -483,7 +472,7 @@ class ObjectDressup:
                         newpath.append(curCommand)
                     else:
                         newpath.append(replace)
-                    currLocation.update(curCommand.Parameters)
+                    self.currLoc.update(curCommand.Parameters)
                     continue
 
             commands = newpath
@@ -491,156 +480,44 @@ class ObjectDressup:
             obj.Path = path
 
 
-class TaskPanel:
-    def __init__(self, obj):
-        self.obj = obj
-        self.form = FreeCADGui.PySideUic.loadUi(":/panels/DragKnifeEdit.ui")
-        self.filterAngle = PathGuiUtil.QuantitySpinBox(self.form.filterAngle, obj, "filterAngle")
-        self.offsetDistance = PathGuiUtil.QuantitySpinBox(self.form.offsetDistance, obj, "offset")
-        self.pivotHeight = PathGuiUtil.QuantitySpinBox(self.form.pivotHeight, obj, "pivotheight")
-
-        FreeCAD.ActiveDocument.openTransaction("Edit Dragknife Dress-up")
-
-    def reject(self):
-        FreeCAD.ActiveDocument.abortTransaction()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
-
-    def accept(self):
-        self.getFields()
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCADGui.ActiveDocument.resetEdit()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
-
-    def getFields(self):
-        self.filterAngle.updateProperty()
-        self.offsetDistance.updateProperty()
-        self.pivotHeight.updateProperty()
-        self.updateUI()
-
-        self.obj.Proxy.execute(self.obj)
-
-    def updateUI(self):
-        self.filterAngle.updateWidget()
-        self.offsetDistance.updateWidget()
-        self.pivotHeight.updateWidget()
-
-    def updateModel(self):
-        self.getFields()
-        FreeCAD.ActiveDocument.recompute()
-
-    def setFields(self):
-        self.updateUI()
-
-    def open(self):
-        pass
+class TaskPanel(SimpleEditPanel):
+    _transaction_name = "Edit DressupDragKnife"
+    _ui_file = ":/panels/DragKnifeEdit.ui"
 
     def setupUi(self):
-        self.setFields()
+        self.setupWidgets()
+        self.setFields(blockSignals=True)
+
+    def setupWidgets(self):
+        self.connectWidget("filterAngle", self.form.filterAngle, signal="editingFinished")
+        self.connectWidget("offset", self.form.offset, signal="editingFinished")
+        self.connectWidget("pivotheight", self.form.pivotHeight, signal="editingFinished")
 
 
-class ViewProviderDressup:
-    def __init__(self, vobj):
-        self.Object = vobj.Object
-
-    def attach(self, vobj):
-        self.Object = vobj.Object
-        if self.Object and self.Object.Base:
-            for i in self.Object.Base.InList:
-                if hasattr(i, "Group"):
-                    group = i.Group
-                    for g in group:
-                        if g.Name == self.Object.Base.Name:
-                            group.remove(g)
-                    i.Group = group
-                    print(i.Group)
-            # FreeCADGui.ActiveDocument.getObject(obj.Base.Name).Visibility = False
-
-    def unsetEdit(self, vobj, mode=0):
-        return False
-
+class ViewProviderDressup(PathDressupGui.ViewProvider):
     def setEdit(self, vobj, mode=0):
-        FreeCADGui.Control.closeDialog()
-        panel = TaskPanel(vobj.Object)
-        FreeCADGui.Control.showDialog(panel)
-        panel.setupUi()
-        return True
-
-    def claimChildren(self):
-        return [self.Object.Base]
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(vobj.Object.Base):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        return True
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.Object), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+        if mode == 0:
+            self.panel = TaskPanel(vobj.Object, self)
+        return super().setEdit(vobj, mode)
 
 
-class CommandDressupDragknife:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupDragKnife", "Drag Knife"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupDragKnife",
-                "Modifies a toolpath to add dragknife corner actions",
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.Dragknife")
-        FreeCADGui.addModule("PathScripts.PathUtils")
-        FreeCADGui.doCommand(
-            'obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython","DragknifeDressup")'
-        )
-        FreeCADGui.doCommand("Path.Dressup.Gui.Dragknife.ObjectDressup(obj)")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("job = PathScripts.PathUtils.findParentJob(base)")
-        FreeCADGui.doCommand("obj.Base = base")
-        FreeCADGui.doCommand("job.Proxy.addOperation(obj, base)")
-        FreeCADGui.doCommand(
-            "obj.ViewObject.Proxy = Path.Dressup.Gui.Dragknife.ViewProviderDressup(obj.ViewObject)"
-        )
-        FreeCADGui.doCommand("base.Visibility = False")
-        FreeCADGui.doCommand("obj.filterAngle = 20")
-        FreeCADGui.doCommand("obj.offset = 2")
-        FreeCADGui.doCommand("obj.pivotheight = 4")
-        FreeCADGui.doCommand("obj.ViewObject.Document.setEdit(obj.ViewObject, 0)")
-
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
+def Create(base, name="DressupDragKnife", obj=None):
+    """Create(base, [name="DressupDragKnife", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupDragKnife", CommandDressupDragknife())
-
-FreeCAD.Console.PrintLog("Loading CAM_DressupDragKnife… done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupDragKnife",
+        objFactory=Create,
+        setEditMode=0,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupDragKnife", "Dragknife"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupDragKnife", "Modifies a toolpath to add dragknife corner actions"
+        ),
+    )

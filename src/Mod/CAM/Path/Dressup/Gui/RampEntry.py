@@ -19,16 +19,15 @@
 #                                                                              #
 ################################################################################
 
-import FreeCAD
-import FreeCADGui
-import Path
-import Path.Dressup.Utils as PathDressup
+import math
 
-from Path.Base.Generator.ramp_entry import RampEntry
-from PathScripts import PathUtils
+import FreeCAD
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
-import math
+import Path
+import Path.Dressup.Gui.Base as PathDressupGui
+import Path.Dressup.Utils as PathDressup
+from Path.Base.Generator.ramp_entry import RampEntry
 
 translate = FreeCAD.Qt.translate
 
@@ -107,6 +106,7 @@ class ObjectDressup:
         obj.Proxy = self
         obj.Base = base
 
+        self.setup(obj)
         self.setEditorProperties(obj)
 
     @classmethod
@@ -235,118 +235,27 @@ class ObjectDressup:
         obj.Path = Path.Path(RampEntry(**args).generate())
 
 
-class ViewProviderDressup:
-    def __init__(self, vobj):
-        self.obj = vobj.Object
-        vobj.Proxy = self
-
-    def attach(self, vobj):
-        self.obj = vobj.Object
-        self.panel = None
-
-        if self.obj and self.obj.Base:
-            for i in self.obj.Base.InList:
-                if hasattr(i, "Group") and self.obj.Base.Name in [o.Name for o in i.Group]:
-                    i.Group = [o for o in i.Group if o.Name != self.obj.Base.Name]
-            if self.obj.Base.ViewObject:
-                self.obj.Base.ViewObject.Visibility = False
-
-    def claimChildren(self):
-        return [self.obj.Base]
-
-    def setEdit(self, vobj, mode=0):
-        if mode == 1:
-            FreeCADGui.runCommand("Std_TransformManip")
-        return True
-
-    def unsetEdit(self, vobj, mode=0):
-        pass
-
-    def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        return True
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+class ViewProviderDressup(PathDressupGui.ViewProvider):
+    pass
 
 
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupRampEntry", "Ramp Entry"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupRampEntry",
-                "Creates a ramp entry dress-up object from a selected toolpath",
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create RampEntry Dressup")
-        FreeCADGui.addModule("Path.Dressup.Gui.RampEntry")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.RampEntry.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
-
-
-def Create(baseObject, name="DressupRampEntry", mode=0):
-    """
-    Create(baseObject, name='DressupRampEntry', mode=0) … create ramp entry dressup object for the given base path.
-
-    import Path.Dressup.Gui.RampEntry as rampentry
-    rampentry.Create(basePath)
-    """
-    if not baseObject.isDerivedFrom("Path::Feature"):
-        Path.Log.error(
-            translate("CAM_DressupRampEntry", "The selected object is not a path") + "\n"
-        )
-        return None
-
-    if baseObject.isDerivedFrom("Path::FeatureCompoundPython"):
-        Path.Log.error(translate("CAM_DressupRampEntry", "Select a profile object"))
-        return None
-
-    FreeCAD.ActiveDocument.openTransaction("Create a DressupRampEntry")
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    dbo = ObjectDressup(obj, baseObject)
-    job = PathUtils.findParentJob(baseObject)
-    job.Proxy.addOperation(obj, baseObject)
-    dbo.setup(obj)
-    ViewProviderDressup(obj.ViewObject)
-    FreeCAD.ActiveDocument.commitTransaction()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
-
-    return obj
+def Create(base, name="DressupRampEntry", obj=None):
+    """Create(base, [name="DressupRampEntry", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupRampEntry", CommandPathDressup())
-
-Path.Log.notice("Loading CAM_DressupRampEntry… done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupRampEntry",
+        objFactory=Create,
+        setEditMode=None,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupArray", "Ramp Entry"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupArray", "Creates a ramp entry dress-up object from a selected toolpath"
+        ),
+    )

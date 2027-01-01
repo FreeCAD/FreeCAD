@@ -23,11 +23,11 @@
 
 import FreeCAD
 import Part
-
-import Path.Dressup.Array as PathDressupArray
-import Path.Dressup.Boundary as PathDressupBoundary
+import Path.Dressup.Gui.Array as PathDressupArray
+import Path.Dressup.Gui.Boundary as PathDressupBoundary
 import Path.Main.Job as PathJob
 import Path.Op.Profile as PathProfile
+
 from CAMTests.PathTestUtils import PathTestBase
 
 
