@@ -21,7 +21,7 @@
 #   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
 #   USA                                                                   *
 # **************************************************************************
-from math import pi
+from math import hypot, pi
 import os
 import tempfile
 import unittest
@@ -31,6 +31,29 @@ import Part
 import TestSketcherApp
 
 App = FreeCAD
+
+
+def _seamRingCenters(shape, radius):
+    # Circle edges of the hole radius shared by exactly two faces: the thread
+    # ring and the hole's end circles.
+    edge_face_count = {}
+    for face in shape.Faces:
+        for edge in face.Edges:
+            edge_face_count[edge.hashCode()] = edge_face_count.get(edge.hashCode(), 0) + 1
+    centers = []
+    for edge in shape.Edges:
+        curve = edge.Curve
+        if type(curve).__name__ != "Circle" or abs(curve.Radius - radius) > 1e-6:
+            continue
+        if edge_face_count.get(edge.hashCode()) == 2:
+            centers.append(
+                (
+                    round(curve.Center.x, 3),
+                    round(curve.Center.y, 3),
+                    round(curve.Center.z, 3),
+                )
+            )
+    return centers
 
 
 class TestHole(unittest.TestCase):
@@ -838,6 +861,142 @@ class TestHole(unittest.TestCase):
             f"{prop} is not in {allowed_props}\n\n"
             "Verify that the tested enums names are updated \n\n"
         )
+
+    def _setupThreadedHole(self, cosmetic=True):
+        # A through hole with a cosmetic M6 thread ending at ThreadDepth.
+        # Returns the hole radius; with a thread the hole is cut at the tap
+        # drill diameter, so read it back from the feature.
+        self.Hole.Diameter = 6
+        self.Hole.DepthType = "Dimension"
+        self.Hole.Depth = 10
+        self.Hole.Threaded = True
+        self.Hole.ThreadType = "ISOMetricProfile"
+        sizes = self.Hole.getEnumerationsOfProperty("ThreadSize")
+        m6 = [s for s in sizes if s.startswith("M6x")]
+        self.assertTrue(m6, "no M6 thread size available in this build")
+        self.Hole.ThreadSize = m6[0]
+        self.Hole.ThreadDepthType = "Dimension"
+        self.Hole.ThreadDepth = 5
+        self.Hole.CosmeticThread = cosmetic
+        self.Doc.recompute()
+        self.assertTrue(self.Hole.isValid())
+        return self.Hole.Diameter.Value / 2.0
+
+    def _verticalEdgeNames(self, radius):
+        # Straight vertical edges of the hole's shape away from the hole axis
+        # (the box corners); the cylinder seam lies at the hole radius.
+        hole_seams = _seamRingCenters(self.Hole.Shape, radius)
+        self.assertTrue(hole_seams, "no seam circles found on the hole")
+        axis_xy = (hole_seams[0][0], hole_seams[0][1])
+        return [
+            f"Edge{i}"
+            for i, edge in enumerate(self.Hole.Shape.Edges, 1)
+            if edge.BoundBox.ZLength > 9
+            and edge.BoundBox.XLength < 1e-7
+            and edge.BoundBox.YLength < 1e-7
+            and hypot(edge.BoundBox.XMin - axis_xy[0], edge.BoundBox.YMin - axis_xy[1])
+            > radius + 1e-3
+        ]
+
+    def testCosmeticThreadRingSurvivesDownstreamFillet(self):
+        # The cosmetic thread leaves a ring edge at the thread depth. It must remain a
+        # real (selectable) edge after a downstream dress-up feature rebuilds and refines
+        # the solid, instead of being merged away as a co-surface face seam.
+        radius = self._setupThreadedHole()
+
+        hole_zs = sorted({z for (_, _, z) in _seamRingCenters(self.Hole.Shape, radius)})
+        # Through-hole: two end circles plus the thread-depth ring in between.
+        self.assertGreaterEqual(
+            len(hole_zs), 3, "expected end circles plus a thread-depth ring in the hole"
+        )
+        thread_zs = [z for z in hole_zs if min(hole_zs) < z < max(hole_zs)]
+        self.assertTrue(thread_zs, "no mid-hole thread-depth ring found")
+        self.assertIn(
+            round(self.Hole.ThreadDepth.Value, 3),
+            thread_zs,
+            "the thread-depth ring should sit at the thread depth",
+        )
+
+        # Fillet a vertical edge of the hole's own shape away from the hole;
+        # the ring must survive the dress-up rebuild and refinement.
+        vertical_edges = self._verticalEdgeNames(radius)
+        self.assertTrue(vertical_edges, "hole shape should have vertical edges to fillet")
+        fillet = self.Doc.addObject("PartDesign::Fillet", "Fillet")
+        fillet.Base = (self.Hole, [vertical_edges[0]])
+        fillet.Radius = 0.5
+        self.Body.addObject(fillet)
+        self.Doc.recompute()
+        self.assertTrue(fillet.isValid())
+        fillet_zs = {z for (_, _, z) in _seamRingCenters(fillet.Shape, radius)}
+        for z in thread_zs:
+            self.assertIn(
+                z, fillet_zs, f"thread-depth ring at z={z} should survive the downstream fillet"
+            )
+
+    def testCosmeticThreadKeepsSubelementReferences(self):
+        # Splitting the hole wall for the cosmetic thread renumbers the shape's
+        # edges. An existing sub-element reference (here a dress-up on a hole
+        # edge) must keep resolving to the same geometry through the element map.
+        radius = self._setupThreadedHole(cosmetic=False)
+        vertical_edges = self._verticalEdgeNames(radius)
+        self.assertTrue(vertical_edges, "hole shape should have vertical edges to dress up")
+        ref_name = vertical_edges[0]
+        ref_bb = self.Hole.Shape.Edges[int(ref_name[4:]) - 1].BoundBox
+
+        fillet = self.Doc.addObject("PartDesign::Fillet", "Fillet")
+        fillet.Base = (self.Hole, [ref_name])
+        fillet.Radius = 0.5
+        self.Body.addObject(fillet)
+        self.Doc.recompute()
+        self.assertTrue(fillet.isValid())
+
+        # Enabling the cosmetic thread splits the hole wall and renumbers the
+        # edges; the fillet's reference must survive and still round the same edge.
+        self.Hole.CosmeticThread = True
+        self.Doc.recompute()
+        self.assertTrue(self.Hole.isValid())
+        self.assertTrue(
+            self.Hole.Shape.getElementMappedName(ref_name),
+            "the split must propagate the element map over the hole's sub-elements",
+        )
+        self.assertTrue(fillet.isValid(), "the hole edge reference should survive the split")
+
+        # The fillet must still round the referenced corner: a cylinder of the
+        # fillet radius whose vertical axis sits at the expected offset from that
+        # corner, towards the box interior.
+        fillet_radius = 0.5
+        box_center = self.Box.Shape.BoundBox.Center
+        axis_x = ref_bb.XMin + fillet_radius * (1 if ref_bb.XMin < box_center.x else -1)
+        axis_y = ref_bb.YMin + fillet_radius * (1 if ref_bb.YMin < box_center.y else -1)
+        rounded = any(
+            face.Surface.__class__.__name__ == "Cylinder"
+            and abs(face.Surface.Radius - fillet_radius) < 1e-6
+            and abs(abs(face.Surface.Axis.z) - 1) < 1e-6
+            and abs(face.Surface.Center.x - axis_x) < 1e-6
+            and abs(face.Surface.Center.y - axis_y) < 1e-6
+            for face in fillet.Shape.Faces
+        )
+        self.assertTrue(rounded, "the fillet should still round the referenced edge")
+
+    def testCosmeticThreadRingInsertedPerHole(self):
+        # Each thread-end ring is inserted into the splitter individually, so a
+        # ring that does not lie on the wall cannot suppress the rings of the
+        # other holes. One hole breaks through the side face (its ring is
+        # rejected) while the interior hole keeps its ring.
+        self.HoleSketch.delGeometry(0)  # drop the default single-hole circle
+        self.HoleSketch.addGeometry(
+            Part.Circle(App.Vector(-3, 3, 0), App.Vector(0, 0, 1), 1), False
+        )
+        self.HoleSketch.addGeometry(
+            Part.Circle(App.Vector(-9, 5, 0), App.Vector(0, 0, 1), 1), False
+        )
+        radius = self._setupThreadedHole()
+
+        mid_rings = [c for c in _seamRingCenters(self.Hole.Shape, radius) if 0 < c[2] < 10]
+        self.assertTrue(self.Hole.isValid())
+        # Only the interior hole (3,3) keeps its thread-depth ring; the edge
+        # hole's off-wall ring is skipped, and no other ring appears.
+        self.assertEqual(mid_rings, [(3.0, 3.0, 5.0)])
 
     def tearDown(self):
         # closing doc

@@ -5018,8 +5018,8 @@ TopoShape& TopoShape::makeElementFace(
 class MyRefineMaker: public BRepBuilderAPI_RefineModel
 {
 public:
-    explicit MyRefineMaker(const TopoDS_Shape& s)
-        : BRepBuilderAPI_RefineModel(s)
+    explicit MyRefineMaker(const TopoDS_Shape& s, const std::vector<TopoDS_Edge>& preserveEdges = {})
+        : BRepBuilderAPI_RefineModel(s, preserveEdges)
     {}
 
     void populate(ShapeMapper& mapper)
@@ -5034,7 +5034,12 @@ public:
     }
 };
 
-TopoShape& TopoShape::makeElementRefine(const TopoShape& shape, const char* op, RefineFail no_fail)
+TopoShape& TopoShape::makeElementRefine(
+    const TopoShape& shape,
+    const char* op,
+    RefineFail no_fail,
+    const std::vector<TopoDS_Edge>& preserveEdges
+)
 {
     if (shape.isNull()) {
         if (no_fail == RefineFail::throwException) {
@@ -5048,7 +5053,7 @@ TopoShape& TopoShape::makeElementRefine(const TopoShape& shape, const char* op, 
     }
     bool closed = shape.isClosed();
     try {
-        MyRefineMaker mkRefine(shape.getShape());
+        MyRefineMaker mkRefine(shape.getShape(), preserveEdges);
         GenericShapeMapper mapper;
         mkRefine.populate(mapper);
         mapper.init(shape, mkRefine.Shape());

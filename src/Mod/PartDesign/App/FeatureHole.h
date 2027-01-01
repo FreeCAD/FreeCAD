@@ -103,6 +103,9 @@ public:
     /// recalculate the feature
     App::DocumentObjectExecReturn* execute() override;
 
+    /// Returns the cosmetic thread-end ring edges so that downstream refinement keeps them.
+    std::vector<TopoDS_Edge> getPreservedEdges() const override;
+
     /// returns the type name of the view provider
     const char* getViewProviderName() const override
     {
@@ -208,6 +211,10 @@ private:
     // Populated during findHoles() and consumed by
     // ViewProviderHole for cosmetic thread matching.
     mutable std::vector<gp_Pnt> _holeLocations;
+    // The cosmetic thread-end ring edges, built during execute(). Returned by
+    // getPreservedEdges() so that refinement of downstream features does not merge
+    // the ring into the hole wall. Rebuilt on every execute().
+    std::vector<TopoDS_Edge> _threadRingEdges;
 
     /* Counter-xxx */
     // public:

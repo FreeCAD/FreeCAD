@@ -147,7 +147,7 @@ class FaceAdjacencySplitter
 {
 public:
     FaceAdjacencySplitter(const TopoDS_Shell& shell);
-    void split(const FaceVectorType& facesIn);
+    void split(const FaceVectorType& facesIn, const std::vector<TopoDS_Edge>& preservedEdges = {});
     std::size_t getGroupCount() const
     {
         return adjacencyArray.size();
@@ -159,7 +159,11 @@ public:
 
 private:
     FaceAdjacencySplitter() = default;
-    void recursiveFind(const TopoDS_Face& face, FaceVectorType& outVector);
+    void recursiveFind(
+        const TopoDS_Face& face,
+        FaceVectorType& outVector,
+        const std::vector<TopoDS_Edge>& preservedEdges
+    );
     std::vector<FaceVectorType> adjacencyArray;
     TopTools_MapOfShape processedMap;
     TopTools_MapOfShape facesInMap;
@@ -180,6 +184,12 @@ public:
     {
         return workShell;
     }
+    /// Edges that must survive refinement: a face group whose boundary matches one of
+    /// these is not merged, so the edge is kept. Set before process().
+    void setPreservedEdges(const std::vector<TopoDS_Edge>& edgesIn)
+    {
+        preservedEdges = edgesIn;
+    }
     void fixOrientation(const TopoDS_Shell& shell);
     bool isModified()
     {
@@ -199,6 +209,7 @@ private:
     std::vector<FaceTypedBase*> typeObjects;
     std::vector<ShapePairType> modifiedShapes;
     ShapeVectorType deletedShapes;
+    std::vector<TopoDS_Edge> preservedEdges;
     bool modifiedSignal;
 };
 }  // namespace ModelRefine
@@ -223,7 +234,7 @@ namespace Part
 class PartExport BRepBuilderAPI_RefineModel: public BRepBuilderAPI_MakeShape
 {
 public:
-    BRepBuilderAPI_RefineModel(const TopoDS_Shape&);
+    BRepBuilderAPI_RefineModel(const TopoDS_Shape&, const std::vector<TopoDS_Edge>& preserveEdges = {});
     void Build(const Message_ProgressRange& theRange = Message_ProgressRange()) override;
     const TopTools_ListOfShape& Modified(const TopoDS_Shape& S) override;
     Standard_Boolean IsDeleted(const TopoDS_Shape& S) override;
@@ -235,5 +246,6 @@ protected:
     TopTools_DataMapOfShapeListOfShape myModified;
     TopTools_ListOfShape myEmptyList;
     TopTools_ListOfShape myDeleted;
+    std::vector<TopoDS_Edge> myPreservedEdges;
 };
 }  // namespace Part
