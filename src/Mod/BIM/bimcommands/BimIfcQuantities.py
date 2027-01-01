@@ -471,7 +471,7 @@ class BIM_IfcQuantities:
                     if state is None:
                         # take the state to apply from the first selected item
                         state = QtCore.Qt.Checked
-                        if item.checkState():
+                        if item.checkState() == QtCore.Qt.Checked:
                             state = QtCore.Qt.Unchecked
                     item.setCheckState(state)
 
