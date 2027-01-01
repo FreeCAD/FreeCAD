@@ -35,10 +35,17 @@
 
 
 class Ui_TaskBooleanParameters;
+class QListWidgetItem;
 
 namespace App
 {
 class Property;
+class SubObjectT;
+}  // namespace App
+
+namespace PartDesign
+{
+class Body;
 }
 
 namespace Gui
@@ -50,6 +57,10 @@ class ViewProvider;
 namespace PartDesignGui
 {
 
+App::SubObjectT getBooleanSelection(App::DocumentObject* object, const char* subname);
+App::SubObjectT getBooleanTool(const App::SubObjectT& selection, const PartDesign::Body* body);
+bool isSolidBooleanTool(const App::SubObjectT& tool);
+
 class TaskBooleanParameters: public Gui::TaskView::TaskBox, public Gui::SelectionObserver
 {
     Q_OBJECT
@@ -58,13 +69,9 @@ public:
     explicit TaskBooleanParameters(ViewProviderBoolean* BooleanView, QWidget* parent = nullptr);
     ~TaskBooleanParameters() override;
 
-    const std::vector<std::string> getBodies() const;
-    int getType() const;
-
 private Q_SLOTS:
     void onButtonBodyAdd(const bool checked);
     void onButtonBodyRemove(const bool checked);
-    void onBodyDeleted();
     void onTypeChanged(int index);
 
 protected:
@@ -72,9 +79,13 @@ protected:
 
 protected:
     void changeEvent(QEvent* e) override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
     void onSelectionChanged(const Gui::SelectionChanges& msg) override;
 
 private:
+    void addToolItem(const App::DocumentObject& tool);
+    void removeTools(const QList<QListWidgetItem*>& items);
+
     QWidget* proxy;
     std::unique_ptr<Ui_TaskBooleanParameters> ui;
     ViewProviderBoolean* BooleanView;
