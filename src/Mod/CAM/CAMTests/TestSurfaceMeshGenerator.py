@@ -131,6 +131,33 @@ class TestSurfaceMesh(PathTestUtils.PathTestBase):
         self.assertIsNotNone(stl_obj)
         self.assertGreater(stl_obj.size(), 0, "STL object should contain triangles")
 
+    @unittest.skipUnless(_ocl_available, "OpenCamLib not available")
+    def test02b_cpp_failure_falls_back_to_python(self):
+        """
+        Any failure of the C++ tessellator falls back to the Python one.
+
+        INPUT:
+        - Function: _shape_to_stl()
+        - The C++ tessellator replaced by one that raises TypeError (pybind11 also
+          raises MemoryError, ValueError or IndexError, not only RuntimeError).
+
+        EXPECTED OUTPUT:
+        - A valid ocl.STLSurf from the Python tessellator, instead of the error.
+        """
+        import Path.Base.Generator.surface_mesh as surface_mesh
+
+        def failing_cpp(shape, linear_deflection, angular_deflection):
+            raise TypeError("incompatible function arguments")
+
+        saved = surface_mesh._HAS_CPP, surface_mesh._shape_to_stl_cpp
+        surface_mesh._HAS_CPP, surface_mesh._shape_to_stl_cpp = True, failing_cpp
+        try:
+            stl_obj = surface_mesh._shape_to_stl(self.box, 0.1, 0.5, silence=True)
+        finally:
+            surface_mesh._HAS_CPP, surface_mesh._shape_to_stl_cpp = saved
+
+        self.assertGreater(stl_obj.size(), 0, "STL object should contain triangles")
+
     @unittest.skipUnless(_HAS_SIMPLIFICATION, "fast_simplification library not available")
     @unittest.skipUnless(_ocl_available, "OpenCamLib not available")
     def test03_mesh_simplification(self):
