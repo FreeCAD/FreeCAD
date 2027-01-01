@@ -137,6 +137,28 @@ class TestHole(unittest.TestCase):
         self.assertAlmostEqual(self.Doc.Hole.Diameter.Value, 5.0)
         self.assertAlmostEqual(self.Doc.Hole.Shape.Volume, volume)
 
+    def testHoleCutDiameterAfterReopen(self):
+        for threadType, size, cutType, diameter in (
+            ("ISOMetricProfile", "M6x1.0", "Countersink", 6.4),
+            ("ISOMetricProfile", "M6x1.0", "Counterbore", 6.4),
+            ("UNC", "1/4", "Countersink", 6.1),
+            ("UNC", "1/4", "Counterbore", 6.1),
+        ):
+            with self.subTest(threadType=threadType, cutType=cutType):
+                self.Doc.Hole.ThreadType = threadType
+                self.Doc.Hole.ThreadSize = size
+                self.Doc.Hole.Threaded = True
+                self.Doc.Hole.Depth = 5
+                self.Doc.Hole.HoleCutType = cutType
+                self.Doc.Hole.HoleCutDiameter = diameter
+                self.Doc.recompute()
+                with tempfile.TemporaryDirectory() as directory:
+                    path = os.path.join(directory, "PartDesignTestHole.FCStd")
+                    self.Doc.saveAs(path)
+                    FreeCAD.closeDocument(self.Doc.Name)
+                    self.Doc = FreeCAD.openDocument(path)
+                self.assertAlmostEqual(self.Doc.Hole.HoleCutDiameter.Value, diameter)
+
     def testTaperedHole(self):
         self.Hole.Diameter = 6
         self.Hole.Depth = 5
