@@ -28,7 +28,7 @@ import unittest
 
 import FreeCAD
 
-import ArchComponent
+import BimIfcPsetData
 
 try:
     import ifcopenshell
@@ -47,8 +47,8 @@ def _read(name):
 
 class TestBimPsetEnumerations(unittest.TestCase):
     def test_read_missing_file(self):
-        self.assertEqual(ArchComponent.readPsetEnumerations("/nonexistent/file.csv"), {})
-        self.assertEqual(ArchComponent.readPsetEnumerationData("/nonexistent/file.csv"), {})
+        self.assertEqual(BimIfcPsetData.readPsetEnumerations("/nonexistent/file.csv"), {})
+        self.assertEqual(BimIfcPsetData.readPsetEnumerationData("/nonexistent/file.csv"), {})
 
     def test_read_enumerations(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -57,8 +57,8 @@ class TestBimPsetEnumerations(unittest.TestCase):
                 f.write("Pset_A;Status;PEnum_ElementStatus;NEW;EXISTING\n")
                 f.write("Pset_A;NoValues;PEnum_None\n")
                 f.write("Pset_B;Kind;PEnum_Kind;X;Y;Z\n")
-            values = ArchComponent.readPsetEnumerations(path)
-            data = ArchComponent.readPsetEnumerationData(path)
+            values = BimIfcPsetData.readPsetEnumerations(path)
+            data = BimIfcPsetData.readPsetEnumerationData(path)
         self.assertEqual(values[("Pset_A", "Status")], ["NEW", "EXISTING"])
         self.assertEqual(values[("Pset_B", "Kind")], ["X", "Y", "Z"])
         self.assertEqual(data[("Pset_B", "Kind")], ("PEnum_Kind", ["X", "Y", "Z"]))
@@ -97,7 +97,7 @@ class TestBimPsetEnumerations(unittest.TestCase):
         self.assertEqual(lines, sorted(lines))
 
     def test_known_enumeration(self):
-        data = ArchComponent.readPsetEnumerationData(os.path.join(PRESETS, "pset_enumerations.csv"))
+        data = BimIfcPsetData.readPsetEnumerationData(os.path.join(PRESETS, "pset_enumerations.csv"))
         name, values = data[("Pset_ConcreteElementGeneral", "AssemblyPlace")]
         self.assertEqual(name, "PEnum_AssemblyPlace")
         self.assertIn("FACTORY", values)

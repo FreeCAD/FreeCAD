@@ -39,11 +39,11 @@ TODO put examples here.
 """
 
 import math
-import os
 
 import FreeCAD
 import ArchCommands
 import ArchIFC
+import BimIfcPsetData
 import Draft
 
 from draftutils import params
@@ -2517,7 +2517,9 @@ class ComponentTaskPanel:
                 reader = csv.reader(csvfile, delimiter=";")
                 for row in reader:
                     self.psetdefs[row[0]] = row[1:]
-        self.psetenums = readPsetEnumerations(getPsetEnumerationsPath())
+        self.psetenums = BimIfcPsetData.readPsetEnumerations(
+            BimIfcPsetData.getPsetEnumerationsPath()
+        )
         self.psetkeys = [
             "".join(map(lambda x: x if x.islower() else " " + x, t[5:]))[1:]
             for t in self.psetdefs.keys()
@@ -2962,39 +2964,6 @@ class ComponentOptionsTaskPanel(ComponentTaskPanel):
                 FreeCAD.Console.PrintError(f"{msg} {prop_name}: {str(e)}\n")
 
         return super().accept()
-
-
-def readPsetEnumerationData(csvfile):
-    """Read the enumerated IFC properties from a csv file.
-
-    Each line of the file is ``pset;property;enumeration name;value;value…``.
-    Returns a dict ``{(property set, property): (enumeration name, [values])}``,
-    empty if the file does not exist."""
-
-    import csv
-
-    result = {}
-    if os.path.exists(csvfile):
-        with open(csvfile, "r") as f:
-            for row in csv.reader(f, delimiter=";"):
-                if len(row) > 3:
-                    result[(row[0], row[1])] = (row[2], row[3:])
-    return result
-
-
-def readPsetEnumerations(csvfile):
-    """Read the allowed values of enumerated IFC properties from a csv file.
-
-    Returns a dict ``{(property set, property): [values]}``."""
-
-    data = readPsetEnumerationData(csvfile)
-    return {key: values for key, (name, values) in data.items()}
-
-
-def getPsetEnumerationsPath():
-    "returns the path of the csv file holding the allowed values of enumerated properties"
-
-    return os.path.join(FreeCAD.getResourceDir(), "Mod", "BIM", "Presets", "pset_enumerations.csv")
 
 
 if FreeCAD.GuiUp:

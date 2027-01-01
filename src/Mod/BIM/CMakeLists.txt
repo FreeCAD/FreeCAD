@@ -22,6 +22,7 @@ SET(Arch_SRCS
     Init.py
     InitGui.py
     ArchComponent.py
+    BimIfcPsetData.py
     ArchIFC.py
     ArchIFCView.py
     ArchIFCSchema.py

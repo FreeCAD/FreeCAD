@@ -26,6 +26,7 @@ import ifcopenshell
 from ifcopenshell import guid
 
 import FreeCAD
+import BimIfcPsetData
 
 # import Draft
 
@@ -422,10 +423,8 @@ class recycler:
         if ptype != "IfcLabel":
             return None
         if self.enumerations is None:
-            import ArchComponent
-
-            self.enumerations = ArchComponent.readPsetEnumerationData(
-                ArchComponent.getPsetEnumerationsPath()
+            self.enumerations = BimIfcPsetData.readPsetEnumerationData(
+                BimIfcPsetData.getPsetEnumerationsPath()
             )
         enumeration = self.enumerations.get((pset, name))
         if enumeration and pvalue in enumeration[1]:

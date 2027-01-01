@@ -26,6 +26,7 @@ import sys
 
 import FreeCAD
 import FreeCADGui
+import BimIfcPsetData
 
 QT_TRANSLATE_NOOP = FreeCAD.Qt.QT_TRANSLATE_NOOP
 translate = FreeCAD.Qt.translate
@@ -105,9 +106,9 @@ class BIM_IfcProperties:
         custompath = os.path.join(FreeCAD.getUserAppDataDir(), "BIM", "CustomPsets.csv")
         self.psetdefs = self.readFromCSV(psetpath)
         self.psetdefs.update(self.readFromCSV(custompath))
-        import ArchComponent
-
-        self.psetenums = self.readEnumerations(ArchComponent.getPsetEnumerationsPath())
+        self.psetenums = BimIfcPsetData.readPsetEnumerations(
+            BimIfcPsetData.getPsetEnumerationsPath()
+        )
         self.psetkeys = [
             "".join(map(lambda x: x if x.islower() else " " + x, t[5:]))[1:]
             for t in self.psetdefs.keys()
@@ -244,14 +245,6 @@ class BIM_IfcProperties:
                 for row in reader:
                     result[row[0]] = row[1:]
         return result
-
-    def readEnumerations(self, csvfile):
-        """reads the allowed values of enumerated properties from a csv file
-        and returns a dict {(property set, property): [values]}"""
-
-        import ArchComponent
-
-        return ArchComponent.readPsetEnumerations(csvfile)
 
     def updateByType(self):
         from PySide import QtGui
