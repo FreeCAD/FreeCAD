@@ -38,10 +38,100 @@ from FreeCAD import Units
 from . import femutils
 
 
-def check_member_for_solver_calculix(
-    analysis, solver, mesh, member, *, raise_on_missing_density=False
-):
+def _check_calculix_material_properties(solver, member, mat_obj):
+    """Return the input diagnostics for one material in this analysis."""
+    material = mat_obj.Material
 
+    def required(key, *, nonzero=False, prefix=""):
+        if key not in material:
+            return f"{prefix}No {key} defined for at least one material.\n"
+        if nonzero and not Units.Quantity(material[key]).Value:
+            return f"Value of {key} is set to 0.0.\n"
+        return ""
+
+    message = ""
+    solid = mat_obj.Category == "Solid"
+    thermal = solver.AnalysisType == "thermomech"
+    if solid:
+        message += required("YoungsModulus", nonzero=True)
+        message += required("PoissonRatio")  # CalculiX accepts a zero Poisson ratio.
+    if (
+        solver.AnalysisType == "frequency"
+        or member.cons_selfweight
+        or member.cons_centrif
+        or (thermal and not solver.ThermoMechSteadyState)
+    ):
+        message += required("Density")
+    if thermal:
+        prefix = "Thermomechanical analysis: "
+        message += required("ThermalConductivity", nonzero=True, prefix=prefix)
+        if solid:
+            message += required("ThermalExpansionCoefficient", prefix=prefix)
+        message += required("SpecificHeat", prefix=prefix)
+    return message
+
+
+def _reinforcement_values(mat_obj):
+    """Parse supplied postprocessing quantities, preserving missing entries."""
+    matrix = mat_obj.Material
+    properties = (
+        ("AngleOfFriction", matrix, "matrix"),
+        ("CompressiveStrength", matrix, "matrix"),
+        ("YieldStrength", mat_obj.Reinforcement, "reinforcement"),
+    )
+    return [
+        (key, component, Units.Quantity(data[key]).Value if key in data else None)
+        for key, data, component in properties
+    ]
+
+
+def _check_reinforced_material(mat_obj):
+    """Only the legacy report requires reinforcement postprocessing diagnostics."""
+    message = ""
+    for key, component, value in _reinforcement_values(mat_obj):
+        if value is None:
+            message += (
+                f"No {key} defined for the {component} of at least one reinforced material.\n"
+            )
+        elif not value:
+            message += (
+                f"Value of {key} is set to 0.0 for the {component} of a reinforced material.\n"
+            )
+    return message
+
+
+def _check_material_objects(member):
+    if not member.mats_linear:
+        return "No material object defined in the analysis.\n"
+    if len(member.mats_linear) == 1:
+        mat_obj = member.mats_linear[0]["Object"]
+        if getattr(mat_obj, "References", None):
+            FreeCAD.Console.PrintError(
+                "Only one material object, but this one has a reference shape. "
+                "The reference shape will be ignored.\n"
+            )
+    return ""
+
+
+def check_calculix_materials(solver, member):
+    """Return only the material diagnostics that prevent writing the input file."""
+    message = _check_material_objects(member)
+    for material in member.mats_linear:
+        message += _check_calculix_material_properties(solver, member, material["Object"])
+    return message
+
+
+def validate_reinforcement_quantities(member):
+    """Preserve errors for malformed quantities before clearing previous results."""
+    for material in member.mats_linear:
+        mat_obj = material["Object"]
+        if femutils.is_of_type(mat_obj, "Fem::MaterialReinforced"):
+            # Missing or zero values only affect the legacy postprocessing report.
+            _reinforcement_values(mat_obj)
+
+
+def check_member_for_solver_calculix(analysis, solver, mesh, member):
+    """Collect all prerequisite messages for the legacy solver."""
     message = ""
 
     # mesh
@@ -81,8 +171,7 @@ def check_member_for_solver_calculix(
             )
 
     # material linear and nonlinear
-    if not member.mats_linear:
-        message += "No material object defined in the analysis.\n"
+    message += _check_material_objects(member)
     has_no_references = False
     for m in member.mats_linear:
         if len(m["Object"].References) == 0:
@@ -108,96 +197,10 @@ def check_member_for_solver_calculix(
                 "at the moment).\n"
             )
     for m in member.mats_linear:
-        mat_map = m["Object"].Material
         mat_obj = m["Object"]
-        if mat_obj.Category == "Solid":
-            if "YoungsModulus" in mat_map:
-                # print(Units.Quantity(mat_map["YoungsModulus"]).Value)
-                if not Units.Quantity(mat_map["YoungsModulus"]).Value:
-                    message += "Value of YoungsModulus is set to 0.0.\n"
-            else:
-                message += "No YoungsModulus defined for at least one material.\n"
-            if "PoissonRatio" not in mat_map:
-                # PoissonRatio is allowed to be 0.0 (in ccx), but it should be set anyway.
-                message += "No PoissonRatio defined for at least one material.\n"
-        if (
-            solver.AnalysisType == "frequency"
-            or member.cons_selfweight
-            or member.cons_centrif
-            or (solver.AnalysisType == "thermomech" and not solver.ThermoMechSteadyState)
-        ):
-            if "Density" not in mat_map:
-                error = "No Density defined for at least one material."
-                if raise_on_missing_density:
-                    raise RuntimeError(error)
-                message += error + "\n"
-        if solver.AnalysisType == "thermomech":
-            if "ThermalConductivity" in mat_map:
-                if not Units.Quantity(mat_map["ThermalConductivity"]).Value:
-                    message += "Value of ThermalConductivity is set to 0.0.\n"
-            else:
-                message += (
-                    "Thermomechanical analysis: No ThermalConductivity defined "
-                    "for at least one material.\n"
-                )
-            if "ThermalExpansionCoefficient" not in mat_map and mat_obj.Category == "Solid":
-                message += (
-                    "Thermomechanical analysis: No ThermalExpansionCoefficient defined "
-                    "for at least one material.\n"  # allowed to be 0.0 (in ccx)
-                )
-            if "SpecificHeat" not in mat_map:
-                message += (
-                    "Thermomechanical analysis: No SpecificHeat "
-                    "defined for at least one material.\n"  # allowed to be 0.0 (in ccx)
-                )
+        message += _check_calculix_material_properties(solver, member, mat_obj)
         if femutils.is_of_type(mat_obj, "Fem::MaterialReinforced"):
-            # additional tests for reinforced materials,
-            # they are needed for result calculation, not for ccx analysis
-            mat_map_m = mat_obj.Material
-            if "AngleOfFriction" in mat_map_m:
-                # print(Units.Quantity(mat_map_m["AngleOfFriction"]).Value)
-                if not Units.Quantity(mat_map_m["AngleOfFriction"]).Value:
-                    message += (
-                        "Value of AngleOfFriction is set to 0.0 "
-                        "for the matrix of a reinforced material.\n"
-                    )
-            else:
-                message += (
-                    "No AngleOfFriction defined for the matrix "
-                    "of at least one reinforced material.\n"
-                )
-            if "CompressiveStrength" in mat_map_m:
-                # print(Units.Quantity(mat_map_m["CompressiveStrength"]).Value)
-                if not Units.Quantity(mat_map_m["CompressiveStrength"]).Value:
-                    message += (
-                        "Value of CompressiveStrength is set to 0.0 "
-                        "for the matrix of a reinforced material.\n"
-                    )
-            else:
-                message += (
-                    "No CompressiveStrength defined for the matrix "
-                    "of at least one reinforced material.\n"
-                )
-            mat_map_r = mat_obj.Reinforcement
-            if "YieldStrength" in mat_map_r:
-                # print(Units.Quantity(mat_map_r["YieldStrength"]).Value)
-                if not Units.Quantity(mat_map_r["YieldStrength"]).Value:
-                    message += (
-                        "Value of YieldStrength is set to 0.0 "
-                        "for the reinforcement of a reinforced material.\n"
-                    )
-            else:
-                message += (
-                    "No YieldStrength defined for the reinforcement "
-                    "of at least one reinforced material.\n"
-                )
-    if len(member.mats_linear) == 1:
-        mobj = member.mats_linear[0]["Object"]
-        if hasattr(mobj, "References") and mobj.References:
-            FreeCAD.Console.PrintError(
-                "Only one material object, but this one has a reference shape. "
-                "The reference shape will be ignored.\n"
-            )
+            message += _check_reinforced_material(mat_obj)
 
     # which analysis needs which constraints
     # no check in the regard of loads existence (constraint force, pressure, self weight)
