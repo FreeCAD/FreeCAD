@@ -105,9 +105,7 @@ class BIM_IfcProperties:
         custompath = os.path.join(FreeCAD.getUserAppDataDir(), "BIM", "CustomPsets.csv")
         self.psetdefs = self.readFromCSV(psetpath)
         self.psetdefs.update(self.readFromCSV(custompath))
-        self.psetenums = self.readEnumerations(
-            os.path.join(FreeCAD.getResourceDir(), "Mod", "BIM", "Presets", "pset_enumerations.csv")
-        )
+        self.psetenums = self.readEnumerations(ArchComponent.getPsetEnumerationsPath())
         self.psetkeys = [
             "".join(map(lambda x: x if x.islower() else " " + x, t[5:]))[1:]
             for t in self.psetdefs.keys()
@@ -249,16 +247,9 @@ class BIM_IfcProperties:
         """reads the allowed values of enumerated properties from a csv file
         and returns a dict {(property set, property): [values]}"""
 
-        import csv
+        import ArchComponent
 
-        result = {}
-        if os.path.exists(csvfile):
-            with open(csvfile, "r") as f:
-                reader = csv.reader(f, delimiter=";")
-                for row in reader:
-                    if len(row) > 2:
-                        result[(row[0], row[1])] = row[2:]
-        return result
+        return ArchComponent.readPsetEnumerations(csvfile)
 
     def updateByType(self):
         from PySide import QtGui
@@ -785,10 +776,9 @@ if FreeCAD.GuiUp:
                 ptype = index.sibling(index.row(), 1).data()
                 values = self.enumValues(index) if ptype in ("IfcLabel", "Label") else None
                 if values:
-                    editor = QtGui.QComboBox(parent)
-                    editor.addItems(values)
-                    editor.setObjectName("editor_enumeration")
-                    return editor
+                    import ArchComponent
+
+                    return ArchComponent.EnumerationComboBox(parent, values)
                 if "Integer" in ptype:
                     editor = QtGui.QSpinBox(parent)
                 elif "Real" in ptype:
@@ -817,10 +807,7 @@ if FreeCAD.GuiUp:
 
         def setEditorData(self, editor, index):
             if editor.objectName() == "editor_enumeration":
-                value = index.data()
-                if value and editor.findText(value) < 0:
-                    editor.addItem(value)  # keep a value from an existing file
-                editor.setCurrentIndex(editor.findText(value or ""))
+                editor.setValue(index.data())
             elif index.column() == 0:
                 editor.setText(index.data())
             elif index.column() == 1:

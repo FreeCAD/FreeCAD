@@ -263,6 +263,7 @@ SET(bimtests_SRCS
     bimtests/TestArchEquipment.py
     bimtests/TestArchFrame.py
     bimtests/TestArchIfc.py
+    bimtests/TestBimPsetEnumerations.py
     bimtests/TestArchReference.py
     bimtests/TestArchSchedule.py
     bimtests/TestArchSiteGui.py

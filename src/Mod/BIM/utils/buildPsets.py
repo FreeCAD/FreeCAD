@@ -23,7 +23,7 @@
 documentation website and stores them into 1) a pset_definitions.csv  and 2)
 a qto_definitions.csv files in the directory ../Presets. The allowed values of
 the enumerated properties are stored in pset_enumerations.csv, one line per
-property: pset;property;value;value…"""
+property: pset;property;enumeration name;value;value…"""
 
 import os
 from urllib.request import urlopen
@@ -53,8 +53,10 @@ class PropertyDefHandler(xml.sax.ContentHandler):
         super().__init__()
         self.pset = pset.removesuffix(".xml")
         self.line = self.pset + ";"
-        self.enums = []  # one "pset;property;value;value…" line per enumerated property
+        # one "pset;property;enumeration name;value;value…" line per enumerated property
+        self.enums = []
         self.currentenum = None
+        self.currentenumname = None
         self.currentprop = None
         self.currenttype = None
         self.charbuffer = []
@@ -81,6 +83,7 @@ class PropertyDefHandler(xml.sax.ContentHandler):
             # enumerated properties (such as Status) have no DataType: their values are labels
             self.currenttype = "IfcLabel"
             self.currentenum = []
+            self.currentenumname = attributes["name"]
         elif tag == "EnumItem":
             self.writing = True
         elif tag == "QtoType":
@@ -106,7 +109,7 @@ class PropertyDefHandler(xml.sax.ContentHandler):
         elif tag in ["PropertyDef", "QtoDef"]:
             if self.currentprop and self.currentenum:
                 self.enums.append(
-                    self.pset + ";" + self.currentprop + ";" + ";".join(self.currentenum)
+                    ";".join([self.pset, self.currentprop, self.currentenumname] + self.currentenum)
                 )
             self.currentenum = None
             if self.currentprop and self.currenttype:
@@ -152,7 +155,7 @@ with open("../Presets/pset_definitions.csv", "w") as f:
         f.write(l.strip(";") + "\n")
 
 with open("../Presets/pset_enumerations.csv", "w") as f:
-    for l in enums:
+    for l in sorted(enums):
         f.write(l + "\n")
 
 with open("../Presets/qto_definitions.csv", "w") as f:

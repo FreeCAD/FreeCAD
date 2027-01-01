@@ -343,6 +343,8 @@ class recycler:
         self.polylines = {}
         self.polyloops = {}
         self.propertysinglevalues = {}
+        self.propertyenumerations = {}
+        self.enumerations = None
         self.axis2placement2ds = {}
         self.localplacements = {}
         self.rgbs = {}
@@ -411,6 +413,39 @@ class recycler:
             if self.compress:
                 self.propertysinglevalues[key] = c
             return c
+
+    def getEnumeration(self, pset, name, ptype, pvalue):
+        """Returns (enumeration name, allowed values) if the given property is an
+        enumerated property of a standard property set and pvalue is one of its
+        allowed values, otherwise None. Other values are kept as single values."""
+
+        if ptype != "IfcLabel":
+            return None
+        if self.enumerations is None:
+            import ArchComponent
+
+            self.enumerations = ArchComponent.readPsetEnumerationData(
+                ArchComponent.getPsetEnumerationsPath()
+            )
+        enumeration = self.enumerations.get((pset, name))
+        if enumeration and pvalue in enumeration[1]:
+            return enumeration
+        return None
+
+    def createIfcPropertyEnumeratedValue(self, name, enumname, values, pvalue):
+        """Creates an IfcPropertyEnumeratedValue selecting pvalue among the values of the
+        IfcPropertyEnumeration enumname, which is shared between the properties using it."""
+
+        key = enumname + ";" + ";".join(values)
+        enumeration = self.propertyenumerations.get(key)
+        if enumeration is None:
+            enumeration = self.ifcfile.createIfcPropertyEnumeration(
+                enumname, [self.ifcfile.create_entity("IfcLabel", v) for v in values], None
+            )
+            self.propertyenumerations[key] = enumeration
+        return self.ifcfile.createIfcPropertyEnumeratedValue(
+            name, None, [self.ifcfile.create_entity("IfcLabel", pvalue)], enumeration
+        )
 
     def createIfcAxis2Placement3D(self, p1=None, p2=None, p3=None):
         if not p1:
