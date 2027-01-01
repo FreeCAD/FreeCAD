@@ -50,10 +50,6 @@ class DummyShape(ToolBitShape):
         return "Dummy Shape"
 
 
-def unit(param):
-    return param.getUserPreferred()[2]
-
-
 class TestPathToolShapeClasses(PathTestWithAssets):
     """Tests for the concrete ToolBitShape subclasses."""
 
@@ -269,9 +265,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # only the default parameters are checked.
         shape = self._test_shape_common("ballend")
         self.assertEqual(shape["Diameter"].Value, 5.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["Length"].Value, 50.0)
-        self.assertEqual(unit(shape["Length"]), "mm")
+        self.assertEqual(shape["Length"].Unit, FreeCAD.Units.Unit("mm"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("ballend")
         instance = self.assets.get(uri)
@@ -283,9 +279,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("drill")
         self.assertEqual(shape["Diameter"].Value, 3.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["TipAngle"].Value, 119.0)
-        self.assertEqual(unit(shape["TipAngle"]), "°")
+        self.assertEqual(shape["TipAngle"].Unit, FreeCAD.Units.Unit("deg"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("drill")
         instance = self.assets.get(uri)
@@ -297,9 +293,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("chamfer")
         self.assertEqual(shape["Diameter"].Value, 12.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["CuttingEdgeAngle"].Value, 60.0)
-        self.assertEqual(unit(shape["CuttingEdgeAngle"]), "°")
+        self.assertEqual(shape["CuttingEdgeAngle"].Unit, FreeCAD.Units.Unit("deg"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("chamfer")
         instance = self.assets.get(uri)
@@ -310,12 +306,12 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("dovetail")
         self.assertEqual(shape["Diameter"].Value, 20.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["CuttingEdgeAngle"].Value, 60.0)
-        self.assertEqual(unit(shape["CuttingEdgeAngle"]), "°")
+        self.assertEqual(shape["CuttingEdgeAngle"].Unit, FreeCAD.Units.Unit("deg"))
         self.assertEqual(shape["CuttingEdgeHeight"].Value, 9.0)
         self.assertEqual(shape["NeckCuttingHeight"].Value, 0.0)
-        self.assertEqual(unit(shape["NeckCuttingHeight"]), "mm")
+        self.assertEqual(shape["NeckCuttingHeight"].Unit, FreeCAD.Units.Unit("mm"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("dovetail")
         instance = self.assets.get(uri)
@@ -326,7 +322,7 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         """Test ToolBitShapeKeyway default parameters and labels."""
         shape = self._test_shape_common("keyway")
         self.assertEqual(shape["Diameter"].Value, 20.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["LowerCuttingHeight"].Value, 3.0)
         self.assertEqual(shape["NeckDiameter"].Value, 8.0)
         self.assertEqual(shape["NeckHeight"].Value, 10.0)
@@ -373,7 +369,7 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         """Test ToolBitShapeLollipop default parameters and labels."""
         shape = self._test_shape_common("lollipop")
         self.assertEqual(shape["Diameter"].Value, 6.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["NeckDiameter"].Value, 3.0)
         self.assertEqual(shape["NeckHeight"].Value, 12.0)
         self.assertEqual(shape["ShankDiameter"].Value, 6.0)
@@ -405,7 +401,7 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         """Test ToolBitShapeFaceMill default parameters and labels."""
         shape = self._test_shape_common("facemill")
         self.assertEqual(shape["Diameter"].Value, 50.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["TaperAngle"].Value, 45.0)
         self.assertEqual(shape["CornerRadius"].Value, 0.8)
         self.assertEqual(shape["CuttingEdgeHeight"].Value, 6.0)
@@ -463,9 +459,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("endmill")
         self.assertEqual(shape["Diameter"].Value, 5.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["CuttingEdgeHeight"].Value, 30.0)
-        self.assertEqual(unit(shape["CuttingEdgeHeight"]), "mm")
+        self.assertEqual(shape["CuttingEdgeHeight"].Unit, FreeCAD.Units.Unit("mm"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("endmill")
         instance = self.assets.get(uri)
@@ -476,9 +472,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("probe")
         self.assertEqual(shape["Diameter"].Value, 6.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["ShaftDiameter"].Value, 4.0)
-        self.assertEqual(unit(shape["ShaftDiameter"]), "mm")
+        self.assertEqual(shape["ShaftDiameter"].Unit, FreeCAD.Units.Unit("mm"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("probe")
         instance = self.assets.get(uri)
@@ -490,12 +486,12 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("reamer")
         self.assertEqual(shape["Diameter"].Value, 5.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["Length"].Value, 50.0)
-        self.assertEqual(unit(shape["Length"]), "mm")
+        self.assertEqual(shape["Length"].Unit, FreeCAD.Units.Unit("mm"))
         # Need an instance to get parameter labels, get it from the asset manager
         self.assertEqual(shape["FluteLength"].Value, 30.0)
-        self.assertEqual(unit(shape["FluteLength"]), "mm")
+        self.assertEqual(shape["FluteLength"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["CuttingEdgeHeight"].Value, 0.0)
         uri = ToolBitShape.resolve_name("reamer")
         instance = self.assets.get(uri)
@@ -522,9 +518,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("slittingsaw")
         self.assertEqual(shape["Diameter"].Value, 100.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["BladeThickness"].Value, 3.0)
-        self.assertEqual(unit(shape["BladeThickness"]), "mm")
+        self.assertEqual(shape["BladeThickness"].Unit, FreeCAD.Units.Unit("mm"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("slittingsaw")
         instance = self.assets.get(uri)
@@ -535,9 +531,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("tap")
         self.assertAlmostEqual(shape["Diameter"].Value, 8, 4)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["TipAngle"].Value, 90.0)
-        self.assertEqual(unit(shape["TipAngle"]), "°")
+        self.assertEqual(shape["TipAngle"].Unit, FreeCAD.Units.Unit("deg"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("tap")
         instance = self.assets.get(uri)
@@ -548,9 +544,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("thread-mill")
         self.assertEqual(shape["Diameter"].Value, 5.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["cuttingAngle"].Value, 60.0)
-        self.assertEqual(unit(shape["cuttingAngle"]), "°")
+        self.assertEqual(shape["cuttingAngle"].Unit, FreeCAD.Units.Unit("deg"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("thread-mill")
         instance = self.assets.get(uri)
@@ -561,9 +557,9 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("bullnose")
         self.assertEqual(shape["Diameter"].Value, 5.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["CornerRadius"].Value, 1.5)
-        self.assertEqual(unit(shape["CornerRadius"]), "mm")
+        self.assertEqual(shape["CornerRadius"].Unit, FreeCAD.Units.Unit("mm"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("bullnose")
         instance = self.assets.get(uri)
@@ -574,11 +570,11 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         # Provide a dummy filepath for instantiation.
         shape = self._test_shape_common("v-bit")
         self.assertEqual(shape["Diameter"].Value, 10.0)
-        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["Diameter"].Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape["CuttingEdgeAngle"].Value, 90.0)
-        self.assertEqual(unit(shape["CuttingEdgeAngle"]), "°")
+        self.assertEqual(shape["CuttingEdgeAngle"].Unit, FreeCAD.Units.Unit("deg"))
         self.assertEqual(shape["TipDiameter"].Value, 1.0)
-        self.assertEqual(unit(shape["TipDiameter"]), "mm")
+        self.assertEqual(shape["TipDiameter"].Unit, FreeCAD.Units.Unit("mm"))
         # Need an instance to get parameter labels, get it from the asset manager
         uri = ToolBitShape.resolve_name("v-bit")
         instance = self.assets.get(uri)
