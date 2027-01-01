@@ -28,6 +28,11 @@ import FreeCAD
 
 from importers import importIFCHelper
 
+try:
+    import ifcopenshell
+except ImportError:
+    ifcopenshell = None
+
 
 class TestIfcImportTransparency(unittest.TestCase):
     def test_no_transparency(self):
@@ -58,13 +63,10 @@ class TestIfcImportTransparency(unittest.TestCase):
         finally:
             FreeCAD.closeDocument(doc.Name)
 
+    @unittest.skipIf(ifcopenshell is None, "needs ifcopenshell")
     def test_round_trip_transparent_material(self):
         if not FreeCAD.GuiUp:
             self.skipTest("needs the GUI")
-        try:
-            import ifcopenshell
-        except ImportError:
-            self.skipTest("needs ifcopenshell")
 
         import Arch
         from importers import exportIFC, importIFC

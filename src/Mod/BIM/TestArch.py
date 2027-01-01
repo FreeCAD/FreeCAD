@@ -50,4 +50,7 @@ from bimtests.TestArchReport import TestArchReport
 from bimtests.TestArchCovering import TestArchCovering
 from bimtests.TestIfcExportImport2D import TestIfcExportImport2D
 from bimtests.TestArchIfc import TestArchIfc
-from bimtests.TestIfcImportTransparency import TestIfcImportTransparency
+from bimtests import TestIfcImportTransparency as _ifcTransparencyTests
+
+# Expose the test case to the FreeCAD test runner.
+TestIfcImportTransparency = _ifcTransparencyTests.TestIfcImportTransparency
