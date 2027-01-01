@@ -195,3 +195,23 @@ class TestSubShapeBinder(unittest.TestCase):
         self.assertAlmostEqual(binder.Shape.Area, 100)
         volume = 100 * math.pi * 2 * 20
         self.assertAlmostEqual(revolution.Shape.Volume, volume)
+
+    def _bindFlippedSketch(self):
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        sketch.Placement.Rotation = FreeCAD.Rotation(Base.Vector(1, 0, 0), 180)
+        sketch.addGeometry(Part.Circle(Base.Vector(), Base.Vector(0, 0, 1), 5))
+        binder = body.newObject("PartDesign::SubShapeBinder", "Binder")
+        binder.Support = [(sketch, "")]
+        return binder
+
+    def testBinderFaceFollowsSketchNormal(self):
+        binder = self._bindFlippedSketch()
+        self.Doc.recompute()
+        self.assertAlmostEqual(binder.Shape.Faces[0].normalAt(0, 0).z, -1)
+
+    def testOlderBinderKeepsFaceSide(self):
+        binder = self._bindFlippedSketch()
+        binder._Version = 3
+        self.Doc.recompute()
+        self.assertAlmostEqual(binder.Shape.Faces[0].normalAt(0, 0).z, 1)
