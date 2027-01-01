@@ -522,3 +522,25 @@ class TestViewProviderLink(unittest.TestCase):
             ob + 80.0,
             f"link Face6 override did not render red on the visible top face: {(or_, og, ob)}",
         )
+
+    def test_override_colors_dialog_survives_document_switch(self):
+        link = self.doc.addObject("App::Link", "Link")
+        link.LinkedObject = self.doc.addObject("Part::Box", "Box")
+        self.doc.recompute()
+        other = self.FreeCAD.newDocument("TestViewProviderLinkOther")
+        self.addCleanup(self.FreeCAD.closeDocument, other.Name)
+        self.FreeCADGui.setActiveDocument(self.doc.Name)
+        view = self.FreeCAD.ParamGet("User parameter:BaseApp/Preferences/View")
+        self.addCleanup(view.SetBool, "ColorOnTop", view.GetBool("ColorOnTop", True))
+        view.SetBool("ColorOnTop", True)
+
+        self.gui_doc.setEdit(link, 3)
+        self.addCleanup(self.FreeCADGui.Control.closeDialog)
+        self.assertEqual(link.ViewObject.OnTopWhenSelected, "Element")
+
+        self.FreeCADGui.setActiveDocument(other.Name)
+        self.FreeCADGui.setActiveDocument(self.doc.Name)
+        self.assertEqual(link.ViewObject.OnTopWhenSelected, "Element")
+
+        self.FreeCADGui.Control.closeDialog()
+        self.assertEqual(link.ViewObject.OnTopWhenSelected, "Disabled")

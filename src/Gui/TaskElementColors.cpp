@@ -47,9 +47,26 @@ FC_LOG_LEVEL_INIT("Gui", true, true)
 using namespace Gui;
 namespace sp = std::placeholders;
 
-class ElementColors::Private: public Gui::SelectionGate
+class ElementColors::Private
 {
 public:
+    // the selection owns and deletes its gate, so it must not be the private data itself
+    class Gate: public Gui::SelectionGate
+    {
+    public:
+        explicit Gate(const Private* d)
+            : d(d)
+        {}
+
+        bool allow(App::Document* doc, App::DocumentObject* obj, const char* subname) override
+        {
+            return d->allow(doc, obj, subname);
+        }
+
+    private:
+        const Private* d;
+    };
+
     using Connection = fastsignals::connection;
     std::unique_ptr<Ui_TaskElementColors> ui;
     ViewProviderDocumentObject* vp;
@@ -100,7 +117,7 @@ public:
         px = QPixmap(w, w);
     }
 
-    ~Private() override
+    ~Private()
     {
         try {
             vpParent->OnTopWhenSelected.setValue(onTopMode);
@@ -110,7 +127,7 @@ public:
         }
     }
 
-    bool allow(App::Document* doc, App::DocumentObject* obj, const char* subname) override
+    bool allow(App::Document* doc, App::DocumentObject* obj, const char* subname) const
     {
         if (editDoc != doc->getName() || editObj != obj->getNameInDocument()
             || !boost::starts_with(subname, editSub)) {
@@ -376,7 +393,7 @@ ElementColors::ElementColors(ViewProviderDocumentObject* vp, bool noHide)
         d->vpParent->OnTopWhenSelected.setValue(3);
     }
 
-    Selection().addSelectionGate(d, ResolveMode::NoResolve);
+    Selection().addSelectionGate(new Private::Gate(d.get()), ResolveMode::NoResolve);
 
     // NOLINTBEGIN
     // clang-format off
@@ -392,6 +409,7 @@ ElementColors::ElementColors(ViewProviderDocumentObject* vp, bool noHide)
 
 ElementColors::~ElementColors()
 {
+    detachSelection();
     d->connectDelDoc.disconnect();
     d->connectDelObj.disconnect();
     Selection().rmvSelectionGate();
