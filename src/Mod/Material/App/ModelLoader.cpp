@@ -29,6 +29,7 @@
 #include <Base/Stream.h>
 
 
+#include "Library.h"
 #include "Model.h"
 #include "ModelLoader.h"
 #include "ModelManager.h"
@@ -365,17 +366,14 @@ void ModelLoader::getModelLibraries()
 {
     auto param = App::GetApplication().GetParameterGroupByPath(
         "User parameter:BaseApp/Preferences/Mod/Material/Resources");
-    bool useBuiltInMaterials = param->GetBool("UseBuiltInMaterials", true);
     bool useMatFromModules = param->GetBool("UseMaterialsFromWorkbenches", true);
     bool useMatFromConfigDir = param->GetBool("UseMaterialsFromConfigDir", true);
     bool useMatFromCustomDir = param->GetBool("UseMaterialsFromCustomDir", true);
 
-    if (useBuiltInMaterials) {
-        QString resourceDir = QString::fromStdString(App::Application::getResourceDir()
-                                                     + "/Mod/Material/Resources/Models");
+    if (const auto systemDir = detail::builtInLibraryDir(*param, QStringLiteral("Models"))) {
         auto libData = std::make_shared<ModelLibraryLocal>(QStringLiteral("System"),
-                                                      resourceDir,
-                                                      QStringLiteral(":/icons/freecad.svg"));
+                                                           *systemDir,
+                                                           QStringLiteral(":/icons/freecad.svg"));
         _libraryList->push_back(libData);
     }
 

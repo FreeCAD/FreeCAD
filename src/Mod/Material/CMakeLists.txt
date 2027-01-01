@@ -388,6 +388,16 @@ ADD_CUSTOM_TARGET(MaterialModelLib ALL
     SOURCES ${MaterialModel_Files}
 )
 
+add_dependencies(Materials
+    MaterialLib
+    FluidMaterialLib
+    AppearanceLib
+    PatternLib
+    MachiningLib
+    MaterialTestLib
+    MaterialModelLib
+)
+
 # When a target copies files to different output directories then apparently it always builds the project
 # which is very annoying. So, the trick is to split this into two targets to avoid this behaviour.
 fc_target_copy_resource(MaterialLib
