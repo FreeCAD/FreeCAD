@@ -877,8 +877,9 @@ def insert(srcfile, docname, skip=[], only=[], root=None, preferences=None):
                     #    print("    setting color: ",int(colors[pid][0]*255),"/",int(colors[pid][1]*255),"/",int(colors[pid][2]*255))
                     if hasattr(obj.ViewObject, "ShapeColor"):
                         obj.ViewObject.ShapeColor = tuple(colors[pid][0:3])
-                    if hasattr(obj.ViewObject, "Transparency"):
-                        obj.ViewObject.Transparency = 1.0 - colors[pid][3]
+                    transparency = importIFCHelper.getTransparency(colors[pid])
+                    if hasattr(obj.ViewObject, "Transparency") and transparency is not None:
+                        obj.ViewObject.Transparency = transparency
 
             # if preferences['DEBUG'] is on, recompute after each shape
             if preferences["DEBUG"]:
