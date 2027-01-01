@@ -213,6 +213,8 @@ public:
 
         HitKind Kind = HitKind::None;
         int PointIndex = InvalidPoint;
+        /// True when PointIndex refers to a virtual midpoint of a line segment.
+        bool IsLineMidpoint = false;
         int GeoIndex = InvalidCurve;  // valid values are 0,1,2,... for normal geometry and
                                       // -3,-4,-5,... for external geometry
         Axes Cross = Axes::None;
@@ -242,6 +244,7 @@ public:
         {
             Kind = HitKind::None;
             PointIndex = InvalidPoint;
+            IsLineMidpoint = false;
             GeoIndex = InvalidCurve;
             Cross = Axes::None;
             ConstrIndices.clear();

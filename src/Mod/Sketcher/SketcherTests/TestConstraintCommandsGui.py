@@ -77,7 +77,8 @@ class TestConstraintCommandsGui(SketcherGuiTestCase):
     def test_coordinate_distances_from_continuous_picking(self):
         for axis, value in (("X", 40), ("Y", 30)):
             for points in (
-                (App.Vector(30, 30, 0),),
+                # Click the edge away from its hoverable midpoint vertex at (30, 30).
+                (App.Vector(40, 37.5, 0),),
                 (App.Vector(50, 45, 0), App.Vector(10, 15, 0)),
             ):
                 with self.subTest(axis=axis, points=points):
