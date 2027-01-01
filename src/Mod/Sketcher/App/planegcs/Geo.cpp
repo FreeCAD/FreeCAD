@@ -23,6 +23,7 @@
 #if DEBUG_DERIVS
 #endif
 
+#include <algorithm>
 #include <cassert>
 
 #include "Geo.h"
@@ -1123,13 +1124,13 @@ void BSpline::setupFlattenedKnots()
 
         // get iterators first for convenience
         auto frontStart = flattenedknots.end() - mult.back() - c;
-        auto frontEnd = flattenedknots.end() - mult.back();
         auto backStart = flattenedknots.begin() + mult.front();
-        auto backEnd = flattenedknots.begin() + mult.front() + c;
 
         // creating new vectors because above iterators can become invalidated upon insert
-        std::vector<double> frontNew(frontStart, frontEnd);
-        std::vector<double> backNew(backStart, backEnd);
+        std::vector<double> frontNew(c);
+        std::vector<double> backNew(c);
+        std::copy_n(frontStart, c, frontNew.begin());
+        std::copy_n(backStart, c, backNew.begin());
 
         flattenedknots.insert(flattenedknots.end(), backNew.begin(), backNew.end());
         flattenedknots.insert(flattenedknots.begin(), frontNew.begin(), frontNew.end());
