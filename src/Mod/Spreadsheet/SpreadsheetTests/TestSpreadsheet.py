@@ -2167,3 +2167,21 @@ class SpreadsheetCases(unittest.TestCase):
 
         # Restore the original fine-grained recompute preference
         ParamGroup.SetBool("FineGrainedRecompute", fineGrainedPref)
+
+    def testExportFileQuotesFieldWithQuoteChar(self):
+        """Regression test for issue #35412.
+        Ensures that CSV fields containing the quote character are
+        wrapped in quotes and that the internal quote characters
+        are escaped correctly. """
+        sheet = self.doc.addObject("Spreadsheet::Sheet", "Spreadsheet")
+        sheet.set("A1", 'say "hi"')
+        self.doc.recompute()
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "quoted.csv")
+            self.assertTrue(sheet.exportFile(path, ",", '"', "\\"))
+
+            with open(path, "rb") as f:
+                content = f.read()
+
+        self.assertEqual(content, b'"say \\"hi\\""\n')
