@@ -375,6 +375,8 @@ class BIM_IfcQuantities:
     def accept(self):
         """OK pressed"""
 
+        from PySide import QtCore
+
         PARAMS.SetInt("BimIfcQuantitiesDialogWidth", self.form.width())
         PARAMS.SetInt("BimIfcQuantitiesDialogHeight", self.form.height())
         self.form.hide()
@@ -395,7 +397,7 @@ class BIM_IfcQuantities:
                 for i in range(len(QPROPS)):
                     item = self.qmodel.item(row, i + 1)
                     val = item.text()
-                    sav = bool(item.checkState())
+                    sav = item.checkState() == QtCore.Qt.Checked
                     if i < 3:  # Length, Width, Height, value can be changed
                         if hasattr(obj, QPROPS[i]):
                             if getattr(obj, QPROPS[i]).getUserPreferred()[0] != val:
