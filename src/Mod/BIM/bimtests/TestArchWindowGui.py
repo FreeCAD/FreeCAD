@@ -21,6 +21,7 @@
 ################################################################################
 
 import FreeCAD as App
+import FreeCADGui as Gui
 import Arch
 import ArchSectionPlane
 import ArchVRM
@@ -29,6 +30,33 @@ from bimtests import TestArchBaseGui
 
 
 class TestArchWindowGui(TestArchBaseGui.TestArchBaseGui):
+
+    def _delete_window(self, window):
+        name = window.Name
+        Gui.Selection.clearSelection()
+        Gui.Selection.addSelection(window)
+        Gui.runCommand("Std_Delete", 0)
+        self.assertIsNone(self.document.getObject(name))
+
+    def test_delete_window_removes_its_sketch(self):
+        window = Arch.makeWindowPreset("Fixed", 1000, 1000, 50, 50, 50, 100, 50, 0, 50)
+        window_name = window.Name
+        sketch_name = window.Base.Name
+
+        self._delete_window(window)
+        self.assertIsNone(self.document.getObject(sketch_name))
+
+        Gui.runCommand("Std_Undo", 0)
+        self.assertEqual(self.document.getObject(window_name).Base.Name, sketch_name)
+
+    def test_delete_window_keeps_shared_sketch(self):
+        window = Arch.makeWindowPreset("Fixed", 1000, 1000, 50, 50, 50, 100, 50, 0, 50)
+        sketch = window.Base
+        other = Arch.makeWindow(sketch)
+        self.document.recompute()
+
+        self._delete_window(window)
+        self.assertEqual(other.Base, sketch)
 
     def test_change_window_opening(self):
         """Tests if changes to a window opening touches the window's chain of hosts"""
