@@ -31,6 +31,8 @@
 
 #include <App/Document.h>
 #include <App/DocumentObject.h>
+#include <App/Link.h>
+#include <Base/Tools.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
 #include <Gui/Command.h>
@@ -52,17 +54,33 @@ using namespace Gui;
 namespace
 {
 
-PartDesign::Body* getBodyOfSelection(App::DocumentObject* object)
+App::DocumentObject* getBooleanTool(
+    const PartDesign::Boolean* boolean,
+    App::DocumentObject* object,
+    const char* subname
+)
 {
     if (!object) {
         return nullptr;
     }
 
-    if (object->isDerivedFrom<PartDesign::Body>()) {
-        return static_cast<PartDesign::Body*>(object);
+    // tools are listed below the Boolean in the tree so skip the path down to it
+    auto objects = object->getSubObjectList(subname);
+    if (auto it = std::ranges::find(objects, boolean); it != objects.end()) {
+        objects.erase(objects.begin(), it + 1);
     }
 
-    return PartDesign::Body::findBodyOf(object);
+    for (auto* obj : objects) {
+        if (obj->isDerivedFrom<PartDesign::Body>() || obj->isDerivedFrom<App::Link>()) {
+            return obj;
+        }
+        if (obj->isDerivedFrom<Part::Feature>()) {
+            auto* body = PartDesign::Body::findBodyOf(obj);
+            return body ? body : obj;
+        }
+    }
+
+    return Base::Tools::isNullOrEmpty(subname) ? object : nullptr;
 }
 
 class BooleanToolSelection: public Gui::SelectionGate
@@ -72,15 +90,20 @@ public:
         : boolean(boolean)
     {}
 
-    bool allow(App::Document* document, App::DocumentObject* object, const char*) override
+    bool allow(App::Document* document, App::DocumentObject* object, const char* subname) override
     {
         if (!boolean) {
             return false;
         }
 
-        auto* body = getBodyOfSelection(object);
-        if (document == boolean->getDocument() && body == boolean->getFeatureBody()) {
+        auto* tool = getBooleanTool(boolean, object, subname);
+        if (document == boolean->getDocument() && tool == boolean->getFeatureBody()) {
             notAllowedReason = QT_TR_NOOP("The result Body cannot be used as a Boolean tool.");
+            return false;
+        }
+
+        if (tool && !boolean->testIfLinkDAGCompatible(tool)) {
+            notAllowedReason = QT_TR_NOOP("This object depends on the Boolean and cannot be a tool.");
             return false;
         }
 
@@ -146,13 +169,14 @@ void TaskBooleanParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
     }
 
     if (msg.Type == Gui::SelectionChanges::AddSelection) {
-        if (strcmp(msg.pDocName, BooleanView->getObject()->getDocument()->getName()) != 0) {
+        const auto& selection = msg.pOriginalMsg ? *msg.pOriginalMsg : msg;
+        if (strcmp(selection.pDocName, BooleanView->getObject()->getDocument()->getName()) != 0) {
             return;
         }
 
         // get the selected object
         PartDesign::Boolean* pcBoolean = BooleanView->getObject<PartDesign::Boolean>();
-        std::string body(msg.pObjectName);
+        std::string body(selection.pObjectName);
         if (body.empty()) {
             return;
         }
@@ -161,8 +185,7 @@ void TaskBooleanParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
             return;
         }
 
-        // if the selected object is not a body then get the body it is part of
-        pcBody = getBodyOfSelection(pcBody);
+        pcBody = getBooleanTool(pcBoolean, pcBody, selection.pSubName);
         if (!pcBody || pcBody == pcBoolean->getFeatureBody()) {
             return;
         }
@@ -265,7 +288,10 @@ void TaskBooleanParameters::onButtonBodyAdd(bool checked)
         }
         selectionMode = bodyAdd;
         Gui::Selection().clearSelection();
-        Gui::Selection().addSelectionGate(new BooleanToolSelection(pcBoolean));
+        Gui::Selection().addSelectionGate(
+            new BooleanToolSelection(pcBoolean),
+            Gui::ResolveMode::NoResolve
+        );
     }
     else {
         exitSelectionMode();
