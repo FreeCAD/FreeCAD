@@ -69,57 +69,57 @@ std::string Base::CrashReporter::Writer::crashReportFilePath()
 }
 #else
 
-#if HAVE_CONFIG_H
-# include <config.h>
-#endif
+# if HAVE_CONFIG_H
+#  include <config.h>
+# endif
 
-#ifdef HAVE_BACKTRACE_SYMBOLS
-# include <dlfcn.h>     // For dladdr
-# include <execinfo.h>  // For backtrace
-#endif
+# ifdef HAVE_BACKTRACE_SYMBOLS
+#  include <dlfcn.h>     // For dladdr
+#  include <execinfo.h>  // For backtrace
+# endif
 
 // The Writer is intentionally C-style (fixed static buffers, raw write) for async-signal-safety,
 // so array decay and pointer arithmetic are pervasive and deliberate, not bounds hazards.
 // NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-pro-bounds-array-to-pointer-decay,hicpp-no-array-decay)
 // NOLINTBEGIN(modernize-avoid-c-arrays,cppcoreguidelines-avoid-c-arrays,cppcoreguidelines-pro-bounds-constant-array-index,readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,clang-diagnostic-unsafe-buffer-usage)
 
-#ifdef FC_HAVE_CPPTRACE
-# include <cpptrace/cpptrace.hpp>
-#endif
+# ifdef FC_HAVE_CPPTRACE
+#  include <cpptrace/cpptrace.hpp>
+# endif
 
 static std::atomic_flag writing;
 static std::string resolvedCrashFilePath;  // Stored in UTF-8 (so on Windows, convert first)
 
 // Cygwin is a POSIX layer, so it uses the signal handlers rather than the Windows path.
-#if defined(FC_OS_LINUX) || defined(FC_OS_MACOSX) || defined(FC_OS_BSD) || defined(FC_OS_CYGWIN)
-# define FC_CRASHREPORTER_POSIX
-#elif defined(FC_OS_WIN32)
-# define FC_CRASHREPORTER_WINDOWS
-#else
-# error "CrashReporter: no crash capture strategy is implemented for this operating system"
-#endif
-
-#ifdef FC_CRASHREPORTER_POSIX
-# include <fcntl.h>
-# include <pthread.h>
-# include <unistd.h>
-# ifdef FC_HAVE_CPPTRACE
-static bool canCaptureSignalSafely = false;  // Determined during the prewarm phase
+# if defined(FC_OS_LINUX) || defined(FC_OS_MACOSX) || defined(FC_OS_BSD) || defined(FC_OS_CYGWIN)
+#  define FC_CRASHREPORTER_POSIX
+# elif defined(FC_OS_WIN32)
+#  define FC_CRASHREPORTER_WINDOWS
+# else
+#  error "CrashReporter: no crash capture strategy is implemented for this operating system"
 # endif
+
+# ifdef FC_CRASHREPORTER_POSIX
+#  include <fcntl.h>
+#  include <pthread.h>
+#  include <unistd.h>
+#  ifdef FC_HAVE_CPPTRACE
+static bool canCaptureSignalSafely = false;  // Determined during the prewarm phase
+#  endif
 constexpr size_t MaxPathLength = PATH_MAX;
 static char crashReportFilePOSIX[MaxPathLength];
 static char alternateStack[64 * 1024];  // Used in the event of a SIGSEGV stack overrun
-#else
-# ifndef WIN32_LEAN_AND_MEAN
-#  define WIN32_LEAN_AND_MEAN
-# endif
-# ifndef NOMINMAX
-#  define NOMINMAX
-# endif
-# include <windows.h>
+# else
+#  ifndef WIN32_LEAN_AND_MEAN
+#   define WIN32_LEAN_AND_MEAN
+#  endif
+#  ifndef NOMINMAX
+#   define NOMINMAX
+#  endif
+#  include <windows.h>
 constexpr size_t MaxPathLength = MAX_PATH;
 static std::wstring crashReportFileWindows;
-#endif
+# endif
 
 
 using namespace Base::CrashReporter;
@@ -173,7 +173,7 @@ std::uint32_t finishHeader(std::uint32_t frameCount)
 }
 }  // namespace
 
-#ifdef FC_CRASHREPORTER_POSIX
+# ifdef FC_CRASHREPORTER_POSIX
 extern "C" {
 
 static void writeRawBufferPOSIX(std::uint32_t fileSize)
@@ -181,10 +181,10 @@ static void writeRawBufferPOSIX(std::uint32_t fileSize)
     // Raw syscalls only!!
     int fd = open(crashReportFilePOSIX, O_WRONLY | O_CREAT | O_TRUNC, 0600);
     if (fd != -1) {
-# if defined(FC_OS_LINUX)
+#  if defined(FC_OS_LINUX)
         // Advisory, and a bare syscall wrapper so it is signal-safe.
         fallocate(fd, 0, 0, fileSize);
-# endif
+#  endif
         ssize_t written = 0;
         while (written < fileSize) {
             ssize_t r = write(fd, fileBuffer + written, fileSize - written);
@@ -229,19 +229,19 @@ static void crashHandler(int sig, siginfo_t* info, [[maybe_unused]] void* uconte
     // pthread_t is an integer on Linux but an opaque pointer on macOS, the BSDs, and Cygwin, so it
     // is not portably castable. macOS has a real thread ID; elsewhere record the handle value,
     // which is at least unique per thread within the process.
-# if defined(FC_OS_MACOSX)
+#  if defined(FC_OS_MACOSX)
     std::uint64_t threadID {0};
     pthread_threadid_np(nullptr, &threadID);  // Reads the thread's own record, no syscall
     header.threadID = threadID;
-# elif defined(FC_OS_BSD) || defined(FC_OS_CYGWIN)
+#  elif defined(FC_OS_BSD) || defined(FC_OS_CYGWIN)
     header.threadID = reinterpret_cast<std::uintptr_t>(pthread_self());
-# else
+#  else
     header.threadID = static_cast<std::uint64_t>(pthread_self());
-# endif
+#  endif
 
     // Now the call stack, if we have cpptrace:
     std::uint32_t frameCount = 0;
-# ifdef FC_HAVE_CPPTRACE
+#  ifdef FC_HAVE_CPPTRACE
     if (canCaptureSignalSafely) {
         cpptrace::frame_ptr rawFrames[MaxFrames];
         constexpr std::size_t skip {0};  // Don't skip any frames at this stage
@@ -262,11 +262,11 @@ static void crashHandler(int sig, siginfo_t* info, [[maybe_unused]] void* uconte
         }
     }
     else
-# endif
+#  endif
     {
         // The capture is NOT async-signal-safe: this is mostly macOS, where we currently cannot
         // get a version of cpptrace compiled against libunwind via pixi.
-# ifdef HAVE_BACKTRACE_SYMBOLS
+#  ifdef HAVE_BACKTRACE_SYMBOLS
         void* callstack[MaxFrames];
         int nFrames = backtrace(callstack, MaxFrames);
         for (int frame = 0; frame < nFrames && frameCount < MaxFrames; ++frame) {
@@ -300,7 +300,7 @@ static void crashHandler(int sig, siginfo_t* info, [[maybe_unused]] void* uconte
             );
             ++frameCount;
         }
-# endif
+#  endif
     }
     std::uint32_t fileSize = finishHeader(frameCount);
     if (fileSize > 0) {
@@ -311,7 +311,7 @@ static void crashHandler(int sig, siginfo_t* info, [[maybe_unused]] void* uconte
     std::raise(sig);
 }
 }  // extern "C"
-#elif defined(_MSC_VER)  // Must match the guard on Writer::handleException in Writer.h
+# elif defined(_MSC_VER)  // Must match the guard on Writer::handleException in Writer.h
 namespace
 {
 void writeRawBufferWindows(std::uint32_t fileSize)
@@ -344,7 +344,7 @@ void Writer::handleException(_EXCEPTION_POINTERS* exceptionInfo)
     header.timestamp = std::time(nullptr);
 
     std::uint32_t frameCount = 0;
-# ifdef FC_HAVE_CPPTRACE
+#  ifdef FC_HAVE_CPPTRACE
     // Windows SEH is NOT async-signal-safe anyway, so no need to take the long path we do on POSIX:
     constexpr std::size_t skip {0};  // Don't skip any frames at this stage
     auto trace = cpptrace::generate_object_trace(skip);
@@ -363,7 +363,7 @@ void Writer::handleException(_EXCEPTION_POINTERS* exceptionInfo)
             break;
         }
     }
-# endif
+#  endif
     std::uint32_t fileSize = finishHeader(frameCount);
     if (fileSize == 0) {
         return;
@@ -380,22 +380,22 @@ void Writer::setMinidumpPath(const std::string& path)
     header.minidumpPathStringOffset = addToStringTable(path);
 }
 
-#else
+# else
 // MinGW: no writer, the capture path needs MSVC structured exception handling.
-#endif
+# endif
 
 
 void Writer::prewarm()
 {
-#ifdef FC_HAVE_CPPTRACE
+# ifdef FC_HAVE_CPPTRACE
 
     // Pre-emptively call the two functions we will need in the event of a crash to ensure that
     // any needed dynamic loading mechanism is run (we can't let those loads run during a signal
     // handler).
 
-# ifdef FC_CRASHREPORTER_WINDOWS
+#  ifdef FC_CRASHREPORTER_WINDOWS
     [[maybe_unused]] auto trace = cpptrace::generate_object_trace();
-# else
+#  else
     cpptrace::frame_ptr buffer[MaxFrames];
     auto frameCount = cpptrace::safe_generate_raw_trace(buffer, MaxFrames, 0);
 
@@ -410,8 +410,8 @@ void Writer::prewarm()
     if (canCaptureSignalSafely) {
         header.flags |= Flags::CaptureWasSignalSafe;
     }
+#  endif
 # endif
-#endif
 }
 
 void Writer::install(const std::string& crashReportDirectory)
@@ -422,32 +422,32 @@ void Writer::install(const std::string& crashReportDirectory)
     header.freecadVersionSuffixStringOffset = addToStringTable(FCVersionInfo::VersionSuffix());
     const auto hash = FCVersionInfo::RepositoryHash();
     header.buildIDStringOffset = addToStringTable(!hash.empty() ? hash : FCVersionInfo::Revision());
-#ifdef FC_CRASHREPORTER_WINDOWS
+# ifdef FC_CRASHREPORTER_WINDOWS
     header.processID = GetCurrentProcessId();
-#else
+# else
     header.processID = getpid();
-#endif
+# endif
 
-#ifdef FC_OS_MACOSX
+# ifdef FC_OS_MACOSX
     header.osID = OS::macOS;
-#elif defined(FC_OS_WIN32)
+# elif defined(FC_OS_WIN32)
     header.osID = OS::Windows;
-#elif defined(FC_OS_LINUX)
+# elif defined(FC_OS_LINUX)
     header.osID = OS::Linux;
-#elif defined(FC_OS_BSD)
+# elif defined(FC_OS_BSD)
     header.osID = OS::BSDFamily;
-#else
+# else
     // Cygwin has no enumerator, so it keeps the initialized OS::None.
-#endif
+# endif
 
-#if defined(__x86_64__) || defined(__amd64__) || defined(_M_X64)
+# if defined(__x86_64__) || defined(__amd64__) || defined(_M_X64)
     header.architectureID = Architecture::x64;
-#elif defined(__aarch64__) || defined(__arm64__) || defined(_M_ARM64)
+# elif defined(__aarch64__) || defined(__arm64__) || defined(_M_ARM64)
     header.architectureID = Architecture::aarch64;
-#else
+# else
     // Not an error: 32-bit ARM, riscv64, and ppc64le builds keep the initialized
     // Architecture::None rather than failing to compile.
-#endif
+# endif
 
     constexpr char separator = PATHSEP;
 
@@ -465,18 +465,18 @@ void Writer::install(const std::string& crashReportDirectory)
     }
     resolvedCrashFilePath = fcrash;
 
-#ifdef FC_CRASHREPORTER_WINDOWS
+# ifdef FC_CRASHREPORTER_WINDOWS
     const FileInfo fi(fcrash);
     crashReportFileWindows = fi.toStdWString();
-#else
+# else
     std::memcpy(crashReportFilePOSIX, fcrash.data(), fcrash.length());
     crashReportFilePOSIX[fcrash.length()] = '\0';
-#endif
+# endif
 
     // On POSIX systems, if a SEGFAULT was triggered because we ran out of space on the stack,
     // it's possible to use an alternate stack for the signal handler. If we don't then, the attempt
     // to process the signal would itself trigger a secondary fault, causing an immediate abort.
-#ifdef FC_CRASHREPORTER_POSIX
+# ifdef FC_CRASHREPORTER_POSIX
     // https://man7.org/linux/man-pages/man2/sigaltstack.2.html
     stack_t ss {};
     ss.ss_sp = alternateStack;
@@ -499,7 +499,7 @@ void Writer::install(const std::string& crashReportDirectory)
         sigaction(sig, &sa, nullptr);
     }
 
-#endif
+# endif
 }
 
 std::string Writer::crashReportFilePath()
