@@ -151,6 +151,7 @@ void QGIViewAnnotation::drawAnnotation()
     Base::Color c = viewAnno->TextColor.getValue();
     c = TechDraw::Preferences::getAccessibleColor(c);
     ss << "color:" << c.asHexString() << "; ";
+    ss << "white-space:pre-wrap; ";
     ss << "}\n</style>\n</head>\n<body>\n<p>";
     for (std::vector<std::string>::const_iterator it = annoText.begin(); it != annoText.end();
          it++) {
