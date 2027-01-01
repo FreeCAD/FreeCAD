@@ -63,7 +63,7 @@ public:
     void onSourceReference(const QString& text);
     void onDescription();
 
-    void propertyChange(const QString& property, const QVariant& value);
+    void propertyChange(const QString& property, const QVariant& value, const QModelIndex& index);
     void onInheritNewMaterial(bool checked);
     void onNewMaterial(bool checked);
     void onFavourite(bool checked);
@@ -111,6 +111,12 @@ protected:
     void saveMaterial();
 
 private:
+    QString buildPropertyTooltip(
+        const QString& description,
+        const QString& propertyType,
+        const QString& valueString
+    );
+    void updateAppearanceTooltip(const QModelIndex& index);
     std::unique_ptr<Ui_MaterialsEditor> ui;
     std::shared_ptr<Materials::Material> _material;
     AppearancePreview* _rendered;

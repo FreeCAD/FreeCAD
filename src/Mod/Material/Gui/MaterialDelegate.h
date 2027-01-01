@@ -72,7 +72,7 @@ protected:
 
 Q_SIGNALS:
     /** Emits this signal when a property has changed */
-    void propertyChange(const QString& property, const QVariant& value);
+    void propertyChange(const QString& property, const QVariant& value, const QModelIndex& index);
 
 private:
     QWidget* createWidget(QWidget* parent, const QVariant& item, const QModelIndex& index) const;
