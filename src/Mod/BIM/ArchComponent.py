@@ -39,6 +39,7 @@ TODO put examples here.
 """
 
 import math
+import os
 
 import FreeCAD
 import ArchCommands

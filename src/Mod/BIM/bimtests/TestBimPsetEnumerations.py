@@ -130,7 +130,7 @@ class TestBimPsetEnumerationsIfc(unittest.TestCase):
         self.assertEqual([v.wrappedValue for v in p1.EnumerationValues], ["NEW"])
         self.assertEqual([v.wrappedValue for v in p2.EnumerationValues], ["DEMOLISH"])
         # the enumeration is shared and holds all the allowed values
-        self.assertIs(p1.EnumerationReference, p2.EnumerationReference)
+        self.assertEqual(p1.EnumerationReference.id(), p2.EnumerationReference.id())
         self.assertEqual(p1.EnumerationReference.Name, "PEnum_ElementStatus")
         self.assertEqual(
             [v.wrappedValue for v in p1.EnumerationReference.EnumerationValues], values
