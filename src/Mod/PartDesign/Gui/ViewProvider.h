@@ -26,6 +26,7 @@
 #pragma once
 
 #include <App/DocumentObject.h>
+#include <App/DocumentObserver.h>
 #include <Gui/ViewProviderFeaturePython.h>
 #include <Gui/ViewProviderSuppressibleExtension.h>
 #include <Mod/Part/Gui/ViewProvider.h>
@@ -118,6 +119,10 @@ protected:
 
     std::string oldWb;
     ViewProvider* previouslyShownViewProvider {nullptr};
+    std::vector<std::pair<App::DocumentObjectT, bool>> visibilityBeforeEdit;
+
+    void rememberVisibility();
+    void restoreVisibility();
 
     bool isSetTipIcon {false};
 

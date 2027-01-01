@@ -237,7 +237,10 @@ bool TaskDlgFeatureParameters::accept()
         App::DocumentObject* previous = static_cast<PartDesign::Feature*>(feature)->getBaseObject(
             /* silent = */ true
         );
-        Gui::cmdAppObjectHide(previous);
+        const bool outsideBody = !PartDesign::Body::findBodyOf(feature);
+        if (!outsideBody) {
+            Gui::cmdAppObjectHide(previous);
+        }
 
         // detach the task panel from the selection to avoid to invoke
         // eventually onAddSelection when the selection changes
@@ -250,6 +253,11 @@ bool TaskDlgFeatureParameters::accept()
         }
 
         Gui::cmdGuiDocument(feature, "resetEdit()");
+        // Outside a Body resetEdit() restores the visibility from before the edit
+        if (outsideBody) {
+            Gui::cmdAppObjectShow(feature);
+            Gui::cmdAppObjectHide(previous);
+        }
         feature->getDocument()->commitTransaction();
     }
     catch (const Base::Exception& e) {

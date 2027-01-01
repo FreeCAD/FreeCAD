@@ -745,18 +745,27 @@ void TaskDressUpParameters::setSelectionMode(selectionModes mode)
         // remove any highlights and selections
         DressUpView->highlightReferences(false);
 
-        if (previouslyShownViewProvider != nullptr) {
+        if (previouslyShownViewProvider == DressUpView.get()) {
+            // Outside a Body show() alone would leave the base object visible too
+            DressUpView->showPreviousFeature(false);
+        }
+        else if (previouslyShownViewProvider != nullptr) {
             // restore the previously shown view provider
             previouslyShownViewProvider->show();
-            previouslyShownViewProvider = nullptr;
         }
+        previouslyShownViewProvider = nullptr;
     }
     else {
         DressUpView->highlightReferences(true);
 
         // selection must come from the previous feature, we also need to remember the currently
-        // shown so we can restore it later
-        previouslyShownViewProvider = DressUpView->getBodyViewProvider()->getShownViewProvider();
+        // shown so we can restore it later (outside a Body, e.g. pasted, there is no body view provider)
+        if (auto* bodyViewProvider = DressUpView->getBodyViewProvider()) {
+            previouslyShownViewProvider = bodyViewProvider->getShownViewProvider();
+        }
+        else if (DressUpView->isShow()) {
+            previouslyShownViewProvider = DressUpView.get();
+        }
         DressUpView->showPreviousFeature(true);
     }
     setSelectionGate();
