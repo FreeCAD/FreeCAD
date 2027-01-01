@@ -41,6 +41,7 @@
 #include <App/Link.h>
 #include <App/Datums.h>
 #include <App/ElementNamingUtils.h>
+#include <Mod/Part/App/FaceMakerBuildFace.h>
 #include <Mod/Part/App/TopoShape.h>
 
 #include "ShapeBinder.h"
@@ -56,6 +57,72 @@ namespace PartDesign
 {
 extern bool getPDRefineModelParameter();
 }
+
+namespace
+{
+// The shape of `obj` that `sub` names. A compound with a single solid, face or edge is reduced to
+// it, unless that would drop edges, such as the ones another binder keeps beside its only face.
+// A single solid still displaces them: a boolean operation rejects a solid with edges beside it.
+Part::TopoShape getShapeKeepingLooseEdges(const App::DocumentObject* obj, const char* sub)
+{
+    auto shape = Part::Feature::getTopoShape(
+        obj,
+        Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
+            | Part::ShapeOption::Transform | Part::ShapeOption::DontSimplifyCompound,
+        sub
+    );
+    if (shape.isNull() || shape.shapeType() != TopAbs_COMPOUND) {
+        return shape;
+    }
+    auto simplified = Part::Feature::simplifyCompound(shape);
+    const bool dropsEdges = !simplified.hasSubShape(TopAbs_SOLID)
+        && simplified.countSubShapes(TopAbs_EDGE) != shape.countSubShapes(TopAbs_EDGE);
+    return dropsEdges ? shape : simplified;
+}
+
+// The faces FaceMakerBuildFace finds in `wires`, followed by the edges of `wires` that bound no
+// face, joined into wires. Without any face, `wires` unchanged.
+Part::TopoShape makeFacesKeepingLooseEdges(const Part::TopoShape& wires)
+{
+    Part::FaceMakerBuildFace maker;
+    maker.setLooseEdgePolicy(Part::FaceMakerBuildFace::LooseEdgePolicy::Keep);
+    Part::TopoShape made(0, wires.Hasher);
+    made.makeElementFace(wires.getSubTopoShapes(TopAbs_WIRE), maker);
+
+    std::vector<Part::TopoShape> faces = made.getSubTopoShapes(TopAbs_FACE);
+    if (faces.empty()) {
+        return wires;
+    }
+    std::vector<Part::TopoShape> looseEdges = made.getSubTopoShapes(TopAbs_EDGE, TopAbs_FACE);
+    if (looseEdges.empty()) {
+        return made;
+    }
+    auto looseWires = Part::TopoShape(0, wires.Hasher).makeElementWires(looseEdges);
+    for (const auto& wire : looseWires.getSubTopoShapes(TopAbs_WIRE)) {
+        faces.push_back(wire);
+    }
+    return Part::TopoShape(0, wires.Hasher).makeElementCompound(faces);
+}
+
+// Moves the open wires that lie beside the faces of `shape` out of it.
+std::vector<Part::TopoShape> takeOpenWires(Part::TopoShape& shape)
+{
+    const auto looseEdges = shape.getSubTopoShapes(TopAbs_EDGE, TopAbs_FACE);
+    std::vector<Part::TopoShape> members = shape.getSubTopoShapes(TopAbs_FACE);
+    std::vector<Part::TopoShape> openWires;
+    if (members.empty() || looseEdges.empty()) {
+        return openWires;
+    }
+    const auto looseWires = Part::TopoShape(0, shape.Hasher).makeElementWires(looseEdges);
+    for (const auto& wire : looseWires.getSubTopoShapes(TopAbs_WIRE)) {
+        (wire.isClosed() ? members : openWires).push_back(wire);
+    }
+    if (!openWires.empty()) {
+        shape = Part::TopoShape(0, shape.Hasher).makeElementCompound(members);
+    }
+    return openWires;
+}
+}  // namespace
 
 // ============================================================================
 
@@ -472,7 +539,9 @@ void SubShapeBinder::setupObject()
 {
     // Version 3 marks binders that default to FaceMakerBuildFace when turning
     // bound wires into faces. Older binders keep the previous face maker.
-    _Version.setValue(3);
+    // Version 4 also keeps the bound edges that bound no face; version 3 binders
+    // keep dropping them so that their shape does not change on recompute.
+    _Version.setValue(4);
     checkPropertyStatus();
 }
 
@@ -789,12 +858,14 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
         for (const auto& sub : subs) {
             ++subidx;
             try {
-                auto shape = Part::Feature::getTopoShape(
-                    obj,
-                    Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
-                        | Part::ShapeOption::Transform,
-                    sub.c_str()
-                );
+                auto shape = _Version.getValue() >= 4
+                    ? getShapeKeepingLooseEdges(obj, sub.c_str())
+                    : Part::Feature::getTopoShape(
+                          obj,
+                          Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
+                              | Part::ShapeOption::Transform,
+                          sub.c_str()
+                      );
                 if (!shape.isNull()) {
                     shapes.push_back(shape);
                     shapeOwners.emplace_back(sidx, subidx);
@@ -930,9 +1001,16 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
                     // predate sketches producing faces by default, so they keep
                     // the previous face maker (FaceMakerBullseye) to avoid
                     // silently changing their generated topology on reopen.
-                    const char* faceMaker = _Version.getValue() >= 3 ? "Part::FaceMakerBuildFace"
-                                                                     : nullptr;
-                    result = result.makeElementFace(nullptr, faceMaker);
+                    // Loose edges are kept from _Version 4 on, for the same reason.
+                    if (_Version.getValue() >= 4) {
+                        result = makeFacesKeepingLooseEdges(result);
+                    }
+                    else {
+                        const char* faceMaker = _Version.getValue() >= 3
+                            ? "Part::FaceMakerBuildFace"
+                            : nullptr;
+                        result = result.makeElementFace(nullptr, faceMaker);
+                    }
                 }
                 catch (...) {
                 }
@@ -941,7 +1019,12 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
 
         if (!fused && result.hasSubShape(TopAbs_WIRE) && Offset.getValue() != 0.0) {
             try {
-                result = result.makeElementOffset2D(
+                // Open wires beside faces are kept as bound from _Version 4 on: an offset rejects a
+                // mix of faces and wires, and a lone straight line has no plane to be offset in.
+                Part::TopoShape source = result;
+                auto openWires = _Version.getValue() >= 4 ? takeOpenWires(source)
+                                                          : std::vector<Part::TopoShape>();
+                Part::TopoShape offsetShape = source.makeElementOffset2D(
                     Offset.getValue(),
                     (Part::JoinType)OffsetJoinType.getValue(),
                     OffsetFill.getValue() ? Part::FillType::fill : Part::FillType::noFill,
@@ -949,8 +1032,17 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
                                                 : Part::OpenResult::noOpenResult,
                     OffsetIntersection.getValue()
                 );
+                if (!openWires.empty()) {
+                    openWires.insert(openWires.begin(), offsetShape);
+                    offsetShape = Part::TopoShape(0, result.Hasher).makeElementCompound(openWires);
+                }
+                result = offsetShape;
             }
             catch (...) {
+                // Older binders stay valid without the offset, as their documents were saved.
+                if (_Version.getValue() >= 4 && (options & UpdateForced)) {
+                    FC_THROWM(Base::RuntimeError, "Failed to make 2D offset");
+                }
                 std::ostringstream msg;
                 msg << Label.getValue() << ": failed to make 2D offset" << std::endl;
                 Base::Console().error("{}", msg.str());

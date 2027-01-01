@@ -10,6 +10,7 @@
 #include "BRepBuilderAPI_MakeEdge.hxx"
 
 #include "TopoDS_Iterator.hxx"
+#include "gp_Lin.hxx"
 
 #include "PartTestHelpers.h"
 
@@ -190,3 +191,22 @@ TEST_F(FeatureRevolutionTest, testGetProviderName)
 //     //                           Base::Vector3d &dir,
 //     //                           double &angle);
 // }
+
+TEST_F(FeatureRevolutionTest, testInfiniteEdgeBesideFace)
+{
+    // Arrange: a rectangular face with a datum axis beside it, as a compound holds one
+    const Part::TopoShape rectangle
+        = Part::Feature::getTopoShape(_revolution->Source.getValue(), Part::ShapeOption::ResolveLink);
+    const Part::TopoShape face = rectangle.makeElementFace(nullptr, "Part::FaceMakerCheese");
+    const Part::TopoShape axis(BRepBuilderAPI_MakeEdge(gp_Lin(gp::OX())).Edge());
+    auto source = _doc->addObject<Part::Feature>("FaceAndAxis");
+    source->Shape.setValue(Part::TopoShape().makeElementCompound({face, axis}));
+    _revolution->Source.setValue(source);
+
+    // Act
+    const std::unique_ptr<App::DocumentObjectExecReturn> refused(_revolution->execute());
+
+    // Assert
+    ASSERT_NE(refused.get(), App::DocumentObject::StdReturn);
+    EXPECT_EQ(refused->Why, "Cannot revolve infinite shape");
+}

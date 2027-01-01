@@ -202,11 +202,11 @@ App::DocumentObjectExecReturn* Revolution::execute()
         TopoShape sourceShape
             = Feature::getTopoShape(link, ShapeOption::ResolveLink | ShapeOption::Transform);
 
-        TopoDS_Shape shape = sourceShape.getShape();
-        if (shape.IsNull()) {
+        if (sourceShape.isNull()) {
             return new App::DocumentObjectExecReturn("Cannot revolve null shape");
         }
-        if (shape.Infinite()) {
+        // The Infinite() flag is not enough: a compound does not take it over from its members.
+        if (sourceShape.isInfinite()) {
             return new App::DocumentObjectExecReturn("Cannot revolve infinite shape");
         }
 

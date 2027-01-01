@@ -29,27 +29,28 @@
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepBndLib.hxx>
-#include <BRepBuilderAPI_Copy.hxx>
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepGProp.hxx>
 #include <BRepLib.hxx>
-#include <BRepLib_FindSurface.hxx>
 #include <Geom2dAPI_InterCurveCurve.hxx>
 #include <Geom2dAPI_ProjectPointOnCurve.hxx>
 #include <Geom_Conic.hxx>
 #include <Geom_Line.hxx>
-#include <GeomAdaptor_Surface.hxx>
 #include <GeomAPI.hxx>
 #include <GProp_GProps.hxx>
 #include <Precision.hxx>
+#include <TopExp.hxx>
 #include <TopExp_Explorer.hxx>
+#include <TopTools_IndexedMapOfShape.hxx>
 #include <TopoDS.hxx>
 
 #include <algorithm>
 #include <cmath>
 
 #include <Base/Console.h>
+
+#include "Tools.h"
 
 FC_LOG_LEVEL_INIT("FaceMakerBuildFace", true, true)
 
@@ -71,6 +72,50 @@ void Part::FaceMakerBuildFace::setPlane(const gp_Pln& plane)
 {
     myPlane = plane;
     planeSupplied = true;
+}
+
+void Part::FaceMakerBuildFace::setLooseEdgePolicy(LooseEdgePolicy policy)
+{
+    myLooseEdgePolicy = policy;
+}
+
+void Part::FaceMakerBuildFace::appendLooseEdges(const TopTools_ListOfShape& edges)
+{
+    if (myLooseEdgePolicy == LooseEdgePolicy::Drop) {
+        return;
+    }
+    // Faces are built from the very fragments the splitter made, so one a face uses is in the map.
+    // The splitter merges coincident edges, so one fragment can also come from two of them.
+    TopTools_IndexedMapOfShape seen;
+    for (const TopoDS_Shape& shape : myShapesToReturn) {
+        TopExp::MapShapes(shape, TopAbs_EDGE, seen);
+    }
+    auto append = [&](const TopoDS_Shape& edge) {
+        if (!seen.Contains(edge)) {
+            seen.Add(edge);
+            myShapesToReturn.push_back(edge);
+        }
+    };
+    for (TopTools_ListIteratorOfListOfShape it(edges); it.More(); it.Next()) {
+        const TopoDS_Shape& edge = it.Value();
+        // An infinite edge, such as a datum axis, is kept whole. Its outer fragments end in a
+        // vertex at infinity, and OCCT can neither copy nor transform such an edge.
+        if (!mySplitter.IsDone() || TopoShape(edge).isInfinite()) {
+            append(edge);
+            continue;
+        }
+        if (mySplitter.IsDeleted(edge)) {
+            continue;
+        }
+        const TopTools_ListOfShape& fragments = mySplitter.Modified(edge);
+        if (fragments.IsEmpty()) {
+            append(edge);
+        }
+        for (TopTools_ListIteratorOfListOfShape fragment(fragments); fragment.More();
+             fragment.Next()) {
+            append(fragment.Value());
+        }
+    }
 }
 
 // Split self-intersecting edges (e.g., figure-8 BSplines) at their crossing
@@ -186,18 +231,17 @@ bool Part::FaceMakerBuildFace::findPlane(const TopTools_ListOfShape& edges, gp_P
         plane = myPlane;
         return true;
     }
-    // Copy edges to strip cached surface info that can mislead FindSurface.
     BRep_Builder builder;
     TopoDS_Compound comp;
     builder.MakeCompound(comp);
     for (TopTools_ListIteratorOfListOfShape it(edges); it.More(); it.Next()) {
-        builder.Add(comp, BRepBuilderAPI_Copy(it.Value()).Shape());
+        builder.Add(comp, it.Value());
     }
-    BRepLib_FindSurface planeFinder(comp, -1, Standard_True);
-    if (!planeFinder.Found()) {
+    const auto found = Tools::findPlaneOfEdges(comp, -1);
+    if (!found) {
         return false;
     }
-    plane = GeomAdaptor_Surface(planeFinder.Surface()).Plane();
+    plane = *found;
     return true;
 }
 
@@ -300,13 +344,14 @@ void Part::FaceMakerBuildFace::Build_Essence()
     gp_Pln plane;
     if (!findPlane(edges, plane)) {
         FC_LOG("FaceMakerBuildFace: cannot determine plane from edges");
+        appendLooseEdges(edges);
         return;
     }
 
     edges = splitSelfIntersecting(edges, plane);
-    edges = splitAtIntersections(edges);
 
-    for (const TopoDS_Face& f : collectBoundedFaces(edges, plane)) {
+    for (const TopoDS_Face& f : collectBoundedFaces(splitAtIntersections(edges), plane)) {
         myShapesToReturn.push_back(f);
     }
+    appendLooseEdges(edges);
 }

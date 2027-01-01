@@ -5,6 +5,19 @@
 #include <Mod/Part/App/TopoShape.h>
 #include "src/App/InitApplication.h"
 
+#include <BRepBuilderAPI_MakeEdge.hxx>
+#include <Precision.hxx>
+#include <TopLoc_Location.hxx>
+#include <gp_Ax1.hxx>
+#include <gp_Ax2.hxx>
+#include <gp_Lin.hxx>
+#include <gp_Parab.hxx>
+#include <gp_Pln.hxx>
+#include <gp_Trsf.hxx>
+
+#include <string>
+#include <vector>
+
 
 class TopoShapeTest: public ::testing::Test
 {
@@ -158,3 +171,78 @@ TEST_F(TopoShapeTest, TestGetSubshape)
 }
 
 // clang-format on
+
+TEST_F(TopoShapeTest, findPlaneWithInfiniteEdges)
+{
+    const auto segment = [](const gp_Pnt& from, const gp_Pnt& to) {
+        return BRepBuilderAPI_MakeEdge(from, to).Edge();
+    };
+    const auto infinite = [](const gp_Pnt& through, const gp_Dir& direction) {
+        return BRepBuilderAPI_MakeEdge(gp_Lin(through, direction)).Edge();
+    };
+    const gp_Pnt origin(0, 0, 0);
+    const gp_Dir slope(2, 1, 0);
+    const auto lower = segment(gp_Pnt(-5, -5, 0), gp_Pnt(5, -5, 0));
+    const auto upper = segment(gp_Pnt(-5, 5, 0), gp_Pnt(5, 5, 0));
+    const auto rayFrom = [](const gp_Pnt& start, const gp_Dir& direction) {
+        return BRepBuilderAPI_MakeEdge(gp_Lin(start, direction), 0, Precision::Infinite()).Edge();
+    };
+    const auto backwardRay
+        = BRepBuilderAPI_MakeEdge(gp_Lin(origin, slope), -Precision::Infinite(), 0).Edge();
+    const auto parabola = BRepBuilderAPI_MakeEdge(gp_Parab(gp_Ax2(origin, gp_Dir(0, 0, 1)), 1)).Edge();
+
+    struct Case
+    {
+        std::string name;
+        std::vector<TopoDS_Edge> edges;
+        bool planar;
+    };
+    // The plane of every planar case is z = 0.
+    const std::vector<Case> cases {
+        {"axis between lines", {lower, upper, infinite(origin, slope)}, true},
+        {"ray between lines", {lower, upper, rayFrom(origin, slope)}, true},
+        {"backward ray between lines", {lower, upper, backwardRay}, true},
+        {"axis and one line", {lower, infinite(origin, slope)}, true},
+        {"parabola alone", {parabola}, true},
+        {"parabola between lines", {lower, upper, parabola}, true},
+        {"axis alone", {infinite(origin, slope)}, false},
+        {"two axes", {infinite(origin, slope), infinite(origin, gp_Dir(0, 1, 0))}, true},
+        {"axis from a point 1e6 away", {lower, upper, infinite(gp_Pnt(2e6, 1e6, 0), slope)}, true},
+        {"ray from a point 1e6 away", {lower, upper, rayFrom(gp_Pnt(-2e6, -1e6, 0), slope)}, true},
+        {"axis and a line of 1e6",
+         {segment(gp_Pnt(-5e5, -5, 0), gp_Pnt(5e5, -5, 0)), infinite(origin, slope)},
+         true},
+        {"axis above lines", {lower, upper, infinite(gp_Pnt(0, 0, 20), slope)}, false},
+        // Within 1e-7 of the plane near the origin, but 3e-5 off it at the ends of the lines.
+        {"axis leaving the plane slowly",
+         {segment(gp_Pnt(-1e3, -1e3, 0), gp_Pnt(1e3, -1e3, 0)),
+          segment(gp_Pnt(-1e3, 1e3, 0), gp_Pnt(1e3, 1e3, 0)),
+          infinite(origin, gp_Dir(1, 0, 3e-8))},
+         false},
+        {"axis leaving the plane", {lower, upper, infinite(origin, gp_Dir(0, 1, 1))}, false},
+    };
+
+    gp_Trsf tilt;
+    tilt.SetRotation(gp_Ax1(gp_Pnt(1, 2, 3), gp_Dir(1, 2, 3)), 0.7);
+
+    for (const auto& placement : {gp_Trsf(), tilt}) {
+        for (const auto& [name, edges, planar] : cases) {
+            SCOPED_TRACE(name + (placement.Form() == gp_Identity ? ", in place" : ", tilted"));
+            std::vector<Part::TopoShape> shapes;
+            for (const auto& edge : edges) {
+                shapes.emplace_back(edge.Moved(TopLoc_Location(placement)));
+            }
+
+            gp_Pln plane;
+            const bool found = Part::TopoShape().makeElementCompound(shapes).findPlane(plane);
+            EXPECT_EQ(found, planar);
+            if (found && planar) {
+                const gp_Pln expected = gp_Pln(origin, gp_Dir(0, 0, 1)).Transformed(placement);
+                EXPECT_TRUE(plane.Axis().Direction().IsParallel(expected.Axis().Direction(), 1e-9));
+                EXPECT_NEAR(plane.Distance(expected.Location()), 0, 1e-9);
+                // The origin is among the edges, not somewhere along an infinite one.
+                EXPECT_LT(plane.Location().Distance(expected.Location()), 1e6);
+            }
+        }
+    }
+}
