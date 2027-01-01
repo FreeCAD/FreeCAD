@@ -285,9 +285,7 @@ class TestGenericMultiAxisIndustrial(IndustrialPostTestBase):
         self.assert_line("G80", lines)
 
     def test_every_hole_carries_the_full_cycle(self):
-        """Modal output on, yet every block keeps its cycle word, Z, R, Q and F."""
-        self.post._machine.output.duplicates.commands = False
-        self.post._machine.output.duplicates.parameters = False
+        """Default output keeps the full parameter set on every cycle block."""
         lines = self.lines(
             [
                 "G0 X0 Y0 Z10",
@@ -303,6 +301,29 @@ class TestGenericMultiAxisIndustrial(IndustrialPostTestBase):
             for word in ("Z-10.000", "R2.000", "Q3.000", "F300.000"):
                 self.assertIn(word, hole, hole)
         self.assertEqual(1, lines.count("G80"), lines)
+
+    def test_modal_canned_cycles_suppress_repeats_and_reset_at_g80(self):
+        """Opt-in modal cycles suppress repeats, then restore parameters after G80."""
+        self.post._machine.output.duplicates.modal_canned_cycles = True
+        self.post.apply_configuration_bundle()
+        self.assertTrue(self.post.values.get("MODAL_CANNED_CYCLES"))
+        lines = self.lines(
+            [
+                "G0 X0 Y0 Z10",
+                "G98",
+                "G83 X5 Y5 Z-10 R2 Q3 F5",
+                "G83 X15 Y5 Z-10 R2 Q3 F5",
+                "G80",
+                "G83 X25 Y5 Z-10 R2 Q3 F5",
+            ]
+        )
+        holes = [line for line in lines if line.startswith("G83")]
+        self.assertEqual(3, len(holes), lines)
+        for word in ("Z-10.000", "R2.000", "F300.000"):
+            self.assertIn(word, holes[0], holes[0])
+            self.assertNotIn(word, holes[1], lines)
+            self.assertIn(word, holes[2], holes[2])
+        self.assertIn("Q3.000", holes[1], holes[1])
 
     def test_dwell_cycle_p_is_in_milliseconds(self):
         lines = self.lines(["G0 X0 Y0 Z10", "G82 X5 Y5 Z-10 R2 P0.5 F5"])

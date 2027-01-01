@@ -156,6 +156,7 @@ class TestOutputOptions(PathTestUtils.PathTestBase):
 
         self.assertTrue(opts.duplicates.commands)
         self.assertTrue(opts.duplicates.parameters)
+        self.assertFalse(opts.duplicates.modal_canned_cycles)
 
     def test_custom_initialization(self):
         """Test OutputOptions initialization with custom values"""
@@ -174,7 +175,7 @@ class TestOutputOptions(PathTestUtils.PathTestBase):
                 end_of_line_chars="\r\n",
             ),
             precision=PrecisionOptions(axis=4, feed=2, spindle=1),
-            duplicates=DuplicateOptions(commands=False, parameters=False),
+            duplicates=DuplicateOptions(commands=False, parameters=False, modal_canned_cycles=True),
         )
 
         self.assertEqual(opts.units, OutputUnits.IMPERIAL)
@@ -196,6 +197,7 @@ class TestOutputOptions(PathTestUtils.PathTestBase):
         self.assertEqual(opts.precision.spindle, 1)
         self.assertFalse(opts.duplicates.commands)
         self.assertFalse(opts.duplicates.parameters)
+        self.assertTrue(opts.duplicates.modal_canned_cycles)
 
     def test_equality(self):
         """Test OutputOptions equality comparison"""
@@ -493,6 +495,7 @@ class TestMachineFactory(PathTestUtils.PathTestBase):
         machine.output.comments.enabled = False
         machine.output.precision.axis = 4
         machine.output.formatting.line_increment = 5
+        machine.output.duplicates.modal_canned_cycles = True
 
         # line_increment is set to default 10 in OutputOptions
 
@@ -507,6 +510,7 @@ class TestMachineFactory(PathTestUtils.PathTestBase):
         self.assertFalse(loaded.output.comments.enabled)
         self.assertEqual(loaded.output.precision.axis, 4)
         self.assertEqual(loaded.output.formatting.line_increment, 5)
+        self.assertTrue(loaded.output.duplicates.modal_canned_cycles)
 
     def test_unknown_keys_survive_load_and_save(self):
         """Keys this FreeCAD does not read come back out of a load and save, every time."""
