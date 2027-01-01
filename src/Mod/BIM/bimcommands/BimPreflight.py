@@ -137,7 +137,9 @@ class BIM_Preflight_TaskPanel:
                             row = lay.rowCount()
                             lay.addWidget(lab, row, 0)
                             lay.addWidget(but, row, 1)
-                            but.clicked.connect(lambda: self.testCustom(butname))
+                            but.clicked.connect(
+                                lambda checked=False, name=butname: self.testCustom(name)
+                            )
                             self.customTests[butname] = func
 
     def getStandardButtons(self):
