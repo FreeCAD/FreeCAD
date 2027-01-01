@@ -102,3 +102,61 @@ class TestArchIfc(TestArchBase.TestArchBase):
         prefs = importIFCHelper.getPreferences()
         importIFC.insert(model, self.document.Name, preferences=prefs)
         self._check_imported_wall()
+
+    def _export_objects(self, name, objects, ifc_type):
+        """Exports the objects. Returns { ifc_type object name: name of container it is in }"""
+        from importers import exportIFC
+        import ifcopenshell.util.element
+
+        path = os.path.join(tempfile.mkdtemp(), name + ".ifc")
+        exportIFC.export(objects, path)
+
+        model = ifcopenshell.open(path)
+        return {
+            child.Name: ifcopenshell.util.element.get_parent(child).Name
+            for child in model.by_type(ifc_type)
+        }
+
+    def test_export_objects_in_their_own_container(self):
+        """https://github.com/FreeCAD/FreeCAD/issues/21399"""
+        import Arch
+
+        sites = []
+        for site_i in range(2):
+            buildings = []
+            for building_i in range(2):
+                wall = Arch.makeWall(None, 1000, 200, 3000)
+                levels = [Arch.makeFloor([wall], name=f"Level{site_i}{building_i}0")]
+                levels.append(Arch.makeFloor(name=f"Level{site_i}{building_i}1"))
+                buildings.append(Arch.makeBuilding(levels, name=f"Building{site_i}{building_i}"))
+            sites.append(Arch.makeSite(buildings, name=f"Site{site_i}"))
+        loose = Arch.makeFloor(name="Loose")
+        self.document.recompute()
+        
+        self.assertEqual(
+            self._export_objects("sites", sites, "IfcBuilding"),
+            {
+                "Building00": "Site0",
+                "Building01": "Site0",
+                "Building10": "Site1",
+                "Building11": "Site1",
+            },
+        )
+        self.assertEqual(
+            self._export_objects("buildings", sites[0], "IfcBuildingStorey"),
+            {
+                "Level000": "Building00",
+                "Level001": "Building00",
+                "Level010": "Building01",
+                "Level011": "Building01",
+            },
+        )
+        # A storey outside of the buildings goes to the first one of the file
+        self.assertEqual(
+            self._export_objects("loose", [buildings[0], loose], "IfcBuildingStorey"),
+            {
+                "Level100": "Building10",
+                "Level101": "Building10",
+                "Loose": "Building10",
+            }
+        )
