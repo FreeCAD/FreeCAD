@@ -30,6 +30,7 @@
 #include <QSet>
 
 #include <Mod/Part/App/PreviewExtension.h>
+#include <Mod/Part/PartGlobal.h>
 
 namespace PartGui
 {
@@ -41,8 +42,11 @@ namespace PartGui
  * Requests are queued and a flush is triggered via a queued connection,
  * ensuring that the actual update happens once the control returns to the
  * event loop after all pending property changes are processed.
+ *
+ * The flush is postponed while a progress operation is running: its progress
+ * updates also run the event loop, but the operation has not returned yet.
  */
-class QtPreviewUpdateScheduler final: public QObject, public Part::PreviewUpdateScheduler
+class PartGuiExport QtPreviewUpdateScheduler final: public QObject, public Part::PreviewUpdateScheduler
 {
     Q_OBJECT
 
