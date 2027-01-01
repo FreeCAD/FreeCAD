@@ -21,6 +21,8 @@
 
 #pragma once
 
+#include <optional>
+
 #include <Base/Persistence.h>
 #include <CXX/Objects.hxx>
 #include <Mod/Part/App/TopoShape.h>
@@ -624,9 +626,15 @@ private:
 
     std::vector<std::set<std::pair<int, Sketcher::PointPos>>> pDependencyGroups;
 
-    // this map is intended to convert a parameter (double *) into a GeoId/PointPos and parameter
-    // number
-    std::map<double*, std::tuple<int, Sketcher::PointPos, int>> param2geoelement;
+    struct GeometryParameter
+    {
+        int geoId;
+        PointPos pos;
+        int index;
+        std::optional<unsigned short> axis {};  // Cartesian component of a point, if applicable
+    };
+    std::map<double*, GeometryParameter> param2geoelement;
+    void registerPointParameters(int geoId, PointPos pos, const GCS::Point& point, int index = 0);
 
     // solving parameters
     std::vector<double*> Parameters;        // with memory allocation
@@ -793,6 +801,8 @@ private:
     void updateGeometry(const GeoDef&);
     void updatePoint(const GeoDef&);
     void updateLineSegment(const GeoDef&);
+    void tryRigidTranslation(const std::vector<Constraint*>& constraints, int internalCount);
+    bool hasNewlyDegenerateWire() const;
     void updateArcOfCircle(const GeoDef&);
     void updateArcOfEllipse(const GeoDef&);
     void updateArcOfHyperbola(const GeoDef&);
