@@ -108,6 +108,35 @@ std::vector<App::DocumentObject*> selectedNonEmptyGroups()
     }
     return groups;
 }
+
+// Helper method to move childrens from removing group to parent group
+void moveChildsToParentGroupOfGroup(App::DocumentObject* obj)
+{
+    std::vector<App::DocumentObject*> inlist = obj->getInList();
+    // Sort InList to provide that App::Part checking last
+    std::sort(
+        inlist.begin(),
+        inlist.end(),
+        [](const App::DocumentObject* a, const App::DocumentObject* b) {
+            return a->getTypeId() != Base::Type::fromName("App::Part")
+                && b->getTypeId() == Base::Type::fromName("App::Part");
+        }
+    );
+    for (App::DocumentObject* candidate : inlist) {
+        // searching parent group
+        if (candidate->hasExtension(App::GroupExtension::getExtensionClassTypeId())) {
+            if (auto parGroupExt = candidate->getExtension<App::GroupExtension>()) {
+                std::vector<App::DocumentObject*> parGroupList = parGroupExt->Group.getValues();
+                if (std::ranges::find(parGroupList, obj) != parGroupList.end()) {
+                    // candidate contains removing group
+                    auto* group = obj->getExtensionByType<App::GroupExtension>();
+                    parGroupExt->addObjects(group->Group.getValues());  // move childrens to the parent
+                    return;
+                }
+            }
+        }
+    }
+}
 }  // namespace
 
 EXTENSION_PROPERTY_SOURCE(Gui::ViewProviderGroupExtension, Gui::ViewProviderExtension)
@@ -299,10 +328,10 @@ bool ViewProviderGroupExtension::extensionOnDelete(const std::vector<std::string
         for (const auto& [doc, name] : groupRefs) {
             App::DocumentObject* obj = doc ? doc->getObject(name.c_str()) : nullptr;
             if (obj && obj->isAttachedToDocument() && !obj->isRemoving()) {
+                moveChildsToParentGroupOfGroup(obj);
                 doc->removeObject(name.c_str());
             }
         }
-        return true;
     }
 
     if (choice == QMessageBox::Yes && applyToAll) {
@@ -330,7 +359,10 @@ bool ViewProviderGroupExtension::extensionOnDelete(const std::vector<std::string
         // delete all of the children recursively and call their viewprovider method
         deleteGroupContentsRecursively(group);
     }
-    // if user has specified "No" then delete the group but move children to the parent or root
+    else {
+        // if user has specified "No" then delete the group but move children to the parent
+        moveChildsToParentGroupOfGroup(currentObj);
+    }
 
     return true;
 }
