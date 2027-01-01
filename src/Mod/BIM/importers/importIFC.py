@@ -1216,14 +1216,18 @@ def insert(srcfile, docname, skip=[], only=[], root=None, preferences=None):
         # thus the "DiffuseColor" will only be set if the color is not None
         mat_color = None
         if material.id() in colors and colors[material.id()] is not None:
-            mat_color = str(colors[material.id()])
+            mat_color = colors[material.id()]
         else:
             for o, m in mattable.items():
                 if m == material.id():
                     if o in colors and colors[o] is not None:
-                        mat_color = str(colors[o])
+                        mat_color = colors[o]
         if mat_color is not None:
-            mdict["DiffuseColor"] = mat_color
+            rgb = tuple(mat_color[:3])
+            transparency = importIFCHelper.getTransparency(mat_color)
+            if transparency is not None:
+                rgb += (1.0 - transparency / 100.0,)
+            mdict["DiffuseColor"] = str(rgb)
         else:
             if preferences["DEBUG"]:
                 print("/n  no color for material: {}, ".format(str(material.id)), end="")

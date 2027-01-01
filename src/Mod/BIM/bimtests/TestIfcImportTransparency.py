@@ -20,6 +20,8 @@
 
 """Unit tests for the transparency of the colors read by the classic IFC importer."""
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import FreeCAD
@@ -55,3 +57,44 @@ class TestIfcImportTransparency(unittest.TestCase):
             self.assertEqual(obj.ViewObject.Transparency, 40)
         finally:
             FreeCAD.closeDocument(doc.Name)
+
+    def test_round_trip_transparent_material(self):
+        if not FreeCAD.GuiUp:
+            self.skipTest("needs the GUI")
+        try:
+            import ifcopenshell
+        except ImportError:
+            self.skipTest("needs ifcopenshell")
+
+        import Arch
+        from importers import exportIFC, importIFC
+
+        source = FreeCAD.newDocument("IfcTransparentMaterialSource")
+        self.addCleanup(FreeCAD.closeDocument, source.Name)
+        wall = Arch.makeWall(length=1000, width=200, height=2500)
+        wall.Label = "TransparentWall"
+        wall.Material = Arch.makeMaterial(name="TransparentMaterial", transparency=40)
+        wall.ViewObject.Transparency = 40
+        source.recompute()
+
+        with TemporaryDirectory() as directory:
+            path = str(Path(directory) / "transparent-wall.ifc")
+            exportIFC.export([wall], path)
+            model = ifcopenshell.open(path)
+            self.assertIn(
+                0.4, [style.Transparency for style in model.by_type("IfcSurfaceStyleRendering")]
+            )
+
+            target = FreeCAD.newDocument("IfcTransparentMaterialImported")
+            self.addCleanup(FreeCAD.closeDocument, target.Name)
+            preferences = importIFCHelper.getPreferences()
+            preferences.update(MULTICORE=False, MERGE_MODE_ARCH=0, CREATE_CLONES=False)
+            importIFC.insert(path, target.Name, preferences=preferences)
+            target.recompute()
+
+        imported = target.getObjectsByLabel("TransparentWall")
+        self.assertEqual(len(imported), 1)
+        self.assertTrue(imported[0].Material)
+        transparency = imported[0].ViewObject.Transparency
+        self.assertIsInstance(transparency, int)
+        self.assertEqual(transparency, 40)
