@@ -179,7 +179,7 @@ inline bool GeoElementId::operator<(const GeoElementId& obj) const
                                 : (static_cast<int>(Pos) < static_cast<int>(obj.Pos));
 }
 
-#ifndef FC_OS_WIN32
+#if !defined(FC_OS_WIN32) && !defined(FC_OS_CYGWIN)
 constexpr const GeoElementId GeoElementId::RtPnt = GeoElementId(GeoEnum::RtPnt, PointPos::start);
 constexpr const GeoElementId GeoElementId::HAxis = GeoElementId(GeoEnum::HAxis, PointPos::none);
 constexpr const GeoElementId GeoElementId::VAxis = GeoElementId(GeoEnum::VAxis, PointPos::none);
