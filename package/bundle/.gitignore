@@ -4,7 +4,7 @@ linux/AppDir/*.desktop
 linux/AppDir/*.svg
 linux/AppDir/packages.txt
 windows/FreeCAD_*Windows*
-osx/FreeCAD.app
+osx/*.app
 **.AppImage
 **.AppImage.zsync
 **.dmg
