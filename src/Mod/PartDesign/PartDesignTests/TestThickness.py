@@ -176,6 +176,20 @@ class TestThickness(unittest.TestCase):
         self.assertEqual(len(thickness.Shape.Solids), 1)
         self.assertEqual(thickness.Placement, base.Placement)
 
+    def testThicknessWithMovedSphere(self):
+        sphere = Part.makeSphere(3)
+        sphere.translate(FreeCAD.Vector(6, 5, 5))
+        shape = self.Doc.addObject("Part::Feature", "Shape")
+        shape.Shape = Part.makeBox(10, 10, 5).cut(sphere)
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        body.BaseFeature = shape
+        thickness = body.newObject("PartDesign::Thickness", "Thickness")
+        thickness.Base = (body.Group[0], ["Face1"])
+        thickness.Value = 0.5
+        thickness.Reversed = True
+        self.Doc.recompute()
+        self.assertTrue(thickness.isValid())
+
     def tearDown(self):
         FreeCAD.closeDocument("PartDesignTestThickness")
 
