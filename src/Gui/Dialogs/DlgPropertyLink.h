@@ -62,7 +62,6 @@ protected:
 
 private:
     App::DocumentObjectT objProp;
-    std::set<App::DocumentObject*> inList;
     QList<App::SubObjectT> oldLinks;
 };
 
