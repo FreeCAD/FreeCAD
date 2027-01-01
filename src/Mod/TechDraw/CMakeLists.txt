@@ -190,6 +190,7 @@ SET(TDTest_SRCS
     TDTest/DrawViewSectionTest.py
     TDTest/DrawViewBalloonTest.py
     TDTest/DrawViewDetailTest.py
+    TDTest/DrawViewDetailConsoleTest.py
     TDTest/DrawViewScaleTypeTest.py
     TDTest/TechDrawTaskTest.py
     TDTest/TechDrawTestUtilities.py
