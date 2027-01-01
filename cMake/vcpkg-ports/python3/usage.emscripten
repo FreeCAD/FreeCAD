@@ -1,0 +1,12 @@
+The Emscripten build provides a Python module factory and its companion WASM
+binary in tools/python3. It is not a native executable.
+
+To run it under Node.js with CPython's filesystem and stream initialization:
+
+    node tools/python3/node_entry.mjs --this-program=tools/python3/python.mjs -c "import sys; print(sys.version)"
+
+The installed Python library directory must be accessible to the runtime.
+Set PYTHONHOME to the target installation prefix if it cannot be located.
+Browser embedding must initialize the virtual filesystem and mount or unpack
+the standard library. Run build-time generators using the host Python, not
+the target WebAssembly module.

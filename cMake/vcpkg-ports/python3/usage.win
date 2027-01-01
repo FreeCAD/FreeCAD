@@ -1,0 +1,8 @@
+The package python3 provides a python interpreter that supports virtual environments:
+
+    >tools\python3\python.exe -m venv c:\path\to\venv
+    >set VIRTUAL_ENV=c:\path\to\venv
+    >set PATH=c:\path\to\venv\Scripts;%PATH%
+    >set PYTHONHOME=
+
+    See https://docs.python.org/3/library/venv.html for more details.
