@@ -18,13 +18,14 @@
 #                                                                              #
 ################################################################################
 
-from CAMTests import PathTestUtils
 import FreeCAD
 import Part
 import Path
 import Path.Base.SetupSheetOpPrototype as PathSetupSheetOpPrototype
 import Path.Main.Job as PathJob
 from Path.Op import Engrave
+
+from CAMTests import PathTestUtils
 
 Path.Log.setLevel(Path.Log.Level.INFO, Path.Log.thisModule())
 Path.Log.trackModule(Path.Log.thisModule())
@@ -43,7 +44,6 @@ class TestPathEngrave(PathTestUtils.PathTestBase):
         """Create Engrave operation"""
         op = Engrave.Create("Engrave")
 
-        op.Approximation = False
         op.Reverse = False
         op.SortingMode = "Manual"
         op.CutPattern = "Bidirectional"
