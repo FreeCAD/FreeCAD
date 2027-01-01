@@ -189,6 +189,12 @@ SetLibraryVersions()
 SetGlobalCompilerAndLinkerSettings()
 
 add_subdirectory(src)
+if(EMSCRIPTEN)
+    option(FREECAD_BUILD_WEB_DEMO "Build the experimental headless Three.js demonstrator" ON)
+    if(FREECAD_BUILD_WEB_DEMO)
+        add_subdirectory(contrib/wasm-demo)
+    endif()
+endif()
 add_subdirectory(data)
 
 BuildAndInstallDesignerPlugin()
