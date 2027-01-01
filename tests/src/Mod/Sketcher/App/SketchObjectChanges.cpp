@@ -8,6 +8,7 @@
 #include <App/Document.h>
 #include <App/Expression.h>
 #include <App/ObjectIdentifier.h>
+#include <Base/Precision.h>
 #include <Mod/Part/App/FeaturePartBox.h>
 #include <Mod/Sketcher/App/GeoEnum.h>
 #include <Mod/Sketcher/App/SketchObject.h>
@@ -522,6 +523,59 @@ TEST_F(SketchObjectTest, testTrimLineSegmentEnd)
     EXPECT_EQ(numberOfCoincidentConstraints, 1);
     EXPECT_TRUE(getObject()->noRecomputes);
     EXPECT_TRUE(solverUpdated);
+}
+
+namespace
+{
+void checkTrimLineAtFirstParameter(
+    SketchObject* sketch,
+    const Part::GeomCurve& cutter,
+    ConstraintType expectedType,
+    PointPos expectedPos
+)
+{
+    const auto cutPoint = getPointAtNormalizedParameter(cutter, 0.0);
+    const Base::Vector3d offset(10.0, 0.0, 0.0);
+    Part::GeomLineSegment line;
+    line.setPoints(cutPoint - offset, cutPoint + offset);
+    const int lineId = sketch->addGeometry(&line);
+    const int cutterId = sketch->addGeometry(&cutter);
+
+    ASSERT_EQ(sketch->trim(lineId, cutPoint + offset / 2.0), SketchSolveStatus::Success);
+    EXPECT_EQ(sketch->solve(), SketchSolveStatus::Success);
+
+    const auto& constraints = sketch->Constraints.getValues();
+    ASSERT_EQ(constraints.size(), 1U);
+    const auto* constraint = constraints.front();
+    EXPECT_EQ(constraint->Type, expectedType);
+    EXPECT_EQ(constraint->First, lineId);
+    EXPECT_EQ(constraint->FirstPos, PointPos::end);
+    EXPECT_EQ(constraint->Second, cutterId);
+    EXPECT_EQ(constraint->SecondPos, expectedPos);
+    const auto end = sketch->getPoint(lineId, PointPos::end);
+    EXPECT_TRUE(end.IsEqual(cutPoint, Base::Precision::Confusion()));
+}
+}  // namespace
+
+TEST_F(SketchObjectTest, testTrimLineAtCircleSeam)
+{
+    Part::GeomCircle circle;
+    setupCircle(circle);
+    checkTrimLineAtFirstParameter(getObject(), circle, PointOnObject, PointPos::none);
+}
+
+TEST_F(SketchObjectTest, testTrimLineAtEllipseSeam)
+{
+    Part::GeomEllipse ellipse;
+    setupEllipse(ellipse);
+    checkTrimLineAtFirstParameter(getObject(), ellipse, PointOnObject, PointPos::none);
+}
+
+TEST_F(SketchObjectTest, testTrimLineAtArcStart)
+{
+    Part::GeomArcOfCircle arc;
+    setupArcOfCircle(arc);
+    checkTrimLineAtFirstParameter(getObject(), arc, Coincident, PointPos::start);
 }
 
 TEST_F(SketchObjectTest, testTrimLineSegmentMid)
