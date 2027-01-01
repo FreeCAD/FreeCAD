@@ -2172,7 +2172,7 @@ class SpreadsheetCases(unittest.TestCase):
         """Regression test for issue #35412.
         Ensures that CSV fields containing the quote character are
         wrapped in quotes and that the internal quote characters
-        are escaped correctly. """
+        are escaped correctly."""
         sheet = self.doc.addObject("Spreadsheet::Sheet", "Spreadsheet")
         sheet.set("A1", 'say "hi"')
         self.doc.recompute()
