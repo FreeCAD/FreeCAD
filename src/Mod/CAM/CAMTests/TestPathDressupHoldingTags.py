@@ -166,3 +166,25 @@ class TestHoldingTagsFeed(PathTestUtils.PathTestBase):
         )
         obj = SimpleNamespace(Base=SimpleNamespace(Name="Base", Path=path))
         self.assertEqual(PathData(obj).feeds, [None, 1000, 300])
+
+    def test03(self):
+        """App-level Tags.Create replaces its base operation in Job.Operations without GUI."""
+        import Path.Op.Profile as PathProfile
+        from Path.Post.Processor import PostProcessorFactory
+
+        self.assertFalse(FreeCAD.GuiUp)
+        op1 = PathProfile.Create("ProfileFirst", parentJob=self.job)
+        op2 = PathProfile.Create("ProfileSecond", parentJob=self.job)
+        self.doc.recompute()
+
+        tags = Create(op1)
+        self.doc.recompute()
+
+        self.assertEqual(self.job.Operations.Group, [tags, op2])
+
+        post = PostProcessorFactory.get_post_processor(self.job, "test")
+        post.values["OUTPUT_COMMENTS"] = True
+        post.values["SHOW_OPERATION_LABELS"] = True
+        gcode = post.export()[0][1].splitlines()
+        self.assertIn(f"(Begin operation: {tags.Label})", gcode)
+        self.assertNotIn(f"(Begin operation: {op1.Label})", gcode)

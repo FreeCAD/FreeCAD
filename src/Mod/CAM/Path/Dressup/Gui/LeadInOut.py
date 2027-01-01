@@ -875,7 +875,8 @@ def Create(baseObject, name="DressupLeadInOut", mode=0):
     obj = App.ActiveDocument.addObject("Path::FeaturePython", name)
     dbo = ObjectDressup(obj, baseObject)
     job = PathUtils.findParentJob(baseObject)
-    job.Proxy.addOperation(obj, baseObject)
+    if job:
+        job.Proxy.addOperation(obj, baseObject, True)
     dbo.setup(obj)
     ViewProviderDressup(obj.ViewObject)
     App.ActiveDocument.commitTransaction()

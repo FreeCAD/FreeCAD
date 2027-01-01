@@ -321,7 +321,8 @@ def Create(base, name="DressupPlungeMilling", mode=0):
     obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
     ObjectDressup(obj, base)
     job = PathUtils.findParentJob(base)
-    job.Proxy.addOperation(obj, base)
+    if job:
+        job.Proxy.addOperation(obj, base, True)
     ViewProviderDressup(obj.ViewObject)
     FreeCAD.ActiveDocument.commitTransaction()
     obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
