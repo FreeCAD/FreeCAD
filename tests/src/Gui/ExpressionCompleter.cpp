@@ -52,6 +52,27 @@ private Q_SLOTS:
         QCOMPARE(completer->completionCount(), 0);
     }
 
+    void prefersRenamedLabelsForPartialObjectMatches()
+    {
+        auto sketch = doc->addObject("App::FeaturePython", "Sketch001");
+        Gui::ExpressionLineEdit edit(nullptr, /*noProperty=*/true);
+        edit.setDocumentObject(object);
+        auto completer = edit.getCompleter();
+        completer->setFuzzyObjectSearch(true);
+
+        completer->slotUpdate(QStringLiteral("Sketch"), 6);
+        QCOMPARE(completer->currentCompletion(), QStringLiteral("Sketch001"));
+
+        sketch->Label.setValue("Sketch_of_A");
+        completer->slotUpdate(QStringLiteral("Sketch"), 6);
+        QCOMPARE(completer->completionCount(), 1);
+        QCOMPARE(completer->currentCompletion(), QStringLiteral("<<Sketch_of_A>>"));
+
+        sketch->Label.setValue("Sketch001 renamed");
+        completer->slotUpdate(QStringLiteral("Sketch001"), 9);
+        QCOMPARE(completer->currentCompletion(), QStringLiteral("Sketch001"));
+    }
+
     void respectsPrefixMatching()
     {
         Gui::ExpressionLineEdit edit(nullptr, /*noProperty=*/true);

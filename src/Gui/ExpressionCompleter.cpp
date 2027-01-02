@@ -885,6 +885,13 @@ public:
                     useLabel = true;
                     matched = true;
                 }
+                else if (
+                    labelMatched && noProperty && candidate.searchText != lowercaseFilter
+                    && !candidate.completion.endsWith(u'#')
+                ) {
+                    // Show the matching tree label while keeping the higher name score.
+                    useLabel = true;
+                }
             }
             if (!matched) {
                 continue;
@@ -1035,7 +1042,7 @@ private:
         Candidate candidate;
         candidate.completion = prefix + name + separator;
         candidate.searchText = name.toLower();
-        // Name and label identify the same object. Keep one result, preferring the name on ties.
+        // Name and label identify the same object. Keep one result.
         if (!label.isEmpty() && label != name) {
             candidate.labelCompletion = prefix
                 + QString::fromUtf8(quote(label.toUtf8().constData()).c_str()) + separator;
