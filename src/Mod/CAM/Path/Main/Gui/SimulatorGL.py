@@ -30,9 +30,10 @@ import Part
 import Path
 import Path.Base.Util as PathUtil
 import Path.Dressup.Utils as PathDressup
-from Machine.models.machine import AxisRole
+from Machine.models.machine import AxisRole, RotationStrategy
 from Path.Base.Generator import rotation
 from Path.Post import Utils as PostUtils
+import Path.Main.Workplane as PathWorkplane
 from PathScripts import PathUtils
 import CAMSimulator
 
@@ -41,9 +42,13 @@ from FreeCAD import Vector, Placement, Rotation
 if FreeCAD.GuiUp:
     import FreeCADGui
     from PySide import QtGui, QtCore
-    from PySide.QtGui import QDialogButtonBox
 
 _filePath = os.path.dirname(os.path.abspath(__file__))
+
+# The simulation whose panel is open; kept, as nothing else keeps it.
+_open = None
+# FreeCAD's panels the simulation closed last put aside, put back a moment after it closed
+_closedAside = None
 
 
 def IsSame(x, y):
@@ -58,22 +63,201 @@ def RadiusAt(edge, p):
     return math.sqrt(x * x + y * y)
 
 
-class CAMSimTaskUi:
-    """Handles the simulator task panel"""
+class SimulatorPanel:
+    """The simulator's own panel, docked at the right: what to simulate and how finely. Once a
+    program is played it goes; the mouse at the right edge of the simulator's window brings it
+    back, until the mouse has left it and it has lost the focus. It goes with the simulator's
+    window."""
 
-    def __init__(self, parent):
-        # this will create a Qt widget from our ui file
+    # how FreeCAD's layout knows the panel
+    NAME = "CAM_SimulatorPanel"
+    # FreeCAD lays out its panels for the window now in front a moment after it changes
+    LAYOUT_MS = 300
+    # how close to the right edge of the simulator's window, in pixels, and how long, the mouse
+    # rests to bring the panel back: as long and as close as for FreeCAD's auto-hidden panels
+    VIEW_PREFS = "User parameter:BaseApp/Preferences/View"
+    # how often the mouse is looked at while the panel is away
+    HOVER_MS = 50
+    # how long the mouse is away from the panel brought back, out of focus, before it goes again
+    LEAVE_MS = 500
+
+    def __init__(self):
         self.form = FreeCADGui.PySideUic.loadUi(":/panels/TaskCAMSimulator.ui")
-        self.parent = parent
+        self.dock = QtGui.QDockWidget(self.form.windowTitle(), FreeCADGui.getMainWindow())
+        self.dock.setObjectName(self.NAME)
+        self.dock.setWidget(self.form)
+        # it comes and goes with the simulator's window, not from View > Panels
+        self.dock.toggleViewAction().setVisible(False)
+        # a dialog: Esc hides one
+        self.form.rejected.connect(self.form.show)
+        self.away = False  # gone once a program was played, until the mouse brings it back
+        self.peeking = False  # brought back by the mouse, while away
+        self.left = 0  # how many looks the mouse has been away from it, out of focus
+        self.resting = 0  # how many looks the mouse has been at the edge
+        self.view = None  # the simulator's window, whose right edge brings it back
+        self.hover = QtCore.QTimer()
+        self.hover.setInterval(self.HOVER_MS)
+        self.hover.timeout.connect(self._hovered)
 
-    def getStandardButtons(self, *_args):
-        """Task panel needs only Close button"""
-        return QDialogButtonBox.Close
+    def open(self):
+        """Dock the panel at the right"""
+        FreeCADGui.getMainWindow().addDockWidget(QtCore.Qt.RightDockWidgetArea, self.dock)
+        self.comeOut()
 
-    def reject(self):
-        """User Pressed the Close button"""
-        self.parent.cancel()
-        FreeCADGui.Control.closeDialog()
+    def autoHide(self, view):
+        """Put the panel away until the mouse comes to the right edge of view"""
+        self.view = view
+        self.away = True
+        self.peeking = False
+        self.resting = 0
+        self.dock.hide()
+        self.hover.start()
+
+    def comeOut(self):
+        """Show the panel docked, as it was opened"""
+        self.away = self.peeking = False
+        self.hover.stop()
+        self.dock.show()
+
+    def show(self, shown=True):
+        """Show the panel, unless it is away, or hide it while another window covers the
+        simulator's"""
+        self.peeking = False
+        self.dock.setVisible(shown and not self.away)
+        # while away, only the simulator's window in front brings it back
+        if self.away and shown:
+            self.hover.start()
+        elif self.away:
+            self.hover.stop()
+
+    def close(self):
+        """Take the panel out of FreeCAD's window"""
+        self.hover.stop()
+        self.dock.hide()
+        FreeCADGui.getMainWindow().removeDockWidget(self.dock)
+        self.dock.deleteLater()
+
+    def _hovered(self):
+        """Bring the panel back once the mouse is at the right edge of the simulator's window,
+        while that window is in front, and put it away again once the mouse has left it"""
+        if self.peeking:
+            self._goBack()
+            return
+        view = self.view
+        if view is None or view.visibleRegion().isEmpty():
+            return
+        if QtGui.QApplication.activeWindow() is not FreeCADGui.getMainWindow():
+            return
+        prefs = FreeCAD.ParamGet(self.VIEW_PREFS)
+        edge = prefs.GetInt("DockOverlayHintTriggerSize", 16)
+        at = view.mapFromGlobal(QtGui.QCursor.pos())
+        if 0 <= at.y() < view.height() and view.width() - edge <= at.x() < view.width():
+            self.resting += 1
+        else:
+            self.resting = 0
+        if self.resting * self.HOVER_MS >= prefs.GetInt("DockOverlayHintDelay", 200):
+            self.peeking = True
+            self.left = self.resting = 0
+            self.dock.show()
+
+    def _goBack(self):
+        """Put the panel away again once the mouse has been off it a moment and it has not the
+        focus, nor a list or a dialog of its open"""
+        app = QtGui.QApplication
+        focus = app.focusWidget()
+        held = (
+            self.dock.rect().contains(self.dock.mapFromGlobal(QtGui.QCursor.pos()))
+            or (focus is not None and self.dock.isAncestorOf(focus))
+            or app.activePopupWidget() is not None
+            or app.activeModalWidget() is not None
+        )
+        self.left = 0 if held else self.left + 1
+        if self.left * self.HOVER_MS >= self.LEAVE_MS:
+            self.peeking = False
+            self.dock.hide()
+
+
+class PanelsAside:
+    """FreeCAD's docked panels, hidden while the simulator's window shows and put back as they
+    were: at the right, where the simulator's own panel is, from the start; at the left too,
+    with those FreeCAD auto-hides, once a program is played."""
+
+    # FreeCAD's sides of auto-hidden panels
+    SIDES = ("OverlayLeft", "OverlayRight", "OverlayTop", "OverlayBottom")
+
+    def __init__(self):
+        self.hidden = []  # each widget hidden, whether it was in front of its tabs, and its size
+        self.sides = []  # the sides kept hidden, and whether each showed
+        self.keepHidden = _KeepHidden()
+        # FreeCAD keeps which panels show as it closes
+        FreeCADGui.getMainWindow().mainWindowClosed.connect(self.restore)
+
+    def hide(self, left=False):
+        """Hide the panels docked at the right, and at the left too, open ones behind another's
+        tab too, but not the simulator's own"""
+        window = FreeCADGui.getMainWindow()
+        sides = [QtCore.Qt.RightDockWidgetArea] + [QtCore.Qt.LeftDockWidgetArea] * left
+        hiding = []
+        for dock in window.findChildren(QtGui.QDockWidget):
+            if (
+                dock.toggleViewAction().isChecked()
+                and not dock.isFloating()
+                and window.dockWidgetArea(dock) in sides
+                and dock.objectName() != SimulatorPanel.NAME
+                and dock not in (hidden for hidden, _, _ in self.hidden)
+            ):
+                front = not dock.visibleRegion().isEmpty()
+                hiding.append((dock, front, dock.size()))
+        for dock, _, _ in hiding:
+            dock.hide()
+        self.hidden += hiding
+
+    def hideSides(self):
+        """Keep the auto-hidden panels' sides hidden while the simulator's window shows: hovering
+        at their side would bring them out over the readouts and the program's listing, and at
+        the right with the simulator's panel. Hidden as Qt widgets, not as
+        FreeCAD hides a side: shown again that way, FreeCAD draws the side as a docked panel while
+        it slides back in."""
+        window = FreeCADGui.getMainWindow()
+        for name in self.SIDES:
+            side = window.findChild(QtGui.QTabWidget, name)
+            if side is not None and side not in dict(self.sides):
+                self.sides.append((side, side.isVisible()))
+                side.installEventFilter(self.keepHidden)
+                side.hide()
+
+    def restore(self):
+        window = FreeCADGui.getMainWindow()
+        # at once, as they were; FreeCAD lays them out for the window now in front a moment later
+        for side, shown in self.sides:
+            side.removeEventFilter(self.keepHidden)
+            side.setVisible(shown)
+        self.sides = []
+        docks = []
+        for widget, front, size in self.hidden:
+            widget.show()
+            if isinstance(widget, QtGui.QDockWidget):
+                docks.append((widget, size))
+                if front:
+                    widget.raise_()
+        # the sizes they had, not what showing them one after the other makes
+        for side, length in (
+            (QtCore.Qt.Horizontal, QtCore.QSize.width),
+            (QtCore.Qt.Vertical, QtCore.QSize.height),
+        ):
+            window.resizeDocks(
+                [dock for dock, _ in docks], [length(size) for _, size in docks], side
+            )
+        self.hidden = []
+
+
+class _KeepHidden(QtCore.QObject if FreeCAD.GuiUp else object):
+    """Hides again a widget it filters that shows"""
+
+    def eventFilter(self, watched, event):
+        if event.type() == QtCore.QEvent.Show:
+            watched.hide()
+        return False
 
 
 def TablePose(machine, placement, current=None):
@@ -98,6 +282,23 @@ def TablePose(machine, placement, current=None):
             table = [ax for ax in chain if ax.role == AxisRole.TABLE_ROTARY]
             return rotation.compute_rotation_matrix(table, result.angles), result.angles
     return Rotation(axis, z), None
+
+
+def ProgramFrame(job, machine, placement, positions):
+    """Return placement, a work plane frame in the document, as the post writes paths in it
+    (Processor._expand_workplane_frames): measured from the Job's zero and, on a rotary machine,
+    turned by the rotary positions, but for a tilted plane the post declares (TWP), whose paths
+    it writes as they are."""
+    program = PathWorkplane.toProgram(job, placement)
+    if machine is None or not machine.has_rotary_axes:
+        return program
+    z = Vector(0, 0, 1)
+    tilted = not program.Rotation.multVec(z).isEqual(z, 1e-6)
+    if tilted and machine.kinematics.rotation_strategy == RotationStrategy.TWP:
+        return Placement()
+    chain = rotation.build_kinematic_chain(machine)
+    turn = rotation.compute_rotation_matrix(chain, positions) if positions else Rotation()
+    return Placement(Vector(), turn).multiply(program)
 
 
 def RotaryAxes(machine):
@@ -133,6 +334,19 @@ def LastRotaryPositions(op, axes):
     return positions
 
 
+def PostUnits(job, machine):
+    """The units the Job's program is posted in, "metric" or "imperial": the machine's output
+    units, else the post's own: a legacy post writes inches when its arguments say --inches. ""
+    for a Job with neither."""
+    if machine is not None:
+        from Machine.models.machine import OutputUnits
+
+        return "imperial" if machine.output.units == OutputUnits.IMPERIAL else "metric"
+    if not getattr(job, "PostProcessor", ""):
+        return ""
+    return "imperial" if "--inches" in (getattr(job, "PostProcessorArgs", "") or "") else "metric"
+
+
 def TSError(msg):
     """Display error message"""
     QtGui.QMessageBox.information(None, "Path Simulation", msg)
@@ -145,6 +359,8 @@ class CAMSimulation:
         self.quality = 10
         self.jobs = []
         self.taskForm = None
+        self.view = None  # what the simulator draws in, once it has a window
+        self.simulated = False  # a program was run
         self.millSim = None
         self.job = None
         self.activeOps = []
@@ -252,8 +468,22 @@ class CAMSimulation:
         return profile
 
     def Activate(self):
-        """Invoke the simulator task panel"""
-        self.taskForm = CAMSimTaskUi(self)
+        """Open the simulator's window, showing the Job's stock, with its panel"""
+        global _open
+        if _open is not None:
+            if _open.job.Document == FreeCAD.ActiveDocument:
+                _open.taskForm.comeOut()
+                for window in _open.windows.subWindowList():
+                    if window.isAncestorOf(_open.view):
+                        _open.windows.setActiveSubWindow(window)
+                return
+            _open.cancel()
+        # the panels a simulation just closed put back now, before this one hides them
+        if _closedAside is not None:
+            _closedAside.restore()
+        _open = self
+        self.taskForm = SimulatorPanel()
+        self.aside = PanelsAside()
         form = self.taskForm.form
         self.Connect(form.toolButtonPlay, self.SimPlay)
         form.sliderAccuracy.valueChanged.connect(self.onAccuracyBarChange)
@@ -268,10 +498,13 @@ class CAMSimulation:
         form.comboJobs.currentIndexChanged.connect(self.onJobChange)
         self.onJobChange()
         form.listOperations.itemChanged.connect(self.onOperationItemChange)
-        FreeCADGui.Control.showDialog(self.taskForm)
         self.millSim = CAMSimulator.PathSim()
         self.job = self.jobs[self.taskForm.form.comboJobs.currentIndex()]
-        # self.SetupSimulation()
+        self.windows = FreeCADGui.getMainWindow().findChild(QtGui.QMdiArea)
+        self.windows.subWindowActivated.connect(self._windowChanged)
+        self._showStock()
+        self.aside.hide()
+        self.taskForm.open()
 
     def _populateJobSelection(self, form):
         """Make Job selection combobox"""
@@ -341,6 +574,8 @@ class CAMSimulation:
             self.baseShape = Part.makeCompound([o.Shape for o in j.Model.OutList])
         else:
             self.baseShape = None
+        if self.millSim is not None and not self.simulated:
+            self._showStock()
 
     def onAccuracyBarChange(self):
         """Update simulation quality"""
@@ -371,8 +606,69 @@ class CAMSimulation:
                 break
         form.toolButtonPlay.setEnabled(playvalid)
 
+    def _simulatorView(self):
+        """Return the widget the simulator draws in, None when its window is not open"""
+        for widget in QtGui.QApplication.allWidgets():
+            try:
+                if widget.inherits("CAMSimulator::DlgCAMSimulator"):
+                    return widget
+            except RuntimeError:
+                pass  # being deleted
+        return None
+
+    def _closeWithView(self):
+        """Have the panel close with the simulator's window"""
+        view = self._simulatorView()
+        if view is not None and view is not self.view:
+            self.view = view
+            view.destroyed.connect(lambda: self._viewDestroyed(view))
+
+    def _viewDestroyed(self, view):
+        """Forget the simulator's window once it is deleted, and close the panel with it"""
+        if self.view is view:
+            self.view = None
+        if self.taskForm.view is view:
+            self.taskForm.view = None
+        QtCore.QTimer.singleShot(0, self._viewClosed)
+
+    def _windowChanged(self, window):
+        """Show the panel with the simulator's window only, not over another, and FreeCAD's panels
+        with the others"""
+        # None as FreeCAD's window loses or takes the focus; the simulator's window closing, its
+        # view may be gone already
+        if window is not None and self.view is not None:
+            simulator = window.isAncestorOf(self.view)
+            self.taskForm.show(simulator)
+            if simulator and self.simulated:
+                self.aside.hide(left=True)
+                self.aside.hideSides()
+            elif simulator:
+                self.aside.hide()
+            else:
+                self.aside.restore()
+
+    def _viewClosed(self):
+        # simulating another document's Job moves the simulator to a new window
+        if self._simulatorView() is None and _open is self:
+            self.cancel()
+
+    def _showStock(self):
+        """Show the Job's stock and model, before any program is run"""
+        self.millSim.ResetSimulation(FreeCADGui.getDocument(self.job.Document))
+        self.millSim.SetWorkZero(PathWorkplane.zeroPlacement(self.job))
+        self.millSim.BeginSimulation(self.job.Stock.Shape, self.quality)
+        if self.baseShape is not None:
+            self.millSim.SetBaseShape(self.baseShape, 1)
+        self._closeWithView()
+
     def SimPlay(self):
         """Activate the simulation"""
+        self.simulated = True
+        # the panels go first, so the view takes their room before it shows the progress
+        self.taskForm.autoHide(self.view)
+        QtGui.QApplication.processEvents(QtCore.QEventLoop.ExcludeUserInputEvents)
+        self.aside.hide(left=True)
+        self.aside.hideSides()
         self.SetupSimulation()
         self.millSim.ResetSimulation(FreeCADGui.getDocument(self.job.Document))
         machine = self.job.Proxy.getMachine()
@@ -388,25 +684,52 @@ class CAMSimulation:
                 for ax in axes
             ]
         )
+        # the machine's fastest feed and spindle speed, which the readouts' bars measure against
+        feeds = [ax.max_velocity for ax in machine.linear_axes.values()] if machine else []
+        rpms = [getattr(head, "max_rpm", 0) or 0 for head in getattr(machine, "toolheads", [])]
+        self.millSim.SetMachineRates(max(feeds, default=0) / 60.0, float(max(rpms, default=0)))
+        # lengths and feeds shown as the post writes them
+        self.postUnits = PostUnits(self.job, machine)
+        self.millSim.SetUnits(self.postUnits)
+        # the work coordinates are drawn at the Job's zero
+        self.millSim.SetWorkZero(PathWorkplane.zeroPlacement(self.job))
         positions = None
-        for op in self.activeOps:
-            self.millSim.BeginOperation(op.Label)
+        # each operation's tool, for the tool the program's next change takes
+        jobTools = [PathDressup.toolController(op).ToolNumber for op in self.activeOps]
+        for index, op in enumerate(self.activeOps):
             tc = PathDressup.toolController(op)
             tool = tc.Tool
             toolNumber = tc.ToolNumber
             # arcs in the profile become chords: finer at high quality, where the cut surface
             # is fine enough to show them
             toolProfile = self.GetToolProfile(tool, 0.25 if self.quality >= 9 else 0.5)
-            self.millSim.AddTool(toolProfile, toolNumber, tool.Diameter, 1)
+            # the tool the program's next change takes, 0 for none
+            nextTool = next((t for t in jobTools[index + 1 :] if t != toolNumber), 0)
+            self.millSim.BeginOperation(op.Label, nextTool)
+            self.millSim.AddTool(
+                toolProfile,
+                toolNumber,
+                tool.Diameter,
+                1,
+                name=tool.Label,
+                # a probe or a laser: its spindle does not turn, so a speed of 0 is no fault
+                spins=getattr(tc, "SpindleDir", "Forward") != "None",
+            )
             # The simulation runs at the programmed feeds. As in the cycle time estimate, a G0
             # without F moves at the tool controller's rapid rate (its feed if none is set) and a
             # feed move without F at its horizontal feed; a G0 or G1 with only F sets them.
+            # Not listed: the post writes none of these. The spindle is shown with the feed.
             hFeed = tc.HorizFeed.Value
             rapid = tc.HorizRapid.Value or hFeed
             if rapid > 0:
-                self.millSim.AddCommand(Path.Command("G0", {"F": rapid}))
+                self.millSim.AddCommand(Path.Command("G0", {"F": rapid}), False)
             if hFeed > 0:
-                self.millSim.AddCommand(Path.Command("G1", {"F": hFeed}))
+                self.millSim.AddCommand(Path.Command("G1", {"F": hFeed}), False)
+            if tc.SpindleDir == "None" or tc.SpindleSpeed <= 0:
+                self.millSim.AddCommand(Path.Command("M5"), False)
+            else:
+                spin = "M4" if tc.SpindleDir == "Reverse" else "M3"
+                self.millSim.AddCommand(Path.Command(spin, {"S": tc.SpindleSpeed}), False)
             # An operation's path is stored in its work plane's frame, the tool along the
             # frame's Z, and its Placement positions it. The simulator takes path and frame as
             # they are, so a tilted operation cuts with a tilted tool and its arcs stay arcs.
@@ -415,11 +738,20 @@ class CAMSimulation:
             pose, solved = TablePose(machine, frame, positions)
             positions = solved or positions
             angles = [float(solved[ax.name]) for ax in axes] if solved else []
-            self.millSim.SetFrame(frame, pose, indexRate, angles)
+            programFrame = ProgramFrame(self.job, machine, frame, solved)
+            self.millSim.SetFrame(frame, pose, indexRate, angles, programFrame)
             # the drill cycles' G98, G99 and G80 as the post writes them
             opCommands = PostUtils.cannedCycleTerminator(op.Path).Commands
-            for cmd in opCommands:
-                self.millSim.AddCommand(cmd)
+            # listed as the program writes them, from the Job's zero
+            if programFrame.isIdentity(1e-9):
+                for cmd in opCommands:
+                    self.millSim.AddCommand(cmd)
+            else:
+                written = PathUtil.applyPlacementToPath(
+                    programFrame, Path.Path(opCommands)
+                ).Commands
+                for cmd, line in zip(opCommands, written):
+                    self.millSim.AddCommand(cmd, True, line)
             # an operation that turns the rotaries itself leaves them where it ends; solve the
             # next operation's pose from there
             ended = LastRotaryPositions(op, axes)
@@ -428,9 +760,20 @@ class CAMSimulation:
         self.millSim.BeginSimulation(self.stock, self.quality)
         if self.baseShape is not None:
             self.millSim.SetBaseShape(self.baseShape, 1)
+        self._closeWithView()
+        # the simulator's window, should playing another document's Job have moved it
+        self.taskForm.view = self.view
 
     def cancel(self):
-        """Cancel the simulation"""
+        """Close the simulator's panel"""
+        global _open, _closedAside
+        if _open is self:
+            _open = None
+        self.windows.subWindowActivated.disconnect(self._windowChanged)
+        self.taskForm.close()
+        # once FreeCAD's layout is done with the panel, or at once by a simulation opened sooner
+        _closedAside = self.aside
+        QtCore.QTimer.singleShot(SimulatorPanel.LAYOUT_MS, self.aside.restore)
 
 
 class CommandCAMSimulate:

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round">
+    <path d="M1.5 28.5V3.5H7.5L13.5 15.5V3.5H19.5V28.5H13.5L7.5 16.5V28.5Z"/>
+    <path d="M24.5 5.5L31 16L24.5 26.5Z"/>
+  </g>
+</svg>

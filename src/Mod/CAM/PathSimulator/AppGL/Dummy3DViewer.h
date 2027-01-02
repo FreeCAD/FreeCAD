@@ -23,6 +23,10 @@
 
 #include "TopoShapeViewProvider.h"
 #include <Gui/View3DInventorViewer.h>
+#include <Inventor/SbLinear.h>
+#include <Inventor/actions/SoGLRenderAction.h>
+#include <Inventor/sensors/SoNodeSensor.h>
+#include <functional>
 
 namespace CAMSimulator
 {
@@ -39,6 +43,17 @@ public:
     void setBaseShape(const Part::TopoShape& shape);
     void setBaseVisible(bool b);
 
+    // FreeCAD's NaviCube: this viewer under the simulation handles its mouse events, and the
+    // simulation draws it with drawNaviCube() in its own GL context, which must be current
+    bool naviCubeShown() const;
+    void drawNaviCube();
+
+    // called when the camera, the scene or the NaviCube changes, so the simulation draws again
+    void setChangedCallback(std::function<void()> callback)
+    {
+        changed = std::move(callback);
+    }
+
 protected:
     void paintEvent(QPaintEvent* event) override;
 
@@ -46,8 +61,19 @@ public:
     bool discardPaintEvent_ = true;
 
 private:
+    static void sceneChanged(void* data, SoSensor* sensor);
+
+    // the render manager's scene, which holds the camera
+    SoNodeSensor sceneSensor;
+    std::function<void()> changed;
+
     TopoShapeViewProvider stockViewProvider;
     TopoShapeViewProvider baseViewProvider;
+
+    // wakes the simulation when the NaviCube changes (hovered, turned)
+    SoNodeSensor naviSensor;
+    // draws the NaviCube in the simulation's GL context
+    SoGLRenderAction naviAction {SbViewportRegion()};
 };
 
 }  // namespace CAMSimulator
