@@ -1371,15 +1371,20 @@ std::string Application::getExecutableName()
     return mConfig["ExeName"];
 }
 
-std::string Application::getNameWithVersion()
+std::string Application::getVersionString()
 {
-    auto appname = QCoreApplication::applicationName().toStdString();
     auto config = Application::Config();
     auto major = config["BuildVersionMajor"];
     auto minor = config["BuildVersionMinor"];
     auto point = config["BuildVersionPoint"];
     auto suffix = config["BuildVersionSuffix"];
-    return std::format("{} {}.{}.{}{}", appname, major, minor, point, suffix);
+    return std::format("{}.{}.{}{}", major, minor, point, suffix);
+}
+
+std::string Application::getNameWithVersion()
+{
+    auto appname = QCoreApplication::applicationName().toStdString();
+    return std::format("{} {}", appname, getVersionString());
 }
 
 bool Application::isDevelopmentVersion()
