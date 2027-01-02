@@ -48,7 +48,10 @@ def write_constraint(f, femobj, selwei_obj, ccxwriter):
 
     # floats read from ccx should use {:.13G}, see comment in writer module
 
-    f.write("*DLOAD\n")
+    if selwei_obj.EnableAmplitude:
+        f.write(f"*DLOAD, AMPLITUDE={selwei_obj.Name}\n")
+    else:
+        f.write("*DLOAD\n")
     f.write(
         # elset, GRAV, magnitude, direction x, dir y ,dir z
         "{},GRAV,{:.13G},{:.13G},{:.13G},{:.13G}\n".format(
