@@ -57,6 +57,7 @@ public:
     App::PropertyBoolList ReversedMaster;
     App::PropertyBoolList ReversedSlave;
     App::PropertyEnumeration SurfaceBehavior;
+	App::PropertyEnumeration DiscretizationMethod;
 
     // etc
     /* */
