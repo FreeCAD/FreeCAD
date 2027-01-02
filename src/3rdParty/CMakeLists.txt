@@ -26,6 +26,11 @@ if (BUILD_ASSEMBLY AND NOT FREECAD_USE_EXTERNAL_ONDSELSOLVER)
     endif()
     add_subdirectory(OndselSolver)
     SET_BIN_DIR(OndselSolver)
+    if(FREECAD_USE_PCH)
+        target_precompile_headers(OndselSolver PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/OndselSolverPreCompiled.h>"
+        )
+    endif()
 endif()
 
 if (BUILD_TRACY_FRAME_PROFILER)
