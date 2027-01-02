@@ -54,10 +54,12 @@ import Path.Main.Stock as PathStock
 import Path.Main.Workplane as PathWorkplane
 import Path.Op.Custom as PathCustom
 import Path.Op.Engrave as PathEngrave
+import Path.Op.FeatureExtension as PathFeatureExtension
 import Path.Op.Flute as PathFlute
 import Path.Op.MillFace as PathMillFace
 import Path.Op.MillFacing as PathMillFacing
 import Path.Op.Pocket as PathPocket
+import Path.Op.PocketShape as PathPocketShape
 import Path.Op.Probe as PathProbe
 import Path.Op.Profile as PathProfile
 import Path.Op.Util as PathOpUtil
@@ -509,6 +511,54 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
         for p in _cutPoints(PathUtils.getPathWithPlacement(op)):
             if Path.Geom.isRoughly(plane.inverse().multVec(p).z, 0.0):
                 self.assertRoughly(world.distToShape(Part.Vertex(p))[0], 0.0, 1e-6)
+
+    def test_extensionsAreBuiltInTheOperationsFrame(self):
+        """Extensions of a vertical step wall, with a work plane on it. The task panel builds them
+        while the operation is not generating and draws them under its Placement: they continue
+        the wall past its open edges, the upright ones included. The path reaches these edges."""
+        step = self.doc.addObject("Part::Feature", "Step")
+        step.Shape = Part.makeBox(100, 60, 40).cut(Part.makeBox(100, 30, 20, Vector(0, 0, 20)))
+        job = PathJob.Create("StepJob", [step], None)
+        model = job.Model.Group[0]
+
+        def name(kind, center):
+            shapes = getattr(model.Shape, kind + "s")
+            centers = [shape.CenterOfMass.isEqual(center, 1e-6) for shape in shapes]
+            return f"{kind}{centers.index(True) + 1}"
+
+        wall = name("Face", Vector(50, 30, 30))
+        top = name("Edge", Vector(50, 30, 40))
+        side = name("Edge", Vector(100, 30, 30))
+        plane = PathUtil.placementFromToolAxis(Vector(0, -1, 0), Vector(50, 30, 20))
+
+        op = PathPocketShape.Create("Pocket", parentJob=job)
+        op.Workplane = PathWorkplane.createWorkplane(job, placement=plane)
+        op.Base = [(model, [wall])]
+        op.setExpression("ExtensionLengthDefault", None)
+        op.ExtensionLengthDefault = 2.5
+        op.ExtensionFeature = [(model, [f"{wall}:{top}", f"{wall}:{side}"])]
+        self.doc.recompute()
+
+        expected = (
+            FreeCAD.BoundBox(0, 30, 40, 100, 30, 42.5),
+            FreeCAD.BoundBox(100, 30, 20, 102.5, 30, 40),
+        )
+        extensions = PathFeatureExtension.getExtensions(op)
+        self.assertEqual(len(extensions), len(expected))
+        for extension, box in zip(extensions, expected):
+            wire = extension.getWire()
+            self.assertIsNotNone(wire, extension.sub)
+            placed = wire.transformed(op.Placement.toMatrix()).BoundBox
+            for bound in ("XMin", "YMin", "ZMin", "XMax", "YMax", "ZMax"):
+                self.assertRoughly(getattr(placed, bound), getattr(box, bound), 1e-6)
+
+        # the panel stores the extensions it built
+        PathFeatureExtension.setExtensions(op, extensions)
+        self.assertEqual(op.ExtensionFeature, [(model, (f"{wall}:{top}", f"{wall}:{side}"))])
+
+        points = _cutPoints(PathUtils.getPathWithPlacement(op))
+        self.assertRoughly(max(p.x for p in points), 100, 0.01)
+        self.assertRoughly(max(p.z for p in points), 40, 0.01)
 
     def test_placingAPathOnAnUprightPlaneKeepsTheArcWords(self):
         upright = FreeCAD.Placement(Vector(5, 7, 3), FreeCAD.Rotation(Vector(0, 0, 1), 90))

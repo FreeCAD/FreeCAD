@@ -481,7 +481,13 @@ class TaskPanelExtensionPage(PathOpGui.TaskPanelPage):
         Path.Log.track(obj.Label, prop, self.blockUpdateData)
         # Path.Log.debug("updateData({})".format(prop))
 
-        if not self.blockUpdateData:
+        if prop == "Placement" and self.fieldsSet:
+            # The previews are in the operation's frame, which has moved
+            self._resetCachedExtensions()
+            if self.form.enableExtensions.isChecked():
+                self._enableExtensions()
+                self.showHideExtension()
+        elif not self.blockUpdateData:
             if self.fieldsSet:
                 if self.form.enableExtensions.isChecked():
                     if prop == "ExtensionLengthDefault":

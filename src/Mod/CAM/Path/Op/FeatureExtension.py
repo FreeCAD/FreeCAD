@@ -25,6 +25,7 @@ from PySide.QtCore import QT_TRANSLATE_NOOP
 import FreeCAD
 import Part
 import Path
+import Path.Base.Util as PathUtil
 import math
 
 # lazily loaded modules
@@ -224,6 +225,9 @@ class Extension(object):
         )
         self.op = op
         self.obj = obj
+        # Both the toolpath and the preview are placed by the operation's Placement: work in its
+        # frame. The panel needs this too, when the operation is not generating.
+        self.shape = obj.Shape.transformed(PathUtil.workplaneForOp(op).inverse().toMatrix())
         self.feature = feature
         self.sub = sub
         self.length = length
@@ -272,15 +276,15 @@ class Extension(object):
         return ["Edge%s" % nr for nr in self._getEdgeNumbers()]
 
     def _getEdges(self):
-        return [self.obj.Shape.getElement(sub) for sub in self._getEdgeNames()]
+        return [self.shape.getElement(sub) for sub in self._getEdgeNames()]
 
     def _getDirectedNormal(self, p0, normal):
         poffPlus = p0 + 0.01 * normal
         poffMinus = p0 - 0.01 * normal
-        if not self.obj.Shape.isInside(poffPlus, 0.005, True):
+        if not self.shape.isInside(poffPlus, 0.005, True):
             return normal
 
-        if not self.obj.Shape.isInside(poffMinus, 0.005, True):
+        if not self.shape.isInside(poffMinus, 0.005, True):
             return normal.negative()
 
         return None
@@ -326,7 +330,7 @@ class Extension(object):
             Path.Log.debug("no extension, length=%.2f, sub=%s" % (length, self.sub))
             return None
 
-        feature = self.obj.Shape.getElement(self.feature)
+        feature = self.shape.getElement(self.feature)
         edges = self._getEdges()
         sub = Part.Wire(Part.sortEdges(edges)[0])
 
@@ -443,7 +447,7 @@ class Extension(object):
 
         # Trim wire face using model
         extFace = Part.Face(extendedWire)
-        trimmedWire = extFace.cut(self.obj.Shape).Wires[0]
+        trimmedWire = extFace.cut(self.shape).Wires[0]
         return trimmedWire.copy()
 
     def _makeCircularExtFace(self, edge, extWire):
