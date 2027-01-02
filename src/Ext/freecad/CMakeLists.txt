@@ -41,6 +41,10 @@ endforeach()
 
 if (INSTALL_TO_SITEPACKAGES)
     SET(SITE_PACKAGE_DIR ${PYTHON_MAIN_DIR}/freecad)
+    message(STATUS
+        "The freecad Python package will be installed in ${SITE_PACKAGE_DIR}. "
+        "Use -DINSTALL_TO_SITEPACKAGES=OFF to install it under the install prefix instead."
+    )
 else ()
     SET(SITE_PACKAGE_DIR Ext/freecad)
 endif()
