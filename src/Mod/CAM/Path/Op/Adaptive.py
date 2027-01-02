@@ -439,10 +439,18 @@ def Execute(op, obj):
 
         path2d = convertTo2d(pathArray)
 
-        # Use the 2D outline of the stock as the stock
+        # Use the 2D outline of the stock as the stock: one outline for each of its solids, since
+        # the outline of several pieces apart, such as two soft jaws, is the outline of one only
         # FIXME: This does not account for holes in the middle of stock!
-        outer_wire = TechDraw.findShapeOutline(op.stock.Shape, 1, FreeCAD.Vector(0, 0, 1))
-        stockPaths = [[discretize(outer_wire)]]
+        up = FreeCAD.Vector(0, 0, 1)
+        outlines = [
+            Part.makeFace(TechDraw.findShapeOutline(piece, 1, up))
+            for piece in op.stock.Shape.Solids or [op.stock.Shape]
+        ]
+        # pieces that overlap are one outline: the stock is joined even-odd
+        if len(outlines) > 1:
+            outlines = outlines[0].fuse(outlines[1:]).removeSplitter().Faces
+        stockPaths = [[discretize(face.OuterWire)] for face in outlines]
 
         stockPath2d = convertTo2d(stockPaths)
 
