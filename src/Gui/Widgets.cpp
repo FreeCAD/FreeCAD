@@ -1025,13 +1025,13 @@ void StatefulLabel::setState(QString state)
             return;
         }
         // else the stylesheet sets our appearance: make sure it recalculates the appearance:
-        this->setStyleSheet(QString());
-        this->setStyle(qApp->style());
-        this->style()->unpolish(this);
-        this->style()->polish(this);
+        // A blank sheet, not an empty one, repolishes the label and lets it follow the application
+        // style. setStyle() would tie it to a base style that Qt deletes on a theme change
+        this->setStyleSheet(QStringLiteral(" "));
     }
     else {
-        if (styleSheet().isEmpty()) {
+        // The blank sheet above counts as empty
+        if (styleSheet().trimmed().isEmpty()) {
             this->setStyleSheet(_defaultStyle);
             _styleCache[state] = this->styleSheet();
         }
