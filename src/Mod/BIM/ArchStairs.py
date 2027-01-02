@@ -2451,6 +2451,10 @@ class _ViewProviderStairs(ArchComponent.ViewProviderComponent):
 
         import Arch_rc
 
+        if hasattr(self, "Object"):
+            if hasattr(self.Object, "CloneOf"):
+                if self.Object.CloneOf:
+                    return ":/icons/Arch_Stairs_Tree_Clone.svg"
         return ":/icons/Arch_Stairs_Tree.svg"
 
     def onChanged(self, vobj, prop):
