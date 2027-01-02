@@ -11,6 +11,37 @@ from PySide import QtWidgets
 
 
 class PySideUicTest(unittest.TestCase):
+    def test_large_combo_box_binding(self):
+        box = FreeCADGui.LargeComboBox()
+        for name, initial, value in (
+            ("searchable", True, False),
+            ("grid", False, True),
+            ("popupMaximumHeight", 400, 250),
+            ("gridFixedColumns", -1, 3),
+            ("gridRowCount", 10, 20),
+            ("popupScrollBar", False, True),
+        ):
+            with self.subTest(property=name):
+                self.assertEqual(getattr(box, name), initial)
+                setattr(box, name, value)
+                self.assertEqual(getattr(box, name), value)
+
+    def test_large_combo_box_widget_factory(self):
+        parent = QtWidgets.QWidget()
+        self.addCleanup(parent.deleteLater)
+        layout = QtWidgets.QVBoxLayout(parent)
+        box = FreeCADGui.UiLoader().createWidget("Gui::LargeComboBox", parent)
+        self.assertIsInstance(box, QtWidgets.QComboBox)
+        layout.addWidget(box)
+        box.addItems(["First", "Second"])
+        self.assertTrue(box.setProperty("grid", True))
+        self.assertTrue(box.setProperty("gridFixedColumns", 3))
+        self.assertTrue(box.property("grid"))
+        self.assertEqual(box.property("gridFixedColumns"), 3)
+        box.setCurrentIndex(1)
+        self.assertEqual(box.currentText(), "Second")
+        self.assertIs(box.parentWidget(), parent)
+
     @unittest.skipUnless(shutil.which("pyside6-uic"), "pyside6-uic is not available")
     def test_ui_file_loading(self):
         ui = """<?xml version="1.0" encoding="UTF-8"?>

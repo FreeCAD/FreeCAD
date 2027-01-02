@@ -306,6 +306,7 @@ generate_from_py(ViewProviderLink)
 generate_from_py(AxisOrigin)
 generate_from_py(Command)
 generate_from_py(EditableDatumLabel)
+generate_from_py(LargeComboBox)
 generate_from_py(Navigation/NavigationStyle)
 generate_module_from_py(
     FreeCADGui
@@ -340,6 +341,7 @@ SET(FreeCADGui_Pyi_SRCS
     AxisOrigin.pyi
     Command.pyi
     EditableDatumLabel.pyi
+    LargeComboBox.pyi
 )
 SOURCE_GROUP("Pyi" FILES ${FreeCADGui_Pyi_SRCS})
 
@@ -1141,6 +1143,10 @@ SET(Widget_CPP_SRCS
     ElideCheckBox.cpp
     FontScaledSVG.cpp
     SplitButton.cpp
+    LargeComboBox.cpp
+    LargeComboBoxPopup.cpp
+    LargeComboBoxGridModel.cpp
+    LargeComboBoxFilterModel.cpp
 )
 if(WIN32)
     SET(Widget_CPP_SRCS
@@ -1174,6 +1180,10 @@ SET(Widget_HPP_SRCS
     ElideCheckBox.h
     FontScaledSVG.h
     SplitButton.h
+    LargeComboBox.h
+    LargeComboBoxPopup.h
+    LargeComboBoxGridModel.h
+    LargeComboBoxFilterModel.h
 )
 SET(Widget_SRCS
     ${Widget_CPP_SRCS}
@@ -1331,6 +1341,7 @@ SET(FreeCADGui_CPP_SRCS
     StyleParameters/Parser.cpp
     StyleParameters/ParameterManager.cpp
     StyleParameters/Diagnostics.cpp
+    LargeComboBoxPyImp.cpp
     StyleParameters/ColorShading.cpp
 )
 SET(FreeCADGui_SRCS

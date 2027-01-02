@@ -81,6 +81,7 @@
 #include "DocumentPy.h"
 #include "DocumentRecovery.h"
 #include "EditableDatumLabelPy.h"
+#include "LargeComboBoxPy.h"
 #include "EditorView.h"
 #include "ExpressionBindingPy.h"
 #include "FileDialog.h"
@@ -618,6 +619,8 @@ Application::Application(bool GUIenabled)
         Base::Interpreter().addType(&EditableDatumLabelPy::Type,
                                     module,
                                     "EditableDatumLabel");
+
+        Base::Interpreter().addType(&LargeComboBoxPy::Type, module, "LargeComboBox");
 
         // insert Selection module
         static struct PyModuleDef SelectionModuleDef = {PyModuleDef_HEAD_INIT,

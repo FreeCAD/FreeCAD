@@ -378,7 +378,7 @@ extremely restrictive as only IFC objects can be added to the document.</string>
              </widget>
             </item>
             <item row="3" column="1">
-             <widget class="QComboBox" name="buildingUse">
+             <widget class="Gui::LargeComboBox" name="buildingUse">
               <property name="maximumSize">
                <size>
                 <width>16777215</width>
@@ -390,6 +390,12 @@ extremely restrictive as only IFC objects can be added to the document.</string>
               </property>
               <property name="minimumContentsLength">
                <number>0</number>
+              </property>
+              <property name="grid">
+               <bool>true</bool>
+              </property>
+              <property name="gridFixedColumns">
+               <number>5</number>
               </property>
              </widget>
             </item>
@@ -665,6 +671,11 @@ extremely restrictive as only IFC objects can be added to the document.</string>
    <class>Gui::ColorButton</class>
    <extends>QPushButton</extends>
    <header>Gui/Widgets.h</header>
+  </customwidget>
+  <customwidget>
+   <class>Gui::LargeComboBox</class>
+   <extends>QComboBox</extends>
+   <header>Gui/LargeComboBox.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

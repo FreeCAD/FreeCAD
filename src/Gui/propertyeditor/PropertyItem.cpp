@@ -40,6 +40,7 @@
 #include <QMenu>
 
 #include "PropertyItem.h"
+#include "Gui/LargeComboBox.h"
 #include "PropertyView.h"
 
 #include <App/Document.h>
@@ -856,7 +857,9 @@ QWidget* PropertyStringItem::createEditor(
 {
     auto le = new ExpLineEdit(parent);
     le->setFrame(static_cast<bool>(frameOption));
-    QObject::connect(le, &ExpLineEdit::textChanged, method);
+    if (method) {
+        QObject::connect(le, &ExpLineEdit::textChanged, method);
+    }
     if (isBound()) {
         le->bind(getPath());
         le->setAutoApply(autoApply());
@@ -1419,11 +1422,13 @@ QWidget* PropertyBoolItem::
     createEditor(QWidget* parent, const std::function<void()>& method, FrameOption /*frameOption*/) const
 {
     auto checkbox = new QCheckBox(parent);
+    if (method) {
 #if QT_VERSION < QT_VERSION_CHECK(6, 7, 0)
-    QObject::connect(checkbox, &QCheckBox::stateChanged, method);
+        QObject::connect(checkbox, &QCheckBox::stateChanged, method);
 #else
-    QObject::connect(checkbox, &QCheckBox::checkStateChanged, method);
+        QObject::connect(checkbox, &QCheckBox::checkStateChanged, method);
 #endif
+    }
 
     return checkbox;
 }
@@ -3218,7 +3223,16 @@ QWidget* PropertyEnumItem::createEditor(
     std::shared_ptr<EnumItems> enumItems = getEnumItems(commonModes);
 
     if (!enumItems) {
-        auto cb = new QComboBox(parent);
+        QComboBox* cb;
+        if (commonModes.size() > 10) {
+            auto* large = new LargeComboBox(parent);
+            large->setGrid(true);
+            large->setGridRowCount(20);
+            cb = large;
+        }
+        else {
+            cb = new QComboBox(parent);
+        }
         cb->setFrame(static_cast<bool>(frameOption));
         cb->addItems(commonModes);
         QObject::connect(cb, qOverload<int>(&QComboBox::activated), method);
