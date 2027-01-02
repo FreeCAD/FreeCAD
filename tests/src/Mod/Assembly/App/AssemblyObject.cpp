@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 #include <gtest/gtest.h>
+#include <array>
 #include <string>
 
 #include <FCConfig.h>
@@ -14,6 +15,7 @@
 #include <App/Part.h>
 #include <Base/Console.h>
 #include <Base/Interpreter.h>
+#include <Mod/Assembly/App/AssemblyLink.h>
 #include <Mod/Assembly/App/AssemblyObject.h>
 #include <Mod/Assembly/App/Groups.h>
 #include <src/App/InitApplication.h>
@@ -191,4 +193,52 @@ with tempfile.TemporaryDirectory() as directory:
         App.closeDocument(source.Name)
 )PY"));
     EXPECT_EQ(observer.mismatches, 0);
+}
+
+TEST_F(AssemblyObjectTest, visibilityRecomputesWithoutSolving)
+{
+    auto* assembly = getObject();
+    auto* doc = assembly->getDocument();
+    auto* part = assembly->addObject<App::Part>("Part");
+    auto* child = part->addObject<App::Part>("Child");
+    part->Placement.setReadOnly(true);
+    auto* source = doc->addObject<Assembly::AssemblyObject>("Source");
+    source->addObject<App::Part>("Component");
+    auto* instance = assembly->addObject<Assembly::AssemblyLink>("Instance");
+    instance->LinkedObject.setValue(source);
+    // The first pass creates the grounding joint and the local link.
+    doc->recompute();
+    doc->recompute();
+    ASSERT_EQ(doc->recompute(), 0);
+    ASSERT_EQ(instance->Group.getSize(), 1);
+
+    bool solved = false;
+    fastsignals::scoped_connection connection = assembly->signalSolverUpdate.connect([&]() {
+        solved = true;
+    });
+    const std::array<App::DocumentObject*, 3> components {
+        part,
+        child,
+        instance->Group.getValues().front()
+    };
+    for (auto* object : components) {
+        SCOPED_TRACE(object->getNameInDocument());
+        for (bool visible : {false, true}) {
+            object->Visibility.setValue(visible);
+            EXPECT_GT(doc->recompute(), 0);
+            ASSERT_FALSE(solved);
+        }
+    }
+
+    // An explicit recompute must take precedence over a pending visibility change.
+    part->Visibility.setValue(false);
+    assembly->touch();
+    doc->recompute();
+    EXPECT_TRUE(solved);
+
+    solved = false;
+    assembly->touch();
+    part->Visibility.setValue(true);
+    doc->recompute();
+    EXPECT_TRUE(solved);
 }

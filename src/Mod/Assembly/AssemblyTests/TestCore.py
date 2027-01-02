@@ -87,6 +87,72 @@ class AssemblyTestBase(unittest.TestCase):
 
 
 class TestCore(AssemblyTestBase):
+    def test_visibility_and_geometry_changes_still_solve(self):
+        anchor = self.assembly.newObject("Part::Box", "Anchor")
+        component = self.assembly.newObject("Part::Box", "Component")
+        component.Placement.Base = App.Vector(20, 0, 0)
+        self.doc.recompute()
+
+        ground = self.jointgroup.newObject("App::FeaturePython", "GroundedJoint")
+        JointObject.GroundedJoint(ground, anchor)
+        fixed = self.jointgroup.newObject("App::FeaturePython", "FixedJoint")
+        JointObject.Joint(fixed, 0)
+        fixed.Proxy.setJointConnectors(
+            fixed, [[anchor, ["Face6", "Vertex7"]], [component, ["Face6", "Vertex7"]]]
+        )
+        self.doc.recompute()
+        self.assertTrue(component.Placement.isSame(anchor.Placement, 1e-6))
+        self.assertEqual(self.doc.recompute(), 0)
+
+        for visible in (False, True):
+            with self.subTest(visible=visible):
+                component.Visibility = visible
+                component.Height = component.Height.Value + 1
+                self.doc.recompute()
+                self.assertAlmostEqual(
+                    component.Placement.Base.z, anchor.Height.Value - component.Height.Value
+                )
+
+    def test_component_visibility_updates_dependent_shape(self):
+        self.assembly.newObject("Part::Box", "Anchor")
+        component = self.assembly.newObject("Part::Box", "Component")
+        part = self.assembly.newObject("App::Part", "Nested")
+        child = part.newObject("Part::Box", "Child")
+        compound = self.doc.addObject("Part::Compound", "Result")
+        compound.Links = [self.assembly]
+        self.doc.recompute()
+        self.assertEqual(len(compound.Shape.Solids), 3)
+
+        for obj in (component, child):
+            with self.subTest(component=obj.Name):
+                obj.Visibility = False
+                self.doc.recompute()
+                self.assertEqual(len(compound.Shape.Solids), 2)
+                obj.Visibility = True
+                self.doc.recompute()
+                self.assertEqual(len(compound.Shape.Solids), 3)
+
+    def test_visibility_updates_dependent_shape_after_restore(self):
+        self.assembly.newObject("Part::Box", "Anchor")
+        self.assembly.newObject("Part::Box", "Component")
+        compound = self.doc.addObject("Part::Compound", "Result")
+        compound.Links = [self.assembly]
+        self.doc.recompute()
+        # A saved status can survive even though the property value is transient.
+        self.assembly.setPropertyStatus("_GroupTouched", "Output")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "restored_assembly.FCStd")
+            self.doc.saveCopy(path)
+            restored = App.openDocument(path)
+            try:
+                restored.recompute()
+                self.assertEqual(len(restored.Result.Shape.Solids), 2)
+                restored.Component.Visibility = False
+                restored.recompute()
+                self.assertEqual(len(restored.Result.Shape.Solids), 1)
+            finally:
+                App.closeDocument(restored.Name)
+
     def test_component_count_for_link_array(self):
         source = self.doc.addObject("Part::Box", "ArraySource")
         array = self.assembly.newObject("App::Link", "Array")
