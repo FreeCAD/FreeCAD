@@ -18,6 +18,8 @@
 #                                                                              #
 ################################################################################
 
+from bisect import bisect_left, bisect_right
+
 import FreeCAD
 import FreeCADGui
 import Part
@@ -160,15 +162,11 @@ class ObjectDressup:
         if hasattr(baseOp, "CollisionClearance"):
             collision_clearance = baseOp.CollisionClearance.Value
 
-        wires = Path.Geom.wiresForPath(obj.Base.Path)
-        boundaryWires = []
-        for wire in wires:
-            if obj.Side == "Inside":
-                boundaryWires.extend(wire.common(boundaryShapes).Wires)
-            else:
-                boundaryWires.extend(wire.cut(boundaryShapes).Wires)
+        runs = []
+        for wire in Path.Geom.wiresForPath(obj.Base.Path):
+            runs.extend(clipEdges(wire.Edges, boundaryShapes, obj.Side == "Inside"))
 
-        if not boundaryWires:
+        if not runs:
             Path.Log.warning(translate("CAM_DressupPathBoundary2", "No path with such boundary"))
 
         linkingArgs = {
@@ -184,37 +182,71 @@ class ObjectDressup:
         machinestate = PathMachineState.MachineState()
         commands = []
         first = True
-        for wire in boundaryWires:
-            # get clusters, because Edges order in Wire may changed while cutting
-            for cluster in Part.getSortedClusters(wire.Edges):
-                sortedEdges = Part.__sortEdges__(cluster)
-                p = sortedEdges[0].valueAt(sortedEdges[0].FirstParameter)
-                if first:
-                    first = False
-                    commands.append(Path.Command("G0", {"Z": clearanceHeight}))
-                    commands.append(Path.Command("G0", {"X": p.x, "Y": p.y}))
-                    commands.append(Path.Command("G0", {"Z": safeHeight}))
-                    if Path.Geom.isStrictlyLess(p.z, safeHeight):
-                        commands.append(Path.Command("G1", {"X": p.x, "Y": p.y, "Z": p.z}))
-                elif (p - machinestate.getPosition()).Length <= obj.RetractThreshold:
+        for edges in runs:
+            p = edges[0].valueAt(edges[0].FirstParameter)
+            if first:
+                first = False
+                commands.append(Path.Command("G0", {"Z": clearanceHeight}))
+                commands.append(Path.Command("G0", {"X": p.x, "Y": p.y}))
+                commands.append(Path.Command("G0", {"Z": safeHeight}))
+                if Path.Geom.isStrictlyLess(p.z, safeHeight):
                     commands.append(Path.Command("G1", {"X": p.x, "Y": p.y, "Z": p.z}))
-                else:
-                    linkingArgs["start_position"] = machinestate.getPosition()
-                    linkingArgs["target_position"] = FreeCAD.Vector(p.x, p.y, p.z)
-                    linkingMoves = linking.get_linking_moves(**linkingArgs)
-                    for cmd in linkingMoves:
-                        if Path.Geom.isStrictlyLess(cmd.z, safeHeight):
-                            cmd.Name = "G1"
-                    commands.extend(linkingMoves)
+            elif (p - machinestate.getPosition()).Length <= obj.RetractThreshold:
+                commands.append(Path.Command("G1", {"X": p.x, "Y": p.y, "Z": p.z}))
+            else:
+                linkingArgs["start_position"] = machinestate.getPosition()
+                linkingArgs["target_position"] = FreeCAD.Vector(p.x, p.y, p.z)
+                linkingMoves = linking.get_linking_moves(**linkingArgs)
+                for cmd in linkingMoves:
+                    if Path.Geom.isStrictlyLess(cmd.z, safeHeight):
+                        cmd.Name = "G1"
+                commands.extend(linkingMoves)
 
-                for edge in sortedEdges:
-                    cmds = Path.Geom.cmdsForEdge(edge)
-                    commands.extend(cmds)
-                    machinestate.addCommands(commands[-1])
+            for edge in edges:
+                commands.extend(Path.Geom.cmdsForEdge(edge))
+                machinestate.addCommands(commands[-1])
 
         commands.append(Path.Command("G0", {"Z": clearanceHeight}))
         FeedRate.setFeedRate(commands, baseOp.ToolController)
         obj.Path = Path.Path(commands)
+
+
+def clipEdges(edges, shapes, inside):
+    """Return the runs of connected pieces of edges kept by the solids of shapes, each piece in
+    its edge's order and direction, so the clipped path still cuts layer by layer."""
+    tol = Path.Geom.Tolerance
+    solids = [solid for shape in shapes for solid in shape.Solids]
+    # where the edges cross the boundary, sorted by X and by Y to find each edge's own quickly
+    points = [v.Point for v in Part.Compound(edges).section(solids).Vertexes]
+    byX, byY = sorted(points, key=lambda p: p.x), sorted(points, key=lambda p: p.y)
+    xs, ys = [p.x for p in byX], [p.y for p in byY]
+    runs, run = [], []
+    for edge in edges:
+        box = edge.BoundBox
+        box.enlarge(tol)
+        taken = [edge.valueAt(edge.FirstParameter), edge.valueAt(edge.LastParameter)]
+        params = [edge.FirstParameter, edge.LastParameter]
+        if box.XLength <= box.YLength:
+            near = byX[bisect_left(xs, box.XMin) : bisect_right(xs, box.XMax)]
+        else:
+            near = byY[bisect_left(ys, box.YMin) : bisect_right(ys, box.YMax)]
+        for p in near:
+            if box.isInside(p) and not any(Path.Geom.pointsCoincide(p, q) for q in taken):
+                dist, _, info = edge.distToShape(Part.Vertex(p))
+                if dist < tol and info[0][0] == "Edge":
+                    taken.append(p)
+                    params.append(info[0][2])
+        params.sort()
+        for u0, u1 in zip(params, params[1:]):
+            mid = edge.valueAt((u0 + u1) / 2)
+            if any(s.isInside(mid, tol, True) for s in solids) == inside:
+                run.append(edge if len(params) == 2 else Part.Edge(edge.Curve, u0, u1))
+            elif run:
+                runs.append(run)
+                run = []
+    if run:
+        runs.append(run)
+    return runs
 
 
 class ViewProviderDressup:
