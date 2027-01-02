@@ -1066,13 +1066,14 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
         self.itemActivated()
 
     def removeLocation(self):
-        deletedRows = []
-        selected = self.formLoc.baseList.selectedItems()
-        for item in selected:
-            row = self.formLoc.baseList.row(item)
-            if row not in deletedRows:
-                deletedRows.append(row)
-                self.formLoc.baseList.removeRow(row)
+        loc = self.formLoc.baseList
+        rows = sorted({loc.row(i) for i in loc.selectedItems()}, reverse=True)
+        for row in rows:
+            loc.removeRow(row)
+        self.updateLocations()
+
+    def clearLocations(self):
+        self.formLoc.baseList.setRowCount(0)
         self.updateLocations()
 
     def updateLocations(self):
@@ -1116,18 +1117,18 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
             self.updateLocations()
 
     def itemActivated(self):
-        if self.formLoc.baseList.selectedItems():
-            self.form.removeLocation.setEnabled(True)
-            self.form.editLocation.setEnabled(True)
-        else:
-            self.form.removeLocation.setEnabled(False)
-            self.form.editLocation.setEnabled(False)
+        edit = bool(self.formLoc.baseList.selectedItems())
+        self.form.removeLocation.setEnabled(edit)
+        self.form.editLocation.setEnabled(edit)
+        clear = bool(self.formLoc.baseList.rowCount())
+        self.form.clearLocations.setEnabled(clear)
 
     def registerSignalHandlers(self, obj):
         self.form.baseList.itemSelectionChanged.connect(self.itemActivated)
         self.formLoc.addLocation.clicked.connect(self.addLocation)
         self.formLoc.removeLocation.clicked.connect(self.removeLocation)
         self.formLoc.editLocation.clicked.connect(self.editLocation)
+        self.formLoc.clearLocations.clicked.connect(self.clearLocations)
 
     def pageUpdateData(self, obj, prop):
         if prop in ["Locations"]:
