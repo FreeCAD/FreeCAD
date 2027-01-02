@@ -110,9 +110,7 @@ def write_constraint(f, femobj, contact_obj, ccxwriter):
         )
     elif contact_obj.DiscretizationMethod == "Mortar":
         f.write(
-            "*CONTACT PAIR, INTERACTION=INT{}, TYPE=MORTAR{}\n".format(
-                contact_obj.Name, adjust
-            )
+            "*CONTACT PAIR, INTERACTION=INT{}, TYPE=MORTAR{}\n".format(contact_obj.Name, adjust)
         )
     else:
         return
