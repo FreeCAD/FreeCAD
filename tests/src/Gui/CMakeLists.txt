@@ -34,6 +34,7 @@ add_executable(Gui_tests_run
 
 # Qt tests
 setup_qt_test(ObjectSelection)
+setup_qt_test(NotificationAreaTest)
 setup_qt_test(TranslatorLocale)
 setup_qt_test(InputField)
 setup_qt_test(QuantitySpinBox)

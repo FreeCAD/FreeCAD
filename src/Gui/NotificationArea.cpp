@@ -29,6 +29,8 @@
 #include <QHeaderView>
 #include <QMenu>
 #include <QMessageBox>
+#include <QObject>
+#include <QPointer>
 #include <QStringList>
 #include <QTextDocument>
 #include <QThread>
@@ -325,7 +327,7 @@ void NotificationAreaObserver::sendLog(
    It holds all item specific data, including visualisation data and controls how
    the item should appear in the widget.
 */
-class NotificationItem: public QTreeWidgetItem
+class NotificationItem: public QObject, public QTreeWidgetItem
 {
 public:
     NotificationItem(Base::LogStyle notificationtype, QString notifiername, QString message)
@@ -1243,7 +1245,10 @@ void NotificationArea::showInNotificationArea()
                 if (!item->isShown()) {
                     QTimer::singleShot(
                         pImp->notificationExpirationTime,
-                        [this, item, repetitions = item->getRepetitions()]() {
+                        this,
+                        [this,
+                         item = QPointer<NotificationItem>(item),
+                         repetitions = item->getRepetitions()]() {
                             // guard to avoid modifying the notification
                             // start index while creating the tooltip
                             lock_guard<std::mutex> g(pImp->mutexNotification);
@@ -1258,7 +1263,7 @@ void NotificationArea::showInNotificationArea()
                                     if (item->isType(Base::LogStyle::Notification)) {
                                         // NOLINTNEXTLINE
                                         static_cast<NotificationsAction*>(pImp->notificationaction)
-                                            ->deleteItem(item);
+                                            ->deleteItem(item.data());
                                     }
                                 }
                             }
