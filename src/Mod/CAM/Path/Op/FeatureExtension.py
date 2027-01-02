@@ -47,6 +47,10 @@ else:
 
 translate = FreeCAD.Qt.translate
 
+# How many times the model's own tolerance above a face the model is looked at, to see what an
+# extension of the face would reach: far enough that the face itself is not in the way.
+LIFT_TOLERANCES = 10
+
 
 def endPoints(edgeOrWire):
     """endPoints(edgeOrWire) ... return the first and last point of the wire or the edge, assuming the argument is not a closed wire."""
@@ -313,7 +317,71 @@ class Extension(object):
         and sub element provided at class instantiation, as a closed wire.  If no closed wire
         is possible, a `None` value is returned."""
 
-        return self._getRegularWire()
+        self.extFaces = None
+        wire = self._getRegularWire()
+        if wire is None or isinstance(wire, (list, tuple)):
+            return wire
+        try:
+            # only what is left of it outside the model: an extension never cuts into the model
+            faces = self._outsideModel(self.getExtensionFaces(wire))
+        except Part.OCCError as e:
+            Path.Log.warning(f"Extension {self.sub} not trimmed to the model: {e}")
+            return wire
+        if not faces:
+            return None
+        self.extFaces = faces
+        return wire
+
+    def _outsideModel(self, faces):
+        """Return what of faces lies outside the model, just above them, and still joins the
+        feature: an extension stops at the first wall it meets, never going on past it on the
+        far side."""
+        lift = FreeCAD.Vector(0, 0, self._lift())
+        feature = self.obj.Shape.getElement(self.feature)
+        kept = []
+        for face in faces:
+            raised = face.copy()
+            raised.translate(lift)
+            left = raised.cut(self.obj.Shape)
+            left.translate(lift.negative())
+            kept.extend(
+                f
+                for f in left.Faces
+                if not Path.Geom.isRoughly(f.Area, 0.0)
+                and f.distToShape(feature)[0] <= Path.Geom.Tolerance
+            )
+        return kept
+
+    def _lift(self):
+        """How far above the face the model is looked at: clear of the model's own tolerance, so
+        the face and anything level with it are not in the way, but the walls are."""
+        return LIFT_TOLERANCES * max(self.obj.Shape.getTolerance(1), Path.Geom.Tolerance)
+
+    def _top(self):
+        """The height above which the model stands in the way of an extension of the face."""
+        feature = self.obj.Shape.getElement(self.feature)
+        return feature.optimalBoundingBox(False).ZMax + self._lift()
+
+    def _isOpen(self, edge):
+        """Whether the face can be extended past edge: no other face of the model rises from it,
+        as a wall or a fillet up to one does. Each face along the edge is cut across the middle
+        of the edge, where it leaves the edge going up or down."""
+        feature = self.obj.Shape.getElement(self.feature)
+        param = edge.FirstParameter + 0.5 * (edge.LastParameter - edge.FirstParameter)
+        middle = Part.Vertex(edge.valueAt(param))
+        across = Part.Plane(middle.Point, edge.tangentAt(param))
+        top, near = self._top(), self._lift()
+        for face in self.obj.Shape.ancestorsOfType(edge, Part.Face):
+            if face.isSame(feature):
+                continue
+            size = face.BoundBox.DiagonalLength
+            section = face.section(across.toShape(-size, size, -size, size))
+            if any(
+                e.distToShape(middle)[0] <= near and e.optimalBoundingBox(False).ZMax > top
+                for e in section.Edges
+            ):
+                return False
+        return True
 
     def _getRegularWire(self):
         """_getRegularWire()... Private method to retrieve the extension area, pertaining to the feature
@@ -328,16 +396,54 @@ class Extension(object):
 
         feature = self.obj.Shape.getElement(self.feature)
         edges = self._getEdges()
-        sub = Part.Wire(Part.sortEdges(edges)[0])
+        if len(edges) > 1 and not all(self._isOpen(e) for e in edges):
+            # Only the edges the tool can go past are extended. A wall's edge in among them
+            # would take the extension into the model, or curl it round the wall's end.
+            edges = [e for e in edges if self._isOpen(e)]
+            runs = [Part.Wire(run) for run in Part.sortEdges(edges)]
+            wires, faces = [], []
+            for run in runs:
+                self.extFaces = None
+                wire = self._extendEdges(feature, run, run.Edges, length)
+                if wire is not None:
+                    wires.append(wire)
+                    faces.extend(self.getExtensionFaces(wire))
+            if not wires:
+                return None
+            self.extFaces = faces
+            return wires[0]
+        return self._extendEdges(feature, Part.Wire(Part.sortEdges(edges)[0]), edges, length)
 
+    def _extendEdges(self, feature, sub, edges, length):
+        """Return the extension of edges, sorted into the wire sub, by length as a closed wire,
+        setting extFaces where a wire alone does not describe it; None if there is none."""
+        # Edges in one straight line, as an open side split where something meets it, extend as
+        # one: offsetting a straight wire finds no plane of its own and may tilt out of the face.
+        ends = endPoints(sub)
+        if (
+            len(edges) > 1
+            and len(sub.Edges) == len(edges)
+            and ends
+            and len(ends) == 2
+            and all(isinstance(e.Curve, Part.Line) for e in edges)
+            and all(
+                v.Point.distanceToLine(ends[0], ends[1] - ends[0]) <= Path.Geom.Tolerance
+                for v in sub.Vertexes
+            )
+        ):
+            edges = [Part.Edge(Part.LineSegment(ends[0], ends[1]))]
+            sub = Part.Wire(edges)
         if 1 == len(edges):
             Path.Log.debug("Extending single edge wire")
             edge = edges[0]
             if Part.Circle == type(edge.Curve):
                 Path.Log.debug("is Part.Circle")
                 circle = edge.Curve
-                # for a circle we have to figure out if it's a hole or a cylinder
-                p0 = edge.valueAt(edge.FirstParameter)
+                # For a circle we have to figure out if it's a hole or a cylinder. Look in the
+                # middle of the arc: an end of it is a corner, where either side may be the model.
+                p0 = edge.valueAt(
+                    edge.FirstParameter + 0.5 * (edge.LastParameter - edge.FirstParameter)
+                )
                 normal = (edge.Curve.Center - p0).normalize()
                 direction = self._getDirectedNormal(p0, normal)
                 if direction is None:

@@ -28,6 +28,8 @@ import Path.Main.Job as PathJob
 import Path.Tool.Controller as PathToolController
 import Constants as CAMConstants
 from CAMTests.PathTestUtils import PathTestBase
+from FreeCAD import Vector
+import Path.Op.FeatureExtension as FeatureExtension
 
 import math
 
@@ -937,3 +939,193 @@ def _addViewProvider(pocketOp):
         PathOpGui = PathPocketGui.PathOpGui
         cmdRes = PathPocketGui.Command.res
         pocketOp.ViewObject.Proxy = PathOpGui.ViewProvider(pocketOp.ViewObject, cmdRes)
+
+
+# Pocket extensions of a floor with walls round it and a side open, like a soft jaw's cavity.
+
+LENGTH = 5.0
+# just above the floor, where the tool cuts
+ABOVE = Vector(0, 0, 0.01)
+
+
+class TestPathFeatureExtension(PathTestBase):
+    """A block 100 along X, 20 across and 30 tall, with a cavity 5 deep cut in its top from its
+    face at Y 0: 60 long and 10 into it, its far corners rounded 5. The cavity's floor has its
+    side along the face open, the rest walls: two short sides, two arcs and the long far side."""
+
+    def setUp(self):
+        self.doc = FreeCAD.newDocument("TestPathFeatureExtension")
+        block = Part.makeBox(100, 20, 30)
+        # the cavity, its far corners rounded: two boxes and two cylinders
+        cavity = Part.makeBox(60, 15, 10, Vector(20, -10, 0)).fuse(
+            [
+                Part.makeBox(50, 5, 10, Vector(25, 5, 0)),
+                Part.makeCylinder(5, 10, Vector(25, 5, 0)),
+                Part.makeCylinder(5, 10, Vector(75, 5, 0)),
+            ]
+        )
+        cavity.translate(Vector(0, 0, 25))
+        self.model = self.doc.addObject("Part::Feature", "Jaw")
+        self.model.Shape = block.cut(cavity).removeSplitter()
+        self.doc.recompute()
+        self.floor = [
+            "Face%d" % (i + 1)
+            for i, f in enumerate(self.model.Shape.Faces)
+            if abs(f.BoundBox.ZMin - 25) < 1e-6 and abs(f.BoundBox.ZMax - 25) < 1e-6
+        ][0]
+
+    def tearDown(self):
+        FreeCAD.closeDocument(self.doc.Name)
+
+    def edges(self):
+        """The floor's edges as (name, edge)."""
+        face = self.model.Shape.getElement(self.floor)
+        return [
+            ("Edge%d" % (i + 1), e)
+            for i, e in enumerate(self.model.Shape.Edges)
+            if any(e.isSame(f) for f in face.Edges)
+        ]
+
+    def extension(self, sub, length=LENGTH):
+        ext = FeatureExtension.Extension(
+            None,
+            self.model,
+            self.floor,
+            sub,
+            FreeCAD.Units.Quantity(length, FreeCAD.Units.Length),
+            FeatureExtension.Extension.DirectionNormal,
+        )
+        wire = ext.getWire()
+        return ext.getExtensionFaces(wire) if wire is not None else []
+
+    def inModel(self, faces):
+        """How much of faces, just above the floor, is inside the model."""
+        area = 0.0
+        for face in faces:
+            raised = face.copy()
+            raised.translate(ABOVE)
+            area += raised.common(self.model.Shape).Area
+        return area
+
+    def isOpen(self, edge):
+        """The floor's open side: along the face at Y 0."""
+        return abs(edge.BoundBox.YMin) < 1e-6 and abs(edge.BoundBox.YMax) < 1e-6
+
+    def test00_only_the_open_side_extends(self):
+        """Each edge on its own: the open side extends out of the face, no wall extends at all,
+        arcs at either end alike."""
+        for name, edge in self.edges():
+            faces = self.extension(name)
+            if self.isOpen(edge):
+                self.assertRoughly(sum(f.Area for f in faces), 60 * LENGTH, 1e-6)
+                self.assertTrue(all(f.BoundBox.YMax < 1e-6 for f in faces))
+            else:
+                self.assertEqual(faces, [], "%s, a wall, extends" % name)
+
+    def test01_grouped_edges_never_cut_into_the_model(self):
+        """The edges grouped, as Extend corners groups them, or the whole outline: the extension
+        is the open side's, never in the model nor round a wall's end."""
+        names = [name for name, _ in self.edges()]
+        for group in (names, [n for n, e in self.edges() if e.Length < 50 or self.isOpen(e)]):
+            sub = "Wire(%s)" % ",".join(n[4:] for n in group)
+            faces = self.extension(sub)
+            self.assertTrue(faces, sub)
+            self.assertRoughly(self.inModel(faces), 0, 1e-6)
+            bb = faces[0].BoundBox
+            for f in faces[1:]:
+                bb.add(f.BoundBox)
+            self.assertLessEqual(bb.YMax, 1e-6, sub)
+            self.assertGreaterEqual(bb.XMin, 20 - LENGTH - 1e-6, sub)
+            self.assertLessEqual(bb.XMax, 80 + LENGTH + 1e-6, sub)
+
+    def test02_split_straight_side_stays_in_the_floor(self):
+        """An open side split into pieces in one line, here by ribs below it at its ends, extends
+        flat in the floor's plane and out of the face, as the side whole does. Offsetting the
+        pieces as one wire found no plane and tilted the extension down out of the floor."""
+        # where a soft jaw's cavity floor was split so in a Job, which tilted
+        y, z = 218.5439, 89.141
+        x0, x1, x2, x3 = 128.58267, 130.39641, 225.20357, 227.01731
+        jaw = Part.makeBox(115, 14, 35, Vector(120, y, 60)).cut(
+            Part.makeBox(x3 - x0, 8.823, 20, Vector(x0, y - 5, z))
+        )
+        jaw = jaw.removeSplitter().fuse(
+            [
+                Part.makeBox(x1 - x0, 3, z - 60, Vector(x0, y - 3, 60)),
+                Part.makeBox(x3 - x2, 3, z - 60, Vector(x2, y - 3, 60)),
+            ]
+        )
+        self.model.Shape = jaw
+        self.doc.recompute()
+        shape = self.model.Shape
+        self.floor = [
+            "Face%d" % (i + 1)
+            for i, f in enumerate(shape.Faces)
+            if abs(f.BoundBox.ZMin - z) < 1e-6
+            and abs(f.BoundBox.ZMax - z) < 1e-6
+            and f.BoundBox.YMax > y + 1
+        ][0]
+        side = [name for name, e in self.edges() if abs(e.BoundBox.YMax - y) < 1e-6]
+        self.assertEqual(len(side), 3)
+        faces = self.extension("Wire(%s)" % ",".join(n[4:] for n in side))
+        self.assertTrue(faces)
+        bb = faces[0].BoundBox
+        for f in faces[1:]:
+            bb.add(f.BoundBox)
+        self.assertRoughly(bb.ZMin, z, 1e-6)
+        self.assertRoughly(bb.ZMax, z, 1e-6)
+        self.assertRoughly(bb.YMin, y - LENGTH, 1e-6)
+        self.assertRoughly(bb.YMax, y, 1e-6)
+
+    def test03_extension_stops_at_the_first_wall(self):
+        """An extension longer than the gap in front of the open side, with a wall across it and
+        open ground past the wall, stops at the wall: nothing past it on the far side is kept."""
+        # a wall 10 out from the face, 5 thick, as wide as the block, as tall as the floor is high
+        wall = Part.makeBox(100, 5, 30, Vector(0, -15, 0))
+        self.model.Shape = self.model.Shape.fuse(wall)
+        self.doc.recompute()
+        self.floor = [
+            "Face%d" % (i + 1)
+            for i, f in enumerate(self.model.Shape.Faces)
+            if abs(f.BoundBox.ZMin - 25) < 1e-6
+            and abs(f.BoundBox.ZMax - 25) < 1e-6
+            and f.BoundBox.YMax > 1
+        ][0]
+        side = [name for name, e in self.edges() if self.isOpen(e)]
+        faces = self.extension(side[0], length=30)
+        self.assertTrue(faces)
+        for f in faces:
+            # between the face and the wall, nothing past the wall
+            self.assertGreaterEqual(f.BoundBox.YMin, -10 - 1e-6)
+
+    def test04_filleted_walls_are_walls(self):
+        """The cavity with fillets from its floor up its walls: the edge of a fillet is a wall's
+        edge, not an open side, though a fillet rises from the floor too gently to tell close to
+        the edge. Only the open side extends, and no further than the floor at its filleted ends."""
+        wallEdges = [
+            e
+            for e in self.model.Shape.Edges
+            if abs(e.BoundBox.ZMin - 25) < 1e-6
+            and abs(e.BoundBox.ZMax - 25) < 1e-6
+            and e.BoundBox.YMax > 1e-6
+        ]
+        self.model.Shape = self.model.Shape.makeFillet(2, wallEdges)
+        self.doc.recompute()
+        self.floor = [
+            "Face%d" % (i + 1)
+            for i, f in enumerate(self.model.Shape.Faces)
+            if abs(f.BoundBox.ZMin - 25) < 1e-6 and abs(f.BoundBox.ZMax - 25) < 1e-6
+        ][0]
+        floor = self.model.Shape.getElement(self.floor).BoundBox
+        for name, edge in self.edges():
+            faces = self.extension(name)
+            if self.isOpen(edge):
+                self.assertRoughly(sum(f.Area for f in faces), edge.Length * LENGTH, 1e-6)
+                bb = faces[0].BoundBox
+                self.assertRoughly(bb.XMin, floor.XMin, 1e-6)
+                self.assertRoughly(bb.XMax, floor.XMax, 1e-6)
+            else:
+                self.assertEqual(faces, [], "%s, a fillet, extends" % name)
+        sub = "Wire(%s)" % ",".join(n[4:] for n, _ in self.edges())
+        faces = self.extension(sub)
+        self.assertRoughly(self.inModel(faces), 0, 1e-6)
+        self.assertRoughly(sum(f.Area for f in faces), (floor.XMax - floor.XMin) * LENGTH, 1e-6)
