@@ -46,9 +46,16 @@ bool isRapidCommand(const std::string& name)
     return name == "G0" || name == "G00";
 }
 
+// Straight feed moves. G33 is a spindle-synchronized straight move (K is the lead,
+// not an arc centre), so it counts towards length like G1.
+bool isFeedLineCommand(const std::string& name)
+{
+    return name == "G1" || name == "G01" || name == "G33";
+}
+
 bool isLinearCommand(const std::string& name)
 {
-    return isRapidCommand(name) || name == "G1" || name == "G01";
+    return isRapidCommand(name) || isFeedLineCommand(name);
 }
 
 bool isArcCommand(const std::string& name)
