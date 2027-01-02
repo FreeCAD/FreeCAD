@@ -15,11 +15,8 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_4">
-     <property name="topMargin">
-      <number>0</number>
-     </property>
-     <item>
+    <layout class="QGridLayout" name="gridLayoutSliders">
+     <item row="0" column="0">
       <widget class="QLabel" name="label_4">
        <property name="minimumSize">
         <size>
@@ -32,7 +29,7 @@
        </property>
       </widget>
      </item>
-     <item>
+     <item row="0" column="1">
       <widget class="QSlider" name="sliderAccuracy">
        <property name="minimum">
         <number>1</number>
@@ -51,18 +48,63 @@
        </property>
       </widget>
      </item>
-     <item>
+     <item row="0" column="2">
       <widget class="QLabel" name="labelAccuracy">
+       <property name="minimumSize">
+        <size>
+         <width>90</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string notr="true">%</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="labelDetailName">
        <property name="minimumSize">
         <size>
          <width>50</width>
          <height>0</height>
         </size>
        </property>
-       <property name="maximumSize">
+       <property name="text">
+        <string>Near model</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QSlider" name="sliderDetail">
+       <property name="toolTip">
+        <string>How close the stock's rays come near the model's finished surfaces, where its edges and curves show: Off, 0.8 mm, 0.6 mm, 0.4 mm, or Auto. Never finer than 4 mm divided by Accuracy, so it cannot slow the simulator past that. Elsewhere the rays are spaced by the stock's size. Finer shows the model's edges cleaner but cuts slower on large stock.</string>
+       </property>
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>4</number>
+       </property>
+       <property name="pageStep">
+        <number>1</number>
+       </property>
+       <property name="value">
+        <number>4</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="tickPosition">
+        <enum>QSlider::TicksBelow</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QLabel" name="labelDetail">
+       <property name="minimumSize">
         <size>
-         <width>40</width>
-         <height>16777215</height>
+         <width>90</width>
+         <height>0</height>
         </size>
        </property>
        <property name="text">

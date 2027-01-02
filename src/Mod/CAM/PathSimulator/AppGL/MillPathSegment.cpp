@@ -22,6 +22,7 @@
 #include "MillPathSegment.h"
 
 #include "GlUtils.h"
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <numbers>
@@ -29,8 +30,8 @@
 constexpr auto pi = std::numbers::pi_v<float>;
 
 #define N_MILL_SLICES 8
-#define MAX_SEG_DEG (pi / 2.0f)   // 90 deg
-#define MIN_SEG_DEG (pi / 90.0f)  // 2 deg
+#define MAX_SEG_DEG (pi / 4.0f)    // 45 deg
+#define MIN_SEG_DEG (pi / 180.0f)  // 1 deg
 #define SWEEP_ARC_PAD 1.05f
 #define PX 0
 #define PY 1
@@ -52,8 +53,27 @@ bool IsArcMotion(const MillMotion& m)
     return fabs(m.i) > EPSILON || fabs(m.j) > EPSILON;
 }
 
+namespace
+{
+
+// an arc's pieces are at most this share of the tool's radius long at its outer edge
+constexpr float TrailShare = 0.5f;
+
+// the tool's largest radius and the height range of its outline, which includes the tip (0)
+void ProfileReach(const EndMill& tool, float& maxR, float& zMin, float& zMax)
+{
+    maxR = zMin = zMax = 0;
+    const std::vector<float>& prof = tool.profilePoints;
+    for (size_t i = 0; i + 1 < prof.size(); i += 2) {
+        maxR = std::max(maxR, std::fabs(prof[i]));
+        zMin = std::min(zMin, prof[i + 1]);
+        zMax = std::max(zMax, prof[i + 1]);
+    }
+}
+
+}  // namespace
+
 float MillPathSegment::mResolution = 1;
-float MillPathSegment::mSmallRadStep = (pi / 8);
 
 MillPathSegment::MillPathSegment(
     const EndMill& _endmill,
@@ -79,13 +99,13 @@ MillPathSegment::MillPathSegment(
         mRadius = sqrtf(to.j * to.j + to.i * to.i);
         mSmallRad = mRadius <= endmill->radius;
 
-        if (mSmallRad) {
-            mStepAngRad = mSmallRadStep;
-        }
-        else {
-            mStepAngRad = asinf(mResolution / mRadius);
-            mStepAngRad = std::max(std::fmin(mStepAngRad, MAX_SEG_DEG), MIN_SEG_DEG);
-        }
+        // Pieces whose chords stay within cutTolerance of the arc: of the path for a tight arc, of
+        // the tool's outer edge for a wide one. At most half the tool's radius long, so while
+        // playing the tool hides the piece still to cut.
+        const float reach = mSmallRad ? mRadius : mRadius + endmill->radius;
+        const float ratio = std::min(endmill->cutTolerance / std::max(reach, EPSILON), 1.f);
+        const float hidden = TrailShare * endmill->radius / std::max(reach, EPSILON);
+        mStepAngRad = std::clamp(std::min(2.f * acosf(1.f - ratio), hidden), MIN_SEG_DEG, MAX_SEG_DEG);
 
         MotionPosToVec(mCenter, from);
         mCenter[PX] += to.i;
@@ -183,9 +203,10 @@ void MillPathSegment::AppendPathPoints(std::vector<MillPathPosition>& pointsBuff
     }
 }
 
-void MillPathSegment::render(int step)
+void MillPathSegment::render(int step, int from, bool closed)
 {
     mStepNumber = step;
+    const Shape& path = closed ? endmill->closedPathShape : endmill->pathShape;
     mat4x4 mat, mat2, rmat;
     mat4x4_dup(mat, mFrame);
     mat4x4_dup(rmat, mFrameRot);
@@ -215,7 +236,7 @@ void MillPathSegment::render(int step)
             shear[0][2] = dz / len;
             mat4x4_mul(mat2, mat, shear);
             mat4x4_scale_aniso(mat2, mat2, len, 1, 1);
-            endmill->pathShape.Render(mat2, rmat);
+            path.Render(mat2, rmat);
             mat4x4_translate_in_place(mat, len, 0, dz);
             endmill->halfToolShape.Render(mat, rmat);
         }
@@ -240,8 +261,8 @@ void MillPathSegment::render(int step)
     }
     else {
         if (mMotionType == MTVertical) {
-            // the tool at the lowest point of its travel so far
-            const int lowest = mStepLength[PZ] > 0 ? 0 : step;
+            // the tool at the lowest point of its travel from step `from` to this step
+            const int lowest = mStepLength[PZ] > 0 ? from : step;
             mat4x4_translate_in_place(
                 mat,
                 mStartPos[PX],
@@ -251,19 +272,20 @@ void MillPathSegment::render(int step)
             endmill->toolShape.Render(mat, rmat);
         }
         else {
-            // The end tool goes where the tool has got to, at the depth reached so far: placing it
-            // at the move's final depth cut too deep at the end of a ramp.
-            float renderDist = step * mStepDistance;
+            // Sweep from step `from` to this step. The end tool goes where the tool has got to,
+            // at the depth reached so far, not the move's final depth.
+            float renderDist = (step - from) * mStepDistance;
             mat4x4_translate_in_place_v(mat, mStartPos);
             mat4x4_rotate_Z(mat, mat, mXYAngle);
             mat4x4_rotate_Z(rmat, rmat, mXYAngle);
+            mat4x4_translate_in_place(mat, from * mStepDistance, 0, from * mStepLength[PZ]);
             mat4x4_dup(mat2, mat);
             if (mDiff[PZ] != 0.0) {
                 mat4x4_mul(mat2, mat2, mShearMat);
             }
             mat4x4_scale_aniso(mat2, mat2, renderDist, 1, 1);
-            endmill->pathShape.Render(mat2, rmat);
-            mat4x4_translate_in_place(mat, renderDist, 0, step * mStepLength[PZ]);
+            path.Render(mat2, rmat);
+            mat4x4_translate_in_place(mat, renderDist, 0, (step - from) * mStepLength[PZ]);
             endmill->halfToolShape.Render(mat, rmat);
         }
     }
@@ -271,27 +293,144 @@ void MillPathSegment::render(int step)
 
 void MillPathSegment::GetHeadPosition(vec3 headPos)
 {
+    GetProgramPosition(mStepNumber, mHeadPos);
+    FramePosToWorld(headPos, mFrame, mHeadPos[PX], mHeadPos[PY], mHeadPos[PZ]);
+}
+
+void MillPathSegment::GetProgramPosition(float step, vec3 pos) const
+{
     if (mMotionType == MTCurved) {
-        float angRad = mStartAngRad - mStepNumber * mStepAngRad;
-        vec3_set(
-            mHeadPos,
-            -mRadius * sinf(angRad),
-            mRadius * cosf(angRad),
-            mDiff[PZ] * mStepNumber / numSimSteps
-        );
-        vec3_add(mHeadPos, mHeadPos, mCenter);
+        float angRad = mStartAngRad - step * mStepAngRad;
+        vec3_set(pos, -mRadius * sinf(angRad), mRadius * cosf(angRad), mDiff[PZ] * step / numSimSteps);
+        vec3_add(pos, pos, mCenter);
     }
     else {
-        vec3_dup(mHeadPos, mStepLength);
-        vec3_scale(mHeadPos, mHeadPos, (float)mStepNumber);
-        vec3_add(mHeadPos, mHeadPos, mStartPos);
+        vec3 along;
+        vec3_scale(along, mStepLength, step);
+        vec3_add(pos, along, mStartPos);
     }
-    FramePosToWorld(headPos, mFrame, mHeadPos[PX], mHeadPos[PY], mHeadPos[PZ]);
 }
 
 void MillPathSegment::GetToolRotation(mat4x4 rot) const
 {
     mat4x4_dup(rot, mFrameRot);
+}
+
+int MillPathSegment::AlongAxis() const
+{
+    if (continuous) {
+        return -1;
+    }
+    // the tool's axis is the turned Z; tilted less than about 0.03 degrees counts as along
+    constexpr float alongCos = 0.9999999f;
+    for (int c = 0; c < 3; c++) {
+        if (std::fabs(mFrameRot[2][c]) > alongCos) {
+            return c;
+        }
+    }
+    return -1;
+}
+
+void MillPathSegment::BoundingBox(vec3 lo, vec3 hi) const
+{
+    // World box of the tool's sweep: the path's box in the segment frame, widened by the tool
+    // profile, then taken through the frame.
+    float maxR, zMin, zMax;
+    ProfileReach(*endmill, maxR, zMin, zMax);
+    vec3 pLo, pHi;
+    for (int c = 0; c < 3; c++) {
+        pLo[c] = std::min(mStartPos[c], mStartPos[c] + mDiff[c]);
+        pHi[c] = std::max(mStartPos[c], mStartPos[c] + mDiff[c]);
+    }
+    if (mMotionType == MTCurved) {
+        // use the whole circle, for simplicity
+        for (int c = 0; c < 2; c++) {
+            pLo[c] = std::min(pLo[c], mCenter[c] - mRadius);
+            pHi[c] = std::max(pHi[c], mCenter[c] + mRadius);
+        }
+    }
+    const float boxLo[3] = {pLo[0] - maxR, pLo[1] - maxR, pLo[2] + zMin};
+    const float boxHi[3] = {pHi[0] + maxR, pHi[1] + maxR, pHi[2] + zMax};
+    MovedBox(mFrame, boxLo, boxHi, lo, hi);
+}
+
+void MillPathSegment::SweptBox(float t0, float t1, float zPad, vec3 lo, vec3 hi, float height) const
+{
+    // the tool's reach about its tip, or that of the tool up to height
+    float maxR, zMin, zMax;
+    ProfileReach(*endmill, maxR, zMin, zMax);
+    if (height > 0) {
+        maxR = std::min(maxR, 0.5f * endmill->WidthAt(height));
+        zMax = std::min(zMax, zMin + height);
+    }
+    // the tip at fraction t of the way along the segment, in the segment's frame
+    auto tipAt = [this](float t, vec3 at) {
+        if (mMotionType == MTCurved) {
+            const float angle = mStartAngRad - t * mArcDir * mSweepAng;
+            vec3_set(
+                at,
+                mCenter[PX] - sinf(angle) * mRadius,
+                mCenter[PY] + cosf(angle) * mRadius,
+                mStartPos[PZ] + t * mDiff[PZ]
+            );
+            return;
+        }
+        for (int c = 0; c < 3; c++) {
+            at[c] = mStartPos[c] + t * mDiff[c];
+        }
+    };
+    vec3 from;
+    vec3 to;
+    tipAt(t0, from);
+    tipAt(t1, to);
+    // an arc's piece bulges out of the box of its ends by at most its length
+    const float bulge = mMotionType == MTCurved ? mRadius * mSweepAng * (t1 - t0) : 0.f;
+    const float boxLo[3] = {
+        std::min(from[PX], to[PX]) - maxR - bulge,
+        std::min(from[PY], to[PY]) - maxR - bulge,
+        std::min(from[PZ], to[PZ]) + zMin - zPad
+    };
+    const float boxHi[3] = {
+        std::max(from[PX], to[PX]) + maxR + bulge,
+        std::max(from[PY], to[PY]) + maxR + bulge,
+        std::max(from[PZ], to[PZ]) + zMax + zPad
+    };
+    MovedBox(mFrame, boxLo, boxHi, lo, hi);
+}
+
+void MillPathSegment::StepBox(int fromStep, int toStep, vec3 lo, vec3 hi) const
+{
+    // The steps as fractions of the way along. A wide arc's pieces turn SWEEP_ARC_PAD steps'
+    // worth, so their heights are padded by a step's rise.
+    float t0 = 0;
+    float t1 = 1;
+    float zPad = 0;
+    if (mMotionType == MTCurved) {
+        const int pieces = std::max(1, numSimSteps);
+        t0 = (float)fromStep / (float)pieces;
+        t1 = ((float)toStep + (mSmallRad ? 0.f : SWEEP_ARC_PAD - 1.f)) / (float)pieces;
+        zPad = std::fabs(mDiff[PZ]) / (float)pieces;
+    }
+    else if (numSimSteps > 0) {
+        t0 = (float)fromStep / (float)numSimSteps;
+        t1 = (float)toStep / (float)numSimSteps;
+    }
+    SweptBox(std::clamp(t0, 0.f, 1.f), std::clamp(t1, 0.f, 1.f), zPad, lo, hi);
+}
+
+void MillPathSegment::ForEachSweptBox(
+    float pieceLength,
+    float height,
+    const std::function<void(const vec3, const vec3)>& fn
+) const
+{
+    const int pieces = std::max(1, (int)std::ceil(Length() / std::max(pieceLength, EPSILON)));
+    for (int k = 1; k <= pieces; k++) {
+        vec3 lo;
+        vec3 hi;
+        SweptBox((float)(k - 1) / (float)pieces, (float)k / (float)pieces, 0.f, lo, hi, height);
+        fn(lo, hi);
+    }
 }
 
 float MillPathSegment::Length() const
@@ -302,58 +441,6 @@ float MillPathSegment::Length() const
         return sqrtf(arc * arc + mDiff[PZ] * mDiff[PZ]);
     }
     return mXYZDistance;
-}
-
-void MillPathSegment::StepBox(int fromStep, int toStep, vec3 lo, vec3 hi) const
-{
-    // The tip's places over the steps widened by the tool's profile, in the segment's frame. An
-    // arc's pieces turn SWEEP_ARC_PAD steps' worth and bow out past their ends, so a step's
-    // length pads them.
-    float reach = 0;
-    float zLo = std::numeric_limits<float>::max();
-    float zHi = -zLo;
-    const std::vector<float>& profile = endmill->profilePoints;
-    for (size_t i = 0; i + 1 < profile.size(); i += 2) {
-        reach = std::max(reach, std::fabs(profile[i]));
-        zLo = std::min(zLo, profile[i + 1]);
-        zHi = std::max(zHi, profile[i + 1]);
-    }
-    const bool arc = mMotionType == MTCurved;
-    const float pad = arc ? std::fabs(mStepAngRad) * mRadius : 0.f;
-    float boxLo[3];
-    float boxHi[3];
-    for (int c = 0; c < 3; c++) {
-        boxLo[c] = std::numeric_limits<float>::max();
-        boxHi[c] = -std::numeric_limits<float>::max();
-    }
-    const int first = std::clamp(fromStep, 0, numSimSteps);
-    const int last = std::clamp(toStep, first, numSimSteps);
-    // a straight move's ends hold its whole sweep
-    const int stride = arc ? 1 : std::max(1, last - first);
-    for (int k = first; k <= last; k += stride) {
-        vec3 at;
-        if (arc) {
-            const float angle = mStartAngRad - k * mStepAngRad;
-            vec3_set(
-                at,
-                mCenter[PX] - sinf(angle) * mRadius,
-                mCenter[PY] + cosf(angle) * mRadius,
-                mCenter[PZ] + mDiff[PZ] * k / numSimSteps
-            );
-        }
-        else {
-            for (int c = 0; c < 3; c++) {
-                at[c] = mStartPos[c] + k * mStepLength[c];
-            }
-        }
-        for (int c = 0; c < 2; c++) {
-            boxLo[c] = std::min(boxLo[c], at[c] - reach - pad);
-            boxHi[c] = std::max(boxHi[c], at[c] + reach + pad);
-        }
-        boxLo[PZ] = std::min(boxLo[PZ], at[PZ] + zLo);
-        boxHi[PZ] = std::max(boxHi[PZ], at[PZ] + zHi);
-    }
-    MovedBox(mFrame, boxLo, boxHi, lo, hi);
 }
 
 void MillPathSegment::SetMinSimSteps(int steps)
@@ -374,15 +461,6 @@ float MillPathSegment::SetQuality(float quality, float maxStockDimension)
     }
     if (mResolution < 0.5) {
         mResolution = 0.5;
-    }
-    // Tight arcs are cut by sweeping the tool along chords. At high quality the chords are short
-    // enough to stay within about 0.015 mm of an arc of 3 mm radius.
-    mSmallRadStep = quality >= 9 ? pi / 16 : pi / 8;
-    if (quality < 4) {
-        mSmallRadStep = pi / 2;
-    }
-    else if (quality < 8) {
-        mSmallRadStep = pi / 4;
     }
     return mResolution;
 }
