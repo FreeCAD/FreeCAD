@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
-add_library(Part SHARED)
+freecad_add_app_library(Part)
 
 target_include_directories(
     Part

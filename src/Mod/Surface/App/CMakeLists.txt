@@ -50,7 +50,7 @@ SET(Surface_SRCS
   Measure.h
 )
 
-add_library(Surface SHARED ${Surface_SRCS})
+freecad_add_app_library(Surface ${Surface_SRCS})
 
 if(FREECAD_USE_PCH)
     target_precompile_headers(Surface PRIVATE

@@ -1,0 +1,9 @@
+diff --git a/Python/emscripten_syscalls.c b/Python/emscripten_syscalls.c
+--- a/Python/emscripten_syscalls.c
++++ b/Python/emscripten_syscalls.c
+@@ -107,1 +107,5 @@
++    // A statically embedded interpreter has no dynamic main-symbol resolver.
++    if (typeof resolveGlobalSymbol === "undefined") {
++        return;
++    }
+     const origResolveGlobalSymbol = resolveGlobalSymbol;

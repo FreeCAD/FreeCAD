@@ -22,7 +22,7 @@
 # *                                                                         *
 # ***************************************************************************
 
-# This workflow runs label-gated CI jobs (macOS and Windows builds).
+# This workflow runs label-gated CI jobs (desktop and WebAssembly builds).
 # It lives in a separate workflow from CI_primary.yml so that adding a
 # label does not cancel the in-progress Linux build and lint run.
 #
@@ -222,12 +222,30 @@ jobs:
       skipBuild: ${{ needs.Gate.outputs.should-run != 'true' }}
       mirrorRunId: ${{ needs.Gate.outputs.previous-run-id }}
 
+  WebAssembly:
+    needs: [Gate, Prepare]
+    if: >-
+      needs.Prepare.result == 'success'
+      && (needs.Gate.outputs.should-run == 'true' || needs.Gate.outputs.previous-run-id != '')
+      && (github.event_name != 'pull_request'
+          || startsWith(github.event.pull_request.base.ref, 'releases/')
+          || contains(toJSON(github.event.pull_request.labels.*.name), 'Approved:'))
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/sub_buildWasm.yml
+    with:
+      artifactBasename: WebAssembly-${{ github.run_id }}
+      skipBuild: ${{ needs.Gate.outputs.should-run != 'true' }}
+      mirrorRunId: ${{ needs.Gate.outputs.previous-run-id }}
+
   WrapUp:
     needs: [
         Gate,
         Prepare,
         Pixi,
-        Windows
+        Windows,
+        WebAssembly
       ]
     if: always()
     uses: ./.github/workflows/sub_wrapup.yml

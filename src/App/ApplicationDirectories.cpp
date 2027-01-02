@@ -701,6 +701,23 @@ fs::path ApplicationDirectories::findExecutablePath()
     throw Base::FileSystemError("Cannot determine the executable path on OpenBSD");
 }
 
+#elif defined(FC_OS_EMSCRIPTEN)
+fs::path ApplicationDirectories::findExecutablePath()
+{
+    throw Base::FileSystemError("WebAssembly has no native executable path");
+}
+
+fs::path ApplicationDirectories::findHomePath(const char* sCall)
+{
+    // There is no /proc/self/exe to query in the browser,
+    // but we supply a virtual argv[0]
+    if (!sCall || !*sCall) {
+        throw Base::FileSystemError("WebAssembly requires an application path");
+    }
+    return fs::absolute(Base::FileInfo::stringToPath(sCall))
+        .parent_path().parent_path() / "";
+}
+
 #elif defined (FC_OS_LINUX) || defined(FC_OS_CYGWIN) || defined(FC_OS_BSD)
 #include <cstdio>
 #include <cstdlib>

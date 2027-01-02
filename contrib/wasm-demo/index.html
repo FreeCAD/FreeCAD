@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeCAD WebAssembly Demo</title>
+  <style>
+    #summary { padding: 0 1rem; }
+    body { margin: 0; font: 16px system-ui, sans-serif; color: #172635; background: #e8edf2; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 1rem; }
+    button, input { font: inherit; padding: .5rem; }
+    input { width: 5rem; }
+    #view { width: 100%; height: 75vh; min-height: 250px; }
+    canvas { display: block; }
+  </style>
+  <script type="importmap">
+    {"imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }}
+  </script>
+</head>
+<body>
+  <nav aria-label="Model operations">
+    <button id="cube" disabled>Add Cube</button>
+    <label for="radius">Fillet radius (mm)</label>
+    <input id="radius" type="number" min="0.1" max="9.9" step="0.1" value="2" disabled>
+    <button id="fillet" disabled>Fillet All Edges</button>
+    <button id="reset" disabled>Reset</button>
+  </nav>
+  <p id="summary">0 triangles · 0.00 mm³</p>
+  <canvas id="view" aria-label="3D model viewport"></canvas>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

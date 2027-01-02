@@ -59,7 +59,16 @@ SET(FreeCADMainCmd_SRCS
     MainCmd.cpp
 )
 
-add_executable(FreeCADMainCmd ${FreeCADMainCmd_SRCS})
+if(EMSCRIPTEN)
+    qt_add_executable(FreeCADMainCmd ${FreeCADMainCmd_SRCS})
+    set_target_properties(FreeCADMainCmd PROPERTIES
+        NO_WASM_DEFAULT_FILES TRUE
+        QT_WASM_INITIAL_MEMORY 134217728
+    )
+    target_link_options(FreeCADMainCmd PRIVATE -fexceptions)
+else()
+    add_executable(FreeCADMainCmd ${FreeCADMainCmd_SRCS})
+endif()
 if(BUILD_TEST)
     add_dependencies(FreeCADMainCmd TestSources)
 endif()
@@ -79,11 +88,19 @@ if(NOT BUILD_DYNAMIC_LINK_PYTHON)
 endif(NOT BUILD_DYNAMIC_LINK_PYTHON)
 
 target_link_libraries(FreeCADMainCmd
+    PRIVATE
     ${FreeCADMainCmd_LIBS}
 )
 target_compile_warn_error(FreeCADMainCmd)
 
 SET_BIN_DIR(FreeCADMainCmd FreeCADCmd)
+
+if(EMSCRIPTEN)
+    install(FILES
+        "$<TARGET_FILE_DIR:FreeCADMainCmd>/$<TARGET_FILE_BASE_NAME:FreeCADMainCmd>.wasm"
+        DESTINATION ${CMAKE_INSTALL_BINDIR}
+    )
+endif()
 
 if(WIN32)
     INSTALL(TARGETS FreeCADMainCmd
@@ -103,28 +120,32 @@ endif()
 
 ######################## FreeCADMainPy ########################
 
-SET(FreeCADMainPy_SRCS
-    MainPy.cpp
-)
-
-add_library(FreeCADMainPy SHARED ${FreeCADMainPy_SRCS})
-
-target_link_libraries(FreeCADMainPy FreeCADApp)
-target_compile_warn_error(FreeCADMainPy)
-
-SET_BIN_DIR(FreeCADMainPy FreeCAD)
-SET_PYTHON_PREFIX_SUFFIX(FreeCADMainPy)
-
-if(WIN32)
-    INSTALL(TARGETS FreeCADMainPy
-        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+if(NOT EMSCRIPTEN)
+    # The native Python import launcher locates its own shared object. WASM
+    # embedding initializes FreeCAD through the application instead.
+    SET(FreeCADMainPy_SRCS
+        MainPy.cpp
     )
-else(WIN32)
-    INSTALL(TARGETS FreeCADMainPy
-        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    )
-endif(WIN32)
+
+    add_library(FreeCADMainPy SHARED ${FreeCADMainPy_SRCS})
+
+    target_link_libraries(FreeCADMainPy FreeCADApp)
+    target_compile_warn_error(FreeCADMainPy)
+
+    SET_BIN_DIR(FreeCADMainPy FreeCAD)
+    SET_PYTHON_PREFIX_SUFFIX(FreeCADMainPy)
+
+    if(WIN32)
+        INSTALL(TARGETS FreeCADMainPy
+            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        )
+    else(WIN32)
+        INSTALL(TARGETS FreeCADMainPy
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        )
+    endif(WIN32)
+endif()
 
 ######################## FreeCADGuiPy ########################
 if(BUILD_GUI)

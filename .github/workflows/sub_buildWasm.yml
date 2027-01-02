@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+name: WebAssembly Demo
+
+on:
+  workflow_call:
+    inputs:
+      artifactBasename:
+        type: string
+        required: true
+      skipBuild:
+        type: boolean
+        default: false
+      mirrorRunId:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build_wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      actions: read
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      EMSCRIPTEN_VERSION: 5.0.2
+      VCPKG_ROOT: ${{ github.workspace }}/vcpkg
+      VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}/vcpkg-binary-cache,readwrite
+      VCPKG_MAX_CONCURRENCY: 4
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - name: Report result of previous run
+        if: inputs.skipBuild && inputs.mirrorRunId != ''
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          MIRROR_RUN_ID: ${{ inputs.mirrorRunId }}
+        with:
+          script: |
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: Number(process.env.MIRROR_RUN_ID),
+              per_page: 100,
+            });
+            const previous = jobs.find(job => job.name.endsWith('build_wasm'));
+            if (!previous || previous.conclusion !== 'success') {
+              core.setFailed(previous
+                ? `${previous.html_url}: ${previous.conclusion}`
+                : 'No previous WASM build found; re-run CI to build this commit');
+              return;
+            }
+            core.info(`Reusing ${previous.html_url}; download its demo artifact from that run.`);
+
+      - name: Harden the runner (Audit all outbound calls)
+        if: "!inputs.skipBuild"
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        if: "!inputs.skipBuild"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install host build prerequisites
+        if: "!inputs.skipBuild"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential ninja-build autoconf autoconf-archive automake libtool libltdl-dev \
+            pkg-config bison flex gperf gettext nasm \
+            libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev libx11-dev libx11-xcb-dev \
+            libxext-dev libxfixes-dev libxi-dev libxrender-dev libsm-dev libice-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev \
+            libxcb-cursor-dev libxcb-glx0-dev libxcb-icccm4-dev \
+            libxcb-image0-dev libxcb-keysyms1-dev libxcb-randr0-dev \
+            libxcb-render0-dev libxcb-render-util0-dev libxcb-shape0-dev libxcb-shm0-dev \
+            libxcb-sync-dev libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-xkb-dev \
+            libxcb-xinput-dev libxcb-util-dev
+
+      - name: Set up Emscripten
+        if: "!inputs.skipBuild"
+        uses: mymindstorm/setup-emsdk@6ab9eb1bda2574c4ddb79809fc9247783eaf9021 # v14
+        with:
+          version: ${{ env.EMSCRIPTEN_VERSION }}
+          actions-cache-folder: emsdk-cache
+
+      - name: Restore vcpkg binary cache
+        if: "!inputs.skipBuild"
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: vcpkg-binary-cache
+          key: wasm-v1-${{ runner.os }}-${{ runner.arch }}-emsdk-${{ env.EMSCRIPTEN_VERSION }}-${{ hashFiles('vcpkg.json', 'CMakePresets.json', 'cMake/vcpkg-triplets/**', 'cMake/vcpkg-ports/**') }}
+          restore-keys: |
+            wasm-v1-${{ runner.os }}-${{ runner.arch }}-emsdk-${{ env.EMSCRIPTEN_VERSION }}-
+
+      - name: Set up vcpkg
+        if: "!inputs.skipBuild"
+        uses: lukka/run-vcpkg@5e0cab206a5ea620130caf672fce3e4a6b5666a1 # v11.5
+        with:
+          vcpkgDirectory: ${{ env.VCPKG_ROOT }}
+          vcpkgJsonGlob: vcpkg.json
+          runVcpkgInstall: false
+
+      - name: Configure and build demo
+        if: "!inputs.skipBuild"
+        run: |
+          mkdir -p vcpkg-binary-cache
+          cmake --preset wasm-minimal
+          cmake --build --preset wasm-minimal --target FreeCADWebDemo --parallel 4
+
+      - name: Test modeling runtime
+        if: "!inputs.skipBuild"
+        run: |
+          "$EMSDK_NODE" contrib/wasm-demo/smoke.cjs
+
+      - name: Package static demo
+        if: "!inputs.skipBuild"
+        run: |
+          cmake --install build/wasm-minimal --component WebDemo
+          demo=build/wasm-minimal/install/share/FreeCAD/web-demo
+          for file in FreeCADWebDemo.js FreeCADWebDemo.wasm FreeCADWebDemo.data index.html app.js worker.js; do
+            test -s "$demo/$file"
+          done
+
+      - name: Upload runnable demo
+        if: "!inputs.skipBuild"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.artifactBasename }}-demo
+          path: build/wasm-minimal/install/share/FreeCAD/web-demo/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload build diagnostics
+        if: failure() && !inputs.skipBuild
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.artifactBasename }}-logs
+          path: |
+            build/wasm-minimal/CMakeFiles/CMakeConfigureLog.yaml
+            build/wasm-minimal/vcpkg-manifest-install.log
+            vcpkg/buildtrees/**/*.log
+          retention-days: 7

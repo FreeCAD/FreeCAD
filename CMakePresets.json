@@ -358,8 +358,71 @@
           }
         }
       },
-      {
-            "name": "rpm",
+       {
+         "name": "wasm-minimal",
+         "displayName": "WebAssembly minimal (experimental, headless)",
+         "description": "Emscripten App-side modeling modules with vcpkg dependencies",
+         "inherits": ["release"],
+         "generator": "Ninja",
+         "binaryDir": "${sourceDir}/build/wasm-minimal",
+         "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+         "cacheVariables": {
+           "VCPKG_MANIFEST_MODE": true,
+           "FREECAD_BUILD_WEB_DEMO": true,
+           "FREECAD_USE_PCH": true,
+           "BUILD_MATERIAL": true,
+           "BUILD_MESH": true,
+           "BUILD_PART": true,
+           "BUILD_PART_DESIGN": true,
+           "BUILD_POINTS": true,
+           "BUILD_SKETCHER": true,
+           "BUILD_SURFACE": true,
+           "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/cMake/vcpkg-triplets",
+           "VCPKG_OVERLAY_PORTS": "${sourceDir}/cMake/vcpkg-ports",
+           "VCPKG_TARGET_TRIPLET": "wasm32-emscripten-release",
+           "VCPKG_HOST_TRIPLET": "x64-linux-release",
+           "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/toolchains/emscripten.cmake",
+           "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/wasm-minimal/install",
+           "CMAKE_C_FLAGS": "-pthread",
+           "CMAKE_CXX_FLAGS": "-pthread -fexceptions",
+           "BUILD_GUI": false,
+           "BUILD_DESIGNER_PLUGIN": false,
+           "ENABLE_DEVELOPER_TESTS": false,
+           "FREECAD_LIBPACK_USE": false,
+           "FREECAD_USE_PCL": false,
+           "FREECAD_USE_FREETYPE": false,
+           "FREECAD_VERSION_INCLUDE_GIT": false,
+           "BUILD_ADDONMGR": false,
+           "BUILD_ASSEMBLY": false,
+           "BUILD_BIM": false,
+           "BUILD_CAM": false,
+           "BUILD_DRAFT": false,
+           "BUILD_FEM": false,
+           "BUILD_FEM_NETGEN": false,
+           "BUILD_FLAT_MESH": false,
+           "BUILD_HELP": false,
+           "BUILD_IMPORT": false,
+           "BUILD_INSPECTION": false,
+           "BUILD_JTREADER": false,
+           "BUILD_MATERIAL_EXTERNAL": false,
+           "BUILD_MEASURE": false,
+           "BUILD_MESH_PART": false,
+           "BUILD_OPENSCAD": false,
+           "BUILD_PLOT": false,
+           "BUILD_REVERSEENGINEERING": false,
+           "BUILD_ROBOT": false,
+           "BUILD_SHOW": false,
+           "BUILD_SPREADSHEET": false,
+           "BUILD_START": false,
+           "BUILD_TECHDRAW": false,
+           "BUILD_TEMPLATE": false,
+           "BUILD_TEST": false,
+           "BUILD_TUX": false,
+           "BUILD_WEB": false
+         }
+       },
+       {
+             "name": "rpm",
             "description": "Settings like rpm build",
             "displayName": "rpm",
             "generator": "Ninja",
@@ -484,5 +547,11 @@
                 "LDFLAGS": "-Wl,--as-needed -Wl,--no-undefined"
             }
         }
-    ]
+     ],
+     "buildPresets": [
+       {
+         "name": "wasm-minimal",
+         "configurePreset": "wasm-minimal"
+       }
+     ]
 }
