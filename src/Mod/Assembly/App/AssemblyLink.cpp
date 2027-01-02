@@ -116,7 +116,11 @@ void AssemblyLink::onChanged(const App::Property* prop)
 
     if (prop == &Group) {
         for (auto* obj : getInList()) {
-            if (auto* assemblyLink = freecad_cast<AssemblyLink*>(obj)) {
+            auto* assemblyLink = freecad_cast<AssemblyLink*>(obj);
+            // only update assemblyLink when assemblyLink is a mirror of this instance
+            // assemblyLink can also be this instance's parent. Updating the parent while its
+            // children are being deleted would re-create the ones that are already gone.
+            if (assemblyLink && assemblyLink->LinkedObject.getValue() == this) {
                 assemblyLink->updateContents();
             }
         }
