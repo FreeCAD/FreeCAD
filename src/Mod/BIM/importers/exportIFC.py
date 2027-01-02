@@ -1771,9 +1771,11 @@ def exportIFC2X3Attributes(obj, kwargs, scale=0.001):
             }
         )
     elif ifctype == "IfcReinforcingBar":
-        kwargs.update({"NominalDiameter": obj.Diameter.Value, "BarLength": obj.Length.Value})
+        if hasattr(obj, "Diameter") and hasattr(obj, "Length"):
+            kwargs.update({"NominalDiameter": obj.Diameter.Value, "BarLength": obj.Length.Value})
     elif ifctype == "IfcBuildingStorey":
-        kwargs.update({"Elevation": obj.Placement.Base.z * scale})
+        if hasattr(obj, "Placement"):
+            kwargs.update({"Elevation": obj.Placement.Base.z * scale})
     return kwargs
 
 
@@ -1796,11 +1798,11 @@ def exportIfcAttributes(obj, kwargs, scale=0.001):
 
 def buildAddress(obj, ifcfile):
 
-    a = obj.Address or None
-    p = obj.PostalCode or None
-    t = obj.City or None
-    r = obj.Region or None
-    c = obj.Country or None
+    a = getattr(obj, "Address", "")
+    p = getattr(obj, "PostalCode", "")
+    t = getattr(obj, "City", "")
+    r = getattr(obj, "Region", "")
+    c = getattr(obj, "Country", "")
     if a or p or t or r or c:
         addr = ifcfile.createIfcPostalAddress(
             "SITE", "Site Address", "", None, [a], None, t, r, p, c
@@ -2541,15 +2543,15 @@ def createProduct(
         "Representation": representation,
     }
     if ifctype == "IfcSite":
-        kwargs.update(
-            {
-                "RefLatitude": dd2dms(obj.Latitude),
-                "RefLongitude": dd2dms(obj.Longitude),
-                "RefElevation": obj.Elevation.Value * preferences["SCALE_FACTOR"],
-                "SiteAddress": buildAddress(obj, ifcfile),
-                "CompositionType": "ELEMENT",
-            }
-        )
+        kwargs.update({"CompositionType": "ELEMENT", "SiteAddress": buildAddress(obj, ifcfile)})
+        if hasattr(obj, "Latitude") and hasattr(obj, "Longitude") and hasattr(obj, "Elevation"):
+            kwargs.update(
+                {
+                    "RefLatitude": dd2dms(obj.Latitude),
+                    "RefLongitude": dd2dms(obj.Longitude),
+                    "RefElevation": obj.Elevation.Value * preferences["SCALE_FACTOR"],
+                }
+            )
     if preferences["SCHEMA"] == "IFC2X3":
         kwargs = exportIFC2X3Attributes(obj, kwargs, preferences["SCALE_FACTOR"])
     else:
