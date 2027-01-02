@@ -132,6 +132,7 @@ public:
     void startDragging();
 
     void resetItemSearch();
+    void selectSearchMatches();
     void startItemSearch(QLineEdit*);
     void itemSearch(const QString& text, bool select);
 
@@ -255,6 +256,7 @@ private:
 
     void changeEvent(QEvent* e) override;
     void setupText();
+    bool matchesSearchLabel(const App::DocumentObject* object) const;
 
     void updateChildren(
         App::DocumentObject* obj,
@@ -284,6 +286,7 @@ private:
     QAction* openFileLocationAction;
     Command* skipRecomputeCommand;
     QTreeWidgetItem* contextItem;
+    QString searchText;
     App::DocumentObject* searchObject;
     Gui::Document* searchDoc;
     Gui::Document* searchContextDoc;

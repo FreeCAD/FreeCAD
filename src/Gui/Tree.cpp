@@ -476,9 +476,14 @@ void TreeWidgetItemDelegate::initStyleOption(QStyleOptionViewItem* option, const
     // Clear State_Enabled for invisible objects so QSS ::item:disabled rules can
     // override the overlay stylesheet's blanket ::item { color } for text fading.
     if (item->type() == TreeWidget::ObjectType) {
-        if (auto* docItem = static_cast<DocumentObjectItem*>(item);
-            docItem->object() && !docItem->isVisibleInTree()) {
+        auto* docItem = static_cast<DocumentObjectItem*>(item);
+        if (docItem->object() && !docItem->isVisibleInTree()) {
             option->state &= ~QStyle::State_Enabled;
+        }
+        if (!tree->searchText.isEmpty() && index.column() == 0 && docItem->object()
+            && docItem->getOwnerDocument() == tree->getDocumentItem(tree->searchDoc)
+            && tree->matchesSearchLabel(docItem->object()->getObject())) {
+            option->backgroundBrush = QColor(255, 255, 0, 100);
         }
     }
 
@@ -972,8 +977,48 @@ void TreeWidget::checkTopParent(App::DocumentObject*& obj, std::string& subname)
     }
 }
 
+bool TreeWidget::matchesSearchLabel(const App::DocumentObject* object) const
+{
+    return object
+        && QString::fromUtf8(object->Label.getValue()).contains(searchText, Qt::CaseInsensitive);
+}
+
+void TreeWidget::selectSearchMatches()
+{
+    auto docItem = getDocumentItem(searchDoc);
+    if (!docItem || searchText.isEmpty()) {
+        return;
+    }
+
+    auto doc = docItem->document()->getDocument();
+    std::vector<App::DocumentObject*> matches;
+    for (auto object : doc->getObjects()) {
+        if (!matchesSearchLabel(object)) {
+            continue;
+        }
+        auto provider = docItem->getViewProvider(object);
+        if (provider && (provider->showInTree() || docItem->showHidden())) {
+            matches.push_back(object);
+        }
+    }
+    if (matches.empty()) {
+        return;
+    }
+
+    auto& selection = Gui::Selection();
+    if (TreeParams::getRecordSelection()) {
+        selection.selStackPush();
+    }
+    selection.clearSelection();
+    selection.setSelection(doc->getName(), matches);
+}
+
 void TreeWidget::resetItemSearch()
 {
+    if (!searchText.isEmpty()) {
+        searchText.clear();
+        viewport()->update();
+    }
     if (!searchObject) {
         return;
     }
@@ -1036,6 +1081,11 @@ void TreeWidget::itemSearch(const QString& text, bool select)
             resetItemSearch();
             return;
         }
+    }
+
+    if (!select && !text.isEmpty()) {
+        searchText = text;
+        viewport()->update();
     }
 
     auto doc = docItem->document()->getDocument();
@@ -4245,6 +4295,10 @@ TreePanel::TreePanel(const char* name, QWidget* parent)
     this->searchBox->hide();
     this->searchBox->installEventFilter(this);
     this->searchBox->setPlaceholderText(tr("Search"));
+    this->searchBox->setToolTip(
+        tr("Press %1 to select all matching labels")
+            .arg(QKeySequence(Qt::ControlModifier | Qt::Key_Return).toString(QKeySequence::NativeText))
+    );
     connect(this->searchBox, &QLineEdit::returnPressed, this, &TreePanel::accept);
     connect(this->searchBox, &QLineEdit::textChanged, this, &TreePanel::itemSearch);
 }
@@ -4267,8 +4321,17 @@ bool TreePanel::eventFilter(QObject* obj, QEvent* ev)
 
     if (ev->type() == QEvent::KeyPress) {
         bool consumed = false;
-        int key = static_cast<QKeyEvent*>(ev)->key();
-        switch (key) {
+        auto keyEvent = static_cast<QKeyEvent*>(ev);
+        switch (keyEvent->key()) {
+            case Qt::Key_Return:
+            case Qt::Key_Enter:
+                if ((keyEvent->modifiers() & ~Qt::KeypadModifier) == Qt::ControlModifier) {
+                    treeWidget->selectSearchMatches();
+                    hideEditor();
+                    treeWidget->setFocus();
+                    consumed = true;
+                }
+                break;
             case Qt::Key_Escape:
                 hideEditor();
                 consumed = true;
