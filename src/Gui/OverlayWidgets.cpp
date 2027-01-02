@@ -59,6 +59,7 @@
 #include "ComboView.h"
 #include "Command.h"
 #include "Control.h"
+#include "GuiApplication.h"
 #include "MainWindow.h"
 #include "MDIView.h"
 #include "NaviCube.h"
@@ -471,6 +472,10 @@ OverlayTabWidget::OverlayTabWidget(QWidget* parent, Qt::DockWidgetArea pos)
     _animator->setStartValue(0.0);
     _animator->setEndValue(1.0);
     connect(_animator, &QAbstractAnimation::stateChanged, this, &OverlayTabWidget::onAnimationStateChanged);
+
+    if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+        connect(app, &GUIApplication::applicationPaletteChanged, this, &OverlayTabWidget::updateColors);
+    }
 }
 
 OverlayTabWidget::~OverlayTabWidget()
@@ -1558,6 +1563,53 @@ bool OverlayTabWidget::onEscape()
     return false;
 }
 
+void OverlayTabWidget::updateColors(const QPalette& palette)
+{
+    autoModeMenu.setPalette(palette);
+    refreshIcons();
+    clearStyleSheet();
+    refreshStyleSheet();
+}
+
+void OverlayTabWidget::clearStyleSheet()
+{
+    // Stylesheet must be cleared to allow light/dark palette transitions
+    proxyWidget->setStyleSheet(QString());
+    setStyleSheet(QString());
+}
+
+void OverlayTabWidget::resetStyledProperties()
+{
+    // Only Classic (no app-wide qss) needs resets: its token declarations resolve to
+    // empty and Qt drops them; themes own these qproperties and restore them on change.
+    if (!qApp->styleSheet().isEmpty()) {
+        return;
+    }
+    setEffectColor(OverlayGraphicsEffect::defaultColor());
+    for (auto* editor : findChildren<Gui::PropertyEditor::PropertyEditor*>()) {
+        editor->setItemBackground(QBrush(Qt::transparent));
+        editor->setGroupBackground(QBrush());
+        editor->setGroupTextColor(QColor());
+    }
+}
+
+void OverlayTabWidget::refreshStyleSheet()
+{
+    resetStyledProperties();
+    QString stylesheet = OverlayManager::instance()->getStyleSheet();
+    auto applyStyleSheet = [](QWidget* w, const QString& s) {
+        if (w->styleSheet() != s) {
+            w->setStyleSheet(s);
+        }
+        else {
+            w->style()->unpolish(w);
+            w->style()->polish(w);
+        }
+    };
+    applyStyleSheet(proxyWidget, stylesheet);
+    applyStyleSheet(this, stylesheet);
+}
+
 void OverlayTabWidget::setOverlayMode(bool enable)
 {
     overlaid = enable;
@@ -1578,8 +1630,6 @@ void OverlayTabWidget::setOverlayMode(bool enable)
         }
     }
 
-    QString stylesheet;
-    stylesheet = OverlayManager::instance()->getStyleSheet();
     currentTransparent = isTransparent();
 
     OverlayOption option;
@@ -1597,17 +1647,8 @@ void OverlayTabWidget::setOverlayMode(bool enable)
     }
     setProperty("transparent", option != OverlayOption::Disable);
 
-    auto refreshStyleSheet = [](QWidget* w, const QString& s) {
-        if (w->styleSheet() != s) {
-            w->setStyleSheet(s);
-        }
-        else {
-            w->style()->unpolish(w);
-            w->style()->polish(w);
-        }
-    };
-    refreshStyleSheet(proxyWidget, stylesheet);
-    refreshStyleSheet(this, stylesheet);
+    refreshStyleSheet();
+
     setOverlayMode(this, option);
 
     _graphicsEffect->setEnabled(effectEnabled() && (enable || isTransparent()));
@@ -1899,6 +1940,13 @@ void OverlayTabWidget::removeWidget(QDockWidget* dock, QDockWidget* lastDock)
     setOverlayMode(dock, OverlayOption::Disable);
 
     saveTabs();
+
+    // Reparenting the dock back to the main window restores its original style,
+    // but the WA_StyleSheet attribute it received while polished inside the
+    // overlay tab's stylesheet scope can remain set. Qt skips palette
+    // propagation for widgets carrying that attribute, so the panel would stop
+    // following theme and palette changes. Clear it to keep the dock adaptive.
+    dock->setAttribute(Qt::WA_StyleSheet, false);
 }
 
 void OverlayTabWidget::resizeEvent(QResizeEvent* ev)
@@ -2501,13 +2549,23 @@ OverlaySplitterHandle::OverlaySplitterHandle(Qt::Orientation orientation, QSplit
     retranslate();
     refreshIcons();
     QObject::connect(&actFloat, &QAction::triggered, this, &OverlaySplitterHandle::onAction);
+    if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+        connect(app, &GUIApplication::applicationPaletteChanged, this, &OverlaySplitterHandle::refreshIcons);
+    }
     timer.setSingleShot(true);
     QObject::connect(&timer, &QTimer::timeout, this, &OverlaySplitterHandle::onTimer);
 }
 
 void OverlaySplitterHandle::refreshIcons()
 {
-    actFloat.setIcon(BitmapFactory().pixmap("qss:overlay/icons/float.svg"));
+    bool dark = false;
+    if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+        constexpr int midLightness = 128;
+        dark = app->themePalette().color(QPalette::Window).lightness() < midLightness;
+    }
+    actFloat.setIcon(
+        BitmapFactory().pixmap(dark ? "qss:overlay/icons/float_light.svg" : "qss:overlay/icons/float.svg")
+    );
 }
 
 void OverlaySplitterHandle::onTimer()
@@ -2800,7 +2858,7 @@ OverlayGraphicsEffect::OverlayGraphicsEffect(QObject* parent)
     , _enabled(false)
     , _size(1, 1)
     , _blurRadius(2.0f)
-    , _color(0, 0, 0, 80)
+    , _color(defaultColor())
 {}
 
 QT_BEGIN_NAMESPACE

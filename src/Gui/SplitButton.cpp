@@ -24,8 +24,29 @@
 #include "SplitButton.h"
 
 #include <QHBoxLayout>
+#include <QStyleOption>
 
 using namespace Gui;
+
+namespace
+{
+
+// Clears HasMenu so the style draws no menu indicator, leaving only the explicit
+// arrow; otherwise it renders as a second arrow.
+class SplitMenuToolButton: public QToolButton
+{
+public:
+    using QToolButton::QToolButton;
+
+protected:
+    void initStyleOption(QStyleOptionToolButton* option) const override
+    {
+        QToolButton::initStyleOption(option);
+        option->features &= ~QStyleOptionToolButton::HasMenu;
+    }
+};
+
+}  // namespace
 
 SplitButton::SplitButton(QWidget* parent)
     : SplitButton(QStringLiteral(""), parent)
@@ -34,7 +55,7 @@ SplitButton::SplitButton(QWidget* parent)
 SplitButton::SplitButton(const QString& text, QWidget* parent)
     : QWidget(parent)
     , m_main(new QPushButton(text, this))
-    , m_menuButton(new QToolButton(this))
+    , m_menuButton(new SplitMenuToolButton(this))
     , m_menu(new QMenu(this))
 {
     auto* layout = new QHBoxLayout(this);

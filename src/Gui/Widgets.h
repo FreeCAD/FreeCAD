@@ -319,6 +319,7 @@ public Q_SLOTS:
 
 protected:
     void mouseReleaseEvent(QMouseEvent*) override;
+    void changeEvent(QEvent* event) override;
 
 private:
     QString _url;

@@ -13,8 +13,3 @@ Gui--SplitButton QToolButton[splitRole="menu"] {
     min-height: 0px;
     max-height: none;
 }
-
-Gui--SplitButton QToolButton::menu-indicator {
-    image: none;
-    border-image: none;
-}
