@@ -30,6 +30,7 @@
 #include <Inventor/nodes/SoSwitch.h>
 #include <Inventor/nodes/SoTransform.h>
 
+#include <App/Document.h>
 #include <App/GeoFeature.h>
 #include <App/DocumentObjectGroup.h>
 #include <Base/Tools.h>
@@ -216,7 +217,22 @@ bool ViewProviderDragger::setEdit(int ModNum)
     transformDragger->addFinishCallback(dragFinishCallback, this);
     transformDragger->addMotionCallback(dragMotionCallback, this);
 
-    Gui::Control().showDialog(getTransformDialog(), getDocument()->getDocument());
+    // a task panel already open owns this edit: the dragger alone, inside it
+    auto doc = getDocument()->getDocument();
+    if (!Gui::Control().activeDialog(doc)) {
+        transformDialog = getTransformDialog();
+        Gui::Control().showDialog(transformDialog, doc);
+    }
+    else {
+        // the Transform panel follows undo and redo itself: without it, that is done here
+        const auto onUndoRedo = [this](const Gui::Document&) {
+            updateDraggerPosition();
+            openCommandIfNone();
+        };
+        undoConnection = getDocument()->signalUndoDocument.connect(onUndoRedo);
+        redoConnection = getDocument()->signalRedoDocument.connect(onUndoRedo);
+        openCommandIfNone();
+    }
 
     updateDraggerPosition();
 
@@ -227,9 +243,16 @@ void ViewProviderDragger::unsetEdit(int ModNum)
 {
     Q_UNUSED(ModNum);
 
+    undoConnection.disconnect();
+    redoConnection.disconnect();
     transformDragger.reset();
 
-    Gui::Control().closeDialog(getDocument()->getDocument());
+    // close only the panel this edit opened
+    auto doc = getDocument()->getDocument();
+    if (transformDialog && Gui::Control().activeDialog(doc) == transformDialog) {
+        Gui::Control().closeDialog(doc);
+    }
+    transformDialog = nullptr;
 }
 
 void ViewProviderDragger::setEditViewer(Gui::View3DInventorViewer* viewer, int ModNum)
@@ -489,6 +512,14 @@ void ViewProviderDragger::attach(App::DocumentObject* pcObject)
     pcAnnotation->addChild(pcAxisCrossKit);
 
     pcPlacement->addChild(pcAnnotation);
+}
+
+void ViewProviderDragger::openCommandIfNone()
+{
+    // an open panel with no transaction of its own: the move is its own undo step
+    if (getDocument()->getDocument()->getBookedTransactionID() == 0) {
+        getDocument()->openCommand(QT_TRANSLATE_NOOP("Command", "Transform"));
+    }
 }
 
 void ViewProviderDragger::updateDraggerPosition()
