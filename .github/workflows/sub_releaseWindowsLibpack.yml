@@ -55,7 +55,7 @@ jobs:
       contents: write
     environment: weekly-build
     env:
-      builddir: C:/FC/build/release/
+      builddir: ${{ github.workspace }}/build/release
       stagingdir: C:/FC/install/
       libpackdir: C:/FC/libpack/
       config: release
@@ -87,6 +87,11 @@ jobs:
           libpackdownloadurl: ${{ inputs.libpackDownloadUrl }}
           libpackname: ${{ inputs.libpackName }}
 
+      - name: Setup Visual Studio
+        uses: step-security/msvc-dev-cmd@22c98154b708dbd743e6f27a933cf6ceba3305c4 # v1.13.1
+        with:
+          arch: ${{ inputs.cmakeArchitecture == 'ARM64' && 'arm64' || 'x64' }}
+
       - name: Install cmake
         uses: jwlawson/actions-setup-cmake@0d6a7d60b009d01c9e7523be22153ff8f19460d3 # v2.2.0
         with:
@@ -96,36 +101,26 @@ jobs:
         run: >
           cmake -B"${{ env.builddir }}" .
           --preset ${{ env.config }}
-          ${{ inputs.cmakeArchitecture != '' && format('-A {0}', inputs.cmakeArchitecture) || '' }}
-          -DCMAKE_VS_NO_COMPILE_BATCHING=ON
+          -G Ninja
           -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_C_COMPILER=cl.exe
+          -DCMAKE_CXX_COMPILER=cl.exe
           -DCMAKE_INSTALL_PREFIX="${{ env.stagingdir }}"
           -DFREECAD_USE_PCH=OFF
           -DFREECAD_RELEASE_PDB=OFF
+          -DFREECAD_LIBPACK_USE=ON
           -DFREECAD_LIBPACK_DIR="${{ env.libpackdir }}"
           -DFREECAD_COPY_DEPEND_DIRS_TO_BUILD=ON
           -DFREECAD_COPY_LIBPACK_BIN_TO_BUILD=ON
           -DFREECAD_COPY_PLUGINS_BIN_TO_BUILD=ON
 
-      # The default x86 MSBuild runs emulated on ARM64 and selects the emulated HostX86 compiler.
-      - name: Add msbuild to PATH
-        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
-        with:
-          msbuild-architecture: ${{ inputs.cmakeArchitecture == 'ARM64' && 'arm64' || 'x86' }}
-
       - name: Compiling sources
         run: |
-          cd $env:builddir
-          $extraArguments = @()
-          if ("${{ inputs.cmakeArchitecture }}" -eq "ARM64") {
-            $extraArguments += "/p:PreferredToolArchitecture=arm64"
-          }
-          msbuild ALL_BUILD.vcxproj /m:4 /p:Configuration=Release /p:TrackFileAccess=false `
-            @extraArguments
+          cmake --build "${{ env.builddir }}"
 
       - name: Installing to staging tree
         run: |
-          cmake --install "${{ env.builddir }}" --prefix "${{ env.stagingdir }}" --config Release
+          cmake --install "${{ env.builddir }}" --prefix "${{ env.stagingdir }}"
 
       # The dotnet/sign tool only runs on Windows x64 (see its docs/signing-tool-spec.md), so the
       # x64 SDK is requested on every runner and the signer runs under x64 emulation on ARM64.
