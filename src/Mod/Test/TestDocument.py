@@ -58,6 +58,38 @@ class DocumentBasicCases(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("CreateTest")
 
+    def testCloseDocumentWithOriginalProposedName(self):
+        proposedName = "Document-With-Minus"
+        doc = FreeCAD.newDocument(proposedName)
+        internalName = doc.Name
+
+        try:
+            self.assertNotEqual(internalName, proposedName)
+            self.assertEqual(internalName, "Document_With_Minus")
+            self.assertEqual(doc.Label, proposedName)
+
+            FreeCAD.closeDocument(proposedName)
+
+            self.assertNotIn(internalName, FreeCAD.listDocuments())
+
+        finally:
+            if internalName in FreeCAD.listDocuments():
+                FreeCAD.closeDocument(internalName)
+
+    def testCloseDocumentWithEmptyName(self):
+        createdUnderscoreDoc = False
+        if "_" not in FreeCAD.listDocuments():
+            FreeCAD.newDocument("_")
+            createdUnderscoreDoc = True
+
+        try:
+            with self.assertRaises(NameError):
+                FreeCAD.closeDocument("")
+            self.assertIn("_", FreeCAD.listDocuments())
+        finally:
+            if createdUnderscoreDoc and "_" in FreeCAD.listDocuments():
+                FreeCAD.closeDocument("_")
+
     def saveAndRestore(self):
         # saving and restoring
         SaveName = tempfile.gettempdir() + os.sep + "CreateTest.FCStd"
