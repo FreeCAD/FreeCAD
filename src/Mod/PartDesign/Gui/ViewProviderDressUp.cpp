@@ -258,6 +258,12 @@ void ViewProviderDressUp::highlightReferences(const bool on)
     }
 }
 
+void ViewProviderDressUp::recomputeEditedFeature()
+{
+    ViewProvider::recomputeEditedFeature();
+    setErrorState(getObject()->isError());
+}
+
 void ViewProviderDressUp::setErrorState(bool error)
 {
     auto* styleParameterManager = Base::provideService<Gui::StyleParameters::ParameterManager>();

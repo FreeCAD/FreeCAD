@@ -493,7 +493,7 @@ void TaskDressUpParameters::updateFeature(
 
     setupTransaction();
     pcDressUp->Base.setValue(pcDressUp->Base.getValue(), refs);
-    pcDressUp->recomputeFeature();
+    recomputeFeature();
     if (selectionMode == refSel) {
         DressUpView->highlightReferences(true);
     }
@@ -704,6 +704,13 @@ void TaskDressUpParameters::removeItemFromListWidget(QListWidget* widget, const 
             QListWidgetItem* it = widget->takeItem(widget->row(item));
             delete it;
         }
+    }
+}
+
+void TaskDressUpParameters::recomputeFeature()
+{
+    if (auto* view = getDressUpView()) {
+        view->recomputeFeatureAndPreview();
     }
 }
 

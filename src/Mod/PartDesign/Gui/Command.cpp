@@ -657,6 +657,8 @@ static void finishFeature(
         activeBody = PartDesignGui::getBody(/*messageIfNot = */ false);
     }
 
+    PartDesignGui::ViewUpdateBlocker blocker(feature->getDocument());
+
     if (hidePrevSolid && prevSolidFeature) {
         FCMD_OBJ_HIDE(prevSolidFeature);
     }
@@ -916,6 +918,8 @@ void prepareProfileBased(
         if (!feature || !feature->isDerivedFrom<Part::Feature>()) {
             return;
         }
+
+        PartDesignGui::ViewUpdateBlocker blocker(pcActiveBody->getDocument());
 
         // Related to #0002760: when an operation can't be performed due to a broken
         // profile then make sure that it is recomputed when cancelling the operation
@@ -2299,6 +2303,7 @@ void prepareTransformed(
     std::string FeatName = cmd->getUniqueObjectName(which.c_str(), pcActiveBody);
 
     auto worker = [=](std::vector<App::DocumentObject*> features) {
+        PartDesignGui::ViewUpdateBlocker blocker(pcActiveBody->getDocument());
         std::string msg("Make ");
         msg += which;
         cmd->openCommand(msg.c_str());

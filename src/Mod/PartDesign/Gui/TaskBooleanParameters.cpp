@@ -180,7 +180,7 @@ void TaskBooleanParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
                 item->setText(QString::fromUtf8(pcBody->Label.getValue()));
                 item->setData(Qt::UserRole, QString::fromUtf8(pcBody->getNameInDocument()));
 
-                pcBoolean->getDocument()->recomputeFeature(pcBoolean);
+                BooleanView->recomputeFeatureAndPreview();
                 ui->buttonBodyAdd->setChecked(false);
                 exitSelectionMode();
 
@@ -229,7 +229,7 @@ void TaskBooleanParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
                     }
                 }
 
-                pcBoolean->getDocument()->recomputeFeature(pcBoolean);
+                BooleanView->recomputeFeatureAndPreview();
                 ui->buttonBodyRemove->setChecked(false);
                 exitSelectionMode();
 
@@ -308,7 +308,7 @@ void TaskBooleanParameters::onTypeChanged(int index)
     // Force UI update before starting heavy computation to show user's selection immediately
     QApplication::processEvents();
 
-    pcBoolean->getDocument()->recomputeFeature(pcBoolean);
+    BooleanView->recomputeFeatureAndPreview();
 }
 
 const std::vector<std::string> TaskBooleanParameters::getBodies() const
@@ -346,7 +346,7 @@ void TaskBooleanParameters::onBodyDeleted()
 
     ui->listWidgetBodies->model()->removeRow(index);
     pcBoolean->setObjects(bodies);
-    pcBoolean->getDocument()->recomputeFeature(pcBoolean);
+    BooleanView->recomputeFeatureAndPreview();
 
     // Make bodies visible again
     Gui::ViewProviderDocumentObject* vp = dynamic_cast<Gui::ViewProviderDocumentObject*>(

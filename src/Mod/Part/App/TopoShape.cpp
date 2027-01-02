@@ -2700,15 +2700,19 @@ TopoDS_Shape TopoShape::makeOffsetShape(
     }
 
     BRepOffsetAPI_MakeOffsetShape mkOffset;
-    mkOffset.PerformByJoin(
-        inputShape,
-        offset,
-        tol,
-        BRepOffset_Mode(offsetMode),
-        intersection ? Standard_True : Standard_False,
-        selfInter ? Standard_True : Standard_False,
-        GeomAbs_JoinType(join)
-    );
+    Part::runAbortable([&](const Message_ProgressRange& range) {
+        mkOffset.PerformByJoin(
+            inputShape,
+            offset,
+            tol,
+            BRepOffset_Mode(offsetMode),
+            intersection ? Standard_True : Standard_False,
+            selfInter ? Standard_True : Standard_False,
+            GeomAbs_JoinType(join),
+            Standard_False,
+            range
+        );
+    });
 
     if (!mkOffset.IsDone()) {
         throw Standard_Failure("BRepOffsetAPI_MakeOffsetShape not done");
@@ -3189,16 +3193,20 @@ TopoDS_Shape TopoShape::makeThickSolid(
 ) const
 {
     BRepOffsetAPI_MakeThickSolid mkThick;
-    mkThick.MakeThickSolidByJoin(
-        this->_Shape,
-        remFace,
-        offset,
-        tol,
-        BRepOffset_Mode(offsetMode),
-        intersection ? Standard_True : Standard_False,
-        selfInter ? Standard_True : Standard_False,
-        GeomAbs_JoinType(join)
-    );
+    Part::runAbortable([&](const Message_ProgressRange& range) {
+        mkThick.MakeThickSolidByJoin(
+            this->_Shape,
+            remFace,
+            offset,
+            tol,
+            BRepOffset_Mode(offsetMode),
+            intersection ? Standard_True : Standard_False,
+            selfInter ? Standard_True : Standard_False,
+            GeomAbs_JoinType(join),
+            Standard_False,
+            range
+        );
+    });
     return mkThick.Shape();
 }
 

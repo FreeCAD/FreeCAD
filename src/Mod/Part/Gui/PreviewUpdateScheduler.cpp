@@ -22,9 +22,14 @@
  ***************************************************************************/
 
 #include "PreviewUpdateScheduler.h"
+#include "ViewProviderPreviewExtension.h"
 
+#include <App/Document.h>
 #include <Base/Console.h>
 #include <Base/Exception.h>
+#include <Base/Sequencer.h>
+#include <Gui/Application.h>
+#include <Gui/ViewProvider.h>
 
 #include <Standard_Failure.hxx>
 
@@ -32,9 +37,50 @@ FC_LOG_LEVEL_INIT("Part", true, true);
 
 using namespace PartGui;
 
+namespace
+{
+
+bool isPreviewSwitchedOff(const App::DocumentObject* object)
+{
+    if (!Gui::Application::Instance) {
+        return false;
+    }
+    auto* viewProvider = Gui::Application::Instance->getViewProvider(object);
+    if (!viewProvider) {
+        return false;
+    }
+    auto* extension = viewProvider->getExtensionByType<ViewProviderPreviewExtension>(true);
+    return extension && (!extension->isPreviewEnabled() || extension->arePreviewUpdatesBlocked());
+}
+
+}  // namespace
+
 QtPreviewUpdateScheduler::QtPreviewUpdateScheduler(QObject* parent)
     : QObject(parent)
-{}
+{
+    operationFinished = Base::SequencerBase::signalFinished().connect([this] { queueFlush(); });
+}
+
+void QtPreviewUpdateScheduler::queueFlush()
+{
+    QMetaObject::invokeMethod(this, &QtPreviewUpdateScheduler::flush, Qt::QueuedConnection);
+}
+
+bool QtPreviewUpdateScheduler::waitsForRecompute(App::DocumentObject* object)
+{
+    App::Document* document = object->getDocument();
+    if (!document || !document->testStatus(App::Document::Recomputing)) {
+        return false;
+    }
+
+    if (!documentsStable.contains(document)) {
+        documentsStable[document] = document->signalBecameStable.connect(
+            [this](const App::Document&) { queueFlush(); }
+        );
+    }
+    // the recompute may have ended in its thread before the signal was connected
+    return document->testStatus(App::Document::Recomputing);
+}
 
 void QtPreviewUpdateScheduler::schedulePreviewRecompute(App::DocumentObject* object)
 {
@@ -51,16 +97,31 @@ void QtPreviewUpdateScheduler::schedulePreviewRecompute(App::DocumentObject* obj
 
     scheduled = true;
 
-    QMetaObject::invokeMethod(this, &QtPreviewUpdateScheduler::flush, Qt::QueuedConnection);
+    queueFlush();
 }
 
 void QtPreviewUpdateScheduler::flush()
 {
+    if (Base::Sequencer().isRunning()) {
+        return;
+    }
+
     scheduled = false;
+    documentsStable.clear();
 
     // use std::exchange to prevent race conditions on updates that could occur during a flush
     for (auto objects = std::exchange(this->toBeUpdated, {}); auto& object : objects) {
         if (object.expired()) {
+            continue;
+        }
+
+        auto* changed = object.get<App::DocumentObject>();
+        if (waitsForRecompute(changed)) {
+            toBeUpdated.emplace(changed);
+            continue;
+        }
+
+        if (isPreviewSwitchedOff(changed)) {
             continue;
         }
 

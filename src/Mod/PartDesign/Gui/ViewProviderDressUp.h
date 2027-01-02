@@ -83,6 +83,7 @@ public:
 
 protected:
     bool setEdit(int ModNum) override;
+    void recomputeEditedFeature() override;
     void updatePreviewColor() override;
 
 private:

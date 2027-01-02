@@ -159,20 +159,25 @@ void TaskFeatureParameters::slotDeletedObject(const Gui::ViewProviderDocumentObj
     }
 }
 
+void TaskFeatureParameters::setUpdateBlocked(bool value)
+{
+    blockUpdate = value;
+    if (vp) {
+        vp->blockPreviewUpdates(value);
+    }
+}
+
 void TaskFeatureParameters::onUpdateView(bool on)
 {
-    blockUpdate = !on;
+    setUpdateBlocked(!on);
     recomputeFeature();
 }
 
 void TaskFeatureParameters::recomputeFeature()
 {
     if (!blockUpdate) {
-        auto* feature = getObject<PartDesign::Feature>();
-        assert(feature);
-
-        feature->recomputeFeature();
-        feature->recomputePreview();
+        assert(vp);
+        vp->recomputeFeatureAndPreview();
     }
 }
 
@@ -204,6 +209,7 @@ bool TaskDlgFeatureParameters::accept()
             param->apply();
             isUpdateBlocked |= param->isUpdateBlocked();
         }
+        isUpdateBlocked |= vp->isRecomputePostponed();
         // Make sure the feature is what we are expecting
         // Should be fine but you never know...
         if (!feature->isDerivedFrom<PartDesign::Feature>()) {

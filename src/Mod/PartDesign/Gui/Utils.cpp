@@ -33,6 +33,7 @@
 #include <App/Part.h>
 #include <Gui/Application.h>
 #include <Gui/CommandT.h>
+#include <Gui/Document.h>
 #include <Gui/MainWindow.h>
 #include <Gui/MDIView.h>
 #include <Mod/PartDesign/App/Body.h>
@@ -56,6 +57,25 @@ using namespace Attacher;
 
 namespace PartDesignGui
 {
+
+ViewUpdateBlocker::ViewUpdateBlocker(const App::Document* document)
+{
+    for (auto* view : Gui::Application::Instance->getDocument(document)->getMDIViews()) {
+        if (view->updatesEnabled()) {
+            view->setUpdatesEnabled(false);
+            views.emplace_back(view);
+        }
+    }
+}
+
+ViewUpdateBlocker::~ViewUpdateBlocker()
+{
+    for (const auto& view : views) {
+        if (view) {
+            view->setUpdatesEnabled(true);
+        }
+    }
+}
 
 // TODO: Refactor DocumentObjectItem::getSubName() that has similar logic
 App::DocumentObject* getParent(App::DocumentObject* obj, std::string& subname)

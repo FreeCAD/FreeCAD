@@ -2516,15 +2516,19 @@ TopoShape& TopoShape::makeElementOffset(
     }
 
     BRepOffsetAPI_MakeOffsetShape mkOffset;
-    mkOffset.PerformByJoin(
-        shape.getShape(),
-        offset,
-        tol,
-        BRepOffset_Mode(offsetMode),
-        intersection ? Standard_True : Standard_False,
-        selfInter ? Standard_True : Standard_False,
-        GeomAbs_JoinType(join)
-    );
+    Part::runAbortable([&](const Message_ProgressRange& range) {
+        mkOffset.PerformByJoin(
+            shape.getShape(),
+            offset,
+            tol,
+            BRepOffset_Mode(offsetMode),
+            intersection ? Standard_True : Standard_False,
+            selfInter ? Standard_True : Standard_False,
+            GeomAbs_JoinType(join),
+            Standard_False,
+            range
+        );
+    });
 
     if (!mkOffset.IsDone()) {
         FC_THROWM(Base::CADKernelError, "BRepOffsetAPI_MakeOffsetShape not done");
@@ -3097,16 +3101,20 @@ TopoShape& TopoShape::makeElementThickSolid(
         remFace.Append(face.getShape());
     }
     BRepOffsetAPI_MakeThickSolid mkThick;
-    mkThick.MakeThickSolidByJoin(
-        shape.getShape(),
-        remFace,
-        offset,
-        tol,
-        BRepOffset_Mode(offsetMode),
-        intersection ? Standard_True : Standard_False,
-        selfInter ? Standard_True : Standard_False,
-        GeomAbs_JoinType(join)
-    );
+    Part::runAbortable([&](const Message_ProgressRange& range) {
+        mkThick.MakeThickSolidByJoin(
+            shape.getShape(),
+            remFace,
+            offset,
+            tol,
+            BRepOffset_Mode(offsetMode),
+            intersection ? Standard_True : Standard_False,
+            selfInter ? Standard_True : Standard_False,
+            GeomAbs_JoinType(join),
+            Standard_False,
+            range
+        );
+    });
     return makeElementShape(mkThick, shape, op);
 }
 
@@ -4245,7 +4253,7 @@ TopoShape& TopoShape::makeElementDefeaturing(
         mkDefeaturing.AddFaceToRemove(faceShape);
     }
 
-    mkDefeaturing.Build(std::make_unique<Part::ProgressIndicator>()->Start());
+    Part::runAbortable([&](const Message_ProgressRange& range) { mkDefeaturing.Build(range); });
     if (!mkDefeaturing.IsDone()) {
         Standard_SStream ss;
         mkDefeaturing.DumpErrors(ss);
@@ -4292,7 +4300,7 @@ TopoShape& TopoShape::makeElementGeneralFuse(
         FCBRepAlgoAPIHelper::setAutoFuzzy(&mkGFA);
     }
     mkGFA.SetNonDestructive(Standard_True);
-    mkGFA.Build(std::make_unique<Part::ProgressIndicator>()->Start());
+    Part::runAbortable([&](const Message_ProgressRange& range) { mkGFA.Build(range); });
     if (!mkGFA.IsDone()) {
         FC_THROWM(Base::CADKernelError, "GeneralFuse failed");
     }
@@ -4334,7 +4342,7 @@ TopoShape& TopoShape::makeElementXor(
     }
 
     if (Base::Sequencer().wasCanceled()) {
-        FC_THROWM(Base::CADKernelError, "User aborted");
+        FC_THROWM(Part::OperationAborted, "User aborted");
     }
 
     if (!op) {
@@ -6047,7 +6055,7 @@ TopoShape& TopoShape::makeElementBoolean(
     }
 
     if (Base::Sequencer().wasCanceled()) {
-        FC_THROWM(Base::CADKernelError, "User aborted");
+        FC_THROWM(Part::OperationAborted, "User aborted");
     }
 
     if (!op) {
@@ -6266,15 +6274,7 @@ TopoShape& TopoShape::makeElementBoolean(
     else if (tolerance < 0.0) {
         FCBRepAlgoAPIHelper::setAutoFuzzy(mk.get());
     }
-    {
-        // Without an enclosing operation the indicator's destruction drops the cancel
-        // request, so it has to be read while the indicator is alive.
-        Part::ProgressIndicator progress;
-        mk->Build(progress.Start());
-        if (progress.UserBreak()) {
-            FC_THROWM(Base::CADKernelError, "User aborted");
-        }
-    }
+    Part::runAbortable([&](const Message_ProgressRange& range) { mk->Build(range); });
     makeElementShape(*mk, inputs, op, elementMapPolicy);
 
     if (buildShell) {

@@ -25,7 +25,9 @@
 
 #pragma once
 
+#include <atomic>
 #include <cstddef>
+#include <fastsignals/signal.h>
 #include <FCGlobal.h>
 
 namespace Base
@@ -150,6 +152,20 @@ public:
      */
     bool wasCanceled() const;
 
+    /**
+     * Emitted after the outermost operation has ended, whether it was completed or aborted,
+     * when isRunning() returns false again. It is emitted in the thread that ran the operation
+     * and the slots must not throw.
+     */
+    static fastsignals::signal<void()>& signalFinished();
+
+    /**
+     * Ends the running operation from outside, for the case that its launcher was leaked and
+     * would never end it. The launcher has no effect anymore. Must only be called by the thread
+     * that runs the operation.
+     */
+    void forceStop();
+
     /// Check if the  operation is aborted by user
     virtual void checkAbort()
     {}
@@ -161,8 +177,6 @@ protected:
      * In this method startStep() gets invoked that can be reimplemented in sub-classes.
      */
     bool start(const char* pszStr, size_t steps);
-    /** Returns the number of steps. */
-    size_t numberOfSteps() const;
     /** Returns the current state of progress in percent. */
     int progressInPercent() const;
     /**
@@ -207,10 +221,10 @@ protected:
 protected:
     /** construction */
     SequencerBase();
-    SequencerBase(const SequencerBase&) = default;
-    SequencerBase(SequencerBase&&) = default;
-    SequencerBase& operator=(const SequencerBase&) = default;
-    SequencerBase& operator=(SequencerBase&&) = default;
+    SequencerBase(const SequencerBase&) = delete;
+    SequencerBase(SequencerBase&&) = delete;
+    SequencerBase& operator=(const SequencerBase&) = delete;
+    SequencerBase& operator=(SequencerBase&&) = delete;
     /**
      * Sets a text what the pending operation is doing. The default implementation
      * does nothing.
@@ -241,6 +255,9 @@ protected:
      * Reports that a nested operation makes progress. The display belongs to the
      * outermost operation and must not be changed, but a re-implementation can
      * handle pending input. The default implementation does nothing.
+     *
+     * Unlike the other methods to re-implement this one is called by any thread, at
+     * the same time as the outermost operation makes progress in its own thread.
      */
     virtual void refresh();
     /**
@@ -252,13 +269,16 @@ protected:
 
 protected:
     // NOLINTBEGIN
+    // Only used by the thread of the outermost operation
     size_t nProgress {0};   /**< Stores the current amount of progress.*/
     size_t nTotalSteps {0}; /**< Stores the total number of steps */
     // NOLINTEND
 
 private:
-    bool _bLocked {false};     /**< Lock/unlock sequencer. */
-    bool _bCanceled {false};   /**< Is set to true if the last pending operation was canceled */
+    // Used by any thread
+    std::atomic<bool> _bLocked {false};   /**< Lock/unlock sequencer. */
+    std::atomic<bool> _bCanceled {false}; /**< True if the last pending operation was canceled */
+    // Only used by the thread of the outermost operation
     int _nLastPercentage {-1}; /**< Progress in percent. */
 };
 
@@ -375,6 +395,19 @@ private:
  *
  * \endcode
  *
+ * \par Threads
+ * Launchers can be created in any thread, but each one must only be used by the thread that has
+ * created it; wasCanceled() is the exception and can be called by any thread. No locking is
+ * needed, as the progress has a single owner:
+ * - A launcher becomes the outermost one by an atomic operation if there is none. From then on
+ *   until it is destroyed only its thread uses the progress data of the sequencer.
+ * - Any other launcher, in whatever thread, is a nested one and leaves these data alone.
+ * - What other threads have to know, i.e. whether an operation is running or was canceled, is
+ *   atomic.
+ *
+ * So a thread never waits for another one here. This matters because a progress update can handle
+ * events, which can run any code, including code that waits for other threads.
+ *
  * @author Werner Mayer
  */
 class BaseExport SequencerLauncher
@@ -382,7 +415,6 @@ class BaseExport SequencerLauncher
 public:
     SequencerLauncher(const char* pszStr, size_t steps);
     ~SequencerLauncher();
-    size_t numberOfSteps() const;
     void setText(const char* pszTxt);
     bool next(bool canAbort = false);
     void setProgress(size_t);

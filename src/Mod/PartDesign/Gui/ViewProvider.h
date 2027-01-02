@@ -84,8 +84,10 @@ public:
 
     void toggleVisibility() override;
 
-    /// Toggles visibility of the preview
+    /// Shows the previous feature instead of this one, or the other way round
     void showPreviousFeature(bool);
+
+    void showPreview(bool enable) override;
 
     PyObject* getPyObject() override;
 
@@ -96,6 +98,17 @@ public:
     /// Serves as the entry point for ViewProviders that apply visual overlays
     /// (e.g. textures, highlights, thread visualization).
     virtual void updateOverlay() {};
+
+    /// Recomputes the feature and its preview after a parameter has changed. A call made while this
+    /// is running, i.e. from an event handled by a progress update, returns immediately and the
+    /// running call starts over, so that the result always belongs to the current parameters.
+    /// If neither the feature nor its preview is shown, this is postponed until one of them is.
+    void recomputeFeatureAndPreview();
+
+    /// Remembers that the feature has to be recomputed before it is shown or accepted
+    void postponeRecompute();
+    /// Returns true if the feature does not match its parameters because of a postponed recompute
+    bool isRecomputePostponed() const;
 
 protected:
     void setupContextMenu(QMenu* menu, QObject* receiver, const char* member) override;
@@ -116,6 +129,9 @@ protected:
      */
     virtual TaskDlgFeatureParameters* getEditDialog();
 
+    /// Recomputes the feature without its preview shape
+    virtual void recomputeEditedFeature();
+
     std::string oldWb;
     ViewProvider* previouslyShownViewProvider {nullptr};
 
@@ -123,6 +139,12 @@ protected:
 
 private:
     Gui::CoinPtr<PartGui::SoPreviewShape> pcToolPreview;
+    bool isRecomputingFeature {false};
+    bool isRecomputeRequested {false};
+    bool hasPostponedRecompute {false};
+
+    void recomputePostponedFeature();
+    void recomputeUntilUpToDate();
 };
 
 using ViewProviderPython = Gui::ViewProviderFeaturePythonT<ViewProvider>;

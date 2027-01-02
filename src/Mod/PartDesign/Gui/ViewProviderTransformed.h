@@ -76,6 +76,7 @@ public:
 
 protected:
     bool setEdit(int ModNum) override;
+    void recomputeEditedFeature() override;
 
     void attachPreview() override;
     void updatePreview() override;

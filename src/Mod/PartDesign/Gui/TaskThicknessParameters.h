@@ -81,7 +81,7 @@ private:
     void setupConnections();
     void updateModeControls(int mode);
     PartDesign::Thickness* onBeforeChange();
-    void onAfterChange(PartDesign::Thickness* obj);
+    void onAfterChange();
 
 private:
     std::unique_ptr<Ui_TaskThicknessParameters> ui;

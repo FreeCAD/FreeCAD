@@ -95,6 +95,17 @@ public:
     /// Switches preview on or off
     virtual void showPreview(bool enable);
 
+    /// Returns whether changes of the object update the preview automatically
+    bool arePreviewUpdatesBlocked() const
+    {
+        return _arePreviewUpdatesBlocked;
+    }
+    /// Keeps the shown preview when the object changes. The caller has to update it afterwards.
+    void blockPreviewUpdates(bool block)
+    {
+        _arePreviewUpdatesBlocked = block;
+    }
+
     /// Root of the preview scene graph; may be restructured freely by subclasses
     /// and by Python hooks.
     SoSeparator* getPreviewRootNode() const
@@ -125,6 +136,7 @@ protected:
 
 private:
     bool _isPreviewEnabled {false};
+    bool _arePreviewUpdatesBlocked {false};
 };
 
 /**

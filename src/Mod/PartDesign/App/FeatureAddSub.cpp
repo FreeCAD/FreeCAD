@@ -28,6 +28,7 @@
 
 #include <App/FeaturePythonPyImp.h>
 #include <Mod/Part/App/modelRefine.h>
+#include <Mod/Part/App/ProgressIndicator.h>
 #include <Mod/Part/App/TopoShapeOpCode.h>
 #include <GProp_GProps.hxx>
 #include <BRepGProp.hxx>
@@ -177,6 +178,9 @@ void FeatureAddSub::updatePreviewShape()
                 }
                 PreviewShape.setValue(common);
                 return;
+            }
+            catch (const Part::OperationAborted&) {
+                throw;  // not a failure, updatePreview() handles it
             }
             catch (Standard_Failure& e) {
                 notifyWarning(QString::fromUtf8(e.GetMessageString()));

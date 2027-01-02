@@ -2,12 +2,18 @@
 
 #include <gtest/gtest.h>
 
+#include <functional>
+
+#include <BRepPrimAPI_MakeBox.hxx>
+
 #include <src/App/InitApplication.h>
 #include <App/Document.h>
 #include <App/PropertyStandard.h>
 #include <Base/Interpreter.h>
+#include <Base/Sequencer.h>
 #include <Mod/Part/App/PartFeature.h>
 #include <Mod/Part/App/PreviewExtension.h>
+#include <Mod/Part/App/ProgressIndicator.h>
 
 /// Feature carrying the preview extension, counting recompute calls so the
 /// invalidation rules can be observed.
@@ -45,11 +51,15 @@ public:
     App::PropertyInteger TypeOnlyOutput;
 
     int recomputePreviewCalls {0};
+    std::function<void()> duringPreview;
 
 protected:
     App::DocumentObjectExecReturn* recomputePreview() override
     {
         ++recomputePreviewCalls;
+        if (duringPreview) {
+            duringPreview();
+        }
         return App::DocumentObject::StdReturn;
     }
 };
@@ -202,6 +212,62 @@ TEST_F(PreviewExtensionTest, invalidatePreviewForcesRecompute)
     feature->updatePreview();
 
     EXPECT_EQ(feature->recomputePreviewCalls, callsBefore + 1);
+}
+
+TEST_F(PreviewExtensionTest, changeDuringComputationLeavesPreviewStale)
+{
+    auto* feature = getFeature();
+    feature->invalidatePreview();
+    feature->duringPreview = [feature] {
+        // an event handled by a progress update
+        Base::SequencerLauncher operation("operation", 100);
+        feature->Trigger.setValue(42);
+    };
+
+    feature->updatePreview();
+    EXPECT_FALSE(feature->isPreviewFresh());
+
+    feature->duringPreview = [feature] {
+        Base::SequencerLauncher operation("operation", 100);
+        feature->PreviewShape.setValue(Part::TopoShape());
+    };
+    feature->updatePreview();
+    EXPECT_TRUE(feature->isPreviewFresh());
+}
+
+TEST_F(PreviewExtensionTest, changeByComputationItselfKeepsPreviewFresh)
+{
+    auto* feature = getFeature();
+    feature->invalidatePreview();
+    feature->duringPreview = [feature] {
+        feature->Trigger.setValue(42);
+    };
+
+    feature->updatePreview();
+
+    EXPECT_TRUE(feature->isPreviewFresh());
+}
+
+TEST_F(PreviewExtensionTest, abortedPreviewIsEmptyAndNotRestarted)
+{
+    auto* feature = getFeature();
+    feature->PreviewShape.setValue(BRepPrimAPI_MakeBox(1.0, 1.0, 1.0).Shape());
+    feature->invalidatePreview();
+    feature->duringPreview = [] {
+        throw Part::OperationAborted();
+    };
+
+    EXPECT_NO_THROW(feature->updatePreview());
+
+    EXPECT_TRUE(feature->isPreviewAborted());
+    EXPECT_TRUE(feature->isPreviewFresh());
+    EXPECT_FALSE(feature->PreviewShape.getShape().isNull());
+    EXPECT_FALSE(feature->PreviewShape.getShape().hasSubShape(TopAbs_SOLID));
+
+    feature->duringPreview = nullptr;
+    feature->invalidatePreview();
+    feature->updatePreview();
+    EXPECT_FALSE(feature->isPreviewAborted());
 }
 
 TEST_F(PreviewExtensionTest, mustRecomputePreviewFollowsMustRecompute)

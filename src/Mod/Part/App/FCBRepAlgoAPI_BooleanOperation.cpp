@@ -113,7 +113,15 @@ void FCBRepAlgoAPI_BooleanOperation::Build(const Message_ProgressRange& progress
         // cut argument and compound tool
         TopTools_ListOfShape myOriginalArguments = myArguments;
         TopTools_ListOfShape myOriginalTools = myTools;
-        RecursiveCutFusedTools(myOriginalArguments, myOriginalTools.First());
+        try {
+            RecursiveCutFusedTools(myOriginalArguments, myOriginalTools.First(), progressRange);
+        }
+        catch (...) {
+            myOperation = BOPAlgo_CUT;
+            myArguments = myOriginalArguments;
+            myTools = myOriginalTools;
+            throw;
+        }
         myArguments = myOriginalArguments;
         myTools = myOriginalTools;
     }
@@ -123,7 +131,13 @@ void FCBRepAlgoAPI_BooleanOperation::Build(const Message_ProgressRange& progress
     ) {
         // cut compound argument
         TopTools_ListOfShape myOriginalArguments = myArguments;
-        RecursiveCutCompound(myOriginalArguments.First());
+        try {
+            RecursiveCutCompound(myOriginalArguments.First(), progressRange);
+        }
+        catch (...) {
+            myArguments = myOriginalArguments;
+            throw;
+        }
         myArguments = myOriginalArguments;
     }
     else {
@@ -149,9 +163,12 @@ void FCBRepAlgoAPI_BooleanOperation::RecursiveAddTools(const TopoDS_Shape& theTo
 
 void FCBRepAlgoAPI_BooleanOperation::RecursiveCutFusedTools(
     const TopTools_ListOfShape& theOriginalArguments,
-    const TopoDS_Shape& theTool
+    const TopoDS_Shape& theTool,
+    const Message_ProgressRange& theRange
 )
 {
+    Message_ProgressScope scope(theRange, nullptr, 2);
+
     // get a list of shapes in the tool compound
     myTools.Clear();
     RecursiveAddTools(theTool);
@@ -162,7 +179,7 @@ void FCBRepAlgoAPI_BooleanOperation::RecursiveCutFusedTools(
         myArguments.Append(myTools.First());
         myTools.RemoveFirst();
         myOperation = BOPAlgo_FUSE;
-        Build();
+        Build(scope.Next());
 
         // restore original state
         myOperation = BOPAlgo_CUT;
@@ -181,11 +198,16 @@ void FCBRepAlgoAPI_BooleanOperation::RecursiveCutFusedTools(
     }
 
     // do the cut
-    Build();
+    Build(scope.Next());
 }
 
-void FCBRepAlgoAPI_BooleanOperation::RecursiveCutCompound(const TopoDS_Shape& theArgument)
+void FCBRepAlgoAPI_BooleanOperation::RecursiveCutCompound(
+    const TopoDS_Shape& theArgument,
+    const Message_ProgressRange& theRange
+)
 {
+    Message_ProgressScope scope(theRange, nullptr, theArgument.NbChildren());
+
     BRep_Builder builder;
     TopoDS_Compound comp;
     builder.MakeCompound(comp);
@@ -195,7 +217,7 @@ void FCBRepAlgoAPI_BooleanOperation::RecursiveCutCompound(const TopoDS_Shape& th
     for (; it.More(); it.Next()) {
         myArguments.Clear();
         myArguments.Append(it.Value());
-        Build();
+        Build(scope.Next());
 
         if (!IsDone()) {
             myShape = {};

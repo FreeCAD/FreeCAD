@@ -29,7 +29,13 @@
 #include <QObject>
 #include <QSet>
 
+#include <fastsignals/connection.h>
+
+#include <unordered_map>
+#include <unordered_set>
+
 #include <Mod/Part/App/PreviewExtension.h>
+#include <Mod/Part/PartGlobal.h>
 
 namespace PartGui
 {
@@ -41,8 +47,15 @@ namespace PartGui
  * Requests are queued and a flush is triggered via a queued connection,
  * ensuring that the actual update happens once the control returns to the
  * event loop after all pending property changes are processed.
+ *
+ * A progress update also runs the event loop, in the middle of the operation that
+ * reports it. The update is then left pending until that operation has ended. The same
+ * applies to a recompute of the document, which can run in another thread.
+ *
+ * An object whose preview has been switched off in the meantime is skipped. Its preview stays
+ * stale and is computed when it is switched on again.
  */
-class QtPreviewUpdateScheduler final: public QObject, public Part::PreviewUpdateScheduler
+class PartGuiExport QtPreviewUpdateScheduler final: public QObject, public Part::PreviewUpdateScheduler
 {
     Q_OBJECT
 
@@ -63,6 +76,11 @@ private Q_SLOTS:
 private:
     std::unordered_set<App::DocumentObjectWeakPtrT> toBeUpdated;
     bool scheduled = false;
+    fastsignals::scoped_connection operationFinished;
+    std::unordered_map<const App::Document*, fastsignals::scoped_connection> documentsStable;
+
+    void queueFlush();
+    bool waitsForRecompute(App::DocumentObject* object);
 };
 
 }  // namespace PartGui

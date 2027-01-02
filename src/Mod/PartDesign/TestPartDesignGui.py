@@ -421,6 +421,463 @@ class CreateBody(unittest.TestCase):
 #       FreeCAD.closeDocument("SketchGuiTest")
 
 
+class TestFeaturePreview(unittest.TestCase):
+    """Preview updates requested by the task panel of a feature."""
+
+    class PreviewCounter:
+        def __init__(self, feature):
+            self.feature = feature
+            self.count = 0
+
+        def slotChangedObject(self, obj, prop):
+            if obj == self.feature and prop == "PreviewShape":
+                self.count += 1
+
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("PartDesignFeaturePreview")
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        sketch.addGeometry(Part.Circle(FreeCAD.Vector(), FreeCAD.Vector(0, 0, 1), 5), False)
+        self.Pad = body.newObject("PartDesign::Pad", "Pad")
+        self.Pad.Profile = sketch
+        self.Pad.Length = 10
+        self.Doc.recompute()
+
+    def tearDown(self):
+        FreeCADGui.Control.closeDialog()
+        FreeCAD.closeDocument(self.Doc.Name)
+
+    def testParameterChangeComputesPreviewOnce(self):
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(self.Pad.Name))
+        FreeCADGui.updateGui()
+        edit = FreeCADGui.getMainWindow().findChild(QtGui.QWidget, "lengthEdit")
+        self.assertIsNotNone(edit)
+
+        counter = self.PreviewCounter(self.Pad)
+        FreeCAD.addDocumentObserver(counter)
+        self.addCleanup(FreeCAD.removeDocumentObserver, counter)
+        edit.setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+
+        self.assertAlmostEqual(self.Pad.Length.Value, 20)
+        self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 20, places=3)
+        self.assertEqual(counter.count, 1)
+
+    def testParameterChangeDuringRecompute(self):
+        """The older of two nested recomputes must not determine the result."""
+
+        class ChangeDuringRecompute:
+            def __init__(self, feature, edit):
+                self.feature = feature
+                self.edit = edit
+                self.states = []
+
+            def slotBeforeChangeObject(self, obj, prop):
+                # the result of the first recompute is complete, but not stored yet
+                if obj == self.feature and prop == "Shape" and not self.states:
+                    self.states = list(obj.State)
+                    self.edit.setProperty("rawValue", 30.0)
+
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(self.Pad.Name))
+        FreeCADGui.updateGui()
+        edit = FreeCADGui.getMainWindow().findChild(QtGui.QWidget, "lengthEdit")
+        self.assertIsNotNone(edit)
+
+        observer = ChangeDuringRecompute(self.Pad, edit)
+        FreeCAD.addDocumentObserver(observer)
+        self.addCleanup(FreeCAD.removeDocumentObserver, observer)
+        edit.setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+
+        self.assertIn("Recompute", observer.states)
+        self.assertAlmostEqual(self.Pad.Length.Value, 30)
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 30, places=3)
+        self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 30, places=3)
+
+    def startCounting(self):
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(self.Pad.Name))
+        FreeCADGui.updateGui()
+        counter = self.PreviewCounter(self.Pad)
+        FreeCAD.addDocumentObserver(counter)
+        self.addCleanup(FreeCAD.removeDocumentObserver, counter)
+        return counter
+
+    def testHiddenPreviewIsNotComputed(self):
+        counter = self.startCounting()
+        window = FreeCADGui.getMainWindow()
+        box = window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox")
+        edit = window.findChild(QtGui.QWidget, "lengthEdit")
+
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(True)
+        box.setChecked(False)
+        edit.setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+        self.assertEqual(counter.count, 0)
+
+        box.setChecked(True)
+        self.assertEqual(counter.count, 1)
+        self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 20, places=3)
+
+    class ShapeCounter:
+        def __init__(self, *features):
+            self.features = features
+            self.shapes = 0
+            self.previews = 0
+
+        def slotChangedObject(self, obj, prop):
+            if obj in self.features:
+                self.shapes += prop == "Shape"
+                self.previews += prop == "PreviewShape"
+
+    def countShapes(self, *features):
+        counter = self.ShapeCounter(*features)
+        FreeCAD.addDocumentObserver(counter)
+        self.addCleanup(FreeCAD.removeDocumentObserver, counter)
+        return counter
+
+    def changeLengthWithoutAnyView(self):
+        """Issue 23505: neither the final result nor the preview is shown."""
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(self.Pad.Name))
+        FreeCADGui.updateGui()
+        window = FreeCADGui.getMainWindow()
+        window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox").setChecked(False)
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(False)
+        counter = self.countShapes(self.Pad)
+        window.findChild(QtGui.QWidget, "lengthEdit").setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+        self.assertAlmostEqual(self.Pad.Length.Value, 20)
+        self.assertEqual((counter.shapes, counter.previews), (0, 0))
+        return counter
+
+    def testInvisibleFeatureIsComputedWhenShown(self):
+        counter = self.changeLengthWithoutAnyView()
+        window = FreeCADGui.getMainWindow()
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(True)
+        self.assertEqual(counter.shapes, 1)
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+
+    def testInvisibleFeatureIsComputedWhenMadeVisible(self):
+        self.changeLengthWithoutAnyView()
+        self.Pad.ViewObject.Visibility = True
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+
+    def testErrorOfInvisibleDressUpIsShownWithPreview(self):
+        body = self.Pad.getParentGeoFeatureGroup()
+        fillet = body.newObject("PartDesign::Fillet", "Fillet")
+        edges = enumerate(self.Pad.Shape.Edges, 1)
+        circle = next(f"Edge{i}" for i, edge in edges if edge.Curve.TypeId == "Part::GeomCircle")
+        fillet.Base = (self.Pad, [circle])
+        fillet.Radius = 1
+        self.Doc.recompute()
+        self.assertTrue(fillet.isValid())
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(fillet.Name))
+        FreeCADGui.updateGui()
+        window = FreeCADGui.getMainWindow()
+        preview = window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox")
+        preview.setChecked(False)
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(False)
+        window.findChild(QtGui.QWidget, "filletRadius").setProperty("rawValue", 50.0)
+        FreeCADGui.updateGui()
+        self.assertTrue(fillet.isValid())  # not computed yet
+
+        color = fillet.ViewObject.PreviewShapeNode.getField("color")
+        validColor = color.get()
+        preview.setChecked(True)
+        self.assertFalse(fillet.isValid())
+        self.assertNotEqual(color.get(), validColor)
+
+    def testInvisibleFeatureIsComputedForPreview(self):
+        self.changeLengthWithoutAnyView()
+        window = FreeCADGui.getMainWindow()
+        window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox").setChecked(True)
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+        self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 20, places=3)
+
+    def testInvisibleFeatureIsComputedWhenAccepted(self):
+        self.changeLengthWithoutAnyView()
+        FreeCADGui.Control.activeTaskDialog().accept()
+        FreeCADGui.updateGui()
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+        self.assertIn("Up-to-date", self.Pad.State)
+
+    def testInvisiblePrimitiveIsComputedWhenShown(self):
+        body = self.Pad.getParentGeoFeatureGroup()
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        self.Doc.recompute()
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(box.Name))
+        window = FreeCADGui.getMainWindow()
+        window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox").setChecked(False)
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(False)
+        counter = self.countShapes(box)
+        window.findChild(QtGui.QWidget, "boxHeight").setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+        self.assertAlmostEqual(box.Height.Value, 20)
+        self.assertEqual((counter.shapes, counter.previews), (0, 0))
+        window.findChild(QtGui.QCheckBox, "showFinalCheckBox").setChecked(True)
+        self.assertAlmostEqual(box.Shape.BoundBox.ZLength, 20, places=3)
+
+    def checkNewFeatureIsNotPainted(self, command, item=0, select=None):
+        """Issue 23505: the views must not be painted until the panel has hidden the result."""
+        body = self.Pad.getParentGeoFeatureGroup()
+        FreeCADGui.activeView().setActiveObject("pdbody", body)
+        FreeCADGui.updateGui()
+        view = FreeCADGui.getMainWindow().centralWidget().activeSubWindow().widget()
+        existing = self.Doc.Objects
+        states = []
+
+        class Observer:
+            def slotCreatedObject(self, obj):
+                states.append(view.updatesEnabled())
+
+            def slotChangedObject(self, obj, prop):
+                if prop == "Shape" and obj not in existing and obj.ViewObject.Visibility:
+                    states.append(view.updatesEnabled())
+
+        observer = Observer()
+        FreeCAD.addDocumentObserver(observer)
+        self.addCleanup(FreeCAD.removeDocumentObserver, observer)
+        FreeCADGui.Selection.clearSelection()
+        if select:
+            FreeCADGui.Selection.addSelection(select)
+        FreeCADGui.runCommand(command, item)
+        self.assertTrue(states)
+        self.assertFalse(any(states))
+        self.assertTrue(view.updatesEnabled())
+        self.assertFalse(body.Tip.ViewObject.Visibility)
+
+    def testNewPadIsNotShownBeforePreview(self):
+        body = self.Pad.getParentGeoFeatureGroup()
+        sketch = body.newObject("Sketcher::SketchObject", "Second")
+        sketch.addGeometry(Part.Circle(FreeCAD.Vector(), FreeCAD.Vector(0, 0, 1), 7), False)
+        self.Doc.recompute()
+        self.checkNewFeatureIsNotPainted("PartDesign_Pad", select=sketch)
+
+    def testNewPrimitiveIsNotShownBeforePreview(self):
+        self.checkNewFeatureIsNotPainted("PartDesign_CompPrimitiveAdditive")
+
+    def testNewPatternIsNotShownBeforePreview(self):
+        self.checkNewFeatureIsNotPainted("PartDesign_PolarPattern", select=self.Pad)
+
+    def makePattern(self, inMultiTransform):
+        body = self.Pad.getParentGeoFeatureGroup()
+        sketch = body.newObject("Sketcher::SketchObject", "Small")
+        sketch.addGeometry(Part.Circle(FreeCAD.Vector(3, 0), FreeCAD.Vector(0, 0, 1), 0.5), False)
+        pocket = body.newObject("PartDesign::Pocket", "Pocket")
+        pocket.Profile = sketch
+        pocket.Reversed = True
+        pocket.Length = 5
+        pattern = body.newObject("PartDesign::PolarPattern", "Pattern")
+        pattern.Axis = (sketch, ["N_Axis"])
+        pattern.Occurrences = 3
+        top = pattern
+        if inMultiTransform:
+            top = body.newObject("PartDesign::MultiTransform", "MultiTransform")
+            top.Transformations = [pattern]
+        top.Originals = [pocket]
+        body.Tip = top
+        self.Doc.recompute()
+        self.assertTrue(top.isValid())
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(top.Name))
+        FreeCADGui.updateGui()
+        if inMultiTransform:
+            transforms = FreeCADGui.getMainWindow().findChild(
+                QtGui.QListWidget, "listTransformFeatures"
+            )
+            transforms.setCurrentRow(0)
+            transforms.activated.emit(transforms.model().index(0, 0))
+            FreeCADGui.updateGui()
+        return pattern, top
+
+    def wait(self, ms):
+        loop = QtCore.QEventLoop()
+        QtCore.QTimer.singleShot(ms, loop.quit)
+        loop.exec_()
+
+    def checkUpdateViewOfPattern(self, inMultiTransform):
+        """Issue 20185: nothing is updated while "Recompute on change" is off."""
+        pattern, top = self.makePattern(inMultiTransform)
+        window = FreeCADGui.getMainWindow()
+        updateView = window.findChild(QtGui.QCheckBox, "checkBoxUpdateView")
+        occurrences = window.findChild(QtGui.QAbstractSpinBox, "spinOccurrences")
+        volume = top.Shape.Volume
+
+        updateView.setChecked(False)
+        counter = self.countShapes(top)
+        occurrences.stepBy(1)
+        self.wait(1000)  # the panel delays the recompute
+        self.assertEqual(pattern.Occurrences, 4)
+        self.assertEqual((counter.shapes, counter.previews), (0, 0))
+        return pattern, top, updateView, volume
+
+    def checkUpdateViewSwitchedOn(self, inMultiTransform):
+        _, top, updateView, volume = self.checkUpdateViewOfPattern(inMultiTransform)
+        updateView.setChecked(True)
+        self.wait(1000)
+        self.assertLess(top.Shape.Volume, volume - 1)
+
+    def testUpdateViewOfPattern(self):
+        self.checkUpdateViewSwitchedOn(inMultiTransform=False)
+
+    def testUpdateViewOfMultiTransform(self):
+        self.checkUpdateViewSwitchedOn(inMultiTransform=True)
+
+    def checkAcceptWithoutUpdateView(self, inMultiTransform):
+        _, top, _, volume = self.checkUpdateViewOfPattern(inMultiTransform)
+        FreeCADGui.Control.activeTaskDialog().accept()
+        FreeCADGui.updateGui()
+        self.assertLess(top.Shape.Volume, volume - 1)
+        self.assertIn("Up-to-date", top.State)
+
+    def testPatternIsComputedWhenAccepted(self):
+        self.checkAcceptWithoutUpdateView(inMultiTransform=False)
+
+    def testMultiTransformIsComputedWhenAccepted(self):
+        self.checkAcceptWithoutUpdateView(inMultiTransform=True)
+
+    def testDefeaturingPreviewShowsRemovedFaces(self):
+        """Issue 23254: the preview must not need another operation with the whole shape."""
+        body = self.Pad.getParentGeoFeatureGroup()
+        box = body.newObject("PartDesign::SubtractiveBox", "Notch")
+        box.Length = box.Width = box.Height = 2
+        self.Doc.recompute()
+        names = [
+            f"Face{i}"
+            for i, face in enumerate(box.Shape.Faces, 1)
+            if face.BoundBox.DiagonalLength < 4
+        ]
+        self.assertEqual(len(names), 5)
+        defeaturing = body.newObject("PartDesign::Defeaturing", "Defeaturing")
+        defeaturing.Base = (box, names)
+        self.Doc.recompute()
+        self.assertTrue(defeaturing.isValid())
+        defeaturing.ViewObject.showPreview(True)
+        self.assertEqual(len(defeaturing.PreviewShape.Faces), len(names))
+        area = sum(box.Shape.getElement(name).Area for name in names)
+        self.assertAlmostEqual(defeaturing.PreviewShape.Area, area, places=5)
+
+    def testPendingPreviewIsDroppedWhenSwitchedOff(self):
+        counter = self.startCounting()
+        self.Pad.Length = 20
+        self.Pad.ViewObject.showPreview(False)
+        FreeCADGui.updateGui()
+        self.assertEqual(counter.count, 0)
+        self.assertFalse(self.Pad.isPreviewFresh())
+
+    def testUnlockAfterLeakedProgressIndicator(self):
+        counter = self.startCounting()
+        progress = FreeCAD.Base.ProgressIndicator()
+        self.addCleanup(progress.stop)
+        progress.start("never stopped", 100)
+        self.Pad.Length = 20
+        FreeCADGui.updateGui()
+        self.assertEqual(counter.count, 0)
+
+        window = FreeCADGui.getMainWindow()
+        # the unlock requires many events without any progress
+        receiver = QtCore.QObject()
+        for _ in range(60):
+            QApplication.sendEvent(receiver, QtCore.QEvent(QtCore.QEvent.User))
+        QApplication.sendEvent(
+            window,
+            QtGui.QKeyEvent(
+                QtCore.QEvent.KeyPress, QtCore.Qt.Key_Escape, QtCore.Qt.ControlModifier
+            ),
+        )
+        FreeCADGui.updateGui()
+        self.assertEqual(counter.count, 1)
+
+
+class TestSpinBoxDuringOperation(unittest.TestCase):
+    """Input of a spin box that is delivered while an operation is running."""
+
+    def setUp(self):
+        self.box = QtGui.QSpinBox()
+        self.box.resize(200, 40)
+        self.box.setRange(0, 1000)
+        self.box.show()
+        self.addCleanup(self.box.deleteLater)
+        FreeCADGui.updateGui()
+
+    def send(self, event):
+        QApplication.sendEvent(self.box, event)
+
+    def arrowEvent(self, kind, buttons):
+        option = QtGui.QStyleOptionSpinBox()
+        self.box.initStyleOption(option)
+        rect = self.box.style().subControlRect(
+            QtGui.QStyle.CC_SpinBox, option, QtGui.QStyle.SC_SpinBoxUp, self.box
+        )
+        return QtGui.QMouseEvent(
+            kind,
+            QtCore.QPointF(rect.center()),
+            QtCore.QPointF(self.box.mapToGlobal(rect.center())),
+            QtCore.Qt.LeftButton,
+            buttons,
+            QtCore.Qt.NoModifier,
+        )
+
+    def press(self):
+        self.send(self.arrowEvent(QtCore.QEvent.MouseButtonPress, QtCore.Qt.LeftButton))
+
+    def release(self):
+        self.send(self.arrowEvent(QtCore.QEvent.MouseButtonRelease, QtCore.Qt.NoButton))
+
+    def wheel(self):
+        pos = QtCore.QPointF(self.box.rect().center())
+        self.send(
+            QtGui.QWheelEvent(
+                pos,
+                QtCore.QPointF(self.box.mapToGlobal(pos.toPoint())),
+                QtCore.QPoint(0, 0),
+                QtCore.QPoint(0, 120),
+                QtCore.Qt.NoButton,
+                QtCore.Qt.NoModifier,
+                QtCore.Qt.NoScrollPhase,
+                False,
+            )
+        )
+
+    def wait(self, ms):
+        loop = QtCore.QEventLoop()
+        QtCore.QTimer.singleShot(ms, loop.quit)
+        loop.exec_()
+
+    def runOperation(self, action):
+        progress = FreeCAD.Base.ProgressIndicator()
+        progress.start("operation", 100)
+        try:
+            action()
+        finally:
+            progress.stop()
+
+    def testReleaseEndsStepping(self):
+        self.press()
+        self.assertEqual(self.box.value(), 1)
+        self.runOperation(self.release)
+        self.wait(1000)
+        self.assertEqual(self.box.value(), 1)
+
+    def testHeldButtonDoesNotStepDuringOperation(self):
+        self.press()
+        self.runOperation(lambda: self.wait(1000))
+        self.assertEqual(self.box.value(), 1)
+        self.wait(1000)
+        self.assertGreater(self.box.value(), 1)  # continues after the operation
+        self.release()
+
+    def testWheelIsIgnoredDuringOperation(self):
+        # the wheel is ignored anyway without the focus
+        self.box.activateWindow()
+        self.box.setFocus()
+        FreeCADGui.updateGui()
+        self.assertTrue(self.box.hasFocus())
+        self.runOperation(self.wheel)
+        self.assertEqual(self.box.value(), 0)
+        self.wheel()
+        self.assertEqual(self.box.value(), 1)
+
+
 class TestShapeBinder(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignTestShapeBinder")

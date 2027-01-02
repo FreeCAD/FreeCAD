@@ -94,6 +94,7 @@
 #include <Base/PrecisionPy.h>
 #include <Base/ProgressIndicatorPy.h>
 #include <Base/RotationPy.h>
+#include <Base/Sequencer.h>
 #include <Base/ConsoleModulePy.h>
 #include <Base/UniqueNameManager.h>
 #include <Base/TimeInfo.h>
@@ -399,6 +400,9 @@ Application::Application(std::map<std::string,std::string> &mConfig)
 {
     mpcPramManager["System parameter"] = _pcSysParamMngr;
     mpcPramManager["User parameter"] = _pcUserParamMngr;
+
+    // The sequencer must be created in the main thread, before another thread can ask for it
+    Base::Sequencer();
 
     _stopRecomputeThread = false;
     _recomputeThread = std::thread(&Application::recomputeWorker, this);

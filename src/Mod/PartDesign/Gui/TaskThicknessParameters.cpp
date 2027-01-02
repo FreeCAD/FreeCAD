@@ -175,9 +175,9 @@ PartDesign::Thickness* TaskThicknessParameters::onBeforeChange()
     return getObject<PartDesign::Thickness>();
 }
 
-void TaskThicknessParameters::onAfterChange(PartDesign::Thickness* obj)
+void TaskThicknessParameters::onAfterChange()
 {
-    obj->recomputeFeature();
+    recomputeFeature();
     // hide the thickness if there was a computation error
     hideOnError();
 }
@@ -186,7 +186,7 @@ void TaskThicknessParameters::onValueChanged(double angle)
 {
     if (PartDesign::Thickness* thickness = onBeforeChange()) {
         thickness->Value.setValue(angle);
-        onAfterChange(thickness);
+        onAfterChange();
     }
 }
 
@@ -194,7 +194,7 @@ void TaskThicknessParameters::onJoinTypeChanged(int join)
 {
     if (PartDesign::Thickness* thickness = onBeforeChange()) {
         thickness->Join.setValue(join);
-        onAfterChange(thickness);
+        onAfterChange();
     }
 }
 
@@ -202,7 +202,7 @@ void TaskThicknessParameters::onModeChanged(int mode)
 {
     if (PartDesign::Thickness* thickness = onBeforeChange()) {
         thickness->Mode.setValue(mode);
-        onAfterChange(thickness);
+        onAfterChange();
     }
     updateModeControls(mode);
     setGizmoPositions();
@@ -229,7 +229,7 @@ void TaskThicknessParameters::onReversedChanged(bool on)
 {
     if (PartDesign::Thickness* thickness = onBeforeChange()) {
         thickness->Reversed.setValue(on);
-        onAfterChange(thickness);
+        onAfterChange();
 
         setGizmoPositions();
     }
@@ -244,7 +244,7 @@ void TaskThicknessParameters::onIntersectionChanged(bool on)
 {
     if (PartDesign::Thickness* thickness = onBeforeChange()) {
         thickness->Intersection.setValue(on);
-        onAfterChange(thickness);
+        onAfterChange();
     }
 }
 

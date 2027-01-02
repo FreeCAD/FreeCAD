@@ -30,6 +30,7 @@ add_executable(Base_tests_run
         Reader.cpp
         Rotation.cpp
         SchemaTests.cpp
+        Sequencer.cpp
         ServiceProvider.cpp
         Sha1.cpp
         Stream.cpp

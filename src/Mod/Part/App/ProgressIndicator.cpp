@@ -41,6 +41,10 @@ constexpr std::chrono::seconds minimumDuration {2};
 constexpr std::chrono::milliseconds updateInterval {100};
 }  // namespace
 
+OperationAborted::OperationAborted(const std::string& message)
+    : Base::CADKernelError(message)
+{}
+
 /*!
   \code
   #include <XSControl_WorkSession.hxx>
@@ -56,7 +60,8 @@ constexpr std::chrono::milliseconds updateInterval {100};
  */
 
 ProgressIndicator::ProgressIndicator()
-    : startTime(std::chrono::steady_clock::now())
+    : owner(std::this_thread::get_id())
+    , startTime(std::chrono::steady_clock::now())
 {
     progress = std::make_unique<Base::SequencerLauncher>("Processing...", 100);
 }
@@ -66,6 +71,9 @@ ProgressIndicator::~ProgressIndicator() = default;
 void ProgressIndicator::Show(const Message_ProgressScope& theScope, const Standard_Boolean isForce)
 {
     (void)isForce;
+    if (std::this_thread::get_id() != owner) {
+        return;
+    }
     // Checked before the position is recorded, so the first update after the
     // delay is forwarded even if the position has not changed in the meantime.
     const auto now = std::chrono::steady_clock::now();

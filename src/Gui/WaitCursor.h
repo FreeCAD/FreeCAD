@@ -24,6 +24,9 @@
 
 #include <FCGlobal.h>
 
+class QEvent;
+class QObject;
+
 namespace Gui
 {
 
@@ -89,6 +92,12 @@ public:
      * and reinstalling the event filter, if a WaitCursor is active.
      */
     static void resume();
+
+    /**
+     * @brief Returns true for the release of a button or key that may end the stepping of a
+     * spin box. A spin box that does not get it keeps stepping, so it must not be filtered.
+     */
+    static bool isSpinBoxRelease(const QObject* receiver, const QEvent* event);
 
 private:
     FilterEventsFlags filter;

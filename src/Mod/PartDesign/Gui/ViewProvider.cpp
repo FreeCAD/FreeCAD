@@ -22,6 +22,11 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <cassert>
+#include <utility>
+
+#include <Standard_Failure.hxx>
+
 #include <QMessageBox>
 #include <QAction>
 #include <QMenu>
@@ -29,8 +34,10 @@
 #include <Inventor/nodes/SoPickStyle.h>
 #include <BRep_Builder.hxx>
 
+#include <Base/Console.h>
 #include <Base/Exception.h>
 #include <Base/ServiceProvider.h>
+#include <Base/Tools.h>
 #include <App/Document.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
@@ -223,6 +230,8 @@ TaskDlgFeatureParameters* ViewProvider::getEditDialog()
 void ViewProvider::unsetEdit(int ModNum)
 {
     showPreview(false);
+    blockPreviewUpdates(false);
+    hasPostponedRecompute = false;
 
     // return to the WB we were in before editing the PartDesign feature
     if (!oldWb.empty()) {
@@ -280,6 +289,78 @@ void ViewProvider::updatePreview()
     }
 }
 
+void ViewProvider::showPreview(bool enable)
+{
+    if (enable) {
+        // the preview is made from the result of the feature
+        recomputePostponedFeature();
+    }
+    ViewProviderPreviewExtension::showPreview(enable);
+}
+
+void ViewProvider::postponeRecompute()
+{
+    hasPostponedRecompute = true;
+}
+
+bool ViewProvider::isRecomputePostponed() const
+{
+    return hasPostponedRecompute;
+}
+
+void ViewProvider::recomputePostponedFeature()
+{
+    if (hasPostponedRecompute) {
+        recomputeUntilUpToDate();
+    }
+}
+
+void ViewProvider::recomputeFeatureAndPreview()
+{
+    if (!isPreviewEnabled() && !Visibility.getValue()) {
+        postponeRecompute();
+        return;
+    }
+    recomputeUntilUpToDate();
+}
+
+void ViewProvider::recomputeEditedFeature()
+{
+    getObject<PartDesign::Feature>()->recomputeFeature();
+}
+
+void ViewProvider::recomputeUntilUpToDate()
+{
+    isRecomputeRequested = true;
+    if (isRecomputingFeature) {
+        return;
+    }
+
+    auto* feature = getObject<PartDesign::Feature>();
+    assert(feature);
+
+    Base::StateLocker lock(isRecomputingFeature);
+    while (std::exchange(isRecomputeRequested, false)) {
+        hasPostponedRecompute = false;
+        recomputeEditedFeature();
+        if (isRecomputeRequested) {
+            continue;  // the preview would be outdated as well
+        }
+        feature->invalidatePreview();
+        if (isPreviewEnabled()) {  // otherwise it is computed when it is switched on
+            try {
+                feature->updatePreview();
+            }
+            catch (const Base::Exception& e) {
+                e.reportException();
+            }
+            catch (const Standard_Failure& e) {
+                Base::Console().error("Preview failed: {}\n", e.GetMessageString());
+            }
+        }
+    }
+}
+
 void ViewProvider::makeChildrenVisible()
 {
     for (const auto child : claimChildren()) {
@@ -314,6 +395,13 @@ void ViewProvider::onChanged(const App::Property* prop)
     }
 
     PartGui::ViewProviderPartExt::onChanged(prop);
+
+    if (prop == &Visibility && Visibility.getValue()) {
+        const App::Document* document = getObject() ? getObject()->getDocument() : nullptr;
+        if (document && !document->isPerformingTransaction()) {
+            recomputePostponedFeature();
+        }
+    }
 }
 
 Gui::ViewProvider* ViewProvider::startEditing(int ModNum)

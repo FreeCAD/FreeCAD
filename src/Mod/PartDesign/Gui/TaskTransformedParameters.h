@@ -79,6 +79,9 @@ public:
     explicit TaskTransformedParameters(TaskMultiTransformParameters* parentTask);
     ~TaskTransformedParameters() override;
 
+    /// Returns true if "Recompute on change" is off, for the parent MultiTransform feature as well
+    bool isUpdateBlocked() const;
+
     /// Apply changes for python console
     virtual void apply() = 0;
 

@@ -21,6 +21,7 @@
  ***************************************************************************/
 
 
+#include <QAbstractSpinBox>
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QKeyEvent>
@@ -49,11 +50,15 @@ struct SequencerBarPrivate
 {
     ProgressBar* bar;
     WaitCursor* waitCursor;
+    // Only used by the thread of the running operation
     QElapsedTimer measureTime;
     QElapsedTimer progressTime;
-    QElapsedTimer checkAbortTime;
     QString text;
-    bool guiThread;
+    // Only used by the GUI thread, also while an operation is running in another thread
+    QElapsedTimer refreshTime;
+    QElapsedTimer checkAbortTime;
+    // Set by the thread of the running operation
+    std::atomic<bool> guiThread;
     // Incremented when an operation ends
     std::atomic<unsigned> run {0};
 
@@ -126,6 +131,8 @@ SequencerBar::SequencerBar()
     d->bar = nullptr;
     d->waitCursor = nullptr;
     d->guiThread = true;
+    d->refreshTime.start();
+    d->checkAbortTime.start();
 }
 
 SequencerBar::~SequencerBar()
@@ -174,7 +181,6 @@ void SequencerBar::startStep()
             Q_ARG(int, (int)nTotalSteps)
         );
         d->progressTime.start();
-        d->checkAbortTime.start();
         d->measureTime.start();
         QMetaObject::invokeMethod(d->bar, "aboutToShow", Qt::QueuedConnection);
         d->bar->enterControlEvents(d->guiThread);
@@ -183,6 +189,7 @@ void SequencerBar::startStep()
         d->guiThread = true;
         d->bar->setRangeEx(0, (int)nTotalSteps);
         d->progressTime.start();
+        d->refreshTime.start();
         d->checkAbortTime.start();
         d->measureTime.start();
         d->waitCursor = new Gui::WaitCursor;
@@ -288,8 +295,8 @@ void SequencerBar::refresh()
         return;
     }
     // same rate as the updates of the progress bar
-    if (d->progressTime.elapsed() > 100) {
-        d->progressTime.restart();
+    if (d->refreshTime.elapsed() > 100) {
+        d->refreshTime.restart();
         d->bar->resetObserveEventFilter();
         qApp->processEvents();
     }
@@ -310,6 +317,7 @@ void SequencerBar::setValue(int step)
             }
             else {
                 d->bar->setValueEx(d->bar->value() + 1);
+                d->refreshTime.restart();
                 qApp->processEvents();
             }
         }
@@ -331,6 +339,7 @@ void SequencerBar::setValue(int step)
                     showRemainingTime();
                 }
                 d->bar->resetObserveEventFilter();
+                d->refreshTime.restart();
                 qApp->processEvents();
             }
         }
@@ -667,6 +676,10 @@ bool ProgressBar::eventFilter(QObject* o, QEvent* e)
         }
 
         // main thread
+        if (WaitCursor::isSpinBoxRelease(o, e)) {
+            return QProgressBar::eventFilter(o, e);
+        }
+
         switch (e->type()) {
             // check for ESC
             case QEvent::KeyPress: {
@@ -678,7 +691,12 @@ bool ProgressBar::eventFilter(QObject* o, QEvent* e)
                         // tries to unlock the application if it hangs (probably due to incorrect
                         // usage of Base::Sequencer)
                         if (ke->modifiers() & (Qt::ControlModifier | Qt::AltModifier)) {
-                            sequencer->resetData();
+                            if (sequencer->d->waitCursor) {
+                                sequencer->forceStop();
+                            }
+                            else {
+                                sequencer->resetData();
+                            }
                             return true;
                         }
                     }
@@ -708,6 +726,16 @@ bool ProgressBar::eventFilter(QObject* o, QEvent* e)
             case QEvent::NativeGesture:
             case QEvent::ContextMenu: {
                 if (!d->isModalDialog(o)) {
+                    return true;
+                }
+            } break;
+
+            // A step of a spin box usually starts another operation, which must not happen within
+            // the running one. A timer that is still needed fires again.
+            case QEvent::Wheel:
+            case QEvent::Timer: {
+                if (qobject_cast<QAbstractSpinBox*>(o) && !d->isModalDialog(o)) {
+                    e->accept();  // do not pass the wheel event on to the parent
                     return true;
                 }
             } break;
