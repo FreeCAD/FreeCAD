@@ -108,7 +108,11 @@ SelectionGatePython::SelectionGatePython(const Py::Object& obj)
     : gate(obj)
 {}
 
-SelectionGatePython::~SelectionGatePython() = default;
+SelectionGatePython::~SelectionGatePython()
+{
+    Base::PyGILStateLocker lock;
+    gate = Py::None();
+}
 
 bool SelectionGatePython::allow(App::Document* doc, App::DocumentObject* obj, const char* sub)
 {
@@ -144,13 +148,13 @@ SelectionFilterGatePython::SelectionFilterGatePython(SelectionFilterPy* obj)
     : filter(obj)
 {
     Base::PyGILStateLocker lock;
-    Py_INCREF(filter);
+    Py_INCREF(filter->selfPtr());
 }
 
 SelectionFilterGatePython::~SelectionFilterGatePython()
 {
     Base::PyGILStateLocker lock;
-    Py_DECREF(filter);
+    Py_DECREF(filter->selfPtr());
 }
 
 bool SelectionFilterGatePython::allow(App::Document*, App::DocumentObject* obj, const char* sub)
