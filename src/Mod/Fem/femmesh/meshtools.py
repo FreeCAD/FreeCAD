@@ -65,21 +65,31 @@ def get_femnodes_by_femobj_with_references(femmesh, femobj):
 def get_femelements_by_references(femmesh, femelement_table, references, femnodes_ele_table=None):
     """get the femelements for a list of references"""
     references_femelements = []
+    if femnodes_ele_table:
+        for obj, sub_names in references:
+            other_nodes = set()
+            for sub_name in sub_names:
+                shape = sub_shape_at_global_placement(obj, sub_name)
+                solids = getattr(shape, "Solids", ())
+                if shape.ShapeType not in ("Solid", "Compound") or not solids:
+                    other_nodes.update(get_femnodes_by_refshape(femmesh, (obj, (sub_name,))))
+                    continue
+                # Pooling solids can count shared nodes twice or enclose an unselected volume.
+                for solid in solids:
+                    nodes = femmesh.getNodesBySolid(solid)
+                    references_femelements += get_femelements_by_femnodes_bin(
+                        femelement_table, femnodes_ele_table, nodes
+                    )
+            # Several faces of one reference can together supply all nodes of a volume.
+            if other_nodes:
+                references_femelements += get_femelements_by_femnodes_bin(
+                    femelement_table, femnodes_ele_table, other_nodes
+                )
+        return list(dict.fromkeys(references_femelements))
+
     for ref in references:
-        # femnodes for the current ref
         ref_femnodes = get_femnodes_by_refshape(femmesh, ref)
-        if femnodes_ele_table:
-            # blind fast binary search, works for volumes only
-            # femelements for all references
-            references_femelements += get_femelements_by_femnodes_bin(
-                femelement_table, femnodes_ele_table, ref_femnodes
-            )
-        else:
-            # standard search
-            # femelements for all references
-            references_femelements += get_femelements_by_femnodes_std(
-                femelement_table, ref_femnodes
-            )
+        references_femelements += get_femelements_by_femnodes_std(femelement_table, ref_femnodes)
     return references_femelements
 
 
@@ -489,19 +499,22 @@ def get_femelement_sets(femmesh, femelement_table, fem_objects, femnodes_ele_tab
             remaining_femelements = [i.item() for i in np.nditer(non_zeros)]
         else:
             remaining_femelements = []
+        referenced_femelements[non_zeros] = 1
         count_femelements += len(remaining_femelements)
         for fem_object in fem_objects:
             obj = fem_object["Object"]
             if obj.Name == has_remaining_femelements:
                 fem_object["FEMElements"] = sorted(remaining_femelements)
-    # check if all worked out well
-    if femelements_count_ok(len(femelement_table), count_femelements):
-        return True
-    else:
+    if not femelements_count_ok(len(femelement_table), count_femelements):
         FreeCAD.Console.PrintError(
             "Error in get_femelement_sets -- > femelements_count_ok() failed!\n"
         )
         return False
+    # A duplicate assignment can balance a missing element in the total count.
+    if not np.all(referenced_femelements[list(femelement_table)] == 1):
+        FreeCAD.Console.PrintError("Each mesh element must be assigned exactly once.\n")
+        return False
+    return True
 
 
 # ************************************************************************************************
@@ -669,14 +682,10 @@ def get_beam_main_axis_m(beam_direction: FreeCAD.Vector, defined_angle: int) -> 
 
 
 # ************************************************************************************************
-def get_femmesh_groupdata_sets_by_name(femmesh, fem_object, group_data_type):
-    # get ids from femmesh groupdata for reference shapes of each obj.References
-    # we assume the mesh group data fits with the reference shapes
-    # no check is done in this regard !!!
-    # we just check for the group name and the group data type
-    # what happens if a reference shape was changed
-    # but the mesh and the mesh groups were not created new !?!
+def get_femmesh_groupdata_sets_by_name(femmesh, fem_object, group_data_type, volume_ids=None):
+    # Group names and types cannot tell us if references changed since meshing.
     obj = fem_object["Object"]
+    all_groups = []
     if femmesh.GroupCount:
         for g in femmesh.Groups:
             grp_name = femmesh.getGroupName(g)
@@ -688,35 +697,46 @@ def get_femmesh_groupdata_sets_by_name(femmesh, fem_object, group_data_type):
                         )
                     )
                     return femmesh.getGroupElements(g)  # == ref_shape_femelements
+            elif (
+                group_data_type == "Volume"
+                and grp_name == obj.Name
+                and femmesh.getGroupElementType(g) == "All"
+            ):
+                all_groups.append(g)
+    if len(all_groups) == 1 and obj.isDerivedFrom("App::MaterialObject"):
+        # Gmsh analysis groups can contain other element types. Prefer typed groups above.
+        if volume_ids is None:
+            volume_ids = set(femmesh.Volumes)
+        return tuple(e for e in femmesh.getGroupElements(all_groups[0]) if e in volume_ids)
     return ()  # an empty tuple is returned if no group data IDs where found
 
 
 # ************************************************************************************************
 def get_femelement_sets_from_group_data(femmesh, fem_objects):
-    # get femelements from femmesh groupdata for reference shapes of each obj.References
-    count_femelements = 0
-    sum_group_elements = []
-    for fem_object_i, fem_object in enumerate(fem_objects):
+    volume_ids = set(femmesh.Volumes)
+    assigned = set()
+    groups = []
+    for fem_object in fem_objects:
         obj = fem_object["Object"]
         FreeCAD.Console.PrintMessage(
             "Constraint: {} --> We have mesh groups. "
             "We will search for appropriate group data.\n".format(obj.Name)
         )
-        # unique short identifier
-        fem_object["ShortName"] = get_elset_short_name(obj, fem_object_i)
-        # see comments over there !
-        group_elements = get_femmesh_groupdata_sets_by_name(femmesh, fem_object, "Volume")
-        sum_group_elements += group_elements
-        count_femelements += len(group_elements)
-        fem_object["FEMElements"] = group_elements
-    # check if all worked out well
-    if not femelements_count_ok(femmesh.VolumeCount, count_femelements):
-        FreeCAD.Console.PrintError(
-            "Error in get_femelement_sets_from_group_data -- > femelements_count_ok() failed!\n"
+        group_elements = get_femmesh_groupdata_sets_by_name(
+            femmesh, fem_object, "Volume", volume_ids
         )
+        if not group_elements or not assigned.isdisjoint(group_elements):
+            return False
+        assigned.update(group_elements)
+        groups.append((fem_object, group_elements))
+
+    if assigned != volume_ids:
         return False
-    else:
-        return True
+
+    for i, (fem_object, elements) in enumerate(groups):
+        fem_object["ShortName"] = get_elset_short_name(fem_object["Object"], i)
+        fem_object["FEMElements"] = elements
+    return True
 
 
 # ************************************************************************************************
