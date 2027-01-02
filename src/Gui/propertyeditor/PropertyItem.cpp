@@ -23,6 +23,7 @@
 
 
 #include <algorithm>
+#include <array>
 #include <format>
 #include <iomanip>
 #include <limits>
@@ -592,7 +593,7 @@ void PropertyItem::setPropertyName(const QString& name, const QString& realName)
     displayText = str;
 }
 
-void PropertyItem::setPropertyValue(const std::string& value)
+void PropertyItem::setPropertyValue(const std::string& value, const std::string& subPath)
 {
     // Construct command for property assignment in one go, in case of any
     // intermediate changes caused by property change that may potentially
@@ -624,7 +625,7 @@ void PropertyItem::setPropertyValue(const std::string& value)
             continue;
         }
 
-        ss << parent->getPropertyPrefix() << prop->getName() << " = " << value << '\n';
+        ss << parent->getPropertyPrefix() << prop->getName() << subPath << " = " << value << '\n';
     }
 
     std::string cmd = ss.str();
@@ -644,6 +645,20 @@ void PropertyItem::setPropertyValue(const std::string& value)
     }
     catch (...) {
         Base::Console().error("Unknown C++ exception in PropertyItem::setPropertyValue thrown\n");
+    }
+}
+
+void PropertyItem::setChangedCoordinates(
+    const Base::Vector3d& oldValue,
+    const Base::Vector3d& newValue,
+    const std::string& subPath
+)
+{
+    constexpr std::array names {".x", ".y", ".z"};
+    for (unsigned short i = 0; i < names.size(); ++i) {
+        if (oldValue[i] != newValue[i]) {
+            setPropertyValue(std::format("{:.{}g}", newValue[i], highPrec), subPath + names[i]);
+        }
     }
 }
 
@@ -1535,6 +1550,10 @@ void PropertyVectorItem::setValue(const QVariant& value)
         return;
     }
     const Base::Vector3d& val = value.value<Base::Vector3d>();
+    if (getPropertyData().size() > 1) {
+        setChangedCoordinates(data(1, Qt::EditRole).value<Base::Vector3d>(), val);
+        return;
+    }
     QString data = QStringLiteral("(%1, %2, %3)")
                        .arg(val.x, 0, 'g', highPrec)
                        .arg(val.y, 0, 'g', highPrec)
@@ -1843,6 +1862,10 @@ void PropertyVectorDistanceItem::setValue(const QVariant& variant)
         return;
     }
     const Base::Vector3d& value = variant.value<Base::Vector3d>();
+    if (getPropertyData().size() > 1) {
+        setChangedCoordinates(data(1, Qt::EditRole).value<Base::Vector3d>(), value);
+        return;
+    }
     std::string val = std::format(
         "({:.{}g}, {:.{}g}, {:.{}g})",
         value.x,
@@ -2497,10 +2520,17 @@ void PropertyRotationItem::assignProperty(const App::Property* prop)
     // Choose an adaptive epsilon to avoid changing the axis when they are considered to
     // be equal. See https://forum.freecad.org/viewtopic.php?f=10&t=24662&start=10
     double eps = std::pow(10.0, -2 * (decimals() + 1));  // NOLINT
-    if (prop->isDerivedFrom<App::PropertyRotation>()) {
+    if (prop == getFirstProperty() && prop->isDerivedFrom<App::PropertyRotation>()) {
         const Base::Rotation& value = static_cast<const App::PropertyRotation*>(prop)->getValue();
         h.assignProperty(value, eps);
     }
+}
+
+void PropertyRotationItem::initialize()
+{
+    h = RotationHelper();
+    // Reading the value sets the axis and angle
+    data(1, Qt::EditRole);
 }
 
 QVariant PropertyRotationItem::value(const App::Property* prop) const
@@ -2803,11 +2833,15 @@ Base::Vector3d PropertyPlacementItem::getPosition() const
 void PropertyPlacementItem::setPosition(const Base::Vector3d& pos)
 {
     QVariant value = data(1, Qt::EditRole);
-    if (!value.canConvert<Base::Placement>()) {
+    if (hasExpression() || !value.canConvert<Base::Placement>()) {
         return;
     }
 
     auto val = value.value<Base::Placement>();
+    if (getPropertyData().size() > 1) {
+        setChangedCoordinates(val.getPosition(), pos, ".Base");
+        return;
+    }
     val.setPosition(pos);
     h.setChanged(true);
     setValue(QVariant::fromValue(val));
@@ -2818,10 +2852,17 @@ void PropertyPlacementItem::assignProperty(const App::Property* prop)
     // Choose an adaptive epsilon to avoid changing the axis when they are considered to
     // be equal. See https://forum.freecad.org/viewtopic.php?f=10&t=24662&start=10
     double eps = std::pow(10.0, -2 * (decimals() + 1));  // NOLINT
-    if (prop->isDerivedFrom<App::PropertyPlacement>()) {
+    if (prop == getFirstProperty() && prop->isDerivedFrom<App::PropertyPlacement>()) {
         const Base::Placement& value = static_cast<const App::PropertyPlacement*>(prop)->getValue();
         h.assignProperty(value.getRotation(), eps);
     }
+}
+
+void PropertyPlacementItem::initialize()
+{
+    h = RotationHelper();
+    // Reading the value sets the axis and angle
+    data(1, Qt::EditRole);
 }
 
 QVariant PropertyPlacementItem::value(const App::Property* prop) const
@@ -2934,16 +2975,8 @@ void PropertyPlacementItem::setValue(const QVariant& value)
     Base::Vector3d axis;
     double angle {};
     h.getValue(axis, angle);
-    std::string str = std::format(
-        "App.Placement("
-        "App.Vector({:.{}g},{:.{}g},{:.{}g}),"
-        "App.Rotation(App.Vector({:.{}g},{:.{}g},{:.{}g}),{:.{}g}))",
-        pos.x,
-        highPrec,
-        pos.y,
-        highPrec,
-        pos.z,
-        highPrec,
+    std::string rotation = std::format(
+        "App.Rotation(App.Vector({:.{}g},{:.{}g},{:.{}g}),{:.{}g})",
         axis.x,
         highPrec,
         axis.y,
@@ -2952,6 +2985,20 @@ void PropertyPlacementItem::setValue(const QVariant& value)
         highPrec,
         angle,
         highPrec
+    );
+    if (getPropertyData().size() > 1) {
+        setPropertyValue(rotation, ".Rotation");
+        return;
+    }
+    std::string str = std::format(
+        "App.Placement(App.Vector({:.{}g},{:.{}g},{:.{}g}),{})",
+        pos.x,
+        highPrec,
+        pos.y,
+        highPrec,
+        pos.z,
+        highPrec,
+        rotation
     );
     setPropertyValue(str);
 }

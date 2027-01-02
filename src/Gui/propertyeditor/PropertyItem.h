@@ -225,7 +225,12 @@ public:
 protected:
     PropertyItem();
 
-    void setPropertyValue(const std::string& value);
+    void setPropertyValue(const std::string& value, const std::string& subPath = {});
+    void setChangedCoordinates(
+        const Base::Vector3d& oldValue,
+        const Base::Vector3d& newValue,
+        const std::string& subPath = {}
+    );
     virtual QVariant displayName() const;
     virtual QVariant decoration(const QVariant&) const;
     virtual QVariant toolTip(const App::Property*) const;
@@ -910,6 +915,7 @@ protected:
     ~PropertyRotationItem() override;
     QVariant toolTip(const App::Property*) const override;
     QString toString(const QVariant&) const override;
+    void initialize() override;
     QVariant value(const App::Property*) const override;
     void setValue(const QVariant&) override;
 
@@ -976,6 +982,7 @@ protected:
     ~PropertyPlacementItem() override;
     QVariant toolTip(const App::Property*) const override;
     QString toString(const QVariant&) const override;
+    void initialize() override;
     QVariant value(const App::Property*) const override;
     void setValue(const QVariant&) override;
 

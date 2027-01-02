@@ -139,6 +139,47 @@ class TestGuiDocument(unittest.TestCase):
                 self.assertTrue(model.setData(index, size, role))
                 self.assertEqual(obj.Size, size)
 
+    def _editLength(self, objects, old, new):
+        """Select the objects and change the property editor row that shows the old length"""
+        FreeCADGui.Selection.clearSelection()
+        for obj in objects:
+            FreeCADGui.Selection.addSelection(obj)
+
+        editor = FreeCADGui.getMainWindow().findChild(QtWidgets.QTreeView, "propertyEditorData")
+        model = editor.model()
+        role = QtCore.Qt.ItemDataRole.DisplayRole
+        text = FreeCAD.Units.Quantity(old, "mm").UserString
+
+        def rows():
+            return model.match(model.index(0, 1), role, text, 1, QtCore.Qt.MatchFlag.MatchRecursive)
+
+        self.assertTrue(self._processEventsUntil(rows))
+        self.assertTrue(model.setData(rows()[0], FreeCAD.Units.Quantity(new, "mm")))
+
+    def testEditPlacementOfSeveralObjects(self):
+        first = self.doc.addObject("App::Part", "First")
+        second = self.doc.addObject("App::Part", "Second")
+        first.Placement.Base = FreeCAD.Vector(100, 200, 300)
+        rotation = FreeCAD.Rotation(30, 0, 0)
+        second.Placement = FreeCAD.Placement(FreeCAD.Vector(400, 500, 600), rotation)
+
+        self._editLength([first, second], 100, 700)
+        self.assertEqual(first.Placement.Base, FreeCAD.Vector(700, 200, 300))
+        self.assertEqual(second.Placement.Base, FreeCAD.Vector(700, 500, 600))
+
+        self._editLength([second], 500, 800)
+        self.assertEqual(second.Placement.Base, FreeCAD.Vector(700, 800, 600))
+        self.assertTrue(second.Placement.Rotation.isSame(rotation, 1e-9))
+
+    def testEditVectorOfSeveralObjects(self):
+        objects = [self.doc.addObject("App::VarSet", "VarSet") for _ in range(2)]
+        for obj, start in zip(objects, ((100, 200, 300), (400, 500, 600))):
+            obj.addProperty("App::PropertyVectorDistance", "Start")
+            obj.Start = start
+
+        self._editLength(objects, 100, 700)
+        self.assertEqual(objects[1].Start, FreeCAD.Vector(700, 500, 600))
+
     def testGetTreeRootObject(self):
         # Create objects at the root level
         group1 = self.doc.addObject("App::DocumentObjectGroup", "Group1")
