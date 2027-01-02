@@ -27,6 +27,7 @@
 #include <Base/Interpreter.h>  // For Base::SystemExitException
 #include <Base/Parameter.h>
 #include <QList>
+#include <QStringList>
 #include <memory>
 
 class QSessionManager;
@@ -56,9 +57,14 @@ public:
 
 public Q_SLOTS:
     void commitData(QSessionManager& manager);
+    /// Opens the files requested by the system while still starting up.
+    void processFileOpenRequests();
 
 protected:
     bool event(QEvent* event) override;
+
+private:
+    QStringList fileOpenRequests;
 };
 
 class GUISingleApplication: public GUIApplication
@@ -72,9 +78,11 @@ public:
     bool isRunning() const;
     bool sendMessage(const QString& message, int timeout = 5000);
 
+public Q_SLOTS:
+    void processMessages();
+
 private Q_SLOTS:
     void receiveConnection();
-    void processMessages();
     void readFromSocket();
 
 Q_SIGNALS:

@@ -168,14 +168,10 @@ public:
      */
     QMenu* createPopupMenu() override;
 
-    /** @name Splasher and access methods */
+    /** @name Access methods */
     //@{
     /** Gets the one and only instance. */
     static MainWindow* getInstance();
-    /** Starts the splasher at startup. */
-    void startSplasher();
-    /** Stops the splasher after startup. */
-    void stopSplasher();
     /** Shows the online documentation. */
     void showDocumentation(const QString& help);
     //@}
@@ -253,6 +249,9 @@ public:
     void initDockWindows(bool show);
 
     bool isRestoringWindowState() const;
+
+    /// Whether startup is complete, including the processing of the command-line files.
+    bool isStartupFinished() const;
 
 public Q_SLOTS:
     /**
@@ -430,6 +429,8 @@ private Q_SLOTS:
 Q_SIGNALS:
     /// GUI initialization is complete; command-line files have not yet been processed.
     void guiInitialized();
+    /// Startup is complete, including the processing of the command-line files.
+    void startupFinished();
     void timeEvent();
     void windowStateChanged(QWidget*);
     void workbenchActivated(const QString&);
@@ -437,6 +438,9 @@ Q_SIGNALS:
     void recentFileAdded(const QString& filename);
 
 private:
+    // connects delayedStartup() when entering the event loop
+    friend class Application;
+
     /// Re-applies the registered status-bar items to the QStatusBar in slot+order
     /// sequence, applying each item's enabled (show/hide) state.
     void relayoutStatusBar();

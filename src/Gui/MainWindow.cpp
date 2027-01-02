@@ -44,6 +44,7 @@
 #include <QProcess>
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
+#include <QScopeGuard>
 #include <QScreen>
 #include <QSettings>
 #include <QSignalMapper>
@@ -104,7 +105,6 @@
 #include "PythonConsole.h"
 #include "ReportView.h"
 #include "SelectionView.h"
-#include "SplashScreen.h"
 #include "StatusBarLabel.h"
 #include "ToolBarManager.h"
 #include "ToolBoxManager.h"
@@ -336,7 +336,6 @@ struct MainWindowP
     QMdiArea* mdiArea;
     QPointer<MDIView> activeView;
     QSignalMapper* windowMapper;
-    SplashScreen* splashscreen;
     StatusBarObserver* status;
     bool whatsthis;
     QString whatstext;
@@ -348,6 +347,7 @@ struct MainWindowP
     fastsignals::advanced_scoped_connection connParam;
     ParameterGrp::handle hGrp;
     bool _restoring = false;
+    bool startupFinished = false;
     QTime _showNormal;
     void restoreWindowState(const QByteArray&);
 };
@@ -360,7 +360,6 @@ MainWindow::MainWindow(QWidget* parent, Qt::WindowFlags f)
     : QMainWindow(parent, f /*WDestructiveClose*/)
 {
     d = new MainWindowP;
-    d->splashscreen = nullptr;
     d->activeView = nullptr;
     d->whatsthis = false;
     d->assistant = new Assistant();
@@ -1809,7 +1808,13 @@ void MainWindow::closeEvent(QCloseEvent* e)
         if (this->property("QuitOnClosed").isValid()) {
             QApplication::closeAllWindows();
             qApp->processEvents();  // flush all pending deferredDelete events
-            qApp->quit();           // stop the event loop
+
+            const ParameterManager& userParameter = App::GetApplication().GetUserParameter();
+            if (!userParameter.IgnoreSave()) {
+                userParameter.SaveDocument();
+            }
+
+            qApp->quit();  // stop the event loop
         }
     }
 }
@@ -1850,8 +1855,20 @@ void MainWindow::processMessages(const QList<QString>& msg)
     }
 }
 
+bool MainWindow::isStartupFinished() const
+{
+    return d->startupFinished;
+}
+
 void MainWindow::delayedStartup()
 {
+    // Loading a file processes events. Files requested by other means have to wait until all of
+    // the below is done, otherwise they would be opened in the middle of loading another one.
+    auto finishedGuard = qScopeGuard([this]() {
+        d->startupFinished = true;
+        Q_EMIT startupFinished();
+    });
+
     // automatically run unit tests in Gui
     if (Gui::isInternalGuiTestRun()) {
         try {
@@ -2273,42 +2290,6 @@ void MainWindow::saveWindowSettings(bool canDelay)
     DockWindowManager::instance()->saveState();
     OverlayManager::instance()->save();
     ToolBarManager::getInstance()->saveState();
-}
-
-void MainWindow::startSplasher()
-{
-    // startup splasher
-    // when running in verbose mode no splasher
-    if (!(App::Application::Config()["Verbose"] == "Strict")
-        && (App::Application::Config()["RunMode"] == "Gui")) {
-        ParameterGrp::handle hGrp = App::GetApplication()
-                                        .GetUserParameter()
-                                        .GetGroup("BaseApp")
-                                        ->GetGroup("Preferences")
-                                        ->GetGroup("General");
-        // first search for an external image file
-        if (hGrp->GetBool("ShowSplasher", true)) {
-            d->splashscreen = new SplashScreen(SplashScreen::splashImage());
-
-            if (!hGrp->GetBool("ShowSplasherMessages", false)) {
-                d->splashscreen->setShowMessages(false);
-            }
-
-            d->splashscreen->show();
-        }
-        else {
-            d->splashscreen = nullptr;
-        }
-    }
-}
-
-void MainWindow::stopSplasher()
-{
-    if (d->splashscreen) {
-        d->splashscreen->finish(this);
-        delete d->splashscreen;
-        d->splashscreen = nullptr;
-    }
 }
 
 /**

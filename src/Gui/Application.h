@@ -31,6 +31,7 @@
 
 #include "StyleParameters/ParameterManager.h"
 
+class QApplication;
 class QCloseEvent;
 class SoNode;
 class NavlibInterface;
@@ -278,12 +279,22 @@ public:
     static void initTypes();
     static void initOpenInventor();
     static void runInitGuiScript();
-    static void runApplication(App::ProcessArguments& arguments);
+    /// Creates the QApplication and shows the splash. Returns false if another instance took over,
+    /// the caller must exit then. It keeps \a arguments alive until runApplication() returns.
+    static bool startApplication(App::ProcessArguments& arguments);
+    static void runApplication();
+    static void destroyApplication();
     void tryClose(QCloseEvent* e);
     //@}
 
     /// whenever GUI is about to start with the main window hidden
     static bool hiddenMainWindow();
+    /// install the language from the user preferences
+    static void activateLanguage();
+    /// close the splash shown by startApplication(), once \a window is on the screen if given
+    static void hideSplash(QWidget* window);
+    /// stop showing messages in the splash, as painting them may process events
+    static void freezeSplash();
     /// return the status bits
     bool testStatus(Status pos) const;
     /// set the status bits
@@ -352,7 +363,7 @@ private:
     PyObject* _pcWorkbenchDictionary;
     NavlibInterface* pNavlibInterface;
     void shutdown();
-    static void init3DMouse(MainWindow* mainWindow, QApplication* qtApp);
+    static void init3DMouse(MainWindow* mainWindow, QApplication* app);
 
     friend class ApplicationPy;
 };

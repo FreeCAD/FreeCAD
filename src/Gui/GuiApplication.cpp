@@ -32,6 +32,7 @@
 #endif
 
 #include <sstream>
+#include <utility>
 #include <QAbstractSpinBox>
 #include <QByteArray>
 #include <QComboBox>
@@ -162,8 +163,13 @@ bool GUIApplication::notify(QObject* receiver, QEvent* event)
 
 void GUIApplication::commitData(QSessionManager& manager)
 {
+    MainWindow* mw = Gui::getMainWindow();
+    if (!mw) {
+        return;
+    }
+
     if (manager.allowsInteraction()) {
-        if (!Gui::getMainWindow()->close()) {
+        if (!mw->close()) {
             // cancel the shutdown
             manager.release();
             manager.cancel();
@@ -173,7 +179,7 @@ void GUIApplication::commitData(QSessionManager& manager)
         // no user interaction allowed, thus close all documents and
         // the main window
         App::GetApplication().closeAllDocuments();
-        Gui::getMainWindow()->close();
+        mw->close();
     }
 }
 
@@ -183,14 +189,14 @@ bool GUIApplication::event(QEvent* ev)
         // (macOS workaround when opening FreeCAD by opening a .FCStd file in 1.0)
         // With the current implementation of the splash screen boot procedure, Qt will
         // start an event loop before FreeCAD is fully initialized. This event loop will
-        // process the QFileOpenEvent that is sent by macOS before the main window is ready.
-        if (!Gui::getMainWindow()->property("eventLoop").toBool()) {
+        // process the QFileOpenEvent that is sent by macOS before the main window is ready
+        // or even exists.
+        MainWindow* mw = Gui::getMainWindow();
+        if (!mw || !mw->isStartupFinished()) {
             // If we never reach this point when opening FreeCAD by double clicking an
             // .FCStd file, then the workaround isn't needed anymore and can be removed
-            QEvent* eventCopy = new QFileOpenEvent(static_cast<QFileOpenEvent*>(ev)->file());
-            QTimer::singleShot(0, [eventCopy, this]() {
-                QCoreApplication::postEvent(this, eventCopy);
-            });
+            // Keep the file until MainWindow::startupFinished(), see processFileOpenRequests()
+            fileOpenRequests.append(static_cast<QFileOpenEvent*>(ev)->file());
             return true;
         }
 
@@ -204,6 +210,14 @@ bool GUIApplication::event(QEvent* ev)
     }
 
     return GUIApplicationNativeEventAware::event(ev);
+}
+
+void GUIApplication::processFileOpenRequests()
+{
+    const QStringList files = std::exchange(fileOpenRequests, {});
+    for (const QString& file : files) {
+        QCoreApplication::postEvent(this, new QFileOpenEvent(file));
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -250,6 +264,7 @@ public:
             q_ptr,
             &GUISingleApplication::receiveConnection
         );
+        QObject::connect(q_ptr, &QCoreApplication::aboutToQuit, server, &QLocalServer::close);
         // first attempt
         if (!server->listen(serverName)) {
             if (server->serverError() == QAbstractSocket::AddressInUseError) {
@@ -326,9 +341,9 @@ void GUISingleApplication::readFromSocket()
         while (socket->canReadLine()) {
             d_ptr->timer->stop();
             QString message = in.readLine();
-            Base::Console().log("Received message: {}\n", message.toStdString());
             d_ptr->messages.push_back(message);
             d_ptr->timer->start(1000);
+            Base::Console().log("Received message: {}\n", message.toStdString());
         }
     }
 }
@@ -346,6 +361,12 @@ void GUISingleApplication::receiveConnection()
 
 void GUISingleApplication::processMessages()
 {
+    // messages may arrive while still starting up, keep them until MainWindow::startupFinished()
+    MainWindow* mw = Gui::getMainWindow();
+    if (!mw || !mw->isStartupFinished() || d_ptr->messages.isEmpty()) {
+        return;
+    }
+
     QList<QString> msg = d_ptr->messages;
     d_ptr->messages.clear();
     Q_EMIT messageReceived(msg);

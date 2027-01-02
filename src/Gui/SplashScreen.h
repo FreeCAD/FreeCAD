@@ -22,7 +22,9 @@
 
 #pragma once
 
+#include <QElapsedTimer>
 #include <QSplashScreen>
+#include <QStringList>
 
 namespace Gui
 {
@@ -45,16 +47,31 @@ public:
 
     void show();
     void setShowMessages(bool on);
+    void pushMessage(const QString& msg);
 
     static QPixmap defaultSplashImage();
     static QPixmap splashImage();
 
+    static inline thread_local bool qtIsLogging {};  // NOLINT
+
 protected:
     bool event(QEvent* e) override;
+    bool eventFilter(QObject* o, QEvent* e) override;
     void drawContents(QPainter* painter) override;
 
 private:
+    void updateLayout();
+
     SplashObserver* messages;
+    QStringList lines;
+    int lineCount {};
+    int messageAreaPercent;
+    bool painting {};
+    bool processingEvents {};
+    QElapsedTimer eventTimer;
+    QRect textRect;
+    Qt::Alignment alignment;
+    QColor textColor;
 };
 
 }  // namespace Gui
