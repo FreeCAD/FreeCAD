@@ -67,6 +67,16 @@ class ConstraintSelfWeight(base_fempythonobject.BaseFemPythonObject):
         obj.setPropertyStatus("GravityDirection", "LockDynamic")
         obj.GravityDirection = FreeCAD.Vector(0, 0, -1)
 
+        obj.addProperty(
+            "App::PropertyBool", "EnableAmplitude", "Gravity", "Amplitude of the gravity load"
+        )
+        obj.setPropertyStatus("EnableAmplitude", "LockDynamic")
+        obj.EnableAmplitude = False
+
+        obj.addProperty("App::PropertyStringList", "AmplitudeValues", "Gravity", "Amplitude values")
+        obj.setPropertyStatus("AmplitudeValues", "LockDynamic")
+        obj.AmplitudeValues = ["0, 0", "1, 1"]
+
         obj.setPropertyStatus("NormalDirection", "Hidden")
 
     def onDocumentRestored(self, obj):

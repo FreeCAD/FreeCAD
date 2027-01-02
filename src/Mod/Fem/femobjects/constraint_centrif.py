@@ -70,6 +70,24 @@ class ConstraintCentrif(base_fempythonobject.BaseFemPythonObject):
                 value=[],
             )
         )
+        prop.append(
+            _PropHelper(
+                type="App::PropertyBool",
+                name="EnableAmplitude",
+                group="Constraint Centrif",
+                doc="Amplitude of the centrifugal load",
+                value=False,
+            )
+        )
+        prop.append(
+            _PropHelper(
+                type="App::PropertyStringList",
+                name="AmplitudeValues",
+                group="Constraint Centrif",
+                doc="Amplitude values",
+                value=["0, 0", "1, 1"],
+            )
+        )
 
         return prop
 

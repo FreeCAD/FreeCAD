@@ -95,7 +95,10 @@ def write_constraint(f, femobj, centrif_obj, ccxwriter):
         direction = FreeCAD.Vector(0.0, 0.0, 1.0)
 
     # write to file
-    f.write("*DLOAD\n")
+    if centrif_obj.EnableAmplitude:
+        f.write(f"*DLOAD, AMPLITUDE={centrif_obj.Name}\n")
+    else:
+        f.write("*DLOAD\n")
     f.write(
         "{},CENTRIF,{:.13G},{:.13G},{:.13G},{:.13G},{:.13G},{:.13G},{:.13G}\n".format(
             centrif_obj.Name,
