@@ -65,6 +65,7 @@ struct MillMotion
     bool hasRot = false;  // the operation's moves carry rotary words; x, y, z are machine coords
     // which of rot the program set since the frame; the others stay at the frame's angles
     bool rotSet[3] = {false, false, false};
+    bool stop = false;  // an M00 or M01 came before it: the program pauses before this move
 };
 
 // A work plane frame: paths are in frame coordinates, tool along Z, and mat (column-major, as in

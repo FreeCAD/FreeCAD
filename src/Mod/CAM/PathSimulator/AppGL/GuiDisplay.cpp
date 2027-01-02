@@ -21,17 +21,24 @@
 
 #include "GuiDisplay.h"
 #include "CAMSettings.h"
+#include "PanelTheme.h"
 #include "TimelineWidgets.h"
 
 #include "ui_GuiDisplay.h"
+#include <QButtonGroup>
 #include <QFontMetrics>
 #include <QLabel>
+#include <QMenu>
+#include <QScreen>
+#include <QToolButton>
+#include <QWidgetAction>
 #include <QPaintEvent>
 #include <QPainter>
 #include <Base/Quantity.h>
 #include <Base/Unit.h>
+#include <algorithm>
 #include <cmath>
-#include <limits>
+#include <functional>
 #include <string>
 
 // include this last as the defines can mess up other includes
@@ -39,6 +46,39 @@
 
 namespace CAMSimulator
 {
+
+namespace
+{
+
+// Buttons in a row, one picked, framed as one control (the widget named name): the picked one in
+// the theme's accent, the ends rounded as the frame is (segment, set by GuiDisplay), the frame and
+// the lines between the buttons in the panels' text color, as the theme has it. (Not the palette's:
+// Qt can start FreeCAD with a dark palette or a light one under the same theme.)
+QString segmentedStyle(const QString& name)
+{
+    const PanelTheme& theme = panelTheme();
+    return QStringLiteral(
+               "QToolButton { border: none; border-left: 1px solid %1; border-radius: 0px; "
+               "background: transparent; padding: 2px 8px; margin: 0px; }"
+               "QToolButton[segment=\"first\"] { border-left: none; border-top-left-radius: 3px; "
+               "border-bottom-left-radius: 3px; }"
+               "QToolButton[segment=\"last\"] { border-top-right-radius: 3px; "
+               "border-bottom-right-radius: 3px; }"
+               "QToolButton:checked { background: %2; color: white; }"
+               "QToolButton:hover:!checked { background: %3; }"
+               "QToolButton:disabled { color: %4; }"
+               "QWidget#%5 { border: 1px solid %1; border-radius: 4px; }"
+    )
+        .arg(
+            styleColor(theme.ink, 180),
+            theme.accent.name(),
+            styleColor(theme.ink, 40),
+            styleColor(theme.ink, 120),
+            name
+        );
+}
+
+}  // namespace
 
 GuiDisplay::GuiDisplay(QWidget* parent)
     : QWidget(parent)
@@ -60,11 +100,62 @@ GuiDisplay::GuiDisplay(QWidget* parent)
     );
     // The readouts keep fixed widths; the operation name, which can be long, takes the remaining
     // space.
-    ui->speedLabel->setMinimumWidth(metrics.horizontalAdvance(QStringLiteral("x50")));
+    ui->speedLabel->setMinimumWidth(metrics.horizontalAdvance(QStringLiteral("x1000")));
     for (QLabel* label : {ui->speedLabel, ui->timeLabel, ui->feedLabel, ui->fpsLabel}) {
         label->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
     }
     ui->opLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+
+    // a row of buttons, one picked: each button's value is its place in the row
+    const auto addChoice = [this](
+                               std::initializer_list<QAbstractButton*> buttons,
+                               const std::function<void(int)>& picked
+                           ) {
+        auto group = new QButtonGroup(this);
+        int value = 0;
+        for (QAbstractButton* button : buttons) {
+            group->addButton(button, value++);
+        }
+        connect(group, &QButtonGroup::idClicked, this, picked);
+        return group;
+    };
+    // the views, one picked: stock, model, both
+    viewGroup = addChoice(
+        {ui->stockViewButton, ui->modelViewButton, ui->bothViewButton},
+        [this](int view) { pickView(view); }
+    );
+    showView();
+    for (QWidget* choice : {ui->viewChoice, ui->turnPartChoice}) {
+        // the buttons inside the frame, as tall as it is
+        QLayout* row = choice->layout();
+        row->setContentsMargins(1, 1, 1, 1);
+        for (int i = 0; i < row->count(); ++i) {
+            QWidget* button = row->itemAt(i)->widget();
+            button->setSizePolicy(button->sizePolicy().horizontalPolicy(), QSizePolicy::Preferred);
+            if (i == 0) {
+                button->setProperty("segment", QStringLiteral("first"));
+            }
+            else if (i == row->count() - 1) {
+                button->setProperty("segment", QStringLiteral("last"));
+            }
+        }
+        choice->setAttribute(Qt::WA_StyledBackground);
+        choice->setStyleSheet(segmentedStyle(choice->objectName()));
+    }
+    // a thin line between the bar's groups of buttons, in place of each spacer
+    for (QSpacerItem* spacer : {ui->transportSpacer, ui->viewSpacer, ui->machineSpacer}) {
+        const int at = ui->horizontalLayout->indexOf(spacer);
+        ui->horizontalLayout->removeItem(spacer);
+        delete spacer;
+        auto line = new QWidget(this);
+        line->setFixedSize(1, 20);
+        line->setAttribute(Qt::WA_StyledBackground);
+        // half seen
+        line->setStyleSheet(QStringLiteral("background: %1").arg(styleColor(panelTheme().ink, 90)));
+        ui->horizontalLayout->insertSpacing(at, 6);
+        ui->horizontalLayout->insertWidget(at + 1, line);
+        ui->horizontalLayout->insertSpacing(at + 2, 6);
+    }
 
     opMarkers = new OperationMarkers(ui->stageSlider, timeScale);
     ui->stageSlider->installEventFilter(this);
@@ -93,9 +184,42 @@ GuiDisplay::GuiDisplay(QWidget* parent)
     connect(ui->fasterButton, &QToolButton::clicked, this, &GuiDisplay::onSlowerFasterButtonClicked);
     connect(ui->viewAllButton, &QToolButton::clicked, this, &GuiDisplay::viewAll);
     connect(ui->rotateButton, &QToolButton::toggled, this, &GuiDisplay::rotateEnableChanged);
-    connect(ui->pathButton, &QToolButton::toggled, this, &GuiDisplay::pathVisibleChanged);
-    connect(ui->ssaoButton, &QToolButton::toggled, this, &GuiDisplay::ssaoEnableChanged);
-    connect(ui->tablePoseButton, &QToolButton::toggled, this, &GuiDisplay::tablePoseEnableChanged);
+    // a switch button, found again by setSwitch through its signal
+    const auto addSwitch = [this](QAbstractButton* button, void (GuiDisplay::*changed)(bool)) {
+        connect(button, &QAbstractButton::toggled, this, changed);
+        switchButtons.emplace_back(changed, button);
+    };
+    addSwitch(ui->pathButton, &GuiDisplay::pathVisibleChanged);
+    addSwitch(ui->axesButton, &GuiDisplay::axesEnableChanged);
+    addSwitch(ui->edgesCheck, &GuiDisplay::edgesEnableChanged);
+    addSwitch(ui->ssaoCheck, &GuiDisplay::ssaoEnableChanged);
+    addSwitch(ui->antialiasCheck, &GuiDisplay::antialiasEnableChanged);
+    addSwitch(ui->pauseAtStopsCheck, &GuiDisplay::pauseAtStopsChanged);
+    addSwitch(ui->pauseAtToolChangesCheck, &GuiDisplay::pauseAtToolChangesChanged);
+
+    tablePoseGroup = addChoice({ui->turnPartOffButton, ui->turnPartOnButton}, [this](int pose) {
+        Q_EMIT tablePoseEnableChanged(pose != 0);
+    });
+    setTablePose(true);
+
+    // the stop at and settings panels drop down from their buttons (opened above them by
+    // eventFilter)
+    const auto addPopup = [this](QToolButton* button, QWidget* panel) {
+        ui->verticalLayout->removeWidget(panel);
+        auto menu = new QMenu(button);
+        auto action = new QWidgetAction(menu);
+        action->setDefaultWidget(panel);
+        menu->addAction(action);
+        menu->installEventFilter(this);
+        button->setMenu(menu);
+        button->setPopupMode(QToolButton::InstantPopup);
+    };
+    addPopup(ui->stopAtButton, ui->stopPanel);
+    addPopup(ui->settingsButton, ui->settingsPanel);
+    // the drop-down arrow would cover the settings icon
+    ui->settingsButton->setStyleSheet(
+        QStringLiteral("QToolButton::menu-indicator { image: none; width: 0px; }")
+    );
 }
 
 GuiDisplay::~GuiDisplay()
@@ -112,6 +236,17 @@ void GuiDisplay::paintEvent(QPaintEvent* event)
 
 bool GuiDisplay::eventFilter(QObject* watched, QEvent* event)
 {
+    // a drop-down panel opens a little above its button, right edges lined up: the bar is at
+    // the bottom
+    if (event->type() == QEvent::Show) {
+        if (auto menu = qobject_cast<QMenu*>(watched); menu && menu->parentWidget()) {
+            const int gap = 8;
+            const QWidget* button = menu->parentWidget();
+            const QPoint corner = button->mapToGlobal(QPoint(button->width(), 0));
+            const int left = button->screen()->availableGeometry().left();
+            menu->move(std::max(left, corner.x() - menu->width()), corner.y() - menu->height() - gap);
+        }
+    }
     // keep the markers the same size as the slider they cover
     if (watched == ui->stageSlider && event->type() == QEvent::Resize) {
         opMarkers->setGeometry(ui->stageSlider->rect());
@@ -139,6 +274,13 @@ void GuiDisplay::setPlaying(bool b)
 
     const auto icon = playing ? ":/gl_simulator/Pause.png" : ":/gl_simulator/Play.png";
     ui->playButton->setIcon(QIcon(QString::fromUtf8(icon)));
+}
+
+void GuiDisplay::togglePlaying()
+{
+    if (ui->playButton->isEnabled()) {
+        on_playButton_clicked();
+    }
 }
 
 void GuiDisplay::on_playButton_clicked()
@@ -216,6 +358,21 @@ void setLabelStyle(QLabel* label, const QString& style)
     }
 }
 
+// check a button without signaling
+void setQuietly(QAbstractButton* button, bool checked)
+{
+    QSignalBlocker blocker(button);
+    button->setChecked(checked);
+}
+
+// a choice's button for a value
+void setChoice(QButtonGroup* group, int value)
+{
+    if (QAbstractButton* button = group->button(value)) {
+        button->setChecked(true);
+    }
+}
+
 // style for readouts spaced from their left neighbor
 QString paddedLabelStyle(const QString& color)
 {
@@ -241,7 +398,7 @@ void GuiDisplay::setOperation(const QString& name)
     setLabelText(ui->opLabel, name);
 }
 
-void GuiDisplay::setSpeed(int s)
+void GuiDisplay::setSpeed(float s)
 {
     if (s == speed) {
         return;
@@ -251,35 +408,22 @@ void GuiDisplay::setSpeed(int s)
     ui->speedLabel->setText(tr("x%1").arg(speed));
 }
 
-static const std::vector<int> speeds = {1, 2, 5, 10, 15, 25, 50};
-
-std::vector<int>::const_iterator findNearestSpeed(int speed)
-{
-    int dist = std::numeric_limits<int>::max();
-    auto ret = speeds.cend();
-
-    for (auto it = speeds.cbegin(); it != speeds.cend(); it++) {
-        const int curdist = std::abs(*it - speed);
-        if (curdist < dist) {
-            dist = curdist;
-            ret = it;
-        }
-    }
-
-    return ret;
-}
+// CSG playback speeds; 1 is 60 path steps a second
+static const std::vector<float> speeds = {0.5f, 1, 2, 5, 10, 15, 25, 50};
 
 void GuiDisplay::onSlowerFasterButtonClicked()
 {
-    auto it = findNearestSpeed(speed);
+    const std::vector<float>& list = speeds;
+    // the listed speed nearest the current one
+    auto it = std::ranges::min_element(list, {}, [this](float s) { return std::fabs(s - speed); });
 
     const bool slower = sender() == ui->slowerButton;
     const bool faster = !slower;
 
-    if (slower && it != speeds.begin()) {
+    if (slower && it != list.begin()) {
         it--;
     }
-    else if (faster && it != (speeds.end() - 1)) {
+    else if (faster && it != (list.end() - 1)) {
         it++;
     }
 
@@ -368,38 +512,33 @@ void GuiDisplay::setStockVisible(bool b)
 {
     stockVisible = b;
 
-    QSignalBlocker blocker(ui->stockModelButton);
-    ui->stockModelButton->setChecked(stockVisible && baseVisible);
+    showView();
 }
 
 void GuiDisplay::setBaseVisible(bool b)
 {
     baseVisible = b;
 
-    QSignalBlocker blocker(ui->stockModelButton);
-    ui->stockModelButton->setChecked(stockVisible && baseVisible);
+    showView();
 }
 
-void GuiDisplay::on_stockModelButton_clicked()
+void GuiDisplay::showView()
 {
-    // stock -> base -> both
-    //   ^---------------'
+    int view = 0;
+    if (stockVisible && baseVisible) {
+        view = 2;
+    }
+    else if (baseVisible) {
+        view = 1;
+    }
+    setChoice(viewGroup, view);
+}
 
-    bool sv = false;
-    bool bv = false;
-
-    if (stockVisible == baseVisible) {
-        sv = true;
-        bv = false;
-    }
-    else if (!baseVisible) {
-        sv = false;
-        bv = true;
-    }
-    else if (!stockVisible) {
-        sv = true;
-        bv = true;
-    }
+void GuiDisplay::pickView(int view)
+{
+    // stock, model, both
+    const bool sv = view == 0 || view == 2;
+    const bool bv = view != 0;
 
     if (sv != stockVisible) {
         setStockVisible(sv);
@@ -417,16 +556,9 @@ void GuiDisplay::setRotateEnabled(bool b)
     ui->rotateButton->setChecked(b);
 }
 
-void GuiDisplay::setPathVisible(bool b)
+void GuiDisplay::setPauses(const std::vector<float>& stops, const std::vector<float>& toolChanges)
 {
-    QSignalBlocker blocker(ui->pathButton);
-    ui->pathButton->setChecked(b);
-}
-
-void GuiDisplay::setSsaoEnabled(bool b)
-{
-    QSignalBlocker blocker(ui->ssaoButton);
-    ui->ssaoButton->setChecked(b);
+    opMarkers->setPauses(stops, toolChanges);
 }
 
 void GuiDisplay::setFps(float fps, bool shown)
@@ -440,10 +572,18 @@ void GuiDisplay::setFps(float fps, bool shown)
     setLabelText(ui->fpsLabel, fps > 0 ? tr("%1 fps").arg(fps, 0, 'f', 0) : QString());
 }
 
-void GuiDisplay::setTablePoseEnabled(bool b)
+void GuiDisplay::setSwitch(void (GuiDisplay::*changed)(bool), bool on)
 {
-    QSignalBlocker blocker(ui->tablePoseButton);
-    ui->tablePoseButton->setChecked(b);
+    for (const auto& [signal, button] : switchButtons) {
+        if (signal == changed) {
+            setQuietly(button, on);
+        }
+    }
+}
+
+void GuiDisplay::setTablePose(bool b)
+{
+    setChoice(tablePoseGroup, b ? 1 : 0);
 }
 
 }  // namespace CAMSimulator

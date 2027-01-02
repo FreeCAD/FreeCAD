@@ -63,6 +63,7 @@ protected:
     const char* ParseFloat(const char* ptr, float* retFloat);
     bool ParseLine(const char* ptr);
     int lastTool = -1;
+    bool mStop = false;  // an M00 or M01 was read; the next move carries it
     // modal feed rates, kept apart for rapids (G0) and feed moves (G1)
     float rapidFeed = 0;
     float cutFeed = 0;

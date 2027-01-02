@@ -63,7 +63,8 @@ public:
     float Length() const;
     // the world box of the tool's sweep over steps (fromStep, toStep], as render draws it
     void StepBox(int fromStep, int toStep, vec3 lo, vec3 hi) const;
-    void SetStepNumber(int step)
+    // the step to place the tool at; between two steps on its way along the move
+    void SetStepNumber(float step)
     {
         mStepNumber = step;
     }
@@ -90,12 +91,16 @@ public:
     float axisTurn = 0;    // rotary travel over the index summed over the axes, degrees, if known
     float rotaryTime = 0;  // seconds of the segment's duration spent turning the rotaries
     bool index = false;    // rotaries turn between frames; the tool cuts nothing new
+    // playback may pause before it: after an M00 or M01 (programStop), or for a new tool (newTool)
+    bool programStop = false;
+    bool newTool = false;
     bool continuous = false;  // program turns the rotaries while cutting (XYZA moves and similar)
     std::vector<float> angFrom, angTo;  // rotary positions at the segment ends, degrees
     float machineLength = 0;            // continuous move: machine X, Y, Z travel
     float rotaryTravel = 0;             // continuous move: largest rotary travel, degrees
     vec3 machineFrom = {0, 0, 0};       // continuous move: end points in machine coordinates
     vec3 machineTo = {0, 0, 0};
+    float indexTravel = -1;  // index: how far the machine's linear axes go, -1 until known
     int numSimSteps;
     int indexInArray = -1;
     int segmentIndex = -1;
@@ -116,7 +121,7 @@ protected:
     float mRadius = 0;
     float mArcDir = 0;
     bool mSmallRad = false;
-    int mStepNumber = 0;
+    float mStepNumber = 0;
 
     static float mSmallRadStep;
     static float mResolution;
