@@ -700,6 +700,14 @@ class ObjectOp:
             )
             obj.StepDown = 0
 
+        if FeatureStepDown & features and obj.StepDown.Value < 0:
+            # a step down is how far each pass goes down: older documents may have it negative
+            expr = next((e for p, e in obj.ExpressionEngine if p == "StepDown"), None)
+            if expr:
+                obj.setExpression("StepDown", f"abs({expr})")
+            else:
+                obj.StepDown = -obj.StepDown.Value
+
         if FeatureLinking & features and not hasattr(obj, "CollisionAvoidanceStrategy"):
             self.addLinking(obj)
             for n in self.opPropertyEnumerations():
@@ -1219,7 +1227,7 @@ class ObjectOp:
         if (
             FeatureFinishDepth & features
             and FeatureStepDown & features
-            and Path.Geom.isStrictlyGreater(obj.FinishDepth.Value, obj.StepDown.Value)
+            and Path.Geom.isStrictlyGreater(obj.FinishDepth.Value, abs(obj.StepDown.Value))
         ):
             Path.Log.error(
                 translate("CAM_Operation", "%s: Finish depth is greater than step down") % obj.Label
