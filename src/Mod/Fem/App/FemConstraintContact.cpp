@@ -33,6 +33,9 @@ PROPERTY_SOURCE(Fem::ConstraintContact, Fem::Constraint)
 
 static const char* SurfaceBehaviors[] = {"Hard", "Linear", "Tied", nullptr};
 
+static const char* DiscretizationMethods[]
+    = {"Node-to-Surface", "Surface-to-Surface", "Mortar", nullptr};
+
 ConstraintContact::ConstraintContact()
 {
     /*Note: Initialise parameters here*/
@@ -101,6 +104,14 @@ ConstraintContact::ConstraintContact()
     );
     ADD_PROPERTY_TYPE(SurfaceBehavior, (1), "ConstraintContact", App::Prop_None, "Surface behavior type");
     SurfaceBehavior.setEnums(SurfaceBehaviors);
+    ADD_PROPERTY_TYPE(
+        DiscretizationMethod,
+        (1),
+        "ConstraintContact",
+        App::Prop_None,
+        "Contact discretization method"
+    );
+    DiscretizationMethod.setEnums(DiscretizationMethods);
 }
 
 App::DocumentObjectExecReturn* ConstraintContact::execute()

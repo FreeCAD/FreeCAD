@@ -96,11 +96,24 @@ def write_constraint(f, femobj, contact_obj, ccxwriter):
     if contact_obj.Adjust.Value > 0:
         adjust = ", ADJUST={:.13G}".format(contact_obj.Adjust.getValueAs("mm").Value)
 
-    f.write(
-        "*CONTACT PAIR, INTERACTION=INT{}, TYPE=SURFACE TO SURFACE{}\n".format(
-            contact_obj.Name, adjust
+    if contact_obj.DiscretizationMethod == "Node-to-Surface":
+        f.write(
+            "*CONTACT PAIR, INTERACTION=INT{}, TYPE=NODE TO SURFACE{}\n".format(
+                contact_obj.Name, adjust
+            )
         )
-    )
+    elif contact_obj.DiscretizationMethod == "Surface-to-Surface":
+        f.write(
+            "*CONTACT PAIR, INTERACTION=INT{}, TYPE=SURFACE TO SURFACE{}\n".format(
+                contact_obj.Name, adjust
+            )
+        )
+    elif contact_obj.DiscretizationMethod == "Mortar":
+        f.write(
+            "*CONTACT PAIR, INTERACTION=INT{}, TYPE=MORTAR{}\n".format(contact_obj.Name, adjust)
+        )
+    else:
+        return
     ind_surf = "IND" + contact_obj.Name
     dep_surf = "DEP" + contact_obj.Name
     f.write(f"{dep_surf}, {ind_surf}\n")
