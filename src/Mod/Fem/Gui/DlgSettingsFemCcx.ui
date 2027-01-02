@@ -484,8 +484,8 @@
           <property name="minimum">
            <double>0.000000001000000</double>
           </property>
-          <property name="singleStep">
-           <double>0.010000000000000</double>
+          <property name="stepType">
+           <enum>QAbstractSpinBox::AdaptiveDecimalStepType</enum>
           </property>
           <property name="value">
            <double>0.000010000000000</double>
@@ -563,8 +563,8 @@
           <property name="maximum">
            <number>10000000</number>
           </property>
-          <property name="singleStep">
-           <number>10</number>
+          <property name="stepType">
+           <enum>QAbstractSpinBox::AdaptiveDecimalStepType</enum>
           </property>
           <property name="value">
            <number>2000</number>
