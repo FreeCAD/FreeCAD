@@ -47,10 +47,12 @@ void CAMSim::addTool(
     const std::vector<float>& toolProfilePoints,
     int toolNumber,
     float diameter,
-    float resolution
+    float resolution,
+    const std::string& name,
+    bool spins
 )
 {
-    DlgCAMSimulator::instance()->addTool(toolProfilePoints, toolNumber, diameter, resolution);
+    DlgCAMSimulator::instance()->addTool(toolProfilePoints, toolNumber, diameter, resolution, name, spins);
 }
 
 void CAMSim::SetBaseShape(const Part::TopoShape& baseShape, float resolution)
@@ -62,15 +64,14 @@ void CAMSim::SetBaseShape(const Part::TopoShape& baseShape, float resolution)
     DlgCAMSimulator::instance()->setBaseShape(baseShape, resolution);
 }
 
-void CAMSim::AddCommand(Command* cmd)
+void CAMSim::AddCommand(Command* cmd, bool listed, Command* program)
 {
     std::string gline = cmd->toGCode();
-    DlgCAMSimulator::instance()->addGcodeCommand(gline.c_str());
-}
-
-void CAMSim::BeginOperation(const std::string& name)
-{
-    DlgCAMSimulator::instance()->beginOperation(name);
+    DlgCAMSimulator::instance()->addGcodeCommand(
+        gline.c_str(),
+        listed,
+        program != nullptr ? program->toGCode() : std::string()
+    );
 }
 
 }  // namespace CAMSimulator

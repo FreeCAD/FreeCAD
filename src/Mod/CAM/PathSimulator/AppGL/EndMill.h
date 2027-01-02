@@ -22,6 +22,7 @@
 #pragma once
 
 #include "SimShapes.h"
+#include <functional>
 #include <vector>
 
 #define PROFILE_BUFFER_POINTS(npoints) ((npoints) * 2 - 1)
@@ -40,18 +41,46 @@ public:
     int toolId = -1;
 
     Shape pathShape;
+    // pathShape as wide as halfToolShape: CSG draws the two as one closed shape
+    Shape closedPathShape;
     Shape halfToolShape;
     Shape toolShape;
+    // The meshes are polygons with their corners on the outline, so where a cut's ends or bends
+    // shape the stock, it stands up to this share of the radius farther in than the tool reaches.
+    // The swept paths are this much narrower too, so they stay inside the polygons at their ends.
+    float sliceCos = 1;
+    // how far the outline was grown past the tool's, mm: a cut shape whose error stays within it
+    // never stops short of the tool
+    float outlineGrow = 0;
+    // the largest error allowed in the cut shape, mm, by the mesh sides and the arc chords
+    float cutTolerance = 0.05f;
+    // the tool as drawn: rounder than the one that cuts, as drawing costs next to nothing
+    Shape toolDrawShape;
 
 public:
     EndMill(int toolid, float diameter);
     EndMill(const std::vector<float>& toolProfile, int toolid, float diameter);
     virtual ~EndMill();
-    void GenerateDisplayLists(float quality);
+    void GenerateDisplayLists();
     unsigned int GenerateArcSegmentDL(float radius, float angleRad, float zShift, Shape* retShape) const;
 
 protected:
-    void MirrorPointBuffer();
+    void SplitBands();
+    // the full outline, both sides, of a half outline that ends on the axis, its radii times scale
+    static std::vector<float> Mirrored(const std::vector<float>& half, float scale = 1.f);
+    // builds shape with build(shape, half outline), for the whole outline or once per band
+    void BuildBands(
+        Shape& shape,
+        const std::function<void(Shape&, const std::vector<float>&)>& build
+    ) const;
+    // points in the tool's turned meshes: its bands together repeat the points where they meet
+    int MeshPoints() const;
+    // sides for a mesh of this radius to stay within cutTolerance of round, as many as a mesh
+    // turned from an outline of this many points can have
+    int SlicesFor(float outerRadius, int points) const;
+    // The outline's convex bands, each from its top down to the axis, when there is more than
+    // one: a tool that narrows and widens again cuts one band at a time.
+    std::vector<std::vector<float>> bandOutlines;
 };
 
 }  // namespace CAMSimulator
