@@ -47,12 +47,37 @@ VertexProperty::VertexProperty()
 
 EdgeProperty::EdgeProperty() = default;
 
+namespace
+{
+template<class Tag, class Key>
+bool containsKey(const GraphLinkContainer& container, const Key& key)
+{
+    const auto& index = container.get<Tag>();
+    return index.find(key) != index.end();
+}
+
+template<class Tag, class Key>
+const GraphLinkRecord& findByKey(const GraphLinkContainer& container, const Key& key)
+{
+    const auto& index = container.get<Tag>();
+    auto it = index.find(key);
+    assert(it != index.end());
+    return *it;
+}
+
+template<class Tag, class Key>
+void eraseByKey(GraphLinkContainer& container, const Key& key)
+{
+    auto& index = container.get<Tag>();
+    auto it = index.find(key);
+    assert(it != index.end());
+    index.erase(it);
+}
+}  // namespace
+
 bool Gui::DAG::hasRecord(const App::DocumentObject* dObjectIn, const GraphLinkContainer& containerIn)
 {
-    using List = GraphLinkContainer::index<GraphLinkRecord::ByDObject>::type;
-    const List& list = containerIn.get<GraphLinkRecord::ByDObject>();
-    List::const_iterator it = list.find(dObjectIn);
-    return it != list.end();
+    return containsKey<GraphLinkRecord::ByDObject>(containerIn, dObjectIn);
 }
 
 bool Gui::DAG::hasRecord(
@@ -60,19 +85,12 @@ bool Gui::DAG::hasRecord(
     const GraphLinkContainer& containerIn
 )
 {
-    using List = GraphLinkContainer::index<GraphLinkRecord::ByVPDObject>::type;
-    const List& list = containerIn.get<GraphLinkRecord::ByVPDObject>();
-    List::const_iterator it = list.find(VPDObjectIn);
-    return it != list.end();
+    return containsKey<GraphLinkRecord::ByVPDObject>(containerIn, VPDObjectIn);
 }
 
 const GraphLinkRecord& Gui::DAG::findRecord(Vertex vertexIn, const GraphLinkContainer& containerIn)
 {
-    using List = GraphLinkContainer::index<GraphLinkRecord::ByVertex>::type;
-    const List& list = containerIn.get<GraphLinkRecord::ByVertex>();
-    List::const_iterator it = list.find(vertexIn);
-    assert(it != list.end());
-    return *it;
+    return findByKey<GraphLinkRecord::ByVertex>(containerIn, vertexIn);
 }
 
 const GraphLinkRecord& Gui::DAG::findRecord(
@@ -80,11 +98,7 @@ const GraphLinkRecord& Gui::DAG::findRecord(
     const GraphLinkContainer& containerIn
 )
 {
-    using List = GraphLinkContainer::index<GraphLinkRecord::ByDObject>::type;
-    const List& list = containerIn.get<GraphLinkRecord::ByDObject>();
-    List::const_iterator it = list.find(dObjectIn);
-    assert(it != list.end());
-    return *it;
+    return findByKey<GraphLinkRecord::ByDObject>(containerIn, dObjectIn);
 }
 
 const GraphLinkRecord& Gui::DAG::findRecord(
@@ -92,20 +106,12 @@ const GraphLinkRecord& Gui::DAG::findRecord(
     const GraphLinkContainer& containerIn
 )
 {
-    using List = GraphLinkContainer::index<GraphLinkRecord::ByVPDObject>::type;
-    const List& list = containerIn.get<GraphLinkRecord::ByVPDObject>();
-    List::const_iterator it = list.find(VPDObjectIn);
-    assert(it != list.end());
-    return *it;
+    return findByKey<GraphLinkRecord::ByVPDObject>(containerIn, VPDObjectIn);
 }
 
 const GraphLinkRecord& Gui::DAG::findRecord(const RectItem* rectIn, const GraphLinkContainer& containerIn)
 {
-    using List = GraphLinkContainer::index<GraphLinkRecord::ByRectItem>::type;
-    const List& list = containerIn.get<GraphLinkRecord::ByRectItem>();
-    List::const_iterator it = list.find(rectIn);
-    assert(it != list.end());
-    return *it;
+    return findByKey<GraphLinkRecord::ByRectItem>(containerIn, rectIn);
 }
 
 const GraphLinkRecord& Gui::DAG::findRecord(
@@ -113,18 +119,10 @@ const GraphLinkRecord& Gui::DAG::findRecord(
     const GraphLinkContainer& containerIn
 )
 {
-    using List = GraphLinkContainer::index<GraphLinkRecord::ByUniqueName>::type;
-    const List& list = containerIn.get<GraphLinkRecord::ByUniqueName>();
-    List::const_iterator it = list.find(stringIn);
-    assert(it != list.end());
-    return *it;
+    return findByKey<GraphLinkRecord::ByUniqueName>(containerIn, stringIn);
 }
 
 void Gui::DAG::eraseRecord(const ViewProviderDocumentObject* VPDObjectIn, GraphLinkContainer& containerIn)
 {
-    using List = GraphLinkContainer::index<GraphLinkRecord::ByVPDObject>::type;
-    const List& list = containerIn.get<GraphLinkRecord::ByVPDObject>();
-    List::iterator it = list.find(VPDObjectIn);
-    assert(it != list.end());
-    containerIn.get<GraphLinkRecord::ByVPDObject>().erase(it);
+    eraseByKey<GraphLinkRecord::ByVPDObject>(containerIn, VPDObjectIn);
 }
