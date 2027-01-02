@@ -359,7 +359,11 @@ void MenuManager::retranslate(QMenu* menu) const
     QByteArray menuName = menu->menuAction()->data().toByteArray();
     Command* cmd = mgr.getCommandByName(menuName);
     if (cmd) {
-        menu->setTitle(QApplication::translate(cmd->className(), cmd->getMenuText()));
+        const char* context = cmd->className();
+        if (dynamic_cast<PythonCommand*>(cmd) || dynamic_cast<PythonGroupCommand*>(cmd)) {
+            context = cmd->getName();
+        }
+        menu->setTitle(QApplication::translate(context, cmd->getMenuText()));
     }
     else {
         menu->setTitle(QApplication::translate("Workbench", (const char*)menuName));

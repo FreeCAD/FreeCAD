@@ -1021,8 +1021,10 @@ class _GMSHRefine:
 
     def GetResources(self):
         return {
-            "MenuText": "GMSH Refinements",
-            "ToolTip": "Mesh refinements for the GMSH mesh generation",
+            "MenuText": Qt.QT_TRANSLATE_NOOP("FEM_MeshGMSHRefinement", "GMSH Refinements"),
+            "ToolTip": Qt.QT_TRANSLATE_NOOP(
+                "FEM_MeshGMSHRefinement", "Mesh refinements for the GMSH mesh generation"
+            ),
         }
 
     def IsActive(self):
