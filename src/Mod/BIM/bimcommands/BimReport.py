@@ -5,6 +5,7 @@
 
 import FreeCAD
 import FreeCADGui
+from PySide.QtCore import QT_TRANSLATE_NOOP
 
 
 class BIM_Report:
@@ -13,8 +14,10 @@ class BIM_Report:
     def GetResources(self):
         return {
             "Pixmap": "BIM_Report",
-            "MenuText": "Report",
-            "ToolTip": "Create a new BIM Report to query model data with SQL",
+            "MenuText": QT_TRANSLATE_NOOP("BIM_Report", "Report"),
+            "ToolTip": QT_TRANSLATE_NOOP(
+                "BIM_Report", "Creates a new BIM Report to query model data with SQL"
+            ),
         }
 
     def Activated(self):
