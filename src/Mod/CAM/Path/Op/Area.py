@@ -19,15 +19,18 @@
 #                                                                              #
 ################################################################################
 
+import math
+
 import Constants
 import FreeCAD
 import Part
-import Path
-from Path.Base.Generator import linking
-import Path.Op.Base as PathOp
-import Path.Op.Util as PathOpUtil
 from PathScripts import PathUtils
 from PySide.QtCore import QT_TRANSLATE_NOOP
+
+import Path
+import Path.Op.Base as PathOp
+import Path.Op.Util as PathOpUtil
+from Path.Base.Generator import linking
 
 __title__ = "Base class for PathArea based operations."
 __author__ = "sliptonic (Brad Collette)"
@@ -177,14 +180,7 @@ class ObjectOp(PathOp.ObjectOp):
             obj.OpStartDepth.Value = startDepth
             obj.OpFinalDepth.Value = finalDepth
 
-            Path.Log.debug(
-                "Default OpDepths are Start: {}, and Final: {}".format(
-                    obj.OpStartDepth.Value, obj.OpFinalDepth.Value
-                )
-            )
-            Path.Log.debug(
-                "Default Depths are Start: {}, and Final: {}".format(startDepth, finalDepth)
-            )
+            Path.Log.debug(f"Default Depths are Start: {startDepth}, and Final: {finalDepth}")
 
         self.areaOpSetDefaultValues(obj, job)
 
@@ -287,7 +283,7 @@ class ObjectOp(PathOp.ObjectOp):
             heights = [i for i in self.depthparams]
             if oneStepDown:
                 heights = heights[-1:]
-            Path.Log.debug("depths: {}".format(heights))
+            Path.Log.debug(f"depths: {heights}")
 
             area.setParams(**areaParams)
             areaParamsDebug.append(("AREA_INDEX", areaIndex))
@@ -349,7 +345,7 @@ class ObjectOp(PathOp.ObjectOp):
                 pathParams["start"] = start
                 pathParams["shapes"] = [wire]
                 pp, end_vector = Path.fromShapes(**pathParams)
-                Path.Log.debug("pp: {}, end vector: {}".format(pp, end_vector))
+                Path.Log.debug(f"pp: {pp}, end vector: {end_vector}")
 
                 if pp.Size:
                     while pp.Commands[0].Name in Constants.GCODE_MOVE_RAPID:
@@ -394,7 +390,7 @@ class ObjectOp(PathOp.ObjectOp):
 
         commands = []
         heights = [i for i in self.depthparams]
-        Path.Log.debug("depths: {}".format(heights))
+        Path.Log.debug(f"depths: {heights}")
         for height in heights:
             for openWire in shape.Wires:
                 openWire.translate(FreeCAD.Vector(0, 0, height - openWire.BoundBox.ZMin))
@@ -451,7 +447,7 @@ class ObjectOp(PathOp.ObjectOp):
 
                     commands.extend(pp.Commands)
                     self.endVector = end_vector
-                    Path.Log.debug("pp: {}, end vector: {}".format(pp, end_vector))
+                    Path.Log.debug(f"pp: {pp}, end vector: {end_vector}")
 
         return commands
 
@@ -482,50 +478,43 @@ class ObjectOp(PathOp.ObjectOp):
             final_depth=obj.FinalDepth.Value,
         )
 
-        shapes = self.areaOpShapes(obj)
+        shapeTups = self.areaOpShapes(obj)
 
         # Sorting shapes
         if (
-            len(shapes) > 1
+            len(shapeTups) > 1
             and obj.SortingMode != "Manual"
             and obj.HandleMultipleFeatures != "Collectively"
         ):
             locations = []
-            for s in shapes:
-                shp = s[0]
-                locations.append({"x": shp.BoundBox.XMax, "y": shp.BoundBox.YMax, "shape": s})
+            for tup in shapeTups:
+                shp = tup[0]
+                locations.append({"x": shp.BoundBox.XMax, "y": shp.BoundBox.YMax, "tup": tup})
             locations = PathUtils.sort_locations(locations, ["x", "y"])
-            shapes = [j["shape"] for j in locations]
+            shapeTups = [j["tup"] for j in locations]
 
         # Adjust tuples length received from other PathWB tools/operations
-        rshapes = []
-        for shp in shapes:
-            if len(shp) == 2:
-                rshapes.append((shp[0], shp[1], "otherOp"))
-            elif len(shp) == 3 and isinstance(shp[1], list):  # unpack open wires
-                rshapes.extend((s, False, "OpenEdge") for s in shp[1])
-            else:
-                rshapes.append(shp)
-
-        shapes = rshapes
+        for i in range(len(shapeTups)):
+            if len(shapeTups[i]) == 2:
+                shapeTups[i] = (shapeTups[i][0], shapeTups[i][1], "otherOp")
 
         # Combine similar tasks for Collectively HandleMultipleFeatures
         if (
-            len(shapes) > 1
+            len(shapeTups) > 1
             and obj.HandleMultipleFeatures == "Collectively"
             and obj.Proxy.__module__ != "Path.Op.Pocket"  # Pocket3D has own implementation
         ):
-            keys = {(iH, desc) for _, iH, desc in shapes}
+            keys = {(iH, desc) for _, iH, desc in shapeTups}
             collectively = []
             for key in keys:
                 combine = []
-                for sh, iH, desc in shapes:
+                for sh, iH, desc in shapeTups:
                     if (iH, desc) == key:
                         combine.append(sh)
                 fc = Part.makeCompound(combine)
                 collectively.append((fc, key[0], key[1]))
 
-            shapes = collectively
+            shapeTups = collectively
 
         # Build linking kwargs for collision-aware between-feature transitions
         self.initmove = True
@@ -533,9 +522,9 @@ class ObjectOp(PathOp.ObjectOp):
         if PathOp.FeatureLinking & self.opFeatures(obj):
             linkingArgs = linking.get_linking_args(obj, self.job)
 
-        for shape, isHole, sub in shapes:
+        for shape, isHole, desc in shapeTups:
             try:
-                if sub == "OpenEdge":
+                if desc == "OpenEdge":
                     ppCmds = self._buildProfileOpenEdges(obj, shape, linkingArgs)
                 else:
                     ppCmds = self._buildPathArea(obj, shape, isHole, linkingArgs)
