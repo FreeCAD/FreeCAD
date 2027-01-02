@@ -938,9 +938,22 @@ class _ViewProviderWindow(ArchComponent.ViewProviderComponent):
                             obj.ViewObject.update()
 
     def onDelete(self, vobj, subelements):
+        window = vobj.Object
+        for host in window.Hosts:
+            host.touch()
 
-        for o in vobj.Object.Hosts:
-            o.touch()
+        # Std_Delete already handles a sketch selected together with the window.
+        base = window.Base
+        if (
+            not subelements
+            and not window.CloneOf
+            and base is not None
+            and base.TypeId == "Sketcher::SketchObject"
+            and base.Document is window.Document
+            and base.InList == [window]
+            and not FreeCADGui.Selection.isSelected(base)
+        ):
+            window.Document.removeObject(base.Name)
         return True
 
     def onChanged(self, vobj, prop):
