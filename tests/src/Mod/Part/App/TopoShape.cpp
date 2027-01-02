@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
+#include <array>
+#include <memory>
+#include <string>
 #include <gtest/gtest.h>
+#include <BRep_Builder.hxx>
+#include <TopoDS_CompSolid.hxx>
+#include <Base/Matrix.h>
 #include "PartTestHelpers.h"
 #include <Mod/Part/App/TopoShape.h>
 #include "src/App/InitApplication.h"
@@ -158,3 +164,31 @@ TEST_F(TopoShapeTest, TestGetSubshape)
 }
 
 // clang-format on
+
+TEST_F(TopoShapeTest, IndexedSegmentsFollowPlacement)
+{
+    BRep_Builder builder;
+    TopoDS_CompSolid compSolid;
+    builder.MakeCompSolid(compSolid);
+    builder.Add(compSolid, PartTestHelpers::CreateTwoCubes().second);
+    Part::TopoShape shape;
+    shape.makeElementCompound({Part::TopoShape(compSolid, 1)});
+    Base::Matrix4D transform;
+    transform.move(1.0, 2.0, 3.0);
+    shape.setTransform(transform);
+
+    const std::array
+        types {"Compound", "CompSolid", "Solid", "Shell", "Face", "Wire", "Edge", "Vertex", "SubShape"};
+    for (const char* type : types) {
+        const auto index = shape.countSubElements(type);
+        ASSERT_GT(index, 0U) << type;
+        const auto name = std::string(type) + std::to_string(index);
+        std::unique_ptr<Data::Segment> segment(shape.getSubElement(type, index));
+        auto* part = dynamic_cast<Part::ShapeSegment*>(segment.get());
+        ASSERT_NE(part, nullptr);
+        EXPECT_TRUE(part->Shape.IsEqual(shape.getSubShape(name.c_str()))) << name;
+    }
+    EXPECT_THROW(std::unique_ptr<Data::Segment>(shape.getSubElement("Face", 7)), Base::IndexError);
+    EXPECT_THROW(std::unique_ptr<Data::Segment>(shape.getSubElement("Wire1", 2)), Base::IndexError);
+    EXPECT_THROW(std::unique_ptr<Data::Segment>(shape.getSubElement("Unknown", 1)), Base::ValueError);
+}
