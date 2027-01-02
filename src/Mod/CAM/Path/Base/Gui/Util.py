@@ -530,3 +530,79 @@ class NaturalSortTableWidgetItem(QtGui.QTableWidgetItem):
         except (AttributeError, ValueError):
             # Fallback to default comparison if conversion fails
             return super(NaturalSortTableWidgetItem, self).__lt__(other)
+
+
+class _RowBand(QtGui.QStyledItemDelegate):
+    """Draws each cell as usual, after its slice of one band across the hovered or selected
+    row; a selected cell then draws only its text, so the row reads as one bar, not a box per
+    cell."""
+
+    def __init__(self, hover):
+        super().__init__(hover.tree)
+        self.hover = hover
+
+    def paint(self, painter, option, index):
+        option = QtGui.QStyleOptionViewItem(option)
+        option.state &= ~(QtGui.QStyle.State_MouseOver | QtGui.QStyle.State_HasFocus)
+        selected = bool(option.state & QtGui.QStyle.State_Selected)
+        if selected or self.hover.lit(index):
+            tree = self.hover.tree
+            left = tree.visualRect(index.siblingAtColumn(0)).x()
+            band = QtGui.QStyleOptionViewItem(option)
+            band.rect = QtCore.QRect(
+                left, option.rect.y(), tree.viewport().width() - left, option.rect.height()
+            )
+            if not selected:
+                band.state |= QtGui.QStyle.State_MouseOver
+            painter.save()
+            painter.setClipRect(option.rect)
+            tree.style().drawPrimitive(QtGui.QStyle.PE_PanelItemViewItem, band, painter, tree)
+            painter.restore()
+        if selected:
+            option.state &= ~QtGui.QStyle.State_Selected
+            text = option.palette.color(QtGui.QPalette.HighlightedText)
+            option.palette.setColor(QtGui.QPalette.Text, text)
+        super().paint(painter, option, index)
+
+
+class _RowHover(QtCore.QObject):
+    """Tracks the row under the mouse in place of the tree, so the tree never lights a cell."""
+
+    def __init__(self, tree):
+        super().__init__(tree)
+        self.tree = tree
+        # the first cell of the row under the mouse
+        self.row = QtCore.QPersistentModelIndex()
+        tree.viewport().setAttribute(QtCore.Qt.WA_Hover)
+        tree.viewport().installEventFilter(self)
+        tree.setItemDelegate(_RowBand(self))
+
+    def lit(self, index):
+        hovered = index.siblingAtColumn(0) == QtCore.QModelIndex(self.row)
+        return hovered and not self.tree.selectionModel().isSelected(index)
+
+    def light(self, index):
+        index = index.siblingAtColumn(0) if index.isValid() else QtCore.QModelIndex()
+        if QtCore.QModelIndex(self.row) != index:
+            self.row = QtCore.QPersistentModelIndex(index)
+            self.tree.viewport().update()
+
+    def eventFilter(self, obj, event):
+        kind = event.type()
+        if kind == QtCore.QEvent.HoverLeave:
+            self.light(QtCore.QModelIndex())
+            return True
+        moved = kind == QtCore.QEvent.MouseMove and not event.buttons()
+        if moved or kind in (QtCore.QEvent.HoverEnter, QtCore.QEvent.HoverMove):
+            where = self.tree.viewport().mapFromGlobal(QtGui.QCursor.pos())
+            self.light(self.tree.indexAt(where))
+            return True
+        return False
+
+
+def rowHover(tree):
+    """Light the row of a tree of several columns under the mouse as one band, as a one-column
+    list lights it; a theme that frames each item on hover would otherwise frame each cell. The
+    band is the style's own hover. The tree's item delegate is replaced: not for a tree with a
+    delegate of its own."""
+    _RowHover(tree)
