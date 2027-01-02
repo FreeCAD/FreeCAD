@@ -112,13 +112,15 @@ endif(FREECAD_USE_PCH)
   FILE( GLOB UTIL_SRCS kdl_cp/utilities/[^.]*.cpp kdl_cp/utilities/[^.]*.cxx)
   FILE( GLOB UTIL_HPPS kdl_cp/utilities/[^.]*.h kdl_cp/utilities/[^.]*.hpp)
 
-  SET(Robot_SRCS
-      ${Robot_SRCS}
+  add_library(RobotKDL OBJECT
       ${KDL_SRCS}
       ${KDL_HPPS}
       ${UTIL_SRCS}
       ${UTIL_HPPS}
   )
+  set_target_properties(RobotKDL PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  target_include_directories(RobotKDL SYSTEM PRIVATE ${EIGEN3_INCLUDE_DIR})
+  list(APPEND Robot_LIBS RobotKDL)
 
   SOURCE_GROUP("KDL" FILES ${KDL_SRCS} ${KDL_HPPS} ${UTIL_SRCS} ${UTIL_HPPS} )
 
