@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Bent leader</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="7" width="10.92" height="18" fill="#729fcf" stroke="#3465a4" stroke-width="3"/>
+    <rect x="44.92" y="7" width="15.08" height="18" fill="none" stroke="#3465a4" stroke-width="3"/>
+    <path d="M34,16 L22,16" stroke-width="4"/>
+    <path d="M22,16 L11.47,41.68" stroke="#2e3436" stroke-width="4"/>
+    <path d="M6,55 L6.36,35.69 L19.31,41 Z" fill="#2e3436" stroke="#2e3436" stroke-width="1.2"/>
+  </g>
+</svg>

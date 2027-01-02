@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Parallelism</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11,50 L34,14"/>
+    <path d="M30,50 L53,14"/>
+  </g>
+</svg>

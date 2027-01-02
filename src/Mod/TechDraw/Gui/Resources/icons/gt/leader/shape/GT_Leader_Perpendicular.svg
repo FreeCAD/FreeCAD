@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Perpendicular leader</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6,30 L6,60" stroke="#3465a4" stroke-width="4"/>
+    <rect x="38" y="7" width="9.24" height="18" fill="#729fcf" stroke="#3465a4" stroke-width="3"/>
+    <rect x="47.24" y="7" width="12.76" height="18" fill="none" stroke="#3465a4" stroke-width="3"/>
+    <path d="M38,16 L30,16 L30,47 L22,47" stroke-width="4"/>
+    <path d="M8,47 L23,40 L23,54 Z" fill="#2e3436" stroke="#2e3436" stroke-width="1.2"/>
+  </g>
+</svg>

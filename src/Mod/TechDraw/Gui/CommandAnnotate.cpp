@@ -23,14 +23,18 @@
  ***************************************************************************/
 
 # include <QApplication>
+# include <QKeyEvent>
+# include <QMouseEvent>
 # include <QMessageBox>
 
 #include <App/DocumentObject.h>
+#include <App/DocumentObserver.h>
 #include <Gui/Action.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
 #include <Gui/Command.h>
 #include <Gui/Control.h>
+#include <Gui/Document.h>
 #include <Gui/MainWindow.h>
 #include <Gui/Selection/Selection.h>
 #include <Gui/Selection/SelectionObject.h>
@@ -48,6 +52,8 @@
 
 #include "DrawGuiUtil.h"
 #include "QGIView.h"
+#include "QGSPage.h"
+#include "QGVPage.h"
 #include "TaskCenterLine.h"
 #include "TaskCosmeticLine.h"
 #include "TaskCosVertex.h"
@@ -56,7 +62,9 @@
 #include "TaskRichAnno.h"
 #include "TaskSurfaceFinishSymbols.h"
 #include "TaskWeldingSymbol.h"
+#include "TechDrawHandler.h"
 #include "ViewProviderViewPart.h"
+#include "ViewProviderPage.h"
 #include "CommandHelpers.h"
 
 
@@ -1513,6 +1521,130 @@ bool CmdTechDrawSurfaceFinishSymbols::isActive()
     return havePage && haveView;
 }
 
+//===========================================================================
+// TechDraw_GeometricTolerance
+//===========================================================================
+
+class TDHandlerGeomTolerance : public TechDrawHandler
+{
+public:
+
+    explicit TDHandlerGeomTolerance(TechDraw::DrawViewPart* partFeat)
+        : m_partFeatRef(partFeat)
+    {
+    }
+
+    void mouseMoveEvent(QMouseEvent* event) override
+    {
+        Q_UNUSED(event);
+    }
+
+    void keyPressEvent(QKeyEvent* event) override
+    {
+        Q_UNUSED(event);
+    }
+
+    void mouseReleaseEvent(QMouseEvent* event) override
+    {
+        if(event->button() == Qt::LeftButton) {
+          auto* partFeat = m_partFeatRef.getObjectAs<TechDraw::DrawViewPart>();
+          if (partFeat && viewPage && viewPage->getScene()) {
+              const QPointF scenePos = viewPage->mapToScene(event->pos());
+              viewPage->getScene()->createGeomTolerance(scenePos, partFeat);
+          }
+
+          event->accept();
+          quit();
+          return;
+        }
+
+        TechDrawHandler::mouseReleaseEvent(event);
+    }
+
+protected:
+
+    QString getCrosshairCursorSVGName() const override
+    {
+        return QStringLiteral("actions/TechDraw_GeometricTolerance");
+    }
+
+private:
+
+    App::DocumentObjectT m_partFeatRef;
+};
+
+DEF_STD_CMD_A(CmdTechDrawGeometricTolerance)
+
+
+CmdTechDrawGeometricTolerance::CmdTechDrawGeometricTolerance()
+    : Command("TechDraw_GeometricTolerance")
+{
+    sAppModule      = "TechDraw";
+    sGroup          = QT_TR_NOOP("TechDraw");
+    sMenuText       = QT_TR_NOOP("Geometric Tolerance");
+    sToolTipText    = QT_TR_NOOP("Inserts a new geometric tolerance annotation in the selected view");
+    sWhatsThis      = "TechDraw_GeometricTolerance";
+    sStatusTip      = sToolTipText;
+    sPixmap         = "actions/TechDraw_GeometricTolerance";
+}
+
+void CmdTechDrawGeometricTolerance::activated(int iMsg)
+{
+    Q_UNUSED(iMsg);
+
+    if(Gui::Control().activeDialog()) {
+        QMessageBox::warning(Gui::getMainWindow(), QObject::tr("Task in progress"),
+                            QObject::tr("Close active task dialog and try again"));
+        return;
+    }
+
+    std::vector<Gui::SelectionObject> selection = getSelection().getSelectionEx();
+    if(selection.empty()) {
+        QMessageBox::warning(Gui::getMainWindow(), QObject::tr("Incorrect Selection"),
+                            QObject::tr("Select an object first"));
+        return;
+    }
+
+    auto* partFeat = freecad_cast<TechDraw::DrawViewPart*>(selection[0].getObject());
+    if(!partFeat) {
+        QMessageBox::warning(Gui::getMainWindow(), QObject::tr("Incorrect Selection"),
+                            QObject::tr("No view of a part in selection"));
+        return;
+    }
+
+    TechDraw::DrawPage* page = partFeat->findParentPage();
+    if(!page) {
+        return;
+    }
+
+    Gui::Document* guiDoc = Gui::Application::Instance->getDocument(page->getDocument());
+    if(!guiDoc) {
+        return;
+    }
+
+    auto* pageVP = freecad_cast<ViewProviderPage*>(guiDoc->getViewProvider(page));
+    if(!pageVP) {
+        return;
+    }
+
+    pageVP->showMDIViewPage();
+    QGVPage* viewPage = pageVP->getQGVPage();
+    if(!viewPage) {
+        return;
+    }
+
+    Gui::Selection().clearSelection();
+    viewPage->activateHandler(new TDHandlerGeomTolerance(partFeat));
+}
+
+bool CmdTechDrawGeometricTolerance::isActive()
+{
+    bool havePage = DrawGuiUtil::needPage(this);
+    bool haveView = DrawGuiUtil::needView(this);
+    bool taskInProgress = Gui::Control().activeDialog();
+    return (havePage && haveView && !taskInProgress);
+}
+
 void CreateTechDrawCommandsAnnotate()
 {
     Gui::CommandManager &rcCmdMgr = Gui::Application::Instance->commandManager();
@@ -1534,5 +1666,6 @@ void CreateTechDrawCommandsAnnotate()
     rcCmdMgr.addCommand(new CmdTechDrawShowAll());
     rcCmdMgr.addCommand(new CmdTechDrawWeldSymbol());
     rcCmdMgr.addCommand(new CmdTechDrawSurfaceFinishSymbols());
+    rcCmdMgr.addCommand(new CmdTechDrawGeometricTolerance());
 }
 

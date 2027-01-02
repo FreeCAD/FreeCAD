@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Straight leader</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="7" width="10.92" height="18" fill="#729fcf" stroke="#3465a4" stroke-width="3"/>
+    <rect x="44.92" y="7" width="15.08" height="18" fill="none" stroke="#3465a4" stroke-width="3"/>
+    <path d="M34,16 L14.12,45.11" stroke="#2e3436" stroke-width="4"/>
+    <path d="M6,57 L10.37,38.19 L21.93,46.08 Z" fill="#2e3436" stroke="#2e3436" stroke-width="1.2"/>
+  </g>
+</svg>

@@ -57,6 +57,7 @@ enum : int {
     QGIDrawingTemplate,
     QGIEdge,
     QGIFace,
+    QGIGeomTolerance,
     QGIGhostHighlight,
     //QGIHatch,  //obsolete
     QGIHighlight,

@@ -38,6 +38,7 @@
 #include <Base/Parameter.h>
 #include <Base/Tools.h>
 #include <Gui/Command.h>
+#include <Gui/Application.h>
 #include <Gui/Document.h>
 #include <Gui/Selection/Selection.h>
 
@@ -61,6 +62,7 @@
 #include <Mod/TechDraw/App/DrawViewSpreadsheet.h>
 #include <Mod/TechDraw/App/DrawViewSymbol.h>
 #include <Mod/TechDraw/App/DrawWeldSymbol.h>
+#include <Mod/TechDraw/App/DrawGeomTolerance.h>
 #include <Mod/TechDraw/App/Preferences.h>
 
 #include "QGICMark.h"
@@ -84,10 +86,12 @@
 #include "QGIViewSpreadsheet.h"
 #include "QGIViewSymbol.h"
 #include "QGIWeldSymbol.h"
+#include "QGIGeomTolerance.h"
 #include "QGSPage.h"
 #include "Rez.h"
 #include "ScreenScalable.h"
 #include "ViewProviderDrawingView.h"
+#include "ViewProviderGeomTolerance.h"
 #include "ViewProviderPage.h"
 #include "ZVALUE.h"
 #include "PreferencesGui.h"
@@ -413,6 +417,9 @@ bool QGSPage::attachView(App::DocumentObject* obj)
     else if (auto o = freecad_cast<TechDraw::DrawWeldSymbol*>(obj)) {
         qview = addWeldSymbol(o);
     }
+    else if (auto o = freecad_cast<TechDraw::DrawGeomTolerance*>(obj)) {
+        qview = addGeomTolerance(o);
+    }
     else if (freecad_cast<TechDraw::DrawHatch*>(obj)) {
         //Hatch is not attached like other Views (since it isn't really a View)
         return true;
@@ -720,6 +727,124 @@ QGIView* QGSPage::addWeldSymbol(TechDraw::DrawWeldSymbol* weldFeat)
     return weldQGItem;
 }
 
+QGIView* QGSPage::addGeomTolerance(TechDraw::DrawGeomTolerance* tolFeat)
+{
+    auto* geomTolItem = new QGIGeomTolerance;
+    geomTolItem->setViewFeature(tolFeat);
+    addItemToScene(geomTolItem);
+    geomTolItem->updateView(true);
+
+    return geomTolItem;
+}
+
+void QGSPage::createGeomTolerance(QPointF origin, TechDraw::DrawView* parent)
+{
+    TechDraw::DrawPage* page = getDrawPage();
+    if (!parent || !page || !page->getDocument()) {
+        return;
+    }
+
+    QGIView* qgParent = getQGIVByName(parent->getNameInDocument());
+    if (!qgParent) {
+        return;
+    }
+
+    App::Document* doc = page->getDocument();
+    const std::string docName = doc->getName();
+    const std::string pageName = page->getNameInDocument();
+    const std::string parentName = parent->getNameInDocument();
+    const std::string featName = doc->getUniqueObjectName("GeomTolerance");
+
+    const QPointF viewLocalScene = qgParent->mapFromScene(origin);
+    const Base::Vector3d paperPosMM(Rez::appX(viewLocalScene.x()),
+                                    Rez::appX(-viewLocalScene.y()),
+                                    0.0); // Z
+
+    const double parentScale = (parent->getScale() > 0.0) ? parent->getScale() : 1.0;
+    Base::Vector3d modelOrigin = paperPosMM / parentScale; // Unscale
+    const double parentRotationDeg = parent->Rotation.getValue();
+    if (parentRotationDeg != 0.0) {
+        modelOrigin.RotateZ(Base::toRadians(-parentRotationDeg)); // Unrotate
+    }
+
+    constexpr double defaultOffsetX = 20.0;
+    constexpr double defaultOffsetY = 15.0;
+    const double frameX = paperPosMM.x + defaultOffsetX;
+    const double frameY = paperPosMM.y + defaultOffsetY;
+
+    doc->openTransaction(QT_TRANSLATE_NOOP("Command", "Create Geometric Tolerance"));
+
+    Command::doCommand(
+        Command::Doc,
+        "App.getDocument('%s').addObject('TechDraw::DrawGeomTolerance', '%s')",
+        docName.c_str(),
+        featName.c_str()
+    );
+    Command::doCommand(
+        Command::Doc,
+        "App.getDocument('%s').%s.translateLabel('DrawGeomTolerance', 'Geometric Tolerance', '%s')",
+        docName.c_str(),
+        featName.c_str(),
+        featName.c_str()
+    );
+    Command::doCommand(
+        Command::Doc,
+        "App.getDocument('%s').%s.SourceView = App.getDocument('%s').%s",
+        docName.c_str(),
+        featName.c_str(),
+        docName.c_str(),
+        parentName.c_str()
+    );
+    Command::doCommand(
+        Command::Doc,
+        "App.getDocument('%s').%s.OriginX = %.6f",
+        docName.c_str(),
+        featName.c_str(),
+        modelOrigin.x
+    );
+    Command::doCommand(
+        Command::Doc,
+        "App.getDocument('%s').%s.OriginY = %.6f",
+        docName.c_str(),
+        featName.c_str(),
+        modelOrigin.y
+    );
+    Command::doCommand(
+        Command::Doc,
+        "App.getDocument('%s').%s.X = %.6f",
+        docName.c_str(),
+        featName.c_str(),
+        frameX
+    );
+    Command::doCommand(
+        Command::Doc,
+        "App.getDocument('%s').%s.Y = %.6f",
+        docName.c_str(),
+        featName.c_str(),
+        frameY
+    );
+    Command::doCommand(
+        Command::Doc,
+        "App.getDocument('%s').%s.addView(App.getDocument('%s').%s)",
+        docName.c_str(),
+        pageName.c_str(),
+        docName.c_str(),
+        featName.c_str()
+    );
+
+    parent->touch(true);
+    parent->purgeTouched();
+
+    Gui::Document* guiDoc = Gui::Application::Instance->getDocument(doc);
+    App::DocumentObject* createdObj = doc->getObject(featName.c_str());
+    auto* vpGeomTol = guiDoc
+        ? freecad_cast<ViewProviderGeomTolerance*>(guiDoc->getViewProvider(createdObj))
+        : nullptr;
+
+    if (!vpGeomTol || !guiDoc->setEdit(vpGeomTol, ViewProviderGeomTolerance::CreateEditMode)) {
+        doc->commitTransaction();
+    }
+}
 
 //! ensure that all QGIViews are parented correctly in the scene
 void QGSPage::setViewParents()

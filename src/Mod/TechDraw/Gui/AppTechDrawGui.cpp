@@ -44,6 +44,7 @@
 #include "ViewProviderDrawingView.h"
 #include "ViewProviderDrawingViewExtension.h"
 #include "ViewProviderGeomHatch.h"
+#include "ViewProviderGeomTolerance.h"
 #include "ViewProviderHatch.h"
 #include "ViewProviderImage.h"
 #include "ViewProviderLeader.h"
@@ -143,6 +144,7 @@ PyMOD_INIT_FUNC(TechDrawGui)
     TechDrawGui::ViewProviderRichAnno::init();
     TechDrawGui::ViewProviderTile::init();
     TechDrawGui::ViewProviderWeld::init();
+    TechDrawGui::ViewProviderGeomTolerance::init();
 
     TechDrawGui::ViewProviderPageExtension ::init();
     TechDrawGui::ViewProviderDrawingViewExtension::init();

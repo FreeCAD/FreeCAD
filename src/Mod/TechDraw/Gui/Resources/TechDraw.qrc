@@ -56,6 +56,7 @@
         <file>icons/actions/TechDraw_View.svg</file>
         <file>icons/actions/TechDraw_WeldSymbol.svg</file>
         <file>icons/actions/TechDraw_SurfaceFinishSymbols.svg</file>
+        <file>icons/actions/TechDraw_GeometricTolerance.svg</file>
         <file>icons/actions/TechDraw_ComplexSection.svg</file>
         <file>icons/actions/TechDraw_CosmeticCircle.svg</file>
         <file>icons/actions/TechDraw_BrokenView.svg</file>
@@ -191,6 +192,35 @@
         <file>icons/MRTE/textItalic.svg</file>
         <file>icons/MRTE/textStrike.svg</file>
         <file>icons/MRTE/textUnderline.svg</file>
+
+        <!-- Geometric Tolerance: 14 characteristic symbols -->
+        <file>icons/gt/tolerance_symbols/GT_Tol_Angularity.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Circularity.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_CircularRunout.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Concentricity.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Cylindricity.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Flatness.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Parallelism.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Perpendicularity.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Position.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_ProfileLine.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_ProfileSurface.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Straightness.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_Symmetry.svg</file>
+        <file>icons/gt/tolerance_symbols/GT_Tol_TotalRunout.svg</file>
+
+        <!-- Geometric Tolerance: leader routing and panel style icons -->
+        <file>icons/gt/leader/shape/GT_Leader_Bent.svg</file>
+        <file>icons/gt/leader/shape/GT_Leader_Perpendicular.svg</file>
+        <file>icons/gt/leader/shape/GT_Leader_Straight.svg</file>
+        <file>icons/gt/leader/side/GT_Leader_Left.svg</file>
+        <file>icons/gt/leader/side/GT_Leader_Nearest.svg</file>
+        <file>icons/gt/leader/side/GT_Leader_Right.svg</file>
+        <file>icons/gt/panel/GT_Panel_FrameHorizontal.svg</file>
+        <file>icons/gt/panel/GT_Panel_FrameVertical.svg</file>
+        <file>icons/gt/panel/GT_Panel_LineStyle.svg</file>
+        <file>icons/gt/panel/GT_Panel_LineWidth.svg</file>
+        <file>icons/gt/panel/GT_Panel_TextAngle.svg</file>
 
         <!-- main wb icon and preferences icons -->
         <file>icons/preferences-techdraw.svg</file>

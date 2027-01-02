@@ -56,6 +56,7 @@
 #include "DrawViewSpreadsheet.h"
 #include "DrawViewSymbol.h"
 #include "DrawWeldSymbol.h"
+#include "DrawGeomTolerance.h"
 #include "FeatureProjection.h"
 #include "LandmarkDimension.h"
 #include "PropertyCenterLineList.h"
@@ -118,6 +119,7 @@ PyMOD_INIT_FUNC(TechDraw)
     TechDraw::DrawTile            ::init();
     TechDraw::DrawTileWeld        ::init();
     TechDraw::DrawWeldSymbol      ::init();
+    TechDraw::DrawGeomTolerance   ::init();
     TechDraw::DrawBrokenView      ::init();
 
     TechDraw::PropertyGeomFormatList::init();
@@ -154,6 +156,7 @@ PyMOD_INIT_FUNC(TechDraw)
     TechDraw::DrawTilePython      ::init();
     TechDraw::DrawTileWeldPython  ::init();
     TechDraw::DrawWeldSymbolPython::init();
+    TechDraw::DrawGeomTolerancePython::init();
     TechDraw::DrawBrokenViewPython::init();
     TechDraw::DrawViewClipPython  ::init();
     TechDraw::DrawViewImagePython ::init();

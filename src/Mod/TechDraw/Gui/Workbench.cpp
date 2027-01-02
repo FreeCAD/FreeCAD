@@ -167,6 +167,7 @@ Gui::MenuItem* Workbench::setupMenuBar() const
     *annotations << "TechDraw_Annotation";
     *annotations << "TechDraw_RichTextAnnotation";
     *annotations << "TechDraw_Balloon";
+    *annotations << "TechDraw_GeometricTolerance";
     *annotations << "TechDraw_AxoLengthDimension";
 
     // stacking
@@ -342,6 +343,7 @@ Gui::ToolBarItem* Workbench::setupToolBars() const
     // TechDraw_LinkDimension is DEPRECATED.  Use TechDraw_DimensionRepair instead.
     // *dims << "TechDraw_LinkDimension";
     *dims << "TechDraw_Balloon";
+    *dims << "TechDraw_GeometricTolerance";
     *dims << "TechDraw_AxoLengthDimension";
     *dims << "TechDraw_DimensionRepair";
 
@@ -440,6 +442,7 @@ Gui::ToolBarItem* Workbench::setupCommandBars() const
     *dims << "TechDraw_3PtAngleDimension";
     *dims << "TechDraw_ExtentGroup";
     *dims << "TechDraw_Balloon";
+    *dims << "TechDraw_GeometricTolerance";
     *dims << "TechDraw_AxoLengthDimension";
     *dims << "TechDraw_LandmarkDimension";
     *dims << "TechDraw_DimensionRepair";

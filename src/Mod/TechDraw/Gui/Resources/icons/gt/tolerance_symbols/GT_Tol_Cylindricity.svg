@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Cylindricity</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="13"/>
+    <path d="M9.24,45.42 L32.24,5.58"/>
+    <path d="M31.76,58.42 L54.76,18.58"/>
+  </g>
+</svg>
