@@ -641,25 +641,27 @@ void CmdPartCompJoinFeatures::languageChange()
     Gui::Command* joinConnect = rcCmdMgr.getCommandByName("Part_JoinConnect");
     if (joinConnect) {
         QAction* cmd0 = a[0];
-        cmd0->setText(QApplication::translate("Part_JoinFeatures", joinConnect->getMenuText()));
+        cmd0->setText(QApplication::translate(joinConnect->getName(), joinConnect->getMenuText()));
         cmd0->setToolTip(Gui::Action::createToolTip(cmd0, joinConnect));
-        cmd0->setStatusTip(QApplication::translate("Part_JoinFeatures", joinConnect->getStatusTip()));
+        cmd0->setStatusTip(
+            QApplication::translate(joinConnect->getName(), joinConnect->getStatusTip())
+        );
     }
 
     Gui::Command* joinEmbed = rcCmdMgr.getCommandByName("Part_JoinEmbed");
     if (joinEmbed) {
         QAction* cmd1 = a[1];
-        cmd1->setText(QApplication::translate("Part_JoinFeatures", joinEmbed->getMenuText()));
+        cmd1->setText(QApplication::translate(joinEmbed->getName(), joinEmbed->getMenuText()));
         cmd1->setToolTip(Gui::Action::createToolTip(cmd1, joinEmbed));
-        cmd1->setStatusTip(QApplication::translate("Part_JoinFeatures", joinEmbed->getStatusTip()));
+        cmd1->setStatusTip(QApplication::translate(joinEmbed->getName(), joinEmbed->getStatusTip()));
     }
 
     Gui::Command* joinCutout = rcCmdMgr.getCommandByName("Part_JoinCutout");
     if (joinCutout) {
         QAction* cmd2 = a[2];
-        cmd2->setText(QApplication::translate("Part_JoinFeatures", joinCutout->getMenuText()));
+        cmd2->setText(QApplication::translate(joinCutout->getName(), joinCutout->getMenuText()));
         cmd2->setToolTip(Gui::Action::createToolTip(cmd2, joinCutout));
-        cmd2->setStatusTip(QApplication::translate("Part_JoinFeatures", joinCutout->getStatusTip()));
+        cmd2->setStatusTip(QApplication::translate(joinCutout->getName(), joinCutout->getStatusTip()));
     }
 }
 
@@ -760,37 +762,41 @@ void CmdPartCompSplitFeatures::languageChange()
     Gui::Command* splitBoolFragments = rcCmdMgr.getCommandByName("Part_BooleanFragments");
     if (splitBoolFragments) {
         QAction* cmd0 = a[0];
-        cmd0->setText(QApplication::translate("Part_SplitFeatures", splitBoolFragments->getMenuText()));
+        cmd0->setText(
+            QApplication::translate(splitBoolFragments->getName(), splitBoolFragments->getMenuText())
+        );
         cmd0->setToolTip(Gui::Action::createToolTip(cmd0, splitBoolFragments));
         cmd0->setStatusTip(
-            QApplication::translate("Part_SplitFeatures", splitBoolFragments->getStatusTip())
+            QApplication::translate(splitBoolFragments->getName(), splitBoolFragments->getStatusTip())
         );
     }
 
     Gui::Command* splitSliceApart = rcCmdMgr.getCommandByName("Part_SliceApart");
     if (splitSliceApart) {
         QAction* cmd1 = a[1];
-        cmd1->setText(QApplication::translate("Part_SplitFeatures", splitSliceApart->getMenuText()));
+        cmd1->setText(
+            QApplication::translate(splitSliceApart->getName(), splitSliceApart->getMenuText())
+        );
         cmd1->setToolTip(Gui::Action::createToolTip(cmd1, splitSliceApart));
         cmd1->setStatusTip(
-            QApplication::translate("Part_SplitFeatures", splitSliceApart->getStatusTip())
+            QApplication::translate(splitSliceApart->getName(), splitSliceApart->getStatusTip())
         );
     }
 
     Gui::Command* splitSlice = rcCmdMgr.getCommandByName("Part_Slice");
     if (splitSlice) {
         QAction* cmd1 = a[2];
-        cmd1->setText(QApplication::translate("Part_SplitFeatures", splitSlice->getMenuText()));
+        cmd1->setText(QApplication::translate(splitSlice->getName(), splitSlice->getMenuText()));
         cmd1->setToolTip(Gui::Action::createToolTip(cmd1, splitSlice));
-        cmd1->setStatusTip(QApplication::translate("Part_SplitFeatures", splitSlice->getStatusTip()));
+        cmd1->setStatusTip(QApplication::translate(splitSlice->getName(), splitSlice->getStatusTip()));
     }
 
     Gui::Command* splitXOR = rcCmdMgr.getCommandByName("Part_XOR");
     if (splitXOR) {
         QAction* cmd2 = a[3];
-        cmd2->setText(QApplication::translate("Part_SplitFeatures", splitXOR->getMenuText()));
+        cmd2->setText(QApplication::translate(splitXOR->getName(), splitXOR->getMenuText()));
         cmd2->setToolTip(Gui::Action::createToolTip(cmd2, splitXOR));
-        cmd2->setStatusTip(QApplication::translate("Part_SplitFeatures", splitXOR->getStatusTip()));
+        cmd2->setStatusTip(QApplication::translate(splitXOR->getName(), splitXOR->getStatusTip()));
     }
 }
 
@@ -893,18 +899,20 @@ void CmdPartCompCompoundTools::languageChange()
     Gui::Command* cmdExplode = rcCmdMgr.getCommandByName("Part_ExplodeCompound");
     if (cmdExplode) {
         QAction* cmd1 = a[1];
-        cmd1->setText(QApplication::translate("Part_CompoundTools", cmdExplode->getMenuText()));
+        cmd1->setText(QApplication::translate(cmdExplode->getName(), cmdExplode->getMenuText()));
         cmd1->setToolTip(Gui::Action::createToolTip(cmd1, cmdExplode));
-        cmd1->setStatusTip(QApplication::translate("Part_CompoundTools", cmdExplode->getStatusTip()));
+        cmd1->setStatusTip(QApplication::translate(cmdExplode->getName(), cmdExplode->getStatusTip()));
     }
 
     Gui::Command* cmdCompoundFilter = rcCmdMgr.getCommandByName("Part_CompoundFilter");
     if (cmdCompoundFilter) {
         QAction* cmd2 = a[2];
-        cmd2->setText(QApplication::translate("Part_CompoundTools", cmdCompoundFilter->getMenuText()));
+        cmd2->setText(
+            QApplication::translate(cmdCompoundFilter->getName(), cmdCompoundFilter->getMenuText())
+        );
         cmd2->setToolTip(Gui::Action::createToolTip(cmd2, cmdCompoundFilter));
         cmd2->setStatusTip(
-            QApplication::translate("Part_CompoundTools", cmdCompoundFilter->getStatusTip())
+            QApplication::translate(cmdCompoundFilter->getName(), cmdCompoundFilter->getStatusTip())
         );
     }
 }
