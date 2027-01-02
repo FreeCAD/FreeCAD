@@ -885,6 +885,13 @@ public:
                     useLabel = true;
                     matched = true;
                 }
+                else if (
+                    labelMatched && noProperty && candidate.searchText != lowercaseFilter
+                    && !candidate.completion.endsWith(u'#')
+                ) {
+                    // Show the matching tree label while keeping the higher name score.
+                    useLabel = true;
+                }
             }
             if (!matched) {
                 continue;
@@ -993,8 +1000,11 @@ private:
                 documentName,
                 QString::fromUtf8(doc->Label.getValue()),
                 QString(),
-                QLatin1Char('#')
+                QStringLiteral("#")
             );
+            if (noProperty && !isCurrentDoc) {
+                continue;
+            }
             const QString docPrefix = isCurrentDoc ? QString() : documentName + u'#';
 
             for (auto obj : doc->getObjects()) {
@@ -1007,8 +1017,11 @@ private:
                     objectName,
                     QString::fromUtf8(obj->Label.getValue()),
                     docPrefix,
-                    QLatin1Char('.')
+                    noProperty ? QString() : QStringLiteral(".")
                 );
+                if (noProperty) {
+                    continue;
+                }
 
                 const bool isCurrentObject = isCurrentDoc && currentObj == obj->getNameInDocument();
                 const QString propertyPrefix = isCurrentObject ? QString()
@@ -1023,13 +1036,13 @@ private:
         const QString& name,
         const QString& label,
         const QString& prefix,
-        QLatin1Char separator
+        const QString& separator
     )
     {
         Candidate candidate;
         candidate.completion = prefix + name + separator;
         candidate.searchText = name.toLower();
-        // Name and label identify the same object. Keep one result, preferring the name on ties.
+        // Name and label identify the same object. Keep one result.
         if (!label.isEmpty() && label != name) {
             candidate.labelCompletion = prefix
                 + QString::fromUtf8(quote(label.toUtf8().constData()).c_str()) + separator;
@@ -1158,7 +1171,7 @@ void ExpressionCompleter::updateCompletionModel(const QString& completionPrefix)
 
     const bool containsSeparator = completionPrefix.contains(u'.') || completionPrefix.contains(u'#');
     const bool hasPathSeparator = containsSeparator && splitPath(completionPrefix).size() > 1;
-    const bool useFuzzyModel = !noProperty && !hasPathSeparator
+    const bool useFuzzyModel = (!noProperty || fuzzyObjectSearch) && !hasPathSeparator
         && filterMode() != Qt::MatchStartsWith && !completionPrefix.isEmpty();
     m->setPathContext(
         currentObj.getObject(),
