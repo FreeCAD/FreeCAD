@@ -115,6 +115,34 @@ class TestThickness(unittest.TestCase):
         # + 8 vertexes outer, 8 inner + 1 solid = 51
         self.assertEqual(self.Thickness.Shape.ElementMapSize, 51)
 
+    def testCase25050InvalidCylinderThickness(self):
+        """Report invalid inward thickness and recover when the value is reduced."""
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        sketch.addGeometry(Part.Circle(FreeCAD.Vector(), FreeCAD.Vector(0, 0, 1), 20.0))
+        pad = body.newObject("PartDesign::Pad", "Pad")
+        pad.Profile = sketch
+        pad.Length = 10.0
+        self.Doc.recompute()
+
+        top, _ = max(enumerate(pad.Shape.Faces, 1), key=lambda item: item[1].CenterOfMass.z)
+        thickness = body.newObject("PartDesign::Thickness", "Thickness")
+        thickness.Base = (pad, [f"Face{top}"])
+        thickness.Reversed = True
+
+        for value in (9.0, 10.0, 11.0, 9.0):
+            thickness.Value = value
+            self.Doc.recompute()
+            if value == 9.0:
+                self.assertTrue(thickness.isValid())
+                self.assertTrue(thickness.Shape.isValid())
+            else:
+                # A failed recompute can retain the last valid shape.
+                self.assertFalse(thickness.isValid(), f"Expected failure at {value} mm")
+                self.assertIn(
+                    "Thickness error: Resulting shape is invalid", thickness.getStatusString()
+                )
+
     def testCase5829ThicknessOnRotatedFillet(self):
         """Verify thickness succeeds on the rotated fillet from issue 5829."""
         body, fillet = self._create_case_5829()
