@@ -517,10 +517,7 @@ class _ArchSchedule:
                             v = fs.format(FreeCAD.Units.Quantity(d, tp).getValueAs(unit).Value)
                             print(v, unit)
                         elif isinstance(d, str):
-                            if d.replace(".", "", 1).isdigit():
-                                print(fs.format(d))
-                            else:
-                                print(d)
+                            print(d)
                         else:
                             print(fs.format(d))
                     if details:
@@ -555,11 +552,7 @@ class _ArchSchedule:
                     v = fs.format(FreeCAD.Units.Quantity(val, tp).getValueAs(unit).Value)
                     print("TOTAL:" + 34 * " " + v + " " + unit)
                 elif isinstance(val, str):
-                    if val.replace(".", "", 1).isdigit():
-                        v = fs.format(val)
-                        print("TOTAL:" + 34 * " " + v)
-                    else:
-                        print("TOTAL:" + 34 * " " + val)
+                    print("TOTAL:" + 34 * " " + val)
                 else:
                     v = fs.format(val)
                     print("TOTAL:" + 34 * " " + v)
