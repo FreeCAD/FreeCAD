@@ -544,6 +544,49 @@ class TestHoleTaskPanel(unittest.TestCase):
         self.assertAlmostEqual(self.Hole.CustomDrillDiameter.Value, lowest)
 
 
+class TestDressUpTaskPanel(unittest.TestCase):
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("PartDesignTestDressUpTaskPanel")
+        self.Body = self.Doc.addObject("PartDesign::Body", "Body")
+        self.Box = self.Body.newObject("PartDesign::AdditiveBox", "Box")
+        self.Doc.recompute()
+
+    def tearDown(self):
+        Gui.Control.closeDialog()
+        FreeCAD.closeDocument(self.Doc.Name)
+
+    def checkListAfterUndo(self, tool, first, second):
+        feature = self.Body.newObject("PartDesign::" + tool, tool)
+        feature.Base = (self.Box, [first])
+        self.Doc.recompute()
+        Gui.getDocument(self.Doc.Name).setEdit(feature.Name)
+        window = Gui.getMainWindow()
+        references = window.findChild(QtGui.QListWidget, "listWidgetReferences")
+        window.findChild(QtGui.QToolButton, "buttonRefSel").setChecked(True)
+
+        Gui.Selection.addSelection(self.Doc.Name, self.Box.Name, second)
+        self.assertEqual(references.count(), 2)
+        self.Doc.undo()
+        self.assertEqual(references.count(), 1)
+        self.Doc.redo()
+        self.assertEqual(references.count(), 2)
+
+    def testFilletListAfterUndo(self):
+        self.checkListAfterUndo("Fillet", "Edge1", "Edge3")
+
+    def testChamferListAfterUndo(self):
+        self.checkListAfterUndo("Chamfer", "Edge1", "Edge3")
+
+    def testDraftListAfterUndo(self):
+        self.checkListAfterUndo("Draft", "Face1", "Face2")
+
+    def testThicknessListAfterUndo(self):
+        self.checkListAfterUndo("Thickness", "Face1", "Face3")
+
+    def testDefeaturingListAfterUndo(self):
+        self.checkListAfterUndo("Defeaturing", "Face1", "Face3")
+
+
 class TestDatumPlane(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignTestDatumPlane")

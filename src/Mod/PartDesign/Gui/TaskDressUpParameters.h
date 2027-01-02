@@ -124,11 +124,15 @@ protected:
     ViewProviderDressUp* getDressUpView() const;
 
 private:
+    void slotUndoDocument(const Gui::Document& Doc) override;
+    void slotRedoDocument(const Gui::Document& Doc) override;
+    void updateReferenceList();
     void tryAddSelection(const std::string& doc, const std::string& obj, const std::string& sub);
     void setDressUpVisibility(bool visible);
 
 protected:
     QWidget* proxy;
+    QListWidget* referenceList {nullptr};
     QAction* deleteAction;
     QAction* addAllEdgesAction;
 
