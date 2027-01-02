@@ -41,6 +41,7 @@ import Path
 import Constants
 from Path.Post.Processor import PostProcessor, SCOPE_MACHINE
 from Path.Post.CAMErrors import CAMValueError, CAMAttributeError
+from Machine.models.machine import OutputUnits
 
 translate = FreeCAD.Qt.translate
 
@@ -124,6 +125,11 @@ class OpenSBPPost(PostProcessor):
 
     # What we should support
     GCodeSupported = GCodeKnown - GCodeDontUse - GCodeUnsupported
+
+    # shopbot app will complain if smaller
+    # documented as "0.05 in/sec or 1.27 mm/sec" in the VU command
+    # the app complained as "minimum is 1.269 mm/sec"
+    MinSpeed = 1.27  # mm/sec,
 
     @classmethod
     def get_common_property_schema(cls):
@@ -298,6 +304,46 @@ class OpenSBPPost(PostProcessor):
 
         return "\n".join(result)
 
+    def format_parameter(self, param_name, value, command_name=None, is_per_second=False):
+        """Need to override because:
+        GCodeNative's (G0, ...) use units/min
+        sbp (VS) use units/sec
+        And, units/min is hard-coded into Processor.py _convert_axis_param()
+        """
+        # FIXME: this suggests that we need a DYNAMIC feed rate units, otherwise we duplicate code:
+
+        def _convert_axis_param(value):
+            # Apply unit conversion based on machine units setting
+            is_imperial = self.values["OUTPUT_UNITS"] == OutputUnits.IMPERIAL
+
+            if is_imperial:
+                converted_value = value / 25.4  # Convert mm to inches
+            else:
+                converted_value = value  # Keep as mm
+            return converted_value
+
+        def format_feed_param_sbp(value):
+            """Format feed parameter with speed precision and unit conversion."""
+            # Leave in mm/sec
+            feed_value = _convert_axis_param(value)
+            precision = self.values["FEED_PRECISION"]
+            return f"{feed_value:.{precision}f}"
+
+        # Protect against rounding to below minimum speed
+        if (
+            param_name == "F"
+            and value < self.MinSpeed
+            and not Path.Geom.isRoughly(value, 0, 1 / 10 ** self.values["FEED_PRECISION"])
+        ):
+            value = self.MinSpeed
+
+        # native-sbp's don't convert mm/sec to mm/min
+        if param_name == "F" and is_per_second:
+            return format_feed_param_sbp(value)
+
+        else:
+            return super().format_parameter(param_name, value, command_name=None)
+
     def _convert_arc_move(self, command):
         """
         Convert arc moves (G2/G3) that change Z to OpenSBP CG command.
@@ -366,7 +412,7 @@ class OpenSBPPost(PostProcessor):
             # nb: works ok if Z is omitted, and state.Z is None (never seen)
             return super()._convert_arc_move(command)
 
-        # HELIX, requires opensbp CG, command
+        # HELIX, requires opensbp CG command
 
         # We'll work in internal mm units till the final stringification
 
@@ -450,10 +496,10 @@ class OpenSBPPost(PostProcessor):
             # now we just need proportion of F in xy, and proportion of F in Z
             vs_speeds = [command_params["F"] / d for d in distances_for_speed]
 
-            # opensbp native commands are units/sec, and Path.Command is too
-            # but opensbp gcode is units/min (as is self._machine.feedrate_per_second)
-            # format_parameter is going to *60 so we have to /60
-            return f"VS,{self.format_parameter('F', vs_speeds[0]/60)},{self.format_parameter('F', vs_speeds[1]/60)}"
+            return "VS,{xy_speed},{z_speed}".format(
+                xy_speed=self.format_parameter("F", vs_speeds[0], is_per_second=True),
+                z_speed=self.format_parameter("F", vs_speeds[1], is_per_second=True),
+            )
 
         last_position = self.machine_state.previous
         speed_command = calculate_arc_speed(command.Name, params, last_position=last_position)
@@ -461,7 +507,22 @@ class OpenSBPPost(PostProcessor):
             output.append(speed_command)
 
         output.append(
-            f"CG,,{self.format_parameter('X',x_val)},{self.format_parameter('Y',y_val)},{self.format_parameter('X',i_val)},{self.format_parameter('Y',j_val)},T,{direction},{self.format_parameter('Z',plunge)}"
+            "CG,{diameter},{x_end_point},{y_end_point},{x_offset},{y_offset},{out_in},{direction},{plunge},{repetitions},{px},{py},{feature},{no_pull_up},{from_z}".format(
+                diameter="",
+                x_end_point=self.format_parameter("X", x_val),
+                y_end_point=self.format_parameter("Y", y_val),
+                x_offset=self.format_parameter("X", i_val),
+                y_offset=self.format_parameter("Y", j_val),
+                out_in="T",  # path on diameter
+                direction=direction,
+                plunge=self.format_parameter("Z", -plunge),  # dz
+                repetitions="",
+                px="",
+                py="",  # proportions (scaling)
+                feature=3,  # spiral
+                no_pull_up=1,  # stay at end position
+                from_z=0,  # from previous z
+            )
         )
 
         return "\n".join(output) if output else None
