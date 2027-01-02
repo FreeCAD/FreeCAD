@@ -930,8 +930,11 @@ class ViewProviderBuildingPart:
         This function is called whenever a new 3D View is created.
         We use it the ensure clipping is applied in new views.
         """
-        self.refreshCutView(self.Object.ViewObject)
-        return True
+        # The Object attribute can be missing. For example when importing with NativeIFC.
+        if hasattr(self, "Object"):
+            self.refreshCutView(self.Object.ViewObject)
+            return True
+        return False
 
     def refreshCutView(self, vobj):
         """
