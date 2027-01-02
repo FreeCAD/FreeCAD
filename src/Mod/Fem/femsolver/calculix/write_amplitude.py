@@ -46,6 +46,8 @@ def write_amplitude(f, ccxwriter):
         ccxwriter.member.cons_bodyheatsource,
         ccxwriter.member.cons_rigidbody,
         ccxwriter.member.cons_initialtemperature,
+        ccxwriter.member.cons_centrif,
+        ccxwriter.member.cons_selfweight,
     ]
 
     for constraint_list in constraint_lists:
