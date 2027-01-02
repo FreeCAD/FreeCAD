@@ -180,7 +180,9 @@ void LscmRelax::relax(double weight)
         B /= A * 2; // (2*area)
 
         // 2: sigma due dqlg in m-system
-        u_m << Vector2(0, 0), T * Vector2(d_q_l_g(i, 0), 0), T * Vector2(d_q_l_g(i, 1), d_q_l_g(i, 2));
+        u_m.head<2>().setZero();
+        u_m.segment<2>(2) = T * Vector2(d_q_l_g(i, 0), 0);
+        u_m.tail<2>() = T * Vector2(d_q_l_g(i, 1), d_q_l_g(i, 2));
 
         // 3: rhs_m = B.T * C * B * dqlg_m
         //    K_m = B.T * C * B
