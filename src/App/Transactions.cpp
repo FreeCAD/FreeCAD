@@ -23,6 +23,7 @@
 #include <cassert>
 
 #include <atomic>
+#include <boost/version.hpp>
 #include <Base/Console.h>
 #include <Base/Reader.h>
 #include <Base/Writer.h>

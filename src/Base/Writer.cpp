@@ -22,7 +22,8 @@
  *                                                                         *
  ***************************************************************************/
 
-
+#include <cerrno>
+#include <cstring>
 #include <memory>
 #include <set>
 #include <vector>
@@ -31,6 +32,8 @@
 #include <limits>
 #include <locale>
 #include <iomanip>
+#include <ostream>
+#include <streambuf>
 
 #include "Writer.h"
 #include "Base64.h"
@@ -135,7 +138,7 @@ std::ostream& Writer::beginCharStream(CharStreamFormat format)
         *filteredStream << std::setprecision(std::numeric_limits<double>::digits10 + 1);
     }
 
-    checkErrNo();
+    checkStream();
 
     return *CharStream;
 }
@@ -149,7 +152,7 @@ std::ostream& Writer::endCharStream()
         }
     }
 
-    checkErrNo();
+    checkStream();
 
     return Stream();
 }
@@ -183,7 +186,7 @@ void Writer::insertAsciiFile(const char* FileName)
     }
     Stream() << "]]>" << std::endl;
 
-    checkErrNo();
+    checkStream();
 }
 
 void Writer::insertBinFile(const char* FileName)
@@ -203,7 +206,7 @@ void Writer::insertBinFile(const char* FileName)
     Stream() << Base::base64_encode(bytes.data(), static_cast<unsigned int>(fileSize));
     Stream() << "]]>" << std::endl;
 
-    checkErrNo();
+    checkStream();
 }
 
 void Writer::setForceXML(bool on)
@@ -265,15 +268,17 @@ void Writer::addError(const std::string& msg)
     Errors.push_back(msg);
 }
 
-void Writer::checkErrNo()
+void Writer::checkStream()
 {
-    switch (errno) {
-        case ENOSPC:  // No space left
-        case EROFS:   // Read only
-        case ENODEV:  // No such device
-        case EACCES:  // Access denied
-            addError(strerror(errno));
+    const std::string error = streamError();
+    if (!error.empty() && (Errors.empty() || Errors.back() != error)) {
+        addError(error);
     }
+}
+
+std::string Writer::streamError() const
+{
+    return Stream().fail() ? "Failed to write data" : std::string();
 }
 
 bool Writer::hasErrors() const
@@ -341,8 +346,144 @@ void Writer::putNextEntry(const char* file, const char* obj)
 
 // ----------------------------------------------------------------------------
 
+namespace
+{
+
+class TrackingBuffer: public std::streambuf
+{
+public:
+    explicit TrackingBuffer(std::streambuf* target)
+        : target(target)
+        , writeFailed(target == nullptr)
+    {}
+
+    bool failed() const
+    {
+        return writeFailed;
+    }
+
+    std::string error() const
+    {
+        return errorNumber != 0 ? std::strerror(errorNumber) : "Failed to write data";
+    }
+
+protected:
+    int_type overflow(int_type ch) override
+    {
+        if (traits_type::eq_int_type(ch, traits_type::eof())) {
+            return traits_type::not_eof(ch);
+        }
+        errno = 0;
+        if (!target
+            || traits_type::eq_int_type(
+                target->sputc(traits_type::to_char_type(ch)),
+                traits_type::eof()
+            )) {
+            fail();
+            return traits_type::eof();
+        }
+        return ch;
+    }
+
+    std::streamsize xsputn(const char* data, std::streamsize count) override
+    {
+        errno = 0;
+        const std::streamsize written = target ? target->sputn(data, count) : 0;
+        if (written != count) {
+            fail();
+        }
+        return written;
+    }
+
+    int sync() override
+    {
+        errno = 0;
+        if (!target || target->pubsync() != 0) {
+            fail();
+            return -1;
+        }
+        return 0;
+    }
+
+    pos_type seekoff(off_type off, std::ios_base::seekdir dir, std::ios_base::openmode which) override
+    {
+        errno = 0;
+        return checked(target ? target->pubseekoff(off, dir, which) : pos_type(off_type(-1)));
+    }
+
+    pos_type seekpos(pos_type pos, std::ios_base::openmode which) override
+    {
+        errno = 0;
+        return checked(target ? target->pubseekpos(pos, which) : pos_type(off_type(-1)));
+    }
+
+private:
+    void fail()
+    {
+        if (!writeFailed) {
+            writeFailed = true;
+            errorNumber = errno;
+        }
+    }
+
+    pos_type checked(pos_type pos)
+    {
+        if (pos == pos_type(off_type(-1))) {
+            fail();
+        }
+        return pos;
+    }
+
+    std::streambuf* target;
+    bool writeFailed;
+    int errorNumber {0};
+};
+
+}  // namespace
+
+class ZipWriter::Output
+{
+public:
+    explicit Output(std::ostream& os)
+        : buffer(os.rdbuf())
+        , stream(&buffer)
+    {}
+
+    explicit Output(const char* fileName)
+        : file(FileInfo(fileName), std::ios::out | std::ios::binary)
+        , buffer(file.rdbuf())
+        , stream(&buffer)
+    {}
+
+    bool finish()
+    {
+        if (file.is_open()) {
+            file.close();
+        }
+        return buffer.failed() || file.fail();
+    }
+
+    bool failed() const
+    {
+        return buffer.failed();
+    }
+
+    std::string error() const
+    {
+        return buffer.error();
+    }
+
+private:
+    Base::ofstream file;
+    TrackingBuffer buffer;
+
+public:
+    std::ostream stream;
+};
+
 ZipWriter::ZipWriter(const char* FileName)
-    : ZipStream(FileName)
+    : output(std::make_unique<Output>(FileName))
+    , ZipStream(output->stream)
 {
     ZipStream.imbue(std::locale::classic());
     ZipStream.precision(std::numeric_limits<double>::digits10 + 1);
@@ -350,7 +491,8 @@ ZipWriter::ZipWriter(const char* FileName)
 }
 
 ZipWriter::ZipWriter(std::ostream& os)
-    : ZipStream(os)
+    : output(std::make_unique<Output>(os))
+    , ZipStream(output->stream)
 {
     ZipStream.imbue(std::locale::classic());
     ZipStream.precision(std::numeric_limits<double>::digits10 + 1);
@@ -363,7 +505,7 @@ void ZipWriter::putNextEntry(const char* file, const char* obj)
 
     ZipStream.putNextEntry(file);
 
-    Writer::checkErrNo();
+    Writer::checkStream();
 }
 
 void ZipWriter::writeFiles()
@@ -379,6 +521,19 @@ void ZipWriter::writeFiles()
         entry.Object->SaveDocFile(*this);
         index++;
     }
+}
+
+void ZipWriter::close()
+{
+    ZipStream.close();
+    if (output->finish()) {
+        ZipStream.setstate(std::ios::badbit);
+    }
+}
+
+std::string ZipWriter::streamError() const
+{
+    return output->failed() ? output->error() : Writer::streamError();
 }
 
 ZipWriter::~ZipWriter()
@@ -399,9 +554,11 @@ void FileWriter::putNextEntry(const char* file, const char* obj)
     Writer::putNextEntry(file, obj);
 
     std::string fileName = DirName + "/" + file;
+    errno = 0;
     this->FileStream.open(fileName.c_str(), std::ios::out | std::ios::binary);
-
-    Writer::checkErrNo();
+    if (!this->FileStream) {
+        addError(errno != 0 ? std::strerror(errno) : "Failed to open file");
+    }
 }
 
 bool FileWriter::shouldWrite(const std::string& /*name*/, const Base::Persistence* /*obj*/) const
@@ -433,10 +590,11 @@ void FileWriter::writeFiles()
             indBuf[0] = 0;
             entry.Object->SaveDocFile(*this);
             this->FileStream.close();
+            Writer::checkStream();
         }
 
         index++;
     }
 
-    Writer::checkErrNo();
+    Writer::checkStream();
 }

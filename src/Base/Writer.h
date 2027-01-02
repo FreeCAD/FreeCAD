@@ -80,6 +80,16 @@ public:
     void setForceXML(bool on);
     /// check on state
     bool isForceXML() const;
+    /// Set the name of the document file being written, which relative paths refer to
+    void setDocumentFileName(const std::string& name)
+    {
+        documentFileName = name;
+    }
+    /// Get the name of the document file being written, empty if there is none
+    const std::string& getDocumentFileName() const
+    {
+        return documentFileName;
+    }
     void setFileVersion(int);
     int getFileVersion() const;
 
@@ -116,7 +126,7 @@ public:
     /** @name Error handling */
     //@{
     void addError(const std::string&);
-    void checkErrNo();
+    void checkStream();
     bool hasErrors() const;
     void clearErrors();
     std::vector<std::string> getErrors() const;
@@ -185,6 +195,7 @@ protected:
         std::string FileName;
         const Base::Persistence* Object;
     };
+    virtual std::string streamError() const;
     std::vector<FileEntry> FileList;
     UniqueFileNameManager FileNameManager;
     std::vector<std::string> Errors;
@@ -193,6 +204,7 @@ protected:
     short indent {0};
     char indBuf[1024] {};
 
+    std::string documentFileName;
     bool forceXML {false};
     int fileVersion {1};
     // NOLINTEND
@@ -243,13 +255,20 @@ public:
         ZipStream.setLevel(level);
     }
     void putNextEntry(const char* filename, const char* objName = nullptr) override;
+    void close();
 
+protected:
+    std::string streamError() const override;
+
+public:
     ZipWriter(const ZipWriter&) = delete;
     ZipWriter(ZipWriter&&) = delete;
     ZipWriter& operator=(const ZipWriter&) = delete;
     ZipWriter& operator=(ZipWriter&&) = delete;
 
 private:
+    class Output;
+    std::unique_ptr<Output> output;
     zipios::ZipOutputStream ZipStream;
 };
 

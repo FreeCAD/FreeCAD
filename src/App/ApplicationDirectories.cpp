@@ -21,8 +21,10 @@
  ******************************************************************************/
 
 #include <array>
+#include <cstdlib>
 #include <format>
 #include <utility>
+#include <boost/version.hpp>
 #include <QDir>
 #include <QProcessEnvironment>
 #include <QStandardPaths>
@@ -38,6 +40,7 @@
 
 #include <Base/FileInfo.h>
 #include <Base/Exception.h>
+#include <Base/Tools.h>
 #include "SafeMode.h"
 
 #include <Python.h>
@@ -79,6 +82,11 @@ const fs::path& ApplicationDirectories::getUserHomePath() const
 
 const fs::path& ApplicationDirectories::getTempPath() const {
     return this->_temp;
+}
+
+void ApplicationDirectories::setTempPath(const fs::path& path)
+{
+    _temp = normalizeDirectory(path);
 }
 
 fs::path ApplicationDirectories::getTempFileName(const std::string & filename) const
@@ -151,7 +159,8 @@ fs::path ApplicationDirectories::findPath(const fs::path& stdHome, const fs::pat
     }
 
     // To write to our data path, we must create some directories, first.
-    if (create && !fs::exists(appData) && !Py_IsInitialized()) {
+    std::error_code ignored;  // create_directories() reports an inaccessible path
+    if (create && !fs::exists(appData, ignored) && !Py_IsInitialized()) {
         try {
             fs::create_directories(appData);
         } catch (const fs::filesystem_error& e) {
@@ -180,11 +189,9 @@ void ApplicationDirectories::appendVersionIfPossible(const fs::path& basePath,
         auto [major, minor] = _currentVersion;
         auto versionString = versionStringForPath(major, minor);
         subdirs.emplace_back(versionString);
-        auto versionedDir = pathToCheck / versionString;
-        if (!fs::exists(versionedDir)) {
-            fs::create_directories(versionedDir);
-        }
-    } else if (fs::exists(pathToCheck)) {
+        std::error_code ignored;  // findPath() reports a directory that can't be created
+        fs::create_directories(pathToCheck / versionString, ignored);
+    } else if (std::error_code ignored; fs::exists(pathToCheck, ignored)) {
         std::string version = mostRecentAvailableConfigVersion(pathToCheck);
         if (!version.empty()) {
             subdirs.emplace_back(std::move(version));
@@ -200,7 +207,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     bool keepDeprecatedPaths = mConfig.contains("KeepDeprecatedPaths");
 
     // std paths
-    _home = Base::FileInfo::stringToPath(mConfig.at("AppHomePath"));
+    _home = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")));
     mConfig["BinPath"] = mConfig.at("AppHomePath") + "bin" + PATHSEP;
     mConfig["DocPath"] = mConfig.at("AppHomePath") + "doc" + PATHSEP;
 
@@ -221,7 +228,7 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
 
     // User home path
     //
-    fs::path homePath = findUserHomePath(customHome);
+    fs::path homePath = normalizeDirectory(findUserHomePath(customHome));
     mConfig["UserHomePath"] = Base::FileInfo::pathToString(homePath);
     _userHome = homePath;
 
@@ -241,57 +248,63 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     // User data path
     //
     auto dataSubdirs = subdirs;
-    appendVersionIfPossible(dataHome, dataSubdirs, MissingDirectoryBehavior::doNotAppend);
-    fs::path data = findPath(dataHome, customData, dataSubdirs, true);
+    if (customData.empty()) {
+        appendVersionIfPossible(dataHome, dataSubdirs, MissingDirectoryBehavior::doNotAppend);
+    }
+    fs::path data = normalizeDirectory(findPath(dataHome, customData, dataSubdirs, true));
     _userAppData = data;
-    mConfig["UserAppData"] = Base::FileInfo::pathToString(data) + PATHSEP;
+    mConfig["UserAppData"] = Base::FileInfo::directoryToString(data);
 
 
     // User config path
     //
     auto configSubdirs = subdirs;
-    appendVersionIfPossible(configHome, configSubdirs, MissingDirectoryBehavior::doNotAppend);
-    fs::path config = findPath(configHome, customHome, configSubdirs, true);
+    if (customHome.empty()) {
+        appendVersionIfPossible(configHome, configSubdirs, MissingDirectoryBehavior::doNotAppend);
+    }
+    fs::path config = normalizeDirectory(findPath(configHome, customHome, configSubdirs, true));
     _userConfig = config;
-    mConfig["UserConfigPath"] = Base::FileInfo::pathToString(config) + PATHSEP;
+    mConfig["UserConfigPath"] = Base::FileInfo::directoryToString(config);
 
 
     // User cache path
     //
     std::vector<std::string> cacheDirs = subdirs;
-    appendVersionIfPossible(cacheHome, cacheDirs, MissingDirectoryBehavior::create);
+    if (customTemp.empty()) {
+        appendVersionIfPossible(cacheHome, cacheDirs, MissingDirectoryBehavior::create);
+    }
     cacheDirs.emplace_back("Cache");
-    fs::path cache = findPath(cacheHome, customTemp, cacheDirs, true);
+    fs::path cache = normalizeDirectory(findPath(cacheHome, customTemp, cacheDirs, true));
     _userCache = cache;
-    mConfig["UserCachePath"] = Base::FileInfo::pathToString(cache) + PATHSEP;
+    mConfig["UserCachePath"] = Base::FileInfo::directoryToString(cache);
 
 
     // Set application temporary directory
     //
     std::vector<std::string> empty;
-    fs::path tmp = findPath(tempPath, customTemp, empty, true);
+    fs::path tmp = normalizeDirectory(findPath(tempPath, customTemp, empty, true));
     _temp = tmp;
-    mConfig["AppTempPath"] = Base::FileInfo::pathToString(tmp) + PATHSEP;
+    mConfig["AppTempPath"] = Base::FileInfo::directoryToString(tmp);
 
 
     // Set the default macro directory
     //
     std::vector<std::string> macrodirs{"Macro"};
-    fs::path macro = findPath(_userAppData, customData, macrodirs, true);
+    fs::path macro = normalizeDirectory(findPath(_userAppData, customData, macrodirs, true));
     _userMacro = macro;
-    mConfig["UserMacroPath"] = Base::FileInfo::pathToString(macro) + PATHSEP;
+    mConfig["UserMacroPath"] = Base::FileInfo::directoryToString(macro);
 }
 
 bool ApplicationDirectories::startSafeMode(std::map<std::string,std::string>& mConfig)
 {
     SafeMode::StartSafeMode();
     if (SafeMode::SafeModeEnabled()) {
-        _userAppData = mConfig["UserAppData"];
-        _userConfig = mConfig["UserConfigPath"];
-        _userCache = mConfig["UserCachePath"];
-        _temp = mConfig["AppTempPath"];
-        _userMacro = mConfig["UserMacroPath"];
-        _userHome = mConfig["UserHomePath"];
+        _userAppData = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserAppData"]));
+        _userConfig = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserConfigPath"]));
+        _userCache = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserCachePath"]));
+        _temp = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["AppTempPath"]));
+        _userMacro = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserMacroPath"]));
+        _userHome = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserHomePath"]));
         _usingCustomDirectories = true;
         return true;
     }
@@ -307,17 +320,25 @@ std::filesystem::path ApplicationDirectories::sanitizePath(const std::string& pa
     return {pathAsString};
 }
 
+fs::path ApplicationDirectories::normalizeDirectory(const fs::path& path)
+{
+    fs::path dir = path.has_filename() || !path.has_relative_path() ? path : path.parent_path();
+    return dir.make_preferred();
+}
+
 void ApplicationDirectories::configureResourceDirectory(const std::map<std::string,std::string>& mConfig) {
 #ifdef RESOURCEDIR
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(RESOURCEDIR);
     if (path.is_absolute()) {
-        _resource = path;
+        _resource = normalizeDirectory(path);
     } else {
-        _resource = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _resource = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _resource = Base::FileInfo::stringToPath(mConfig.at("AppHomePath"));
+    _resource = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")));
 #endif
 }
 
@@ -326,12 +347,14 @@ void ApplicationDirectories::configureLibraryDirectory(const std::map<std::strin
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(LIBRARYDIR);
     if (path.is_absolute()) {
-        _library = path;
+        _library = normalizeDirectory(path);
     } else {
-        _library = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _library = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _library = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / "lib";
+    _library = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / "lib");
 #endif
 }
 
@@ -342,12 +365,14 @@ void ApplicationDirectories::configureHelpDirectory(const std::map<std::string,s
     // #6892: Conda may inject null characters
     fs::path path = sanitizePath(DOCDIR);
     if (path.is_absolute()) {
-        _help = path;
+        _help = normalizeDirectory(path);
     } else {
-        _help = Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path;
+        _help = normalizeDirectory(
+            Base::FileInfo::stringToPath(mConfig.at("AppHomePath")) / path
+        );
     }
 #else
-    _help = Base::FileInfo::stringToPath(mConfig.at("DocPath"));
+    _help = normalizeDirectory(Base::FileInfo::stringToPath(mConfig.at("DocPath")));
 #endif
 }
 
@@ -362,11 +387,17 @@ fs::path ApplicationDirectories::getUserHome()
     constexpr std::size_t bufferLength = 16384;
     std::vector<char> buffer(bufferLength);
     const int error = getpwuid_r(getuid(), &pwd, buffer.data(), buffer.size(), &result);
-    if (!result || error != 0) {
+    const char* home = nullptr;
+    if (result && error == 0) {
+        home = pwd.pw_dir;
+    }
+    else {
+        home = std::getenv("HOME");
+    }
+    if (Base::Tools::isNullOrEmpty(home)) {
         throw Base::RuntimeError("Getting HOME path from system failed!");
     }
-    std::string sanitizedPath = sanitizePath(pwd.pw_dir);
-    path = Base::FileInfo::stringToPath(sanitizedPath);
+    path = sanitizePath(home);
 #else
     path = Base::FileInfo::stringToPath(QStandardPaths::writableLocation(QStandardPaths::HomeLocation).toStdString());
 #endif
@@ -531,7 +562,7 @@ std::string ApplicationDirectories::mostRecentAvailableConfigVersion(const fs::p
         }
         for (int minor = startingMinor; minor >= 0; --minor) {
             auto version = startingPath / versionStringForPath(major, minor);
-            if (fs::is_directory(version)) {
+            if (std::error_code ignored; fs::is_directory(version, ignored)) {
                 return versionStringForPath(major, minor);
             }
         }

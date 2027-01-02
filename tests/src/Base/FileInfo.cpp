@@ -289,6 +289,31 @@ TEST_F(FileInfoPathConversionTest, StringToPathProducesValidPath)
     EXPECT_NE(childStr.find("subdir"), std::string::npos);
 }
 
+TEST_F(FileInfoPathConversionTest, DirectoryToStringAppendsOneSeparator)
+{
+    const auto dir = std::filesystem::temp_directory_path() / "dir";
+    const std::string expected = Base::FileInfo::pathToString(dir)
+        + static_cast<char>(std::filesystem::path::preferred_separator);
+    EXPECT_EQ(Base::FileInfo::directoryToString(dir), expected);
+    EXPECT_EQ(Base::FileInfo::directoryToString(dir / ""), expected);
+}
+
+TEST_F(FileInfoPathConversionTest, DirectoryToStringKeepsRootAndEmptyPath)
+{
+    const auto root = std::filesystem::temp_directory_path().root_path();
+    EXPECT_EQ(Base::FileInfo::directoryToString(root), Base::FileInfo::pathToString(root));
+    EXPECT_EQ(Base::FileInfo::directoryToString({}), std::string());
+}
+
+TEST_F(FileInfoPathConversionTest, TempPathEndsWithOneSeparator)
+{
+    const std::string& tempPath = Base::FileInfo::getTempPath();
+    const char sep = static_cast<char>(std::filesystem::path::preferred_separator);
+    ASSERT_GE(tempPath.size(), 2U);
+    EXPECT_EQ(tempPath.back(), sep);
+    EXPECT_NE(tempPath[tempPath.size() - 2], sep);
+}
+
 #ifdef _WIN32  // NOTE FC_OS_WIN32 is not available in the test code
 TEST_F(FileInfoPathConversionTest, WidePathToUtf8)
 {

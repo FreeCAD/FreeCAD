@@ -134,4 +134,22 @@ TEST_F(DocumentTest, importObjectsRestoresSourceStringHasher)
     std::remove(savedPath.c_str());
 }
 
+TEST_F(DocumentTest, closedDocumentIsNotFoundByItsFormerPath)
+{
+    // Arrange
+    auto& app = App::GetApplication();
+    const std::string name = app.getUniqueDocumentName("Renamed");
+    App::Document* document = app.newDocument(name.c_str(), "testUser");
+    const std::string path = App::Application::getTempFileName() + ".FCStd";
+    document->FileName.setValue(path);
+    ASSERT_EQ(app.getDocumentByPath(path.c_str()), document);
+
+    // Act: a failed "Save As" leaves the new name behind
+    document->FileName.setValue(path + ".new.FCStd");
+    app.closeDocument(name.c_str());
+
+    // Assert
+    EXPECT_EQ(app.getDocumentByPath(path.c_str()), nullptr);
+}
+
 // NOLINTEND(readability-magic-numbers)
