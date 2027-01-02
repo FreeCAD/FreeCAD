@@ -30,6 +30,8 @@ __url__ = "https://www.freecad.org"
 
 import unittest
 from os.path import join
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import FreeCAD
 
@@ -337,6 +339,171 @@ class TestCcxTools(unittest.TestCase):
 
         setup(self.document, "ccxtools", test_mode=True)
         self.input_file_writing_test(get_namefromdef("test_"))
+
+    # ********************************************************************************************
+    def _check_material_prerequisites(self):
+        from femtools import checksanalysis, membertools
+
+        analysis = self.document.Analysis
+        return checksanalysis.check_member_for_solver_calculix(
+            analysis,
+            self.document.CalculiXCcxTools,
+            membertools.get_mesh_to_solve(analysis),
+            membertools.AnalysisMember(analysis),
+        ).strip()
+
+    def _add_centrifugal_load(self):
+        import ObjectsFem
+
+        doc = self.document
+        load = ObjectsFem.makeConstraintCentrif(doc, "CentrifugalForce")
+        load.RotationAxis = [(doc.Box, "Edge1")]
+        load.RotationFrequency = "100 Hz"
+        doc.Analysis.addObject(load)
+        doc.recompute()
+
+    def test_density_for_centrifugal_load(self):
+        from femexamples.boxanalysis_static import setup
+
+        doc = self.document
+        setup(doc, "ccxtools", test_mode=True)
+        material = doc.MechanicalMaterial.Material
+        density = material.pop("Density")
+        doc.MechanicalMaterial.Material = material
+        self.assertFalse(self._check_material_prerequisites())
+
+        self._add_centrifugal_load()
+        self.assertEqual(
+            self._check_material_prerequisites(), "No Density defined for at least one material."
+        )
+        material["Density"] = density
+        doc.MechanicalMaterial.Material = material
+        self.assertFalse(self._check_material_prerequisites())
+
+    def test_density_for_transient_thermomech(self):
+        from femexamples.thermomech_bimetal import setup
+
+        doc = self.document
+        setup(doc, "ccxtools", test_mode=True)
+        material = doc.MaterialInvar.Material
+        density = material.pop("Density")
+        doc.MaterialInvar.Material = material
+        doc.CalculiXCcxTools.ThermoMechSteadyState = True
+        self.assertFalse(self._check_material_prerequisites())
+
+        doc.CalculiXCcxTools.ThermoMechSteadyState = False
+        self.assertEqual(
+            self._check_material_prerequisites(), "No Density defined for at least one material."
+        )
+        material["Density"] = density
+        doc.MaterialInvar.Material = material
+        self.assertFalse(self._check_material_prerequisites())
+
+    def _default_calculix_tool(self):
+        """Run the same example with the default solver in an isolated directory."""
+        import ObjectsFem
+        from femsolver.calculix.calculixtools import CalculiXTools
+
+        doc = self.document
+        legacy = doc.CalculiXCcxTools
+        directory = self.enterContext(TemporaryDirectory())
+        solver = ObjectsFem.makeSolverCalculiX(doc)
+        solver.AnalysisType = legacy.AnalysisType
+        solver.ThermoMechSteadyState = legacy.ThermoMechSteadyState
+        solver.WorkingDirectory = directory
+        solver.SplitInputWriter = False
+        doc.removeObject(legacy.Name)
+        doc.Analysis.addObject(solver)
+        doc.recompute()
+        self.assertEqual(Path(solver.WorkingDirectory), Path(directory))
+        return CalculiXTools(solver)
+
+    def _assert_prepare_error(self, tool, message):
+        directory = Path(tool.obj.WorkingDirectory)
+        previous = directory / "previous.dat"
+        previous.write_bytes(b"prior result")
+        with self.assertRaisesRegex(RuntimeError, message):
+            tool.prepare()
+        self.assertEqual(previous.read_bytes(), b"prior result")
+        self.assertFalse(list(directory.glob("*.inp")))
+
+    def test_calculix_material_prerequisites(self):
+        """Reject missing properties before cleanup and allow a zero Poisson ratio."""
+        from femexamples.boxanalysis_static import setup
+
+        doc = self.document
+        setup(doc, "ccxtools", test_mode=True)
+        self._add_centrifugal_load()
+        tool = self._default_calculix_tool()
+        original = doc.MechanicalMaterial.Material
+        for key in ("Density", "YoungsModulus", "PoissonRatio"):
+            with self.subTest(missing=key):
+                properties = original.copy()
+                del properties[key]
+                doc.MechanicalMaterial.Material = properties
+                doc.recompute()
+                self._assert_prepare_error(tool, f"No {key} defined")
+
+        doc.MechanicalMaterial.Material = dict(original, YoungsModulus="0 MPa")
+        doc.recompute()
+        self._assert_prepare_error(tool, "Value of YoungsModulus is set to 0")
+
+        doc.MechanicalMaterial.Material = dict(original, PoissonRatio="0.0")
+        doc.recompute()
+        tool.prepare()
+        lines = Path(tool.model_file).read_text(encoding="utf-8").splitlines()
+        self.assertIn("*DENSITY", lines)
+        self.assertEqual(float(lines[lines.index("*ELASTIC") + 1].split(",")[1]), 0.0)
+
+    def test_calculix_missing_conductivity(self):
+        """Both solvers must check the second material of the bimetal example."""
+        from femexamples.thermomech_bimetal import setup
+
+        doc = self.document
+        setup(doc, "ccxtools", test_mode=True)
+        material = doc.MaterialInvar.Material
+        conductivity = material.pop("ThermalConductivity")
+        doc.MaterialInvar.Material = material
+        doc.recompute()
+        message = "Thermomechanical analysis: No ThermalConductivity defined"
+        self.assertIn(message, self._check_material_prerequisites())
+        tool = self._default_calculix_tool()
+        self._assert_prepare_error(tool, message)
+
+        material["ThermalConductivity"] = conductivity
+        doc.MaterialInvar.Material = material
+        doc.recompute()
+        tool.prepare()
+        self.assertEqual(Path(tool.model_file).read_bytes().count(b"*CONDUCTIVITY"), 2)
+
+    def test_calculix_reinforced_material(self):
+        """A missing postprocessing strength must not block writing the wall model."""
+        from femexamples.rc_wall_2d import setup
+
+        doc = self.document
+        setup(doc, "ccxtools")
+        material = doc.MaterialReinforced
+        properties = material.Reinforcement
+        del properties["YieldStrength"]
+        material.Reinforcement = properties
+        doc.recompute()
+        self.assertIn("No YieldStrength", self._check_material_prerequisites())
+        tool = self._default_calculix_tool()
+        tool.prepare()
+        self.assertIn(b"*ELASTIC", Path(tool.model_file).read_bytes())
+
+    def test_calculix_prepare_without_constraints(self):
+        """Non-material diagnostics must not prevent writing the input file."""
+        from femexamples.boxanalysis_static import setup
+
+        doc = self.document
+        setup(doc, "ccxtools", test_mode=True)
+        doc.removeObject(doc.Fixed.Name)
+        doc.recompute()
+        self.assertIn("No mechanical boundary conditions", self._check_material_prerequisites())
+        tool = self._default_calculix_tool()
+        tool.prepare()
+        self.assertIn(b"*END STEP", Path(tool.model_file).read_bytes())
 
     # ********************************************************************************************
     def test_element_formulation(self):

@@ -44,7 +44,7 @@ from .calculixutils import define_masks
 
 from femmesh import meshsetsgetter
 from femtools import membertools
-from femtools.checksanalysis import check_member_for_solver_calculix
+from femtools.checksanalysis import check_calculix_materials, validate_reinforcement_quantities
 from femtools.objecttools import ObjectTools
 
 
@@ -57,22 +57,19 @@ class CalculiXTools(ObjectTools):
         self.model_file = ""
 
     def prepare(self):
+        mesh_obj = membertools.get_mesh_to_solve(self.analysis)
+        member = membertools.AnalysisMember(self.analysis)
+        input_errors = check_calculix_materials(self.obj, member)
+        if input_errors:
+            raise RuntimeError(input_errors.rstrip())
+        validate_reinforcement_quantities(member)
 
         self._clear_results()
-
-        mesh_obj = membertools.get_mesh_to_solve(self.analysis)
-        message = check_member_for_solver_calculix(
-            self.analysis,
-            self.obj,
-            mesh_obj,
-            membertools.AnalysisMember(self.analysis),
-        )
-
         meshdatagetter = meshsetsgetter.MeshSetsGetter(
             self.analysis,
             self.obj,
             mesh_obj,
-            membertools.AnalysisMember(self.analysis),
+            member,
         )
         # set masks
         masks = define_masks(self.obj)
