@@ -482,6 +482,36 @@ void TaskDressUpParameters::deleteRef(QListWidget* widget)
     updateFeature(pcDressUp, refs);
 }
 
+void TaskDressUpParameters::slotUndoDocument(const Gui::Document& Doc)
+{
+    Q_UNUSED(Doc)
+    updateReferenceList();
+}
+
+void TaskDressUpParameters::slotRedoDocument(const Gui::Document& Doc)
+{
+    Q_UNUSED(Doc)
+    updateReferenceList();
+}
+
+void TaskDressUpParameters::updateReferenceList()
+{
+    if (!referenceList || !getObject()) {
+        return;
+    }
+
+    QSignalBlocker block(referenceList);
+    referenceList->clear();
+    for (const auto& ref : getReferences()) {
+        referenceList->addItem(QString::fromStdString(ref));
+    }
+
+    if (selectionMode == refSel) {
+        DressUpView->highlightReferences(false);
+        DressUpView->highlightReferences(true);
+    }
+}
+
 void TaskDressUpParameters::updateFeature(
     PartDesign::DressUp* pcDressUp,
     const std::vector<std::string>& refs
@@ -627,6 +657,7 @@ void TaskDressUpParameters::createDeleteAction(QListWidget* parentList)
     // display shortcut behind the context menu entry
     deleteAction->setShortcutVisibleInContextMenu(true);
     parentList->addAction(deleteAction);
+    referenceList = parentList;
     parentList->setContextMenuPolicy(Qt::ActionsContextMenu);
     parentList->installEventFilter(this);
 }
