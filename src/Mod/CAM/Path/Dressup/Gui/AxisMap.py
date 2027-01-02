@@ -19,16 +19,18 @@
 #                                                                              #
 ################################################################################
 
-import FreeCAD
 import math
-import Path
-from Path.Base.Gui.Util import QuantitySpinBox
-import Path.Dressup.Utils as PathDressup
-from Path.Main.Workplane import zeroPlacement
-import Path.Post.Utils as PostUtils
+
+import FreeCAD
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
 from PySide.QtCore import QT_TRANSLATE_NOOP
+
+import Path
+import Path.Dressup.Gui.Base as PathDressupGui
+import Path.Dressup.Utils as PathDressup
+import Path.Post.Utils as PostUtils
+from Path.Main.Workplane import zeroPlacement
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -197,86 +199,20 @@ class TaskPanel(SimpleEditPanel):
     _ui_file = ":/panels/AxisMapEdit.ui"
 
     def setupUi(self):
-        self.setupSpinBoxes()
-        self.setFields()
-        self.pageRegisterSignalHandlers()
+        self.setupWidgets()
+        self.setFields(blockSignals=True)
 
-    def setupSpinBoxes(self):
-        self.connectWidget("Reverse", self.form.reverse)
-        self.connectWidget("AxisMap", self.form.axisMap)
-        self.radius = QuantitySpinBox(self.form.radius, self.obj, "Radius", setToolTip=True)
-        self.radius.updateWidget()
-
-    def getSignalsForUpdate(self):
-        signals = []
-        signals.append(self.form.radius.editingFinished)
-        return signals
-
-    def pageGetFields(self):
-        self.radius.updateProperty()
-
-    def pageRegisterSignalHandlers(self):
-        for signal in self.getSignalsForUpdate():
-            signal.connect(self.pageGetFields)
+    def setupWidgets(self):
+        self.connectWidget("AxisMap", self.form.axisMap, signal="currentIndexChanged")
+        self.connectWidget("Radius", self.form.radius, signal="editingFinished")
+        self.connectWidget("Reverse", self.form.reverse, signal="checkStateChanged")
 
 
-class ViewProviderDressup:
-    def __init__(self, vobj):
-        self.obj = vobj.Object
-        vobj.Proxy = self
-
-    def attach(self, vobj):
-        self.obj = vobj.Object
-        self.panel = None
-
-        if self.obj and self.obj.Base:
-            for i in self.obj.Base.InList:
-                if hasattr(i, "Group") and self.obj.Base.Name in [o.Name for o in i.Group]:
-                    i.Group = [o for o in i.Group if o.Name != self.obj.Base.Name]
-            if self.obj.Base.ViewObject:
-                self.obj.Base.ViewObject.Visibility = False
-
-    def unsetEdit(self, vobj, mode=0):
-        if mode == 0 and self.panel:
-            self.panel.abort()
-
+class ViewProviderDressup(PathDressupGui.ViewProvider):
     def setEdit(self, vobj, mode=0):
-        if mode == 1:
-            FreeCADGui.runCommand("Std_TransformManip")
-        elif mode == 0:
-            FreeCADGui.Control.closeDialog()
-            panel = TaskPanel(vobj.Object, self)
-            FreeCADGui.Control.showDialog(panel)
-        return True
-
-    def claimChildren(self):
-        return [self.obj.Base]
-
-    def dumps(self):
-        return
-
-    def loads(self, state):
-        return
-
-    def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        return True
-
-    def clearTaskPanel(self):
-        self.panel = None
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+        if mode == 0:
+            self.panel = TaskPanel(vobj.Object, self)
+        return super().setEdit(vobj, mode)
 
 
 class CommandPathDressup:

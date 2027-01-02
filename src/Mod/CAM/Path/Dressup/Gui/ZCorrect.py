@@ -19,23 +19,21 @@
 #                                                                              #
 ################################################################################
 
+import os
+
 import FreeCAD
 import FreeCADGui
-import Path
-import Path.Base.Util as PathUtil
-import PathScripts.PathUtils as PathUtils
-import Path.Dressup.Utils as PathDressup
-from Path.Main.Workplane import toProgram
-
+import Part
+from PathPythonGui.simple_edit_panel import SimpleEditPanel
+from PathScripts import PathUtils
 from PySide import QtGui
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
-import os
-
-# lazily loaded modules
-from lazy_loader.lazy_loader import LazyLoader
-
-Part = LazyLoader("Part", globals(), "Part")
+import Path
+import Path.Base.Util as PathUtil
+import Path.Dressup.Gui.Base as PathDressupGui
+import Path.Dressup.Utils as PathDressup
+from Path.Main.Workplane import toProgram
 
 """Z Depth Correction Dressup.  This dressup takes a probe file as input and does bilinear interpolation of the Zdepths to correct for a surface which is not parallel to the milling table/bed.  The probe file should conform to the format specified by the linuxcnc G38 probe logging: 9-number coordinate consisting of XYZABCUVW http://linuxcnc.org/docs/html/gcode/g-code.html#gcode:g38
 """
@@ -151,12 +149,12 @@ class ObjectDressup:
             return
 
         cols = list(zip(*pointlist))
-        xlist = list(sorted(set(cols[0])))
-        ylist = list(sorted(set(cols[1])))
+        xlist = sorted(set(cols[0]))
+        ylist = sorted(set(cols[1]))
 
         Path.Log.debug(pointlist)
-        Path.Log.debug("cols: {}".format(cols))
-        Path.Log.debug("yindex: {}".format(ylist))
+        Path.Log.debug(f"cols: {cols}")
+        Path.Log.debug(f"yindex: {ylist}")
 
         array = [[None for xi in range(len(xlist))] for yi in range(len(ylist))]
         for yi in range(len(ylist)):
@@ -229,7 +227,7 @@ class ObjectDressup:
         currLocation = {"X": 0, "Y": 0, "Z": 0, "F": 0}
         for cmd in path.Commands:
             Path.Log.debug(cmd)
-            Path.Log.debug("     curLoc:{}".format(currLocation))
+            Path.Log.debug(f"     curLoc:{currLocation}")
             newparams = dict(cmd.Parameters)
             zval = newparams.get("Z", currLocation["Z"])
             if cmd.Name not in Path.Geom.CmdMoveMill:
@@ -268,7 +266,7 @@ class ObjectDressup:
 
                     offset = self._bilinearInterpolate(surface, at.x, at.y)
                     commandparams = {"X": point.x, "Y": point.y, "Z": point.z + offset}
-                    if "F" in newparams.keys():
+                    if "F" in newparams:
                         commandparams["F"] = newparams["F"]
                     newcommand = Path.Command("G1", commandparams)
                     newcommand.Annotations = cmd.Annotations
@@ -279,42 +277,32 @@ class ObjectDressup:
         obj.Path = Path.Path(newcommandlist)
 
 
-class TaskPanel:
-    def __init__(self, obj):
-        self.obj = obj
-        self.form = FreeCADGui.PySideUic.loadUi(":/panels/ZCorrectEdit.ui")
-        FreeCAD.ActiveDocument.openTransaction("Edit Z Correction Dress-up")
-        self.interpshape = FreeCAD.ActiveDocument.addObject("Part::Feature", "InterpolationSurface")
-        self.interpshape.Shape = obj.interpSurface
-        self.interpshape.ViewObject.Transparency = 60
-        self.interpshape.ViewObject.ShapeColor = (1.00000, 1.00000, 0.01961)
-        self.interpshape.ViewObject.Selectable = False
-        stock = PathUtils.findParentJob(obj).Stock
-        self.interpshape.Placement.Base.z = stock.Shape.BoundBox.ZMax
+class TaskPanel(SimpleEditPanel):
+    _transaction_name = "Edit DressupZCorrect"
+    _ui_file = ":/panels/ZCorrectEdit.ui"
 
-    def reject(self):
-        FreeCAD.ActiveDocument.abortTransaction()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
+    def setupUi(self):
+        self.setupWidgets()
+        self.pageRegisterSignalHandlers()
+        self.setFields()
+        self.setupInterpShape()
+
+    def setupWidgets(self):
+        self.connectWidget("probefile", self.form.ProbePointFileName)
+
+    def pageRegisterSignalHandlers(self):
+        self.form.SetProbePointFileName.clicked.connect(self.SetProbePointFileName)
 
     def accept(self):
-        self.getFields()
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCAD.ActiveDocument.removeObject(self.interpshape.Name)
-        FreeCADGui.ActiveDocument.resetEdit()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
-        FreeCAD.ActiveDocument.recompute()
-
-    def getFields(self):
-        self.obj.Proxy.execute(self.obj)
+        FreeCAD.ActiveDocument.removeObject(self.ishape.Name)
+        super().accept()
 
     def updateUI(self):
         if Path.Log.getLevel(LOG_MODULE) == Path.Log.Level.DEBUG:
             for obj in FreeCAD.ActiveDocument.Objects:
                 if obj.Name.startswith("Shape"):
                     FreeCAD.ActiveDocument.removeObject(obj.Name)
-            print("object name %s" % self.obj.Name)
+            Path.Log.info(f"object name {self.obj.Name}")
             if hasattr(self.obj.Proxy, "shapes"):
                 Path.Log.info("showing shapes attribute")
                 for shapes in self.obj.Proxy.shapes.itervalues():
@@ -324,22 +312,9 @@ class TaskPanel:
                 Path.Log.info("no shapes attribute found")
 
     def updateModel(self):
-        self.getFields()
+        super().updateModel()
         self.updateUI()
-        FreeCAD.ActiveDocument.recompute()
-
-    def setFields(self):
-        self.form.ProbePointFileName.setText(self.obj.probefile)
-        self.updateUI()
-
-    def open(self):
-        pass
-
-    def setupUi(self):
-        self.setFields()
-        # now that the form is filled, setup the signal handlers
-        self.form.ProbePointFileName.editingFinished.connect(self.updateModel)
-        self.form.SetProbePointFileName.clicked.connect(self.SetProbePointFileName)
+        self.setupInterpShape()
 
     def SetProbePointFileName(self):
         path = self.form.ProbePointFileName.text().strip()
@@ -357,58 +332,22 @@ class TaskPanel:
             self.obj.probefile = str(filename[0])
             self.setFields()
 
+    def setupInterpShape(self):
+        if not getattr(self, "ishape", None):
+            self.ishape = FreeCAD.ActiveDocument.addObject("Part::Feature", "InterpolationSurface")
+        self.ishape.Shape = self.obj.interpSurface
+        self.ishape.ViewObject.Transparency = 60
+        self.ishape.ViewObject.ShapeColor = (1.00000, 1.00000, 0.01961)
+        self.ishape.ViewObject.Selectable = False
+        stock = PathUtils.findParentJob(self.obj).Stock
+        self.ishape.Placement.Base.z = stock.Shape.BoundBox.ZMax
 
-class ViewProviderDressup:
-    def __init__(self, vobj):
-        vobj.Proxy = self
 
-    def attach(self, vobj):
-        self.obj = vobj.Object
-        if self.obj and self.obj.Base:
-            for i in self.obj.Base.InList:
-                if hasattr(i, "Group"):
-                    group = i.Group
-                    for g in group:
-                        if g.Name == self.obj.Base.Name:
-                            group.remove(g)
-                    i.Group = group
-        return
-
-    def claimChildren(self):
-        return [self.obj.Base]
-
+class ViewProviderDressup(PathDressupGui.ViewProvider):
     def setEdit(self, vobj, mode=0):
-        if mode == 1:
-            FreeCADGui.runCommand("Std_TransformManip")
-        elif mode == 0:
-            FreeCADGui.Control.closeDialog()
-            panel = TaskPanel(vobj.Object)
-            FreeCADGui.Control.showDialog(panel)
-            panel.setupUi()
-        return True
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        return True
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+        if mode == 0:
+            self.panel = TaskPanel(vobj.Object, self)
+        return super().setEdit(vobj, mode)
 
 
 class CommandPathDressup:

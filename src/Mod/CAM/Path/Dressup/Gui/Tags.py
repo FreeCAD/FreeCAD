@@ -19,16 +19,18 @@
 #                                                                              #
 ################################################################################
 
-from PySide import QtCore, QtGui
-from PySide.QtCore import QT_TRANSLATE_NOOP
-from pivy import coin
 import FreeCAD
 import FreeCADGui
-import Path
-import Path.Base.Util as PathUtil
-import Path.Base.Gui.GetPoint as PathGetPoint
-import Path.Dressup.Tags as PathDressupTag
 from PathScripts import PathUtils
+from pivy import coin
+from PySide import QtCore, QtGui
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
+import Path
+import Path.Base.Gui.GetPoint as PathGetPoint
+import Path.Base.Util as PathUtil
+import Path.Dressup.Gui.Base as PathDressupGui
+import Path.Dressup.Tags as PathDressupTag
 import Path.Dressup.Utils as PathDressup
 
 if False:
@@ -54,11 +56,12 @@ class PathDressupTagTaskPanel:
         self.obj = obj
         self.obj.Proxy.obj = obj
         self.viewProvider = viewProvider
+        self.deleteOnReject = viewProvider.init
         self.form = FreeCADGui.PySideUic.loadUi(":/panels/HoldingTagsEdit.ui")
         self.getPoint = PathGetPoint.TaskPanel(self.form.cbTagGeneration, True)
         self.jvo = PathUtils.findParentJob(obj).ViewObject
+        FreeCAD.ActiveDocument.openTransaction("Edit HoldingTags Dress-up")
         if jvoVisibility is None:
-            FreeCAD.ActiveDocument.openTransaction("Edit HoldingTags Dress-up")
             self.jvoVisible = self.jvo.isVisible()
             if self.jvoVisible:
                 self.jvo.hide()
@@ -95,7 +98,12 @@ class PathDressupTagTaskPanel:
 
     def reject(self):
         FreeCAD.ActiveDocument.abortTransaction()
+        if self.deleteOnReject:
+            FreeCAD.ActiveDocument.openTransaction("Uncreate Dressup")
+            self.viewProvider.onDelete(self.viewProvider.vobj)  # return dressup base to the group
+            FreeCAD.ActiveDocument.removeObject(self.obj.Name)  # will run viewProvider unset
         self.cleanup(True)
+        FreeCAD.ActiveDocument.commitTransaction()
 
     def accept(self):
         FreeCAD.ActiveDocument.commitTransaction()
@@ -382,14 +390,12 @@ class HoldingTagMarker:
             self.material.transparency = 0.6
 
 
-class PathDressupTagViewProvider:
+class PathDressupTagViewProvider(PathDressupGui.ViewProvider):
     def __init__(self, vobj):
         Path.Log.track()
+        self.init = True  # new object flag
         self.vobj = vobj
-        self.panel = None
-
         self.debugDisplay()
-
         # initialized later
         self.obj = None
         self.tags = None
@@ -397,19 +403,19 @@ class PathDressupTagViewProvider:
         self.colors = None
 
     def debugDisplay(self):
-        # if False and addDebugDisplay():
-        #    if not hasattr(self.vobj, 'Debug'):
-        #        self.vobj.addProperty('App::PropertyLink', 'Debug', 'Debug', QT_TRANSLATE_NOOP('CAM_DressupTag', 'Some elements for debugging'))
-        #        dbg = self.vobj.Object.Document.addObject('App::DocumentObjectGroup', 'TagDebug')
-        #        self.vobj.Debug = dbg
-        #    return True
+        debug = False
+        if debug and addDebugDisplay():
+            if not hasattr(self.vobj, "Debug"):
+                self.vobj.addProperty(
+                    "App::PropertyLink",
+                    "Debug",
+                    "Debug",
+                    QT_TRANSLATE_NOOP("CAM_DressupTag", "Some elements for debugging"),
+                )
+                dbg = self.vobj.Object.Document.addObject("App::DocumentObjectGroup", "TagDebug")
+                self.vobj.Debug = dbg
+            return True
         return False
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
 
     def setupColors(self):
         def colorForColorValue(val):
@@ -433,22 +439,14 @@ class PathDressupTagViewProvider:
 
     def attach(self, vobj):
         Path.Log.track()
+        super().attach(vobj)
         self.setupColors()
-        self.vobj = vobj
-        self.obj = vobj.Object
         self.tags = []
         self.switch = coin.SoSwitch()
         vobj.RootNode.addChild(self.switch)
         self.turnMarkerDisplayOn(False)
-
-        if self.obj and self.obj.Base:
-            for i in self.obj.Base.InList:
-                if hasattr(i, "Group") and self.obj.Base.Name in [o.Name for o in i.Group]:
-                    i.Group = [o for o in i.Group if o.Name != self.obj.Base.Name]
-            if self.obj.Base.ViewObject:
-                self.obj.Base.ViewObject.Visibility = False
-            # if self.debugDisplay() and self.vobj.Debug.ViewObject:
-            #    self.vobj.Debug.ViewObject.Visibility = False
+        if getattr(self.obj, "Base", None) and self.debugDisplay() and self.vobj.Debug.ViewObject:
+            self.vobj.Debug.ViewObject.Visibility = False
 
     def turnMarkerDisplayOn(self, display):
         sw = coin.SO_SWITCH_ALL if display else coin.SO_SWITCH_NONE
@@ -456,23 +454,16 @@ class PathDressupTagViewProvider:
 
     def claimChildren(self):
         Path.Log.track()
-        # if self.debugDisplay():
-        #    return [self.obj.Base, self.vobj.Debug]
-        return [self.obj.Base]
+        if self.debugDisplay():
+            return [self.obj.Base, self.vobj.Debug]
+        return super().claimChildren()
 
     def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        # if self.debugDisplay():
-        #    self.vobj.Debug.removeObjectsFromDocument()
-        #    self.vobj.Debug.Document.removeObject(self.vobj.Debug.Name)
-        #    self.vobj.Debug = None
+        super().onDelete(vobj, args)
+        if self.debugDisplay():
+            self.vobj.Debug.removeObjectsFromDocument()
+            self.vobj.Debug.Document.removeObject(self.vobj.Debug.Name)
+            self.vobj.Debug = None
         return True
 
     def updatePositions(self, positions, disabled):
@@ -493,36 +484,28 @@ class PathDressupTagViewProvider:
 
     def onModelChanged(self):
         Path.Log.track()
-        # if self.debugDisplay():
-        #    self.vobj.Debug.removeObjectsFromDocument()
-        #    for solid in self.obj.Proxy.solids:
-        #        tag = self.obj.Document.addObject('Part::Feature', 'tag')
-        #        tag.Shape = solid
-        #        if tag.ViewObject and self.vobj.Debug.ViewObject:
-        #            tag.ViewObject.Visibility = self.vobj.Debug.ViewObject.Visibility
-        #            tag.ViewObject.Transparency = 80
-        #        self.vobj.Debug.addObject(tag)
-        #    tag.purgeTouched()
+        if self.debugDisplay():
+            self.vobj.Debug.removeObjectsFromDocument()
+            for solid in self.obj.Proxy.solids:
+                tag = self.obj.Document.addObject("Part::Feature", "tag")
+                tag.Shape = solid
+                if tag.ViewObject and self.vobj.Debug.ViewObject:
+                    tag.ViewObject.Visibility = self.vobj.Debug.ViewObject.Visibility
+                    tag.ViewObject.Transparency = 80
+                self.vobj.Debug.addObject(tag)
+            tag.purgeTouched()
 
     def setEdit(self, vobj, mode=0):
-        panel = PathDressupTagTaskPanel(vobj.Object, self)
-        self.setupTaskPanel(panel)
+        if mode == 0:
+            self.panel = PathDressupTagTaskPanel(vobj.Object, self)
+            super().setEdit(vobj, mode)
+            self.panel.setupUi()
+            FreeCADGui.Selection.addSelectionGate(self)
+            FreeCADGui.Selection.addObserver(self)
         return True
 
-    def unsetEdit(self, vobj, mode):
-        if hasattr(self, "panel") and self.panel:
-            self.panel.abort()
-
-    def setupTaskPanel(self, panel):
-        self.panel = panel
-        FreeCADGui.Control.closeDialog()
-        FreeCADGui.Control.showDialog(panel)
-        panel.setupUi()
-        FreeCADGui.Selection.addSelectionGate(self)
-        FreeCADGui.Selection.addObserver(self)
-
     def clearTaskPanel(self):
-        self.panel = None
+        super().clearTaskPanel()
         FreeCADGui.Selection.removeSelectionGate()
         FreeCADGui.Selection.removeObserver(self)
         self.turnMarkerDisplayOn(False)
@@ -556,14 +539,8 @@ class PathDressupTagViewProvider:
             self.panel.selectTagWithId(i)
         FreeCADGui.updateGui()
 
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
 
-
-def Create(baseObject, name="DressupTag"):
+def Create(baseObject, name="DressupTag", mode=0):
     """
     Create(basePath, name = 'DressupTag') ... create tag dressup object for the given base path.
     Use this command only iff the UI is up - for batch processing see PathDressupTag.Create
@@ -572,7 +549,7 @@ def Create(baseObject, name="DressupTag"):
     obj = PathDressupTag.Create(baseObject, name)
     obj.ViewObject.Proxy = PathDressupTagViewProvider(obj.ViewObject)
     FreeCAD.ActiveDocument.commitTransaction()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, 0)
+    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
     return obj
 
 

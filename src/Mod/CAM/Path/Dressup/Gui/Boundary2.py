@@ -21,14 +21,16 @@
 import FreeCAD
 import FreeCADGui
 import Part
+from PathScripts import PathUtils
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 import Path
+import Path.Base.MachineState as PathMachineState
 import Path.Base.Util as PathUtil
+import Path.Dressup.Gui.Base as PathDressupGui
 import Path.Dressup.Utils as PathDressup
 from Path.Base import FeedRate
 from Path.Base.Generator import linking
-import Path.Base.MachineState as PathMachineState
-from PathScripts import PathUtils
-from PySide.QtCore import QT_TRANSLATE_NOOP
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -217,58 +219,8 @@ class ObjectDressup:
         obj.Path = Path.Path(commands)
 
 
-class ViewProviderDressup:
-    def __init__(self, vobj):
-        self.obj = vobj.Object
-        vobj.Proxy = self
-
-    def attach(self, vobj):
-        self.obj = vobj.Object
-        self.panel = None
-
-        if self.obj and self.obj.Base:
-            for i in self.obj.Base.InList:
-                if hasattr(i, "Group") and self.obj.Base.Name in [o.Name for o in i.Group]:
-                    i.Group = [o for o in i.Group if o.Name != self.obj.Base.Name]
-            if self.obj.Base.ViewObject:
-                self.obj.Base.ViewObject.Visibility = False
-
-    def claimChildren(self):
-        return [self.obj.Base]
-
-    def setEdit(self, vobj, mode=0):
-        if mode == 1:
-            FreeCADGui.runCommand("Std_TransformManip")
-        return True
-
-    def unsetEdit(self, vobj, mode=0):
-        pass
-
-    def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        return True
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def onChanged(self, vobj, prop):
-        return None
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+class ViewProviderDressup(PathDressupGui.ViewProvider):
+    pass
 
 
 def Create(baseObject, name="DressupPathBoundary2", mode=0):
@@ -295,7 +247,6 @@ def Create(baseObject, name="DressupPathBoundary2", mode=0):
     job.Proxy.addOperation(obj, baseObject)
     ViewProviderDressup(obj.ViewObject)
     FreeCAD.ActiveDocument.commitTransaction()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
 
     return obj
 
