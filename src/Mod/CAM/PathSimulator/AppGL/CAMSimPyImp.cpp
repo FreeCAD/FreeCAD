@@ -259,6 +259,18 @@ PyObject* CAMSimPy::SetFrame(PyObject* args)
     return Py_None;
 }
 
+PyObject* CAMSimPy::SetWorkZero(PyObject* args)
+{
+    PyObject* pObjPlacement;
+    if (!PyArg_ParseTuple(args, "O!", &(Base::PlacementPy::Type), &pObjPlacement)) {
+        return nullptr;
+    }
+    DlgCAMSimulator::instance()->setWorkZero(
+        *static_cast<Base::PlacementPy*>(pObjPlacement)->getPlacementPtr()
+    );
+    Py_Return;
+}
+
 PyObject* CAMSimPy::SetRotaryAxes(PyObject* args)
 {
     PyObject* pObjAxes;

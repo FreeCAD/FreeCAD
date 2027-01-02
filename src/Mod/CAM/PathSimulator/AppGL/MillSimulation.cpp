@@ -528,6 +528,7 @@ void MillSimulation::ToolPose(MillPathSegment* p, int step, vec3 toolPos, mat4x4
 
 void MillSimulation::RenderTool()
 {
+    mAxisIndicators.HideTool();
     if (mPathStep < 0) {
         return;
     }
@@ -538,6 +539,7 @@ void MillSimulation::RenderTool()
     ToolPose(p, mSubStep, toolPos, rmat);
     mat4x4_translate(tmat, toolPos[0], toolPos[1], toolPos[2]);
     mat4x4_mul(tmat, tmat, rmat);
+    mAxisIndicators.SetTool(toolPos, rmat);
     // mat4x4_translate(tmat, toolPos.x, toolPos.y, toolPos.z);
     simDisplay.StartGeometryPass(toolColor, false);
     p->endmill->toolShape.Render(tmat, rmat);
@@ -563,7 +565,8 @@ void MillSimulation::RenderBaseShape()
     simDisplay.StartDepthPass();
     glPolygonOffset(0, -2);
     glEnable(GL_POLYGON_OFFSET_FILL);
-    simDisplay.StartGeometryPass(baseShapeColor, false);
+    // a little nearer the camera, so where stock and model meet the model shows
+    simDisplay.StartCloserGeometryPass(baseShapeColor);
     mBaseShape.render();
     glDisable(GL_POLYGON_OFFSET_FILL);
 }
@@ -605,6 +608,7 @@ void MillSimulation::Render()
     else {
         simDisplay.RenderResult(false, mViewSSAO);
     }
+    RenderAxes();
 
     /*   if (mDebug > 0) {
            mat4x4 test;
@@ -775,6 +779,38 @@ void MillSimulation::EnableSsao(bool b)
     simDisplay.updateDisplay = true;
 }
 
+void MillSimulation::EnableAxes(bool b)
+{
+    mViewAxes = b;
+}
+
+bool MillSimulation::CurrentAngles(std::vector<float>& angles) const
+{
+    if (mRotary.Axes().empty() || MillPathSegments.empty()) {
+        return false;
+    }
+    const int step = std::clamp(mPathStep, 0, (int)MillPathSegments.size() - 1);
+    const MillPathSegment* p = MillPathSegments[step];
+    const float t = mPathStep < 0 ? 0.f : SimRotary::StepFraction(p, mSubStep);
+    return mRotary.AnglesAt(p, t, angles);
+}
+
+void MillSimulation::RenderAxes()
+{
+    const MillPathSegment* current = nullptr;
+    std::vector<float> angles;
+    if (mViewAxes) {
+        if (!MillPathSegments.empty()) {
+            current = MillPathSegments[std::clamp(mPathStep, 0, (int)MillPathSegments.size() - 1)];
+        }
+        // at the end of the program the part is drawn with the axes at home (GetScenePose)
+        if (!mViewTablePose || mCurStep >= mNTotalSteps || !CurrentAngles(angles)) {
+            angles.assign(mRotary.Axes().size(), 0.f);
+        }
+    }
+    mAxisIndicators.Draw(mStockObject, current, angles, mViewAxes);
+}
+
 void MillSimulation::EnableTablePose(bool b)
 {
     if (b == mViewTablePose) {
@@ -921,6 +957,7 @@ void MillSimulation::SetState(const MillSimulationState& state)
     mViewSSAO = state.mViewSSAO;
     mViewTablePose = state.mViewTablePose;
     mRotary.SetTablePose(mViewTablePose);
+    EnableAxes(state.mViewAxes);
 }
 
 const MillSimulationState& MillSimulation::GetState() const

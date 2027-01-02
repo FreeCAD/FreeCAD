@@ -84,13 +84,15 @@ public:
     float IndexAngles(const MillPathSegment* p, float s, std::vector<float>* angles) const;
     // the axis positions during an index that turns the axes one by one, at the given step
     bool IndexAnglesAtStep(const MillPathSegment* p, int step, std::vector<float>& angles) const;
+    // the axis positions a fraction t through a segment (false when not known)
+    bool AnglesAt(const MillPathSegment* p, float t, std::vector<float>& angles) const;
     // the fraction of the segment done at a step, clamped to [0, 1]
     static float StepFraction(const MillPathSegment* p, int step);
 
     // the rotation of the part by the table axes
     void PoseFromAngles(quat pose, const std::vector<float>& angles) const;
-    // the combined rotation of the table axes (head false) or head axes (head true)
-    void AxesRotation(quat rot, const std::vector<float>& angles, bool head) const;
+    // the combined rotation of the table (or head) axes, starting at axis firstAxis
+    void AxesRotation(quat rot, const std::vector<float>& angles, bool head, size_t firstAxis = 0) const;
     // the tool's rotation on the part: the head tilt with the table turn undone
     void ToolOnPart(quat rot, const std::vector<float>& angles) const;
     // the pose of the part in a frame: the frame's pose, or none with the table pose view off
