@@ -5,12 +5,22 @@
 
 import FreeCAD as App
 import FreeCADGui as Gui
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 from draftguitools.gui_trimex import Trimex
 from draftutils import utils
 
 
 class BimTrimex(Trimex):
     """Trim or extend supported BIM objects."""
+
+    def GetResources(self):
+        return {
+            "Pixmap": "Draft_Trimex",
+            "Accel": "T, R",
+            "MenuText": QT_TRANSLATE_NOOP("BIM_Trimex", "Trimex"),
+            "ToolTip": QT_TRANSLATE_NOOP("BIM_Trimex", "Trims or extends the selected object"),
+        }
 
     def _setupObjectTrimex(self, sel):
         if len(sel.SubObjects) != 1 or sel.SubObjects[0].ShapeType != "Face":
