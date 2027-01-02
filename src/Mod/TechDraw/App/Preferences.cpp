@@ -768,3 +768,39 @@ void Preferences::setFaceFinderVersion(FaceFinderVersion version)
     getPreferenceGroup("General")->SetInt("FaceFinderVersion", static_cast<int>(version));
     getPreferenceGroup("General")->RemoveAttribute(ParameterGrp::ParamType::FCBool, "NewFaceFinder");
 }
+
+
+double Preferences::auxiliaryTailLengthMM()
+{
+    constexpr double DefaultTailSizemm{10.0};
+    return getPreferenceGroup("Decorations")->GetFloat("AuxiliaryTailLengthMM", DefaultTailSizemm);
+}
+
+
+double Preferences::auxiliaryArrowheadSizeMM()
+{
+    return getPreferenceGroup("Decorations")->GetFloat("AuxiliaryArrowheadSizeMM", dimArrowSize());
+}
+
+double Preferences::auxiliarySymbolTextSizeMM()
+{
+    return getPreferenceGroup("Decorations")->GetFloat("AuxiliarySymbolTextSizeMM", dimFontSizeMM());
+}
+
+double Preferences::auxiliaryWhiteSpaceMM()
+{
+    return getPreferenceGroup("Decorations")->GetFloat("AuxiliaryWhiteSpaceMM", 1.0);
+}
+
+double Preferences::auxiliaryViewSeparationMM()
+{
+    constexpr double DefaultSeparationmm{10.0};
+    return getPreferenceGroup("Decorations")->GetFloat("AuxiliaryViewSeparationMM", DefaultSeparationmm);
+}
+
+bool Preferences::auxiliaryAutoPlace()
+{
+    return getPreferenceGroup("Decorations")->GetBool("AuxiliaryAutoPlace", true);
+}
+
+
