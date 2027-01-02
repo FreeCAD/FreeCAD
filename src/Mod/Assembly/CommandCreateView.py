@@ -76,6 +76,7 @@ class CommandCreateView:
         dialog = Gui.doCommandEval("dialog")
         if dialog is not None:
             dialog.setAutoCloseOnDeletedDocument(True)
+            dialog.setAutoCloseOnResetEdit(True)
             dialog.setDocumentName(App.ActiveDocument.Name)
 
 
@@ -337,6 +338,7 @@ class ViewProviderExplodedView:
         dialog = Gui.Control.showDialog(panel)
         if dialog is not None:
             dialog.setAutoCloseOnDeletedDocument(True)
+            dialog.setAutoCloseOnResetEdit(True)
             dialog.setDocumentName(App.ActiveDocument.Name)
 
         return True
@@ -745,16 +747,19 @@ class TaskAssemblyCreateView(QtCore.QObject):
         self.form.stepList.setContextMenuPolicy(QtCore.Qt.CustomContextMenu)
         self.form.stepList.customContextMenuRequested.connect(self.onStepContextMenu)
 
-        view = Gui.activeDocument().activeView()
+        self.guiDoc = Gui.activeDocument()
+        self.view = self.guiDoc.activeView()
 
         self.assembly = UtilsAssembly.activeAssembly()
         self.assembly.ViewObject.EnableMovement = False
         self.com, self.size = UtilsAssembly.getComAndSize(self.assembly)
         self.asmDragger = self.assembly.ViewObject.getDragger()
-        self.cbFin = view.addDraggerCallback(
+        self.asmDragger.ref()
+        self.removeDraggerCallback = self.view.removeDraggerCallback
+        self.cbFin = self.view.addDraggerCallback(
             self.asmDragger, "addFinishCallback", self.draggerFinished
         )
-        self.cbMov = view.addDraggerCallback(
+        self.cbMov = self.view.addDraggerCallback(
             self.asmDragger, "addMotionCallback", self.draggerMoved
         )
 
@@ -802,9 +807,9 @@ class TaskAssemblyCreateView(QtCore.QObject):
         Gui.Selection.addObserver(self, Gui.Selection.ResolveMode.NoResolve)
 
         self.viewObj.Proxy.setMovesChangedCallback(self.onMovesChanged)
-        self.callbackMove = view.addEventCallback("SoLocation2Event", self.moveMouse)
-        self.callbackClick = view.addEventCallback("SoMouseButtonEvent", self.clickMouse)
-        self.callbackKey = view.addEventCallback("SoKeyboardEvent", self.KeyboardEvent)
+        self.callbackMove = self.view.addEventCallback("SoLocation2Event", self.moveMouse)
+        self.callbackClick = self.view.addEventCallback("SoMouseButtonEvent", self.clickMouse)
+        self.callbackKey = self.view.addEventCallback("SoKeyboardEvent", self.KeyboardEvent)
 
         self.selectingFeature = False
         self.form.LabelAlignDragger.setVisible(False)
@@ -819,9 +824,7 @@ class TaskAssemblyCreateView(QtCore.QObject):
 
     def accept(self):
         self.deactivate()
-        UtilsAssembly.restoreAssemblyPartsPlacements(self.assembly, self.initialPlcs)
-        for move in self.viewObj.Group:
-            move.Visibility = False
+        self.restoreParts()
         commands = ""
         for move in self.viewObj.Group:
             more = UtilsAssembly.generatePropertySettings(move)
@@ -833,21 +836,38 @@ class TaskAssemblyCreateView(QtCore.QObject):
 
         return True
 
+    def autoClosedOnResetEdit(self):
+        self.deactivate()
+        self.restoreParts()
+
+    def restoreParts(self):
+        UtilsAssembly.restoreAssemblyPartsPlacements(self.assembly, self.initialPlcs)
+        for move in self.viewObj.Group:
+            move.Visibility = False
+
     def reject(self):
         self.deactivate()
         Gui.ActiveDocument.abortCommand()
         App.activeDocument().recompute()
         return True
 
+    def removeDraggerCallbacks(self):
+        if self.asmDragger is None:
+            return
+
+        self.removeDraggerCallback(self.asmDragger, "addFinishCallback", self.cbFin)
+        self.removeDraggerCallback(self.asmDragger, "addMotionCallback", self.cbMov)
+        self.asmDragger.unref()
+        self.asmDragger = None
+
     def deactivate(self):
         pref = Preferences.preferences()
         pref.SetBool("PartsAsSingleSolid", self.form.CheckBox_PartsAsSingleSolid.isChecked())
 
-        view = Gui.activeDocument().activeView()
-        view.removeDraggerCallback(self.asmDragger, "addFinishCallback", self.cbFin)
-        view.removeDraggerCallback(self.asmDragger, "addMotionCallback", self.cbMov)
-
-        self.assembly.ViewObject.DraggerVisibility = False
+        viewIsOpen = self.view in self.guiDoc.mdiViewsOfType("Gui::View3DInventor")
+        self.removeDraggerCallbacks()
+        if self.assembly.ViewObject.isInEditMode():
+            self.assembly.ViewObject.DraggerVisibility = False
         self.assembly.ViewObject.EnableMovement = True
 
         Gui.Selection.removeSelectionGate()
@@ -855,12 +875,13 @@ class TaskAssemblyCreateView(QtCore.QObject):
         Gui.Selection.clearSelection()
 
         self.viewObj.Proxy.setMovesChangedCallback(None)
-        view.removeEventCallback("SoLocation2Event", self.callbackMove)
-        view.removeEventCallback("SoMouseButtonEvent", self.callbackClick)
-        view.removeEventCallback("SoKeyboardEvent", self.callbackKey)
+        if viewIsOpen:
+            self.view.removeEventCallback("SoLocation2Event", self.callbackMove)
+            self.view.removeEventCallback("SoMouseButtonEvent", self.callbackClick)
+            self.view.removeEventCallback("SoKeyboardEvent", self.callbackKey)
 
-        if Gui.Control.activeDialog():
-            Gui.Control.closeDialog()
+        if Gui.Control.activeDialog(self.guiDoc):
+            Gui.Control.closeDialog(self.guiDoc)
 
     def setDragger(self):
         if self.blockSetDragger:
