@@ -323,7 +323,9 @@ class ObjectMillFacing(PathOp.ObjectOp):
         # when a 3+2 workplane is active.
         if self.stock and hasattr(self.stock, "Shape") and self.stock.Shape:
             Path.Log.debug(f"Stock: {self.stock.Label}")
-            boundary_wires = self.stock.Shape.slice(FreeCAD.Vector(0, 0, 1), final_depth)
+            # all of the stock the passes cut, not only what is left at the final depth
+            outline = facing_common.stock_outline(self.stock.Shape, final_depth)
+            boundary_wires = [outline] if outline else []
             if not boundary_wires:
                 Path.Log.error("No shape found at final depth")
                 raise ValueError("No shape found at final depth")

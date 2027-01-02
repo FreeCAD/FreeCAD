@@ -245,3 +245,32 @@ G0 Z25
 
         result, _ = self.getSimpleGcodeFromPath(op.Path)
         self.assertEqual(result.split(), expected.split())
+
+    def test60_stock_wider_above_final_depth(self):
+        """Verify MillFacing faces all of a stock that is wider above its final depth"""
+        # a body 30 x 20 with a brim 5 wider all round on top, as a part flipped after an earlier
+        # job leaves it
+        body = Part.makeBox(30, 20, 18)
+        brim = Part.makeBox(40, 30, 2, FreeCAD.Vector(-5, -5, 18))
+        op = self.create_millfacing_op(body.fuse(brim).removeSplitter())
+        op.clearExpression("FinalDepth")
+        op.FinalDepth = 17
+        radius = 5
+
+        for pattern in ("ZigZag", "Bidirectional", "Directional", "Spiral Rectangular"):
+            op.ClearingPattern = pattern
+            op.recompute()
+            # where each cutting move starts and ends
+            xs, ys = [], []
+            at = {"X": 0, "Y": 0, "Z": 0}
+            for cmd in op.Path.Commands:
+                was = dict(at)
+                at.update({k: v for k, v in cmd.Parameters.items() if k in at})
+                if cmd.Name in ("G1", "G2", "G3") and (was["X"], was["Y"]) != (at["X"], at["Y"]):
+                    xs += [was["X"], at["X"]]
+                    ys += [was["Y"], at["Y"]]
+            # the tool reaches past the brim on every side
+            self.assertLessEqual(min(xs) - radius, -5, pattern)
+            self.assertGreaterEqual(max(xs) + radius, 35, pattern)
+            self.assertLessEqual(min(ys) - radius, -5, pattern)
+            self.assertGreaterEqual(max(ys) + radius, 25, pattern)
