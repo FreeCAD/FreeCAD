@@ -23,6 +23,9 @@
  ***************************************************************************/
 
 
+#include <string>
+#include <vector>
+
 #include <BRep_Tool.hxx>
 #include <BRepAdaptor_Surface.hxx>
 #include <GeomLib_IsPlanarSurface.hxx>
@@ -2191,31 +2194,16 @@ void CmdPartDesignDraft::activated(int iMsg)
     }
     else {
         base = static_cast<Part::Feature*>(selected.getObject());
-        SubNames = std::vector<std::string>(selected.getSubNames());
-
-        const Part::TopoShape& TopShape = base->Shape.getShape();
-
-        // filter out the edges
-        size_t i = 0;
-        while (i < SubNames.size()) {
-            std::string aSubName = SubNames.at(i);
-
-            if (aSubName.compare(0, 4, "Face") == 0) {
-                // Check for valid face types
-                TopoDS_Face face = TopoDS::Face(TopShape.getSubShape(aSubName.c_str()));
-                BRepAdaptor_Surface sf(face);
-                if ((sf.GetType() != GeomAbs_Plane) && (sf.GetType() != GeomAbs_Cylinder)
-                    && (sf.GetType() != GeomAbs_Cone)) {
-                    SubNames.erase(SubNames.begin() + i);
-                }
+        SubNames = selected.getSubNames();
+        const Part::TopoShape& topShape = base->Shape.getShape();
+        std::erase_if(SubNames, [&topShape](const std::string& name) {
+            if (!name.starts_with("Face")) {
+                return true;
             }
-            else {
-                // empty name or any other sub-element
-                SubNames.erase(SubNames.begin() + i);
-            }
-
-            i++;
-        }
+            const auto face = TopoDS::Face(topShape.getSubShape(name.c_str()));
+            const auto type = BRepAdaptor_Surface(face).GetType();
+            return type != GeomAbs_Plane && type != GeomAbs_Cylinder && type != GeomAbs_Cone;
+        });
     }
 
     finishDressupFeature(this, "Draft", base, SubNames, useAllEdges);
@@ -2262,19 +2250,8 @@ void CmdPartDesignThickness::activated(int iMsg)
     }
     else {
         base = static_cast<Part::Feature*>(selected.getObject());
-        SubNames = std::vector<std::string>(selected.getSubNames());
-
-        // filter out the edges
-        size_t i = 0;
-        while (i < SubNames.size()) {
-            std::string aSubName = SubNames.at(i);
-
-            if (aSubName.compare(0, 4, "Face") != 0) {
-                // empty name or any other sub-element
-                SubNames.erase(SubNames.begin() + i);
-            }
-            i++;
-        }
+        SubNames = selected.getSubNames();
+        std::erase_if(SubNames, [](const std::string& name) { return !name.starts_with("Face"); });
     }
 
     finishDressupFeature(this, "Thickness", base, SubNames, useAllEdges);
