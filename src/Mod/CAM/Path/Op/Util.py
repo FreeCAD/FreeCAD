@@ -20,18 +20,15 @@
 #                                                                              #
 ################################################################################
 
-import FreeCAD
-import Path
-import Path.Base.Util as PathUtil
-import Path.Dressup.Utils as PathDressup
 import math
 import time
+
 import area
+import FreeCAD
+import Part
 
-# lazily loaded modules
-from lazy_loader.lazy_loader import LazyLoader
-
-Part = LazyLoader("Part", globals(), "Part")
+import Path
+import Path.Base.Util as PathUtil
 
 __title__ = "Util - Utility functions for CAM operations."
 __author__ = "sliptonic (Brad Collette)"
@@ -59,8 +56,7 @@ def debugEdge(label, e):
     p1 = e.valueAt(e.LastParameter)
     if isinstance(e.Curve, Part.Line):
         print(
-            "%s Part.makeLine((%.2f, %.2f, %.2f), (%.2f, %.2f, %.2f))"
-            % (label, p0.x, p0.y, p0.z, p1.x, p1.y, p1.z)
+            f"{label} Part.makeLine(({p0.x:.2f}, {p0.y:.2f}, {p0.z:.2f}), ({p1.x:.2f}, {p1.y:.2f}, {p1.z:.2f}))"
         )
     elif isinstance(e.Curve, Part.Circle):
         r = e.Curve.Radius
@@ -73,13 +69,11 @@ def debugEdge(label, e):
             first = math.degrees(xu + e.FirstParameter)
         last = first + math.degrees(e.LastParameter - e.FirstParameter)
         print(
-            "%s Part.makeCircle(%.2f, App.Vector(%.2f, %.2f, %.2f), App.Vector(%.2f, %.2f, %.2f), %.2f, %.2f)"
-            % (label, r, c.x, c.y, c.z, a.x, a.y, a.z, first, last)
+            f"{label} Part.makeCircle({r:.2f}, App.Vector({c.x:.2f}, {c.y:.2f}, {c.z:.2f}), App.Vector({a.x:.2f}, {a.y:.2f}, {a.z:.2f}), {first:.2f}, {last:.2f})"
         )
     else:
         print(
-            "%s %s (%.2f, %.2f, %.2f) -> (%.2f, %.2f, %.2f)"
-            % (label, type(e.Curve).__name__, p0.x, p0.y, p0.z, p1.x, p1.y, p1.z)
+            f"{label} {type(e.Curve).__name__} ({p0.x:.2f}, {p0.y:.2f}, {p0.z:.2f}) -> ({p1.x:.2f}, {p1.y:.2f}, {p1.z:.2f})"
         )
 
 
@@ -94,14 +88,14 @@ def debugWire(label, w):
     """debugWire(label, w) ... prints python statements for all edges of w to be added to the object tree in a group."""
     if not PrintWireDebug:
         return
-    print("#%s wire >>>>>>>>>>>>>>>>>>>>>>>>" % label)
-    print("grp = FreeCAD.ActiveDocument.addObject('App::DocumentObjectGroup', '%s')" % label)
+    print(f"#{label} wire >>>>>>>>>>>>>>>>>>>>>>>>")
+    print(f"grp = FreeCAD.ActiveDocument.addObject('App::DocumentObjectGroup', '{label}')")
     for i, e in enumerate(w.Edges):
-        edge = "%s_e%d" % (label, i)
-        debugEdge("%s = " % edge, e)
-        print("Part.show(%s, '%s')" % (edge, edge))
+        edge = f"{label}_e{i}"
+        debugEdge(f"{edge} = ", e)
+        print(f"Part.show({edge}, '{edge}')")
         print("grp.addObject(FreeCAD.ActiveDocument.ActiveObject)")
-    print("#%s wire <<<<<<<<<<<<<<<<<<<<<<<<" % label)
+    print(f"#{label} wire <<<<<<<<<<<<<<<<<<<<<<<<")
 
 
 def getCoincideTolerance(edges):
@@ -200,7 +194,7 @@ def orientWire(w, forward=True):
     If forward = False the wire is oriented counter clockwise.
     If forward = None the orientation is determined by the order in which the edges appear in the wire.
     """
-    Path.Log.debug("orienting forward: {}: {} edges".format(forward, len(w.Edges)))
+    Path.Log.debug(f"orienting forward: {forward}: {len(w.Edges)} edges")
     wire = Part.Wire(_orientEdges(w.Edges))
     if forward is not None:
         if forward != _isWireClockwise(wire):
@@ -208,6 +202,14 @@ def orientWire(w, forward=True):
             return Path.Geom.flipWire(wire)
         Path.Log.track("orientWire - ok")
     return wire
+
+
+def discretizeWire(wire, tolerance=0.01):
+    """discretizeWire(wire) ... discretize any non-line edges with lines."""
+    ps = wire.discretize(Deflection=tolerance)
+    line_edges = [Part.makeLine(ps[i], ps[i + 1]) for i in range(len(ps) - 1)]
+
+    return Part.Wire(line_edges)
 
 
 def approximateWire(wire, tolerance=0.01):
@@ -577,7 +579,7 @@ def getClearedAreas(currentOp, bbox):
     tol = job.GeometryTolerance.getValueAs("mm")
     currentFrame = PathUtil.workplaneForOp(currentOp)
     for op in getOperations(job):
-        baseOp = PathDressup.baseOp(op)
+        baseOp = PathUtil.baseOp(op)
         if baseOp.Name == currentOp.Name:
             break
         if getattr(op, "RestMachiningPass", None):
@@ -685,7 +687,7 @@ def getCycleTimeEstimate(obj, formatted=True):
     if obj.Path.Length == 0:
         return "0" if formatted else 0
 
-    tc = PathDressup.toolController(obj)
+    tc = PathUtil.toolControllerForOp(obj)
     if tc is None or tc.ToolNumber == 0:
         Path.Log.error(translate("CAM", "No Tool Controller selected."))
         return translate("CAM", "Tool Error")
