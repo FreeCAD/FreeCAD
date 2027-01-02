@@ -107,3 +107,16 @@ ViewProviderArch::ViewProviderArch()
     LegacyScaling.setValue(true);
 }
 
+
+//**************************************************************************
+// Python symbol view
+
+namespace Gui
+{
+/// @cond DOXERR
+PROPERTY_SOURCE_TEMPLATE(TechDrawGui::ViewProviderSymbolPython, TechDrawGui::ViewProviderSymbol)
+/// @endcond
+
+// explicit template instantiation
+template class TechDrawGuiExport ViewProviderFeaturePythonT<TechDrawGui::ViewProviderSymbol>;
+}  // namespace Gui
