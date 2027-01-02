@@ -1640,6 +1640,10 @@ class _Stairs(ArchComponent.Component):
                     p3b = p4.add(DraftVecUtils.scaleTo(vLength, reslength))
                     pol = Part.Face(Part.makePolygon([p1b, p1c, p1d, p2, p3, p3b, p1b]))
                 evec = DraftVecUtils.scaleTo(vWidth, obj.StringerWidth.Value)
+                # no stringerOverlap parameter yet
+                if obj.StringerOverlap:
+                    vStringerOverlap = Vector(0, 0, obj.StringerOverlap)
+                    pol.translate(vStringerOverlap)
                 if obj.Structure == "One stringer":
                     if obj.StructureOffset.Value:
                         mvec = DraftVecUtils.scaleTo(vWidth, obj.StructureOffset.Value)
@@ -1696,6 +1700,7 @@ class _Stairs(ArchComponent.Component):
         structureOffset=None,
         stringerWidth=None,
         stringerOverlap=None,
+        flightSegment=None,
     ):
 
         # TODO : To support custom input of tread, riser, structure, stringer etc.
@@ -2031,7 +2036,11 @@ class _Stairs(ArchComponent.Component):
                 strOverlapMax = (structureThickness / vLength.Length) * hyp
                 strucHorLen = structureThickness * (hyp / vHeight.Length)
                 p1a = p1b = None
-                if overlapDiff > 0:
+                # For 'first' flight in a stairs with landing, shape at top of
+                # stringer does not change even there is StringerOverlap.  In
+                # addition, the shape does not change when the overlap is not
+                # large enough that its top is above the next landing's level.
+                if overlapDiff > 0 or flightSegment == "first":
                     lProfile.append(p1)
                     lProfile.append(p1.add(Vector(0, 0, -strOverlapMax)))
                 else:
@@ -2054,6 +2063,8 @@ class _Stairs(ArchComponent.Component):
                         lProfile.append(p1a)
                         lProfile.append(p1b)
                 h3 = lProfile[-1].z - vBase.z
+                if flightSegment == "last":
+                    h3 = h3 - stringerOverlap
                 l3 = (h3 / vHeight.Length) * vLength.Length
                 v3 = DraftVecUtils.scaleTo(vLength, -l3)
                 lProfile.append(lProfile[-1].add(Vector(0, 0, -abs(h3))).add(v3))
@@ -2310,6 +2321,7 @@ class _Stairs(ArchComponent.Component):
                     align=align,
                     vLength=vLength,
                     vHeight=vHeight,
+                    flightSegment="last",
                 )
 
             self.makeStraightLanding(
@@ -2329,6 +2341,7 @@ class _Stairs(ArchComponent.Component):
                 align=align,
                 vLength=vLength,
                 vHeight=vHeight,
+                flightSegment="first",
             )
             # Remark: work without h=h, review
 
