@@ -3430,6 +3430,12 @@ std::string Application::FindHomePath(const char* sCall)
     return homePath;
 }
 
+#elif defined(FC_OS_EMSCRIPTEN)
+std::string Application::FindHomePath(const char* sCall)
+{
+    return Base::FileInfo::pathToString(ApplicationDirectories::findHomePath(sCall));
+}
+
 #elif defined (FC_OS_LINUX) || defined(FC_OS_CYGWIN) || defined(FC_OS_BSD)
 #include <cstdio>
 #include <cstdlib>

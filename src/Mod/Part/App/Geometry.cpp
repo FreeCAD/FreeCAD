@@ -122,12 +122,14 @@
 #include <vector>
 
 // FreeType Headers
-#include <ft2build.h>
-#include FT_FREETYPE_H
-#include FT_GLYPH_H
-#include FT_OUTLINE_H
+#ifdef FCUseFreeType
+# include <ft2build.h>
+# include FT_FREETYPE_H
+# include FT_GLYPH_H
+# include FT_OUTLINE_H
 
-#include <hb.h>
+# include <hb.h>
+#endif
 
 // headers to scale text correctly
 #include <BRepBndLib.hxx>
@@ -7356,6 +7358,7 @@ std::unique_ptr<GeomCurve> makeFromCurveAdaptor(const Adaptor3d_Curve& adapt, bo
 
 
 // ===== TEXT TO EDGES (adapted from FT2FC.cpp) =====
+#ifdef FCUseFreeType
 namespace
 {
 // Context for FreeType decomposition callbacks
@@ -7473,6 +7476,7 @@ int cubic_cb(const FT_Vector* pt0, const FT_Vector* pt1, const FT_Vector* pt2, v
 
 
 }  // end anonymous namespace
+#endif
 
 /**
  * @brief Takes a set of base shapes, transforms them to fit a two-point
@@ -7614,6 +7618,7 @@ void transformAndConvertToGeometry(
 }
 
 // The core logic, refactored from FT2FC to be Python-independent
+#ifdef FCUseFreeType
 std::vector<TopoDS_Shape> makeTextWires(
     std::string& text,
     std::string& fontFile,
@@ -7626,13 +7631,13 @@ std::vector<TopoDS_Shape> makeTextWires(
     }
 
     if (fontFile.empty()) {
-#if defined(FC_OS_LINUX)
+# if defined(FC_OS_LINUX)
         fontFile = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
-#elif defined(FC_OS_WIN32)
+# elif defined(FC_OS_WIN32)
         fontFile = "C:/Windows/Fonts/Arial.ttf";
-#elif defined(FC_OS_MAC)
+# elif defined(FC_OS_MAC)
         fontFile = "/System/Library/Fonts/Helvetica.ttc";  // Common system default
-#endif
+# endif
     }
 
     std::vector<TopoDS_Shape> allWires;
@@ -7751,5 +7756,12 @@ std::vector<TopoDS_Shape> makeTextWires(
     FT_Done_FreeType(ftLib);
     return allWires;
 }
+
+#else
+std::vector<TopoDS_Shape> makeTextWires(std::string&, std::string&, double, double)
+{
+    throw Base::RuntimeError("Text geometry requires FreeType support");
+}
+#endif
 
 }  // namespace Part

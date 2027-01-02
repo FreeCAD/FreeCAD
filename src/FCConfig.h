@@ -51,6 +51,10 @@
 #   endif // HAVE_CONFIG_H
 
 #   endif
+#elif defined(__EMSCRIPTEN__)
+#   ifndef FC_OS_EMSCRIPTEN
+#   define FC_OS_EMSCRIPTEN
+#   endif
 #elif defined(__APPLE__)
 #   ifndef FC_OS_MACOSX
 #   define FC_OS_MACOSX
