@@ -59,12 +59,15 @@ struct MillMotion
     char retract_mode = '\0';
     int frame = 0;             // index into the parser's frame table; 0 is the world
     float feed = 0;            // feed rate in mm/s; 0 when not known
+    float spindle = 0;         // spindle speed in rpm; 0 when stopped or not known
     bool rapid = false;        // G0, or the rapid part of a canned cycle
     int op = -1;               // index into the parser's operation names; -1 before the first
     float rot[3] = {0, 0, 0};  // A, B and C in degrees, when the program positions the rotaries
     bool hasRot = false;  // the operation's moves carry rotary words; x, y, z are machine coords
     // which of rot the program set since the frame; the others stay at the frame's angles
     bool rotSet[3] = {false, false, false};
+    int line = -1;      // the program line it comes from, counting the lines added from 0
+    bool stop = false;  // an M00 or M01 came before it: the program pauses before this move
 };
 
 // A work plane frame: paths are in frame coordinates, tool along Z, and mat (column-major, as in
@@ -77,6 +80,8 @@ struct MillFrame
     quat pose;
     float indexRate = 0;  // rotary speed when indexing into this frame, deg/s; 0 when not known
     std::vector<float> angles;  // rotary positions in degrees, in the order of the rotary axis list
+    // frame coordinates as the program writes them, measured from the Job's zero (column-major)
+    mat4x4 program = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
 };
 
 // A span of program time, as fractions of the total time, during which one rotary axis turns,
