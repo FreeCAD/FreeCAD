@@ -72,10 +72,8 @@ class ConstraintSelfWeight(base_fempythonobject.BaseFemPythonObject):
         )
         obj.setPropertyStatus("EnableAmplitude", "LockDynamic")
         obj.EnableAmplitude = False
-        
-        obj.addProperty(
-            "App::PropertyStringList", "AmplitudeValues", "Gravity", "Amplitude values"
-        )
+
+        obj.addProperty("App::PropertyStringList", "AmplitudeValues", "Gravity", "Amplitude values")
         obj.setPropertyStatus("AmplitudeValues", "LockDynamic")
         obj.AmplitudeValues = ["0, 0", "1, 1"]
 
