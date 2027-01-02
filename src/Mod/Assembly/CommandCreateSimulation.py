@@ -1036,6 +1036,7 @@ class TaskAssemblyCreateSimulation(QtCore.QObject):
                 motion.Document.removeObject(motion.Name)
 
     def saveAnimation(self):
+        self.stopAnimation()
         num_frames = self.assembly.numberOfFrames()
         if num_frames <= 1:
             QMessageBox.warning(
