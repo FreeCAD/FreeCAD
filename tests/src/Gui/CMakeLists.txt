@@ -37,6 +37,7 @@ setup_qt_test(ObjectSelection)
 setup_qt_test(TranslatorLocale)
 setup_qt_test(InputField)
 setup_qt_test(QuantitySpinBox)
+setup_qt_test(SceneImageRenderer OPENGL)
 setup_qt_test(NumericLocaleConsumers)
 setup_qt_test(ExpressionTextEdit)
 
