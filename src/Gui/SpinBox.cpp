@@ -105,10 +105,15 @@ ExpressionSpinBox::ExpressionSpinBox(QAbstractSpinBox* sb)
     lineedit->installEventFilter(new SpinBoxPrivate::ExpressionResetDoubleClickFilter(*this, spinbox));
     // FocusOut filter goes on the spinbox, not lineedit
     // QAbstractSpinBox handles focus at the spinbox level.
-    spinbox->installEventFilter(new SpinBoxPrivate::ExpressionFocusOutFilter(*this, spinbox));
+    focusOutFilter = new SpinBoxPrivate::ExpressionFocusOutFilter(*this, spinbox);
+    spinbox->installEventFilter(focusOutFilter);
 }
 
-ExpressionSpinBox::~ExpressionSpinBox() = default;
+ExpressionSpinBox::~ExpressionSpinBox()
+{
+    spinbox->removeEventFilter(focusOutFilter);
+    delete focusOutFilter;
+}
 
 void ExpressionSpinBox::stashExpression()
 {

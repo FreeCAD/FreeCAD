@@ -23,6 +23,7 @@
 #include "Gui/MDIView.h"
 
 #include <functional>
+#include <QtGlobal>
 
 #include <Inventor/actions/SoGetMatrixAction.h>
 #include <Inventor/nodes/SoAnnotation.h>
@@ -261,7 +262,7 @@ std::vector<std::string> ViewProviderMeasureBase::getDisplayModes() const
 {
     // add modes
     std::vector<std::string> StrList;
-    StrList.emplace_back("Base");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Base"));
     return StrList;
 }
 

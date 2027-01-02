@@ -46,6 +46,43 @@ if(FREECAD_USE_CCACHE)
         message(STATUS "Using ccache found at: " ${CCACHE_PROGRAM})
         set(CMAKE_C_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
         set(CMAKE_CXX_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
+        if(WIN32)
+            set(_ccache_cli_set_sloppiness FALSE)
+            set(_ccache_cli_set_depend_mode FALSE)
+            execute_process(
+                COMMAND "${CCACHE_PROGRAM}" -p
+                OUTPUT_VARIABLE _ccache_config_output
+                RESULT_VARIABLE _ccache_config_result
+                ERROR_QUIET
+            )
+            execute_process(
+                COMMAND "${CCACHE_PROGRAM}" --version
+                OUTPUT_VARIABLE _ccache_version_output
+                RESULT_VARIABLE _ccache_version_result
+                ERROR_QUIET
+                OUTPUT_STRIP_TRAILING_WHITESPACE
+            )
+            if(_ccache_config_result EQUAL 0
+               AND _ccache_version_result EQUAL 0
+               AND _ccache_version_output MATCHES "ccache version ([0-9]+\\.[0-9]+(\\.[0-9]+)?)"
+               AND CMAKE_MATCH_1 VERSION_GREATER_EQUAL "4.8")
+                # Since ccache 4.8, configuration options can be passed inline as KEY=VALUE.
+                # MSVC/clang-cl PCH caching requires depend_mode and PCH sloppiness;
+                # query `ccache -p` so we respect settings from both ccache.conf and environment.
+                if(_ccache_config_output MATCHES "\\(default\\) sloppiness =")
+                    list(APPEND CMAKE_CXX_COMPILER_LAUNCHER
+                        "sloppiness=pch_defines,time_macros,include_file_mtime,include_file_ctime"
+                    )
+                    set(_ccache_cli_set_sloppiness TRUE)
+                endif()
+                if(_ccache_config_output MATCHES "\\(default\\) depend_mode = false"
+                   AND _ccache_config_output MATCHES "direct_mode = true")
+                    list(APPEND CMAKE_C_COMPILER_LAUNCHER "depend_mode=true")
+                    list(APPEND CMAKE_CXX_COMPILER_LAUNCHER "depend_mode=true")
+                    set(_ccache_cli_set_depend_mode TRUE)
+                endif()
+            endif()
+        endif()
     endif()
 endif()
 
@@ -81,7 +118,7 @@ InitializeFreeCADBuildOptions()
 CheckInterModuleDependencies()
 FreeCADLibpackChecks()
 SetupDoxygen()
-SetupJSON()
+find_package(nlohmann_json REQUIRED)
 SetupKDTree()
 SetupSanitizers()
 SetupYamlCpp()

@@ -171,6 +171,14 @@ runs:
           testLogFile: ${{ inputs.reportdir }}start_gtest_test_log.txt
           testName: Start
           shellCmd: ${{ inputs.shellCmd }}
+      - name: C++ TechDraw tests
+        id: techdraw
+        uses: ./.github/workflows/actions/runCPPTests/runSingleTest
+        with:
+          testCommand: ${{ inputs.builddir }}/tests/TechDraw_tests_run --gtest_output=json:${{ inputs.reportdir }}techdraw_gtest_results.json
+          testLogFile: ${{ inputs.reportdir }}techdraw_gtest_test_log.txt
+          testName: TechDraw
+          shellCmd: ${{ inputs.shellCmd }}
       - name: Compose summary report based on test results
         if: always()
         shell: ${{ inputs.shellCmd }}

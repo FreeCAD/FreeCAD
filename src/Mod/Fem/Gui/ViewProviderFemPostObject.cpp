@@ -395,13 +395,13 @@ void ViewProviderFemPostObject::setDisplayMode(const char* ModeName)
 std::vector<std::string> ViewProviderFemPostObject::getDisplayModes() const
 {
     std::vector<std::string> StrList;
-    StrList.emplace_back("Outline");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Outline"));
     StrList.emplace_back("Nodes");
-    StrList.emplace_back("Surface");
-    StrList.emplace_back("Surface with Edges");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Surface"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Surface with Edges"));
     StrList.emplace_back("Wireframe");
-    StrList.emplace_back("Wireframe (surface only)");
-    StrList.emplace_back("Nodes (surface only)");
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Wireframe (surface only)"));
+    StrList.emplace_back(QT_TRANSLATE_NOOP("DisplayModes", "Nodes (surface only)"));
     return StrList;
 }
 

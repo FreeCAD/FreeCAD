@@ -5,13 +5,13 @@ description = "pixi instructions for FreeCAD"
 authors = ["looooo <sppedflyer@gmail.com>"]
 channels = ["conda-forge"]
 platforms = [
-    { platform = "linux-64" },
-    { platform = "linux-aarch64" },
-    { platform = "osx-64", macos = "14.0" },
-    { platform = "osx-arm64", macos = "14.0" },
-    { platform = "win-64" },
+    { subdir = "linux-64" },
+    { subdir = "linux-aarch64" },
+    { subdir = "osx-64", macos = "14.0" },
+    { subdir = "osx-arm64", macos = "14.0" },
+    { subdir = "win-64" },
 ]
-requires-pixi = ">=0.82.1"
+requires-pixi = ">=0.85.0"
 
 [dependencies]
 av = "*"

@@ -29,6 +29,7 @@ import FreeCAD
 from . import ifc_tools
 
 translate = FreeCAD.Qt.translate
+_ENUMERATED_PROPERTY = "IfcPropertyEnumeratedValue"
 
 
 def has_psets(obj):
@@ -45,10 +46,14 @@ def has_psets(obj):
     return False
 
 
-def get_psets(element):
+def get_psets(element, *, include_enumerations=False):
     """Returns a dictionary of dictionaries representing the
     properties of an element in the form:
-    { pset_name : { property_name : IfcType(value), ... }, ... }"""
+    { pset_name : { property_name : IfcType(value), ... }, ... }.
+
+    With include_enumerations, selected enumeration values are returned as lists
+    of display strings. Scalar callers retain the existing value format.
+    """
 
     result = {}
     psets = getattr(element, "IsDefinedBy", [])
@@ -59,16 +64,20 @@ def get_psets(element):
     if not psets:
         return result
     for pset in psets:
+        if pset.is_a("IfcPropertySet"):
+            properties = pset.HasProperties
+        elif pset.is_a("IfcMaterialProperties"):
+            properties = pset.Properties
+        else:
+            continue
         pset_dict = {}
-        if pset.is_a("IfcPropertySet") and pset.HasProperties:
-            for prop in pset.HasProperties:
+        for prop in properties or ():
+            if prop.is_a("IfcPropertySingleValue") and prop.NominalValue is not None:
                 pset_dict[prop.Name] = str(prop.NominalValue)
-        if pset.is_a("IfcMaterialProperties") and pset.Properties:
-            for prop in pset.Properties:
-                pset_dict[prop.Name] = str(prop.NominalValue)
-        elif pset.is_a("IfcElementQuantity"):
-            # TODO implement quantities
-            pass
+            elif include_enumerations and prop.is_a(_ENUMERATED_PROPERTY):
+                pset_dict[prop.Name] = [
+                    str(value.wrappedValue) for value in prop.EnumerationValues or ()
+                ]
         if pset_dict:
             result[pset.Name] = pset_dict
     return result
@@ -92,13 +101,17 @@ def show_psets(obj):
     element = ifc_tools.get_ifc_element(obj)
     if not element:
         return
-    psets = get_psets(element)
+    psets = get_psets(element, include_enumerations=True)
     for gname, pset in psets.items():
         for pname, pvalue in pset.items():
             oname = pname
-            ptype, value = pvalue.split("(", 1)
-            value = value.strip(")")
-            value = value.strip("'")
+            is_enumeration = isinstance(pvalue, list)
+            if is_enumeration:
+                ptype, value = _ENUMERATED_PROPERTY, pvalue
+            else:
+                ptype, value = pvalue.split("(", 1)
+                value = value.strip(")")
+                value = value.strip("'")
             pname = re.sub(r"[^0-9a-zA-Z]+", "", pname)
             if pname[0].isdigit():
                 pname = "_" + pname
@@ -107,7 +120,9 @@ def show_psets(obj):
             # print("DEBUG: property", pname, "(", value, ") already exists in", obj.Label)
             #    pname += "_"
             ftype = None
-            if ptype in [
+            if is_enumeration:
+                ftype = "App::PropertyStringList"
+            elif ptype in [
                 "IfcPositiveLengthMeasure",
                 "IfcLengthMeasure",
                 "IfcNonNegativeLengthMeasure",
@@ -164,6 +179,10 @@ def show_psets(obj):
                 # print(pname, gname, obj.PropertiesList)
                 obj.addProperty(ftype, pname, gname, ttip, locked=True)
             if obj.getTypeIdOfProperty(pname) == ftype and obj.getGroupOfProperty(pname) == gname:
+                if is_enumeration:
+                    if obj.getDocumentationOfProperty(pname) != ttip:
+                        continue
+                    obj.setEditorMode(pname, 1)
                 setattr(obj, pname, value)
 
 
@@ -173,6 +192,9 @@ def edit_pset(obj, prop, value=None, force=False, ifcfile=None, element=None):
 
     pset = obj.getGroupOfProperty(prop)
     ptype = obj.getDocumentationOfProperty(prop)
+    # Assigning the display value can call onChanged even for a read-only property.
+    if ptype.startswith(_ENUMERATED_PROPERTY + ":"):
+        return False
     if value is None:
         value = getattr(obj, prop)
     if not ifcfile:
@@ -366,19 +388,21 @@ def remove_property(obj, prop):
     element = ifc_tools.get_ifc_element(obj, ifcfile)
     if not element:
         return
-    psets = get_psets(element)
-    for psetname, props in psets.items():
-        if prop in props:
-            pset = get_pset(psetname, element)
-            if pset:
-                FreeCAD.Console.PrintMessage(translate("BIM", "Removing property") + ": " + prop)
-                ifc_tools.api_run("pset.edit_pset", ifcfile, pset=pset, properties={prop: None})
-                if len(props) == 1:
-                    # delete the pset too
-                    FreeCAD.Console.PrintMessage(
-                        translate("BIM", "Removing property set") + ": " + psetname
-                    )
-                    ifc_tools.api_run("pset.remove_pset", ifcfile, product=element, pset=pset)
+    psetname = obj.getGroupOfProperty(prop)
+    pset = get_pset(psetname, element)
+    if not pset or not pset.is_a("IfcPropertySet"):
+        return
+    ptype, _, original_name = obj.getDocumentationOfProperty(prop).partition(":")
+    name = original_name if ptype.startswith("Ifc") and original_name else prop
+    if not any(
+        p.Name == name and p.is_a("IfcPropertySingleValue") for p in pset.HasProperties or ()
+    ):
+        return
+    FreeCAD.Console.PrintMessage(translate("BIM", "Removing property") + ": " + name)
+    ifc_tools.api_run("pset.edit_pset", ifcfile, pset=pset, properties={name: None})
+    if not pset.HasProperties:
+        FreeCAD.Console.PrintMessage(translate("BIM", "Removing property set") + ": " + psetname)
+        ifc_tools.api_run("pset.remove_pset", ifcfile, product=element, pset=pset)
 
 
 # Quantity types

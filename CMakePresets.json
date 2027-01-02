@@ -78,6 +78,10 @@
           "CMAKE_BUILD_TYPE": {
             "type": "STRING",
             "value": "Release"
+          },
+          "FREECAD_WARN_ERROR": {
+            "type": "BOOL",
+            "value": "ON"
           }
         }
       },
@@ -103,10 +107,6 @@
             "value": "OFF"
           },
           "FREECAD_USE_EXTERNAL_SMESH": {
-            "type": "BOOL",
-            "value": "ON"
-          },
-          "FREECAD_USE_EXTERNAL_JSON": {
             "type": "BOOL",
             "value": "ON"
           },
@@ -269,13 +269,7 @@
         "inherits": [
           "release",
           "conda"
-        ],
-        "cacheVariables": {
-            "FREECAD_WARN_ERROR": {
-            "type": "BOOL",
-            "value": "ON"
-          }
-        }
+        ]
       },
       {
         "name": "conda-linux-debug",

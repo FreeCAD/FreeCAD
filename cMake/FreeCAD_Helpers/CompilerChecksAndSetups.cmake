@@ -44,17 +44,25 @@ macro(CompilerChecksAndSetups)
     message(STATUS "Compiler: ${CMAKE_CXX_COMPILER_ID}, version: ${CMAKE_CXX_COMPILER_VERSION}")
 
     if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_COMPILER_IS_CLANGXX)
-        include(${CMAKE_SOURCE_DIR}/cMake/ConfigureChecks.cmake)
-        configure_file(${CMAKE_SOURCE_DIR}/src/config.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config.h)
-        add_definitions(-DHAVE_CONFIG_H)
+        if(NOT MSVC)
+            include(${CMAKE_SOURCE_DIR}/cMake/ConfigureChecks.cmake)
+            configure_file(${CMAKE_SOURCE_DIR}/src/config.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config.h)
+            add_definitions(-DHAVE_CONFIG_H)
+        endif()
 
         set(CMAKE_CXX_FLAGS "-fdiagnostics-color ${CMAKE_CXX_FLAGS}")
 
+        # Store FreeCAD's warning flags separately so bundled 3rdParty targets keep their own defaults.
         # For now only set pedantic option for clang
         if(CMAKE_COMPILER_IS_CLANGXX)
-            set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wpedantic -Wno-write-strings ${CMAKE_CXX_FLAGS}")
+            if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+                # In clang-cl, -Wall maps to /Wall (-Weverything); /W4 maps to -Wall -Wextra.
+                set(FREECAD_CXX_WARNING_FLAGS "/W4 -Wpedantic -Wno-write-strings")
+            else()
+                set(FREECAD_CXX_WARNING_FLAGS "-Wall -Wextra -Wpedantic -Wno-write-strings")
+            endif()
         else()
-            set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wno-write-strings ${CMAKE_CXX_FLAGS}")
+            set(FREECAD_CXX_WARNING_FLAGS "-Wall -Wextra -Wno-write-strings")
         endif()
         include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
@@ -90,11 +98,9 @@ macro(CompilerChecksAndSetups)
         # because it leads to a lot of false-positives.
         #
         # https://en.wikipedia.org/wiki/Xcode#Latest_versions
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-undefined-var-template")
         if (APPLE)
-            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-undefined-var-template")
             add_definitions(-DGL_SILENCE_DEPRECATION)
-        elseif (UNIX)
-            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-undefined-var-template")
         endif()
 
         # boost.preprocessor 1.74 and earlier turns off variadics for clang regardless of version, even though they
@@ -102,6 +108,79 @@ macro(CompilerChecksAndSetups)
         # supported version of boost is 1.75 or higher.
         add_definitions(-DBOOST_PP_VARIADICS=1)
         message(STATUS "Force BOOST_PP_VARIADICS=1 for clang")
+
+        if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+            # Instantiate PCH templates once.
+            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fpch-instantiate-templates")
+            # /Zc:dllexportInlines- avoids exporting inline methods of dllexport classes,
+            # but /EHa (enabled by default in Release via FREECAD_RELEASE_SEH) causes clang-cl
+            # to emit SEH cleanup funclets for inlined Qt 6.12 move constructors referencing
+            # unexported Q(E)SDP destructors. Keep the flag consistent across bundled Coin and FreeCAD.
+            if(NOT (CMAKE_BUILD_TYPE MATCHES "Release" AND (NOT DEFINED FREECAD_RELEASE_SEH OR FREECAD_RELEASE_SEH)))
+                set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /Zc:dllexportInlines-")
+            endif()
+        endif()
+
+        if(CCACHE_PROGRAM)
+            # Avoid embedding timestamps in PCH files so ccache can cache them deterministically.
+            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Xclang -fno-pch-timestamp")
+        endif()
+    endif()
+
+    if(MSVC)
+        if(CCACHE_PROGRAM)
+            # /Zi writes to a shared PDB which is incompatible with ccache; use embedded /Z7 instead.
+            # Apply early so bundled 3rdParty targets (e.g., Coin, Clipper2) also use /Z7.
+            if(POLICY CMP0141)
+                cmake_policy(GET CMP0141 _cmp0141_status)
+                if(_cmp0141_status STREQUAL "NEW")
+                    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
+                        "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>$<$<AND:$<CONFIG:Release>,$<BOOL:${FREECAD_RELEASE_PDB}>>:Embedded>")
+                endif()
+            endif()
+            foreach(_cfg DEBUG RELWITHDEBINFO RELEASE)
+                string(REGEX REPLACE "/Z[iI]" "/Z7" CMAKE_C_FLAGS_${_cfg} "${CMAKE_C_FLAGS_${_cfg}}")
+                string(REGEX REPLACE "/Z[iI]" "/Z7" CMAKE_CXX_FLAGS_${_cfg} "${CMAKE_CXX_FLAGS_${_cfg}}")
+            endforeach()
+
+            if(WIN32 AND CMAKE_GENERATOR MATCHES "^Ninja")
+                foreach(_lang IN ITEMS C CXX)
+                    if(CMAKE_${_lang}_COMPILER_ID STREQUAL "Clang" AND
+                       CMAKE_${_lang}_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC" AND
+                       CMAKE_DEPFILE_FLAGS_${_lang} MATCHES "(^| )-clang:-MD( |$)")
+                        # CMake 4.3+ passes -clang:-MD/-MF for clang-cl, which ccache does not
+                        # recognize (silently disabling depend_mode and breaking PCH caching).
+                        # Restore /showIncludes so both ccache and Ninja share the include list.
+                        # https://github.com/ccache/ccache/pull/1780 will fix this behaviour.
+                        set(CMAKE_DEPFILE_FLAGS_${_lang} "/showIncludes")
+                        set(CMAKE_${_lang}_DEPFILE_FORMAT msvc)
+                    endif()
+                endforeach()
+            endif()
+        endif()
+
+        if(CMAKE_CXX_COMPILER_LINKER_ID STREQUAL "LLD" OR CMAKE_LINKER MATCHES "lld-link")
+            set(FREECAD_USING_LLD_LINK TRUE)
+            if(CMAKE_C_COMPILER_ID MATCHES "Clang")
+                set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -gcodeview-ghash")
+            endif()
+            if(CMAKE_COMPILER_IS_CLANGXX)
+                set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -gcodeview-ghash")
+            endif()
+            foreach(_type EXE SHARED MODULE)
+                foreach(_cfg DEBUG RELWITHDEBINFO)
+                    string(REGEX REPLACE "/[dD][eE][bB][uU][gG](:([fF][uU][lL][lL]|[fF][aA][sS][tT][lL][iI][nN][kK]))?( |$)" "/DEBUG:GHASH\\3"
+                           CMAKE_${_type}_LINKER_FLAGS_${_cfg} "${CMAKE_${_type}_LINKER_FLAGS_${_cfg}}")
+                endforeach()
+            endforeach()
+            include(CheckLinkerFlag)
+            check_linker_flag(CXX "LINKER:/prefetch-inputs" FREECAD_LLD_HAS_PREFETCH_INPUTS)
+            if(FREECAD_LLD_HAS_PREFETCH_INPUTS)
+                foreach(_type EXE SHARED MODULE)
+                    set(CMAKE_${_type}_LINKER_FLAGS "${CMAKE_${_type}_LINKER_FLAGS} /prefetch-inputs")
+                endforeach()
+            endif()
+        endif()
     endif()
 
     set (COMPILE_DEFINITIONS ${COMPILE_DEFINITIONS} BOOST_NO_CXX98_FUNCTION_BASE)

@@ -641,6 +641,102 @@ class TestNativeIfc(TestArchBase.TestArchBase):
         ifc_psets.add_property(ifcfile, pset, "MyMessageToTheWorld", "Hello, World!")
         self.assertTrue(ifc_psets.has_psets(obj), "Psets failed")
 
+    def test_enumerated_properties_ifc4(self):
+        self.check_enumerated_properties("IFC4")
+
+    def test_enumerated_properties_ifc4x3(self):
+        self.check_enumerated_properties("IFC4X3")
+
+    def check_enumerated_properties(self, schema):
+        model = ifc_tools.api_run("project.create_file", version=schema)
+        project = ifc_tools.api_run("root.create_entity", model, ifc_class="IfcProject")
+        site = ifc_tools.api_run("root.create_entity", model, ifc_class="IfcSite")
+        wall = ifc_tools.api_run("root.create_entity", model, ifc_class="IfcWall")
+        ifc_tools.api_run(
+            "aggregate.assign_object", model, relating_object=project, products=[site]
+        )
+        ifc_tools.api_run(
+            "spatial.assign_container", model, relating_structure=site, products=[wall]
+        )
+        common = ifc_tools.api_run("pset.add_pset", model, product=wall, name="Pset_WallCommon")
+        ifc_tools.api_run(
+            "pset.edit_pset", model, pset=common, properties={"IsExternal": True, "Status": ["NEW"]}
+        )
+        custom = ifc_tools.api_run("pset.add_pset", model, product=wall, name="CustomProperties")
+        values = ["First::option", "Second (option)"]
+        custom.HasProperties = (
+            model.create_entity("IfcPropertySingleValue", Name="EmptyScalar"),
+            model.create_entity(
+                "IfcPropertySingleValue",
+                Name="Verified",
+                NominalValue=model.create_entity("IfcBoolean", True),
+            ),
+            model.create_entity(
+                "IfcPropertyEnumeratedValue",
+                Name="Choices",
+                EnumerationValues=[model.create_entity("IfcLabel", value) for value in values],
+            ),
+            model.create_entity("IfcPropertyEnumeratedValue", Name="UnsetChoices"),
+            model.create_entity(
+                "IfcPropertyListValue",
+                Name="Unshown",
+                ListValues=[model.create_entity("IfcLabel", "A")],
+            ),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            source = os.path.join(directory, "source.ifc")
+            target = os.path.join(directory, "target.ifc")
+            model.write(source)
+            obj_project = ifc_tools.create_document_object(
+                self.document, filename=source, strategy=2, shapemode=2, silent=True
+            )
+            obj = next(
+                obj for obj in self.document.Objects if getattr(obj, "IfcClass", "") == "IfcWall"
+            )
+            live_model = ifc_tools.get_ifcfile(obj)
+            state = live_model.to_string()
+
+            for _ in range(2):
+                ifc_psets.show_psets(obj)
+                self.assertEqual(obj.Status, ["NEW"])
+                self.assertEqual(obj.Choices, values)
+                self.assertEqual(obj.UnsetChoices, [])
+                self.assertNotIn("Unshown", obj.PropertiesList)
+                self.assertNotIn("EmptyScalar", obj.PropertiesList)
+                self.assertTrue(obj.Verified)
+                self.assertTrue(obj.IsExternal)
+                self.assertIn("ReadOnly", obj.getEditorMode("Status"))
+                self.assertEqual(live_model.to_string(), state)
+
+            self.assertFalse(ifc_psets.edit_pset(obj, "Status", ["EXISTING"], force=True))
+            ifc_psets.remove_property(obj, "Status")
+            self.assertEqual(live_model.to_string(), state)
+
+            obj.IsExternal = False
+            live_wall = live_model.by_guid(wall.GlobalId)
+            live_common = self._get_pset(live_wall, "Pset_WallCommon")
+            external = next(prop for prop in live_common.HasProperties if prop.Name == "IsExternal")
+            self.assertFalse(external.NominalValue.wrappedValue)
+            ifc_psets.remove_property(obj, "IsExternal")
+            ifc_psets.remove_property(obj, "Verified")
+            ifc_tools.save_ifc(obj_project, target)
+            saved = ifcopenshell.open(target)
+            saved_wall = saved.by_guid(wall.GlobalId)
+            saved_common = self._get_pset(saved_wall, "Pset_WallCommon")
+            (status,) = saved_common.HasProperties
+            self.assertEqual(status.Name, "Status")
+            self.assertEqual(status.is_a(), "IfcPropertyEnumeratedValue")
+            self.assertEqual([value.wrappedValue for value in status.EnumerationValues], ["NEW"])
+            expected_status = next(prop for prop in common.HasProperties if prop.Name == "Status")
+            self.assertEqual(
+                str(status.EnumerationReference), str(expected_status.EnumerationReference)
+            )
+            saved_custom = self._get_pset(saved_wall, "CustomProperties")
+            self.assertEqual(
+                [str(prop) for prop in saved_custom.HasProperties],
+                [str(prop) for prop in custom.HasProperties if prop.Name != "Verified"],
+            )
+
 
 IFCFILECONTENT = (
     """ISO-10303-21;

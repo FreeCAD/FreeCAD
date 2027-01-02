@@ -925,6 +925,26 @@ class TestCAMSanity(PathTestBase):
             self.assertIsInstance(all_squawks, list)
             self.assertIsInstance(critical_squawks, list)
 
+    def test323_path_as_postprocessor_name(self):
+        """A machine whose postprocessor name is a path adds a warning and keeps the others."""
+        mock_job = MagicMock()
+        mock_job.Machine = "path_machine"
+        mock_job.Tools.Group = []
+        mock_job.Operations.Group = []
+        mock_job.LastPostProcessOutput = ""
+        mock_job.PostProcessorOutputFile = ""
+
+        mock_machine = MagicMock()
+        mock_machine.postprocessor_file_name = "posts/mill"
+        other = {"squawkType": "WARNING", "Note": "other warning"}
+        with patch(
+            "Machine.models.machine.MachineFactory.get_machine", return_value=mock_machine
+        ), patch.object(Sanity.CAMSanity, "_validate_job_structure", return_value=[other]):
+            _, critical = Sanity.CAMSanity.validate_job(mock_job)
+
+        self.assertIn(other, critical)
+        self.assertIn("posts/mill", critical[-1]["Note"])
+
     def test322_postprocessor_sanity_checks_no_machine(self):
         """Postprocessor sanity checks: job without machine.
 

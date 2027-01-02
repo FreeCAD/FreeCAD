@@ -125,7 +125,8 @@ public:
     struct BaseType
     {
         Type _value, _default;
-        explicit BaseType(const Type& d)
+        template<typename T>
+        explicit BaseType(const T& d)
             : _value(d)
             , _default(d)
         {}

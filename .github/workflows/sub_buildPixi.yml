@@ -61,7 +61,12 @@ permissions:
 
 jobs:
   build_with_pixi:
-    runs-on: ${{ inputs.skipBuild && 'ubuntu-latest' || matrix.os }}
+    # Required status checks are named after matrix.os, so it keeps the GitHub runner names and the
+    # Incredibuild equivalent is selected here. macOS builds always use GitHub runners.
+    runs-on: >-
+      ${{ github.repository_owner == 'FreeCAD' && (inputs.skipBuild || matrix.os != 'macos-latest')
+      && format('incredibuild-{0}', inputs.skipBuild && 'ubuntu-latest' || matrix.os)
+      || (inputs.skipBuild && 'ubuntu-latest' || matrix.os) }}
     permissions:
       actions: read
       contents: read
@@ -121,7 +126,7 @@ jobs:
 
     - name: Harden the runner (Audit all outbound calls)
       if: "!inputs.skipBuild"
-      uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+      uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
       with:
         egress-policy: audit
 
@@ -166,9 +171,9 @@ jobs:
         echo "reportFile=${{ env.reportfilename }}" >> $GITHUB_OUTPUT
 
     - if: "!inputs.skipBuild"
-      uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
+      uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
       with:
-        pixi-version: v0.82.1
+        pixi-version: v0.87.0
         cache: false
         locked: true
 

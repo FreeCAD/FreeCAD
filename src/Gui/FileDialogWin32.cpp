@@ -134,7 +134,7 @@ static QStringList legacyNativeFileDialog(
     const QString& startPath,
     const FileDialog::FilterList& filters,
     qsizetype& selectedFilterIndex,
-    FileDialog::Options options
+    [[maybe_unused]] FileDialog::Options options
 )
 {
     OPENFILENAMEW ofn;

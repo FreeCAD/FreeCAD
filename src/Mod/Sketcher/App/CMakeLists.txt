@@ -1,11 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileNotice: Part of the FreeCAD project.
 
-include_directories(
-    SYSTEM
-    ${nlohmann_json_INCLUDE_DIRS}
-)
-
 add_library(Sketcher SHARED)
 
 # Uncomment this code if you want to try Eigen's multithread
@@ -161,7 +156,7 @@ SET(Sketcher_PCH_SRCS
 )
 
 target_sources(Sketcher PRIVATE ${Sketcher_SRCS})
-target_link_libraries(Sketcher ${Sketcher_LIBS})
+target_link_libraries(Sketcher PUBLIC ${Sketcher_LIBS} PRIVATE nlohmann_json::nlohmann_json)
 
 if (MSVC)
     target_compile_options(Sketcher PRIVATE /wd4251)

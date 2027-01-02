@@ -50,7 +50,7 @@ PROPERTY_SOURCE(PartDesign::FeatureAddSub, PartDesign::FeatureRefine)
 FeatureAddSub::FeatureAddSub()
 {
     ADD_PROPERTY(AddSubShape, (TopoDS_Shape()));
-    ADD_PROPERTY_TYPE(Operation, (false), "Part Design", App::Prop_None, "Boolean operation to compute");
+    ADD_PROPERTY_TYPE(Operation, (0L), "Part Design", App::Prop_None, "Boolean operation to compute");
     Operation.setEnums({"Union", "Subtraction", "Common"});
 }
 

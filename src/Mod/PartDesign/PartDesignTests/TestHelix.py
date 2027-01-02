@@ -197,6 +197,52 @@ class TestHelix(unittest.TestCase):
         self.assertAlmostEqual(min(radii), innerRadius, places=3)
         self.assertAlmostEqual(max(radii), outerRadius, places=3)
 
+    def testTwoSidedStartOffset(self):
+        """Rotate both partial turns about the directed axis without changing their heights."""
+        helix = self.createOffsetSquareHelix("OffsetBody")
+        helix.SideType = "Two sides"
+        helix.Mode = "pitch-turns-angle"
+        helix.Turns = 0.25
+        helix.Turns2 = 0.125
+        self.assertEqual(helix.StartType, "Profile plane")
+        for reverse, angle in ((False, 90), (True, -90)):
+            with self.subTest(reverse=reverse):
+                helix.Reversed = reverse
+                self.Doc.recompute()
+                original = helix.Shape
+                expected = original.rotated(helix.Base, helix.Axis, angle)
+
+                helix.StartType = "Offset"
+                helix.StartOffset = 90
+                self.Doc.recompute()
+                self.assertSingleValidSolid(helix)
+                self.assertBoundBoxesAlmostEqual(helix.Shape.BoundBox, expected.BoundBox)
+
+                helix.StartType = "Profile plane"
+                self.Doc.recompute()
+                self.assertBoundBoxesAlmostEqual(helix.Shape.BoundBox, original.BoundBox)
+
+    def testAngularStartReference(self):
+        """The start follows a rotating plane plus a signed angular offset."""
+        helix = self.createOffsetSquareHelix("ReferenceBody")
+        helix.Height = 0.5
+        self.Doc.recompute()
+        original = helix.Shape
+        body = helix.getParentGeoFeatureGroup()
+        reference = body.newObject("PartDesign::Plane", "StartReference")
+        helix.StartType = "Reference"
+        helix.StartReference = (reference, [""])
+        helix.StartOffset = -15
+        # The YZ plane is 90 degrees ahead of the profile about the Z axis.
+        yz = Base.Rotation(Base.Vector(0, 1, 0), 90)
+        for rotation in (0, 30):
+            with self.subTest(rotation=rotation):
+                reference.Placement.Rotation = Base.Rotation(helix.Axis, rotation) * yz
+                self.Doc.recompute()
+                self.assertSingleValidSolid(helix)
+                expected = original.rotated(helix.Base, helix.Axis, 90 + rotation - 15)
+                self.assertBoundBoxesAlmostEqual(helix.Shape.BoundBox, expected.BoundBox)
+
     def testTwoSidedAngle(self):
         """Taper a two-sided helix as one continuous cone through the profile.
 

@@ -39,6 +39,7 @@ from PySide.QtGui import QApplication
 from PartDesignTests.TestMaterial import TestMaterial
 from PartDesignTests.TestActiveObject import TestActiveObject
 from PartDesignTests.TestSuppressed import TestSuppressedStrikethrough
+from PartDesignTests.TestTaskDialogAccept import TestTaskDialogAccept
 
 
 # timer runs this class in order to access modal dialog
@@ -485,12 +486,151 @@ class TestSubShapeBinder(unittest.TestCase):
         self.assertEqual(packed_color, color)
 
 
+class TestHoleTaskPanel(unittest.TestCase):
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("PartDesignTestHoleTaskPanel")
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        box.Length = box.Width = box.Height = 20
+        sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        sketch.Placement.Base = App.Vector(10, 10, 20)
+        sketch.addGeometry(Part.Circle(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 3), False)
+        self.Hole = body.newObject("PartDesign::Hole", "Hole")
+        self.Hole.Profile = sketch
+        self.Hole.ThreadType = "ISOMetricProfile"
+        self.Hole.ThreadSize = "M6x1.0"
+        self.Hole.Threaded = True
+        self.Doc.recompute()
+
+    def tearDown(self):
+        Gui.Control.closeDialog()
+        FreeCAD.closeDocument(self.Doc.Name)
+
+    def testCustomDrillDiameter(self):
+        Gui.getDocument(self.Doc.Name).setEdit(self.Hole.Name)
+        window = Gui.getMainWindow()
+        checkBox = window.findChild(QtGui.QCheckBox, "UseCustomDrillDiameter")
+        spinBox = window.findChild(QtGui.QAbstractSpinBox, "CustomDrillDiameter")
+
+        self.assertFalse(spinBox.isEnabled())
+        self.assertAlmostEqual(spinBox.property("rawValue"), 5.0)
+        self.Hole.ThreadSize = "M8x1.25"
+        self.assertAlmostEqual(spinBox.property("rawValue"), 6.8)
+        self.Hole.ThreadSize = "M6x1.0"
+
+        checkBox.setChecked(True)
+        self.assertTrue(spinBox.isEnabled())
+        spinBox.setProperty("rawValue", 5.3)
+        self.assertAlmostEqual(self.Hole.CustomDrillDiameter.Value, 5.3)
+        self.assertLess(spinBox.property("maximum"), 6.0)
+        spinBox.setProperty("rawValue", 7.5)
+        self.assertLess(self.Hole.CustomDrillDiameter.Value, 6.0)
+        spinBox.setProperty("rawValue", 5.3)
+
+        checkBox.setChecked(False)
+        self.assertAlmostEqual(spinBox.property("rawValue"), 5.0)
+        checkBox.setChecked(True)
+        self.assertAlmostEqual(spinBox.property("rawValue"), 5.3)
+
+    def testOkKeepsLowestDrillDiameter(self):
+        self.Hole.ThreadSize = "M8x1.25"
+        self.Hole.UseCustomDrillDiameter = True
+        Gui.getDocument(self.Doc.Name).setEdit(self.Hole.Name)
+        window = Gui.getMainWindow()
+        window.findChild(QtGui.QAbstractSpinBox, "CustomDrillDiameter").stepBy(-100)
+        lowest = self.Hole.CustomDrillDiameter.Value
+        self.assertLess(lowest, 6.2)
+        window.findChild(QtGui.QDialogButtonBox).button(QtGui.QDialogButtonBox.Ok).click()
+        self.assertAlmostEqual(self.Hole.CustomDrillDiameter.Value, lowest)
+
+
 class TestDatumPlane(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignTestDatumPlane")
 
     def tearDown(self):
         FreeCAD.closeDocument(self.Doc.Name)
+
+    datumTypes = ("Plane", "Line", "Point", "CoordinateSystem")
+
+    def copyDatumFromOtherBody(self, datumType, option, subElement=""):
+        other = self.Doc.addObject("PartDesign::Body", "Other")
+        source = other.newObject("PartDesign::" + datumType, "Source")
+        source.Placement = App.Placement(App.Vector(1, 2, 3), App.Rotation(10, 20, 30))
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        datum = body.newObject("PartDesign::CoordinateSystem", "Datum")
+        datum.AttachmentSupport = [(source, subElement)]
+        datum.MapMode = "ObjectXY"
+        self.Doc.recompute()
+
+        def choose():
+            dialog = QApplication.activeModalWidget()
+            if dialog is not None:
+                button = dialog.findChild(QtGui.QRadioButton, option)
+                if button is not None:
+                    button.setChecked(True)
+                QtCore.QTimer.singleShot(0, dialog, QtCore.SLOT("accept()"))
+
+        Gui.getDocument(self.Doc.Name).setEdit(datum.Name)
+        QtCore.QTimer.singleShot(500, choose)
+        Gui.Control.activeTaskDialog().accept()
+        self.Doc.recompute()
+
+        copy = datum.AttachmentSupport[0][0]
+        self.assertEqual(copy.TypeId, source.TypeId)
+        self.assertIn(copy, body.Group)
+        self.assertTrue(copy.isValid())
+        self.assertTrue(copy.Placement.isSame(source.Placement, 1e-7))
+        self.assertTrue(datum.Placement.isSame(source.Placement, 1e-7))
+        return source, copy
+
+    def testCopyDatumFromOtherBodyIndependent(self):
+        for datumType in self.datumTypes:
+            with self.subTest(datumType):
+                _, copy = self.copyDatumFromOtherBody(datumType, "radioIndependent")
+                self.assertEqual(copy.AttachmentSupport, [])
+
+    def testCopyDatumFromOtherBodyDependent(self):
+        for datumType in self.datumTypes:
+            with self.subTest(datumType):
+                source, copy = self.copyDatumFromOtherBody(datumType, "radioDependent")
+                self.assertEqual(copy.AttachmentSupport[0][0], source)
+                source.Placement = App.Placement(App.Vector(7, 8, 9), App.Rotation(5, 6, 7))
+                self.Doc.recompute()
+                self.assertTrue(copy.Placement.isSame(source.Placement, 1e-7))
+
+    def testCopyDatumFromOtherBodySubElement(self):
+        for datumType, subElement in (
+            ("Plane", "Face1"),
+            ("Line", "Edge1"),
+            ("Point", "Vertex1"),
+            ("CoordinateSystem", "X"),
+        ):
+            for option in ("radioIndependent", "radioDependent"):
+                with self.subTest(datumType, option=option):
+                    self.copyDatumFromOtherBody(datumType, option, subElement)
+
+    def testCopyDatumFromOtherBodyReopen(self):
+        pairs = []
+        for datumType in self.datumTypes:
+            for option in ("radioIndependent", "radioDependent"):
+                source, copy = self.copyDatumFromOtherBody(datumType, option)
+                pairs.append((source.Name, copy.Name))
+
+        with tempfile.TemporaryDirectory() as tempDir:
+            fileName = os.path.join(tempDir, "DatumCopy.FCStd")
+            self.Doc.saveAs(fileName)
+            FreeCAD.closeDocument(self.Doc.Name)
+            self.Doc = FreeCAD.openDocument(fileName)
+
+        for sourceName, copyName in pairs:
+            with self.subTest(copyName):
+                source = self.Doc.getObject(sourceName)
+                copy = self.Doc.getObject(copyName)
+                copy.touch()
+                self.Doc.recompute()
+                self.assertTrue(copy.isValid())
+                self.assertTrue(copy.Placement.isSame(source.Placement, 1e-7))
 
     def testDefaultColor(self):
         """

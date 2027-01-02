@@ -24,6 +24,7 @@
 #pragma once
 
 #include <cstddef>
+#include <functional>
 #include <list>
 #include <unordered_map>
 #include <unordered_set>
@@ -452,7 +453,8 @@ public:
     {
         Full,
         Box,
-        PassThrough
+        PassThrough,
+        Outline
     };
     SoSFEnum selectionStyle;
 
@@ -469,6 +471,16 @@ public:
         const SbBox3f& bbox,
         SbColor color,
         const SbMatrix* mat = 0
+    );
+
+    /// Outline what draw() draws, in color, by drawing it once to mark where it covers and
+    /// again in thick lines kept only outside that. Returns false, drawing nothing, when the
+    /// view has no stencil buffer to mark it in.
+    static bool renderOutline(
+        SoGLRenderAction* action,
+        SoNode* node,
+        const SbColor& color,
+        const std::function<void()>& draw
     );
 
     static void setupSelectionLineRendering(

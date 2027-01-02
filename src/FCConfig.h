@@ -128,12 +128,12 @@ typedef unsigned int        uint32_t;
 
 #ifndef HAVE_INT64_T
 #define HAVE_INT64_T
-typedef __int64             int64_t;
+typedef long long           int64_t;
 #endif
 
 #ifndef HAVE_UINT64_T
 #define HAVE_UINT64_T
-typedef unsigned __int64    uint64_t;
+typedef unsigned long long  uint64_t;
 #endif
 
 /* avoid to redefine the HAVE_* in Coin's inttypes.h file */

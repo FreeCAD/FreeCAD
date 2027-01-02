@@ -22,10 +22,13 @@
  *                                                                          *
  ***************************************************************************/
 
+#include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <iterator>
 #include <limits>
 #include <sstream>
+#include <vector>
 
 #ifndef _Standard_Version_HeaderFile
 # include <Standard_Version.hxx>
@@ -1129,14 +1132,9 @@ std::vector<TopoShape> TopoShape::getSubTopoShapes(TopAbs_ShapeEnum type, TopAbs
 
     auto res = _cache->getAncestry(type).getTopoShapes(*this);
     if (avoid != TopAbs_SHAPE && hasSubShape(avoid)) {
-        for (auto it = res.begin(); it != res.end();) {
-            if (_cache->findAncestor(_Shape, it->getShape(), avoid).IsNull()) {
-                ++it;
-            }
-            else {
-                it = res.erase(it);
-            }
-        }
+        std::erase_if(res, [this, avoid](const TopoShape& shape) {
+            return !_cache->findAncestor(_Shape, shape.getShape(), avoid).IsNull();
+        });
     }
     return res;
 }
@@ -2377,31 +2375,50 @@ TopoShape& TopoShape::makeElementCompound(
     return *this;
 }
 
+/**
+ * @brief Reduce a shape to the single wire or vertex used as a loft or sweep profile.
+ *
+ * @param[in] shape The candidate profile shape.
+ * @return The wire or vertex and its kind, or a null shape and @c ProfileKind::Unusable.
+ */
+static std::pair<TopoShape, ProfileKind> prepareProfile(TopoShape shape)
+{
+    if (shape.countSubShapes(TopAbs_FACE) == 1) {
+        shape = shape.getSubTopoShape(TopAbs_FACE, 1).splitWires();
+    }
+    else if (shape.countSubShapes(TopAbs_WIRE) == 0 && shape.countSubShapes(TopAbs_EDGE) > 0) {
+        shape = shape.makeElementWires();
+    }
+
+    if (shape.countSubShapes(TopAbs_WIRE) == 1) {
+        auto wire = shape.getSubTopoShape(TopAbs_WIRE, 1);
+        auto kind = BRep_Tool::IsClosed(wire.getShape()) ? ProfileKind::ClosedWire
+                                                         : ProfileKind::OpenWire;
+        return {wire, kind};
+    }
+    if (shape.countSubShapes(TopAbs_VERTEX) == 1) {
+        return {shape.getSubTopoShape(TopAbs_VERTEX, 1), ProfileKind::Vertex};
+    }
+    return {TopoShape {}, ProfileKind::Unusable};
+}
+
+ProfileKind classifyProfile(const TopoShape& shape)
+{
+    return prepareProfile(shape).second;
+}
+
 static std::vector<TopoShape> prepareProfiles(const std::vector<TopoShape>& shapes, size_t offset = 0)
 {
     std::vector<TopoShape> ret;
     for (size_t i = offset; i < shapes.size(); ++i) {
-        auto shape = shapes[i];
-        if (shape.isNull()) {
+        if (shapes[i].isNull()) {
             FC_THROWM(NullShapeException, "Null input shape");
         }
-        if (shape.countSubShapes(TopAbs_FACE) == 1) {
-            shape = shape.getSubTopoShape(TopAbs_FACE, 1).splitWires();
+        auto [profile, kind] = prepareProfile(shapes[i]);
+        if (kind == ProfileKind::Unusable) {
+            FC_THROWM(Base::CADKernelError, "Profile shape is not a single vertex, edge, wire nor face.");
         }
-        else if (shape.countSubShapes(TopAbs_WIRE) == 0 && shape.countSubShapes(TopAbs_EDGE) > 0) {
-            shape = shape.makeElementWires();
-        }
-
-        if (shape.countSubShapes(TopAbs_WIRE) == 1) {
-            ret.push_back(shape.getSubTopoShape(TopAbs_WIRE, 1));
-            continue;
-        }
-        else if (shape.countSubShapes(TopAbs_VERTEX) == 1) {
-            ret.push_back(shape.getSubTopoShape(TopAbs_VERTEX, 1));
-            continue;
-        }
-
-        FC_THROWM(Base::CADKernelError, "Profile shape is not a single vertex, edge, wire nor face.");
+        ret.push_back(profile);
     }
     if (ret.empty()) {
         FC_THROWM(Base::CADKernelError, "No profile");
@@ -3857,17 +3874,13 @@ TopoShape& TopoShape::makeElementFilledFace(
         bound = findBoundary(shapes);
         if (bound.isNull()) {
             // If no boundary is found, then try to build one.
+            const auto isEdge = [](const TopoShape& shape) {
+                return shape.shapeType(true) == TopAbs_EDGE;
+            };
             std::vector<TopoShape> edges;
-            for (auto it = shapes.begin(); it != shapes.end();) {
-                if (it->shapeType(true) == TopAbs_EDGE) {
-                    edges.push_back(*it);
-                    it = shapes.erase(it);
-                }
-                else {
-                    ++it;
-                }
-            }
-            if (edges.size()) {
+            std::ranges::copy_if(shapes, std::back_inserter(edges), isEdge);
+            if (!edges.empty()) {
+                std::erase_if(shapes, isEdge);
                 wires = TopoShape(0, Hasher)
                             .makeElementWires(edges, "", 0.0, ConnectionPolicy::mergeWithTolerance, &output)
                             .getSubTopoShapes(TopAbs_WIRE);

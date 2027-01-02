@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
+if(FREECAD_CXX_WARNING_FLAGS)
+    set(CMAKE_CXX_FLAGS "${FREECAD_CXX_WARNING_FLAGS} ${CMAKE_CXX_FLAGS}")
+endif()
+
 if(WIN32)
     add_definitions(-DCOIN_DLL)
 endif(WIN32)
