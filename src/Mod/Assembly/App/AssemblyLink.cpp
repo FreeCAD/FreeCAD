@@ -327,6 +327,13 @@ void AssemblyLink::updateParentJoints()
 
 void AssemblyLink::updateContents()
 {
+    // unod redo restores component so we dont restore them again , this prevents duplicate.
+    // fixes issue: #35375
+    auto* doc = getDocument();
+    if (doc->isPerformingTransaction()) {
+        return;
+    }
+
     synchronizeComponents();
 
     if (isRigid()) {

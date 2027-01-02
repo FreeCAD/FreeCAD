@@ -131,6 +131,32 @@ class TestCore(AssemblyTestBase):
         self.doc.recompute()
         self.assertIn(element, UtilsAssembly.getMovablePartsWithin(array))
 
+    def test_undo_redo_subassembly_insertion(self):
+        source = self.doc.addObject("Part::Box", "Source")
+        parent = self.doc.addObject("Assembly::AssemblyObject", "ParentAssembly")
+        instance = parent.newObject("Assembly::AssemblyLink", "Instance")
+        instance.LinkedObject = self.assembly
+        self.doc.recompute()
+        before = {obj.Name for obj in self.doc.Objects}
+
+        self.doc.openTransaction("Insert Component")
+        component = self.assembly.newObject("App::Link", "Component")
+        component.LinkedObject = source
+        self.doc.recompute()
+        self.doc.commitTransaction()
+        inserted = {obj.Name for obj in self.doc.Objects}
+
+        self.doc.undo()
+        self.assertEqual({obj.Name for obj in self.doc.Objects}, before)
+
+        self.doc.redo()
+        self.doc.recompute()
+        self.assertEqual({obj.Name for obj in self.doc.Objects}, inserted)
+        self.assertEqual(
+            [link.LinkedObject for link in instance.Group],
+            [self.doc.getObject("Component")],
+        )
+
     def test_assembly_link_synchronizes_element_suppression(self):
         source = self.doc.addObject("Part::Box", "ArraySource")
         array = self.assembly.newObject("App::Link", "Array")
