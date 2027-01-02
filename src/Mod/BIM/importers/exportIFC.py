@@ -471,15 +471,6 @@ def export(exportList, filename, colors=None, preferences=None):
     # print("clones table: ",clones)
     # print(objectslist)
 
-    # testing if more than one site selected (forbidden in IFC)
-    # TODO: Moult: This is not forbidden in IFC.
-
-    if len(Draft.getObjectsOfType(objectslist, "Site")) > 1:
-        FreeCAD.Console.PrintError(
-            "More than one site is selected, which is forbidden by IFC standards. Please export only one site by IFC file.\n"
-        )
-        return
-
     # products
 
     assemblyElementsTotal = []
@@ -1097,7 +1088,9 @@ def export(exportList, filename, colors=None, preferences=None):
     sites = []
     buildings = []
     floors = []
-    defaulthost = []
+    default_site = None
+    default_building = None
+    default_floor = None
 
     # buildingParts can be exported as any "normal" IFC type. In that case, gather their elements first
     # if ifc type is "Undefined" gather elements too
@@ -1124,23 +1117,26 @@ def export(exportList, filename, colors=None, preferences=None):
             hasattr(floor, "IfcType") and floor.IfcType == "Building Storey"
         ):
             f = products[floor.Name]
-            floors.append(f)
-            defaulthost = f
+            if default_floor is None:
+                default_floor = f
+            floors.append(floor.Name)
             treated.append(floor.Name)
 
-            # objs will include the floor itself, we avoid duplicate processing with the treated list.
             objs = Draft.get_group_contents(floor, walls=True, addgroups=True)
+            objs.remove(floor)
             objs = Arch.pruneIncluded(objs)
             buildingelements = []
             spaces = []
             for c in objs:
-                if c.Name not in treated and c.Name in products:
+                if c.Name not in products:
+                    continue
+                if c.Name not in treated:
                     prod = products[c.Name]
+                    treated.append(c.Name)
                     if prod.is_a() == "IfcSpace":
                         spaces.append(prod)
                     else:
                         buildingelements.append(prod)
-                    treated.append(c.Name)
             if buildingelements:
                 ifcfile.createIfcRelContainedInSpatialStructure(
                     ifcopenshell.guid.new(), history, "StoreyLink", "", buildingelements, f
@@ -1159,24 +1155,27 @@ def export(exportList, filename, colors=None, preferences=None):
             hasattr(building, "IfcType") and building.IfcType == "Building"
         ):
             b = products[building.Name]
-            buildings.append(b)
-            if not defaulthost and not preferences["ADD_DEFAULT_STOREY"]:
-                defaulthost = b
+            if default_building is None:
+                default_building = b
+            buildings.append(building.Name)
             treated.append(building.Name)
 
-            # objs will include the building itself, we avoid duplicate processing with the treated list.
             objs = Draft.get_group_contents(building, walls=True, addgroups=True)
+            objs.remove(building)
             objs = Arch.pruneIncluded(objs)
             children = []
             childfloors = []
             for c in objs:
-                if c.Name not in treated and c.Name in products:
-                    if Draft.getType(c) in ["Floor", "BuildingPart", "Space"]:
-                        childfloors.append(products[c.Name])
-                        treated.append(c.Name)
+                if c.Name not in products:
+                    continue
+                if c.Name in floors or c.Name not in treated:
+                    prod = products[c.Name]
+                    if c.Name in floors:
+                        floors.remove(c.Name)
+                        childfloors.append(prod)
                     else:
-                        children.append(products[c.Name])
                         treated.append(c.Name)
+                        children.append(prod)
             if children:
                 ifcfile.createIfcRelContainedInSpatialStructure(
                     ifcopenshell.guid.new(), history, "BuildingLink", "", children, b
@@ -1189,156 +1188,143 @@ def export(exportList, filename, colors=None, preferences=None):
     # sites
 
     for site in exportIFCHelper.getObjectsOfIfcType(objectslist, "Site"):
-        sites.append(products[site.Name])
+        s = products[site.Name]
+        if default_site is None:
+            default_site = s
+        sites.append(site.Name)
         treated.append(site.Name)
 
-        # objs will include the site itself, we avoid duplicate processing with the treated list.
         objs = Draft.get_group_contents(site, walls=True, addgroups=True)
+        objs.remove(site)
         objs = Arch.pruneIncluded(objs)
         children = []
         childbuildings = []
         for c in objs:
-            if c.Name not in treated and c.Name in products:
-                if Draft.getType(c) == "Building":
-                    childbuildings.append(products[c.Name])
+            if c.Name not in products:
+                continue
+            if c.Name in buildings or c.Name not in treated:
+                prod = products[c.Name]
+                if c.Name in buildings:
+                    buildings.remove(c.Name)
+                    childbuildings.append(prod)
+                else:
                     treated.append(c.Name)
+                    children.append(prod)
+        if children:
+            ifcfile.createIfcRelContainedInSpatialStructure(
+                ifcopenshell.guid.new(), history, "SiteLink", "", children, s
+            )
+        if childbuildings:
+            ifcfile.createIfcRelAggregates(
+                ifcopenshell.guid.new(), history, "SiteLink", "", s, childbuildings
+            )
 
     # add default site, building and storey as required
 
-    if not sites:
-        if preferences["ADD_DEFAULT_SITE"] and not existing_file:
+    sites = [products[name] for name in sites]
+    buildings = [products[name] for name in buildings]  # Buildings not yet assigned to sites.
+    floors = [products[name] for name in floors]  # Floors not yet assigned to buildings.
+
+    if not existing_file:
+        if default_site is None and preferences["ADD_DEFAULT_SITE"]:
             if preferences["DEBUG"]:
                 print("No site found. Adding default site")
-            sites = [
-                ifcfile.createIfcSite(
-                    ifcopenshell.guid.new(),
-                    history,
-                    "Default Site",
-                    "",
-                    None,
-                    None,
-                    None,
-                    None,
-                    "ELEMENT",
-                    None,
-                    None,
-                    None,
-                    None,
-                    None,
-                )
-            ]
+            default_site = ifcfile.createIfcSite(
+                ifcopenshell.guid.new(),
+                history,
+                "Default Site",
+                "",
+                None,
+                None,
+                None,
+                None,
+                "ELEMENT",
+                None,
+                None,
+                None,
+                None,
+                None,
+            )
+            sites = [default_site]
+        if default_building is None and (
+            preferences["ADD_DEFAULT_BUILDING"] or preferences["ADD_DEFAULT_STOREY"]
+        ):
+            if preferences["DEBUG"]:
+                print("No building found. Adding default building")
+            default_building = ifcfile.createIfcBuilding(
+                ifcopenshell.guid.new(),
+                history,
+                "Default Building",
+                "",
+                None,
+                None,
+                None,
+                None,
+                "ELEMENT",
+                None,
+                None,
+                None,
+            )
+            buildings = [default_building]
+        if default_floor is None and preferences["ADD_DEFAULT_STOREY"]:
+            if preferences["DEBUG"]:
+                print("No floor found. Adding default floor")
+            default_floor = ifcfile.createIfcBuildingStorey(
+                ifcopenshell.guid.new(),
+                history,
+                "Default Storey",
+                "",
+                None,
+                None,
+                None,
+                None,
+                "ELEMENT",
+                None,
+            )
+            floors = [default_floor]
+
     if sites:
         ifcfile.createIfcRelAggregates(
             ifcopenshell.guid.new(), history, "ProjectLink", "", project, sites
         )
-    if not buildings:
-        if preferences["ADD_DEFAULT_BUILDING"] and not existing_file:
-            if preferences["DEBUG"]:
-                print("No building found. Adding default building")
-            buildings = [
-                ifcfile.createIfcBuilding(
-                    ifcopenshell.guid.new(),
-                    history,
-                    "Default Building",
-                    "",
-                    None,
-                    None,
-                    None,
-                    None,
-                    "ELEMENT",
-                    None,
-                    None,
-                    None,
-                )
-            ]
     if buildings and (not sites):
         ifcfile.createIfcRelAggregates(
             ifcopenshell.guid.new(), history, "ProjectLink", "", project, buildings
         )
-    if floors and buildings:
+    if default_site is not None and buildings:
         ifcfile.createIfcRelAggregates(
-            ifcopenshell.guid.new(), history, "BuildingLink", "", buildings[0], floors
+            ifcopenshell.guid.new(), history, "SiteLink", "", default_site, buildings
         )
-    if sites and buildings:
+    if default_building is not None and floors:
         ifcfile.createIfcRelAggregates(
-            ifcopenshell.guid.new(), history, "SiteLink", "", sites[0], buildings
+            ifcopenshell.guid.new(), history, "BuildingLink", "", default_building, floors
         )
+
+    default_host = default_floor if default_floor is not None else default_building
 
     # treat objects that are not related to any site, building or storey
 
     untreated = []
     for k, v in products.items():
-        if not (k in treated):
-            if (not buildings) or (k != buildings[0].Name):
-                if not (
-                    Draft.getType(FreeCAD.ActiveDocument.getObject(k))
-                    in ["Site", "Building", "Floor", "BuildingPart"]
-                ):
+        if k not in treated:
+            if Draft.getType(FreeCAD.ActiveDocument.getObject(k)) not in [
+                "Site",
+                "Building",
+                "Floor",
+                "BuildingPart",
+            ]:
+                untreated.append(v)
+            elif Draft.getType(FreeCAD.ActiveDocument.getObject(k)) == "BuildingPart":
+                if FreeCAD.ActiveDocument.getObject(k).IfcType not in [
+                    "Building",
+                    "Building Storey",
+                    "Site",
+                    "Space",
+                ]:
+                    # if ifc type is "Undefined" the object is added to untreated
                     untreated.append(v)
-                elif Draft.getType(FreeCAD.ActiveDocument.getObject(k)) == "BuildingPart":
-                    if not (
-                        FreeCAD.ActiveDocument.getObject(k).IfcType
-                        in ["Building", "Building Storey", "Site", "Space"]
-                    ):
-                        # if ifc type is "Undefined" the object is added to untreated
-                        untreated.append(v)
     if untreated:
-        if not defaulthost:
-            if preferences["ADD_DEFAULT_STOREY"] and not existing_file:
-                if preferences["DEBUG"]:
-                    print("No floor found. Adding default floor")
-                defaulthost = ifcfile.createIfcBuildingStorey(
-                    ifcopenshell.guid.new(),
-                    history,
-                    "Default Storey",
-                    "",
-                    None,
-                    None,
-                    None,
-                    None,
-                    "ELEMENT",
-                    None,
-                )
-                # if preferences['ADD_DEFAULT_STOREY'] is on, we need a building
-                # to host it, regardless of preferences['ADD_DEFAULT_BUILDING']
-                if not buildings:
-                    if preferences["DEBUG"]:
-                        print("No building found. Adding default building")
-                    buildings = [
-                        ifcfile.createIfcBuilding(
-                            ifcopenshell.guid.new(),
-                            history,
-                            "Default Building",
-                            "",
-                            None,
-                            None,
-                            None,
-                            None,
-                            "ELEMENT",
-                            None,
-                            None,
-                            None,
-                        )
-                    ]
-                    if sites:
-                        ifcfile.createIfcRelAggregates(
-                            ifcopenshell.guid.new(), history, "SiteLink", "", sites[0], buildings
-                        )
-                    else:
-                        ifcfile.createIfcRelAggregates(
-                            ifcopenshell.guid.new(), history, "ProjectLink", "", project, buildings
-                        )
-                ifcfile.createIfcRelAggregates(
-                    ifcopenshell.guid.new(),
-                    history,
-                    "DefaultStoreyLink",
-                    "",
-                    buildings[0],
-                    [defaulthost],
-                )
-            elif buildings:
-                defaulthost = buildings[0]
-        if defaulthost:
+        if default_host is not None:
             spaces, buildingelements = [], []
             for entity in untreated:
                 if entity.is_a() == "IfcSpace":
@@ -1351,7 +1337,7 @@ def export(exportList, filename, colors=None, preferences=None):
                     history,
                     "UnassignedObjectsLink",
                     "",
-                    defaulthost,
+                    default_host,
                     spaces,
                 )
             if buildingelements:
@@ -1361,7 +1347,7 @@ def export(exportList, filename, colors=None, preferences=None):
                     "UnassignedObjectsLink",
                     "",
                     buildingelements,
-                    defaulthost,
+                    default_host,
                 )
         else:
             # no default host: aggregate unassigned objects directly under the IfcProject - WARNING: NON STANDARD
@@ -1501,105 +1487,9 @@ def export(exportList, filename, colors=None, preferences=None):
     if annos:
         remaining = [anno for anno in annos.values() if anno not in swallowed]
         if remaining:
-            if not defaulthost:
-                if preferences["ADD_DEFAULT_STOREY"]:
-                    if preferences["DEBUG"]:
-                        print("No floor found. Adding default floor")
-                    defaulthost = ifcfile.createIfcBuildingStorey(
-                        ifcopenshell.guid.new(),
-                        history,
-                        "Default Storey",
-                        "",
-                        None,
-                        None,
-                        None,
-                        None,
-                        "ELEMENT",
-                        None,
-                    )
-                    # if preferences['ADD_DEFAULT_STOREY'] is on, we need a
-                    # building to host it, regardless of
-                    # preferences['ADD_DEFAULT_BUILDING']
-                    if not buildings:
-                        buildings = [
-                            ifcfile.createIfcBuilding(
-                                ifcopenshell.guid.new(),
-                                history,
-                                "Default Building",
-                                "",
-                                None,
-                                None,
-                                None,
-                                None,
-                                "ELEMENT",
-                                None,
-                                None,
-                                None,
-                            )
-                        ]
-                        if sites:
-                            ifcfile.createIfcRelAggregates(
-                                ifcopenshell.guid.new(),
-                                history,
-                                "SiteLink",
-                                "",
-                                sites[0],
-                                buildings,
-                            )
-                        else:
-                            ifcfile.createIfcRelAggregates(
-                                ifcopenshell.guid.new(),
-                                history,
-                                "ProjectLink",
-                                "",
-                                project,
-                                buildings,
-                            )
-                    ifcfile.createIfcRelAggregates(
-                        ifcopenshell.guid.new(),
-                        history,
-                        "DefaultStoreyLink",
-                        "",
-                        buildings[0],
-                        [defaulthost],
-                    )
-                elif preferences["ADD_DEFAULT_BUILDING"]:
-                    if not buildings:
-                        defaulthost = ifcfile.createIfcBuilding(
-                            ifcopenshell.guid.new(),
-                            history,
-                            "Default Building",
-                            "",
-                            None,
-                            None,
-                            None,
-                            None,
-                            "ELEMENT",
-                            None,
-                            None,
-                            None,
-                        )
-                        if sites:
-                            ifcfile.createIfcRelAggregates(
-                                ifcopenshell.guid.new(),
-                                history,
-                                "SiteLink",
-                                "",
-                                sites[0],
-                                [defaulthost],
-                            )
-                        else:
-                            ifcfile.createIfcRelAggregates(
-                                ifcopenshell.guid.new(),
-                                history,
-                                "ProjectLink",
-                                "",
-                                project,
-                                [defaulthost],
-                            )
-            if defaulthost:
+            if default_host is not None:
                 ifcfile.createIfcRelContainedInSpatialStructure(
-                    ifcopenshell.guid.new(), history, "AnnotationsLink", "", remaining, defaulthost
+                    ifcopenshell.guid.new(), history, "AnnotationsLink", "", remaining, default_host
                 )
             else:
                 ifcfile.createIfcRelAggregates(
