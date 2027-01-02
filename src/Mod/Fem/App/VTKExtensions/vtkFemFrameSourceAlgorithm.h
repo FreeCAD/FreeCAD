@@ -51,6 +51,12 @@ protected:
 
     vtkSmartPointer<vtkDataObject> m_data;
 
+    int FillOutputPortInformation(int port, vtkInformation* info) override;
+    int RequestDataObject(
+        vtkInformation* reqInfo,
+        vtkInformationVector** inVector,
+        vtkInformationVector* outVector
+    ) override;
     int RequestInformation(
         vtkInformation* reqInfo,
         vtkInformationVector** inVector,
