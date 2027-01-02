@@ -219,6 +219,42 @@ class SpreadsheetAggregates(unittest.TestCase):
             )
         )
 
+    def test_error_message_reports_cause(self):
+        # The recompute error must name the failing cell and its actual error
+        # message, not just a generic "one or more cells failed" message (#35167).
+        self.sheet.set("A1", "4mm")
+        self.sheet.set("A2", "=A1 + 5")  # mm + unitless -> unit mismatch
+        self.doc.recompute()
+
+        status = self.sheet.getStatusString()
+        self.assertIn("A2", status)
+        self.assertIn("Unit mismatch", status)
+
+    def test_error_message_reports_every_failing_cell(self):
+        # With several failing cells the message must name each address next to
+        # its own cause, not just the first one (#35167).
+        self.sheet.set("A1", "4mm")
+        self.sheet.set("A2", "=A1 + 5")  # plus mismatch
+        self.sheet.set("B2", "=A1 - 5")  # minus mismatch
+        self.doc.recompute()
+
+        status = self.sheet.getStatusString()
+        self.assertIn("A2", status)
+        self.assertIn("plus operation", status)
+        self.assertIn("B2", status)
+        self.assertIn("minus operation", status)
+
+    def test_error_message_is_capped(self):
+        # Many failing cells must not flood the message; it is capped and the
+        # remainder is summarised as "(and N more)" (#35167).
+        self.sheet.set("A1", "4mm")
+        for row in range(1, 7):  # 6 failing cells in column C
+            self.sheet.set("C%d" % row, "=A1 + 5")
+        self.doc.recompute()
+
+        status = self.sheet.getStatusString()
+        self.assertIn("more)", status)
+
     def test_and(self):
         self.sheet.set("C20", "4")
         self.sheet.set("C21", "5")
