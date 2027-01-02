@@ -83,6 +83,7 @@
 #include <Base/FileInfo.h>
 #include <Base/GeometryPyCXX.h>
 #include <Base/CrashReporter/CrashFramePy.h>
+#include <Base/CrashReporter/CrashModulePy.h>
 #include <Base/CrashReporter/CrashReportPy.h>
 #include <Base/Interpreter.h>
 #include <Base/MatrixPy.h>
@@ -458,6 +459,7 @@ void Application::setupPythonTypes()
     Base::InterpreterSingleton::addType(&Base::AxisPy::Type, pAppModule, "Axis");
     Base::InterpreterSingleton::addType(&Base::CrashReportPy::Type, pAppModule, "CrashReport");
     Base::InterpreterSingleton::addType(&Base::CrashFramePy::Type, pAppModule, "CrashFrame");
+    Base::InterpreterSingleton::addType(&Base::CrashModulePy::Type, pAppModule, "CrashModule");
 
     // Note: Create an own module 'Base' which should provide the python
     // binding classes from the base module. At a later stage we should

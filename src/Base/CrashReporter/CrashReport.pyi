@@ -5,6 +5,7 @@ from PyObjectBase import PyObjectBase
 from typing import Final
 
 from CrashFrame import CrashFrame
+from CrashModule import CrashModule
 
 @export(
     PythonName="FreeCAD.CrashReport",
@@ -40,3 +41,9 @@ class CrashReport(PyObjectBase):
     freecad_version: Final[tuple[int, int, int, str]] = (0, 0, 0, "")
     symbolicated: Final[bool] = False
     stack_frames: Final[list[CrashFrame]] = []
+
+    modules: Final[list[CrashModule]] = []
+    """
+    The modules in the stack that could be identified. Empty if this is not the build of FreeCAD that
+    crashed. A module is left out if its file is missing, or has changed since the crash.
+    """

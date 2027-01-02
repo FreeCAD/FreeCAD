@@ -28,6 +28,7 @@
 #include "FaultCodes.h"
 
 #include "CrashReporter/CrashFramePy.h"
+#include "CrashReporter/CrashModulePy.h"
 
 #include "CrashReporter/CrashReportPy.h"
 #include "CrashReporter/CrashReportPy.cpp"  // NOLINT
@@ -166,6 +167,15 @@ Py::List CrashReportPy::getstack_frames() const
         frames.append(Py::asObject(new CrashFramePy(new ParsedFrame(frame))));
     }
     return frames;
+}
+
+Py::List CrashReportPy::getmodules() const
+{
+    Py::List modules;
+    for (const auto& module : getParsedCrashReportPtr()->modules) {
+        modules.append(Py::asObject(new CrashModulePy(new ParsedModule(module))));
+    }
+    return modules;
 }
 
 PyObject* CrashReportPy::getCustomAttributes(const char* /*attr*/) const

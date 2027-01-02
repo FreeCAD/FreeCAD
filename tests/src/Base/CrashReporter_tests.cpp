@@ -606,6 +606,19 @@ TEST_F(CrashReporterTests, FC_REAL_CAPTURE_TEST)  // NOLINT
         }
     }
 
+    // The crashing function is part of this executable, which was built before it crashed, so this
+    // module at least has to be identified.
+    if (!std::string(Base::FCVersionInfo::RepositoryHash()).empty()) {
+        const auto self = std::ranges::find_if(report.modules, [](const auto& module) {
+            return module.name.starts_with("Base_tests_run");
+        });
+        ASSERT_NE(self, report.modules.end());
+        EXPECT_TRUE(std::ranges::any_of(report.stackFrames, [&](const auto& frame) {
+            return frame.modulePath == self->name && frame.rawAddress >= self->loadAddress
+                && frame.rawAddress - self->loadAddress < self->size;
+        }));
+    }
+
     EXPECT_TRUE(isAddressCarryingFaultCode(report.code)) << "unexpected fault code: " << report.code;
     EXPECT_TRUE(report.faultAddress.has_value());
     EXPECT_FALSE(report.partialWrite);

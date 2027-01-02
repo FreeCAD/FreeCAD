@@ -140,6 +140,7 @@ generate_from_py(Unit)
 generate_from_py(Quantity)
 generate_from_py(Precision)
 generate_from_py(CrashReporter/CrashFrame)
+generate_from_py(CrashReporter/CrashModule)
 generate_from_py(CrashReporter/CrashReport)
 generate_module_from_py(
     FreeCAD.Qt
@@ -190,6 +191,7 @@ SET(FreeCADBase_Pyi_SRCS
     Unit.pyi
     Precision.pyi
     CrashReporter/CrashFrame.pyi
+    CrashReporter/CrashModule.pyi
     CrashReporter/CrashReport.pyi
     FreeCAD.Qt.module.pyi
     FreeCAD.Console.module.pyi
@@ -385,12 +387,15 @@ SET(FreeCADBase_HPP_SRCS
 
 SET (FreeCADBase_CrashReporter_SRCS
     CrashReporter/CrashFramePyImp.cpp
+    CrashReporter/CrashModulePyImp.cpp
     CrashReporter/CrashReportPyImp.cpp
     CrashReporter/FaultCodes.h
     CrashReporter/FaultCodes.cpp
     CrashReporter/Format.h
     CrashReporter/Manager.h
     CrashReporter/Manager.cpp
+    CrashReporter/ModuleFile.h
+    CrashReporter/ModuleFile.cpp
     CrashReporter/Reader.h
     CrashReporter/Reader.cpp
     CrashReporter/Writer.h

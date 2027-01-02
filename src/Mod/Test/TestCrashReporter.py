@@ -29,7 +29,7 @@ class TestCrashReporter(unittest.TestCase):
         """There is intentionally no way for Python to create a CrashReport (which would almost
         certainly be pure trash), so make sure someone doesn't accidentally flip the switch to
         make a constructor for these types."""
-        for dont_make_one_of_these in [App.CrashReport, App.CrashFrame]:
+        for dont_make_one_of_these in [App.CrashReport, App.CrashFrame, App.CrashModule]:
             # With Constructor=False, FreeCAD raises a RuntimeError, not a TypeError, here
             with self.assertRaises(RuntimeError):
                 _ = dont_make_one_of_these()
@@ -56,6 +56,7 @@ class TestCrashReporter(unittest.TestCase):
             "freecad_version",
             "symbolicated",
             "stack_frames",
+            "modules",
         )
 
         self.assertEqual(
@@ -93,6 +94,29 @@ class TestCrashReporter(unittest.TestCase):
             with self.subTest(attribute=attr):
                 self.assertIsInstance(
                     inspect.getattr_static(App.CrashFrame, attr),
+                    types.GetSetDescriptorType,
+                )
+
+    def testCrashModuleAPICheck(self):
+        """Same reasoning as testCrashReportAPICheck, above"""
+        crash_module_attributes = (
+            "name",
+            "load_address",
+            "size",
+            "debug_id",
+            "code_id",
+        )
+
+        self.assertEqual(
+            set(crash_module_attributes),
+            {n for n in dir(App.CrashModule) if not n.startswith("_")},
+        )
+
+        # We can also make sure it's really a binding, and not something else
+        for attr in crash_module_attributes:
+            with self.subTest(attribute=attr):
+                self.assertIsInstance(
+                    inspect.getattr_static(App.CrashModule, attr),
                     types.GetSetDescriptorType,
                 )
 
