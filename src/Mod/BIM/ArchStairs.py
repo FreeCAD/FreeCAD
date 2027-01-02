@@ -1642,7 +1642,7 @@ class _Stairs(ArchComponent.Component):
                 evec = DraftVecUtils.scaleTo(vWidth, obj.StringerWidth.Value)
                 # no stringerOverlap parameter yet
                 if obj.StringerOverlap:
-                    vStringerOverlap = Vector(0,0,obj.StringerOverlap)
+                    vStringerOverlap = Vector(0, 0, obj.StringerOverlap)
                     pol.translate(vStringerOverlap)
                 if obj.Structure == "One stringer":
                     if obj.StructureOffset.Value:
@@ -1700,7 +1700,7 @@ class _Stairs(ArchComponent.Component):
         structureOffset=None,
         stringerWidth=None,
         stringerOverlap=None,
-        flightSegment = None,
+        flightSegment=None,
     ):
 
         # TODO : To support custom input of tread, riser, structure, stringer etc.
@@ -2040,7 +2040,7 @@ class _Stairs(ArchComponent.Component):
                 # stringer does not change even there is StringerOverlap.  In
                 # addition, the shape does not change when the overlap is not
                 # large enough that its top is above the next landing's level.
-                if overlapDiff > 0 or flightSegment == 'first':
+                if overlapDiff > 0 or flightSegment == "first":
                     lProfile.append(p1)
                     lProfile.append(p1.add(Vector(0, 0, -strOverlapMax)))
                 else:
@@ -2063,7 +2063,7 @@ class _Stairs(ArchComponent.Component):
                         lProfile.append(p1a)
                         lProfile.append(p1b)
                 h3 = lProfile[-1].z - vBase.z
-                if flightSegment == 'last':
+                if flightSegment == "last":
                     h3 = h3 - stringerOverlap
                 l3 = (h3 / vHeight.Length) * vLength.Length
                 v3 = DraftVecUtils.scaleTo(vLength, -l3)
@@ -2321,7 +2321,7 @@ class _Stairs(ArchComponent.Component):
                     align=align,
                     vLength=vLength,
                     vHeight=vHeight,
-                    flightSegment='last',
+                    flightSegment="last",
                 )
 
             self.makeStraightLanding(
@@ -2341,7 +2341,7 @@ class _Stairs(ArchComponent.Component):
                 align=align,
                 vLength=vLength,
                 vHeight=vHeight,
-                flightSegment='first',
+                flightSegment="first",
             )
             # Remark: work without h=h, review
 
