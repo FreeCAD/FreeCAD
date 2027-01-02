@@ -329,7 +329,7 @@ class _Geometry(object):
             zStart = model.Shape.BoundBox.ZMax
             Path.Log.error("Base object not set")
         finalDepth = obj.FinalDepth.Value
-        stepDown = abs(obj.StepDown.Value)
+        stepDown = PathUtils.evalStepDown(zStart, finalDepth, obj.StepDown.Value, obj.StepDownMode)
 
         return cls.FromTool(obj.ToolController.Tool, zStart, finalDepth, stepDown)
 

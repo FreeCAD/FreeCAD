@@ -256,6 +256,12 @@ class ObjectOp(PathOp.ObjectOp):
             holes.append({"x": pos.x, "y": pos.y, "d": 0})
 
         if holes:
+            if Path.Geom.isRoughly(obj.StartDepth.Value, obj.FinalDepth.Value):
+                Path.Log.error(
+                    translate("CAM", "%s: Start depth is the same as final depth") % obj.Label
+                )
+                raise PathOp.DepthsException
+
             if obj.SortingMode == "Automatic":
                 # Use the c++ implementation of the TSP sorting algorithm for better performance
                 start = self.startPoint(obj)

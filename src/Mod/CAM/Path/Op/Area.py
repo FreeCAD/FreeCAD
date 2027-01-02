@@ -480,6 +480,9 @@ class ObjectOp(PathOp.ObjectOp):
             step_down=obj.StepDown.Value,
             z_finish_step=obj.FinishDepth.Value,
             final_depth=obj.FinalDepth.Value,
+            user_depths=None,
+            equalstep=obj.StepDownMode == "Multi pass with equal steps",
+            single_pass=obj.StepDownMode == "Single pass",
         )
 
         shapes = self.areaOpShapes(obj)

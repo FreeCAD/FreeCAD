@@ -393,6 +393,14 @@ class ObjectOp:
                 "Depth",
                 QT_TRANSLATE_NOOP("App::Property", "Incremental Step Down of Tool"),
             )
+            obj.addProperty(
+                "App::PropertyEnumeration",
+                "StepDownMode",
+                "Depth",
+                QT_TRANSLATE_NOOP("App::Property", "The way to split work depth"),
+            )
+            obj.StepDownMode = ("Multi pass", "Multi pass with equal steps", "Single pass")
+            obj.StepDownMode = "Multi pass"
 
         if FeatureFinishDepth & features:
             obj.addProperty(
@@ -698,7 +706,22 @@ class ObjectOp:
                 "Depth",
                 QT_TRANSLATE_NOOP("App::Property", "Incremental Step Down of Tool"),
             )
-            obj.StepDown = 0
+        if FeatureStepDown & features and not hasattr(obj, "StepDownMode"):
+            obj.addProperty(
+                "App::PropertyEnumeration",
+                "StepDownMode",
+                "Depth",
+                QT_TRANSLATE_NOOP("App::Property", "The way to split work depth"),
+            )
+            obj.StepDownMode = ("Multi pass", "Multi pass with equal steps", "Single pass")
+            obj.StepDownMode = "Multi pass"
+            if not Path.Geom.isStrictlyGreater(obj.StepDown.Value, 0):
+                obj.StepDownMode = "Single pass"
+                if job := self.getJob(obj):
+                    self.applyExpression(obj, "StepDown", job.SetupSheet.StepDownExpression)
+            if hasattr(obj, "LayerMode"):  # migration for PlanarSurface, Surface and Waterline
+                obj.StepDownMode = "Single pass" if obj.LayerMode == "Single-pass" else "Multi pass"
+                obj.removeProperty("LayerMode")
 
         if FeatureLinking & features and not hasattr(obj, "CollisionAvoidanceStrategy"):
             self.addLinking(obj)
@@ -1223,6 +1246,11 @@ class ObjectOp:
         ):
             Path.Log.error(
                 translate("CAM_Operation", "%s: Finish depth is greater than step down") % obj.Label
+            )
+            isValid = False
+        if FeatureStepDown & features and not Path.Geom.isStrictlyGreater(obj.StepDown.Value, 0):
+            Path.Log.error(
+                translate("CAM_Operation", "%s: Step down is zero or negative") % obj.Label
             )
             isValid = False
         return isValid
