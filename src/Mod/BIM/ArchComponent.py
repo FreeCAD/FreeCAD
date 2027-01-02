@@ -43,6 +43,7 @@ import math
 import FreeCAD
 import ArchCommands
 import ArchIFC
+import BimIfcPsetData
 import Draft
 
 from draftutils import params
@@ -2516,6 +2517,9 @@ class ComponentTaskPanel:
                 reader = csv.reader(csvfile, delimiter=";")
                 for row in reader:
                     self.psetdefs[row[0]] = row[1:]
+        self.psetenums = BimIfcPsetData.readPsetEnumerations(
+            BimIfcPsetData.getPsetEnumerationsPath()
+        )
         self.psetkeys = [
             "".join(map(lambda x: x if x.islower() else " " + x, t[5:]))[1:]
             for t in self.psetdefs.keys()
@@ -2964,6 +2968,27 @@ class ComponentOptionsTaskPanel(ComponentTaskPanel):
 
 if FreeCAD.GuiUp:
 
+    class EnumerationComboBox(QtGui.QComboBox):
+        """A combo box offering the allowed values of an enumerated property.
+
+        The first entry is empty so that a value can be cleared, and the mouse wheel
+        is ignored so that scrolling the property tree cannot change the value."""
+
+        def __init__(self, parent=None, values=()):
+            super().__init__(parent)
+            self.addItems([""] + list(values))
+            self.setObjectName("editor_enumeration")
+
+        def wheelEvent(self, event):
+            event.ignore()
+
+        def setValue(self, value):
+            "selects a value, adding it if it comes from an existing file"
+            value = value or ""
+            if self.findText(value) < 0:
+                self.addItem(value)
+            self.setCurrentIndex(self.findText(value))
+
     class IfcEditorDelegate(QtGui.QStyledItemDelegate):
         """This class manages the editing of the individual table cells in the IFC editor.
 
@@ -3014,6 +3039,9 @@ if FreeCAD.GuiUp:
                 editor = QtGui.QComboBox(parent)
             else:  # property value
                 ptype = index.sibling(index.row(), 1).data()
+                values = self.enumValues(index) if ptype in ("IfcLabel", "Label") else None
+                if values:
+                    return EnumerationComboBox(parent, values)
                 if "Integer" in ptype:
                     editor = QtGui.QSpinBox(parent)
                 elif "Real" in ptype:
@@ -3030,6 +3058,13 @@ if FreeCAD.GuiUp:
                 editor.setObjectName("editor_" + ptype)
             return editor
 
+        def enumValues(self, index):
+            "returns the allowed values if the property of this row is an enumeration"
+
+            pset = index.parent().data()
+            pname = index.sibling(index.row(), 0).data()
+            return getattr(self.dialog, "psetenums", {}).get((pset, pname))
+
         def setEditorData(self, editor, index):
             """Give data to the edit widget.
 
@@ -3045,7 +3080,9 @@ if FreeCAD.GuiUp:
                 The index object of the table, of the IFC editor
             """
 
-            if index.column() == 0:
+            if editor.objectName() == "editor_enumeration":
+                editor.setValue(index.data())
+            elif index.column() == 0:
                 editor.setText(index.data())
             elif index.column() == 1:
                 editor.addItems(self.plabels)
@@ -3097,7 +3134,11 @@ if FreeCAD.GuiUp:
                     data = self.plabels[idx]
                     model.setData(index, data)
             else:
-                if ("Integer" in editor.objectName()) or ("Real" in editor.objectName()):
+                if editor.objectName() == "editor_enumeration":
+                    if editor.currentText() == (index.data() or ""):
+                        return
+                    model.setData(index, editor.currentText())
+                elif ("Integer" in editor.objectName()) or ("Real" in editor.objectName()):
                     model.setData(index, str(editor.value()))
                 elif ("Boolean" in editor.objectName()) or ("Logical" in editor.objectName()):
                     model.setData(index, editor.currentText())

@@ -50,3 +50,8 @@ from bimtests.TestArchReport import TestArchReport
 from bimtests.TestArchCovering import TestArchCovering
 from bimtests.TestIfcExportImport2D import TestIfcExportImport2D
 from bimtests.TestArchIfc import TestArchIfc
+from bimtests import TestBimPsetEnumerations as _psetEnumerationTests
+
+# Expose both test cases to the FreeCAD test runner.
+TestBimPsetEnumerations = _psetEnumerationTests.TestBimPsetEnumerations
+TestBimPsetEnumerationsIfc = _psetEnumerationTests.TestBimPsetEnumerationsIfc

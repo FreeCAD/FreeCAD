@@ -692,6 +692,11 @@ def getIfcProperties(ifcfile, pid, psets, d):
                             pvalue += e.NominalValue.Unit
                     d[pname + ";;" + psetname] = ptype + ";;" + pvalue
                 # print("adding property: ",pname,ptype,pvalue," pset ",psetname)
+            elif e.is_a("IfcPropertyEnumeratedValue"):
+                # only a single selected value can be edited as an IfcLabel
+                values = [v for v in (e.EnumerationValues or []) if v.is_a("IfcLabel")]
+                if len(values) == 1 and len(e.EnumerationValues) == 1:
+                    d[pname + ";;" + psetname] = "IfcLabel;;" + values[0].wrappedValue
     return d
 
 

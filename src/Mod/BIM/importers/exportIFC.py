@@ -788,7 +788,13 @@ def export(exportList, filename, colors=None, preferences=None):
                             if preferences["DEBUG"]:
                                 print("      property ", pname, " ignored because no value found.")
                             continue
-                        p = ifcbin.createIfcPropertySingleValue(str(pname), str(ptype), pvalue)
+                        enumeration = ifcbin.getEnumeration(pset, pname, ptype, pvalue)
+                        if enumeration:
+                            p = ifcbin.createIfcPropertyEnumeratedValue(
+                                str(pname), enumeration[0], enumeration[1], pvalue
+                            )
+                        else:
+                            p = ifcbin.createIfcPropertySingleValue(str(pname), str(ptype), pvalue)
                         psets.setdefault(pset, []).append(p)
                     for pname, props in psets.items():
                         pset = ifcfile.createIfcPropertySet(

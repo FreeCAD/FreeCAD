@@ -26,6 +26,7 @@ import sys
 
 import FreeCAD
 import FreeCADGui
+import BimIfcPsetData
 
 QT_TRANSLATE_NOOP = FreeCAD.Qt.QT_TRANSLATE_NOOP
 translate = FreeCAD.Qt.translate
@@ -105,6 +106,9 @@ class BIM_IfcProperties:
         custompath = os.path.join(FreeCAD.getUserAppDataDir(), "BIM", "CustomPsets.csv")
         self.psetdefs = self.readFromCSV(psetpath)
         self.psetdefs.update(self.readFromCSV(custompath))
+        self.psetenums = BimIfcPsetData.readPsetEnumerations(
+            BimIfcPsetData.getPsetEnumerationsPath()
+        )
         self.psetkeys = [
             "".join(map(lambda x: x if x.islower() else " " + x, t[5:]))[1:]
             for t in self.psetdefs.keys()
@@ -765,6 +769,11 @@ if FreeCAD.GuiUp:
                 editor = QtGui.QComboBox(parent)
             else:  # property value
                 ptype = index.sibling(index.row(), 1).data()
+                values = self.enumValues(index) if ptype in ("IfcLabel", "Label") else None
+                if values:
+                    import ArchComponent
+
+                    return ArchComponent.EnumerationComboBox(parent, values)
                 if "Integer" in ptype:
                     editor = QtGui.QSpinBox(parent)
                 elif "Real" in ptype:
@@ -785,8 +794,16 @@ if FreeCAD.GuiUp:
                 editor.setObjectName("editor_" + ptype)
             return editor
 
+        def enumValues(self, index):
+            "returns the allowed values if the property of this row is an enumeration"
+            pset = index.parent().data()
+            pname = index.sibling(index.row(), 0).data()
+            return getattr(self.container, "psetenums", {}).get((pset, pname))
+
         def setEditorData(self, editor, index):
-            if index.column() == 0:
+            if editor.objectName() == "editor_enumeration":
+                editor.setValue(index.data())
+            elif index.column() == 0:
                 editor.setText(index.data())
             elif index.column() == 1:
                 editor.addItems(self.plabels)
@@ -846,7 +863,12 @@ if FreeCAD.GuiUp:
                     data = self.plabels[idx]
                     model.setData(index, data)
             else:
-                if ("Integer" in editor.objectName()) or ("Real" in editor.objectName()):
+                if editor.objectName() == "editor_enumeration":
+                    value = editor.currentText()
+                    if value == (index.data() or ""):
+                        return
+                    model.setData(index, value)
+                elif ("Integer" in editor.objectName()) or ("Real" in editor.objectName()):
                     model.setData(index, str(editor.value()))
                 elif ("Boolean" in editor.objectName()) or ("Logical" in editor.objectName()):
                     model.setData(index, editor.currentText())

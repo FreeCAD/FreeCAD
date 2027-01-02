@@ -22,6 +22,7 @@ SET(Arch_SRCS
     Init.py
     InitGui.py
     ArchComponent.py
+    BimIfcPsetData.py
     ArchIFC.py
     ArchIFCView.py
     ArchIFCSchema.py
@@ -99,6 +100,7 @@ SET(Dice3DS_SRCS
 SET(Arch_presets
     Presets/profiles.csv
     Presets/pset_definitions.csv
+    Presets/pset_enumerations.csv
     Presets/qto_definitions.csv
     Presets/ifc_products_IFC2X3.json
     Presets/ifc_products_IFC4.json
@@ -262,6 +264,7 @@ SET(bimtests_SRCS
     bimtests/TestArchEquipment.py
     bimtests/TestArchFrame.py
     bimtests/TestArchIfc.py
+    bimtests/TestBimPsetEnumerations.py
     bimtests/TestArchReference.py
     bimtests/TestArchSchedule.py
     bimtests/TestArchSiteGui.py
